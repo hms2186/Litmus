@@ -29,6 +29,9 @@ private enum Palette {
 struct ReviseEntry: TimelineEntry {
     let date: Date
     let topic: LitmusRevisionTopic?
+    /// Position among the topics, for the page dots under the tile
+    var index = 0
+    var total = 1
 }
 
 struct ReviseProvider: TimelineProvider {
@@ -37,6 +40,8 @@ struct ReviseProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ReviseEntry) -> Void) {
+        // The widget gallery shows a sample, so its preview is never empty or stale
+        if context.isPreview { completion(placeholder(in: context)); return }
         completion(entries(from: LitmusWidgetStore.load()).first ?? placeholder(in: context))
     }
 
@@ -44,12 +49,14 @@ struct ReviseProvider: TimelineProvider {
         completion(Timeline(entries: entries(from: LitmusWidgetStore.load()), policy: .atEnd))
     }
 
-    /// One topic at a time, a new one every few hours, so the widget has something fresh to say without being busy.
+    /// The tile slides to the next topic every couple of minutes, like the Revise tile in the app; the system decides when it really redraws.
     private func entries(from snapshot: LitmusWidgetSnapshot) -> [ReviseEntry] {
         guard !snapshot.topics.isEmpty else { return [ReviseEntry(date: .now, topic: nil)] }
-        let start = Calendar.current.ordinality(of: .hour, in: .day, for: .now) ?? 0
-        return (0..<min(snapshot.topics.count * 2, 12)).map { offset in
-            ReviseEntry(date: .now.addingTimeInterval(Double(offset) * 3 * 3600), topic: snapshot.topics[(start / 3 + offset) % snapshot.topics.count])
+        let count = snapshot.topics.count
+        let start = Int(Date.now.timeIntervalSince1970 / 120)
+        return (0..<30).map { offset in
+            let index = (start + offset) % count
+            return ReviseEntry(date: .now.addingTimeInterval(Double(offset) * 120), topic: snapshot.topics[index], index: index, total: count)
         }
     }
 }
@@ -62,69 +69,54 @@ struct ReviseWidgetView: View {
         Group {
             if let topic = entry.topic { content(topic) } else { empty }
         }
-        .widgetURL(entry.topic.map { LitmusShared.deckURL(chapter: $0.chapter, subject: $0.subject) })
+        .widgetURL(entry.topic.map { LitmusShared.deckURL(chapter: $0.chapter, subject: $0.subject) } ?? LitmusShared.reviseURL)
         .containerBackground(for: .widget) { Palette.background }
     }
 
-    /// The textbook diagram of the topic's chapter, on a light panel like the Revise tile in the app
+    /// The Revise tile from the app's Home screen, as one extra-large widget: the chapter's cover picture, page dots and
+    /// REVISE on a blur at the bottom. It slides to the next topic on its own as the timeline moves on.
     private func cover(_ topic: LitmusRevisionTopic) -> some View {
-        ZStack {
+        ZStack(alignment: .bottom) {
             LinearGradient(colors: [Color(red: 250/255, green: 232/255, blue: 210/255), Color(red: 214/255, green: 228/255, blue: 252/255)], startPoint: .top, endPoint: .bottom)
             if let name = topic.cover, let url = LitmusWidgetStore.coverURL(name), let image = UIImage(contentsOfFile: url.path) {
-                Image(uiImage: image).resizable().scaledToFit().padding(8)
+                // As on the Home tile: the cover fills the whole widget, edge to edge, anchored at the bottom
+                Color.clear.overlay(alignment: .bottom) { Image(uiImage: image).resizable().scaledToFill() }
+                    .clipped()
             } else {
-                Image(systemName: "rectangle.stack.fill").font(.system(size: 36)).foregroundStyle(Color(red: 0.25, green: 0.4, blue: 0.8).opacity(0.55))
+                Image(systemName: "rectangle.stack.fill").font(.system(size: 64)).foregroundStyle(Color(red: 0.25, green: 0.4, blue: 0.8).opacity(0.55))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-
-    private func label(_ topic: LitmusRevisionTopic) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Label("Revise", systemImage: "rectangle.stack.fill")
-                .font(.system(size: 11, weight: .heavy))
-                .foregroundStyle(Palette.red)
-            Text(topic.topic)
-                .font(.system(size: family == .systemSmall ? 13 : 18, weight: .bold))
-                .foregroundStyle(.white)
-                .lineLimit(family == .systemSmall ? 2 : 3)
-                .minimumScaleFactor(0.8)
-            if family != .systemSmall {
-                Text("\(topic.cardCount) flashcards")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Palette.yellow)
+            // As on the Home tile: REVISE on its own blur, low on the cover, with the page dots under it
+            VStack(spacing: 12) {
+                Text("REVISE")
+                    .font(.system(size: 30, weight: .heavy))
+                    .tracking(3)
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                    .padding(.horizontal, 18).padding(.vertical, 4)
+                    .background(.ultraThinMaterial, in: Capsule())
+                if entry.total > 1 {
+                    // Drawn like the system page dots under the Home tile
+                    HStack(spacing: 8) {
+                        ForEach(0..<min(entry.total, 5), id: \.self) { dot in
+                            Circle().fill(dot == entry.index % 5 ? Color.white : Color.white.opacity(0.45)).frame(width: 7, height: 7)
+                        }
+                    }
+                    .padding(.horizontal, 9).padding(.vertical, 6)
+                    .background(.black.opacity(0.3), in: Capsule())
+                }
             }
+            .padding(.bottom, 12)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Each topic slides in from the side as the entry changes
+        .id(topic.id)
+        .transition(.push(from: .trailing))
     }
 
     @ViewBuilder
     private func content(_ topic: LitmusRevisionTopic) -> some View {
-        switch family {
-        case .systemSmall:
-            VStack(alignment: .leading, spacing: 8) {
-                cover(topic)
-                label(topic)
-            }
-        case .systemLarge:
-            VStack(alignment: .leading, spacing: 12) {
-                cover(topic)
-                label(topic)
-            }
-        default:
-            HStack(spacing: 14) {
-                cover(topic).frame(maxWidth: .infinity)
-                VStack(alignment: .leading, spacing: 10) {
-                    label(topic)
-                    Spacer(minLength: 0)
-                    Label("Open deck", systemImage: "arrow.right")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 10).padding(.vertical, 6)
-                        .glassEffect(.regular, in: Capsule())
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
+        cover(topic)
     }
 
     private var empty: some View {
@@ -137,17 +129,23 @@ struct ReviseWidgetView: View {
                 .foregroundStyle(.white)
             Spacer(minLength: 0)
         }
+        // The widget's own margins are off (for the full-bleed cover), so the text keeps its distance here
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
 struct LitmusReviseWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LitmusRevise", provider: ReviseProvider()) { entry in
+        StaticConfiguration(kind: "LitmusReviseV2", provider: ReviseProvider()) { entry in
             ReviseWidgetView(entry: entry)
         }
         .configurationDisplayName("Revise")
         .description("The topics you studied lately. Tap one to open its flashcards.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        // Large is nearly square like the Home tile, and is the size iPhone offers; Extra Large stays for iPad
+        .supportedFamilies([.systemLarge, .systemExtraLarge])
+        // The cover runs to the widget's edges, as the tile's does, instead of sitting inside the default margins
+        .contentMarginsDisabled()
     }
 }
 
@@ -160,9 +158,10 @@ struct StreakEntry: TimelineEntry {
 
 struct StreakProvider: TimelineProvider {
     func placeholder(in context: Context) -> StreakEntry {
-        StreakEntry(date: .now, snapshot: LitmusWidgetSnapshot(weeklyStreaks: [false, true, true, false, false, false, false], streakDays: 2, coins: 18))
+        StreakEntry(date: .now, snapshot: LitmusWidgetSnapshot(weeklyStreaks: [false, true, true, true, false, false, false], streakDays: 3, coins: 18))
     }
     func getSnapshot(in context: Context, completion: @escaping (StreakEntry) -> Void) {
+        if context.isPreview { completion(placeholder(in: context)); return }
         completion(StreakEntry(date: .now, snapshot: LitmusWidgetStore.load()))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
@@ -179,51 +178,97 @@ struct StreakWidgetView: View {
     private let days = ["S", "M", "T", "W", "T", "F", "S"]
     private var today: Int { Calendar.current.component(.weekday, from: entry.date) - 1 }
 
+    /// The saved week only counts while it is still that week; after midnight on Sunday the row starts empty
+    private var streaks: [Bool] {
+        let calendar = Calendar(identifier: .gregorian)
+        let sameWeek = calendar.isDate(entry.snapshot.updated, equalTo: entry.date, toGranularity: .weekOfYear)
+        return sameWeek ? entry.snapshot.weeklyStreaks : Array(repeating: false, count: 7)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Label("\(entry.snapshot.streakDays)", systemImage: "flame.fill")
-                    .font(.system(size: family == .systemSmall ? 24 : 28, weight: .heavy))
-                    .foregroundStyle(Palette.yellow)
-                Text(entry.snapshot.streakDays == 1 ? "day" : "days")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.7))
-                Spacer(minLength: 4)
-                if family != .systemSmall {
-                    Label("\(entry.snapshot.coins)", systemImage: "dollarsign.circle.fill")
-                        .font(.system(size: 13, weight: .bold).monospacedDigit())
-                        .foregroundStyle(Palette.yellow)
-                        .padding(.horizontal, 10).padding(.vertical, 5)
-                        .glassEffect(.regular, in: Capsule())
-                }
-            }
-            Spacer(minLength: 0)
-            HStack(spacing: family == .systemSmall ? 4 : 8) {
-                ForEach(0..<7, id: \.self) { index in
-                    let done = entry.snapshot.weeklyStreaks.indices.contains(index) && entry.snapshot.weeklyStreaks[index]
-                    Text(days[index])
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(index == today ? Color.black.opacity(0.8) : .white)
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(1, contentMode: .fit)
-                        .background(Circle().fill(index == today ? Palette.yellow : (done ? Palette.teal : Color.white.opacity(0.12))))
-                        .overlay(alignment: .topTrailing) {
-                            if done { Image(systemName: "checkmark.circle.fill").font(.system(size: 10)).foregroundStyle(.white, Palette.teal).offset(x: 3, y: -3) }
-                        }
-                }
-            }
+        Group {
+            if family == .systemSmall { activeDays } else { weeklyStreaks }
         }
         .containerBackground(for: .widget) { Palette.background }
+    }
+
+    /// Small: the streak as a flame and a number, "Active Days" (Figma "Active Days")
+    private var activeDays: some View {
+        VStack(spacing: 4) {
+            Spacer(minLength: 0)
+            HStack(spacing: 6) {
+                Image(systemName: "flame.fill").font(.system(size: 40, weight: .bold)).foregroundStyle(Palette.yellow)
+                Text("\(entry.snapshot.streakDays)")
+                    .font(.system(size: 56, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Palette.yellow)
+                    .minimumScaleFactor(0.6)
+                    .contentTransition(.numericText())
+            }
+            Text("Active Days")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(.white)
+                .minimumScaleFactor(0.8)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    /// Medium: "Weekly Streaks", the seven days over their circles, the engineer sitting at the right (Figma "streaks medium")
+    private var weeklyStreaks: some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Weekly Streaks")
+                    .font(.system(size: 26, weight: .heavy))
+                    .foregroundStyle(.white)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                HStack(spacing: 6) {
+                    ForEach(0..<7, id: \.self) { index in
+                        let done = streaks.indices.contains(index) && streaks[index]
+                        VStack(spacing: 6) {
+                            Text(days[index]).font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
+                            Circle()
+                                .fill(done ? Palette.teal : (index == today ? Palette.yellow : Color.white.opacity(0.18)))
+                                .overlay(Circle().strokeBorder(index == today ? Palette.yellow : .white.opacity(0.25), lineWidth: index == today ? 2.5 : 1))
+                                .aspectRatio(1, contentMode: .fit)
+                                .overlay {
+                                    if done { Image(systemName: "checkmark").font(.system(size: 11, weight: .heavy)).foregroundStyle(.white) }
+                                }
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            Image("racer_license_thinking")
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: 110)
+                .accessibilityHidden(true)
+        }
     }
 }
 
 struct LitmusStreakWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LitmusStreak", provider: StreakProvider()) { entry in
+        StaticConfiguration(kind: "LitmusWeeklyStreakV2", provider: StreakProvider()) { entry in
             StreakWidgetView(entry: entry)
         }
-        .configurationDisplayName("Weekly Streak")
-        .description("Your study week at a glance.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .configurationDisplayName("Weekly Streaks")
+        .description("The days you studied this week.")
+        .supportedFamilies([.systemMedium])
+    }
+}
+
+struct LitmusActiveDaysWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LitmusActiveDaysV2", provider: StreakProvider()) { entry in
+            StreakWidgetView(entry: entry)
+        }
+        .configurationDisplayName("Active Days")
+        .description("How many days in a row you have studied.")
+        .supportedFamilies([.systemSmall])
     }
 }

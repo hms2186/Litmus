@@ -58,6 +58,9 @@ TERMINAL_NOT_ACCEPTED = {"partial", "almostThere", "notYet", "needsCorrection", 
 # Files whose hashes are frozen: changing any of them after seeing release results invalidates them.
 FROZEN_FILES = ["RuleEngine.swift", "Graders.swift", "GradingCoordinator.swift", "AttemptMachine.swift",
                 "CompiledCurriculum.swift"]
+# Where each frozen file lives under Litmus/ (the hash keys stay the bare file names, so frozen.json is unchanged)
+FROZEN_FOLDER = {"RuleEngine.swift": "Grading", "Graders.swift": "Grading", "GradingCoordinator.swift": "Grading",
+                 "AttemptMachine.swift": "Grading", "CompiledCurriculum.swift": "Curriculum"}
 
 
 # =================================================================================================
@@ -186,11 +189,11 @@ def tuning_texts():
     """Every answer used while building the engine: the release set may not contain any of them."""
     texts = []
     for name in ("m0_answers.json", "drift_set.json"):
-        data = load_json(os.path.join(APP, name), default={})
+        data = load_json(os.path.join(APP, "Resources", "Evaluation", name), default={})
         for c in data.get("concepts", []):
             texts += [a["text"] for a in c["answers"]]
         texts += [a["text"] for a in data.get("answers", [])]
-    return texts, {c["conceptId"] for c in load_json(os.path.join(APP, "m0_answers.json"), default={}).get("concepts", [])}
+    return texts, {c["conceptId"] for c in load_json(os.path.join(APP, "Resources", "Evaluation", "m0_answers.json"), default={}).get("concepts", [])}
 
 
 def jaccard(a, b):
@@ -459,7 +462,7 @@ def sha(path):
 
 
 def current_hashes():
-    hashes = {name: sha(os.path.join(APP, name)) for name in FROZEN_FILES}
+    hashes = {name: sha(os.path.join(APP, FROZEN_FOLDER[name], name)) for name in FROZEN_FILES}
     for path in sorted(glob.glob(os.path.join(APP, "Compiled", "*.compiled.json"))):
         hashes["Compiled/" + os.path.basename(path)] = sha(path)
     hashes["release_set.json"] = sha(SET) if os.path.exists(SET) else None

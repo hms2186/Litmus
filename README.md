@@ -2,7 +2,7 @@
 
 An on-device tutor for iPad that helps students learn by explaining. A student picks a chapter and a topic, runs a focus timer on a race circuit, then explains the topic aloud, in writing or with Apple Pencil. Litmus checks the explanation against the curriculum and shows what was right, what was missing and what to try next.
 
-![Platform](https://img.shields.io/badge/platform-iPadOS%2026.5%2B-blue) ![Language](https://img.shields.io/badge/Swift-SwiftUI-orange) ![Privacy](https://img.shields.io/badge/privacy-on--device-green)
+![Platform](https://img.shields.io/badge/platform-iPadOS%2018%2B-blue) ![Language](https://img.shields.io/badge/Swift-SwiftUI-orange) ![Privacy](https://img.shields.io/badge/privacy-on--device-green)
 
 ## Overview
 
@@ -22,14 +22,14 @@ The app covers the NCERT syllabus for Class 9 and Class 10 Science, and for Clas
 To build and run Litmus you need:
 
 - A Mac with **Xcode 26.6** or later.
-- An iPad (or the iPad simulator) running **iPadOS 26.5** or later. The grading model needs a device that supports Apple Intelligence; on a simulator, grading falls back to keyword checking.
+- An iPad (or the iPad simulator) running **iPadOS 18** or later. The on-device grading model needs iPadOS 26 or later on a device that supports Apple Intelligence; on a simulator, or on iPadOS 18 to 25, grading falls back to keyword checking.
 - An Apple Developer account for running on a device.
 
 Then:
 
 1. Open `Litmus.xcodeproj` in Xcode.
 2. Select the **Litmus** project, then each target (**Litmus** and **LitmusWidgets**), and in **Signing & Capabilities** choose your own team.
-3. Change the bundle identifiers if `dev.Hemanth.Litmus` and `dev.Hemanth.Litmus.LitmusWidgets` are not yours to use. The widget's identifier must start with the app's.
+3. Change the bundle identifiers if `dev.Bongo.Litmus` and `dev.Bongo.Litmus.LitmusWidgets` are not yours to use. The widget's identifier must start with the app's.
 4. Choose the **Litmus** scheme and an iPad, then choose **Product > Run**.
 
 The first launch plays the Litmus launch animation. To skip it while developing, add `-skipSplash` to the scheme's **Arguments Passed On Launch**.
@@ -38,7 +38,7 @@ The first launch plays the Litmus launch animation. To skip it while developing,
 
 | Folder | What it holds |
 |---|---|
-| `Litmus/` | The app: SwiftUI screens, the grading engine and the bundled curriculum |
+| `Litmus/` | The app, grouped into `App`, `Home`, `Timer`, `Explain`, `Flashcards`, `Settings`, `Grading`, `Curriculum` and `DesignSystem`, plus the bundled curriculum (see the code map in the developer guide) |
 | `LitmusWidgets/` | The widget extension that draws the timer's Live Activity |
 | `Shared/` | Code compiled into both targets (the Live Activity's attributes) |
 | `Curriculum/` | Source material and checks for the curriculum: follow-up questions, extracted textbook text and the review report |
@@ -55,7 +55,7 @@ For how the pieces fit together, read the [developer guide](docs/DEVELOPER_GUIDE
 - **Flashcards with diagrams.** Cards come from the topic's own curriculum text and carry the NCERT diagrams, with read-aloud and an adjustable reading speed.
 - **Live Activity.** With **Widget Timer** on in Settings, the timer keeps running on the Lock Screen when the app is in the background.
 - **Accessibility.** Text Size, Bold Text, Reduce Motion and Haptic Feedback, under **Settings > Accessibility**, apply across the app.
-- **Liquid Glass.** The interface follows the iPadOS 26 design language, including the sidebar-adaptable tab bar.
+- **Liquid Glass.** The interface uses Liquid Glass on iPadOS 26 and later and system materials on iPadOS 18 to 25 (see `Shared/Compat.swift`), including the sidebar-adaptable tab bar.
 
 ## Run the tests
 

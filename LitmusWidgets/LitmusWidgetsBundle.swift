@@ -12,6 +12,7 @@ struct LitmusWidgetsBundle: WidgetBundle {
     var body: some Widget {
         LitmusReviseWidget()
         LitmusStreakWidget()
+        LitmusActiveDaysWidget()
         LitmusFocusLiveActivity()
     }
 }

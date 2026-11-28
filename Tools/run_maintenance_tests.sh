@@ -6,13 +6,13 @@ BUILD="${TMPDIR:-/tmp}/litmus-maintenance-tests"
 mkdir -p "$BUILD"
 xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name MaintenanceTests \
   -target arm64-apple-macos26.0 \
-  "$ROOT/Litmus/CompiledCurriculum.swift" \
-  "$ROOT/Litmus/RuleEngine.swift" \
-  "$ROOT/Litmus/Graders.swift" \
-  "$ROOT/Litmus/GradingCoordinator.swift" \
-  "$ROOT/Litmus/CompiledCurriculumStore.swift" \
-  "$ROOT/Litmus/ProgressStore.swift" \
-  "$ROOT/Litmus/DriftCheck.swift" \
+  "$ROOT/Litmus/Curriculum/CompiledCurriculum.swift" \
+  "$ROOT/Litmus/Grading/RuleEngine.swift" "$ROOT/Litmus/Grading/RubricMatrix.swift" \
+  "$ROOT/Litmus/Grading/Graders.swift" \
+  "$ROOT/Litmus/Grading/GradingCoordinator.swift" \
+  "$ROOT/Litmus/Curriculum/CompiledCurriculumStore.swift" \
+  "$ROOT/Litmus/Curriculum/ProgressStore.swift" \
+  "$ROOT/Litmus/Grading/DriftCheck.swift" \
   "$ROOT/Tools/MaintenanceTests/main.swift" \
   -o "$BUILD/maintenance-tests"
 "$BUILD/maintenance-tests" "$ROOT"
