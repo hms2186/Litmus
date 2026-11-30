@@ -9,8 +9,8 @@ BUILD="${TMPDIR:-/tmp}/litmus-model-experiments"
 mkdir -p "$BUILD/src"
 cp "$ROOT/Tools/model_experiments/Experiment.swift" "$BUILD/src/main.swift"
 xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name Experiment -target arm64-apple-macos26.0 \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculum.swift" "$ROOT/Litmus/Grading/RuleEngine.swift" "$ROOT/Litmus/Grading/RubricMatrix.swift" \
-  "$ROOT/Litmus/Grading/Graders.swift" "$ROOT/Litmus/Grading/GradingCoordinator.swift" \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculumStore.swift" "$ROOT/Litmus/Grading/DriftCheck.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
+  "$ROOT/LitmusApp/Grading/Graders.swift" "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculumStore.swift" "$ROOT/LitmusApp/Grading/DriftCheck.swift" \
   "$BUILD/src/main.swift" -o "$BUILD/experiment"
 "$BUILD/experiment" "$ROOT" "${1:-current,contextPermissive,hybrid2}"

@@ -247,15 +247,14 @@ do {
     var report = EvaluationReport()
     report.right = [checkText]
     let withRight = DebriefComposer.rows(report: report, outcome: .partial(almostThere: false), concept: money, answers: [goodAnswer])
-    expect(withRight.right.hasPrefix("You ") && withRight.right.contains("You said: “"), "D1 a right idea shows the student's own sentence", withRight.right)
-    if let start = withRight.right.range(of: "You said: “"), let end = withRight.right.range(of: "”", range: start.upperBound..<withRight.right.endIndex) {
-        let quoted = String(withRight.right[start.upperBound..<end.lowerBound])
-        expect(goodAnswer.contains(quoted.replacingOccurrences(of: "…", with: "")), "D2 the quote is words the student really said", quoted)
+    expect(withRight.right.hasPrefix("\n• ") && !withRight.right.contains("You said"), "D1 right ideas are listed, every one alike", withRight.right)
+    if let quoted = DebriefComposer.quote(matching: [checkText], in: [goodAnswer]) {
+        expect(goodAnswer.contains(quoted), "D2 a quote is words the student really said", quoted)
     }
 
     let none = DebriefComposer.rows(report: EvaluationReport(), outcome: .notYet, concept: money, answers: ["I think money is important for shops."])
     let otherNone = DebriefComposer.rows(report: EvaluationReport(), outcome: .notYet, concept: money, answers: ["Barter is a very old thing that people did."])
-    expect(none.right.hasPrefix("None of the key ideas") && none.right.contains("money is important for shops"), "D3 nothing right: says so and shows where the student began", none.right)
+    expect(none.right.hasPrefix("You haven’t explained a key idea clearly yet.") && none.right.contains("money is important for shops"), "D3 nothing right: says so and shows where the student began", none.right)
     expect(none.right != otherNone.right, "D4 two different answers give two different lines")
     expect(!none.right.contains("gave it a go") && !none.missing.contains("Nothing important"), "D5 no generic placeholder lines", "\(none)")
 
@@ -280,9 +279,38 @@ do {
            "D10 a follow-up question is shown and the missing line does not claim nothing is missing", "\(clarify)")
 
     expect(DebriefComposer.quote(matching: [checkText], in: ["The weather is nice today."]) == nil, "D11 no quote when the sentence is not about the idea")
-    let long = String(repeating: "money exchange shoe maker wheat farmer ", count: 20) + "."
-    expect((DebriefComposer.quote(matching: [checkText], in: [long])?.count ?? 0) <= 140, "D12 a long sentence is shortened")
+    let long = String(repeating: checkText.replacingOccurrences(of: ".", with: "") + " and ", count: 4) + "that is all."
+    expect(DebriefComposer.quote(matching: [checkText], in: [long]).map { $0.count > 140 && !$0.contains("…") } == true, "D12 a long sentence is shown whole, never cut off")
+    var several = EvaluationReport()
+    several.missing = ["States that force is a push.", "States that force is a pull.", "States that force has a direction."]
+    several.vague = ["Connects a push to a change in motion.", "Names a unit of force."]
+    let lines = DebriefComposer.rows(report: several, outcome: .partial(almostThere: false), concept: money, answers: [goodAnswer])
+    expect(["Force is a push.", "Force is a pull.", "Force has a direction."].allSatisfy { lines.missing.contains("• " + $0) } && !lines.missing.contains("more"),
+           "D14 every missing idea is written out", lines.missing)
+    var writing = EvaluationReport()
+    writing.vague = ["The answer is written in complete sentences, not a list of fragments."]
+    expect(DebriefComposer.rows(report: writing, outcome: .notYet, concept: money, answers: [goodAnswer]).vague == "Write in full sentences, not as a list of words.",
+           "D16 a writing check is worded as advice, not as praise")
+    expect(lines.vague.contains("• Show the link: connect a push") && lines.vague.contains("• Try to name a unit of force."), "D15 every point to improve is written out", lines.vague)
+    let reaction = store.entry(forLabel: "What a Chemical Reaction Is and How We Know One Has Happened")!.concept
+    let allPoints = reaction.keyPoints
+    let extraIdea = allPoints.first { $0.role == .extra }!.checks[0]
+    let signs = allPoints.filter { $0.role == .core }[1].checks[0]
+    var open2 = EvaluationReport()
+    open2.missing = [extraIdea.criterion, signs.criterion]
+    let needed = DebriefComposer.rows(report: open2, outcome: .partial(almostThere: false), concept: reaction, answers: [goodAnswer])
+    expect(!needed.missing.contains("agnesium") && needed.missing.contains("sign"), "D19 an idea that is not needed to pass is not listed as missing", needed.missing)
+    expect(needed.vague == "Think about this: \(signs.followUp)", "D20 the question is about the idea listed as missing", needed.vague)
 }
+
+// A cause link must read as a sentence in the point list (30 Nov: the verb had been cut off)
+expect(FeedbackPhrasing.idea("Connects a large country dividing its own power to a stronger centre.") == "Connects a large country dividing its own power to a stronger centre",
+       "D12 a cause link keeps its verb")
+expect(FeedbackPhrasing.idea("Defines a combination reaction as two or more substances combining to form a single product.")
+       == "Meaning of a combination reaction: two or more substances combining to form a single product", "D17 a definition reads as a whole phrase")
+expect(FeedbackPhrasing.idea("Distinguishes Bangar (old alluvial, more kanker nodules) from Khadar (new alluvial).")
+       == "The difference between Bangar (old alluvial, more kanker nodules) and Khadar (new alluvial)", "D18 a difference reads as a whole phrase")
+expect(FeedbackPhrasing.idea("States that force is a push.") == "Force is a push", "D13 an ordinary point still reads as a plain statement")
 
 // MARK: - Result
 
@@ -300,7 +328,21 @@ if let proto = store.entriesById["hist10_ch4_t1_c2"] {
            "V3 unrelated words are left alone")
 }
 
+do {
+    // Typed rubbish is told so on the answering screen; real sentences are still graded
+    func sorted(_ text: String) -> AnswerSorting {
+        AnswerSorter.sort(text, confidence: nil, concept: money, vocabulary: moneyEntry!.chapter.chapterVocabulary)
+    }
+    for rubbish in ["asdfgh qwerty zxcvb", "sdkfj lkjsd weoiru xmcnv qpwoe dkfj", "hjkl"] {
+        expect(sorted(rubbish) == .notGradable(.unintelligible), "M20 typed rubbish is not graded: \(rubbish)", "\(sorted(rubbish))")
+    }
+    for real in ["Photosynthesis is how green plants make sugar from sunlight.", "People use it to buy and sell things easily every day."] {
+        if case .notGradable = sorted(real) { expect(false, "M21 real sentences are still graded", real) }
+    }
+}
+
 print("App-flow tests: \(checksRun) checks")
+
 if failures.isEmpty {
     print("ALL PASSED")
 } else {

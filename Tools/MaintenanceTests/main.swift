@@ -16,7 +16,7 @@ func expect(_ condition: Bool, _ name: String, _ detail: @autoclosure () -> Stri
 }
 
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "Litmus/Compiled"), includingPropertiesForKeys: nil)
+let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 let entry = store.entry(forLabel: "Money as a Medium of Exchange")!
@@ -206,7 +206,7 @@ expect(report.skippedModelNotReady == 1 && records().count == 1, "P13 no model: 
 
 // MARK: - 3. Drift
 
-let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: root.appending(path: "Litmus/Resources/Evaluation/drift_set.json")))
+let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: root.appending(path: "LitmusApp/Resources/Evaluation/drift_set.json")))
 expect(set.answers.count == 30 && set.answers.allSatisfy { store.entriesById[$0.conceptId] != nil }, "D0 drift set is complete")
 
 // A model that agrees with every label.

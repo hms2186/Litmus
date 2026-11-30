@@ -1,5 +1,5 @@
 // Precomputes the short revision card of every compiled concept with the app's own generator, so the Revise deck
-// shows a few bullets instead of the whole textbook passage. Writes Litmus/short_cards.json, resumable.
+// shows a few bullets instead of the whole textbook passage. Writes LitmusApp/short_cards.json, resumable.
 import Foundation
 
 public struct FlashcardItem: Identifiable, Sendable, Equatable, Hashable {
@@ -11,8 +11,8 @@ public struct FlashcardItem: Identifiable, Sendable, Equatable, Hashable {
 struct ShortCard: Codable { var bullets: [String]; var terms: [String]; var source: String }
 
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
-let outURL = root.appending(path: "Litmus/short_cards.json")
-let urls = try FileManager.default.contentsOfDirectory(at: root.appending(path: "Litmus/Compiled"), includingPropertiesForKeys: nil)
+let outURL = root.appending(path: "LitmusApp/short_cards.json")
+let urls = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: urls)
 var done: [String: ShortCard] = (try? JSONDecoder().decode([String: ShortCard].self, from: Data(contentsOf: outURL))) ?? [:]
@@ -34,7 +34,6 @@ for id in store.entriesById.keys.sorted() where done[id] == nil {
     for c in cards {
         for line in c.content.split(whereSeparator: \.isNewline) {
             let l = String(line).trimmingCharacters(in: .whitespaces)
-            // A card's figure line is kept after its bullets; everything else is a "• " bullet
             if !bullets.contains(l) { bullets.append(l) }
         }
         for t in c.highlightedTerms where !terms.contains(where: { $0.caseInsensitiveCompare(t) == .orderedSame }) { terms.append(t) }

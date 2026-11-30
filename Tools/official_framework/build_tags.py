@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Builds the official-framework data and the concept tags.
 
-Input : official_science.json and official_ss.json (from parse_official.py) and Litmus/Compiled/*.compiled.json
+Input : official_science.json and official_ss.json (from parse_official.py) and LitmusApp/Compiled/*.compiled.json
 Output: Curriculum/official/cbse_learning_framework.json  (chapters, learning outcomes, indicators, cognitive levels)
         Curriculum/official/cognitive_level_rules.json    (the verb rules used for the levels, for review)
         Curriculum/official/concept_tags.json             (one entry per compiled concept)
@@ -103,7 +103,7 @@ for c in official:
                 ind["level"], ind["levelSource"] = clo["level"], "from-outcome"
 
 compiled = []
-for f in sorted(glob.glob(f"{ROOT}/Litmus/Compiled/*.compiled.json")):
+for f in sorted(glob.glob(f"{ROOT}/LitmusApp/Compiled/*.compiled.json")):
     d = json.load(open(f))
     area = {"Civics": "Political Science", "Political Science": "Political Science"}.get(d["subject"], d["subject"])
     compiled.append({"file": os.path.basename(f), "cls": d["gradeLevel"], "area": area, "subject": d["subject"],

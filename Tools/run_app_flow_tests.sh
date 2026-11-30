@@ -7,15 +7,15 @@ BUILD="${TMPDIR:-/tmp}/litmus-app-flow-tests"
 mkdir -p "$BUILD"
 xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name AppFlowTests \
   -target arm64-apple-macos26.0 \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculum.swift" \
-  "$ROOT/Litmus/Grading/RuleEngine.swift" "$ROOT/Litmus/Grading/RubricMatrix.swift" \
-  "$ROOT/Litmus/Grading/Graders.swift" \
-  "$ROOT/Litmus/Grading/GradingCoordinator.swift" \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculumStore.swift" \
-  "$ROOT/Litmus/Grading/AttemptMachine.swift" "$ROOT/Litmus/Grading/TranscriptCleaner.swift" \
-  "$ROOT/Litmus/Explain/FeedbackPhrasing.swift" \
-  "$ROOT/Litmus/Explain/DebriefComposer.swift" \
-  "$ROOT/Litmus/Curriculum/ProgressStore.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" \
+  "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
+  "$ROOT/LitmusApp/Grading/Graders.swift" \
+  "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculumStore.swift" \
+  "$ROOT/LitmusApp/Grading/AttemptMachine.swift" "$ROOT/LitmusApp/Grading/TranscriptCleaner.swift" \
+  "$ROOT/LitmusApp/Explain/FeedbackPhrasing.swift" \
+  "$ROOT/LitmusApp/Explain/DebriefComposer.swift" \
+  "$ROOT/LitmusApp/Curriculum/ProgressStore.swift" \
   "$ROOT/Tools/AppFlowTests/main.swift" \
   -o "$BUILD/app-flow-tests"
-"$BUILD/app-flow-tests" "$ROOT/Litmus/Compiled"
+"$BUILD/app-flow-tests" "$ROOT/LitmusApp/Compiled"

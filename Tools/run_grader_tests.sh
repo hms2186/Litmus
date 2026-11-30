@@ -7,10 +7,10 @@ BUILD="${TMPDIR:-/tmp}/litmus-grader-tests"
 mkdir -p "$BUILD"
 xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name GraderTests \
   -target arm64-apple-macos26.0 \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculum.swift" \
-  "$ROOT/Litmus/Grading/RuleEngine.swift" "$ROOT/Litmus/Grading/RubricMatrix.swift" \
-  "$ROOT/Litmus/Grading/Graders.swift" \
-  "$ROOT/Litmus/Grading/GradingCoordinator.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" \
+  "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
+  "$ROOT/LitmusApp/Grading/Graders.swift" \
+  "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
   "$ROOT/Tools/GraderTests/main.swift" \
   -o "$BUILD/grader-tests"
-"$BUILD/grader-tests" "$ROOT/Litmus/Compiled" "$@"
+"$BUILD/grader-tests" "$ROOT/LitmusApp/Compiled" "$@"

@@ -133,6 +133,8 @@ let paired = ModelGrader.parseStates("```json {\"criterion\": \"a1\", \"answer\"
 expect(paired["a1"] == .some(.yes) && paired["b2"] == .some(.no), "U17 criterion/answer pairs are read", "\(paired)")
 let statusPair = ModelGrader.parseStates("```json\n[{\"criterion\": \"a1\", \"status\": true}, {\"criterion\": \"b2\", \"status\": false}]\n```", ids: ["a1", "b2", "c3"])
 expect(statusPair["a1"] == .some(.yes) && statusPair["b2"] == .some(.no) && statusPair["c3"] == .some(nil), "U17b criterion/status pairs are read, an ID not in the reply stays left out", "\(statusPair)")
+let boxed = ModelGrader.parseStates("{\n  \"a1\": [\n    true\n  ],\n  \"b2\": [false], \"c3\": [true, false] }", ids: ["a1", "b2", "c3"])
+expect(boxed["a1"] == .some(.yes) && boxed["b2"] == .some(.no) && boxed["c3"] == .some(nil), "U6a a single answer in brackets is read; two are not")
 let positional = ModelGrader.parseStates("{\"criterion_1\": true, \"criterion_2\": false, \"criterion_3\": \"true\"}", ids: ["a1", "b2", "c3"])
 expect(positional["a1"] == .some(.yes) && positional["b2"] == .some(.no) && positional["c3"] == .some(.yes), "U18 positional reply is read", "\(positional)")
 let partialPositional = ModelGrader.parseStates("{\"criterion_1\": true}", ids: ["a1", "b2"])
@@ -193,6 +195,23 @@ expect(LexicalGrader.grade([kerala], transcript: "Haryana has high income.")["k"
 expect(LexicalGrader.grade([keralaNever], transcript: "Kerala does well.")["k2"]?.state == .uncertain, "U9 untagged check")
 expect(CodeGrader.isKeywordStuffing("money barter exchange wants coincidence medium currency"), "U10 keyword list")
 expect(!CodeGrader.isKeywordStuffing(goodAnswer), "U11 real sentences")
+expect(!CodeGrader.isKeywordStuffing("In a chemical reaction a substance changes into something new and different."), "U11a a plain short sentence is not a keyword dump")
+expect(!CodeGrader.isPlainSentence("This topic is about money and barter and wants and coincidence and medium and currency."), "U11b a sentence padded round a list of terms gets no exemption")
+do {
+    let soil = try! loadChapter("ncert_Geography_10_ch1.compiled.json").concepts.first { $0.conceptId == "geo10_ch1_t6_c2" }!
+    func yes(_ id: String) -> ResultSet { [id: CheckResult(state: .yes, source: .model)] }
+    let said = "It is very fertile because it has potash, phosphoric acid and lime, so it is good for sugarcane, paddy and wheat."
+    expect(CodeGrader.unbackedChecks(yes("chk_geo1_alluvial_dense"), concept: soil, transcript: said) == ["chk_geo1_alluvial_dense"],
+           "U12a an optional fact with none of its own words in the answer is not ticked")
+    expect(CodeGrader.unbackedChecks(yes("chk_geo1_alluvial_fertile"), concept: soil, transcript: "These soils grow crops really well.").isEmpty,
+           "U12b a required fact in everyday words is left to the model")
+    let kidney = try! loadChapter("ncert_science_10_ch5.compiled.json").concepts
+        .first { $0.keyPoints.flatMap(\.checks).contains { $0.id == "chk_sci10c5_np_volume" } }!
+    expect(CodeGrader.unbackedChecks(yes("chk_sci10c5_np_volume"), concept: kidney, transcript: "Most water is taken back as urine moves along the tube.") == ["chk_sci10c5_np_volume"],
+           "U12c a fact made of figures is not ticked when the answer has none of them")
+    expect(CodeGrader.unbackedChecks(yes("chk_sci10c5_np_volume"), concept: kidney, transcript: "About 180 L is filtered each day but only a litre or two leaves.").isEmpty,
+           "U12d with the figure in the answer the tick stands")
+}
 
 // MARK: - Failure modes
 
@@ -725,6 +744,62 @@ do {
     expect(tooShort?["c1"] == QuoteVerdict.none, "Q5 a piece shorter than the minimum words is not accepted")
     let wide = try? await reply("c1: 1-3").pickSegments([check], transcript: sentences, minimumWords: 4)
     expect(wide?["c1"] == .genuine("Roots grow from their tips. Cells there keep dividing by mitosis."), "Q6 a range is capped at two neighbouring pieces")
+}
+
+// MARK: - Scored screening and its shared-quote guard
+
+do {
+    let reply = "{\"a\": 2, \"b\": 1, \"c\": \"0\", \"d\": 7}"
+    let ids = ["a", "b", "c", "d"]
+    let loose = ModelGrader.parseScores(reply, ids: ids, partialCounts: true)
+    expect(loose["a"] == .some(.yes) && loose["b"] == .some(.yes) && loose["c"] == .some(.no) && (loose["d"] ?? nil) == nil, "S1 2 and 1 are yes, 0 is no, anything else is left out")
+    expect(ModelGrader.parseScores(reply, ids: ids, partialCounts: false)["b"] == .some(.no), "S2 strict: a 1 is a no")
+    expect(ModelGrader.partialIds(reply, ids: ids) == ["b"], "S3 only the 1 is marked partial")
+
+    let chapter = try! loadChapter("ncert_History_10_ch1.compiled.json")
+    let concept = chapter.concepts.first { $0.keyPoints.filter { !$0.checks.isEmpty }.count >= 2 }!
+    let first = concept.keyPoints[0].checks[0].id, second = concept.keyPoints[1].checks[0].id
+    func yes(_ quote: String, partial: Bool) -> CheckResult {
+        CheckResult(state: .yes, source: .model, quoteCheck: .proven, quote: quote, partial: partial ? true : nil)
+    }
+    var both: ResultSet = [first: yes("The party was founded in 1885.", partial: true), second: yes("the party was founded in 1885", partial: true)]
+    let droppedBoth = GradingCoordinator.dropPartialsOnSharedQuote(&both, concept: concept)
+    expect(Set(droppedBoth) == [first, second]
+           && both[first]?.state == .uncertain && both[second]?.state == .uncertain, "S4 two partials on one quote both drop")
+    var one: ResultSet = [first: yes("The party was founded in 1885.", partial: false), second: yes("founded in 1885", partial: true)]
+    expect(GradingCoordinator.dropPartialsOnSharedQuote(&one, concept: concept) == [second] && one[first]?.state == .yes, "S5 a full yes stays; the partial inside its quote drops")
+    var apart: ResultSet = [first: yes("The party was founded in 1885.", partial: true), second: yes("Another party started in 1980.", partial: true)]
+    expect(GradingCoordinator.dropPartialsOnSharedQuote(&apart, concept: concept).isEmpty, "S6 separate quotes are left alone")
+    var plain: ResultSet = [first: yes("same words here", partial: false), second: yes("same words here", partial: false)]
+    expect(GradingCoordinator.dropPartialsOnSharedQuote(&plain, concept: concept).isEmpty, "S7 yes/no screening is not affected")
+}
+
+// MARK: - Faults found on 30 Nov
+
+do {
+    let sentences = civics1.articulationChecks.first { $0.id.contains("complete_sentences") }!
+    func state(_ text: String) -> CheckState? { CodeGrader.articulation([sentences], transcript: text, vocabulary: civics1.chapterVocabulary)[sentences.id]?.state }
+    expect(state("In a federal system power is shared between the central government and the states.") == .yes, "N1 one complete sentence counts as complete sentences")
+    expect(state("union list, state list, concurrent list, residuary subjects, panchayat") == .no, "N2 a list of fragments still fails the sentence check")
+    expect(state("In a chemical reaction a substance changes into something new and different.") == .yes, "N7 a sentence whose verb the tagger reads as a noun is still a sentence")
+    expect(state("union list state list concurrent list residuary subjects panchayat municipality.") == .no, "N8 a run of terms with a full stop is still not a sentence")
+
+    let geography2 = try! loadChapter("ncert_Geography_10_ch2.compiled.json")
+    let biodiversity = geography2.concepts.first { $0.conceptId == "geo10_ch2_t2_c4" }!
+    let run = "focusing on biodiversity rather than on a few of its components insects butterflies, moths, beetles 1991 plants six species focusing on biodiversity"
+    expect(CodeGrader.isStitchedPhrases(run, concept: biodiversity), "N3 key phrases strung together are caught although the tagger reads nouns as verbs", "\(CodeGrader.evidenceCoverage(run, concept: biodiversity))")
+    let own = "Now people try to protect the whole variety of living things, so even insects and plants have been added to the protected list."
+    expect(!CodeGrader.isStitchedPhrases(own, concept: biodiversity), "N4 an explanation in the learner's own words is not treated as stitched")
+    expect(!CodeGrader.isStitchedPhrases(biodiversity.cardText, concept: biodiversity), "N5 the textbook card itself is not treated as stitched")
+
+    let wrongIdea = federal.misconceptions.first!
+    var results: ResultSet = [:]
+    for check in federal.keyPoints.flatMap(\.checks) { results[check.id] = CheckResult(state: .no, source: .model) }
+    results[federal.relevanceCheck.id] = CheckResult(state: .no, source: .model)
+    results[wrongIdea.checkId] = CheckResult(state: .yes, source: .model)
+    let context = AttemptContext(clarificationRoundsLeft: 1, keywordOverlap: 0)
+    let decision = RuleEngine.decide(federal, results: results, context: context, articulationChecks: civics1.articulationChecks)
+    expect(decision.outcome == .needsCorrection, "N6 a stated wrong idea is corrected, not called off topic", "\(decision.outcome)")
 }
 
 // MARK: - Result

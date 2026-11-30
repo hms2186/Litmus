@@ -325,8 +325,8 @@ func compare(_ base: Report, _ other: Report) {
 setvbuf(stdout, nil, _IOLBF, 0) // line-buffered, so a piped run shows each result as it happens
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let only = CommandLine.arguments.count > 2 ? Set(CommandLine.arguments[2].split(separator: ",").map(String.init)) : nil
-let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: root.appending(path: "Litmus/Resources/Evaluation/drift_set.json")))
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "Litmus/Compiled"), includingPropertiesForKeys: nil)
+let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: root.appending(path: "LitmusApp/Resources/Evaluation/drift_set.json")))
+let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 struct TagFile: Decodable { struct Ind: Decodable { let text: String; let level: String? }; struct Tag: Decodable { let status: String; let indicators: [Ind]? }; let tags: [String: Tag] }
@@ -452,6 +452,9 @@ if let only, only.contains("adv") {
     let advSet = try JSONDecoder().decode(AdvSet.self, from: Data(contentsOf: root.appending(path: "Tools/model_experiments/adversarial_set.json")))
     var settings = GradingSettings()
     settings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
+    settings.scoredScreening = ProcessInfo.processInfo.environment["SCORED"] != nil
+    settings.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
+    settings.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     settings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
     let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
     var falsePass = 0, missed = 0, right = 0
@@ -473,6 +476,9 @@ if let only, only.contains("rows") {
     // Part 2: each answer graded under TWO OTHER topics, where almost nothing may be green (rows must follow the input).
     var settings = GradingSettings()
     settings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
+    settings.scoredScreening = ProcessInfo.processInfo.environment["SCORED"] != nil
+    settings.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
+    settings.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     settings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
     let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
     var greenWrong = 0, redWrong = 0, rowsChecked = 0
@@ -530,6 +536,9 @@ if let only, only.contains("stress") {
     let sset = try JSONDecoder().decode(SS.self, from: Data(contentsOf: root.appending(path: ProcessInfo.processInfo.environment["STRESS_SET"] ?? "Tools/model_experiments/stress_set.json")))
     var st = GradingSettings()
     st.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
+    st.scoredScreening = ProcessInfo.processInfo.environment["SCORED"] != nil
+    st.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
+    st.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     st.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
     let coord = GradingCoordinator(transport: FoundationModelsTransport(), settings: st)
     let outPath = ProcessInfo.processInfo.environment["STRESS_OUT"] ?? "/private/tmp/claude-502/stress.jsonl"
@@ -576,6 +585,59 @@ if let only, only.contains("stress") {
         if n > 0 || isPass(o.decision.outcome) { print("WRONG TOPIC \(a.id) under [\(e.concept.label)] -> \(o.decision.outcome) | green \(n)/\(rows)") }
     }
     print("PART 2 (wrong topic): \(wrongTotal) answers | passes \(wrongPass) | green rows \(wrongGreen) of \(wrongRows)")
+    handle.closeFile()
+    exit(0)
+}
+
+if let only, only.contains("followup") {
+    // Paired comparison of the two follow-up rules. Every answer is graded once; when that grade asks for a follow-up, each
+    // second answer is graded under the old rule (only the asked ideas) and the new one (every idea not yet passed), both
+    // from that same first result. Second answers that must not pass are only run after a first answer that should not pass.
+    struct SA: Decodable { let id: String; let conceptId: String; let category: String; let expectPass: Bool; let spoken: Bool; let text: String }
+    struct SS: Decodable { let answers: [SA] }
+    let sset = try JSONDecoder().decode(SS.self, from: Data(contentsOf: root.appending(path: ProcessInfo.processInfo.environment["STRESS_SET"]!)))
+    var oldSettings = GradingSettings(); oldSettings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
+    var newSettings = oldSettings; oldSettings.followUpRegradesAllOpen = false; newSettings.followUpRegradesAllOpen = true
+    let transport = FoundationModelsTransport()
+    let old = GradingCoordinator(transport: transport, settings: oldSettings)
+    let new = GradingCoordinator(transport: transport, settings: newSettings)
+    let outPath = ProcessInfo.processInfo.environment["STRESS_OUT"]!
+    FileManager.default.createFile(atPath: outPath, contents: nil)
+    let handle = FileHandle(forWritingAtPath: outPath)!
+    func emit(_ obj: [String: Any]) { if let d = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) { handle.write(d); handle.write(Data("\n".utf8)) } }
+    func isPass(_ o: EvaluationOutcome) -> Bool { switch o { case .mastered, .likelyMastered: return true; default: return false } }
+    let order = Array(Set(sset.answers.map(\.conceptId))).sorted()
+    var firsts = 0, pairs = 0
+    for a in sset.answers {
+        guard let e = store.entriesById[a.conceptId] else { continue }
+        guard case .graded(let first) = await old.grade(answer: a.text, concept: e.concept, chapter: e.chapter, spoken: a.spoken) else { continue }
+        switch first.decision.outcome { case .needsClarification, .needsCorrection: break; default: continue }
+        firsts += 1
+        var seconds: [(kind: String, answer: SA, expect: Bool)] = []
+        for b in sset.answers where b.conceptId == a.conceptId {
+            if b.expectPass { if b.id != a.id { seconds.append(("complete", b, true)) } }
+            else if !a.expectPass { seconds.append((b.id == a.id ? "repeat" : "bad-" + b.category, b, false)) }
+        }
+        if !a.expectPass, let i = order.firstIndex(of: a.conceptId),
+           let other = sset.answers.first(where: { $0.conceptId == order[(i + 1) % order.count] && $0.expectPass }) {
+            seconds.append(("wrongTopic", other, false))
+        }
+        for s in seconds {
+            guard case .graded(let o) = await old.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken),
+                  case .graded(let n) = await new.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken) else { continue }
+            pairs += 1
+            let added = n.decision.report.right.filter { !o.decision.report.right.contains($0) }
+            emit(["first": a.id, "firstCategory": a.category, "firstExpect": a.expectPass, "second": s.answer.id, "kind": s.kind, "expect": s.expect,
+                  "firstOutcome": "\(first.decision.outcome)", "oldOutcome": "\(o.decision.outcome)", "newOutcome": "\(n.decision.outcome)",
+                  "oldPass": isPass(o.decision.outcome), "newPass": isPass(n.decision.outcome), "added": added,
+                  "firstText": a.text, "secondText": s.answer.text])
+            if isPass(o.decision.outcome) != isPass(n.decision.outcome) || (!s.expect && !added.isEmpty) {
+                print("\(a.id) then \(s.answer.id) [\(s.kind)] old \(o.decision.outcome) new \(n.decision.outcome) added \(added.count)")
+            }
+        }
+        print("done \(a.id): \(seconds.count) follow-ups, \(pairs) pairs so far")
+    }
+    print("PART followup: first answers asking a follow-up \(firsts) | pairs \(pairs)")
     handle.closeFile()
     exit(0)
 }

@@ -29,7 +29,7 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, "Litmus")
+APP = os.path.join(ROOT, "LitmusApp")
 RELEASE = os.path.join(ROOT, "Curriculum", "release")
 PLAN = os.path.join(RELEASE, "plan.json")
 SET = os.path.join(RELEASE, "release_set.json")
@@ -58,7 +58,7 @@ TERMINAL_NOT_ACCEPTED = {"partial", "almostThere", "notYet", "needsCorrection", 
 # Files whose hashes are frozen: changing any of them after seeing release results invalidates them.
 FROZEN_FILES = ["RuleEngine.swift", "Graders.swift", "GradingCoordinator.swift", "AttemptMachine.swift",
                 "CompiledCurriculum.swift"]
-# Where each frozen file lives under Litmus/ (the hash keys stay the bare file names, so frozen.json is unchanged)
+# Where each frozen file lives under LitmusApp/ (the hash keys stay the bare file names, so frozen.json is unchanged)
 FROZEN_FOLDER = {"RuleEngine.swift": "Grading", "Graders.swift": "Grading", "GradingCoordinator.swift": "Grading",
                  "AttemptMachine.swift": "Grading", "CompiledCurriculum.swift": "Curriculum"}
 

@@ -34,7 +34,7 @@ def main():
     args = ap.parse_args()
     used = used_concepts()
     pool = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "Litmus", "Compiled", "*.compiled.json"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "LitmusApp", "Compiled", "*.compiled.json"))):
         chapter = json.load(open(path))
         for c in chapter["concepts"]:
             if c["conceptId"] in used or len(c["keyPoints"]) < 2:

@@ -322,6 +322,75 @@ Why it does not help: tracing `ker_S` ("6 infant deaths per 1000 compared to 28 
 
 Decision: `focusedRecheck = false` by default; the code stays behind the switch.
 
+## 8k. Scored screening (0/1/2 per key point; tried, off by default)
+
+The screening prompt can ask for a score per key point (0 = absent, 1 = partly, 2 = fully) instead of yes/no. With partial counted as yes (`SCORED=1`, `PHRASING=1`):
+
+| Set | Baseline | Scored | False passes | Wrong-topic passes |
+|---|---|---|---|---|
+| Dev (100) | 78 | 86 | 1 | 1 of 40 |
+| Stress (80) | 74 | 79 | 0 | 0 of 20 |
+
+The hard gate (0 false passes, 0 wrong-topic passes) is broken on the dev set, so `GradingSettings.scoredScreening` stays `false`.
+
+- False pass `par_X`: "The Indian National Congress was founded in 1885 and the BJP in 1980." Two key points got a score of 1 with the same quote, and both counted.
+- Wrong-topic pass `aim_S`: an answer about anti-imperial nationalism outside Europe, asked against the neighbouring concept "Nationalism and the Anti-Colonial Movement in India". The two concepts share the "shared bond in struggle" idea, so this is a near-sibling case rather than an unrelated one.
+- Next idea if revisited: a score of 1 counts only when its quote is not shared with another key point and the key point is not a bare list of facts. Re-run dev, hold-out, stress, adversarial and the 30-answer set before any change.
+
+**Shared-quote guard (`scoredSharedQuoteGuard`, tried 29 Nov).** A partial yes whose quote matches, or contains, another key point's quote becomes uncertain. Same scored settings, guard on:
+
+| Set | Scored, no guard | Scored + guard | False passes | Wrong-topic passes |
+|---|---|---|---|---|
+| Dev (100) | 86 | 83 | 1 | 0 of 40 |
+| Stress (80) | 79 | 78 | 0 | 0 of 20 |
+| Hold-out (40) | not run | 32 | 0 | 0 of 20 |
+
+The guard removed the wrong-topic pass but cost correct answers, and one dev false pass remains, so the gate still fails and `scoredScreening` stays `false`. Model results vary between runs, so differences of one or two answers are not meaningful. Adversarial and 30-answer sets were not run, because the gate had already failed.
+
+## 8l. Pilot: one essential idea per required check, Science 10 chapter 1 (29 Nov)
+
+**Change.** 32 required checks reworded to one essential idea each (lists became "such as"); 8 key points that are examples or side details moved from core to supporting or extra. Cause links, misconception checks, follow-ups, required evidence, grading code and the pass bar are unchanged. Script: `Tools/model_experiments/pilot_sci10_ch1_split.py`. Kept in the app. The chapter is still marked `pending` review.
+
+**Test.** `pilot_sci10_ch1_set.json`, 70 answers on the chapter's 14 concepts (28 should pass, 42 should not: vague or partial, wrong or reversed, keyword list). Locked by checksum before the edit; baseline per-answer results were opened only after it. Written by the developer from the card text, who had seen one concept's old checks and also wrote the edit; not students. "Spoken" answers are typed text graded as speech. Earlier test sets do not use this chapter. Shipped configuration (`PHRASING=1`), Mac model, two runs of each; pass/fail and outcome were identical between runs.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| As labelled | 50/70 | 60/70 |
+| Correct answers passed | 8/28 | 18/28 |
+| Typed correct passed | 7/14 | 10/14 |
+| Spoken-style correct passed | 1/14 | 8/14 |
+| False passes | 0/42 | 0/42 |
+| Wrong-topic passes / green rows | 0/28, 1/118 | 0/28, 1/118 |
+
+11 answers newly pass; 1 passed before and no longer does (`t9_c2_P`). Of the 10 still missed: 6 need clarification, 3 partial, 1 wrongly marked needs correction. Neither version marked any of the 14 wrong answers as needing correction. Afterwards: four test suites passed (grader 112, app-flow 47, maintenance 29, engine), keyword lists 0/30. The full regression gate was not run; its answer sets do not use this chapter. Not run on a physical iPad.
+
+**Revert.** See `ModelBackups/README.md`. Do not tune this chapter against these 70 answers; another change needs a new unseen set.
+
+## 8m. Random-sample and supplied answer pools, keyword leak, feedback fixes (30 Nov)
+
+All answers are written or generated for testing. None are from students. Runs use the shipped configuration (`PHRASING=1`), the on-device model on a Mac, one run each.
+
+**Sets.** `pool_sample.py` draws 40 concepts from 40 random chapters (seed 20261130), plus up to 2 more from every chapter. `pool_build.py` makes: hand-written answers (160, **not yet run**), keyword attacks on the same 40 concepts (120), keyword attacks on the wider sample (122), and the card text as an answer (122, **not yet run**). Two supplied simulated pools: `user_pool_set.json` (31 of 35 runnable; no concept for the four evaporation answers; four topics span two concepts and are graded against one) and `user_pool20_set.json` (20; its 10 wrong-idea answers closely follow the listed misconceptions).
+
+**Before the fixes** (grading code unchanged from section 8k):
+- Keyword attacks: chapter 1 before and after the 8l edit 0/42 and 0/42; random 40 concepts **1/120 passed (Mastered)**; wider sample 0/122.
+- Supplied pool 1: 25/31 as labelled, 2 of 8 correct answers passed, 0 false passes, 0/8 wrong-topic. Supplied pool 2: 16/20, 6 of 10 correct passed, 0 false passes, 0/10 wrong-topic.
+
+**Cause of the false pass** (`geo10_ch2_t2_c4`, key phrases with no punctuation): `NLTagger` tagged "insects" and "beetles" as verbs, so the term-list rule saw a statement; the model then accepted two core points, quoting almost the whole run. Probing a word as "they ___ it" does not help (every word tested came back as a verb). `NLEmbedding` stays off: it placed a reversed statement closer (0.466) than a correct paraphrase (0.805).
+
+**Grading changes.**
+1. `CodeGrader.isStitchedPhrases`: an answer of 6+ words with at least 75% of its words inside the concept's evidence phrases is treated as a term list. Offline over 365 saved should-pass answers the highest share was 0.59; it reached the cutoff on 101 of 135 saved word runs. **The cutoff was chosen on these answers**, and it only catches lists built from the topic's own phrases. It needs new unseen keyword answers.
+2. `complete_sentences` now accepts one full sentence (it required two). It affects feedback, not passing.
+3. A stated misconception is no longer reported as off topic.
+
+**After the fixes.** Random-concept keyword attacks **0/120 passed**; answers shown at least one point as right fell from 14 to 6. Supplied pools: no pass/fail change (2/8 and 6/10 correct passed, 0 false passes); `civ5_06` now gets a correction instead of "off topic" (8 of 10 wrong ideas corrected in pool 2). The wider keyword set, the chapter 1 sets and the full regression gate were not re-run. Suites: grader 118, app-flow 52, maintenance 29, engine pass.
+
+**Review and summary screens.** Passed / Not passed yet stated first; a stated wrong idea is "What was wrong"; every point is written out, with later ones behind Show more (no "and 3 more", no cut-off quotes); the review is laid out like the summary; cause links and writing checks are not listed as ideas; the summary list is "Key Ideas" with no per-row quotes. Checked in the iPad simulator (landscape) with three answers on one topic only. Not checked: large text, VoiceOver, portrait, iPhone, a physical iPad.
+
+**Still weak.** Few correct answers pass on unchanged chapters; point wording is long textbook language; 6 keyword answers still get a point shown as right.
+
+**Undo the grading changes only** (keeps the 8l chapter edit): `ModelBackups/restore_model.sh --restore 2026-11-30-before-pilot2`. Screen files as they were are in `ModelBackups/2026-11-30-before-feedback-ui/`.
+
 ## 9. Known issues
 - The model's results vary between runs; a larger real-student set is needed before claiming accuracy.
 - The session summary lists the engine's right / missing / vague ideas. This was seen only with a debug shortcut that has no graded
@@ -333,3 +402,48 @@ Decision: `focusedRecheck = false` by default; the code stays behind the switch.
 2. A better comparison text than the criterion for a sentence embedding (the key-point textbook sentence? a short answer key per check?).
 3. Whether to move from yes/no per check to a short rubric score per key point (0, 1, 2) with quotes, still decided by code.
 4. Test design: how many real student answers per concept are needed to measure false-pass and missed-pass rates.
+
+## 8n. Typed answers through the app on the iPad simulator (2026-11-30)
+
+Six topics, answers typed in the app (iPad Air 11-inch simulator). A small hand-run sample, not an accuracy figure, and not real student work.
+
+| Topic | Result | What was seen |
+|---|---|---|
+| Science 1: What a chemical reaction is | Not passed, also after the follow-up | Four signs were named in the first answer and again in the follow-up; the required "signs" check was not credited |
+| Science 1: Combination reactions | Passed | The quick lime example was not credited as "an example" (the check names only coal and water) |
+| Civics 1: Prudential reasons | Passed, 5 of 5 | |
+| Economics 1: Public facilities | Passed, 4 of 4 | `chk_eco1_pds` shown as covered; the answer never mentions the Public Distribution System |
+| Geography 1: Alluvial soils | Not passed, then passed (5 of 5) after "Try again" with a full answer | `chk_geo1_alluvial_dense` shown as covered; dense population was never mentioned |
+| History 3: Bretton Woods | Not passed (the answer did leave out required facts) | `chk_hist3_bw_aim` shown as covered; the answer never states that aim |
+
+**Open model problem:** in three topics a check was marked yes for a fact the answer did not state. Two were optional checks; one (`chk_hist3_bw_aim`) is required, so this can affect pass or fail. Not fixed. It needs a measured set of "unsaid neighbour fact" cases before any change.
+
+**Fixed (wording and order only, no change to pass or fail):** optional ideas are no longer listed as missing while a required idea is open; the question under "What to improve" is about the idea listed as missing; "The question below" now names the section; "Defines" and "Distinguishes" points read as whole phrases. Backups: `ModelBackups/2026-11-30-before-review-wording/`. Grader, app flow, maintenance and engine tests pass.
+
+## 8o. Ticks for unstated facts; keyword-guard change; flashcards (2026-11-30)
+
+**Leave-one-fact-out sets** (`unsaid_build.py`; 24 tuning + 24 unseen answers in the checks' own wording, so they say nothing about paraphrase recall). Left-out fact ticked: 2/24 tuning, 1/24 unseen, none of them required. Stated facts ticked: 74/78 and 67/75. The four wrong ticks found by typing everyday wording into the app (8n) are a worse rate, on a very small sample.
+
+**Cause, from the three real failures:** the model approved each itself and confirmed its own proof (the whole answer; a sentence used for another check; a lenient recheck). No code lift was involved.
+
+**Plain-short-sentence exemption in `isKeywordStuffing`:** grader frozen before and after, run on the same answers (unsaid sets, pilot, both user pools, the 8 texts the guard now treats differently, 4 real answers). No pass or fail changed. Every changed tick was the `complete_sentences` writing check, on texts that are sentences. On 125 padded keyword answers squeezed into one sentence, old and new rules flagged the same 4: this guard was already weak there. Kept.
+
+**New guard `unbackedChecks`** (model yes becomes uncertain): (1) the check has figures and the answer has none; (2) optional checks in all-required key points only: none of the check's own words are in the answer. Replayed on saved results: tuning 2 of 6 wrong ticks caught, 0 of 176 other yeses removed; unseen 0 of 1 caught, 0 of 67 removed. A words rule on all checks was rejected: it removed 5 correct everyday-wording yeses. **This is a small, narrow step, not a fix**: the Public Distribution System, Bretton Woods aim and IMF ticks are not caught. In the app, the Alluvial Soils "densely populated" tick is gone. The replay applies the rule to final results; the full sets were not graded again with it.
+
+**Flashcards:** the old model-written cards had invented figure citations (27 lines on 23 topics) and changed meanings. Now one sentence is summarised at a time and checked against it alone (`CardCheck`). Regenerated all 961 topics: 893 summarised, 68 textbook fallback; about 922 show two or more lines after the check. Open: 734 of 3,234 lines are over 20 words (203 over 30); some lose their subject ("In cutting, ..."); the check cannot prove meaning, and passages were not re-verified against the books. A teacher should review the cards.
+
+Backups: `ModelBackups/2026-11-30-before-unsaid-fix`, `-before-textbook-cards`, `-before-unbacked-guard`.
+
+## 8p. Why natural answers failed; bracketed-reply fix; second vote rejected (2026-11-30)
+
+**PARAKH and NLEmbedding (replayed on 157 saved results, no model calls; the replay reproduced every recorded pass/fail).** PARAKH is not in the model's instructions; only `rubricEvidence` acts. It lifted 3 checks, all on facts the answer stated, and without it 1 correct answer stops passing: kept. NLEmbedding lift: no ticks at limits 0.35 to 0.65, 1 at 0.75, no answer rescued: stays off.
+
+**Cause found:** the model often said yes with a correct quote and the confirmation then cancelled it. One reason was a parser bug: a reply `{"id": [true]}` was not read. Fixed (`parseStates`, test U6a; two values in the brackets are still ignored). Another is the model answering no to words it had just accepted. Some topics also require very specific facts; that is lesson data and was not changed.
+
+**Frozen grader, same answers, before and after** ("fixed" = bracket fix plus `unbackedChecks`): hand-written sets, correct answers passing 28 to 31 of 50, must-fail answers passing 0 of 83 both times. Leave-one-out tuning half: one more incomplete answer passes (its required fact was already ticked before). Unseen half: passes 6 and 6, left-out ticked 1 and 1, stated ticked 67 to 68 of 75. Keyword-only, 120 hand set: 0 pass; answers with any green tick 8, against 6 on the last run (H12_F and H34_F, both "uncertain" before: most likely the cost of now reading the bracketed yes).
+
+**Second confirmation vote: rejected.** Correct passes rose to 36 of 50, but left-out facts ticked rose from 1 to 5 and 3 answers passed on required facts they never stated. Word-sharing gates from 0.2 to 0.5 did not separate them. Code removed.
+
+**Long card lines:** of 388 over 25 words, 21 shorter versions passed the automatic check; on reading, 14 changed the meaning. 7 applied.
+
+Not measured: real students' answers, a physical iPad.

@@ -12,7 +12,7 @@ Commands
   detect-sources   work out which PDF text and page offset each chapter's quotes come from and
                    write Curriculum/pdf_sources.json.
 
-Source chapters live in Litmus/ (the app loads them from there). Run from anywhere:
+Source chapters live in LitmusApp/ (the app loads them from there). Run from anywhere:
   python3 -I Tools/compile_curriculum.py [compile|migrate|detect-sources] [--release] [--mirror]
 """
 import argparse
@@ -30,7 +30,7 @@ COMPILER_VERSION = "1.0.0"
 SCHEMA_REVISION = 1  # v4.1
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_DIR = os.path.join(ROOT, "Litmus")
+APP_DIR = os.path.join(ROOT, "LitmusApp")
 SOURCE_DIR = os.path.join(APP_DIR, "Resources", "Chapters")
 # An optional copy of the authored chapter JSON kept outside the repository. Set NCERT_MIRROR_DIR to its path;
 # without it, the script looks for a "JSON NCERT" folder next to the repository folder.

@@ -38,7 +38,7 @@ The first launch plays the Litmus launch animation. To skip it while developing,
 
 | Folder | What it holds |
 |---|---|
-| `Litmus/` | The app, grouped into `App`, `Home`, `Timer`, `Explain`, `Flashcards`, `Settings`, `Grading`, `Curriculum` and `DesignSystem`, plus the bundled curriculum (see the code map in the developer guide) |
+| `LitmusApp/` | The app, grouped into `App`, `Home`, `Timer`, `Explain`, `Flashcards`, `Settings`, `Grading`, `Curriculum` and `DesignSystem`, plus the bundled curriculum (see the code map in the developer guide) |
 | `LitmusWidgets/` | The widget extension that draws the timer's Live Activity |
 | `Shared/` | Code compiled into both targets (the Live Activity's attributes) |
 | `Curriculum/` | Source material and checks for the curriculum: follow-up questions, extracted textbook text and the review report |
@@ -70,7 +70,7 @@ Tools/run_app_flow_tests.sh      # a student's whole attempt, end to end
 
 ## Content and credits
 
-The curriculum text and diagrams are based on NCERT textbooks. NCERT materials are the property of the National Council of Educational Research and Training. Check that your use of them, and of the character artwork and videos in `Litmus/` and `Litmus/Assets.xcassets`, is permitted before you publish or distribute this project.
+The curriculum text and diagrams are based on NCERT textbooks. NCERT materials are the property of the National Council of Educational Research and Training. Check that your use of them, and of the character artwork and videos in `LitmusApp/` and `LitmusApp/Assets.xcassets`, is permitted before you publish or distribute this project.
 
 ## See also
 

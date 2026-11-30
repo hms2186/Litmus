@@ -1,6 +1,6 @@
 # Curriculum
 
-This folder holds the build step that turns the hand-written chapters (`Litmus/ncert_*.json`) into checked, compiled chapters for the grading engine. It is Milestone 1 of architecture version 4.0.
+This folder holds the build step that turns the hand-written chapters (`LitmusApp/ncert_*.json`) into checked, compiled chapters for the grading engine. It is Milestone 1 of architecture version 4.0.
 
 ## Folder contents
 
@@ -10,7 +10,7 @@ This folder holds the build step that turns the hand-written chapters (`Litmus/n
 | `followups/*.tsv` | **Where follow-up questions are written.** Each line is `keyPointId<TAB>question`. Wrap a word in `[[ ]]` when the question has to name it, such as a case-study name, a date, or the term being asked about |
 | `pdf_text/` | Text extracted from the NCERT PDFs (Reprint 2026-27), used to check every quote |
 | `pdf_sources.json` | Which PDF and page offset each chapter uses |
-| `../Litmus/Compiled/` | The output: one `*.compiled.json` per chapter. It's inside the app folder, so it ships in the app bundle, and the app loads it from there |
+| `../LitmusApp/Compiled/` | The output: one `*.compiled.json` per chapter. It's inside the app folder, so it ships in the app bundle, and the app loads it from there |
 | `review_report.html` | Everything that needs a person to check it |
 
 ## Day-to-day use
@@ -31,7 +31,7 @@ python3 -I Tools/compile_curriculum.py
 Tools/run_engine_tests.sh
 ```
 
-This compiles the app's own `RuleEngine.swift` and `CompiledCurriculum.swift` with [Tools/EngineTests/main.swift](../Tools/EngineTests/main.swift), then runs the tests against `Litmus/Compiled/`. Run it after compiling the curriculum and after any engine change. It takes about a minute.
+This compiles the app's own `RuleEngine.swift` and `CompiledCurriculum.swift` with [Tools/EngineTests/main.swift](../Tools/EngineTests/main.swift), then runs the tests against `LitmusApp/Compiled/`. Run it after compiling the curriculum and after any engine change. It takes about a minute.
 
 It checks:
 - golden scenarios;
@@ -92,7 +92,7 @@ Tools/run_drift_baseline.sh
 ```
 
 - `run_maintenance_tests.sh` checks the re-grade, the cleanup, review cards and the drift check.
-- `run_drift_baseline.sh` re-measures the drift baseline with the real model. Run it after changing `Litmus/drift_set.json`, the prompts or the compiled chapters.
+- `run_drift_baseline.sh` re-measures the drift baseline with the real model. Run it after changing `LitmusApp/drift_set.json`, the prompts or the compiled chapters.
 
 **Re-grade of Likely mastered answers.** This runs when the app becomes active, and as a background processing task while the iPad is charging.
 - Only checks that are uncertain or came from the keyword fallback go back to the model.

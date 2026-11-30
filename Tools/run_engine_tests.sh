@@ -6,8 +6,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="${TMPDIR:-/tmp}/litmus-engine-tests"
 mkdir -p "$BUILD"
 xcrun swiftc -O -swift-version 5 -default-isolation MainActor -module-name EngineTests \
-  "$ROOT/Litmus/Curriculum/CompiledCurriculum.swift" \
-  "$ROOT/Litmus/Grading/RuleEngine.swift" \
+  "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" \
+  "$ROOT/LitmusApp/Grading/RuleEngine.swift" \
   "$ROOT/Tools/EngineTests/main.swift" \
   -o "$BUILD/engine-tests"
-"$BUILD/engine-tests" "$ROOT/Litmus/Compiled"
+"$BUILD/engine-tests" "$ROOT/LitmusApp/Compiled"

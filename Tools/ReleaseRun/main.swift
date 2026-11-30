@@ -36,7 +36,7 @@ struct ReleaseAnswer: Decodable {
 struct ReleaseSet: Decodable { let answers: [ReleaseAnswer] }
 
 let releaseSet = try JSONDecoder().decode(ReleaseSet.self, from: Data(contentsOf: setURL))
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "Litmus/Compiled"), includingPropertiesForKeys: nil)
+let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 

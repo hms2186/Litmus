@@ -1,0 +1,181 @@
+//
+//  DebriefComposer.swift
+//  Feynman Tutor Engine - Layer 5 (Presentation)
+//
+//  The three lines of the review screen (what was missing, vague and right), made from the Rule Engine's report, the
+//  compiled concept (its stored criteria, hint and misconception fixes) and the student's own words. Nothing here is
+//  invented: every idea named comes from the compiled file, every quote is a sentence the student actually said, and an
+//  empty list is never covered by a generic line that could be true of any topic.
+//
+
+import Foundation
+import NaturalLanguage
+
+nonisolated struct DebriefRows: Equatable, Sendable {
+    var missing: String
+    var vague: String
+    var right: String
+}
+
+nonisolated enum DebriefComposer {
+
+    static func rows(report: EvaluationReport, outcome: EvaluationOutcome?, concept: CompiledConcept?, answers: [String]) -> DebriefRows {
+        let report = withoutRepeats(report, concept: concept)
+        let passing: Bool
+        switch outcome {
+        case .mastered?, .likelyMastered?: passing = true
+        default: passing = false
+        }
+        let gaps = neededGaps(report.missing + report.conflicts, concept: concept)
+        return DebriefRows(
+            missing: missingLine(report, gaps: gaps, passing: passing, concept: concept, answers: answers),
+            vague: vagueLine(report, firstGap: gaps.first, passing: passing, concept: concept),
+            right: rightLine(report, concept: concept, answers: answers)
+        )
+    }
+
+    /// A cause link joins two ideas that are already listed one by one, so in a list it reads as the same point again.
+    /// It is never listed as right, and it is advised only when no idea of its own is still open.
+    private static func withoutRepeats(_ report: EvaluationReport, concept: CompiledConcept?) -> EvaluationReport {
+        let links = Set(concept?.causeLinks.map(\.criterion) ?? [])
+        var trimmed = report
+        trimmed.right = report.right.filter { !links.contains($0) }
+        if !(report.missing + report.corrections + report.conflicts).isEmpty {
+            trimmed.vague = report.vague.filter { !links.contains($0) }
+        }
+        return trimmed
+    }
+
+    /// While a required idea is open and the required ideas alone are enough to pass, ideas that are not required
+    /// are left out: listed as "missing", they read as if the learner needed them to pass.
+    private static func neededGaps(_ gaps: [String], concept: CompiledConcept?) -> [String] {
+        guard let concept else { return gaps }
+        let core = concept.keyPoints.filter { $0.role == .core }
+        let coreWeight = core.filter(\.scored).reduce(0) { $0 + $1.weight }
+        let scoredWeight = concept.keyPoints.filter(\.scored).reduce(0) { $0 + $1.weight }
+        guard RuleEngine.masteryDenominator * coreWeight >= RuleEngine.masteryNumerator * scoredWeight else { return gaps }
+        let required = Set(core.flatMap(\.checks).map(\.criterion))
+        let needed = gaps.filter(required.contains)
+        return needed.isEmpty ? gaps : needed
+    }
+
+    // The learners are in classes 6 to 10, so every point is written out, one to a line: nothing is hidden behind
+    // "and 3 more", and no sentence is cut off with "…". The review card scrolls when the list is long.
+
+    /// One point is written after the label; several are listed under a short lead-in.
+    private static func list(_ lead: String, _ points: [String]) -> String {
+        lead + points.map { "\n• " + $0 }.joined()
+    }
+
+    // MARK: Right
+
+    private static func rightLine(_ report: EvaluationReport, concept: CompiledConcept?, answers: [String]) -> String {
+        guard !report.right.isEmpty else {
+            // Nothing was clearly stated: say so, and show where the student began so the line is about this answer
+            let none = "You haven’t explained a key idea clearly yet."
+            if let gist = answers.last.flatMap(firstSentence) {
+                return "\(none) You began with “\(whole(gist))”."
+            }
+            return none
+        }
+        // Every idea is shown the same way. A quote under only some of them looked like a fault
+        return list("", report.right.map { stop(FeedbackPhrasing.idea($0)) })
+    }
+
+    // MARK: Missing
+
+    private static func missingLine(_ report: EvaluationReport, gaps: [String], passing: Bool, concept: CompiledConcept?, answers: [String]) -> String {
+        if !report.corrections.isEmpty {
+            // The student stated a wrong idea: show their own sentence, then the stored correction
+            let fixes = report.corrections.map { fix -> String in
+                let wrong = concept?.misconceptions.first { $0.fix == fix }?.wrong
+                if let wrong, let said = quote(matching: [wrong], in: answers) {
+                    return "You said “\(said)”. Remember: \(fix)"
+                }
+                return "Remember: \(fix)"
+            }
+            return fixes.count == 1 ? fixes[0] : list("", fixes)
+        }
+        if gaps.count == 1 { return FeedbackPhrasing.missing(gaps[0]) }
+        if !gaps.isEmpty { return list("Try to explain these ideas:", gaps.map { stop(FeedbackPhrasing.idea($0)) }) }
+        if passing { return "Nothing missing: you covered every key idea for this topic." }
+        return "One idea still needs a clearer answer. Start with the question under “What to improve”."
+    }
+
+    // MARK: Vague
+
+    private static func vagueLine(_ report: EvaluationReport, firstGap: String?, passing: Bool, concept: CompiledConcept?) -> String {
+        if let question = report.followUp { return "Think about this: \(question)" }
+        if report.vague.count == 1 { return improvement(report.vague[0]) }
+        if !report.vague.isEmpty { return list("", report.vague.map(improvement)) }
+        if passing { return "Nothing vague: your explanation was clear." }
+        // Not finished and nothing vague to point at: ask about the first idea listed as missing. The topic's own hint
+        // can be about a different idea, so it is only used when no idea is listed
+        if let question = gapQuestion(firstGap, concept: concept) { return "Think about this: \(question)" }
+        if let hint = concept?.hint, !hint.isEmpty { return "Think about this: \(hint)" }
+        return "Say it in your own words, step by step."
+    }
+
+    private static func gapQuestion(_ gap: String?, concept: CompiledConcept?) -> String? {
+        guard let gap, let question = concept?.keyPoints.flatMap(\.checks).first(where: { $0.criterion == gap })?.followUp,
+              !question.isEmpty else { return nil }
+        return question
+    }
+
+    /// The question the review shows under "What to improve", if it shows one, so a paid hint does not repeat it
+    static func shownQuestion(report: EvaluationReport, outcome: EvaluationOutcome?, concept: CompiledConcept?) -> String? {
+        if let question = report.followUp { return question }
+        let report = withoutRepeats(report, concept: concept)
+        guard report.vague.isEmpty, outcome != .mastered, outcome != .likelyMastered else { return nil }
+        return gapQuestion(neededGaps(report.missing + report.conflicts, concept: concept).first, concept: concept)
+    }
+
+    private static func stop(_ text: String) -> String {
+        text.hasSuffix(".") || text.hasSuffix("?") || text.hasSuffix("!") ? text : text + "."
+    }
+
+    private static func whole(_ text: String) -> String {
+        text.trimmingCharacters(in: CharacterSet(charactersIn: " .\n"))
+    }
+
+    /// A link not made reads "Show the link: connect ...", anything else "Try to ..." as in the missing line.
+    private static func improvement(_ criterion: String) -> String {
+        // The two checks on how an answer is written are worded as descriptions; here they are advice
+        if criterion.hasPrefix("The answer is written in complete sentences") { return "Write in full sentences, not as a list of words." }
+        if criterion.hasPrefix("The answer correctly uses at least one term") { return "Use at least one important word from this chapter." }
+        let text = FeedbackPhrasing.missing(criterion)
+        guard text.hasPrefix("Try to connect ") else { return text }
+        return "Show the link: connect " + text.dropFirst("Try to connect ".count)
+    }
+
+    // MARK: The student's own words
+
+    /// The sentence of the student's answers that shares the most content words with `texts` (at least two), so a
+    /// quote is only shown when it really is about that idea. Later answers win a tie. Nil when nothing matches.
+    static func quote(matching texts: [String], in answers: [String]) -> String? {
+        let wanted = Set(texts.flatMap(significant))
+        guard !wanted.isEmpty else { return nil }
+        var best: (score: Int, sentence: String)?
+        for answer in answers {
+            for sentence in sentences(of: answer) {
+                let shared = Set(significant(sentence)).intersection(wanted).count
+                if shared >= 2, shared >= (best?.score ?? 0) { best = (shared, sentence) }
+            }
+        }
+        return best.map { whole($0.sentence) }
+    }
+
+    private static func significant(_ text: String) -> [String] {
+        LexicalGrader.tokenize(text).filter { $0.count >= 4 }
+    }
+
+    private static func sentences(of text: String) -> [String] {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = text
+        return tokenizer.tokens(for: text.startIndex..<text.endIndex)
+            .map { String(text[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+
+    private static func firstSentence(_ text: String) -> String? { sentences(of: text).first }
+}
