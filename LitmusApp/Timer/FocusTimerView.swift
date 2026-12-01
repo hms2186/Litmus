@@ -437,7 +437,7 @@ public struct FocusTimerView: View {
                         VStack {
                             HStack {
                                 Spacer()
-                                Text("lap 1/1 · \(Int(displayProgress * 100))% complete")
+                                Text("Lap 1/1 · \(Int(displayProgress * 100))% complete")
                                     .scaledFont(size: 13, weight: .bold)
                                     .foregroundStyle(Color(white: 0.55))
                                     .padding(.horizontal, 10)
@@ -540,7 +540,7 @@ public struct FocusTimerView: View {
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("cockpit")) } action: { badgeFrame = $0 }
                 Text("\(max(0, progressManager.coins - coinsInFlight))")
                     .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                    .foregroundStyle(AppTheme.focusGold)
                     .contentTransition(.numericText())
             }
             .phaseAnimator([1.0, 1.14, 1.0], trigger: coinLanded) { view, scale in view.scaleEffect(scale) } animation: { _ in .snappy(duration: 0.18) }
@@ -599,11 +599,11 @@ public struct FocusTimerView: View {
             .animation(isFocusTimerRunning && sprintProgress == nil ? .linear(duration: 1.0) : .none, value: displayProgress)
 
             // 4. Start / finish line: the third coin is earned here, at the end of the timer
-            checkpointMarker(title: "finish", isPassed: displayCheckpoints >= 3, at: startPoint, yOffset: 44, symbol: "flag.checkered", scale: unit)
+            checkpointMarker(title: "Finish", isPassed: displayCheckpoints >= 3, at: startPoint, yOffset: 44, symbol: "flag.checkered", scale: unit)
 
             // 5. Checkpoints at the end of sector 1 and sector 2: a coin each
-            checkpointMarker(title: "checkpoint 1", isPassed: displayCheckpoints >= 1, at: firstEval.point, yOffset: 42, scale: unit)
-            checkpointMarker(title: "checkpoint 2", isPassed: displayCheckpoints >= 2, at: secondEval.point, yOffset: 42, scale: unit)
+            checkpointMarker(title: "Checkpoint 1", isPassed: displayCheckpoints >= 1, at: firstEval.point, yOffset: 42, scale: unit)
+            checkpointMarker(title: "Checkpoint 2", isPassed: displayCheckpoints >= 2, at: secondEval.point, yOffset: 42, scale: unit)
 
             // 6. The F1 car on the track
             carSprite
@@ -633,7 +633,7 @@ public struct FocusTimerView: View {
         .overlay(alignment: .bottom) {
             Text("+1")
                 .scaledFont(size: 46, weight: .bold)
-                .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                .foregroundStyle(AppTheme.focusGold)
                 .fixedSize()
                 .offset(y: 66)
                 .opacity(coinStage == 2 ? 1 : 0)

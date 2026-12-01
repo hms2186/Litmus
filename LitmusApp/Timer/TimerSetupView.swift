@@ -52,7 +52,7 @@ public struct TimerSetupView: View {
             color: Color(red: 255/255, green: 24/255, blue: 36/255),
             minutes: 15,
             title: "15 min",
-            subtitle: "SOFT · QUICK STINT",
+            subtitle: "Soft · Quick stint",
             assetName: "tyre_soft"
         ),
         PresetStrategy(
@@ -62,7 +62,7 @@ public struct TimerSetupView: View {
             color: Color(red: 255/255, green: 210/255, blue: 0/255),
             minutes: 25,
             title: "25 min",
-            subtitle: "MEDIUM · STANDARD FOCUS",
+            subtitle: "Medium · Standard focus",
             assetName: "tyre_medium"
         ),
         PresetStrategy(
@@ -72,7 +72,7 @@ public struct TimerSetupView: View {
             color: Color.white,
             minutes: 45,
             title: "45 min",
-            subtitle: "HARD · DEEP STUDY SESSION",
+            subtitle: "Hard · Deep study session",
             assetName: "tyre_hard"
         ),
         PresetStrategy(
@@ -82,7 +82,7 @@ public struct TimerSetupView: View {
             color: Color(red: 57/255, green: 181/255, blue: 74/255),
             minutes: 60,
             title: "60 min",
-            subtitle: "INTERMEDIATE · FULL CHAPTER",
+            subtitle: "Intermediate · Full chapter",
             assetName: "tyre_inter"
         )
     ]
@@ -174,7 +174,7 @@ public struct TimerSetupView: View {
                 // Header: Choose Your Timer
                 if isCompact {
                     (Text("Choose Your ").foregroundStyle(Color.white)
-                     + Text("Timer").foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255)))
+                     + Text("Timer").foregroundStyle(AppTheme.focusGold))
                         .scaledFont(size: 32, weight: .bold)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
@@ -185,7 +185,7 @@ public struct TimerSetupView: View {
                     
                     Text("Timer")
                         .scaledFont(size: 48, weight: .bold)
-                        .foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255))
+                        .foregroundStyle(AppTheme.focusGold)
                     
                     Spacer()
                 }
@@ -197,13 +197,13 @@ public struct TimerSetupView: View {
                     HStack(spacing: 12) {
                         HStack(spacing: 10) {
                             Image(systemName: "book.fill")
-                                .foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255))
+                                .foregroundStyle(AppTheme.focusGold)
                             Text("Studying")
                                 .foregroundStyle(Color(white: 0.75))
                             // One line, like the "No topic chosen" pill, so the page does not move when a topic is chosen. A long
                             // topic shrinks a little first and is cut at the end only when it still does not fit.
                             Text(topicTitle)
-                                .foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255))
+                                .foregroundStyle(AppTheme.focusGold)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
                                 .truncationMode(.tail)
@@ -211,8 +211,8 @@ public struct TimerSetupView: View {
                         .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(Color(red: 255/255, green: 186/255, blue: 73/255).opacity(0.14), in: Capsule())
-                        .overlay(Capsule().stroke(Color(red: 255/255, green: 186/255, blue: 73/255).opacity(0.5), lineWidth: 1))
+                        .background(AppTheme.focusGold.opacity(0.14), in: Capsule())
+                        .overlay(Capsule().stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Studying \(topicTitle)")
 
@@ -241,7 +241,7 @@ public struct TimerSetupView: View {
                             Text("No topic chosen")
                                 .foregroundStyle(Color(white: 0.75))
                             Text("Choose Topic")
-                                .foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255))
+                                .foregroundStyle(AppTheme.focusGold)
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 15, weight: .semibold))
                                 .foregroundStyle(Color(white: 0.6))
@@ -268,6 +268,7 @@ public struct TimerSetupView: View {
                             }
                             customCard.frame(width: 160)
                         }
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.vertical, 14)   // room for the Recommended tag above a card
                         .padding(.horizontal, 2)
                     }
@@ -278,6 +279,7 @@ public struct TimerSetupView: View {
                         }
                         customCard
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if isCustom {
@@ -394,7 +396,7 @@ public struct TimerSetupView: View {
             VStack(spacing: 14) {
                 Image(systemName: "timer")
                     .font(.system(size: 52, weight: .medium))
-                    .foregroundStyle(Color(red: 255/255, green: 186/255, blue: 73/255))
+                    .foregroundStyle(AppTheme.focusGold)
                     .frame(width: 80, height: 80)
                     .scaleEffect(isCustom ? 1.06 : 1.0)
                     .animation(AppMotionSystem.snappy, value: isCustom)
@@ -412,18 +414,19 @@ public struct TimerSetupView: View {
                     }
                     .scaledFont(size: 19, weight: .semibold)
                     .foregroundStyle(Color.white)
-                    Text(isCustom ? customDuration.uppercased() : "SET YOUR OWN TIME")
-                        .scaledFont(size: 11, weight: .medium)
-                        .foregroundStyle(Color(white: 0.65))
+                    Text(isCustom ? customDuration : "Set your own time")
+                        .scaledFont(size: 13, weight: .medium)
+                        .foregroundStyle(Color.white.opacity(0.75))
                         .lineLimit(3)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.bottom, 6)
             }
-            .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .padding(.horizontal, 10)
+            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -481,8 +484,8 @@ public struct TimerSetupView: View {
                         .foregroundStyle(Color.white)
                     
                     Text(preset.subtitle)
-                        .scaledFont(size: 11, weight: .medium)
-                        .foregroundStyle(Color(white: 0.65))
+                        .scaledFont(size: 13, weight: .medium)
+                        .foregroundStyle(Color.white.opacity(0.75))
                         // Wraps to a second line at large text sizes instead of cutting the words off
                         .lineLimit(3)
                         .multilineTextAlignment(.center)
@@ -490,9 +493,10 @@ public struct TimerSetupView: View {
                 }
                 .padding(.bottom, 6)
             }
-            .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .padding(.horizontal, 10)
+            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -515,7 +519,7 @@ public struct TimerSetupView: View {
                     .foregroundStyle(.black.opacity(0.85))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .background(Color(red: 255/255, green: 186/255, blue: 73/255), in: Capsule())
+                    .background(AppTheme.focusGold, in: Capsule())
                     .offset(y: -10)
                     .transition(.scale.combined(with: .opacity))
             }

@@ -8,6 +8,7 @@ import SwiftUI
 import UIKit
 import Combine
 import AVFoundation
+import TipKit
 
 // MARK: - Shared pieces
 
@@ -18,7 +19,7 @@ struct CoinIcon: View {
         ZStack {
             Circle().fill(AngularGradient(colors: [
                 Color(red: 188/255, green: 144/255, blue: 62/255), Color(red: 255/255, green: 224/255, blue: 140/255),
-                Color(red: 255/255, green: 197/255, blue: 89/255), Color(red: 175/255, green: 126/255, blue: 29/255),
+                AppTheme.focusGold, Color(red: 175/255, green: 126/255, blue: 29/255),
                 Color(red: 188/255, green: 144/255, blue: 62/255)], center: .center))
             Circle().fill(Color(red: 176/255, green: 119/255, blue: 13/255)).padding(size * 0.1)
             Text("$").font(.system(size: size * 0.52, weight: .bold, design: .rounded))
@@ -47,7 +48,7 @@ struct CoinBadge: View {
             CoinIcon(size: height == nil ? 28 : 30)
             Text("\(count)")
                 .font(.system(size: height == nil ? 20 : 22, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                .foregroundStyle(AppTheme.focusGold)
                 .contentTransition(.numericText())
                 .animation(.smooth, value: count)
         }
@@ -331,7 +332,7 @@ private struct DeckCardFace: View, Equatable {
                     .minimumScaleFactor(0.7)
                     // Clear of the two round buttons in the corner: beside them on iPad, under them on a phone
                     .padding(.leading, sizeClass == .compact ? 8 : (showsEnlarge ? 44 : 62))
-                    .padding(.trailing, sizeClass == .compact ? 8 : (showsEnlarge ? 112 : 62))
+                    .padding(.trailing, sizeClass == .compact ? 8 : (showsEnlarge ? 132 : 62))
                     .padding(.top, sizeClass == .compact && selected ? 56 : 0)
                     .frame(maxWidth: .infinity)
                 if selected {
@@ -350,7 +351,7 @@ private struct DeckCardFace: View, Equatable {
                         Button(action: onSpeaker) {
                             Image(systemName: reading ? "speaker.wave.2.fill" : "speaker.wave.2")
                                 .font(.system(size: 17, weight: .semibold))
-                                .foregroundStyle(reading ? Color(red: 255/255, green: 197/255, blue: 89/255) : .white)
+                                .foregroundStyle(reading ? AppTheme.focusGold : .white)
                                 .frame(width: 40, height: 40)
                                 .symbolEffect(.variableColor.iterative, isActive: reading && !reduceMotion)
                         }
@@ -410,8 +411,8 @@ private struct DeckCardFace: View, Equatable {
                         Button(action: onBulb) {
                             Image(systemName: bulbOn ? "lightbulb.fill" : "lightbulb")
                                 .font(.system(size: 26))
-                                .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
-                                .shadow(color: Color(red: 255/255, green: 197/255, blue: 89/255).opacity(bulbOn ? 0.95 : 0), radius: 10)
+                                .foregroundStyle(AppTheme.focusGold)
+                                .shadow(color: AppTheme.focusGold.opacity(bulbOn ? 0.95 : 0), radius: 10)
                                 .shadow(color: Color(red: 255/255, green: 160/255, blue: 40/255).opacity(bulbOn ? 0.7 : 0), radius: 22)
                                 .frame(width: 44, height: 44)
                                 .animation(.smooth(duration: 0.35), value: bulbOn)
@@ -544,7 +545,7 @@ struct ReviseView: View {
         .padding(22)
         .frame(width: 680, alignment: .leading)
         .litmusGlass(tint: Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Color(red: 255/255, green: 197/255, blue: 89/255).opacity(0.5), lineWidth: 1.5))
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1.5))
     }
 
     private var doneButton: some View {
@@ -581,9 +582,9 @@ struct FlashcardsView: View {
     var topic: NCERTTopic? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
     private var isRegular: Bool { sizeClass == .regular }
-    /// Five small tiles to a row on iPad; a phone keeps tiles that are big enough to read
+    /// Four tiles to a row on iPad; a phone keeps tiles that are big enough to read
     private var deckColumns: [GridItem] {
-        isRegular ? Array(repeating: GridItem(.flexible(), spacing: 18), count: 5)
+        isRegular ? Array(repeating: GridItem(.flexible(), spacing: 18), count: 4)
                   : [GridItem(.adaptive(minimum: 270, maximum: 420), spacing: 36)]
     }
     private var tileCorner: CGFloat { isRegular ? 22 : 36 }
@@ -785,6 +786,7 @@ struct DeckView: View {
     let coins: Int
     @State private var index = 0
     @State private var screen = CGSize(width: 1210, height: 834)
+    private let keyTermsTip = KeyTermsTip()
     @Environment(\.dismiss) private var dismiss
 
     /// The buttons sit a comfortable way in from the corners, not on them
@@ -796,7 +798,8 @@ struct DeckView: View {
     private var cardSize: CGSize {
         let landscape = screen.width > screen.height
         let width = min(screen.width * (landscape ? 0.66 : 0.8), 900)
-        let height = min(max(screen.height - 270, 480), 760)
+        // What is left once the carousel's own margin (40) and the slider's room (56) are taken, with a little air
+        let height = min(max(screen.height - 128, 440), 880)
         return CGSize(width: width, height: height)
     }
 
@@ -809,6 +812,14 @@ struct DeckView: View {
                 DeckCarousel(cards: chapter.cards, index: $index, size: cardSize)
                 Spacer(minLength: 0)
                 Color.clear.frame(height: 56)   // the reading-speed slider hangs below the card
+            }
+        }
+        // Under the title, so the gold words in the card below stay in view while the tip is read
+        .overlay(alignment: .top) {
+            if !CoachDemo.isRunning {
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .popoverTip(keyTermsTip, arrowEdge: .top)
             }
         }
         // The system's back button returns to the study deck; the tab bar steps aside while a deck is open

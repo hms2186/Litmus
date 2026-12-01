@@ -28,6 +28,7 @@ struct MainTabView: View {
     @AppStorage("learner_grade") private var learnerGrade = "Grade 10"
     @AppStorage("learner_nationality") private var learnerNationality = "India"
     @AppStorage("learner_curriculum") private var learnerCurriculum = "NCERT"
+    @AppStorage("learner_daily_goal_minutes") private var dailyGoalMinutes = 120
     @ObservedObject private var progress = StudyProgressManager.shared
     @State private var studentCountry: StudentCountry = .india
 
@@ -198,13 +199,19 @@ struct MainTabView: View {
             Button("Cancel", role: .cancel) {}
             Button("Reset") { abortLap() }
         } message: {
-            Text("Its progress will be reset.")
+            Text("The timer starts over, and the time so far is not added to your daily goal.")
         }
         .alert("End this session early?", isPresented: $showEndLap) {
             Button("Cancel", role: .cancel) {}
-            Button("End Session") { abortLap() }
+            Button("End Session") {
+                recordStudiedTime()
+                abortLap()
+                WidgetSync.refresh(fallback: sessionTopic)
+            }
         } message: {
-            Text("It will be logged as incomplete.")
+            Text(lapElapsedSeconds >= Self.shortestStudy
+                 ? "The time you studied still counts toward your daily goal."
+                 : "Under a minute is not added to your daily goal.")
         }
         .fullScreenCover(isPresented: $showRevise) {
             ReviseView(cards: FlashcardLibrary.cards(for: sessionTopic), coins: progress.coins) {
@@ -290,6 +297,11 @@ struct MainTabView: View {
             WidgetSync.refresh(fallback: sessionTopic)
         }
         .task(id: customTopicText) { updateSessionTopic() }
+        // A new daily goal changes whether today has its flame
+        .onChange(of: dailyGoalMinutes) { _, _ in
+            StudyProgressManager.shared.dailyGoalChanged()
+            WidgetSync.refresh(fallback: sessionTopic)
+        }
         // Reset App returns here: first-time setup begins again
         .onChange(of: hasCompletedOnboarding) { _, done in
             if !done { withAnimation(.smooth(duration: 0.4)) { showOnboarding = true } }
@@ -765,14 +777,23 @@ struct MainTabView: View {
         }
     }
 
-    /// The session is done (time ran out, or Finish was tapped). Past the half-way point it earns the
-    /// second coin and is written to the week's streak and study minutes; ending earlier earns nothing.
+    /// Shorter than this is a mistaken start, not study
+    private static let shortestStudy = 60
+
+    /// The daily goal measures time studied, so a minute or more counts however the timer ends (paused time is not
+    /// counted). Coins are the reward for staying with it, and still come only from the lap's checkpoints.
+    private func recordStudiedTime() {
+        guard !showTour, lapElapsedSeconds >= Self.shortestStudy else { return }
+        progress.recordSession(studiedSeconds: lapElapsedSeconds, topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject)
+    }
+
+    /// The session is done (time ran out, or Finish was tapped).
     private func finishLap(celebrate: Bool = true) {
         guard isLapActive else { return }
         lapSecondsStudied = lapElapsedSeconds
         awardCheckpointCoinsIfDue()
+        recordStudiedTime()
         if lapReachedHalfway, !showTour {
-            progress.recordSession(studiedSeconds: lapSecondsStudied, topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject)
             progress.leaveSessionOpen(topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject, focusDone: true)
         }
         withAnimation(AppMotionSystem.interactiveSpring) {

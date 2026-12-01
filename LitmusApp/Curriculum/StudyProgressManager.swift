@@ -1,9 +1,10 @@
 //
 //  StudyProgressManager.swift
 //  The single store for what a study session earns and records:
-//  - coins: 10 to start; a focus lap gives 1 at the half-way point and 1 when the session is done,
+//  - coins: 10 to start; a focus lap gives 1 at each of its three checkpoints,
 //    and hints are paid for with coins;
-//  - weekly streaks and study minutes, which reset each week and are written when a session is done.
+//  - study minutes for the week (the daily goal), written when a session is done;
+//  - streaks: a day counts once its daily goal of study time has been filled.
 //
 
 import SwiftUI
@@ -35,6 +36,11 @@ public struct DayRecord: Codable, Hashable {
     public var topics: [String] = []
     /// Topics explained that day; each one is a concept completed, and five make the brightest heatmap square.
     public var explained: [String] = []
+    /// Minutes studied that day, and the daily goal that applied. A past day keeps its goal, so changing the goal
+    /// later neither takes a flame away nor adds one. Nil on records made before these were kept.
+    public var minutes: Double?
+    public var goal: Int?
+    public var goalMet: Bool?
 }
 
 public final class StudyProgressManager: ObservableObject {
@@ -71,16 +77,68 @@ public final class StudyProgressManager: ObservableObject {
     public func concepts(on date: Date) -> Int { dayLog[Self.dayKey(date)]?.explained.count ?? 0 }
     public func isFrozen(_ date: Date) -> Bool { frozenDays.contains(Self.dayKey(date)) }
 
-    /// Something was studied today, so today's streak is safe.
-    public var studiedToday: Bool {
-        Set(activeDates).contains(Calendar.current.startOfDay(for: Date()))
+    // MARK: - The daily goal, day by day
+
+    private static var currentGoal: Int {
+        max(1, UserDefaults.standard.object(forKey: "learner_daily_goal_minutes") as? Int ?? 120)
     }
 
-    /// Consecutive active days ending today (or yesterday), across weeks. A day a freeze covered keeps the streak going without adding to it.
+    /// Filled when the minutes, rounded as they are shown, reach the goal
+    private static func fills(_ minutes: Double, _ goal: Int) -> Bool { minutes > 0 && minutes.rounded() >= Double(goal) }
+
+    /// The minutes studied on a day against its goal. Today follows the goal as it is set now.
+    public func goalProgress(on date: Date) -> (minutes: Double, goal: Int, met: Bool) {
+        let record = dayLog[Self.dayKey(date)]
+        let minutes = record?.minutes ?? 0
+        if Calendar.current.isDateInToday(date) {
+            return (minutes, Self.currentGoal, Self.fills(minutes, Self.currentGoal))
+        }
+        return (minutes, record?.goal ?? Self.currentGoal, record?.goalMet ?? false)
+    }
+
+    public var goalMetToday: Bool { goalProgress(on: Date()).met }
+
+    /// Keeps today's minutes with the goal that applies to them
+    private func logToday(addingMinutes added: Double) {
+        let key = Self.dayKey(Date())
+        var record = dayLog[key] ?? DayRecord()
+        let minutes = (record.minutes ?? 0) + added
+        record.minutes = minutes
+        record.goal = Self.currentGoal
+        record.goalMet = Self.fills(minutes, Self.currentGoal)
+        dayLog[key] = record
+    }
+
+    /// The daily goal was changed: today is judged against the new one. Earlier days stay as they were.
+    public func dailyGoalChanged() {
+        if dayLog[Self.dayKey(Date())]?.minutes != nil { logToday(addingMinutes: 0) }
+        syncFreezeAward()
+        refreshStreakRow()
+    }
+
+    /// This week's minutes were kept before days carried their own: they move into the day log once
+    private func adoptWeekMinutes() {
+        let calendar = Calendar(identifier: .gregorian)
+        guard let start = calendar.dateInterval(of: .weekOfYear, for: Date())?.start else { return }
+        for (index, minutes) in dailyStudyMinutes.enumerated() where minutes > 0 {
+            guard let day = calendar.date(byAdding: .day, value: index, to: start) else { continue }
+            let key = Self.dayKey(day)
+            var record = dayLog[key] ?? DayRecord()
+            guard record.minutes == nil else { continue }
+            record.minutes = minutes
+            record.goal = Self.currentGoal
+            record.goalMet = Self.fills(minutes, Self.currentGoal)
+            dayLog[key] = record
+        }
+    }
+
+    /// A streak day is a day on which the daily goal was filled
+    private func holdsStreak(_ day: Date) -> Bool { goalProgress(on: day).met }
+
+    /// Consecutive streak days ending today (or yesterday), across weeks. A day a freeze covered keeps the streak going without adding to it.
     public var streakDays: Int {
         let calendar = Calendar.current
-        let activeDays = Set(activeDates)
-        func held(_ day: Date) -> Bool { activeDays.contains(day) || frozenDays.contains(Self.dayKey(day)) }
+        func held(_ day: Date) -> Bool { holdsStreak(day) || frozenDays.contains(Self.dayKey(day)) }
         var day = calendar.startOfDay(for: Date())
         if !held(day) {
             guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day), held(yesterday) else { return 0 }
@@ -88,7 +146,7 @@ public final class StudyProgressManager: ObservableObject {
         }
         var count = 0
         while held(day) {
-            if activeDays.contains(day) { count += 1 }
+            if holdsStreak(day) { count += 1 }
             guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
             day = previous
         }
@@ -101,20 +159,13 @@ public final class StudyProgressManager: ObservableObject {
     // One award per checkpoint per lap
     private var awardedKeys: Set<String> = []
     private var currentLapId = UUID().uuidString
-    private var activeDates: [Date]
-    /// What was finished each day this week; the streak tick needs both a focus session and an explanation.
-    private var focusDone = Array(repeating: false, count: 7)
-    private var explainDone = Array(repeating: false, count: 7)
 
     private enum Key {
         static let coins = "f1_coin_balance_v3"
         static let streaks = "f1_weekly_streaks_v3"
         static let minutes = "f1_daily_study_minutes_v3"
         static let weekStart = "f1_progress_week_start_v3"
-        static let activeDates = "f1_active_dates_v3"
         static let sessions = "f1_sessions_v3"
-        static let focusDone = "f1_focus_done_v1"
-        static let explainDone = "f1_explain_done_v1"
         static let dayLog = "f1_day_log_v1"
         static let freezes = "f1_streak_freezes_v1"
         static let frozen = "f1_frozen_days_v1"
@@ -130,7 +181,6 @@ public final class StudyProgressManager: ObservableObject {
     private init() {
         sessions = []
         coins = Self.startingCoins
-        activeDates = []
         weeklyStreaks = Array(repeating: false, count: 7)
         dailyStudyMinutes = Array(repeating: 0, count: 7)
         load()
@@ -140,14 +190,9 @@ public final class StudyProgressManager: ObservableObject {
         let defaults = UserDefaults.standard
         sessions = (defaults.data(forKey: k(Key.sessions)).flatMap { try? JSONDecoder().decode([StudySession].self, from: $0) }) ?? []
         coins = defaults.object(forKey: k(Key.coins)) == nil ? Self.startingCoins : defaults.integer(forKey: k(Key.coins))
-        activeDates = (defaults.array(forKey: k(Key.activeDates)) as? [Double] ?? []).map { Date(timeIntervalSince1970: $0) }
         weeklyStreaks = defaults.array(forKey: k(Key.streaks)) as? [Bool] ?? Array(repeating: false, count: 7)
         dailyStudyMinutes = defaults.array(forKey: k(Key.minutes)) as? [Double] ?? Array(repeating: 0, count: 7)
         if weeklyStreaks.count != 7 { weeklyStreaks = Array(repeating: false, count: 7) }
-        focusDone = defaults.array(forKey: k(Key.focusDone)) as? [Bool] ?? Array(repeating: false, count: 7)
-        explainDone = defaults.array(forKey: k(Key.explainDone)) as? [Bool] ?? Array(repeating: false, count: 7)
-        if focusDone.count != 7 { focusDone = Array(repeating: false, count: 7) }
-        if explainDone.count != 7 { explainDone = Array(repeating: false, count: 7) }
         if dailyStudyMinutes.count != 7 { dailyStudyMinutes = Array(repeating: 0, count: 7) }
         dayLog = defaults.data(forKey: k(Key.dayLog)).flatMap { try? JSONDecoder().decode([String: DayRecord].self, from: $0) } ?? [:]
         if dayLog.isEmpty { for record in sessions { addTopic(record.topic, explained: false, on: record.date) } }
@@ -156,8 +201,18 @@ public final class StudyProgressManager: ObservableObject {
         freezeMilestone = defaults.integer(forKey: k(Key.milestone))
         incompleteSession = defaults.data(forKey: k(Key.incomplete)).flatMap { try? JSONDecoder().decode(IncompleteSession.self, from: $0) }
         resetWeekIfNeeded()
+        adoptWeekMinutes()
         coverMissedDayIfNeeded()
         syncFreezeAward()
+        refreshStreakRow()
+    }
+
+    /// The week's row (Sunday first), read from the day log so it always agrees with the streak count and the calendar.
+    private func refreshStreakRow() {
+        let calendar = Calendar(identifier: .gregorian)
+        guard let start = calendar.dateInterval(of: .weekOfYear, for: Date())?.start else { return }
+        weeklyStreaks = (0..<7).map { calendar.date(byAdding: .day, value: $0, to: start).map(holdsStreak) ?? false }
+        UserDefaults.standard.set(weeklyStreaks, forKey: k(Key.streaks))
     }
 
     // MARK: - The unfinished session
@@ -222,11 +277,10 @@ public final class StudyProgressManager: ObservableObject {
     private func coverMissedDayIfNeeded() {
         guard freezesAvailable > 0 else { return }
         let calendar = Calendar.current
-        let active = Set(activeDates)
         let today = calendar.startOfDay(for: Date())
         guard let yesterday = calendar.date(byAdding: .day, value: -1, to: today),
               let before = calendar.date(byAdding: .day, value: -2, to: today) else { return }
-        func held(_ d: Date) -> Bool { active.contains(d) || frozenDays.contains(Self.dayKey(d)) }
+        func held(_ d: Date) -> Bool { holdsStreak(d) || frozenDays.contains(Self.dayKey(d)) }
         guard !held(today), !held(yesterday), held(before) else { return }
         frozenDays.insert(Self.dayKey(yesterday))
         freezesAvailable -= 1
@@ -241,7 +295,7 @@ public final class StudyProgressManager: ObservableObject {
     }
 
     /// Call when the app comes back to the front: a new week (or a profile change) starts the row empty.
-    public func refreshWeek() { resetWeekIfNeeded(); coverMissedDayIfNeeded(); syncFreezeAward() }
+    public func refreshWeek() { resetWeekIfNeeded(); coverMissedDayIfNeeded(); syncFreezeAward(); refreshStreakRow() }
 
     /// The streak row and study chart show the current week (Sunday first); a new week starts empty.
     private func resetWeekIfNeeded() {
@@ -251,10 +305,6 @@ public final class StudyProgressManager: ObservableObject {
         let saved = defaults.object(forKey: k(Key.weekStart)) as? Date
         if saved != weekStart {
             weeklyStreaks = Array(repeating: false, count: 7)
-            focusDone = Array(repeating: false, count: 7)
-            explainDone = Array(repeating: false, count: 7)
-            defaults.set(focusDone, forKey: k(Key.focusDone))
-            defaults.set(explainDone, forKey: k(Key.explainDone))
             dailyStudyMinutes = Array(repeating: 0, count: 7)
             defaults.set(weekStart, forKey: k(Key.weekStart))
             defaults.set(weeklyStreaks, forKey: k(Key.streaks))
@@ -291,18 +341,13 @@ public final class StudyProgressManager: ObservableObject {
 
     // MARK: - Session done
 
-    /// A focus session is done: it counts toward today's tick and the minutes studied join today's bar.
+    /// A focus session is done: its minutes join today's bar, and filling the daily goal makes today a streak day.
     public func recordSession(studiedSeconds: Int, topic: String = "", chapter: String = "", subject: String = "") {
         resetWeekIfNeeded()
         let calendar = Calendar.current
-        let today = calendar.startOfDay(for: Date())
-        let dayIndex = max(0, min(6, calendar.component(.weekday, from: today) - 1))
-
-        focusDone[dayIndex] = true
-        weeklyStreaks[dayIndex] = focusDone[dayIndex] && explainDone[dayIndex]
-        UserDefaults.standard.set(focusDone, forKey: k(Key.focusDone))
+        let dayIndex = max(0, min(6, calendar.component(.weekday, from: Date()) - 1))
         dailyStudyMinutes[dayIndex] += Double(max(0, studiedSeconds)) / 60.0
-        if !activeDates.contains(today) { activeDates.append(today) }
+        logToday(addingMinutes: Double(max(0, studiedSeconds)) / 60.0)
 
         if !topic.isEmpty {
             sessions.insert(StudySession(topic: topic, chapter: chapter, subject: subject, date: Date(), seconds: studiedSeconds), at: 0)
@@ -311,26 +356,20 @@ public final class StudyProgressManager: ObservableObject {
         }
 
         let defaults = UserDefaults.standard
-        defaults.set(weeklyStreaks, forKey: k(Key.streaks))
         defaults.set(dailyStudyMinutes, forKey: k(Key.minutes))
-        defaults.set(activeDates.map(\.timeIntervalSince1970), forKey: k(Key.activeDates))
         saveSessions()
         syncFreezeAward()
+        refreshStreakRow()
     }
 
-    /// The explanation after a session is done: its time joins today's bar, and with a focus session the same day it earns the streak tick.
+    /// An explanation is done: its time joins today's bar, toward the daily goal.
     /// The topic's session of today (from the focus lap) takes the time too; without a lap it gets a record.
     public func recordExplanation(seconds: Int, topic: String, chapter: String, subject: String) {
         resetWeekIfNeeded()
         let calendar = Calendar.current
-        let today = calendar.startOfDay(for: Date())
-        let dayIndex = max(0, min(6, calendar.component(.weekday, from: today) - 1))
-        // Explaining adds its time to today's bar; the tick needs a focus session the same day too
+        let dayIndex = max(0, min(6, calendar.component(.weekday, from: Date()) - 1))
         dailyStudyMinutes[dayIndex] += Double(max(0, seconds)) / 60.0
-        explainDone[dayIndex] = true
-        weeklyStreaks[dayIndex] = focusDone[dayIndex] && explainDone[dayIndex]
-        UserDefaults.standard.set(explainDone, forKey: k(Key.explainDone))
-        UserDefaults.standard.set(weeklyStreaks, forKey: k(Key.streaks))
+        logToday(addingMinutes: Double(max(0, seconds)) / 60.0)
         if let index = sessions.firstIndex(where: { $0.topic == topic && calendar.isDate($0.date, inSameDayAs: Date()) }) {
             sessions[index].seconds += max(0, seconds)
         } else {
@@ -345,6 +384,7 @@ public final class StudyProgressManager: ObservableObject {
         defaults.set(dailyStudyMinutes, forKey: k(Key.minutes))
         saveSessions()
         syncFreezeAward()
+        refreshStreakRow()
     }
 
     /// The topics studied in the last `days` days, newest first, each once.
@@ -394,13 +434,8 @@ public final class StudyProgressManager: ObservableObject {
     /// Clears the activity history (streaks, study minutes, sessions). Coins stay.
     public func clearStudyData() {
         weeklyStreaks = Array(repeating: false, count: 7)
-        focusDone = Array(repeating: false, count: 7)
-        explainDone = Array(repeating: false, count: 7)
-        UserDefaults.standard.set(focusDone, forKey: k(Key.focusDone))
-        UserDefaults.standard.set(explainDone, forKey: k(Key.explainDone))
         dailyStudyMinutes = Array(repeating: 0, count: 7)
         sessions = []
-        activeDates = []
         dayLog = [:]
         setIncomplete(nil)
         frozenDays = []
@@ -410,7 +445,6 @@ public final class StudyProgressManager: ObservableObject {
         let defaults = UserDefaults.standard
         defaults.set(weeklyStreaks, forKey: k(Key.streaks))
         defaults.set(dailyStudyMinutes, forKey: k(Key.minutes))
-        defaults.set([Double](), forKey: k(Key.activeDates))
         saveSessions()
     }
 }

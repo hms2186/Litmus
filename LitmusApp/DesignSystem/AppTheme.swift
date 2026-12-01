@@ -47,9 +47,43 @@ extension StudentCountry {
     }
 }
 
+/// How study time and goals are written, the same everywhere: "45 min", "2 h", "1 h 30 min"
+enum GoalText {
+    static func duration(_ minutes: Int) -> String {
+        minutes < 60 ? "\(minutes) min" : (minutes % 60 == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(minutes % 60) min")
+    }
+}
+
+/// The daily goal's bar, the same on Home, the day sheet and About You. Both ends of the fill are round at any value:
+/// the fill is never narrower than it is tall, so a few percent shows as a dot instead of a squared-off sliver.
+struct GoalBar: View {
+    let fraction: Double
+    var height: CGFloat = 12
+
+    var body: some View {
+        GeometryReader { bar in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.white.opacity(0.15))
+                if fraction > 0 {
+                    Capsule()
+                        .fill(AppTheme.goalColor(fraction))
+                        .frame(width: max(height, bar.size.width * min(1, fraction)))
+                }
+            }
+        }
+        .frame(height: height)
+        .animation(.smooth, value: fraction)
+    }
+}
+
 public struct AppTheme {
     /// The colour buttons and controls keep (system blue). The tab bar uses `tabAccent`.
     public static let accent = Color(red: 10/255, green: 132/255, blue: 255/255)
+    /// The daily goal: the streak yellow while it is being worked towards, green once it is reached. Never red, which
+    /// reads as a warning.
+    public static func goalColor(_ fraction: Double) -> Color {
+        fraction >= 1 ? Color(red: 61/255, green: 224/255, blue: 90/255) : focusGold
+    }
     /// The tab bar's selected-item colour: the theme's gold, so the chosen tab is told apart from the white ones. Not red,
     /// which is too close to the red backdrop behind the bar (HIG: a tab bar accent must stand out from the content).
     public static let tabAccent = typographyYellow
@@ -77,7 +111,11 @@ public struct AppTheme {
     
     /// Official F1 High-Contrast Typography Colors
     public static let pureWhite = Color.white
-    public static let typographyYellow = Color(red: 255/255, green: 215/255, blue: 0/255) // Official Motorsport Yellow (#FFD700)
+    public static let typographyYellow = focusGold
+    /// The one gold, with one job: focus. Where you are (the tab, today), the key terms to use, and work still in
+    /// progress. Blue is for what can be tapped, green for what is achieved, orange for the streak flame; red belongs
+    /// to the brand backdrop and to destructive actions.
+    public static let focusGold = Color(red: 255/255, green: 193/255, blue: 7/255)
     public static let textSecondary = Color(red: 160/255, green: 160/255, blue: 164/255) // High-contrast readable secondary
 }
 

@@ -114,7 +114,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     private let streakIDs = (0...2).map { "litmus_streak_risk_\($0)" }
 
     /// Called as the app leaves the screen: rewrites the daily reminder with the student's name and last topic, and lines
-    /// up "streak at risk" evening nudges (8 pm) for today, if nothing has been studied yet, and the next two days.
+    /// up "streak at risk" evening nudges (8 pm) for today, if today's goal is not filled yet, and the next two days.
     /// Studying cancels today's (see `clearStreakRisk`). Only with Study Reminders on, and only once permission was given.
     func refreshPersonalReminders(name: String, topic: String?) async {
         guard UserDefaults.standard.bool(forKey: "settings_study_reminders") else { return }
@@ -130,17 +130,17 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         let first = name.trimmingCharacters(in: .whitespaces)
         let calendar = Calendar.current
         for offset in 0...2 {
-            if offset == 0 && progress.studiedToday { continue }
+            if offset == 0 && progress.goalMetToday { continue }
             guard let day = calendar.date(byAdding: .day, value: offset, to: Date()),
                   let fire = calendar.date(bySettingHour: 20, minute: 0, second: 0, of: day), fire > Date() else { continue }
             let content = UNMutableNotificationContent()
             let atStake = streak
             if atStake >= 2 {
                 content.title = first.isEmpty ? "Your \(atStake)-day streak is at risk" : "\(first), your \(atStake)-day streak is at risk"
-                content.body = "A 10-minute session before bed keeps it alive."
+                content.body = "Fill today's daily goal to keep it alive."
             } else {
-                content.title = first.isEmpty ? "No study yet today" : "\(first), no study yet today"
-                content.body = "A short focus session today starts a streak."
+                content.title = first.isEmpty ? "Today's goal isn't filled yet" : "\(first), today's goal isn't filled yet"
+                content.body = "Fill your daily goal today to start a streak."
             }
             content.threadIdentifier = "litmus.streak"
             content.sound = .default

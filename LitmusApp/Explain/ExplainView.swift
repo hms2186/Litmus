@@ -100,7 +100,7 @@ struct ExplainView: View {
     @FocusState private var isFieldFocused: Bool
     
     // Apple Pencil & Speech Audio Replay
-    @State private var pencilCanvasView = PKCanvasView()
+    @StateObject private var sketch = SketchBoard()
     @State private var isPencilCanvasEmpty: Bool = true
     private var speechSynthesizer: AVSpeechSynthesizer { VoiceEngineService.replaySynthesizer }
     @State private var speechTask: Task<Void, Never>?
@@ -243,7 +243,7 @@ struct ExplainView: View {
             hintsPaid = false
             typedText = ""
             sketchText = ""
-            pencilCanvasView.drawing = PKDrawing()
+            sketch.clear()
             hasEvaluated = false
             clarityScore = 50
             transcriptionText = ""
@@ -261,7 +261,7 @@ struct ExplainView: View {
             hintsPaid = false
             typedText = ""
             sketchText = ""
-            pencilCanvasView.drawing = PKDrawing()
+            sketch.clear()
             hasEvaluated = false
             clarityScore = 50
             transcriptionText = ""
@@ -906,7 +906,7 @@ struct ExplainView: View {
         let question = base.hasPrefix("Radio check") || isReprompt ? "Explain \(activeTopicTitle) in your own words." : base
         switch mode {
         case .type: return "Type it out, take your time. \(question)"
-        case .write: return "Sketch or write it with your Pencil. \(question)"
+        case .write: return "Sketch or write it with your Pencil or finger. \(question)"
         case .speak: return base
         }
     }
@@ -1143,7 +1143,7 @@ struct ExplainView: View {
                 // The answer has been handed in: the next time the Write or Type screen opens it is empty
                 typedText = ""
                 sketchText = ""
-                pencilCanvasView.drawing = PKDrawing()
+                sketch.clear()
             }
         }
         .onChange(of: typedText) { _, _ in inputNotice = nil }
@@ -1190,11 +1190,11 @@ struct ExplainView: View {
                 VStack {
                     Spacer()
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Recognised handwriting")
+                        Text("What I can read on your page")
                             .scaledFont(size: 13, weight: .semibold)
                             .foregroundStyle(.white.opacity(0.6))
                         ScrollView(.vertical, showsIndicators: true) {
-                            Text(sketchText.isEmpty ? "Your handwriting appears here as you write" : sketchText)
+                            Text(sketchText.isEmpty ? "Your handwriting and text boxes appear here" : sketchText)
                                 .scaledFont(size: 17)
                                 .foregroundStyle(sketchText.isEmpty ? .white.opacity(0.45) : .white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1275,20 +1275,30 @@ struct ExplainView: View {
                 }
             }
             
-            // Drawing Canvas Layer (Apple Pencil Kit - Pure Blank Canvas in Write Mode)
+            // The sketch page: PaperKit on iPadOS 26 and later, the PencilKit canvas before that
             if inputMode == .pencil {
-                PencilDrawingCanvasView(canvasView: $pencilCanvasView, isPencilMode: true) {
-                    isPencilCanvasEmpty = pencilCanvasView.drawing.bounds.isEmpty
-                    inputNotice = nil
-                    scheduleSketchRecognition()
-                }
-                .allowsHitTesting(true)
-                .padding(10)
+                sketchPage
+                    .padding(10)
             }
         }
     }
 
     
+    @ViewBuilder
+    private var sketchPage: some View {
+        let changed = {
+            isPencilCanvasEmpty = sketch.isEmpty
+            inputNotice = nil
+            scheduleSketchRecognition()
+        }
+        if #available(iOS 26.0, *) {
+            PaperSketchView(sketch: sketch.paper)
+                .onAppear { sketch.onChange = changed }
+        } else {
+            PencilDrawingCanvasView(canvasView: .constant(sketch.pencilCanvas), isPencilMode: true, onDrawingChanged: changed)
+        }
+    }
+
     // MARK: - Left Card: Race Engineer (Used for Passed / Failed States)
     private var raceEngineerCard: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -1514,12 +1524,12 @@ struct ExplainView: View {
                             if CoachDemo.isRunning {
                                 Text("Free")
                                     .scaledFont(size: 18, weight: .bold)
-                                    .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                                    .foregroundStyle(AppTheme.focusGold)
                             } else if !hintsPaid {
                                 miniCoin
                                 Text("\(StudyProgressManager.hintCost)")
                                     .scaledFont(size: 18, weight: .bold)
-                                    .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                                    .foregroundStyle(AppTheme.focusGold)
                             }
                         }
                         .foregroundStyle(.white)
@@ -1543,7 +1553,7 @@ struct ExplainView: View {
                 debriefRow(order: 0, icon: "xmark.square", color: Color(red: 233/255, green: 30/255, blue: 30/255), title: hasWrongIdea ? "What was wrong" : "What was missing",
                            text: rows.missing.isEmpty ? (attemptPassed ? "Nothing missing: you covered the main ideas." : "I could not check this answer against the topic. Try again in your own words.") : rows.missing, preview: 2)
                 Divider().overlay(Color.white.opacity(0.15))
-                debriefRow(order: 1, icon: "exclamationmark.triangle.fill", color: Color(red: 255/255, green: 197/255, blue: 89/255), title: "What to improve",
+                debriefRow(order: 1, icon: "exclamationmark.triangle.fill", color: AppTheme.focusGold, title: "What to improve",
                            text: rows.vague.isEmpty ? (attemptPassed ? "Nothing vague: your explanation was clear." : "Add a little more detail, step by step.") : rows.vague, preview: 1)
                 Divider().overlay(Color.white.opacity(0.15))
                 debriefRow(order: 2, icon: rows.passed.isEmpty || !hasRightIdea ? "minus.square" : "checkmark.square.fill",
@@ -1590,7 +1600,7 @@ struct ExplainView: View {
         }
         return Label(text, systemImage: attemptPassed ? "checkmark.seal.fill" : "arrow.counterclockwise.circle.fill")
             .scaledFont(size: 24, weight: .bold)
-            .foregroundStyle(attemptPassed ? Color(red: 58/255, green: 221/255, blue: 1/255) : Color(red: 255/255, green: 197/255, blue: 89/255))
+            .foregroundStyle(attemptPassed ? Color(red: 58/255, green: 221/255, blue: 1/255) : AppTheme.focusGold)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
@@ -1655,7 +1665,7 @@ struct ExplainView: View {
 
     private var miniCoin: some View {
         ZStack {
-            Circle().fill(Color(red: 255/255, green: 197/255, blue: 89/255)).frame(width: 24, height: 24)
+            Circle().fill(AppTheme.focusGold).frame(width: 24, height: 24)
             Text("$").scaledFont(size: 14, weight: .bold).foregroundStyle(Color(red: 150/255, green: 100/255, blue: 10/255))
         }
     }
@@ -1709,7 +1719,7 @@ struct ExplainView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         timeTile(seconds: explainSeconds, label: "EXPLAIN TIME")
                         timeTile(seconds: studySeconds, label: "FOCUS TIME")
-                        (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255)))
+                        (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
                             .scaledFont(size: 24, weight: .regular)
                             .frame(width: 257)
                     }
@@ -1735,16 +1745,20 @@ struct ExplainView: View {
                             // Full height: this column is squeezed by the row, which used to cut the line off
                             .fixedSize(horizontal: false, vertical: true)
                         VStack(spacing: 2) {
-                            (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255)))
+                            (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
                                 .scaledFont(size: 26, weight: .regular)
-                            Text(coinsEarned >= 2 ? "Half-way +1, finished +1" : coinsEarned == 1 ? "Half-way +1" : "Finish a focus session to earn coins")
+                            Text(coinsEarned > 0 ? "1 coin for each timer checkpoint passed" : "Pass a timer checkpoint to earn coins")
                                 .scaledFont(size: 15)
                                 .foregroundStyle(.white.opacity(0.75))
                         }
                         .frame(width: 330)
-                        // The same size as before (257 x 110), centred under the coins
-                        timeTile(seconds: explainSeconds, label: "EXPLAIN TIME").frame(width: 330)
-                        timeTile(seconds: studySeconds, label: "FOCUS TIME").frame(width: 330)
+                        // Side by side: stacked, they made this column taller than the screen and pushed the buttons
+                        // down against the bottom edge
+                        HStack(spacing: 12) {
+                            timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: 159, height: 96)
+                            timeTile(seconds: studySeconds, label: "FOCUS TIME", width: 159, height: 96)
+                        }
+                        .frame(width: 330)
                         Spacer(minLength: 0)
                     }
                 }
@@ -1786,6 +1800,7 @@ struct ExplainView: View {
                 .buttonBorderShape(.capsule)
                 .tint(AppTheme.accent)
             }
+            // Centred on the screen
             .frame(maxWidth: .infinity)
             .padding(.bottom, 40)
         }
@@ -1797,7 +1812,7 @@ struct ExplainView: View {
         }
     }
 
-    /// "5-day streak" with a flame, from the days studied in a row up to today
+    /// "5-day streak" with a flame, from the days in a row, up to today, on which the daily goal was filled
     @ViewBuilder
     private var summaryStreakBadge: some View {
         let days = StudyProgressManager.shared.streakDays
@@ -1834,8 +1849,10 @@ struct ExplainView: View {
                 .font(.system(size: 32, weight: .regular).monospacedDigit())
                 .foregroundStyle(.white)
             Text(label)
-                .scaledFont(size: 22, weight: .regular)
+                .scaledFont(size: width < 200 ? 15 : 22, weight: .regular)
                 .foregroundStyle(.white.opacity(0.6))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .frame(width: width, height: height)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
@@ -1896,7 +1913,7 @@ struct ExplainView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 14) {
                     Image(systemName: concept.isMastered ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .font(.system(size: 24))
-                        .foregroundStyle(concept.isMastered ? Color(red: 58/255, green: 221/255, blue: 1/255) : Color(red: 255/255, green: 197/255, blue: 89/255))
+                        .foregroundStyle(concept.isMastered ? Color(red: 58/255, green: 221/255, blue: 1/255) : AppTheme.focusGold)
                         .frame(width: 32)
                     // Whole text, never cut off with "…": the list scrolls instead
                     Text(concept.title)
@@ -1908,7 +1925,7 @@ struct ExplainView: View {
                     if !concept.isMastered {
                         Text("Needs review")
                             .scaledFont(size: 18, weight: .medium)
-                            .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
+                            .foregroundStyle(AppTheme.focusGold)
                             .fixedSize()
                     }
                 }
@@ -2028,7 +2045,9 @@ struct ExplainView: View {
         sketchRecognition = Task { @MainActor in
             try? await Task.sleep(for: .seconds(0.8))
             guard !Task.isCancelled else { return }
-            sketchText = await PencilTextExtractor.extractText(from: pencilCanvasView)
+            let words = await sketch.recognisedText()
+            guard !Task.isCancelled else { return }
+            sketchText = words
         }
     }
 
@@ -2065,11 +2084,11 @@ struct ExplainView: View {
         Task { @MainActor in
             let answer: String
             if inputMode == .pencil {
-                let recognised = await PencilTextExtractor.extractText(from: pencilCanvasView)
+                let recognised = await sketch.recognisedText()
                 if !recognised.isEmpty { sketchText = recognised }
                 answer = sketchText
-                if pencilCanvasView.drawing.bounds.isEmpty {
-                    inputNotice = "I can't see an answer yet. Write it with your Pencil, then tap Done."
+                if sketch.isEmpty {
+                    inputNotice = "I can't see an answer yet. Write or draw it on the page, then tap Done."
                     return
                 }
                 if answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -2111,7 +2130,7 @@ struct ExplainView: View {
         case .reprompt(let reason, _):
             switch reason {
             case .empty:
-                return writing ? "I can't see an answer yet. Write it with your Pencil, then tap Done." : "I can't see an answer yet. Type a few sentences, then tap Done."
+                return writing ? "I can't see an answer yet. Write or draw it on the page, then tap Done." : "I can't see an answer yet. Type a few sentences, then tap Done."
             case .tooShort:
                 return "Can you say a bit more? Add a few more sentences, then tap Done."
             case .unintelligible:

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 import SwiftData
 
 @main
@@ -61,6 +62,8 @@ struct LitmusApp: App {
     static let transport: any ModelTransport = makeDefaultModelTransport()
 
     init() {
+        // Tips are loaded once, before any screen that shows one
+        try? Tips.configure()
         AppMaintenance.registerBackgroundTask(container: Self.container, transport: Self.transport)
         // A lap does not survive the app being closed, so a shield left behind by one is lifted at launch
         ScreenTimeManager.shared.reconcileShield(coldLaunch: true)

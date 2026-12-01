@@ -536,7 +536,7 @@ public struct OnboardingView: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .padding(.bottom, 14)
-                Text("How much time do you want to study every day?")
+                Text("How much time do you want to study every day? Fill it to light that day's streak flame.")
                     .scaledFont(size: 19).foregroundStyle(.white.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 18)
@@ -710,7 +710,7 @@ public struct OnboardingView: View {
                     .scaledFont(size: 28, weight: .regular)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 14)
-                Text("How much time do you want to study every day?")
+                Text("How much time do you want to study every day? Fill it to light that day's streak flame.")
                     .scaledFont(size: 17).foregroundStyle(.white.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 18)
@@ -732,7 +732,7 @@ public struct OnboardingView: View {
         }
     }
 
-    private var onboardingYellow: Color { Color(red: 255/255, green: 193/255, blue: 7/255) }
+    private var onboardingYellow: Color { AppTheme.focusGold }
 
     private func ordinal(_ n: Int) -> String { "\(n)th" }
 

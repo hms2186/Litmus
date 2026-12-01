@@ -59,6 +59,11 @@ public enum PencilTextExtractor {
         return page.cgImage
     }
 
+    /// Reads a page that is already dark ink on a light background (the PaperKit sketch renders its own).
+    static func recogniseText(in page: CGImage) async -> String {
+        await Task.detached(priority: .userInitiated) { recognise(page) }.value
+    }
+
     nonisolated private static func recognise(_ image: CGImage) -> String {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate

@@ -1,7 +1,7 @@
 //
 //  ActivityHeatmap.swift
-//  A GitHub-style heatmap of the last six months: one square per day, weeks as columns (Sunday on top), and the
-//  square gets brighter with every concept explained that day; five concepts is the brightest. Also the flame
+//  A GitHub-style heatmap of this year so far, January to the current month: one square per day, weeks as columns
+//  (Sunday on top), a new month appears once it starts, and the square gets brighter with every concept explained that day; five concepts is the brightest. Also the flame
 //  shape used for completed days in Weekly Streaks.
 //
 
@@ -26,21 +26,21 @@ enum HeatPalette {
 
 struct ActivityHeatmap: View {
     @ObservedObject var progress: StudyProgressManager
-    /// The day whose count is shown above the grid. Home owns it, so the caption beside the title follows a tap.
-    @Binding var picked: Date?
+    /// A square was tapped: Home opens the calendar on that day
+    var onOpen: (Date) -> Void
 
     private let calendar = Calendar.current
-    private let months = 6
 
-    /// First column's Sunday back to the week that holds the date four months ago, through this week.
+    /// Every week from January to the end of this month, so a new month appears only once it has started.
+    /// Days outside that stretch in the first and last weeks are left blank
     private var weeks: [[Date?]] {
-        let today = calendar.startOfDay(for: Date())
-        guard let from = calendar.date(byAdding: .month, value: -months, to: today),
-              var cursor = calendar.dateInterval(of: .weekOfYear, for: from)?.start else { return [] }
+        guard let year = calendar.dateInterval(of: .year, for: Date()),
+              let end = calendar.dateInterval(of: .month, for: Date())?.end,
+              var cursor = calendar.dateInterval(of: .weekOfYear, for: year.start)?.start else { return [] }
         var result: [[Date?]] = []
-        while cursor <= today {
+        while cursor < end {
             let week: [Date?] = (0..<7).map { offset in
-                guard let day = calendar.date(byAdding: .day, value: offset, to: cursor), day <= today else { return nil }
+                guard let day = calendar.date(byAdding: .day, value: offset, to: cursor), day >= year.start, day < end else { return nil }
                 return day
             }
             result.append(week)
@@ -60,10 +60,10 @@ struct ActivityHeatmap: View {
             // A little extra room before the first week of each month, so the months read as separate blocks
             let monthGap: CGFloat = 12
             let starts = Set(columns.indices.filter { $0 > 0 && !monthLabel(columns, $0).isEmpty })
-            let byWidth = (geo.size.width - labelWidth - 8 - 14 - gap * CGFloat(count - 1) - monthGap * CGFloat(starts.count)) / CGFloat(count)
             let byHeight = (geo.size.height - monthRow - 8 - gap * 6) / 7
-            // Squares never shrink below a size that reads as a square; when the months don't fit, the grid scrolls
-            let cell = max(8, min(max(byWidth, 13), byHeight, 27))
+            // Squares are sized to fill the card's height, so they are easy to see and to tap. The grid opens on this
+            // week, and the earlier months that don't fit across are a scroll away
+            let cell = max(8, min(byHeight, 36))
             let gridWidth = cell * CGFloat(count) + gap * CGFloat(count - 1) + monthGap * CGFloat(starts.count)
             let room = max(0, geo.size.width - labelWidth - 8)
             HStack(alignment: .top, spacing: 8) {
@@ -78,6 +78,7 @@ struct ActivityHeatmap: View {
                     }
                 }
                 .padding(.top, monthRow + 8)
+                ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
                     VStack(alignment: .leading, spacing: 8) {
                         // Month names over the first week of each month
@@ -100,6 +101,7 @@ struct ActivityHeatmap: View {
                                     }
                                 }
                                 .padding(.leading, starts.contains(column) ? monthGap : 0)
+                                .id(column)
                             }
                         }
                     }
@@ -109,14 +111,16 @@ struct ActivityHeatmap: View {
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-                // Opens on this week
-                .defaultScrollAnchor(gridWidth + 14 > room ? .trailing : .center)
+                // Starts at the newest end from the first layout, even before the scroll below has run
+                .defaultScrollAnchor(.trailing)
+                // Opens on the newest weeks, with this week in view
+                .task(id: geo.size) { proxy.scrollTo(columns.count - 1, anchor: .trailing) }
                 // No wider than the weeks need, so the weekday letters stay beside them on a full-width card
                 .frame(width: min(room, gridWidth + 14), height: monthRow + 8 + cell * 7 + gap * 6)
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         }
-        .animation(.smooth(duration: 0.25), value: picked)
         .accessibilityElement(children: .contain)
     }
 
@@ -133,26 +137,21 @@ struct ActivityHeatmap: View {
         if let day {
             let concepts = progress.concepts(on: day)
             let isToday = calendar.isDateInToday(day)
+            let isFuture = day > Date() && !isToday
             let shape = RoundedRectangle(cornerRadius: max(2.5, size * 0.22), style: .continuous)
             shape
-                .fill(HeatPalette.color(forConcepts: concepts))
+                .fill(isFuture ? Color.white.opacity(0.06) : HeatPalette.color(forConcepts: concepts))
                 .frame(width: size, height: size)
                 .overlay { if isToday { shape.strokeBorder(.white.opacity(0.9), lineWidth: 1.5) } }
-                .overlay { if picked.map({ calendar.isDate($0, inSameDayAs: day) }) == true { shape.strokeBorder(.white, lineWidth: 2) } }
                 .contentShape(Rectangle())
-                .onTapGesture { picked = day }
+                // A day still to come has nothing to show, so it opens the calendar on today
+                .onTapGesture { onOpen(isFuture ? Date() : day) }
                 .accessibilityElement()
+                .accessibilityAddTraits(.isButton)
                 .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(concepts) \(concepts == 1 ? "concept" : "concepts")")
         } else {
             Color.clear.frame(width: size, height: size)
         }
-    }
-
-    /// "Wed 18 Nov · 3 concepts" for the tapped day, or a hint
-    var caption: String {
-        guard let picked else { return "Concepts explained each day" }
-        let n = progress.concepts(on: picked)
-        return picked.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)) + " · \(n) \(n == 1 ? "concept" : "concepts")"
     }
 }
 
@@ -197,6 +196,8 @@ struct StreakFlame: View {
     var inner = Color(red: 255/255, green: 149/255, blue: 0/255)
     var letterColor = Color.white
     var size: CGFloat = 50
+    /// A second line above the letter, such as the weekday over the date
+    var caption: String? = nil
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -207,11 +208,17 @@ struct StreakFlame: View {
                 .fill(inner)
                 .frame(width: size * 0.56, height: size * 0.58)
                 .padding(.bottom, size * 0.07)
-            Text(letter)
-                .scaledFont(size: size * 0.32, weight: .heavy)
-                .foregroundStyle(letterColor)
-                .shadow(color: .black.opacity(0.25), radius: 1, y: 0.5)
-                .padding(.bottom, size * 0.14)
+            VStack(spacing: -1) {
+                if let caption {
+                    Text(caption)
+                        .scaledFont(size: size * 0.16, weight: .bold, maxScale: 1.1)
+                }
+                Text(letter)
+                    .scaledFont(size: size * (caption == nil ? 0.32 : 0.24), weight: .heavy, maxScale: caption == nil ? .greatestFiniteMagnitude : 1.1)
+            }
+            .foregroundStyle(letterColor)
+            .shadow(color: .black.opacity(0.35), radius: 1, y: 0.5)
+            .padding(.bottom, size * (caption == nil ? 0.14 : 0.1))
         }
         .frame(width: size * 0.92, height: size)
         .shadow(color: outer.opacity(0.4), radius: 6, y: 2)

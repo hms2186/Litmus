@@ -105,8 +105,8 @@ public struct HintsView: View {
                         .foregroundStyle(Color.white)
                     Image(systemName: "lightbulb.fill")
                         .font(.system(size: 42, weight: .bold))
-                        .foregroundStyle(Color(red: 255/255, green: 197/255, blue: 89/255))
-                        .shadow(color: Color(red: 255/255, green: 197/255, blue: 89/255).opacity(0.6), radius: 14)
+                        .foregroundStyle(AppTheme.focusGold)
+                        .shadow(color: AppTheme.focusGold.opacity(0.6), radius: 14)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // The same place as the Topic heading on the other Explain screens

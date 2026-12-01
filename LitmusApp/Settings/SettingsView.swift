@@ -47,9 +47,9 @@ enum StudyReminder {
         let first = name.trimmingCharacters(in: .whitespaces)
         content.title = first.isEmpty ? "Time to study" : "Time to study, \(first)"
         if let topic, !topic.isEmpty {
-            content.body = "Pick up where you left off: \(topic). A short focus session keeps your streak going."
+            content.body = "Pick up where you left off: \(topic). Fill your daily goal to keep your streak going."
         } else {
-            content.body = "A short focus session keeps your streak going."
+            content.body = "Fill your daily goal to keep your streak going."
         }
         content.threadIdentifier = "litmus.daily"
         content.sound = .default
@@ -600,17 +600,14 @@ struct AboutYouView: View {
             HStack {
                 Text("Daily Goal").foregroundStyle(.secondary)
                 Spacer()
-                Text("\(Int(fraction * 100))% of \(goalLabel(dailyGoal))").foregroundStyle(.secondary)
+                Text("\(Int((fraction * 100).rounded()))% of \(goalLabel(dailyGoal))").foregroundStyle(.secondary)
             }
             .font(.subheadline)
-            ProgressView(value: min(progress.studiedMinutesToday, Double(max(dailyGoal, 1))), total: Double(max(dailyGoal, 1)))
-                .progressViewStyle(.linear)
-                .tint(settingsRed)
-                .scaleEffect(x: 1, y: 2.6, anchor: .center)
-                .padding(.vertical, 5)
+            GoalBar(fraction: fraction, height: 12)
+                .padding(.vertical, 2)
+                .accessibilityElement()
                 .accessibilityLabel("Daily goal")
-                .accessibilityValue("\(Int(fraction * 100)) percent of \(goalLabel(dailyGoal))")
-                .animation(.smooth, value: fraction)
+                .accessibilityValue("\(Int((fraction * 100).rounded())) percent of \(goalLabel(dailyGoal))")
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .contain)

@@ -107,7 +107,7 @@ final class CardNarrator: NSObject, ObservableObject, AVSpeechSynthesizerDelegat
 // MARK: - Keyword highlighting
 
 enum KeywordHighlighter {
-    private static let keywordColor = Color(red: 255/255, green: 197/255, blue: 89/255)
+    private static let keywordColor = AppTheme.focusGold
 
     /// The card text with its key terms in bold gold. While the card is being read, the word being spoken
     /// also gets a light background. `spokenRange` is relative to the text (UTF-16 offsets).

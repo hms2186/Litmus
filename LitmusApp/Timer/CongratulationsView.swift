@@ -15,7 +15,7 @@ public struct CongratulationsView: View {
     public var onMoreTime: () -> Void
     public var onStartRadio: () -> Void
 
-    private let headlineColor = Color(red: 255/255, green: 186/255, blue: 73/255)
+    private let headlineColor = AppTheme.focusGold
     @State private var appeared = false
     @Environment(\.appReduceMotion) private var reduceMotion
 
@@ -125,14 +125,6 @@ public struct CongratulationsView: View {
                 .offset(y: appeared ? 0 : 18)
                 .animation(reduceMotion ? nil : .smooth(duration: 0.8).delay(0.35), value: appeared)
             }
-
-            VStack {
-                Spacer()
-                Text("Disclaimer: Your voice stays on this iPad.")
-                    .scaledFont(size: 15)
-                    .foregroundStyle(.white.opacity(0.55))
-                    .padding(.bottom, 22)
-            }
         }
         .overlay {
             if !reduceMotion {
@@ -171,7 +163,7 @@ struct ConfettiBurst: View {
         self.origin = origin
         var generator = SeededGenerator(seed: 7)
         let colors: [Color] = [
-            Color(red: 255/255, green: 24/255, blue: 36/255), .white, Color(red: 255/255, green: 193/255, blue: 7/255),
+            Color(red: 255/255, green: 24/255, blue: 36/255), .white, AppTheme.focusGold,
             Color(red: 10/255, green: 132/255, blue: 255/255), Color(red: 255/255, green: 120/255, blue: 24/255)
         ]
         pieces = (0..<150).map { index in

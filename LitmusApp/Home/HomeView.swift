@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct HomeView: View {
     @Binding var customTopicText: String
@@ -24,7 +25,11 @@ struct HomeView: View {
 
     @ObservedObject private var catalog = CurriculumCatalog.shared
     @ObservedObject private var progressManager = StudyProgressManager.shared
-    @State private var pickedHeatDay: Date?
+    /// The day the calendar sheet opens on, from Study activity
+    @State private var calendarDay: CalendarDay?
+    private let calendarTip = StudyCalendarTip()
+    private let scrollTip = HomeScrollTip()
+    private struct CalendarDay: Identifiable { let id: Date }
     @AppStorage("learner_daily_goal_minutes") private var dailyGoal = 120
     @State private var subject: Subject = .science
     /// Class 9 Social Science is two books; which one the tiles show
@@ -73,7 +78,7 @@ struct HomeView: View {
     }
 
     // Figma palette
-    private let yellow = Color(red: 255/255, green: 193/255, blue: 7/255)
+    private let yellow = AppTheme.focusGold
     private let teal = Color(red: 26/255, green: 188/255, blue: 156/255)
     private let dayLabels = ["S", "M", "T", "W", "Th", "F", "Sa"]
 
@@ -153,18 +158,26 @@ struct HomeView: View {
             if isPortrait {
                 VStack(alignment: .leading, spacing: d(20)) {
                     greetingHeader
-                    weeklyStreaksCard.frame(height: d(140))
+                    dailyGoalCard.frame(height: d(140)).coachTarget(.dailyGoal)
                 }
             } else {
                 HStack(alignment: .top, spacing: d(36)) {
                     greetingHeader
                     Spacer(minLength: 0)
-                    weeklyStreaksCard
+                    dailyGoalCard
                         .frame(width: d(480), height: d(140))
+                        .coachTarget(.dailyGoal)
                 }
             }
 
+            // Extra space sets today's summary apart from the choosing below it
             chapterSection
+                .padding(.top, d(24))
+
+            // At the foot of the first screen, pointing down at what is still out of sight
+            if !CoachDemo.isRunning {
+                TipView(scrollTip, arrowEdge: .bottom)
+            }
 
             // Only while a session is waiting to be finished
             if progressManager.incompleteSession != nil {
@@ -179,7 +192,18 @@ struct HomeView: View {
                     }
             }
 
+            // The week's streaks, with the look back below them
+            weeklyStreaksCard
+                // Set here, not on the tip: a tip that is not eligible yet is not drawn, so its own task would never run
+                .task(id: progressManager.hasFinishedSession) { StudyCalendarTip.hasStudied = progressManager.hasFinishedSession }
+
+            // Inline, so it covers nothing: it sits just above Study activity and points down at it
+            if !CoachDemo.isRunning {
+                TipView(calendarTip, arrowEdge: .bottom)
+            }
+
             // Revise arrives once a session has been finished; until then Study activity has the whole row
+            Group {
             if revisePages.isEmpty {
                 studyAnalysisCard
                     .frame(height: isPhoneWidth ? 420 : reviseSide)
@@ -199,6 +223,11 @@ struct HomeView: View {
                     studyAnalysisCard
                         .frame(maxHeight: reviseSide)
                 }
+            }
+            }
+            // Most of this last row on screen means the learner has found what is below
+            .onScrollVisibilityChange(threshold: 0.6) { visible in
+                if visible && !CoachDemo.isRunning { scrollTip.invalidate(reason: .actionPerformed) }
             }
         }
     }
@@ -260,6 +289,13 @@ struct HomeView: View {
                 .navigationTransition(.zoom(sourceID: chapter.id, in: chapterZoom))
                 .presentationSizing(.page)
                 .presentationCornerRadius(36)
+        }
+        // Once the Calendar has been opened, the tip about it has nothing left to say
+        .onChange(of: calendarDay?.id) { _, day in
+            if day != nil { calendarTip.invalidate(reason: .actionPerformed) }
+        }
+        .sheet(item: $calendarDay) { day in
+            StudyCalendarSheet(day: day.id).presentationSizing(.page)
         }
         .sheet(item: $streakDay) { day in
             WeekStudySheet(selected: day.id)
@@ -334,18 +370,25 @@ struct HomeView: View {
 
     // MARK: - Weekly Streaks
 
-    /// Compact: the title and the seven days fill the card edge to edge, centred, with no empty corner.
+    /// Seven equal tiles run from the title's leading edge to the card's trailing edge. Each ring is that day's daily
+    /// goal; once it is filled the day shows a flame. The line beside the title says what is left today.
     private var weeklyStreaksCard: some View {
         VStack(alignment: .leading, spacing: d(14)) {
-            (Text("Weekly ").foregroundStyle(.white) + Text("Streaks").foregroundStyle(yellow))
-                .scaledFont(size: d(32), weight: .semibold)
-                .lineLimit(1)
-            HStack(spacing: 0) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    streakTitle
+                    Spacer(minLength: 8)
+                    streakHint
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    streakTitle
+                    streakHint
+                }
+            }
+            HStack(spacing: isPhoneWidth ? 4 : d(10)) {
                 ForEach(dayLabels.indices, id: \.self) { index in
                     Button { streakDay = StreakDay(id: weekDate(index)) } label: {
-                        streakToken(index)
-                            .frame(maxWidth: .infinity)
-                            .contentShape(Rectangle())
+                        streakTile(index)
                     }
                     .buttonStyle(.pressSpring)
                     .accessibilityHint("Shows what was studied that day")
@@ -354,9 +397,33 @@ struct HomeView: View {
         }
         .padding(.horizontal, d(26))
         .padding(.vertical, d(20))
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        .frame(maxWidth: .infinity)
         .glassCard(cornerRadius: d(28))
     }
+
+    private var streakTitle: some View {
+        (Text("Weekly ").foregroundStyle(.white) + Text("Streaks").foregroundStyle(yellow))
+            .scaledFont(size: d(32), weight: .semibold)
+            .lineLimit(1)
+            .fixedSize()
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var streakHint: some View {
+        let today = progressManager.goalProgress(on: Date())
+        let days = progressManager.streakDays
+        let count = days == 1 ? "1-day streak" : "\(days)-day streak"
+        let left = GoalText.duration(max(1, today.goal - Int(today.minutes.rounded())))
+        let text = today.met ? "\(count) · Today's goal is filled"
+            : days > 0 ? "\(count) · \(left) left today"
+            : "Study \(left) more to light today's flame"
+        return Text(text)
+            .scaledFont(size: 15, weight: .medium)
+            .foregroundStyle(.white.opacity(0.75))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var todayIndex: Int { Calendar.current.component(.weekday, from: Date()) - 1 }
 
     /// The date of a day in this week's row (Sunday first)
     private func weekDate(_ index: Int) -> Date {
@@ -364,32 +431,68 @@ struct HomeView: View {
         return Calendar.current.date(byAdding: .day, value: index, to: start) ?? Date()
     }
 
-    /// A finished day is a flame carrying its letter; today is yellow (a flame once finished, a disc before); an empty day stays a plain disc.
-    private func streakToken(_ index: Int) -> some View {
-        let today = Calendar.current.component(.weekday, from: Date()) - 1
-        let done = index < progressManager.weeklyStreaks.count && progressManager.weeklyStreaks[index]
-        let isToday = index == today
-        let size = d(52)
-        return ZStack {
+    /// The ring fills with that day's study time toward its goal. A filled day is a flame; a day a streak freeze
+    /// covered shows a snowflake.
+    private func streakTile(_ index: Int) -> some View {
+        let date = weekDate(index)
+        let isToday = index == todayIndex
+        let isFuture = index > todayIndex
+        let day = progressManager.goalProgress(on: date)
+        let fraction = isFuture ? 0 : min(1, day.minutes / Double(day.goal))
+        let done = !isFuture && day.met
+        let frozen = !done && progressManager.isFrozen(date)
+        // The day and date sit inside the ring, so the ring takes the whole tile and can be larger
+        let marker: CGFloat = isPhoneWidth ? 42 : min(d(96), 96)
+        let name = date.formatted(.dateTime.weekday(.abbreviated))
+        let status = done ? "daily goal filled, streak day"
+            : frozen ? "kept by a streak freeze"
+            : isFuture ? "still to come"
+            : "\(Int(day.minutes.rounded())) of \(day.goal) minutes studied"
+        let shape = RoundedRectangle(cornerRadius: d(18), style: .continuous)
+        let number = date.formatted(.dateTime.day())
+        return Group {
             if done {
-                if isToday {
-                    // Today's flame glows in yellow and amber instead of red and orange
-                    StreakFlame(letter: dayLabels[index], outer: Color(red: 255/255, green: 168/255, blue: 0/255), inner: yellow, letterColor: Color.black.opacity(0.75), size: size)
-                } else {
-                    StreakFlame(letter: dayLabels[index], size: size)
-                }
+                StreakFlame(letter: number, size: marker, caption: isPhoneWidth ? nil : name)
             } else {
-                Text(dayLabels[index])
-                    .scaledFont(size: 17, weight: .medium)
-                    .foregroundStyle(isToday ? Color.black.opacity(0.75) : .white)
-                    .frame(width: d(44), height: d(44))
-                    .background(Circle().fill(isToday ? yellow : Color.white.opacity(0.10)))
+                ZStack {
+                    // No label of its own: this style draws one in the middle even when hidden. The tile speaks for the ring
+                    Gauge(value: fraction) { EmptyView() }
+                        .gaugeStyle(.accessoryCircularCapacity)
+                        .tint(frozen ? .cyan : fraction > 0 ? yellow : .white)
+                        // The system draws this gauge at one size; it is scaled to fit the tile
+                        .scaleEffect(marker / 58)
+                    VStack(spacing: 0) {
+                        if !isPhoneWidth {
+                            Text(name)
+                                .scaledFont(size: marker * 0.17, weight: isToday ? .bold : .medium, maxScale: 1.15)
+                                .foregroundStyle(isToday ? yellow : .white.opacity(0.75))
+                        }
+                        if frozen {
+                            Image(systemName: "snowflake")
+                                .font(.system(size: marker * 0.26, weight: .bold))
+                                .foregroundStyle(.cyan)
+                        } else {
+                            Text(number)
+                                .scaledFont(size: marker * 0.26, weight: .semibold, maxScale: 1.15)
+                                .foregroundStyle(.white)
+                        }
+                    }
+                    .lineLimit(1)
+                    .frame(width: marker * 0.68)
+                    .minimumScaleFactor(0.7)
+                }
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: marker, height: marker)
+        .opacity(isFuture ? 0.5 : 1)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, d(12))
+        .background(shape.fill(Color.white.opacity(isToday ? 0.12 : 0.06)))
+        .overlay { if isToday { shape.strokeBorder(yellow, lineWidth: 1.5) } }
+        .contentShape(shape)
         .animation(AppMotionSystem.smooth, value: done)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(dayLabels[index]), \(done ? "streak complete" : "not studied")\(isToday ? ", today" : "")")
+        .accessibilityLabel("\(date.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(status)\(isToday ? ", today" : "")")
     }
 
     // MARK: - Ready for the session?
@@ -530,7 +633,10 @@ struct HomeView: View {
                     }
                 }
                 .padding(.horizontal, 12)
-                .frame(width: 190, height: 36)
+                // Grows with larger text instead of squeezing it
+                .padding(.vertical, 6)
+                .frame(width: 190)
+                .frame(minHeight: 36)
                 .litmusGlass(in: Capsule())
                 Spacer(minLength: 0)
                 if showsPartPicker {
@@ -827,17 +933,21 @@ struct HomeView: View {
     // MARK: - Study activity (heatmap)
 
     private var studyAnalysisCard: some View {
-        let heatmap = ActivityHeatmap(progress: progressManager, picked: $pickedHeatDay)
+        let heatmap = ActivityHeatmap(progress: progressManager) { calendarDay = CalendarDay(id: $0) }
         let heatSection = VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Image(systemName: "square.grid.3x3.fill")
-                    .font(.system(size: 22, weight: .bold))
+                    .font(.system(size: d(28), weight: .bold))
                     .foregroundStyle(Color(red: 61/255, green: 224/255, blue: 90/255))
                 let title = Text("Study activity")
-                    .scaledFont(size: 24, weight: .semibold)
+                    .scaledFont(size: d(32), weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
-                let caption = Text(heatmap.caption)
+                // Says the card opens something
+                let chevron = Image(systemName: "chevron.right")
+                    .font(.system(size: d(18), weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.6))
+                let caption = Text("Concepts explained each day")
                     .scaledFont(size: 13, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
@@ -845,11 +955,15 @@ struct HomeView: View {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) {
                         title.fixedSize()
+                        chevron
                         Spacer(minLength: 8)
                         caption.fixedSize()
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        title.minimumScaleFactor(0.6)
+                        HStack(spacing: 6) {
+                            title.minimumScaleFactor(0.6)
+                            chevron
+                        }
                         caption.minimumScaleFactor(0.7)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -858,98 +972,65 @@ struct HomeView: View {
             heatmap
             HeatLegend()
         }
-        return Group {
-            if isPhoneWidth {
-                VStack(alignment: .leading, spacing: 16) {
-                    heatSection
-                    dailyGoalTile.frame(height: 84)
-                }
-            } else {
-                // Split across the card: three quarters of its height for the heatmap, the last quarter for today's goal
-                GeometryReader { geo in
-                    let gap: CGFloat = 16
-                    let usable = geo.size.height - gap
-                    VStack(spacing: gap) {
-                        // The goal strip keeps at least the height its content needs; the heatmap takes the rest
-                        let tile = max(usable * 0.25, 88)
-                        heatSection.frame(height: usable - tile)
-                        dailyGoalTile.frame(height: tile)
-                    }
-                }
-            }
-        }
+        return heatSection
+            .frame(maxHeight: .infinity, alignment: .top)
         .padding(22)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .glassCard(cornerRadius: 32)
+        // A tap anywhere on the card opens the calendar; sliding across the squares still scrolls the year
+        .contentShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .onTapGesture { calendarDay = CalendarDay(id: Date()) }
+        .accessibilityAction(named: "Open Calendar") { calendarDay = CalendarDay(id: Date()) }
     }
 
-    /// Today's study time against the goal set in About You, as one strip under the heatmap
+    /// Today's goal at the top of Home, where it is seen first
+    private var dailyGoalCard: some View {
+        dailyGoalTile
+            .frame(maxHeight: .infinity)
+            .glassCard(cornerRadius: d(28))
+    }
+
+    /// Today's study time against the goal set in About You
     private var dailyGoalTile: some View {
         let goal = max(dailyGoal, 1)
         let studied = progressManager.studiedMinutesToday
         let fraction = min(1, studied / Double(goal))
         let percent = Int((fraction * 100).rounded())
-        func label(_ minutes: Int) -> String {
-            minutes < 60 ? "\(minutes) min" : (minutes % 60 == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(minutes % 60) min")
-        }
-        let summary = "\(label(Int(studied.rounded()))) of \(label(goal))"
-        let bar = GeometryReader { bar in
-            ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.15))
-                Capsule().fill(Color(red: 255/255, green: 24/255, blue: 48/255)).frame(width: max(0, bar.size.width * fraction))
-            }
-        }
-        .frame(height: 12)
-        .animation(.smooth, value: fraction)
-        // One row where it fits; on a narrow card the title and percent share a row and the summary and bar sit under them
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 22) {
-                Label("Daily goal", systemImage: "target")
-                    .scaledFont(size: 20, weight: .semibold)
+        let summary = "\(GoalText.duration(Int(studied.rounded()))) of \(GoalText.duration(goal))"
+        let bar = GoalBar(fraction: fraction)
+        // Headed like Study activity: the icon and title on the left, the time studied on the right, then the progress
+        return VStack(alignment: .leading, spacing: d(10)) {
+            HStack(spacing: 12) {
+                Image(systemName: "target")
+                    .font(.system(size: d(28), weight: .bold))
+                    .foregroundStyle(AppTheme.goalColor(fraction))
+                Text("Daily goal")
+                    .scaledFont(size: d(32), weight: .semibold)
                     .foregroundStyle(.white)
-                    .labelStyle(.titleAndIcon)
                     .lineLimit(1)
-                    .fixedSize()
+                    .minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                Text(summary)
+                    .scaledFont(size: 15, weight: .medium)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            HStack(spacing: 18) {
                 Text("\(percent)%")
-                    .scaledFont(size: 36, weight: .bold)
+                    .scaledFont(size: d(36), weight: .bold)
                     .foregroundStyle(.white)
                     .contentTransition(.numericText())
                     .fixedSize()
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(summary).scaledFont(size: 15).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.8)
-                    bar
-                }
-                .frame(minWidth: 140, maxWidth: .infinity)
-            }
-            // Narrow card: title on the left, the summary and percent on the right, the bar full width under them
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Label("Daily goal", systemImage: "target")
-                        .scaledFont(size: 18, weight: .semibold)
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .fixedSize()
-                    Spacer(minLength: 8)
-                    Text(summary)
-                        .scaledFont(size: 13)
-                        .foregroundStyle(.white.opacity(0.75))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Text("\(percent)%")
-                        .scaledFont(size: 26, weight: .bold)
-                        .foregroundStyle(.white)
-                        .contentTransition(.numericText())
-                        .fixedSize()
-                }
                 bar
             }
         }
-        .padding(.horizontal, 22)
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(.horizontal, d(26))
+        .padding(.vertical, d(16))
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Daily goal, \(percent) percent")
+        .accessibilityLabel("Daily goal, \(percent) percent, \(summary)")
     }
 }
 

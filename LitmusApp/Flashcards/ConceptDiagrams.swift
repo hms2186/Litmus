@@ -20,10 +20,10 @@ enum ConceptDiagrams {
         table[conceptId] ?? []
     }
 
-    /// The panel behind a diagram. The textbook diagrams are drawn in black and need white; the Class 9 pictures
-    /// have white labels and need a dark one.
+    /// The panel behind a diagram. Most textbook diagrams have dark or outlined labels and need white; the Class 9
+    /// pictures and the hydrogen apparatus have plain white labels and need a dark one.
     static func backdrop(for image: String) -> Color {
-        image.hasPrefix("bio9_") ? Color(white: 0.17) : .white
+        image.hasPrefix("bio9_") || image == "chem_rxn_hydrogen_apparatus" ? Color(white: 0.17) : .white
     }
 
     private static func d(_ image: String, _ title: String, _ note: String) -> ConceptDiagram {

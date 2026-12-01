@@ -88,7 +88,16 @@ struct StudyCalendarSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var monthOffset = 0
-    @State private var selected: Date? = Date()
+    @State private var selected: Date?
+
+    /// Opens on the month of `day`, with that day chosen
+    init(day: Date = Date()) {
+        let calendar = Calendar.current
+        let months = calendar.dateComponents([.month], from: calendar.dateInterval(of: .month, for: Date())?.start ?? Date(),
+                                             to: calendar.dateInterval(of: .month, for: day)?.start ?? day).month ?? 0
+        _monthOffset = State(initialValue: months)
+        _selected = State(initialValue: day)
+    }
 
     private let calendar = Calendar.current
     private let maxBack = 12
@@ -244,18 +253,27 @@ struct StudyCalendarSheet: View {
                 HStack(spacing: 4) {
                     if frozen { Image(systemName: "snowflake").font(.system(size: 12, weight: .bold)).foregroundStyle(freezeBlue) }
                     Spacer(minLength: 0)
-                    Text(number)
+                    // As in Apple's Calendar, a circle holds the day number only: on the 1st the month sits beside it
+                    let circled = isToday || isSelected
+                    Text(circled ? day.formatted(.dateTime.day()) : number)
                         .scaledFont(size: 17, weight: isToday ? .semibold : .regular)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                        // Today: a number in a red circle; a chosen day: a soft circle; days of other months are dimmed
-                        .foregroundStyle(isToday ? Color.white : (inMonth ? Color.white : Color.white.opacity(0.35)))
-                        .padding(.horizontal, isToday || isSelected ? 6 : 0)
+                        // Today: a dark number in a red circle; a chosen day: a soft circle; days of other months are dimmed
+                        .foregroundStyle(isToday ? Color.black : (inMonth || isSelected ? Color.white : Color.white.opacity(0.35)))
+                        .padding(.horizontal, circled ? 6 : 0)
                         .frame(minWidth: 30, minHeight: 30)
                         .background {
                             if isToday { Circle().fill(calendarAccent) }
                             else if isSelected { Circle().fill(Color.white.opacity(0.22)) }
                         }
+                    if circled && showsMonth {
+                        Text(day.formatted(.dateTime.month(.abbreviated)))
+                            .scaledFont(size: 17, weight: isToday ? .semibold : .regular)
+                            .foregroundStyle(inMonth || isSelected ? Color.white : Color.white.opacity(0.35))
+                            .lineLimit(1)
+                            .fixedSize()
+                    }
                 }
                 .padding(.trailing, 4)
                 if cellWidth < 90 {
@@ -412,6 +430,32 @@ struct WeekStudySheet: View {
         .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(count) \(count == 1 ? "topic" : "topics") studied")
     }
 
+    /// The chosen day's study time against its daily goal, said the same way as its ring on Home
+    @ViewBuilder
+    private var goalSummary: some View {
+        let day = progress.goalProgress(on: selected)
+        let fraction = min(1, day.minutes / Double(day.goal))
+        let isToday = calendar.isDateInToday(selected)
+        let line = day.met ? "Daily goal filled: this day has a flame"
+            : progress.isFrozen(selected) ? "A streak freeze covered this day"
+            : isToday ? "\(GoalText.duration(max(1, day.goal - Int(day.minutes.rounded())))) more fills today's goal"
+            : "The daily goal wasn't filled"
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Daily goal").scaledFont(size: 15, weight: .semibold).foregroundStyle(.white)
+                Spacer(minLength: 8)
+                Text("\(GoalText.duration(Int(day.minutes.rounded()))) of \(GoalText.duration(day.goal))")
+                    .scaledFont(size: 15).foregroundStyle(.white.opacity(0.75))
+            }
+            GoalBar(fraction: fraction, height: 10)
+            Label(line, systemImage: day.met ? "flame.fill" : progress.isFrozen(selected) ? "snowflake" : "flame")
+                .scaledFont(size: 15, weight: .medium)
+                .foregroundStyle(day.met ? Color.orange : progress.isFrozen(selected) ? freezeBlue : .white.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private var detail: some View {
         let record = progress.record(for: selected)
         let concepts = record?.explained.count ?? 0
@@ -425,6 +469,8 @@ struct WeekStudySheet: View {
                         .scaledFont(size: 14).foregroundStyle(.white.opacity(0.7))
                 }
             }
+            goalSummary
+            Divider()
             if let topics = record?.topics, !topics.isEmpty {
                 ForEach(topics, id: \.self) { topic in
                     HStack(spacing: 10) {
@@ -434,7 +480,7 @@ struct WeekStudySheet: View {
                     }
                 }
             } else {
-                Text(progress.isFrozen(selected) ? "A streak freeze covered this day." : "Nothing studied this day.")
+                Text("Nothing studied this day.")
                     .scaledFont(size: 16).foregroundStyle(.white.opacity(0.6))
             }
         }

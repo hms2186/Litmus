@@ -14,7 +14,7 @@ import Combine
 
 /// The parts of the app the tour can highlight.
 enum CoachTarget: Hashable {
-    case chapters, timerCard, explainModes, explainMic, explainPrompt, decks
+    case chapters, timerCard, explainModes, explainMic, explainPrompt, decks, dailyGoal
 }
 
 /// Something the learner did that the tour follows.
@@ -155,22 +155,24 @@ enum CoachScript {
                   follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next when ready.", done: true)],
                   advances: .timerSkipped),
         CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
-                  text: "Say it, sketch it or type it. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
+                  text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
                   action: "Try it: speak, sketch or type.",
                   guide: "Choose Sketch or Type, or tap the big microphone to speak.",
                   focus: [.explainModes, .explainMic, .explainPrompt],
                   follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
-                           .explainSketching: CoachGuide(text: "Draw or write your idea, then tap Done. Tap Next any time.", done: true),
+                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done. Tap Next any time.", done: true),
                            .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
                            .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)]),
         CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
-                  text: "Every chapter has a flashcard deck. Flip through the ideas you need to look at again.",
+                  text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
                   action: "Try it: open a deck.",
                   guide: "Tap any chapter to open its deck.",
                   focus: [.decks],
                   follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
+        CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
+                  text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
         CoachStep(tab: .home, title: "You are ready",
-                  text: "Study daily to keep your streak. Your goal, calendar and reminders are in Settings, where you can replay this tour."),
+                  text: "Fill your goal each day to keep your streak. Change the goal or set reminders in Settings, where you can also replay this tour."),
     ]
 }
 
