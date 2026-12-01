@@ -441,8 +441,11 @@ struct HomeView: View {
         let fraction = isFuture ? 0 : min(1, day.minutes / Double(day.goal))
         let done = !isFuture && day.met
         let frozen = !done && progressManager.isFrozen(date)
-        // The day and date sit inside the ring, so the ring takes the whole tile and can be larger
-        let marker: CGFloat = isPhoneWidth ? 42 : min(d(96), 96)
+        // The day and date sit inside the ring, so the ring takes the whole tile and can be larger. It must also fit the tile:
+        // seven rings at full size are wider than a portrait iPad, which pushed all of Home past the right edge.
+        // (screenWidth - 116 is the row's width; d(52) its padding and d(60) the six gaps)
+        let tileWidth = (screenWidth - 116 - d(52) - d(60)) / 7
+        let marker: CGFloat = isPhoneWidth ? 42 : min(d(96), 96, tileWidth - 10)
         let name = date.formatted(.dateTime.weekday(.abbreviated))
         let status = done ? "daily goal filled, streak day"
             : frozen ? "kept by a streak freeze"

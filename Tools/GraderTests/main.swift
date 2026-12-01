@@ -361,12 +361,20 @@ noRecheck.recheckNoResults = false
 o = outcome(await grade(goodAnswer, money, economics3, recheckHandler, settings: noRecheck))
 expect(o?.log.rechecked.isEmpty == true && o?.results[dcw]?.state == .no, "F35 recheck switched off", show(o))
 
-// F36 a no that is not the only blocker is not rechecked: a misconception was stated.
-o = outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in
+// F36 a flagged wrong idea does not cost the second try, and once its quote is proven it still decides the result.
+let flaggedHandler: Handler = { style, ids, prompt in
     if style == .screening && ids == [dcw] { return json([(dcw, "true")]) }
     return try await standard(goodTruth.merging([dcw: false, mchk: true]) { $1 }, quotes: goodQuotes.merging([mchk: "With money, the shoe maker sells shoes to anyone for money"]) { $1 })(style, ids, prompt)
+}
+o = outcome(await grade(goodAnswer, money, economics3, flaggedHandler))
+expect(o?.log.rechecked == [dcw] && o?.decision.outcome == .needsCorrection, "F36 a proven wrong idea still wins after the second try", show(o))
+// F36b the same flag with no quote behind it: the second try goes ahead and its yes stands.
+o = outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in
+    if style == .screening && ids == [dcw] { return json([(dcw, "true")]) }
+    return try await standard(goodTruth.merging([dcw: false, mchk: true]) { $1 }, quotes: goodQuotes)(style, ids, prompt)
 }))
-expect(o?.log.rechecked.isEmpty == true, "F36 no recheck when mastery is out of reach anyway", show(o))
+expect(o?.log.recheckFlipped == [dcw] && o?.results[mchk]?.state != .yes && o?.decision.outcome != .needsCorrection,
+       "F36b an unproven flag does not block the second try or accuse the learner", show(o))
 
 // F7 a batch that hangs is cut off at the per-batch limit.
 let started7 = ContinuousClock.now
@@ -820,6 +828,23 @@ do {
     let context = AttemptContext(clarificationRoundsLeft: 1, keywordOverlap: 0)
     let decision = RuleEngine.decide(federal, results: results, context: context, articulationChecks: civics1.articulationChecks)
     expect(decision.outcome == .needsCorrection, "N6 a stated wrong idea is corrected, not called off topic", "\(decision.outcome)")
+}
+
+// MARK: - A label written without "chk_"
+
+do {
+    let answer = "In a combination reaction two or more substances combine to form a single product."
+    func verdict(_ id: String, _ reply: String) -> QuoteVerdict? {
+        let check = GradableCheck(id: id, criterion: "Defines a combination reaction.", kind: .keyPoint, lexical: .never, evidence: [])
+        return ModelGrader.parseQuotes(reply, checks: [check], transcript: answer, minimumWords: 4)[id]
+    }
+    let words = "two or more substances combine to form a single product."
+    expect(verdict("chk_sci10c1_cb_def", "sci10c1_cb_def: " + words) == .genuine(words), "L1 a quote labelled without chk_ is read")
+    expect(verdict("chk_sci10c1_cb_def", "- chk_sci10c1_cb_def: " + words) == .genuine(words), "L2 the full label is still read")
+    expect(verdict("chk_sci10c1_cb_def", "cb_def: " + words) == .unparsed, "L3 a label cut further is not guessed")
+    expect(verdict("chk_sci10c1_cb_def", "mchk_sci10c1_cb_def: " + words) == .unparsed, "L4 a wrong-idea label is not taken for the check")
+    expect(verdict("mchk_misc_sci10c1_cb_two_products", "misc_sci10c1_cb_two_products: " + words) == .unparsed, "L5 a wrong-idea label must be written in full")
+    expect(verdict("chk_sci10c1_cb_def", "sci10c1_cb_def: a single product is always a gas") == .invented, "L6 words not in the answer are still rejected")
 }
 
 // MARK: - Result

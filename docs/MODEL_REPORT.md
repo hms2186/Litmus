@@ -531,3 +531,46 @@ each; no real students; no physical iPad.
   expected in 3 of 3 final Mac runs, with and without the final full stop (the off-topic line only with it). The
   follow-up pair passed 5 of 5 on the Mac before this fix and once in the simulator after it. In the simulator: the four passing answers, and on Federalism also the
   weak answer, follow-up, off-topic and wrong idea.
+
+## 1 Dec 2026: a correct quote thrown away over its label
+
+- Combination Reactions, "In a combination reaction two or more substances combine to form a single product." failed in
+  5 of 5 runs, while the same sentence without its full stop passed.
+- Cause: in the quote check the model labelled its (correct, verbatim) line `sci10c1_cb_def` instead of
+  `chk_sci10c1_cb_def`. The parser needed the exact ID, so the verdict was `unparsed`, and so was the retry.
+- Fix: `ModelGrader.labelledLine` allows only a missing `chk_`. Quote verification and the in-context confirmation are
+  unchanged, and misconception IDs must still be written in full. No pass rule or lesson data changed.
+- After: the sentence is Mastered in 3 of 3 Mac runs and passes on the iPad simulator. One rewording that failed before
+  also passes; four wrong or empty answers still do not.
+- 256 labelled answers (dev, adversarial, user_civ24, user_pool and stress sets; first answer only, one run each): 59
+  pass with the fix, all of them already passing before it, so this fault does not occur elsewhere in these sets. None
+  of the 159 answers labelled to fail passed. 38 of the 97 labelled to pass did not pass on the first answer
+  (22 were asked a follow-up question). Most of these labels are our own, and several sets were used during development.
+
+### The 38 answers labelled to pass that did not (same day)
+
+- What stopped them: the confirmation step cancelled at least one point in 21 (almost all readable "no" replies; two
+  replies had a shape the parser does not read); 9 had the second try skipped because a wrong idea was flagged; the
+  `unbacked` guard dropped a required point in 4; the keyword-list guard fired on 2 answers written as explanations.
+  These groups overlap.
+- Fixed: the second try now sets aside a wrong-idea flag that has no proven quote yet, as the proof step already did.
+  A proven wrong idea still decides the result (tests F36, F36b).
+- Effect: none on results. 197 answers regraded (the 38 plus 159 labelled to fail): no outcome kind changed. In the
+  affected answers rechecked by hand, the second try now runs for 5, and the model said "no" again each time.
+- Labels, read against the lesson's required points (one reader, not a teacher): about 25 state the idea and the grader
+  was wrong, 8 leave out something the lesson requires, 5 are borderline.
+- Not changed: the confirmation step, the guards, the lesson data and the pass rules.
+
+### Tested and not adopted: a softer confirmation step (same day)
+
+- Change tried, on a copy of the grading code only: when the confirmation says no to a key point, ask once more with the
+  lenient wording. Cause links and wrong-idea checks unchanged.
+- 197 answers (38 labelled to pass that had not, 159 labelled to fail), one run each: 12 of the 38 passed. None of the
+  159 passed; 4 of them moved from Not yet to Partial.
+- The second question accepted 49 points. Reading them against the criteria found about 10 claiming something the
+  answer never says. Later guards removed some; 5 were confirmed as ticks in the final result: "22 matched pairs" (two
+  answers), "no organisation supervises informal lenders", "income is the most important attribute", and "classified by
+  shared characteristics and evolutionary relationships". Three of the 12 new passes carried one of these. Not every
+  other tick was checked in the final result, and a few more are borderline. One reader.
+- Not adopted: it trades missed correct answers for wrong green ticks.
+

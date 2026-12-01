@@ -571,6 +571,13 @@ nonisolated struct GradingCoordinator: Sendable {
         guard (1...GradingSettings.maxRechecks).contains(candidates.count) else { log.recheckSkipped = "\(candidates.count) candidates (allowed 1...\(GradingSettings.maxRechecks))"; return }
         var assumed = results
         for check in candidates { assumed[check.id]?.state = .yes }
+        // A flagged wrong idea is not held against the learner until its quote is proven, which happens next (as there, it is
+        // set aside here). Counting it now cost correct answers their second try over flags that were then not upheld
+        for misconception in concept.misconceptions
+        where assumed[misconception.checkId]?.state == .yes && assumed[misconception.checkId]?.source == .model
+            && assumed[misconception.checkId]?.quoteCheck != .proven {
+            assumed[misconception.checkId]?.state = .no
+        }
         let outcome = RuleEngine.decide(concept, results: assumed, context: context, articulationChecks: chapter.articulationChecks).outcome
         guard outcome == .mastered || outcome == .likelyMastered else { log.recheckSkipped = "even with \(candidates.map(\.id)) as yes the outcome is \(outcome)"; return }
 

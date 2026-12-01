@@ -530,8 +530,7 @@ nonisolated struct ModelGrader: Sendable {
                                                 maximumTokens: GradingPrompts.quoteTokens(checks.count) / 3 + 60)
         var verdicts: [String: QuoteVerdict] = [:]
         for check in checks {
-            let pattern = "(?m)^[^A-Za-z0-9_\\n]*\(NSRegularExpression.escapedPattern(for: check.id))[^A-Za-z0-9_:\\n]*:\\s*(.+)$"
-            guard let raw = Self.firstCapture(pattern, in: reply) else { continue }
+            guard let raw = Self.firstCapture(Self.labelledLine(check.id), in: reply) else { continue }
             let numbers = raw.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
             guard let first = numbers.first, (1...pieces.count).contains(first) else { verdicts[check.id] = QuoteVerdict.none; continue }
             let last = min(numbers.count > 1 ? max(numbers[1], first) : first, first + 1, pieces.count)
@@ -601,11 +600,20 @@ nonisolated struct ModelGrader: Sendable {
         return states
     }
 
+    /// The "ID: words" line for one check, capturing the words. The model sometimes writes the ID without its "chk_" start
+    /// ("sci10c1_cb_def: ..."), which threw away a correct quote and failed a correct answer. Only that start may be left
+    /// off: a misconception ID must be written in full, so this never makes an accusation easier.
+    static func labelledLine(_ id: String) -> String {
+        let label = id.hasPrefix("chk_")
+            ? "(?:chk_)?" + NSRegularExpression.escapedPattern(for: String(id.dropFirst(4)))
+            : NSRegularExpression.escapedPattern(for: id)
+        return "(?m)^[^A-Za-z0-9_\\n]*\(label)[^A-Za-z0-9_:\\n]*:\\s*(.+)$"
+    }
+
     static func parseQuotes(_ text: String, checks: [GradableCheck], transcript: String, minimumWords: Int) -> [String: QuoteVerdict] {
         var verdicts: [String: QuoteVerdict] = [:]
         for check in checks {
-            let pattern = "(?m)^[^A-Za-z0-9_\\n]*\(NSRegularExpression.escapedPattern(for: check.id))[^A-Za-z0-9_:\\n]*:\\s*(.+)$"
-            guard let raw = firstCapture(pattern, in: text) else {
+            guard let raw = firstCapture(labelledLine(check.id), in: text) else {
                 verdicts[check.id] = .unparsed
                 continue
             }
