@@ -160,7 +160,7 @@ struct ImageZoomView: View {
                 .resizable()
                 .scaledToFit()
                 .padding(24)
-                .background(Color.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(ConceptDiagrams.backdrop(for: image.name), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .padding(40)
                 .scaleEffect(scale)
                 .offset(offset)

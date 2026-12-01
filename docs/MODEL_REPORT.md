@@ -502,7 +502,32 @@ independent score. Of the 5 "pass" answers still failing, 4 have a clearly state
 - The 9 lost corrections still do not pass, but the student is no longer shown the correction for them.
 - The lost correct answer (`W019_T`) is one of the 3 correct answers still given a false correction.
 - Of the correct answers, 151 of 369 still do not pass.
-- The follow-up set (243 cases) was not rerun after the misconception check changed.
+- Follow-up set rerun on the final grader (267 cases; how many first answers ask a follow-up changes between runs):
+  must-fail second answers passing 0 of 139, with no new green row on any; correct second answers passing 34 of 128.
+  On the 99 correct cases shared with the 243-case run of 8q, 31 passed both times, none lost or gained. Most correct
+  second answers still do not pass.
 
 Limits: answers developer-written or simulated, some used while building the safeguards or the benchmark; one run of
 each; no real students; no physical iPad.
+
+## 8s. Simulator checks: false correction and two screen fixes (2026-12-01, iPad Air simulator)
+
+- **False correction (caused by 8r).** "In coming together federations, independent states join on their own to form a
+  bigger unit, like the USA" with no final full stop was corrected as claiming that India is a coming together federation:
+  3 of 3 Mac runs, and in the simulator. With the full stop, 0 of 3 (the quote picked was shorter). The grader before 8r
+  gave no correction either way. The cause is the two-sided check, not the punctuation; adding a full stop to the quote
+  did not help.
+- **Fix:** a wrong idea that names a person, place or organisation (found by `NLTagger`; 154 of 825 statements) is only
+  confirmed if the learner's answer mentions one of those names. This removes 0 of the corrections on the 196-sentence
+  benchmark and 0 of the 50 in the 8r full retest, so the 996 answers were not rerun. After the fix: 0 of 3 with and 0 of
+  3 without the full stop, and none in the simulator. Requiring the old and two-sided checks to agree was rejected: 27 of
+  65 wrong ideas caught (1 false alarm in 131). Cost of the fix: "our country" instead of "India" no longer triggers a
+  correction that names India. The two-sided check can still confuse subjects where no name is involved.
+- **Radio line:** after an off-topic or blocked typed answer, the line read "Type it out, take your time. I couldn't
+  match that…" once editing began. It now asks for the topic again.
+- **Topic heading:** on the review and summary screens long titles were cut off with dots. They now wrap, up to three
+  lines (checked on screen at two lines, portrait; landscape and the longest title were not checked).
+- **Demo answers** (`DEMO_ANSWERS.md`): 12 topic answers and one off-topic line (tried on all four topics), each as
+  expected in 3 of 3 final Mac runs, with and without the final full stop (the off-topic line only with it). The
+  follow-up pair passed 5 of 5 on the Mac before this fix and once in the simulator after it. In the simulator: the four passing answers, and on Federalism also the
+  weak answer, follow-up, off-topic and wrong idea.

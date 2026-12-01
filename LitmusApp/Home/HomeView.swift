@@ -507,9 +507,9 @@ struct HomeView: View {
     private var chapterSection: some View {
         VStack(alignment: .leading, spacing: d(16)) {
             HStack(alignment: .center, spacing: d(20)) {
-                Text("What chapter do you want to study?")
+                Text("Choose a Chapter")
                     .scaledFont(size: d(32), weight: .semibold)
-                    .foregroundStyle(Color(red: 255/255, green: 240/255, blue: 225/255))
+                    .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .layoutPriority(1)
@@ -678,7 +678,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: d(8)) {
                 Text("Continue where you left off")
                     .scaledFont(size: d(32), weight: .semibold)
-                    .foregroundStyle(Color(red: 255/255, green: 240/255, blue: 225/255))
+                    .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 if let open {

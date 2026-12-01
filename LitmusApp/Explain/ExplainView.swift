@@ -900,7 +900,7 @@ struct ExplainView: View {
         // A re-prompt from an earlier spoken answer ("I didn't catch that") is not the question for a written one
         var isReprompt = false
         switch engineState {
-        case .some(.reprompt), .some(.grading): isReprompt = true
+        case .some(.reprompt), .some(.offTopic), .some(.blocked), .some(.grading): isReprompt = true
         default: break
         }
         let question = base.hasPrefix("Radio check") || isReprompt ? "Explain \(activeTopicTitle) in your own words." : base
@@ -952,13 +952,14 @@ struct ExplainView: View {
     }
     
     // MARK: - Topic heading: one style on every Explain screen
-    /// "Topic : <title>", the same size and weight wherever it appears. `lines` caps how many lines a long title may take.
-    private func topicHeading(lines: Int = 2) -> some View {
+    /// "Topic : <title>", the same size and weight wherever it appears. A long title wraps and is never cut off with
+    /// dots: three lines hold the longest topic name, and the screen below gives way instead of squeezing it.
+    private func topicHeading() -> some View {
         (Text("Topic").foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
             + Text(" : \(activeTopicTitle)").foregroundStyle(.white))
             .scaledFont(size: 34, weight: .regular)
-            .lineLimit(lines)
-            .minimumScaleFactor(lines == 1 ? 0.6 : 1)
+            .lineLimit(3)
+            .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
     }
 
@@ -1412,8 +1413,9 @@ struct ExplainView: View {
     /// the left with the radio card beside it, tops level, and the buttons centred underneath.
     private func reviewContent(portrait: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            topicHeading(lines: 1)
-                .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in width * 0.62 }
+            // A long title takes a second line instead of being cut off
+            topicHeading()
+                .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in portrait ? width : width * 0.62 }
                 .padding(.horizontal, 28)
                 .padding(.top, 42)
 
@@ -1694,8 +1696,9 @@ struct ExplainView: View {
         VStack(alignment: .leading, spacing: 0) {
             // The heading, then the status card on the left (the same big card as the review screen) and, on the right,
             // the radio line, the coins and the two time tiles stacked beneath them
-            topicHeading(lines: 1)
-                .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in width * 0.62 }
+            // A long title takes a second line instead of being cut off
+            topicHeading()
+                .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in portrait ? width : width * 0.62 }
                 .padding(.horizontal, 28)
                 .padding(.top, 42)
 

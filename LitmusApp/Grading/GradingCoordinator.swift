@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import NaturalLanguage
 import os
 
 nonisolated struct GradingSettings: Sendable, Equatable {
@@ -730,7 +731,11 @@ nonisolated struct GradingCoordinator: Sendable {
         let contextSentences = settings.confirmContextSentences
         let confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
             guard case .genuine(let quote)? = verdicts[id], let check = catalog[id] else { return nil }
-            if misconceptionSet.contains(id) { return (check, quote, .topic) }
+            if misconceptionSet.contains(id) {
+                // "India is …" cannot be what a learner said if they never mentioned India
+                let wrong = concept.misconceptions.first { $0.checkId == id }?.wrong ?? ""
+                return Self.mentionsNames(of: wrong, in: transcript) ? (check, quote, .topic) : nil
+            }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
             guard CodeGrader.hasFiniteVerb(ModelGrader.excerpt(around: quote, in: transcript, contextSentences: 0)) else { return nil }
             return (check, ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences), .screening)
@@ -833,6 +838,21 @@ nonisolated struct GradingCoordinator: Sendable {
     }
 
     /// True when a key point this misconception is bound to has a check whose genuine proof quote is the same words.
+    /// True when the statement names no person, place or organisation, or the learner's words mention at least one of
+    /// those it names. The two-sided check has accepted a sentence about "coming together federations" as the claim
+    /// that India is one (docs/MODEL_REPORT.md 8s).
+    static func mentionsNames(of statement: String, in transcript: String) -> Bool {
+        let tagger = NLTagger(tagSchemes: [.nameType])
+        tagger.string = statement
+        var names: [String] = []
+        tagger.enumerateTags(in: statement.startIndex..<statement.endIndex, unit: .word, scheme: .nameType,
+                             options: [.omitPunctuation, .omitWhitespace, .joinNames]) { tag, range in
+            if let tag, [NLTag.personalName, .placeName, .organizationName].contains(tag) { names.append(String(statement[range])) }
+            return true
+        }
+        return names.isEmpty || names.contains { transcript.localizedCaseInsensitiveContains($0) }
+    }
+
     private static func sharesQuoteWithProvenKeyPoint(_ id: String, quote: String, concept: CompiledConcept,
                                                      verdicts: [String: QuoteVerdict]) -> Bool {
         guard let misconception = concept.misconceptions.first(where: { $0.checkId == id }) else { return false }

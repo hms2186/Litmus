@@ -704,7 +704,7 @@ struct AboutYouView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.35), Color(red: 0.35, green: 0.05, blue: 0.15)], startPoint: .topLeading, endPoint: .bottomTrailing))
             if let image {
-                Image(image).resizable().scaledToFit().padding(4).background(Color.white.opacity(0.9), in: RoundedRectangle(cornerRadius: 8, style: .continuous)).padding(3)
+                Image(image).resizable().scaledToFit().padding(4).background(ConceptDiagrams.backdrop(for: image).opacity(0.9), in: RoundedRectangle(cornerRadius: 8, style: .continuous)).padding(3)
             } else {
                 Image(systemName: "atom").font(.system(size: size * 0.45)).foregroundStyle(.white.opacity(0.85))
             }

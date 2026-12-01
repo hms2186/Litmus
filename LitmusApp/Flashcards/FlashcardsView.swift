@@ -382,7 +382,7 @@ private struct DeckCardFace: View, Equatable {
                                 .scaledToFit()
                                 .frame(maxHeight: max(128, size.height * 0.27))
                                 .padding(6)
-                                .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .background(ConceptDiagrams.backdrop(for: name), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             Spacer(minLength: 0)
                         }
                         .padding(.top, 14)
@@ -937,7 +937,7 @@ struct NarratedText: View {
                     .scaledToFit()
                     .frame(maxHeight: imageMaxHeight)
                     .padding(6)
-                    .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(ConceptDiagrams.backdrop(for: name), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityLabel(imageLabel)
                 if let onZoom {
                     Button(action: onZoom) {

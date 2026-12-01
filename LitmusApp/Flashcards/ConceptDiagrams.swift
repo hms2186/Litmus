@@ -1,11 +1,11 @@
 //
 //  ConceptDiagrams.swift
-//  The NCERT textbook diagrams (images in the asset catalog) that go with the Class 10 Science
-//  concepts of chapters 1 to 5. A concept's flashcard shows its first diagram; any others get a
-//  card of their own, so no diagram is lost when a chapter moves to the compiled curriculum.
+//  The diagrams (images in the asset catalog) that go with the Class 10 Science concepts of chapters
+//  1 to 5 and the Class 9 Science concepts of chapter 2. A concept's flashcard shows its first diagram;
+//  any others get a card of their own, so no diagram is lost when a chapter moves to the compiled curriculum.
 //
 
-import Foundation
+import SwiftUI
 
 struct ConceptDiagram {
     let image: String
@@ -20,11 +20,34 @@ enum ConceptDiagrams {
         table[conceptId] ?? []
     }
 
+    /// The panel behind a diagram. The textbook diagrams are drawn in black and need white; the Class 9 pictures
+    /// have white labels and need a dark one.
+    static func backdrop(for image: String) -> Color {
+        image.hasPrefix("bio9_") ? Color(white: 0.17) : .white
+    }
+
     private static func d(_ image: String, _ title: String, _ note: String) -> ConceptDiagram {
         ConceptDiagram(image: image, title: title, note: note)
     }
 
     private static let table: [String: [ConceptDiagram]] = [
+        // Class 9 Science, chapter 2: Cell: The Building Block of Life
+        "sci9_ch2_t1_c4": [d("bio9_cell_light_microscope", "Parts of a Light Microscope", "A light microscope has an eye piece, body tube, objective lenses, stage and mirror, with coarse and fine adjustment knobs to focus.")],
+        "sci9_ch2_t1_c5": [d("bio9_cell_colocasia_stomata", "Stomata Under an Electron Microscope", "The lower surface of a Colocasia leaf under a scanning electron microscope shows its stomata clearly.")],
+        "sci9_ch2_t2_c2": [d("bio9_cell_potato_osmosis", "Potato Pieces in Water and Salt Solution", "The potato piece in plain water swells, while the piece in 20 per cent salt solution shrinks.")],
+        "sci9_ch2_t2_c3": [d("bio9_cell_solution_types", "Cells in Three Kinds of Solution", "Cells keep their size in an isotonic solution, swell in a hypotonic one and shrink in a hypertonic one.")],
+        "sci9_ch2_t2_c4": [d("bio9_cell_membrane_structure", "Structure of a Cell Membrane", "The cell membrane is a lipid bilayer with various types of proteins in it.")],
+        "sci9_ch2_t2_c5": [d("bio9_cell_cradle_lily_plasmolysis", "Cradle Lily Leaf Cells", "In 20 per cent sugar solution the cell contents lose water and shrink away from the rigid cell wall.")],
+        "sci9_ch2_t3_c1": [
+            d("bio9_cell_bacterial_cell", "A Typical Bacterial Cell", "A bacterial cell is prokaryotic: its genetic material lies in the nucleoid, with no well-defined nucleus."),
+            d("bio9_cell_plant_cell", "A Typical Plant Cell", "A plant cell is eukaryotic. It has a nucleus and organelles, and also a cell wall, chloroplasts and a large vacuole."),
+            d("bio9_cell_animal_cell", "A Typical Animal Cell", "An animal cell is eukaryotic. It has a nucleus and membrane-bound organelles, but no cell wall.")],
+        "sci9_ch2_t3_c3": [
+            d("bio9_cell_nucleus", "Structure of a Nucleus", "The nucleus has a double-layered membrane with pores, and holds the nucleolus and chromatin."),
+            d("bio9_cell_cell_to_dna", "From Cell to DNA", "The nucleus holds chromatin, which is organised into chromosomes before division. Chromosomes carry DNA.")],
+        "sci9_ch2_t3_c5": [d("bio9_cell_protein_secretion", "Protein Processing and Secretion", "Proteins pass from the endoplasmic reticulum to the Golgi apparatus, which packs them into vesicles for secretion.")],
+        "sci9_ch2_t3_c6": [d("bio9_cell_mitochondrion", "Structure of a Mitochondrion", "A mitochondrion has an outer membrane and a folded inner membrane; the folds are called cristae.")],
+        "sci9_ch2_t3_c7": [d("bio9_cell_chloroplast", "Structure of a Chloroplast", "A chloroplast has an outer and an inner membrane around the stroma, with its own DNA and ribosomes.")],
         // Chapter 1: Chemical Reactions and Equations
         "sci10_ch1_t1_c1": [d("chem_rxn_hydrogen_apparatus", "Fig 1.2: Zinc and Dilute Acid", "Zinc granules in dilute sulphuric acid give off hydrogen gas, and the flask changes in temperature. A gas forming and a change in temperature show that a chemical reaction has taken place.")],
         "sci10_ch1_t3_c1": [d("chem_rxn_slaked_lime_formation", "Fig 1.3: Slaked Lime Formation", "Calcium oxide (quick lime) reacts vigorously with water to give calcium hydroxide (slaked lime), releasing a large amount of heat. Two substances combine into one product.")],

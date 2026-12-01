@@ -5,6 +5,7 @@
 //
 
 import Foundation
+import SwiftUI
 import UIKit
 import WidgetKit
 
@@ -48,7 +49,7 @@ enum WidgetSync {
         let width: CGFloat = 520
         let size = CGSize(width: width, height: width * image.size.height / max(1, image.size.width))
         let small = UIGraphicsImageRenderer(size: size).image { _ in
-            UIColor.white.setFill()
+            UIColor(ConceptDiagrams.backdrop(for: imageName)).setFill()
             UIRectFill(CGRect(origin: .zero, size: size))
             image.draw(in: CGRect(origin: .zero, size: size))
         }
