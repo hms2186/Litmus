@@ -13,7 +13,7 @@ import os
 
 nonisolated struct GradingSettings: Sendable, Equatable {
     /// A follow-up grades every idea not yet passed, not only the ideas it was asked about
-    var followUpRegradesAllOpen = false
+    var followUpRegradesAllOpen = true
     // Measured about 5 s end to end on an M-series Mac; an iPad is slower, and a budget spent early leaves checks
     // "uncertain", which sends a correct explanation to the review screen. So the limits are generous.
     var perBatchSeconds = 15.0
@@ -734,7 +734,8 @@ nonisolated struct GradingCoordinator: Sendable {
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
             guard CodeGrader.hasFiniteVerb(ModelGrader.excerpt(around: quote, in: transcript, contextSentences: 0)) else { return nil }
             return (check, ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences), .screening)
-        }, deadline: deadline, log: &log)
+        }, sides: Dictionary(concept.misconceptions.map { ($0.checkId, (wrong: $0.wrong, fix: $0.fix)) }, uniquingKeysWith: { first, _ in first }),
+           deadline: deadline, log: &log)
 
         for id in ids {
             switch verdicts[id] {
@@ -939,16 +940,24 @@ nonisolated struct GradingCoordinator: Sendable {
     }
 
     /// Reads each text on its own (a misconception's bare quote, or a mastery quote with its neighbouring
-    /// sentences) and keeps the checks that text alone states.
-    private func confirm(_ pairs: [(GradableCheck, String, BatchStyle)], deadline: ContinuousClock.Instant,
-                         log: inout GradingLog) async -> Set<String> {
+    /// sentences) and keeps the checks that text alone states. A check listed in `sides` is a misconception: it is kept
+    /// only if the model, choosing between the wrong idea and the correct one, picks the wrong one.
+    private func confirm(_ pairs: [(GradableCheck, String, BatchStyle)], sides: [String: (wrong: String, fix: String)] = [:],
+                         deadline: ContinuousClock.Instant, log: inout GradingLog) async -> Set<String> {
         guard !pairs.isEmpty else { return [] }
         let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
         var confirmed: Set<String> = []
         await withTaskGroup(of: String?.self) { group in
             for (check, quote, style) in pairs {
+                let side = sides[check.id]
                 group.addTask {
                     let remaining = Self.seconds(until: deadline)
+                    if let side {
+                        guard remaining > 0, let wrongSide = try? await Self.withTimeout(remaining, {
+                            try await grader.takesWrongSide(quote, wrong: side.wrong, fix: side.fix)
+                        }), wrongSide else { return nil }
+                        return check.id
+                    }
                     guard remaining > 0, let result = try? await Self.withTimeout(remaining, {
                         try await grader.grade([check], style: style, answers: [quote])
                     }) else { return nil }

@@ -46,14 +46,11 @@ nonisolated enum DebriefComposer {
         return trimmed
     }
 
-    /// While a required idea is open and the required ideas alone are enough to pass, ideas that are not required
-    /// are left out: listed as "missing", they read as if the learner needed them to pass.
+    /// While a required idea is open, ideas that are not required (the required ones alone decide a pass) are left
+    /// out: listed as "missing", they read as if the learner needed them to pass.
     private static func neededGaps(_ gaps: [String], concept: CompiledConcept?) -> [String] {
         guard let concept else { return gaps }
         let core = concept.keyPoints.filter { $0.role == .core }
-        let coreWeight = core.filter(\.scored).reduce(0) { $0 + $1.weight }
-        let scoredWeight = concept.keyPoints.filter(\.scored).reduce(0) { $0 + $1.weight }
-        guard RuleEngine.masteryDenominator * coreWeight >= RuleEngine.masteryNumerator * scoredWeight else { return gaps }
         let required = Set(core.flatMap(\.checks).map(\.criterion))
         let needed = gaps.filter(required.contains)
         return needed.isEmpty ? gaps : needed

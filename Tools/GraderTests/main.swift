@@ -49,8 +49,28 @@ nonisolated struct FixtureTransport: ModelTransport {
     let handler: Handler
     var isReady: Bool { ready }
     func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
-        try await handler(style(of: instructions), ids(in: prompt), prompt)
+        // The two-sided misconception confirmation names no ID: the handler is asked about the misconception as a
+        // topic check, and its true or false is turned into the letter the model would reply with.
+        if prompt.hasPrefix("STUDENT'S SENTENCE") {
+            let id = misconceptionId(in: prompt)
+            let reply = try await handler(.topic, [id], prompt)
+            return reply.contains("true") ? "B" : "C"
+        }
+        return try await handler(style(of: instructions), ids(in: prompt), prompt)
     }
+}
+
+/// The check ID of the misconception whose wrong idea is option B of a two-sided prompt.
+nonisolated func misconceptionId(in prompt: String) -> String {
+    let folder = URL(fileURLWithPath: CommandLine.arguments[1])
+    let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+    for file in files where file.lastPathComponent.hasSuffix(".compiled.json") {
+        guard let chapter = try? JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: file)) else { continue }
+        for misconception in chapter.concepts.flatMap(\.misconceptions) where prompt.hasSuffix("\nB. " + misconception.wrong) {
+            return misconception.checkId
+        }
+    }
+    return "unknown"
 }
 
 /// Thread-safe call counter.

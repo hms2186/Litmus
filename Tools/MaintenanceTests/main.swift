@@ -56,6 +56,8 @@ nonisolated struct FixtureTransport: ModelTransport {
     var isReady: Bool { ready }
     func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
         calls.bump()
+        // The two-sided misconception confirmation names no ID: "B" means the student's words take the wrong side
+        if prompt.hasPrefix("STUDENT'S SENTENCE") { return truth(mchk, prompt) == true ? "B" : "C" }
         let ids = fixtureIds(prompt)
         if fixtureIsProof(instructions) { return ids.map { "\($0): \(quotes[$0] ?? "NONE")" }.joined(separator: "\n") }
         return "{" + ids.compactMap { id in truth(id, prompt).map { "\"\(id)\": \($0)" } }.joined(separator: ", ") + "}"

@@ -184,10 +184,6 @@ nonisolated struct Decision: Equatable, Sendable {
 
 nonisolated enum RuleEngine {
 
-    /// Mastery bar: passed weight / scored weight >= 7/10, in whole numbers so there is no rounding.
-    static let masteryNumerator = 7
-    static let masteryDenominator = 10
-
     static func decide(
         _ concept: CompiledConcept,
         results: ResultSet,
@@ -207,8 +203,6 @@ nonisolated enum RuleEngine {
         let scoredWeight = scored.reduce(0) { $0 + $1.weight }
         let passedWeight = scored.filter { outcomes[$0.id] == .pass }.reduce(0) { $0 + $1.weight }
         let openWeight = scored.filter { outcomes[$0.id] == .clarify }.reduce(0) { $0 + $1.weight }
-        let meetsBar = masteryDenominator * passedWeight >= masteryNumerator * scoredWeight
-        let canReachBar = masteryDenominator * (passedWeight + openWeight) >= masteryNumerator * scoredWeight
         let coreAllPass = !core.isEmpty && core.allSatisfy { outcomes[$0.id] == .pass }
         let coreFailed = core.contains { outcomes[$0.id] == .fail || outcomes[$0.id] == .misconception }
 
@@ -231,19 +225,19 @@ nonisolated enum RuleEngine {
         } else if !stated.isEmpty {
             trace.append("row 2: misconception stated: \(stated.map(\.id).joined(separator: ", "))")
             outcome = .needsCorrection
-        } else if coreAllPass && meetsBar && !hasConflicts {
+        } else if coreAllPass && !hasConflicts {
+            // The required (core) ideas decide a pass; supporting ideas left out are listed, not held against the learner.
             let gaps = evidenceGaps(concept, results: results, context: context)
             if gaps.isEmpty {
-                trace.append("row 3: all core pass, bar met, evidence complete")
+                trace.append("row 3: all core pass, evidence complete")
                 outcome = .mastered
             } else {
-                trace.append("row 4: all core pass, bar met, but " + gaps.joined(separator: "; "))
+                trace.append("row 4: all core pass, but" + gaps.joined(separator: "; "))
                 outcome = .likelyMastered
             }
         } else if context.clarificationRoundsLeft > 0 && !coreFailed,
                   let target = clarificationTarget(
                       concept, outcomes: outcomes, results: results, context: context,
-                      coreAllPass: coreAllPass, meetsBar: meetsBar, canReachBar: canReachBar,
                       relevanceNo: relevanceNo, anyKeyPointUncertain: anyKeyPointUncertain) {
             trace.append("row 5: clarification about \(target)")
             outcome = .needsClarification(targetCheckId: target)
@@ -336,9 +330,6 @@ nonisolated enum RuleEngine {
         outcomes: [String: KeyPointOutcome],
         results: ResultSet,
         context: AttemptContext,
-        coreAllPass: Bool,
-        meetsBar: Bool,
-        canReachBar: Bool,
         relevanceNo: Bool,
         anyKeyPointUncertain: Bool
     ) -> String? {
@@ -352,13 +343,10 @@ nonisolated enum RuleEngine {
                 .sorted { ($0.element.weight, -$0.offset) > ($1.element.weight, -$1.offset) }
                 .lazy.compactMap { firstOpenCheck($0.element) }.first
         }
-        if canReachBar, let conflict = context.conflicts.first {
+        if let conflict = context.conflicts.first {
             return conflict.checkId
         }
-        if canReachBar, let target = heaviestOpen(concept.keyPoints.filter { $0.role == .core }) {
-            return target
-        }
-        if coreAllPass && !meetsBar && canReachBar, let target = heaviestOpen(concept.keyPoints.filter(\.scored)) {
+        if let target = heaviestOpen(concept.keyPoints.filter { $0.role == .core }) {
             return target
         }
         if relevanceNo && context.keywordOverlap == 0 && anyKeyPointUncertain {

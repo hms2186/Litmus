@@ -30,7 +30,8 @@ RULE TRACE: score 4/4, open 0, coreAllPass true, coreFailed false | row 3: all c
 - Each CHECK is one key idea from the compiled NCERT curriculum, judged by the on-device model. A YES on an idea needs a
   quote from the student's own answer that the engine verifies.
 - The last check is a *misconception* check: NO is what we want.
-- The engine passes when every core idea is YES, the weighted score is at least 70%, and no misconception is stated.
+- The engine passes when every core (required) idea is YES and no misconception is stated. Supporting ideas left out are
+  listed but do not block a pass. (The trace above is from a run under the earlier rule, which also needed 70% of the weight.)
 - PARAKH level (see `Litmus/Grading/RubricMatrix.swift`): Advanced = Mastered, Proficient = Likely mastered, Basic = partial.
 
 ## Honest limits

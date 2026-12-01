@@ -30,10 +30,12 @@ here). Not re-tested since.
 5. Re-check (model): a blocking "no" is asked again alone with the lenient prompt.
 6. Quote proof (model): every decisive "yes" must come with words copied from the answer (at least 4 words, a full statement
    with a verb). Quotes are verified against the transcript and then confirmed by the model reading them in context.
+   For a misconception the confirmation is two-sided: the model says whether the quote takes the side of the wrong
+   statement, the correct one, or neither, and only "wrong" confirms it (8r).
 7. Evidence lift (code, `RubricMatrix.supportWithEvidence`): a model "no" becomes yes if the student's own sentence contains the
    textbook evidence phrase, not negated. The result is marked lexical, so it can reach "Likely mastered" but never "Mastered".
-8. `RuleEngine` (code): decides the outcome. Pass needs every core key point to pass and passed weight / scored weight >= 7/10.
-   A stated misconception overrides.
+8. `RuleEngine` (code): decides the outcome. Pass needs every core (required) key point to pass and no conflict.
+   Supporting points left out are listed, not held against the learner. A stated misconception overrides. (8r)
 9. Settings: 15 s per batch, 30 s total, up to 3 re-checks, 1 clarification round.
 
 PARAKH mapping (the app's own, `RubricMatrix.swift`): Advanced = Mastered, Proficient = Likely mastered, Basic = partial / not yet.
@@ -90,7 +92,7 @@ and between simulator, iPad and Mac models.
   the parser reads only true/false, and the quote check requires a full statement of 4+ words, so it conflicts with the code.
 
 ## 7. Why correct answers are hard to pass
-- All core key points must pass and the weight must reach 7/10; one false model "no" blocks a pass.
+- All core key points must pass; one false "no" or rejected confirmation on a required check blocks a pass.
 - The model is small and cautious on paraphrases.
 - The textbook-evidence lift only fires when the student's sentence contains the textbook phrase.
 - Quotes must be real full statements, which rejects short answers.
@@ -447,3 +449,60 @@ Backups: `ModelBackups/2026-11-30-before-unsaid-fix`, `-before-textbook-cards`, 
 **Long card lines:** of 388 over 25 words, 21 shorter versions passed the automatic check; on reading, 14 changed the meaning. 7 applied.
 
 Not measured: real students' answers, a physical iPad.
+
+## 8q. Required-ideas-only pass rule: live test and rejection review (2026-11-30). Applied 2026-12-01, see 8r
+
+**Proposed rule:** pass when every required (core) idea passes and no misconception is stated; drop the 7/10 weight bar. This section records the test made before it was applied.
+
+**Live test** (graded on the Mac with `masteryNumerator = 0` in a scratch copy): the 481 saved answers whose result the new rule could change (failed before, and every required idea could pass on a second try).
+- Correct answers: 9 of 62 now pass.
+- 397 answers that must fail and 22 with a fact left out: 0 passed, in each of two runs.
+- Counting the other saved first-round results, unique correct answers passing go from 202 to 211 of 367.
+- Some of the 9 are short: a one-sentence definition with an example can pass where the topic has one required idea.
+
+**Follow-up fix** (`followUpRegradesAllOpen`, off at the time of this test) under the proposed rule, 243 follow-up cases: correct follow-ups passing 36 of 122 both off and on; must-fail 0 of 121 both ways; no pass lost. It adds ticks but no passes here (under the current rule, first round: 33 to 35 of 125). The added ticks were not each checked by hand in this round. Most correct follow-ups still do not pass.
+
+**Review of the 156 correct answers still rejected** (`docs/REJECTION_REVIEW.md`; one reviewer's judgement): false misconception alarm 14; stated clearly enough but missed by the grader 65; the required check asks for more detail than needed 69; fair rejection 8. In all 14 alarms the answer did not state the misconception.
+
+Limits: answers written by developers, some used while building the safeguards; no real students; no physical iPad.
+
+## 8r. Two-sided misconception check, required-ideas pass rule, lesson edits: full retest (2026-12-01, Mac)
+
+**Applied**
+- Pass rule from 8q, and `followUpRegradesAllOpen = true`.
+- Misconception confirmation: the model is shown the student's quote, the correction (A) and the wrong statement (B) and
+  answers A, B or C (neither). Only B confirms. Criterion confirmation is unchanged.
+- Lessons: Civics 10 ch1 "Tamil demands" and ch5 "reasons democracy is better" key points core to supporting; ch3
+  Gandhi check shortened to what Gandhi meant by religion.
+
+**Confirmation benchmark** (sentences hand-labelled from earlier runs). Misconceptions, 65 real and 131 correct
+sentences: old check caught 36 with 18 false alarms, the two-sided check 41 with 3. The wording was chosen on this same
+set. Lesson points, 72 that should be accepted and 103 that should not: old check 22 accepted, 1 wrongly; no other
+wording tried gave a worthwhile gain without more wrong accepts, so it was left as it was.
+
+**24 answers supplied by the project owner** (simulated, Civics 10; `Tools/model_experiments/user_civ24_set.json`):
+as labelled 17 to 19; "pass" answers passing 5 to 7 of 12; the other 12 passing 0 both times; misconceptions flagged
+4 of 6 both times. The two new passes are on topics whose lessons were edited after seeing them fail, so this is not an
+independent score. Of the 5 "pass" answers still failing, 4 have a clearly stated point that the confirmation rejects.
+
+**Full retest** (16 saved sets, 996 answers; old results from the unchanged grader on the same sets)
+
+| | Old | New |
+|---|---|---|
+| Correct answers passing (of 369) | 203 | 218 (16 newly pass, 1 no longer) |
+| Must-fail answers passing (of 627) | 12 | 13 |
+| of which not leave-one-fact-out (of 579) | 0 | 0 |
+| Misconception answers with a correction (of 122) | 37 | 44 (16 gained, 9 lost) |
+| Correct answers given a correction (of 369) | 14 | 3 |
+| Wrong-topic runs passing / with a green row (of 230) | 0 / 3 | 0 / 3 |
+
+- All 13 must-fail passes are from the 48 leave-one-fact-out answers, and in each the fact left out is optional in the
+  lesson (10 in supporting key points, 3 optional checks inside required ones). 12 also passed before.
+- Two of those answers show a green tick on the fact left out, in the old results and the new.
+- The 9 lost corrections still do not pass, but the student is no longer shown the correction for them.
+- The lost correct answer (`W019_T`) is one of the 3 correct answers still given a false correction.
+- Of the correct answers, 151 of 369 still do not pass.
+- The follow-up set (243 cases) was not rerun after the misconception check changed.
+
+Limits: answers developer-written or simulated, some used while building the safeguards or the benchmark; one run of
+each; no real students; no physical iPad.

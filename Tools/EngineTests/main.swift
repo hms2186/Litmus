@@ -111,11 +111,9 @@ func golden(_ name: String, _ decision: Decision, _ outcome: EvaluationOutcome, 
 
 golden("G1 everything right", goldenDecide([:]), .mastered)
 golden("G2 one supporting missed, 5/6", goldenDecide(["c4": .no]), .mastered)
-golden("G3 both supporting missed, 4/6", goldenDecide(["c3": .no, "c4": .no]), .partial(almostThere: true))
-golden("G4 both supporting uncertain", goldenDecide(["c3": .uncertain, "c4": .uncertain]),
-       .needsClarification(targetCheckId: "c3")) { $0.report.followUp == "HINT" && $0.report.missing.isEmpty }
-golden("G5 same, no round left", goldenDecide(["c3": .uncertain, "c4": .uncertain], noRounds),
-       .partial(almostThere: true)) { $0.report.missing == ["C3", "C4"] }
+golden("G3 both supporting missed, core passed", goldenDecide(["c3": .no, "c4": .no]), .mastered)
+golden("G4 both supporting uncertain", goldenDecide(["c3": .uncertain, "c4": .uncertain]), .mastered)
+golden("G5 same, no round left", goldenDecide(["c3": .uncertain, "c4": .uncertain], noRounds), .mastered)
 golden("G6 misconception stated", goldenDecide(["mchk_m1": .yes]), .needsCorrection) {
     $0.report.corrections == ["FIX1"] && $0.keyPointOutcomes["k1"] == .misconception
 }
@@ -135,7 +133,7 @@ golden("G11c keyword overlap present", goldenDecide(allNo, oneRound), .notYet)
 golden("G12 judged irrelevant but checks open",
        goldenDecide(allNo.merging(["c1": .uncertain, "c2a": .uncertain]) { _, new in new },
                     AttemptContext(clarificationRoundsLeft: 1, keywordOverlap: 0)),
-       .needsClarification(targetCheckId: "chk_relevance")) { $0.report.followUp == "PROBE" }
+       .needsClarification(targetCheckId: "c1"))
 golden("G13 yes inside a failed keyPoint is still right", goldenDecide(["c1": .no], noRounds), .partial(almostThere: false)) {
     $0.report.right.contains("C1 optional") && $0.report.missing.contains("C1")
 }
@@ -255,8 +253,7 @@ for concept in concepts {
             // I7: the outcome agrees with the facts and with its own properties.
             switch decision.outcome {
             case .mastered, .likelyMastered:
-                expect(core.allSatisfy { decision.keyPointOutcomes[$0.id] == .pass }
-                       && 10 * decision.passedWeight >= 7 * decision.scoredWeight,
+                expect(core.allSatisfy { decision.keyPointOutcomes[$0.id] == .pass },
                        "I7 mastery facts \(concept.conceptId): \(describe(decision))")
             case .needsClarification:
                 expect(context.clarificationRoundsLeft > 0 && decision.report.followUp != nil && decision.report.missing.isEmpty,
