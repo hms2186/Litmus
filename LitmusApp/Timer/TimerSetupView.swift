@@ -411,18 +411,22 @@ public struct TimerSetupView: View {
             HStack(spacing: 14) {
                 rowBadge(preset)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(preset.title).scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                    HStack(spacing: 8) {
+                        Text(preset.title).scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                        if recommended {
+                            Text("Recommended")
+                                .scaledFont(size: 12, weight: .semibold)
+                                .foregroundStyle(.black.opacity(0.85))
+                                .lineLimit(1)
+                                .fixedSize()
+                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .background(AppTheme.focusGold, in: Capsule())
+                        }
+                    }
                     Text(preset.subtitle).scaledFont(size: 14, weight: .medium).foregroundStyle(.white.opacity(0.75))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
-                if recommended {
-                    Text("Recommended")
-                        .scaledFont(size: 12, weight: .semibold)
-                        .foregroundStyle(.black.opacity(0.85))
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(AppTheme.focusGold, in: Capsule())
-                }
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(AppTheme.accent)
                 }
