@@ -385,7 +385,7 @@ struct HomeView: View {
                     streakHint
                 }
             }
-            HStack(spacing: isPhoneWidth ? 4 : d(10)) {
+            HStack(spacing: isPhoneWidth ? 6 : d(16)) {
                 ForEach(dayLabels.indices, id: \.self) { index in
                     Button { streakDay = StreakDay(id: weekDate(index)) } label: {
                         streakTile(index)
@@ -444,8 +444,8 @@ struct HomeView: View {
         // The day and date sit inside the ring, so the ring takes the whole tile and can be larger. It must also fit the tile:
         // seven rings at full size are wider than a portrait iPad, which pushed all of Home past the right edge.
         // (screenWidth - 116 is the row's width; d(52) its padding and d(60) the six gaps)
-        let tileWidth = (screenWidth - 116 - d(52) - d(60)) / 7
-        let marker: CGFloat = isPhoneWidth ? 42 : min(d(96), 96, tileWidth - 10)
+        let tileWidth = (screenWidth - 116 - d(52) - d(96)) / 7
+        let marker: CGFloat = isPhoneWidth ? 34 : min(d(70), 70, tileWidth - 20)
         let name = date.formatted(.dateTime.weekday(.abbreviated))
         let status = done ? "daily goal filled, streak day"
             : frozen ? "kept by a streak freeze"
@@ -489,8 +489,8 @@ struct HomeView: View {
         .frame(width: marker, height: marker)
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, d(12))
-        .background(shape.fill(Color.white.opacity(isToday ? 0.12 : 0.06)))
+        .padding(.vertical, d(8))
+        .background(shape.fill(Color.white.opacity(isToday ? 0.12 : isPhoneWidth ? 0 : 0.04)))
         .overlay { if isToday { shape.strokeBorder(yellow, lineWidth: 1.5) } }
         .contentShape(shape)
         .animation(AppMotionSystem.smooth, value: done)
