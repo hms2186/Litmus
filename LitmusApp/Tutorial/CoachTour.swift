@@ -136,6 +136,29 @@ struct CoachStep {
 }
 
 enum CoachScript {
+    /// An iPhone cannot take Apple Pencil, so its Explain step offers Speak and Type only (the icons in the pill)
+    private static var explainStep: CoachStep {
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
+                  text: "Say it or type it: tap the microphone to speak, or the keyboard to type. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
+                  action: "Try it: speak or type.",
+                  guide: "Tap the keyboard to type, or the big microphone to speak.",
+                  focus: [.explainModes, .explainMic, .explainPrompt],
+                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
+                           .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+        }
+        return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
+                  text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
+                  action: "Try it: speak, sketch or type.",
+                  guide: "Choose Sketch or Type, or tap the big microphone to speak.",
+                  focus: [.explainModes, .explainMic, .explainPrompt],
+                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
+                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done. Tap Next any time.", done: true),
+                           .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+    }
+
     static let steps: [CoachStep] = [
         CoachStep(tab: .home, character: .side, title: "Welcome to Litmus",
                   text: "Study a topic, explain it back in your own words, and revise it. Try each step as you go: nothing you study during the tour is saved."),
@@ -154,15 +177,7 @@ enum CoachScript {
                   focus: [.timerCard],
                   follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next when ready.", done: true)],
                   advances: .timerSkipped),
-        CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
-                  text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
-                  action: "Try it: speak, sketch or type.",
-                  guide: "Choose Sketch or Type, or tap the big microphone to speak.",
-                  focus: [.explainModes, .explainMic, .explainPrompt],
-                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
-                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done. Tap Next any time.", done: true),
-                           .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)]),
+        explainStep,
         CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
                   text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
                   action: "Try it: open a deck.",
@@ -489,15 +504,19 @@ struct CoachTourView: View {
         let wide = sizeClass != .compact
         let character = step.character
         // Never taller than the box
-        let characterHeight = min(wide ? 190 : 156, calloutHeight - 20)
+        let characterHeight = min(wide ? 190 : 128, calloutHeight - 20)
         let characterWidth = character.map { characterHeight * $0.aspect } ?? 0
         let edge = character.map { characterWidth * $0.edge } ?? 0     // what stands left of the card
         let reach = characterWidth - edge                              // his fingers, over the card
         // The card stays centred, so a phone leaves the same room on both sides of it for him to stand in
         let widest = size.width - (character == nil ? 32 : 2 * (edge + 8))
         // Larger text gets a wider card, so it does not grow tall enough to cover what it is about
-        let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : widest, widest))
-        let centre = CGPoint(x: size.width / 2, y: cardY(size: size, rect: rect, top: top))
+        // On a phone the card takes all the width the engineer leaves (16 points of margin each side), so it sits against the
+        // right margin with him standing in the room on its left; centred, it would be as narrow as that room is on both sides
+        let phoneCard = !wide && character != nil
+        let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : (phoneCard ? size.width - 32 - edge : widest), widest + (phoneCard ? 2 * (edge + 8) : 0)))
+        let centreX = phoneCard ? size.width - 16 - cardWidth / 2 : size.width / 2
+        let centre = CGPoint(x: centreX, y: cardY(size: size, rect: rect, top: top))
         return card(leadingRoom: reach)
             .frame(width: cardWidth)
             .fixedSize(horizontal: false, vertical: true)
@@ -578,9 +597,18 @@ struct CoachTourView: View {
     /// The first card has nothing before it
     @ViewBuilder private var backButton: some View {
         if index > 0 {
-            Button("Back") { go(to: index - 1) }
-                .tourButtonText()
-                .litmusGlassButton()
+            // A chevron on a phone, where Back, Skip Step and the main button do not fit on one line with words
+            if sizeClass == .compact && textScale <= 1.15 {
+                Button("Back", systemImage: "chevron.left") { go(to: index - 1) }
+                    .labelStyle(.iconOnly)
+                    .tourButtonText()
+                    .litmusGlassButton()
+                    .buttonBorderShape(.circle)
+            } else {
+                Button("Back") { go(to: index - 1) }
+                    .tourButtonText()
+                    .litmusGlassButton()
+            }
         }
     }
 

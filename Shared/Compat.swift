@@ -88,6 +88,18 @@ extension View {
         }
     }
 
+    /// A clear bar along the bottom edge (`safeAreaBar`, iOS 26) with the soft scroll edge, when `enabled`. An iPhone turned sideways has
+    /// no bottom safe area to speak of, so nothing fades the page where the floating tab bar sits; this gives the page that edge.
+    @ViewBuilder
+    func litmusBottomFadeBar(enabled: Bool, height: CGFloat) -> some View {
+        if enabled, #available(iOS 26.0, *) {
+            self.safeAreaBar(edge: .bottom, spacing: 0) { Color.clear.frame(height: height) }
+                .scrollEdgeEffectStyle(.soft, for: .bottom)
+        } else {
+            self
+        }
+    }
+
     /// The soft scroll edge under the bar on iPadOS 26 and later; nothing before that.
     @ViewBuilder
     func litmusSoftTopEdge() -> some View {

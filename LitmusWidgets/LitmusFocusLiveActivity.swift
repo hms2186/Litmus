@@ -258,8 +258,6 @@ private struct SectorBars: View {
     private let carWidth: CGFloat = 40
     private static let spacing: CGFloat = 8
     private static let iconWidth: CGFloat = 24
-    /// Room before the first bar, where the car stands at the start
-    private var carRoom: CGFloat { showsCar ? 18 : 0 }
 
     /// How far through the timer it is as this view is drawn: from the clock while it runs, as it stood while paused.
     private var progress: Double {
@@ -279,12 +277,14 @@ private struct SectorBars: View {
 
     /// The car's centre: sector by sector, then along that sector's bar.
     private func carCentre(in width: CGFloat) -> CGFloat {
-        let segment = (width - carRoom - 2 * Self.spacing) / 3
+        let segment = (width - 2 * Self.spacing) / 3
         let bar = max(1, segment - Self.iconWidth - Self.spacing)
         let p = leadProgress * 3
         let sector = min(2, Int(p))
         let fraction = min(1, max(0, p - Double(sector)))
-        return carRoom + CGFloat(sector) * (segment + Self.spacing) + bar * CGFloat(fraction)
+        // The line starts and ends flush with the text above it, so at the start the car stands on the line's first
+        // stretch with its nose at the edge, instead of the line being pushed in to make room for it
+        return max(carWidth / 2, CGFloat(sector) * (segment + Self.spacing) + bar * CGFloat(fraction))
     }
 
     var body: some View {
@@ -297,7 +297,6 @@ private struct SectorBars: View {
                 }
             }
         }
-        .padding(.leading, carRoom)
         // The car sits on the line (centred on it), where the timer has reached
         .overlay(alignment: .leading) {
             if showsCar {
@@ -395,8 +394,9 @@ private struct FinishFlag: View {
             if passed {
                 PassedMark(size: size)
             } else {
+                // Fills its square, so the flag ends where the time above it ends
                 Image(systemName: "flag.checkered")
-                    .font(.system(size: size * 0.8, weight: .semibold))
+                    .font(.system(size: size * 0.95, weight: .semibold))
                     .foregroundStyle(.white)
             }
         }

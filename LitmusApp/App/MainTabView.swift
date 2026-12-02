@@ -15,6 +15,7 @@ import SwiftData
 struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @StateObject private var feedback = FeedbackViewModel(transport: LitmusApp.transport)
     @AppStorage("hasCompletedSuperLicenseOnboarding") private var hasCompletedOnboarding = false
 
@@ -560,6 +561,8 @@ struct MainTabView: View {
             // On an iPhone the scrolling pages (Home, Study Deck) carry these controls in a safe-area bar, which is what
             // makes the system's scroll edge effect fade the page under them (Apple: custom bars with controls over
             // scrolling content register the effect with safeAreaBar). Other screens keep them floating.
+            // Sideways, the page also fades out under the floating tab bar
+            .litmusBottomFadeBar(enabled: usesControlsBar && isPhoneLandscape, height: 60)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
                     .padding(.top, 4)
@@ -615,8 +618,11 @@ struct MainTabView: View {
 
     /// Home and Study Deck on an iPhone with iOS 26 or later: the controls sit in a safe-area bar
     private var usesControlsBar: Bool {
-        isPhone && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards)
+        isPhone && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
     }
+
+    /// An iPhone on its side: wide, but only about 400 points tall
+    private var isPhoneLandscape: Bool { isPhone && verticalSizeClass == .compact }
 
     /// The window's own top safe-area inset (the status bar and the Dynamic Island), not the larger one that includes the
     /// hidden navigation bar, so the corner controls sit just below the island

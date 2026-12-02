@@ -39,3 +39,10 @@ struct ReviewScrollTip: Tip {
     var message: Text? { Text("Swipe up inside the card to read everything the review found.") }
     var image: Image? { Image(systemName: "hand.draw") }
 }
+
+/// On a phone the two answer modes are bare icons. This says what they are and that the other one can be tapped.
+struct AnswerModeTip: Tip {
+    var title: Text { Text("Speak or type") }
+    var message: Text? { Text("Tap the microphone to speak your answer, or the keyboard to type it.") }
+    var image: Image? { Image(systemName: "mic.and.signal.meter") }
+}

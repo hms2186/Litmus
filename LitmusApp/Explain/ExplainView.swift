@@ -997,7 +997,7 @@ struct ExplainView: View {
     /// An iPhone cannot take Apple Pencil, so it offers Speak and Type only
     private var isPhoneDevice: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
-    @State private var modesExpanded = true
+    private let answerModeTip = AnswerModeTip()
 
     private func chooseMode(_ target: ExplainInputMode, mode: StudioInputMode) {
         if target == .speak {
@@ -1011,50 +1011,39 @@ struct ExplainView: View {
         }
     }
 
-    /// The ways to answer on an iPhone, folding like the tab bar does: both choices side by side until one is picked, then
-    /// only the chosen one, a tap on which opens both again.
+    /// The ways to answer on an iPhone: a microphone and a keyboard, icons only, in one glass pill. The chosen one is the
+    /// prominent button. A tip says once that tapping the other icon changes how you answer.
     private var phoneModePill: some View {
         let options: [(target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode)] = [
             (.speak, "mic.fill", "Speak", .voice), (.type, "keyboard", "Type", .keyboard)
         ]
-        let current = options.first { $0.target == (activeInputMode ?? .speak) } ?? options[0]
-        return HStack(spacing: 6) {
-            if modesExpanded {
+        let current = activeInputMode ?? .speak
+        return VStack(spacing: 8) {
+            if !CoachDemo.isRunning {
+                TipView(answerModeTip, arrowEdge: .bottom)
+                    .padding(.horizontal, 24)
+            }
+            HStack(spacing: 6) {
                 ForEach(options, id: \.label) { option in
                     Button {
-                        withAnimation(.smooth(duration: 0.35)) { modesExpanded = false }
+                        answerModeTip.invalidate(reason: .actionPerformed)
                         chooseMode(option.target, mode: option.mode)
                     } label: {
-                        Label(option.label, systemImage: option.icon)
-                            .font(.system(size: 16, weight: .semibold))
+                        Image(systemName: option.icon)
+                            .font(.system(size: 20, weight: .semibold))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 16)
-                            .frame(height: 44)
+                            .frame(width: 52, height: 44)
                     }
-                    .litmusGlassStyle(prominent: option.target == current.target)
+                    .litmusGlassStyle(prominent: option.target == current)
                     .buttonBorderShape(.capsule)
                     .accessibilityLabel("\(option.label) mode")
-                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                    .accessibilityAddTraits(option.target == current ? .isSelected : [])
                 }
-            } else {
-                Button {
-                    withAnimation(.smooth(duration: 0.35)) { modesExpanded = true }
-                } label: {
-                    Label(current.label, systemImage: current.icon)
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .frame(height: 44)
-                }
-                .litmusGlassStyle(prominent: true)
-                .buttonBorderShape(.capsule)
-                .accessibilityLabel("\(current.label) mode. Show other ways to answer")
-                .transition(.opacity.combined(with: .scale(scale: 0.8)))
             }
+            .padding(6)
+            .litmusGlassBackdrop(in: Capsule())
+            .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
         }
-        .padding(6)
-        .litmusGlassBackdrop(in: Capsule())
-        .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
     }
 
     private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {

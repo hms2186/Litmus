@@ -673,9 +673,7 @@ public struct OnboardingView: View {
 
     /// The tablet picture, then the curriculum chips two to a row and the grade chips.
     private func compactEducation(cardWidth: CGFloat) -> some View {
-        // Half the row each, less the padding the glass button style adds around the label (about 28 points)
-        let chipWidth: CGFloat = 116
-        return ScrollView(showsIndicators: false) {
+        ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
                 // No picture here, so everything fits above Next
                 (Text("A bit more about your ").foregroundStyle(.white) + Text("Education").foregroundStyle(onboardingYellow))
@@ -688,7 +686,7 @@ public struct OnboardingView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
                     ForEach(availableCurriculums, id: \.self) { item in
                         let offered = item == "NCERT"
-                        chip(item == "International Baccalaureate" ? "International\nBaccalaureate" : item, selected: curriculum == item, width: chipWidth) {
+                        chip(item == "International Baccalaureate" ? "International\nBaccalaureate" : item, selected: curriculum == item, width: nil) {
                             if offered { curriculum = item }
                         }
                         .opacity(offered ? 1 : 0.45)
@@ -706,7 +704,7 @@ public struct OnboardingView: View {
                     .padding(.bottom, 12)
                 HStack(spacing: 12) {
                     ForEach(9...10, id: \.self) { grade in
-                        chip(ordinal(grade), selected: academicYear == "Grade \(grade)", width: 86) {
+                        chip(ordinal(grade), selected: academicYear == "Grade \(grade)", width: nil) {
                             academicYear = "Grade \(grade)"
                         }
                     }
@@ -765,7 +763,8 @@ public struct OnboardingView: View {
             .accessibilityHidden(true)
     }
 
-    private func chip(_ title: String, selected: Bool, width: CGFloat, action: @escaping () -> Void) -> some View {
+    /// `width` nil fills the room it is given (a phone, where the chips share the row evenly and line up with the margins)
+    private func chip(_ title: String, selected: Bool, width: CGFloat?, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .scaledFont(size: 16)
@@ -775,6 +774,7 @@ public struct OnboardingView: View {
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 8)
                 .frame(width: width, height: 40)  // the glass style adds its own padding: about 50 pt in all, a standard control
+                .frame(maxWidth: width == nil ? .infinity : nil)
         }
         .litmusGlassStyle(prominent: selected)
         .buttonBorderShape(.capsule)

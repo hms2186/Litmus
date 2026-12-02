@@ -236,10 +236,15 @@ struct HomeView: View {
     private var reviseSide: CGFloat { isPortrait ? d(330) : d(420) }
 
     /// Section headings: Title 2 on a phone (the scaled-down iPad size was smaller than the body text), the scaled size otherwise.
-    private var sectionTitleSize: CGFloat { isPhoneWidth ? 22 : d(32) }
+    private var sectionTitleSize: CGFloat { usesPhoneTextSizes ? 22 : d(32) }
 
     /// A phone-sized width (iPhone, or a very narrow iPad window): the bottom cards stack instead of sitting side by side.
     private var isPhoneWidth: Bool { screenWidth < 600 }
+
+    /// An iPhone turned sideways is wide (so the iPad drawing is used) but only about 400 points tall. Its headings take the phone
+    /// sizes too, so Home reads at the same size as every other screen instead of at the larger iPad size.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var usesPhoneTextSizes: Bool { isPhoneWidth || verticalSizeClass == .compact }
 
     // MARK: - Body
 
@@ -349,7 +354,7 @@ struct HomeView: View {
             Text(activeProfile.name.isEmpty ? "Driver" : activeProfile.name)
                 .foregroundStyle(yellow)
         }
-        .scaledFont(size: isPhoneWidth ? 34 : d(58), weight: .semibold)
+        .scaledFont(size: usesPhoneTextSizes ? 34 : d(58), weight: .semibold)
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .accessibilityElement(children: .combine)
@@ -1021,26 +1026,26 @@ struct HomeView: View {
         return VStack(alignment: .leading, spacing: isPhoneWidth ? 16 : d(10)) {
             HStack(spacing: 12) {
                 Image(systemName: "target")
-                    .font(.system(size: isPhoneWidth ? 26 : d(28), weight: .bold))
+                    .font(.system(size: usesPhoneTextSizes ? 26 : d(28), weight: .bold))
                     .foregroundStyle(AppTheme.goalColor(fraction))
                 // On a phone the type follows the HIG scale: a 28 pt title, the 17 pt body size for the time studied, and the
                 // percentage as the figure of the tile
                 Text("Daily goal")
-                    .scaledFont(size: isPhoneWidth ? 28 : d(32), weight: .semibold)
+                    .scaledFont(size: usesPhoneTextSizes ? 28 : d(32), weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)
                 Text(summary)
-                    .scaledFont(size: isPhoneWidth ? 17 : 15, weight: .medium)
+                    .scaledFont(size: usesPhoneTextSizes ? 17 : 15, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
             HStack(spacing: 18) {
                 Text("\(percent)%")
-                    .scaledFont(size: isPhoneWidth ? 44 : d(36), weight: .bold)
+                    .scaledFont(size: usesPhoneTextSizes ? 44 : d(36), weight: .bold)
                     .foregroundStyle(.white)
                     .contentTransition(.numericText())
                     .fixedSize()
