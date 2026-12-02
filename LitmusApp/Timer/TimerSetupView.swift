@@ -387,8 +387,16 @@ public struct TimerSetupView: View {
         NavigationStack {
             VStack(spacing: 18) {
                 customWheel
-                Button { showCustomSheet = false } label: {
-                    Text("Set \(customDuration)")
+                // Straight to the session: choosing the time and starting are one step, as in the Clock app's timer.
+                // The sheet closes first, so the start lights do not appear behind it
+                Button {
+                    showCustomSheet = false
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(450))
+                        onLightsOut()
+                    }
+                } label: {
+                    Text("Begin")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 38)
@@ -397,6 +405,7 @@ public struct TimerSetupView: View {
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
                 .tint(AppTheme.accent)
+                .accessibilityLabel("Begin \(customDuration) focus session")
                 .padding(.horizontal, 24)
             }
             .padding(.top, 8)

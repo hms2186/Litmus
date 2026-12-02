@@ -1,6 +1,6 @@
 //
 //  LitmusTips.swift
-//  The three TipKit tips, for things a learner would not find or understand unaided. Each shows once: it goes when it is
+//  The TipKit tips, for things a learner would not find or understand unaided. Each shows once: it goes when it is
 //  closed or when the thing it points out has been done, and neither shows during the tour.
 //
 
@@ -30,4 +30,12 @@ struct KeyTermsTip: Tip {
     var title: Text { Text("Gold words are key terms") }
     var message: Text? { Text("Use them when you explain this topic in your own words.") }
     var image: Image? { Image(systemName: "highlighter") }
+}
+
+/// On a phone the review card is shorter than what it says, and nothing shows that it scrolls. Shown only while the text
+/// is longer than the card, and it goes as soon as the card has been scrolled.
+struct ReviewScrollTip: Tip {
+    var title: Text { Text("Scroll for more") }
+    var message: Text? { Text("Swipe up inside the card to read everything the review found.") }
+    var image: Image? { Image(systemName: "hand.draw") }
 }

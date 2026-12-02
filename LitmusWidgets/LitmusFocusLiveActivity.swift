@@ -201,9 +201,17 @@ private struct CountdownText: View {
         return lower...max(state.endTime, lower.addingTimeInterval(1))
     }
 
+    /// Whole minutes, rounded up: "1 min" for anything under a minute still to go, never "0 min" while the timer runs
+    /// (the Clock app's timer rounds the same way when it shows minutes only).
     private var minutesLeft: Int {
-        if state.isPaused { return state.secondsRemaining / 60 }
-        return max(0, Int(state.endTime.timeIntervalSinceNow / 60))
+        if state.isPaused { return (state.secondsRemaining + 59) / 60 }
+        return max(1, Int(ceil(state.endTime.timeIntervalSinceNow / 60)))
+    }
+
+    /// The same countdown run 59 seconds long, so that its minutes are the rounded-up ones. Only the minutes are shown
+    /// from it (when the screen is dimmed), so the extra seconds are never seen.
+    private var dimmedRange: ClosedRange<Date> {
+        range.lowerBound...range.upperBound.addingTimeInterval(59)
     }
 
     /// The widths of the digits and the colon in this font, so the card can show just the minutes or the whole time
@@ -219,9 +227,9 @@ private struct CountdownText: View {
         let w = widths
         Group {
             if state.isPaused {
-                Text(String(format: "%d:%02d", state.secondsRemaining / 60, state.secondsRemaining % 60))
+                Text(String(format: "%d:%02d", dimmed ? minutesLeft : state.secondsRemaining / 60, state.secondsRemaining % 60))
             } else {
-                Text(timerInterval: range, pauseTime: nil, countsDown: true, showsHours: false)
+                Text(timerInterval: dimmed ? dimmedRange : range, pauseTime: nil, countsDown: true, showsHours: false)
             }
         }
         .font(.system(size: size, weight: .heavy).monospacedDigit())

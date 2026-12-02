@@ -42,65 +42,80 @@ public struct CongratulationsView: View {
     /// The sheet: the popper on top, the congratulation and the question under it, the two choices at the foot, all
     /// centred in one column (HIG, Sheets: one clear task, the main action first and as wide as the content).
     private var sheetBody: some View {
-        ZStack(alignment: .bottom) {
-            // The popper stands at the foot of the sheet: the picture is cut off at the waist, so its cut edge is the
-            // sheet's own edge and the choices rest on it in glass
+        VStack(spacing: 0) {
+            // One centred column: the congratulation, what to do next, and the chapter on its own line, large enough to
+            // read at arm's length
+            VStack(spacing: 14) {
+                Text("Congratulations")
+                    .font(.system(size: 44, weight: .bold))
+                    .foregroundStyle(headlineColor)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                Text(driverName.isEmpty ? "Driver" : driverName)
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(headlineColor)
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                VStack(spacing: 6) {
+                    Text("It’s time to explain")
+                        .font(.title2)
+                        .foregroundStyle(.white.opacity(0.75))
+                    Text(topicName)
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(3)
+                }
+                .padding(.top, 8)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 52)
+            .opacity(appeared ? 1 : 0)
+            .offset(y: appeared ? 0 : 14)
+
+            // The popper stands above the choices, so it is seen whole: the picture is cut off at the waist, and the
+            // choices sit directly under that edge
             Image("congratulations_character")
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 12)
+                .frame(maxHeight: .infinity, alignment: .bottom)
                 .offset(y: appeared ? 0 : 60)
                 .opacity(appeared ? 1 : 0)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 0) {
-                VStack(spacing: 10) {
-                    Text("Congratulations \(driverName.isEmpty ? "Driver" : driverName)")
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(headlineColor)
-                        .multilineTextAlignment(.center)
-                        .minimumScaleFactor(0.7)
-                        .lineLimit(2)
-                    Text(question)
-                        .font(.title3)
-                        .foregroundStyle(.white.opacity(0.9))
-                        .multilineTextAlignment(.center)
-                        .lineLimit(4)
+            // Side by side (HIG, Buttons): the main action on the trailing side, as in an alert
+            HStack(spacing: 12) {
+                Button(action: onMoreTime) {
+                    Text("Not Yet")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
                 }
-                .padding(.top, 48)
-                .opacity(appeared ? 1 : 0)
-                .offset(y: appeared ? 0 : 14)
-                Spacer(minLength: 0)
-                VStack(spacing: 12) {
-                    Button(action: onStartRadio) {
-                        Text("Start")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 38)
-                    }
-                    .litmusProminentGlassButton()
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
-                    .tint(AppTheme.accent)
-                    .accessibilityLabel("Yes, start explaining")
-                    Button(action: onMoreTime) {
-                        Text("Not Yet")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 38)
-                    }
-                    .litmusGlassButton()
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
-                    .tint(.white)
-                    .accessibilityLabel("Not yet, I want more time")
+                .litmusGlassButton()
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(.white)
+                .accessibilityLabel("Not yet, I want more time")
+                Button(action: onStartRadio) {
+                    Text("Start")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
                 }
-                .opacity(appeared ? 1 : 0)
+                .litmusProminentGlassButton()
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(AppTheme.accent)
+                .accessibilityLabel("Yes, start explaining")
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 16)
+            .padding(.top, 12)
+            .opacity(appeared ? 1 : 0)
         }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // The system sheet's own black, not the app's red backdrop
         .presentationBackground(.black)
@@ -131,6 +146,12 @@ public struct CongratulationsView: View {
         .onAppear {
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.8)) { appeared = true }
         }
+    }
+
+    /// The chapter or topic named under "It's time to explain", or the general words when none was chosen.
+    private var topicName: String {
+        let topic = topicTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        return topic.isEmpty ? "what you learned" : topic
     }
 
     /// "It's time to explain <topic>", or the general line when no topic was chosen.

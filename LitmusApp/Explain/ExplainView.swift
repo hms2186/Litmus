@@ -17,6 +17,7 @@ import SwiftUI
 import SwiftData
 import PencilKit
 import AVFoundation
+import TipKit
 
 public enum ExplainInputMode: String, Identifiable, Hashable {
     case speak = "Speak"
@@ -57,6 +58,9 @@ struct ExplainView: View {
     /// Compact width (iPhone): the stage stacks the radio card over a row of modes. Regular width keeps the iPad layout.
     @Environment(\.horizontalSizeClass) private var sizeClass
     private var isCompact: Bool { sizeClass == .compact }
+    private let reviewScrollTip = ReviewScrollTip()
+    /// The review card's text is longer than the card, so it scrolls (the scroll tip is shown only then)
+    @State private var debriefOverflows = false
     
     // State
     @StateObject private var speechRecorder = LiveSpeechRecorder()
@@ -1521,6 +1525,12 @@ struct ExplainView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
+            if debriefOverflows && !CoachDemo.isRunning {
+                // Inline, so it covers nothing: just under the card, pointing up at it
+                TipView(reviewScrollTip, arrowEdge: .top)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+            }
             debriefButtons
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
@@ -1687,6 +1697,12 @@ struct ExplainView: View {
             }
             .defaultScrollAnchor(.top)
             .scrollBounceBehavior(.basedOnSize)
+            .onScrollGeometryChange(for: Bool.self) { $0.contentSize.height > $0.containerSize.height + 4 } action: { _, overflows in
+                debriefOverflows = overflows
+            }
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { reviewScrollTip.invalidate(reason: .actionPerformed) }
+            }
             // HIG (Scroll views): the system's own cues. The scroll bar flashes when the review appears
             .scrollIndicatorsFlash(onAppear: true)
         }

@@ -361,6 +361,15 @@ struct MainTabView: View {
                 selectedTab = .flashcards
             } else if url.scheme == "litmus", url.host == "revise" {
                 selectedTab = .flashcards
+            } else if url.scheme == "litmus", url.host == "explain" {
+                // A notification asked to explain: the same step as Start on the Congratulations sheet
+                withAnimation(AppMotionSystem.fluidPageSpring) {
+                    showCongratulations = false
+                    resetAttempt()
+                    selectedTab = .explain
+                }
+            } else if url.scheme == "litmus", url.host == "timer" {
+                withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .timer }
             }
         }
         .onChange(of: sessionTopic.id) { _, _ in if !isLapActive { refreshRecommendation() } }

@@ -56,14 +56,16 @@ enum StudyReminder {
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
         let content = UNMutableNotificationContent()
         let first = name.trimmingCharacters(in: .whitespaces)
-        content.title = first.isEmpty ? "Time to study" : "Time to study, \(first)"
+        content.title = "Time to study"
+        let who = first.isEmpty ? "" : "\(first), "
         if let topic, !topic.isEmpty {
-            content.body = "Pick up where you left off: \(topic). Fill your daily goal to keep your streak going."
+            content.body = "\(who)pick up where you left off: \(topic)."
         } else {
-            content.body = "Fill your daily goal to keep your streak going."
+            content.body = "\(who)fill your daily goal to keep your streak going."
         }
         content.threadIdentifier = "litmus.daily"
         content.sound = .default
+        content.userInfo = ["url": "litmus://timer"]
         var time = DateComponents()
         time.hour = 17
         let request = UNNotificationRequest(identifier: identifier, content: content,
