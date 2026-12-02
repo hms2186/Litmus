@@ -14,6 +14,8 @@ public struct CongratulationsView: View {
     public var topicTitle: String
     public var onMoreTime: () -> Void
     public var onStartRadio: () -> Void
+    /// On an iPhone it is the system's sheet, like first-time setup: a column that reads top to bottom
+    public var asSheet: Bool
 
     private let headlineColor = AppTheme.focusGold
     @State private var appeared = false
@@ -23,8 +25,10 @@ public struct CongratulationsView: View {
         driverName: String = "Aarushi",
         topicTitle: String = "",
         onMoreTime: @escaping () -> Void,
-        onStartRadio: @escaping () -> Void
+        onStartRadio: @escaping () -> Void,
+        asSheet: Bool = false
     ) {
+        self.asSheet = asSheet
         self.driverName = driverName
         self.topicTitle = topicTitle
         self.onMoreTime = onMoreTime
@@ -32,6 +36,84 @@ public struct CongratulationsView: View {
     }
 
     public var body: some View {
+        if asSheet { sheetBody } else { cardBody }
+    }
+
+    /// The sheet: the popper on top, the congratulation and the question under it, the two choices at the foot, all
+    /// centred in one column (HIG, Sheets: one clear task, the main action first and as wide as the content).
+    private var sheetBody: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 16)
+            Image("congratulations_character")
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 240)
+                .scaleEffect(appeared ? 1 : 0.85)
+                .opacity(appeared ? 1 : 0)
+                .accessibilityHidden(true)
+            VStack(spacing: 12) {
+                Text("Congratulations \(driverName.isEmpty ? "Driver" : driverName)")
+                    .font(.largeTitle.weight(.bold))
+                    .foregroundStyle(headlineColor)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(2)
+                Text(question)
+                    .font(.title3)
+                    .foregroundStyle(.white.opacity(0.9))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(4)
+            }
+            .padding(.top, 20)
+            .opacity(appeared ? 1 : 0)
+            .offset(y: appeared ? 0 : 14)
+            Spacer(minLength: 24)
+            VStack(spacing: 12) {
+                Button(action: onStartRadio) {
+                    Text("Start")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                }
+                .litmusProminentGlassButton()
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(AppTheme.accent)
+                .accessibilityLabel("Yes, start explaining")
+                Button(action: onMoreTime) {
+                    Text("Not Yet")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                }
+                .litmusGlassButton()
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(.white)
+                .accessibilityLabel("Not yet, I want more time")
+            }
+            .opacity(appeared ? 1 : 0)
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { AppBackground().ignoresSafeArea() }
+        .overlay {
+            if !reduceMotion {
+                ConfettiBurst(origin: UnitPoint(x: 0.5, y: 0.28))
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+        .interactiveDismissDisabled()
+        .presentationDragIndicator(.hidden)
+        .accessibilityElement(children: .contain)
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.7)) { appeared = true }
+        }
+    }
+
+    private var cardBody: some View {
         ZStack {
             AppBackground()
 

@@ -302,11 +302,15 @@ public struct TimerSetupView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
 
-                if isCustom {
-                    customWheel
-                        .id("customWheel")
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                // The wheels open out of the Custom tile and fold back into it, as the chapters do on Home
+                Group {
+                    if isCustom {
+                        customWheel
+                            .id("customWheel")
+                            .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .top)))
+                    }
                 }
+                .animation(AppMotionSystem.smooth, value: isCustom)
 
                 // Action Buttons Row: "Skip timer" & "Begin"
                 HStack(spacing: isCompact ? 14 : 18) {
@@ -372,17 +376,6 @@ public struct TimerSetupView: View {
     /// Hours and minutes, like the Clock app's timer
     private var customWheel: some View {
         VStack(spacing: 10) {
-            // Say what the wheels are for and how to use them (HIG, Pickers: label the picker and show the current value)
-            VStack(spacing: 2) {
-                Text("Set your own time")
-                    .scaledFont(size: 20, weight: .semibold)
-                    .foregroundStyle(.white)
-                Text("Swipe the wheels up or down to choose hours and minutes.")
-                    .scaledFont(size: 15, weight: .regular)
-                    .foregroundStyle(Color(white: 0.75))
-                    .multilineTextAlignment(.center)
-            }
-            .accessibilityElement(children: .combine)
             HStack {
                 Spacer()
                 HStack(spacing: 8) {

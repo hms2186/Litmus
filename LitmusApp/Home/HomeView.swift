@@ -154,11 +154,11 @@ struct HomeView: View {
     /// Greeting and subject on the left, Weekly Streaks (with the engineer waving) on the right; then the chapters to pick
     /// from, the topics of the chosen one with Start, and last Revise beside Study analysis. In portrait the top row stacks.
     private var firstScreen: some View {
-        VStack(alignment: .leading, spacing: d(28)) {
+        VStack(alignment: .leading, spacing: isPhoneWidth ? 32 : d(28)) {
             if isPortrait {
-                VStack(alignment: .leading, spacing: d(20)) {
+                VStack(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)) {
                     greetingHeader
-                    dailyGoalCard.frame(height: d(140)).coachTarget(.dailyGoal)
+                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal)
                 }
             } else {
                 HStack(alignment: .top, spacing: d(36)) {
@@ -234,6 +234,9 @@ struct HomeView: View {
 
     /// The Revise banner is a square; Study analysis takes the rest of the row, as tall as the banner.
     private var reviseSide: CGFloat { isPortrait ? d(330) : d(420) }
+
+    /// Section headings: Title 2 on a phone (the scaled-down iPad size was smaller than the body text), the scaled size otherwise.
+    private var sectionTitleSize: CGFloat { isPhoneWidth ? 22 : d(32) }
 
     /// A phone-sized width (iPhone, or a very narrow iPad window): the bottom cards stack instead of sitting side by side.
     private var isPhoneWidth: Bool { screenWidth < 600 }
@@ -346,7 +349,7 @@ struct HomeView: View {
             Text(activeProfile.name.isEmpty ? "Driver" : activeProfile.name)
                 .foregroundStyle(yellow)
         }
-        .scaledFont(size: d(58), weight: .semibold)
+        .scaledFont(size: isPhoneWidth ? 34 : d(58), weight: .semibold)
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .accessibilityElement(children: .combine)
@@ -407,7 +410,7 @@ struct HomeView: View {
 
     private var streakTitle: some View {
         (Text("Weekly ").foregroundStyle(.white) + Text("Streaks").foregroundStyle(yellow))
-            .scaledFont(size: d(32), weight: .semibold)
+            .scaledFont(size: sectionTitleSize, weight: .semibold)
             .lineLimit(1)
             .fixedSize()
             .accessibilityAddTraits(.isHeader)
@@ -626,7 +629,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: d(16)) {
             HStack(alignment: .center, spacing: d(20)) {
                 Text("Choose a Chapter")
-                    .scaledFont(size: d(32), weight: .semibold)
+                    .scaledFont(size: sectionTitleSize, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
@@ -798,7 +801,7 @@ struct HomeView: View {
         return HStack(alignment: .center, spacing: d(20)) {
             VStack(alignment: .leading, spacing: d(8)) {
                 Text("Continue where you left off")
-                    .scaledFont(size: d(32), weight: .semibold)
+                    .scaledFont(size: sectionTitleSize, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
@@ -953,10 +956,10 @@ struct HomeView: View {
         let heatSection = VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Image(systemName: "square.grid.3x3.fill")
-                    .font(.system(size: d(28), weight: .bold))
+                    .font(.system(size: isPhoneWidth ? 20 : d(28), weight: .bold))
                     .foregroundStyle(Color(red: 61/255, green: 224/255, blue: 90/255))
                 let title = Text("Study activity")
-                    .scaledFont(size: d(32), weight: .semibold)
+                    .scaledFont(size: sectionTitleSize, weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                 // Says the card opens something

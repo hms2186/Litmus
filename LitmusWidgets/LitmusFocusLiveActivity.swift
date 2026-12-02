@@ -44,11 +44,13 @@ struct LitmusFocusLiveActivity: Widget {
                 // the left, the time left on the right with a width of its own so the system never cuts it to "4...",
                 // and the topic with the sector bars below, where there is room for it to wrap
                 DynamicIslandExpandedRegion(.leading) {
-                    StudyingMark(size: 24)
+                    // Centred on the time's own height, so the book sits level with the digits
+                    StudyingMark(size: 26)
+                        .frame(height: 36, alignment: .center)
                 }
                 DynamicIslandExpandedRegion(.trailing, priority: 1) {
-                    CountdownText(state: context.state, size: 30)
-                        .frame(width: 104, alignment: .trailing)
+                    CountdownText(state: context.state, size: 30, alignment: .trailing)
+                        .frame(width: 104, height: 36, alignment: .trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 8) {
@@ -65,8 +67,9 @@ struct LitmusFocusLiveActivity: Widget {
             } compactLeading: {
                 StudyingMark(size: 15)
             } compactTrailing: {
-                CountdownText(state: context.state, size: 14)
-                    .frame(maxWidth: 54)
+                // Right-aligned in its slot, so the time ends where the island's edge does and is not pulled to the left
+                CountdownText(state: context.state, size: 14, alignment: .trailing)
+                    .frame(width: 50, alignment: .trailing)
             } minimal: {
                 Image(systemName: "flag.checkered")
                     .font(.system(size: 13, weight: .bold))
@@ -97,7 +100,6 @@ private struct LockScreenTimer: View {
             HStack(alignment: .center, spacing: 10) {
                 // The headline: the time in the accent colour, then the subject
                 CountdownText(state: state, size: 34)
-                    .frame(width: 112, alignment: .leading)
                 Text(subject)
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.85))
@@ -138,10 +140,12 @@ private struct FocusEngineer: View {
 // MARK: - Pieces
 
 /// The remaining time. While running it counts down by itself; paused, it shows the time that was left.
+/// With the screen dimmed (Always On) the system blanks the seconds ("34:--"), so only the minutes are shown then; when
+/// the screen wakes the seconds slide out beside them.
 private struct CountdownText: View {
     let state: FocusTimerAttributes.ContentState
     let size: CGFloat
-    /// With the screen dimmed (Always On) the glow is dropped, so the digits stay crisp
+    var alignment: Alignment = .leading
     @Environment(\.isLuminanceReduced) private var dimmed
 
     /// A fixed range for the system's timer text. A range built from "now" on each draw is a different value every time
@@ -151,7 +155,22 @@ private struct CountdownText: View {
         return lower...max(state.endTime, lower.addingTimeInterval(1))
     }
 
+    private var minutesLeft: Int {
+        if state.isPaused { return state.secondsRemaining / 60 }
+        return max(0, Int(state.endTime.timeIntervalSinceNow / 60))
+    }
+
+    /// The widths of the digits and the colon in this font, so the card can show just the minutes or the whole time
+    private var widths: (minutes: CGFloat, full: CGFloat) {
+        let font = UIFont.monospacedDigitSystemFont(ofSize: size, weight: .heavy)
+        func width(_ text: String) -> CGFloat { (text as NSString).size(withAttributes: [.font: font]).width }
+        let digits = String(minutesLeft).count
+        let minutes = ceil(width("0") * CGFloat(digits))
+        return (minutes, ceil(minutes + width(":") + width("0") * 2))
+    }
+
     var body: some View {
+        let w = widths
         Group {
             if state.isPaused {
                 Text(String(format: "%d:%02d", state.secondsRemaining / 60, state.secondsRemaining % 60))
@@ -161,11 +180,14 @@ private struct CountdownText: View {
         }
         .font(.system(size: size, weight: .heavy).monospacedDigit())
         .foregroundStyle(Paint.sectorYellow)
-        .multilineTextAlignment(.leading)
-        .minimumScaleFactor(0.6)
         .lineLimit(1)
+        .multilineTextAlignment(.leading)
+        // The text gets exactly the width of the whole time; the box around it is then cut to the minutes when dimmed
+        .frame(width: w.full, alignment: .leading)
+        .frame(width: dimmed ? w.minutes : w.full, alignment: .leading)
+        .clipped()
+        .animation(.smooth(duration: 0.45), value: dimmed)
         .contentTransition(.identity)
-        .transaction { $0.animation = nil }
     }
 }
 
@@ -192,11 +214,20 @@ private struct SectorBars: View {
         return min(1, max(0, Date.now.timeIntervalSince(state.startTime) / total))
     }
 
+    /// Where the timer will be in a few seconds. The card is redrawn with a fresh state every few seconds, and the car glides
+    /// to this point over that time, so it keeps moving between redraws instead of standing still.
+    private static let lead: TimeInterval = 5
+    private var leadProgress: Double {
+        if state.isPaused { return progress }
+        let total = max(1, state.endTime.timeIntervalSince(state.startTime))
+        return min(1, max(0, Date.now.addingTimeInterval(Self.lead).timeIntervalSince(state.startTime) / total))
+    }
+
     /// The car's centre: sector by sector, then along that sector's bar.
     private func carCentre(in width: CGFloat) -> CGFloat {
         let segment = (width - carRoom - 2 * Self.spacing) / 3
         let bar = max(1, segment - Self.iconWidth - Self.spacing)
-        let p = progress * 3
+        let p = leadProgress * 3
         let sector = min(2, Int(p))
         let fraction = min(1, max(0, p - Double(sector)))
         return carRoom + CGFloat(sector) * (segment + Self.spacing) + bar * CGFloat(fraction)
@@ -207,7 +238,8 @@ private struct SectorBars: View {
             ForEach(0..<3, id: \.self) { index in
                 HStack(spacing: Self.spacing) {
                     bar(index)
-                    if index == 2 { FinishFlag(size: Self.iconWidth) } else { CoinMark(size: Self.iconWidth) }
+                    if index == 2 { FinishFlag(size: Self.iconWidth, passed: progress >= 1) }
+                    else { CoinMark(size: Self.iconWidth, passed: progress * 3 >= Double(index + 1)) }
                 }
             }
         }
@@ -219,7 +251,7 @@ private struct SectorBars: View {
                     // The same car as on the timer screen's track
                     F1CarView(ring: tyre, running: !state.isPaused, width: carWidth)
                         .position(x: carCentre(in: geo.size.width), y: geo.size.height / 2)
-                        .animation(dimmed ? nil : .linear(duration: 2), value: progress)
+                        .animation(dimmed || state.isPaused ? nil : .linear(duration: Self.lead), value: leadProgress)
                         .accessibilityHidden(true)
                 }
             }
@@ -261,32 +293,61 @@ private struct StudyingMark: View {
 }
 
 /// The app's coin (as in its coin badge): a gold disc with a darker face and a "$", the checkpoint at the end of each sector.
+/// Once the car has passed it, it turns into the green tick the timer screen shows.
 private struct CoinMark: View {
     let size: CGFloat
+    var passed = false
 
     var body: some View {
         ZStack {
-            Circle().fill(Color(red: 255/255, green: 197/255, blue: 89/255))
-            Circle().fill(Color(red: 176/255, green: 119/255, blue: 13/255)).padding(size * 0.09)
-            Text("$")
-                .font(.system(size: size * 0.5, weight: .bold))
-                .foregroundStyle(Color(red: 255/255, green: 214/255, blue: 130/255))
+            if passed {
+                PassedMark(size: size)
+            } else {
+                Circle().fill(Color(red: 255/255, green: 197/255, blue: 89/255))
+                Circle().fill(Color(red: 176/255, green: 119/255, blue: 13/255)).padding(size * 0.09)
+                Text("$")
+                    .font(.system(size: size * 0.5, weight: .bold))
+                    .foregroundStyle(Color(red: 255/255, green: 214/255, blue: 130/255))
+            }
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
 }
 
+/// The green tick of a checkpoint that has been passed, as on the timer screen.
+private struct PassedMark: View {
+    let size: CGFloat
+    private let green = Color(red: 46/255, green: 204/255, blue: 113/255)
+
+    var body: some View {
+        ZStack {
+            Circle().fill(green.opacity(0.25))
+            Circle().stroke(green, lineWidth: max(2, size * 0.09)).padding(size * 0.05)
+            Image(systemName: "checkmark")
+                .font(.system(size: size * 0.5, weight: .bold))
+                .foregroundStyle(green)
+        }
+    }
+}
+
 /// The chequered flag that ends the last sector.
 private struct FinishFlag: View {
     let size: CGFloat
+    var passed = false
 
     var body: some View {
-        Image(systemName: "flag.checkered")
-            .font(.system(size: size * 0.8, weight: .semibold))
-            .foregroundStyle(.white)
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
+        Group {
+            if passed {
+                PassedMark(size: size)
+            } else {
+                Image(systemName: "flag.checkered")
+                    .font(.system(size: size * 0.8, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 

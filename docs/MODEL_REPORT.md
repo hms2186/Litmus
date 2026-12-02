@@ -906,3 +906,13 @@ rules do not require).
   them; the loss sits in the checks themselves (long, example-laden points that want every example), as already noted for the 286 longest checks.
 - **Decision:** nothing in the grader changed. A change here has no wrong-answer run to bound false passes, and wrong passes must stay at 13 of 711.
   The next safe step is unchanged: the reviewed split of the longest checks, then the labelled and held-out reruns.
+
+## 2 Dec 2026, relevance retry tried and not adopted
+
+The re-check on the 200 answers showed that a lone relevance check sometimes gets an unusable (broken JSON) reply, and
+that asking again with the same prompt gives the same reply, because the model decodes greedily. A retry that re-asked the
+single check as "reply with one word: true or false" was built, with four unit tests (146 checks passing).
+
+The regression gate then failed: 30-answer set 23/30, below the floor of 24 (false passes 0, lost correct 0, adversarial
+19/21 at its floor). The change does not beat the current behaviour on the gate, so under the rule "add only if truly
+better" it was reverted. The patch is kept outside the repo; the grader is unchanged from the last committed version.

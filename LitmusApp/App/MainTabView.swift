@@ -124,6 +124,31 @@ struct MainTabView: View {
                     )
     }
 
+    /// The end-of-lap screen: the system's sheet on an iPhone (as first-time setup is), a full card on iPad
+    private func congratulationsView(asSheet: Bool) -> some View {
+        CongratulationsView(
+            driverName: profile.name,
+            topicTitle: sessionTopic.title,
+            onMoreTime: {
+                // Back to choosing a timer, not back onto the track
+                withAnimation(AppMotionSystem.fluidPageSpring) {
+                    showCongratulations = false
+                    lapClock.remaining = Int(focusMinutes * 60)
+                    selectedTab = .timer
+                }
+            },
+            onStartRadio: {
+                // On to the Explain stage
+                withAnimation(AppMotionSystem.fluidPageSpring) {
+                    showCongratulations = false
+                    resetAttempt()
+                    selectedTab = .explain
+                }
+            },
+            asSheet: asSheet
+        )
+    }
+
     var body: some View {
         ZStack {
             AppBackground()
@@ -191,27 +216,8 @@ struct MainTabView: View {
                     .zIndex(190)
             }
 
-            if showCongratulations {
-                CongratulationsView(
-                    driverName: profile.name,
-                    topicTitle: sessionTopic.title,
-                    onMoreTime: {
-                        // Back to choosing a timer, not back onto the track
-                        withAnimation(AppMotionSystem.fluidPageSpring) {
-                            showCongratulations = false
-                            lapClock.remaining = Int(focusMinutes * 60)
-                            selectedTab = .timer
-                        }
-                    },
-                    onStartRadio: {
-                        // On to the Explain stage
-                        withAnimation(AppMotionSystem.fluidPageSpring) {
-                            showCongratulations = false
-                            resetAttempt()
-                            selectedTab = .explain
-                        }
-                    }
-                )
+            if showCongratulations && !isPhone {
+                congratulationsView(asSheet: false)
                 .screenChangeTransition()
                 .zIndex(250)
                 .ignoresSafeArea()
@@ -274,6 +280,9 @@ struct MainTabView: View {
                 .transition(.opacity)
                 .accessibilityAddTraits(.isModal)
             }
+        }
+        .sheet(isPresented: Binding(get: { showCongratulations && isPhone }, set: { _ in })) {
+            congratulationsView(asSheet: true)
         }
         .sheet(isPresented: $showTopicChange) { topicChangeSheet }
         // The tour is a demo: what is tried in it works, and none of it is saved
