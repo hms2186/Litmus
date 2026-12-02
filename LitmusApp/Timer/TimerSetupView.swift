@@ -162,7 +162,18 @@ public struct TimerSetupView: View {
     private var isCompact: Bool { sizeClass == .compact }
 
     public var body: some View {
-        timerBody
+        ScrollViewReader { proxy in
+            timerBody
+                // Choosing Custom Timer opens the wheels below the tiles, where they could be out of sight: the page moves
+                // to them, so the next step (set the hours and minutes) is on screen and the choice is not left unexplained
+                .onChange(of: isCustom) { _, nowCustom in
+                    guard nowCustom else { return }
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(350))
+                        withAnimation(AppMotionSystem.smooth) { proxy.scrollTo("customWheel", anchor: .center) }
+                    }
+                }
+        }
     }
 
     private var timerBody: some View {
@@ -293,6 +304,7 @@ public struct TimerSetupView: View {
 
                 if isCustom {
                     customWheel
+                        .id("customWheel")
                         .transition(.opacity.combined(with: .move(edge: .top)))
                 }
 
@@ -359,37 +371,46 @@ public struct TimerSetupView: View {
 
     /// Hours and minutes, like the Clock app's timer
     private var customWheel: some View {
-        HStack {
-            Spacer()
-            HStack(spacing: 8) {
-                Text("Custom Timer")
-                    .scaledFont(size: 17, weight: .regular)
+        VStack(spacing: 10) {
+            // Say what the wheels are for and how to use them (HIG, Pickers: label the picker and show the current value)
+            VStack(spacing: 2) {
+                Text("Set your own time")
+                    .scaledFont(size: 20, weight: .semibold)
+                    .foregroundStyle(.white)
+                Text("Swipe the wheels up or down to choose hours and minutes.")
+                    .scaledFont(size: 15, weight: .regular)
                     .foregroundStyle(Color(white: 0.75))
-                    .padding(.trailing, 12)
-                Picker("Hours", selection: wheelHours) {
-                    ForEach(0...3, id: \.self) { Text("\($0)").tag($0) }
-                }
-                .pickerStyle(.wheel)
-                .frame(width: 70, height: 120)
-                .clipped()
-                Text("hr").scaledFont(size: 15, weight: .medium).foregroundStyle(Color(white: 0.6))
-                Picker("Minutes", selection: wheelMinutes) {
-                    ForEach(0...59, id: \.self) { Text("\($0)").tag($0) }
-                }
-                .pickerStyle(.wheel)
-                .frame(width: 70, height: 120)
-                .clipped()
-                Text("min").scaledFont(size: 15, weight: .medium).foregroundStyle(Color(white: 0.6))
+                    .multilineTextAlignment(.center)
             }
-            .environment(\.colorScheme, .dark)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 8)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(Color.white.opacity(0.18), lineWidth: 0.75)
-            )
-            Spacer()
+            .accessibilityElement(children: .combine)
+            HStack {
+                Spacer()
+                HStack(spacing: 8) {
+                    Picker("Hours", selection: wheelHours) {
+                        ForEach(0...3, id: \.self) { Text("\($0)").tag($0) }
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(width: 70, height: 120)
+                    .clipped()
+                    Text("hr").scaledFont(size: 15, weight: .medium).foregroundStyle(Color(white: 0.6))
+                    Picker("Minutes", selection: wheelMinutes) {
+                        ForEach(0...59, id: \.self) { Text("\($0)").tag($0) }
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(width: 70, height: 120)
+                    .clipped()
+                    Text("min").scaledFont(size: 15, weight: .medium).foregroundStyle(Color(white: 0.6))
+                }
+                .environment(\.colorScheme, .dark)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 8)
+                .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .stroke(Color.white.opacity(0.18), lineWidth: 0.75)
+                )
+                Spacer()
+            }
         }
     }
 

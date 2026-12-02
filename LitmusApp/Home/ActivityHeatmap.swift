@@ -43,7 +43,15 @@ struct ActivityHeatmap: View {
                 guard let day = calendar.date(byAdding: .day, value: offset, to: cursor), day >= year.start, day < end else { return nil }
                 return day
             }
-            result.append(week)
+            // A week that runs over a month end is drawn as two columns, one for the days in each month, so every day
+            // sits under its own month's name (the 1st to the 5th of December is under "Dec", not the end of November).
+            let months = Set(week.compactMap { $0 }.map { calendar.component(.month, from: $0) })
+            if months.count > 1, let firstMonth = week.compactMap({ $0 }).first.map({ calendar.component(.month, from: $0) }) {
+                result.append(week.map { day in day.flatMap { calendar.component(.month, from: $0) == firstMonth ? $0 : nil } })
+                result.append(week.map { day in day.flatMap { calendar.component(.month, from: $0) != firstMonth ? $0 : nil } })
+            } else {
+                result.append(week)
+            }
             guard let next = calendar.date(byAdding: .day, value: 7, to: cursor) else { break }
             cursor = next
         }

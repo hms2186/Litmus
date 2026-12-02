@@ -89,17 +89,22 @@ public final class LiveActivityManager: ObservableObject {
         )
     }
 
+    /// Ends the timer's Live Activity, and any other of this app's: one left over from an earlier launch (the app was
+    /// closed or restarted while a timer ran) has no reference here, and would otherwise keep counting on the Lock Screen
+    /// and in the Dynamic Island with no timer behind it.
     public func endFocusActivity() {
-        guard let activity = currentActivity else { return }
+        var running = Activity<FocusTimerAttributes>.activities
+        if let current = currentActivity, !running.contains(where: { $0.id == current.id }) { running.append(current) }
+        currentActivity = nil
+        activeActivityID = nil
+        isActivityActive = false
+        guard !running.isEmpty else { return }
         Task { @MainActor in
-            await activity.end(nil, dismissalPolicy: .immediate)
-            self.currentActivity = nil
-            self.activeActivityID = nil
-            self.isActivityActive = false
+            for activity in running { await activity.end(nil, dismissalPolicy: .immediate) }
             print("ActivityKit: Live activity ended")
         }
     }
-    
+
     // MARK: - Convenient Lap Lifecycle Helpers
     public func startLapActivity(
         topicTitle: String,

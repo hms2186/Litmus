@@ -44,10 +44,7 @@ struct LitmusFocusLiveActivity: Widget {
                 // the left, the time left on the right with a width of its own so the system never cuts it to "4...",
                 // and the topic with the sector bars below, where there is room for it to wrap
                 DynamicIslandExpandedRegion(.leading) {
-                    HStack(spacing: 8) {
-                        StudyingMark(size: 20)
-                        TyreBadge(compound: context.attributes.tyreCompound)
-                    }
+                    StudyingMark(size: 24)
                 }
                 DynamicIslandExpandedRegion(.trailing, priority: 1) {
                     CountdownText(state: context.state, size: 30)
@@ -61,15 +58,12 @@ struct LitmusFocusLiveActivity: Widget {
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        SectorBars(state: context.state, height: 6)
+                        SectorBars(state: context.state, height: 6, showsCar: true, tyre: Paint.tyre(context.attributes.tyreCompound))
                     }
                     .padding(.top, 2)
                 }
             } compactLeading: {
-                HStack(spacing: 5) {
-                    StudyingMark(size: 13)
-                    TyreBadge(compound: context.attributes.tyreCompound, compact: true)
-                }
+                StudyingMark(size: 15)
             } compactTrailing: {
                 CountdownText(state: context.state, size: 14)
                     .frame(maxWidth: 54)
@@ -99,34 +93,32 @@ private struct LockScreenTimer: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center, spacing: 10) {
-                VStack(alignment: .leading, spacing: 4) {
-                    // The headline, like "1 min until pickup": the time in the accent colour, then what it is
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        CountdownText(state: state, size: 34)
-                            .frame(width: 112, alignment: .leading)
-                        Text("left · \(subject)")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.85))
-                            .lineLimit(1)
-                    }
-                    Text(state.topicTitle)
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.white)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                FocusEngineer(height: 62)
+                // The headline: the time in the accent colour, then the subject
+                CountdownText(state: state, size: 34)
+                    .frame(width: 112, alignment: .leading)
+                Text(subject)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.85))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                FocusEngineer(height: 46)
             }
+            // The topic has the whole width and as many lines as it needs, so it is never cut off with dots
+            Text(state.topicTitle)
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(.white)
+                .lineLimit(3)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             SectorBars(state: state, height: 6, showsCar: true, tyre: Paint.tyre(attributes.tyreCompound))
         }
         .padding(.horizontal, 18)
-        .padding(.top, 14)
-        .padding(.bottom, 14)
+        .padding(.top, 12)
+        .padding(.bottom, 12)
     }
 }
 
@@ -187,11 +179,11 @@ private struct SectorBars: View {
     @Environment(\.isLuminanceReduced) private var dimmed
 
     private let colors = [Paint.sectorRed, Paint.sectorBlue, Paint.sectorYellow]
-    private let carWidth: CGFloat = 60
+    private let carWidth: CGFloat = 40
     private static let spacing: CGFloat = 8
     private static let iconWidth: CGFloat = 24
     /// Room before the first bar, where the car stands at the start
-    private var carRoom: CGFloat { showsCar ? 26 : 0 }
+    private var carRoom: CGFloat { showsCar ? 18 : 0 }
 
     /// How far through the timer it is as this view is drawn: from the clock while it runs, as it stood while paused.
     private var progress: Double {

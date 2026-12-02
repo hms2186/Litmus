@@ -438,9 +438,11 @@ private struct ProfilePickerPanel: View {
     @State private var newMonogramSeed: Int?
     @State private var pendingDelete: LearnerProfile?
 
-    private let columns = [GridItem(.fixed(104), spacing: 22), GridItem(.fixed(104), spacing: 22), GridItem(.fixed(104), spacing: 22)]
-
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+    /// Smaller pictures on a phone (a popover there is only as wide as the screen allows), the Apple TV size on iPad
+    private var picture: CGFloat { isPhone ? 64 : 96 }
+    private var cell: CGFloat { isPhone ? 76 : 104 }
+    private var columns: [GridItem] { Array(repeating: GridItem(.fixed(cell), spacing: isPhone ? 12 : 22), count: 3) }
 
     private func addProfileFlow(asSheet: Bool) -> some View {
         OnboardingView(
@@ -466,13 +468,13 @@ private struct ProfilePickerPanel: View {
     }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 20) {
+        LazyVGrid(columns: columns, spacing: isPhone ? 14 : 20) {
             ForEach(store.profiles) { profile in
                 profileButton(profile)
             }
             addButton
         }
-        .padding(24)
+        .padding(isPhone ? 16 : 24)
         .preferredColorScheme(.dark)
         // A phone shows it as the system's own sheet; an iPad as a full screen page
         .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false) }
@@ -493,23 +495,23 @@ private struct ProfilePickerPanel: View {
             close()
         } label: {
             VStack(spacing: 8) {
-                ProfileAvatar(index: profile.avatar, size: 96, ring: .white.opacity(0.18), name: profile.name,
+                ProfileAvatar(index: profile.avatar, size: picture, ring: .white.opacity(0.18), name: profile.name,
                               monogramSeed: profile.monogramSeed ?? ProfileAvatar.hashSeed(ProfileAvatar.initials(of: profile.name)))
                     .overlay(alignment: .topTrailing) {
                         if isActive {
                             Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 26))
+                                .font(.system(size: isPhone ? 20 : 26))
                                 .symbolRenderingMode(.palette)
                                 .foregroundStyle(.white, Color(red: 48/255, green: 209/255, blue: 88/255))
                                 .offset(x: 4, y: -4)
                         }
                     }
                 Text(name)
-                    .scaledFont(size: 16, weight: .medium)
+                    .scaledFont(size: isPhone ? 14 : 16, weight: .medium)
                     .foregroundStyle(.white)
                     .lineLimit(1)
             }
-            .frame(width: 104)
+            .frame(width: cell)
             .contentShape(Rectangle())
         }
         .buttonStyle(.pressSpring)
@@ -526,16 +528,16 @@ private struct ProfilePickerPanel: View {
         Button { showAdd = true } label: {
             VStack(spacing: 8) {
                 Image(systemName: "plus")
-                    .font(.system(size: 34, weight: .semibold))
+                    .font(.system(size: isPhone ? 26 : 34, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 96, height: 96)
+                    .frame(width: picture, height: picture)
                     .background(Color.white.opacity(0.14), in: Circle())
                 Text("Add Profile")
-                    .scaledFont(size: 16, weight: .medium)
+                    .scaledFont(size: isPhone ? 14 : 16, weight: .medium)
                     .foregroundStyle(.white)
                     .lineLimit(1)
             }
-            .frame(width: 104)
+            .frame(width: cell)
             .contentShape(Rectangle())
         }
         .buttonStyle(.pressSpring)

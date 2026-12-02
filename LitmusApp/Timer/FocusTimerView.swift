@@ -477,7 +477,7 @@ public struct FocusTimerView: View {
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
-                    LiveActivityManager.shared.endLapActivity()
+                    // The "End this session early?" alert decides; the Live Activity ends there, not on this tap
                     onBoxBox()
                 } label: { Label("Back to Timer Setup", systemImage: "chevron.backward") }
                 .tint(.white)

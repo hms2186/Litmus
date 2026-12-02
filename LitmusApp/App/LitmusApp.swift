@@ -67,6 +67,8 @@ struct LitmusApp: App {
         AppMaintenance.registerBackgroundTask(container: Self.container, transport: Self.transport)
         // A lap does not survive the app being closed, so a shield left behind by one is lifted at launch
         ScreenTimeManager.shared.reconcileShield(coldLaunch: true)
+        // Likewise a timer's Live Activity: with the lap gone, one still counting on the Lock Screen is a leftover
+        Task { @MainActor in LiveActivityManager.shared.endFocusActivity() }
     }
 
     var body: some Scene {

@@ -495,14 +495,16 @@ struct HomeView: View {
                 }
             }
             .frame(width: marker, height: marker)
+            // The day is a circle of its own, the shape of its ring: interactive glass, like the back and close buttons
+            .padding(4)
+            .litmusGlass(interactive: true, in: Circle())
+            .overlay { if isToday && !isPhoneWidth { Circle().strokeBorder(yellow, lineWidth: 1.5) } }
         }
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)
         .padding(.vertical, d(8))
-        .litmusGlass(interactive: true, in: shape)
-        .overlay { if isToday && !isPhoneWidth { shape.strokeBorder(yellow, lineWidth: 1.5) } }
         .contentShape(shape)
-        .contentShape(.hoverEffect, shape)
+        .contentShape(.hoverEffect, Circle())
         .animation(AppMotionSystem.smooth, value: done)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(date.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(status)\(isToday ? ", today" : "")")
@@ -1016,24 +1018,26 @@ struct HomeView: View {
         return VStack(alignment: .leading, spacing: isPhoneWidth ? 16 : d(10)) {
             HStack(spacing: 12) {
                 Image(systemName: "target")
-                    .font(.system(size: d(28), weight: .bold))
+                    .font(.system(size: isPhoneWidth ? 26 : d(28), weight: .bold))
                     .foregroundStyle(AppTheme.goalColor(fraction))
+                // On a phone the type follows the HIG scale: a 28 pt title, the 17 pt body size for the time studied, and the
+                // percentage as the figure of the tile
                 Text("Daily goal")
-                    .scaledFont(size: d(32), weight: .semibold)
+                    .scaledFont(size: isPhoneWidth ? 28 : d(32), weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)
                 Text(summary)
-                    .scaledFont(size: 15, weight: .medium)
+                    .scaledFont(size: isPhoneWidth ? 17 : 15, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
             HStack(spacing: 18) {
                 Text("\(percent)%")
-                    .scaledFont(size: d(36), weight: .bold)
+                    .scaledFont(size: isPhoneWidth ? 44 : d(36), weight: .bold)
                     .foregroundStyle(.white)
                     .contentTransition(.numericText())
                     .fixedSize()
