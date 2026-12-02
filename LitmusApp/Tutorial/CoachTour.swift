@@ -21,7 +21,7 @@ enum CoachTarget: Hashable {
 enum CoachEvent: Hashable {
     case chapterOpened, chapterClosed, topicPicked
     case timerStarted, timerSkipped
-    case explainSpeaking, explainSketching, explainTyping, explainChecked
+    case explainSpeaking, explainSketching, explainTyping, explainChecking, explainChecked
     case deckOpened
 }
 
@@ -142,26 +142,27 @@ enum CoachScript {
     /// An iPhone cannot take Apple Pencil, so its Explain step offers Speak and Type only (the mic and the keyboard in the dock)
     private static var explainStep: CoachStep {
         if UIDevice.current.userInterfaceIdiom == .phone {
-            return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
+            // The whole dock is lit (the microphone and the keyboard button in it), since either one is a way to answer
+            return CoachStep(tab: .explain, target: .explainMic, title: "3. Explain it",
                   text: "Say it or type it: tap the microphone to speak, or the keyboard to type. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
                   action: "Try it: speak or type.",
-                  guide: "Tap the keyboard to type, or the big microphone to speak.",
-                  focus: [.explainModes, .explainMic, .explainPrompt],
-                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
-                           .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback; the tour moves on in a moment, or tap Next.", done: true)],
-                  autoNext: [.explainChecked: 8])
+                  guide: "Tap the microphone to speak, or the keyboard to type.",
+                  focus: [.explainMic, .explainPrompt],
+                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic in your own words, then tap Tap to finish."),
+                           .explainTyping: CoachGuide(text: "Type a sentence or two in your own words, then tap Done at the top."),
+                           .explainChecking: CoachGuide(text: "Checking your answer…"),
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
         }
         return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
                   text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
                   action: "Try it: speak, sketch or type.",
                   guide: "Choose Sketch or Type, or tap the big microphone to speak.",
                   focus: [.explainModes, .explainMic, .explainPrompt],
-                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
-                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done. Tap Next any time.", done: true),
-                           .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback; the tour moves on in a moment, or tap Next.", done: true)],
-                  autoNext: [.explainChecked: 8])
+                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic in your own words, then tap Tap to finish."),
+                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done."),
+                           .explainTyping: CoachGuide(text: "Type a sentence or two in your own words, then tap Done."),
+                           .explainChecking: CoachGuide(text: "Checking your answer…"),
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
     }
 
     static let steps: [CoachStep] = [
@@ -174,24 +175,21 @@ enum CoachScript {
                   focus: [.chapters],
                   follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
                            .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters]),
-                           .topicPicked: CoachGuide(text: "Topic chosen. On to the timer.", done: true)],
-                  autoNext: [.topicPicked: 1.2]),
+                           .topicPicked: CoachGuide(text: "Topic chosen. Tap Next to set the timer.", done: true)]),
         CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
                   text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
                   action: "Try it: pick a time, then tap Begin.",
                   guide: "Tap a focus time, then tap Begin.",
                   focus: [.timerCard],
-                  follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Moving on in a moment, or tap Next.", done: true)],
-                  advances: .timerSkipped,
-                  autoNext: [.timerStarted: 3]),
+                  follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next to go on.", done: true)],
+                  advances: .timerSkipped),
         explainStep,
         CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
                   text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
                   action: "Try it: open a deck.",
                   guide: "Tap any chapter to open its deck.",
                   focus: [.decks],
-                  follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards. Moving on in a moment, or tap Next.", done: true)],
-                  autoNext: [.deckOpened: 5]),
+                  follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
         CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
                   text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
         CoachStep(tab: .home, title: "You are ready",
@@ -282,7 +280,7 @@ struct CoachTourView: View {
                 if !trying { startTrying() }
                 // Once the step has been tried, a later "not yet" message does not take Next away again
                 if next.done || guide?.done != true { withAnimation(stateMotion) { guide = next } }
-                // Done right: on to the next step without another tap
+                // A step can move on by itself after an event (none does now: every step waits for Next)
                 if let delay = step.autoNext[event] {
                     autoNextTask?.cancel()
                     let current = index

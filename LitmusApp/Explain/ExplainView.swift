@@ -620,7 +620,10 @@ struct ExplainView: View {
             }
         }
         .onChange(of: isEvaluating) { _, checking in
-            if checking { AccessibilityNotification.Announcement("Checking your explanation").post() }
+            if checking {
+                AccessibilityNotification.Announcement("Checking your explanation").post()
+                CoachDemo.send(.explainChecking)
+            }
         }
         .onChange(of: evaluated) { _, done in
             if done {

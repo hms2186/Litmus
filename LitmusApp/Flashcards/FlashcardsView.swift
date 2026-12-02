@@ -1015,6 +1015,7 @@ struct CardFullScreenView: View {
     @AppStorage(CardNarrator.rateKey) private var speechRate = Double(AVSpeechUtteranceDefaultSpeechRate)
 
     private var reading: Bool { narrator.narratingCardID == card.id }
+    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
     /// The word being read, relative to the card's text (the narration starts with the title).
     private var bodySpokenRange: NSRange? {
@@ -1037,8 +1038,9 @@ struct CardFullScreenView: View {
         }
         .font(.system(size: 19))
         .padding(.horizontal, 20).padding(.vertical, 12)
-        .frame(width: 440)
+        .frame(maxWidth: 440)
         .litmusGlass(in: Capsule())
+        .padding(.horizontal, 16)
         .padding(.bottom, 24)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Reading speed")
@@ -1061,14 +1063,15 @@ struct CardFullScreenView: View {
                 Color.black.opacity(0.55).ignoresSafeArea()
                 VStack(spacing: 20) {
                     // The same highlighted keywords and read-along as on the deck card, set larger; the diagram scrolls with it
-                    NarratedText(text: card.body, keywords: card.keywords, spokenRange: bodySpokenRange, fontSize: 34,
-                                 imageName: card.imageName, imageMaxHeight: 300,
+                    NarratedText(text: card.body, keywords: card.keywords, spokenRange: bodySpokenRange, fontSize: isPhone ? 20 : 34,
+                                 imageName: card.imageName, imageMaxHeight: isPhone ? 240 : 300,
                                  imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption,
                                  onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) })
                         .frame(maxWidth: 900)
                 }
-                .padding(.horizontal, 48)
-                .padding(.top, 88)
+                // An iPhone is narrow: smaller margins, so the text runs the width of the screen at about the system's text size
+                .padding(.horizontal, isPhone ? 8 : 48)
+                .padding(.top, isPhone ? 96 : 88)
                 .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
             }

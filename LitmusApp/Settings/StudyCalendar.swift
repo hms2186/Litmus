@@ -237,6 +237,19 @@ struct StudyCalendarSheet: View {
         .animation(.smooth(duration: 0.2), value: monthOffset)
     }
 
+    /// One dot for each topic studied (up to three), drawn just below the day number
+    @ViewBuilder
+    private func topicDots(count: Int, show: Bool) -> some View {
+        if show {
+            HStack(spacing: 3) {
+                ForEach(0..<min(count, 3), id: \.self) { _ in
+                    Circle().fill(topicChip).frame(width: 6, height: 6)
+                }
+            }
+            .offset(y: 9)
+        }
+    }
+
     private func dayCell(_ day: Date, isFirstCell: Bool, cellWidth: CGFloat) -> some View {
         let inMonth = calendar.isDate(day, equalTo: monthStart, toGranularity: .month)
         let isToday = calendar.isDateInToday(day)
@@ -270,6 +283,8 @@ struct StudyCalendarSheet: View {
                             if isToday { Circle().fill(calendarAccent) }
                             else if isSelected { Circle().fill(Color.white.opacity(0.22)) }
                         }
+                        // The dots sit centred under the day number (as in Apple's Calendar), not at the cell's edge
+                        .overlay(alignment: .bottom) { topicDots(count: topics.count, show: cellWidth < 90) }
                     if circled && showsMonth {
                         Text(day.formatted(.dateTime.month(.abbreviated)))
                             .scaledFont(size: 17, weight: isToday ? .semibold : .regular)
@@ -280,9 +295,8 @@ struct StudyCalendarSheet: View {
                 }
                 .padding(.trailing, 4)
                 if cellWidth < 90 {
-                    HStack(spacing: 3) {
-                        ForEach(0..<min(topics.count, 3), id: \.self) { _ in Circle().fill(topicChip).frame(width: 6, height: 6) }
-                    }
+                    // The dots are drawn under the number above; this keeps their row of space
+                    Color.clear.frame(height: 6)
                 } else {
                     // What was studied, as a full-width bar across the cell, like an event in Apple's Calendar; any more are counted at its end
                     if let first = topics.first {

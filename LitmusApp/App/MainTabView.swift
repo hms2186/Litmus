@@ -562,7 +562,7 @@ struct MainTabView: View {
             // makes the system's scroll edge effect fade the page under them (Apple: custom bars with controls over
             // scrolling content register the effect with safeAreaBar). Other screens keep them floating.
             // The page also fades out under the floating tab bar, upright and sideways
-            .litmusBottomFadeBar(enabled: usesControlsBar, height: isPhoneLandscape ? 60 : 24)
+            .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && LitmusTopControlsBar.isSupported && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
                     // Sideways there is no status bar, so the controls get a little more room from the top edge, and on Home
