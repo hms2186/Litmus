@@ -790,3 +790,10 @@ rules do not require).
 - **Limit:** the missing-fact bucket exposed that 5 of 107 answers missing a whole fact already pass in the baseline (and about the same
   share of two-part points). That is a weakness of the existing grader on two-part points, not of the fixes, and a real lead for a
   later change; every change must be checked on this bucket as well.
+
+### 2 Dec 2026, a coverage floor for two-part points: no separation, not built
+
+- **Tried (offline, no new model run):** reject a confirmed quote when it covers too little of the point's content words, to catch
+  the 5 baseline wrong passes on two-part points. Their quotes cover 0.21 to 0.43 of the point; of 1,087 correct required-core
+  confirmations, 10 per cent cover under 0.25 and 19 per cent under 0.35, so any floor that catches two of the five rejects one correct
+  tick in ten. Not added. The remaining route is a model-side check that every part of a two-part point is stated (tested earlier, no effect).
