@@ -1,8 +1,8 @@
 # Litmus
 
-An on-device tutor for iPad that helps students learn by explaining. A student picks a chapter and a topic, runs a focus timer on a race circuit, then explains the topic aloud, in writing or with Apple Pencil. Litmus checks the explanation against the curriculum and shows what was right, what was missing and what to try next.
+An on-device tutor for iPad and iPhone that helps students learn by explaining. A student picks a chapter and a topic, runs a focus timer on a race circuit, then explains the topic aloud, in writing or with Apple Pencil. Litmus checks the explanation against the curriculum and shows what was right, what was missing and what to try next.
 
-![Platform](https://img.shields.io/badge/platform-iPadOS%2018%2B-blue) ![Language](https://img.shields.io/badge/Swift-SwiftUI-orange) ![Privacy](https://img.shields.io/badge/privacy-on--device-green)
+![Platform](https://img.shields.io/badge/platform-iPadOS%20%7C%20iOS%2018%2B-blue) ![Language](https://img.shields.io/badge/Swift-SwiftUI-orange) ![Privacy](https://img.shields.io/badge/privacy-on--device-green)
 
 ## Overview
 
@@ -22,15 +22,15 @@ The app covers the NCERT syllabus for Class 9 and Class 10 Science, and for Clas
 To build and run Litmus you need:
 
 - A Mac with **Xcode 26.6** or later.
-- An iPad (or the iPad simulator) running **iPadOS 18** or later. The on-device grading model needs iPadOS 26 or later on a device that supports Apple Intelligence; on a simulator, or on iPadOS 18 to 25, grading falls back to keyword checking.
+- An iPad or iPhone (or the simulator) running **iPadOS or iOS 18** or later. The on-device grading model needs iPadOS or iOS 26 or later on a device that supports Apple Intelligence; on a simulator, or on iPadOS 18 to 25, grading falls back to keyword checking.
 - An Apple Developer account for running on a device.
 
 Then:
 
 1. Open `Litmus.xcodeproj` in Xcode.
 2. Select the **Litmus** project, then each target (**Litmus** and **LitmusWidgets**), and in **Signing & Capabilities** choose your own team.
-3. Change the bundle identifiers if `dev.Bongo.Litmus` and `dev.Bongo.Litmus.LitmusWidgets` are not yours to use. The widget's identifier must start with the app's.
-4. Choose the **Litmus** scheme and an iPad, then choose **Product > Run**.
+3. Change the bundle identifiers if `dev.Mohith.Litmus` and `dev.Mohith.Litmus.LitmusWidgets` are not yours to use. The widget's identifier must start with the app's.
+4. Choose the **Litmus** scheme and an iPad or iPhone, then choose **Product > Run**.
 
 The first launch plays the Litmus launch animation. To skip it while developing, add `-skipSplash` to the scheme's **Arguments Passed On Launch**.
 

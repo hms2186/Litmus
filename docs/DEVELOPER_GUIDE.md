@@ -59,8 +59,8 @@ The project has two targets.
 
 | Target | Product | Bundle identifier |
 |---|---|---|
-| `Litmus` | The app | `dev.Bongo.Litmus` |
-| `LitmusWidgets` | A widget extension, embedded in the app | `dev.Bongo.Litmus.LitmusWidgets` |
+| `Litmus` | The app | `dev.Mohith.Litmus` |
+| `LitmusWidgets` | A widget extension, embedded in the app | `dev.Mohith.Litmus.LitmusWidgets` |
 
 Folders are Xcode *synchronized groups*: add a file to `Litmus/`, `LitmusWidgets/` or `Shared/` on disk and it joins its target, with no project edit. `Shared/` belongs to both targets. `Info.plist` in each folder is excluded from compiling and used as the target's Info file.
 
@@ -228,7 +228,7 @@ The deployment target is iPadOS 18. Liquid Glass, the glass button styles, the s
 
 ## App blocking (Screen Time)
 
-`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). `Litmus.entitlements` carries `com.apple.developer.family-controls`. It works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Bongo.Litmus`.**
+`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). `Litmus.entitlements` carries `com.apple.developer.family-controls`. It works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.**
 
 A shield lives in the system, not in the app. `startBlocking(for:)` records when it must end, and `reconcileShield(coldLaunch:)` lifts a shield the app left behind: at every launch, and when the app becomes active after the lap's time has passed.
 

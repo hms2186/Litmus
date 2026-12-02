@@ -1,6 +1,6 @@
 # How Litmus's AI works, and what each file does
 
-This replaces the outdated `LLM_EXPLAINER_PROMPT.md`. It describes the app as built, including what the AI is
+This page describes the app as built, including what the AI is
 allowed to do and what it is not.
 
 ## The idea in one paragraph
