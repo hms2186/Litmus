@@ -446,7 +446,7 @@ struct HomeView: View {
         // seven rings at full size are wider than a portrait iPad, which pushed all of Home past the right edge.
         // (screenWidth - 116 is the row's width; d(52) its padding and d(60) the six gaps)
         let tileWidth = (screenWidth - 116 - d(52) - d(96)) / 7
-        let marker: CGFloat = isPhoneWidth ? 34 : min(d(70), 70, tileWidth - 20)
+        let marker: CGFloat = isPhoneWidth ? 44 : min(d(70), 70, tileWidth - 20)
         let name = date.formatted(.dateTime.weekday(.abbreviated))
         let status = done ? "daily goal filled, streak day"
             : frozen ? "kept by a streak freeze"
@@ -454,14 +454,15 @@ struct HomeView: View {
             : "\(Int(day.minutes.rounded())) of \(day.goal) minutes studied"
         let shape = RoundedRectangle(cornerRadius: d(18), style: .continuous)
         let number = date.formatted(.dateTime.day())
-        // On a phone the weekday sits under the ring (the ring is too small to hold both); today is picked out in yellow,
-        // ring and text, rather than by a box.
+        // The weekday sits inside the ring, above the date, on a phone as on iPad (short, three letters, on a phone). Today is picked
+        // out in yellow, ring and text, rather than by a box.
         let phoneName = String(name.prefix(3))
+        let shownName = isPhoneWidth ? phoneName : name
         let todayColor: Color = isToday ? yellow : .white
-        return VStack(spacing: isPhoneWidth ? 4 : 0) {
+        return VStack(spacing: 0) {
             Group {
                 if done {
-                    StreakFlame(letter: number, size: marker, caption: isPhoneWidth ? nil : name)
+                    StreakFlame(letter: number, size: marker, caption: shownName)
                 } else {
                     ZStack {
                         // No label of its own: this style draws one in the middle even when hidden. The tile speaks for the ring
@@ -471,18 +472,16 @@ struct HomeView: View {
                             // The system draws this gauge at one size; it is scaled to fit the tile
                             .scaleEffect(marker / 58)
                         VStack(spacing: 0) {
-                            if !isPhoneWidth {
-                                Text(name)
-                                    .scaledFont(size: marker * 0.17, weight: isToday ? .bold : .medium, maxScale: 1.15)
-                                    .foregroundStyle(isToday ? yellow : .white.opacity(0.75))
-                            }
+                            Text(shownName)
+                                .scaledFont(size: isPhoneWidth ? 10 : marker * 0.17, weight: isToday ? .bold : .medium, maxScale: 1.15)
+                                .foregroundStyle(isToday ? yellow : .white.opacity(0.75))
                             if frozen {
                                 Image(systemName: "snowflake")
                                     .font(.system(size: marker * 0.26, weight: .bold))
                                     .foregroundStyle(.cyan)
                             } else {
                                 Text(number)
-                                    .scaledFont(size: marker * 0.26, weight: isToday && isPhoneWidth ? .bold : .semibold, maxScale: 1.15)
+                                    .scaledFont(size: isPhoneWidth ? 14 : marker * 0.26, weight: isToday && isPhoneWidth ? .bold : .semibold, maxScale: 1.15)
                                     .foregroundStyle(isPhoneWidth ? todayColor : .white)
                             }
                         }
@@ -493,13 +492,6 @@ struct HomeView: View {
                 }
             }
             .frame(width: marker, height: marker)
-            if isPhoneWidth {
-                Text(phoneName)
-                    .scaledFont(size: 11, weight: isToday ? .bold : .medium, maxScale: 1.2)
-                    .foregroundStyle(isToday ? yellow : .white.opacity(0.7))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
         }
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)

@@ -88,17 +88,6 @@ extension View {
         }
     }
 
-    /// iPhone, iOS 26: the floating tab bar tucks away as the page scrolls down and returns on scroll up (the system behaviour
-    /// the HIG describes), so a long page gets the room back. Nothing before iOS 26 or when `enabled` is false.
-    @ViewBuilder
-    func litmusTabBarMinimize(enabled: Bool) -> some View {
-        if enabled, #available(iOS 26.0, *) {
-            self.tabBarMinimizeBehavior(.onScrollDown)
-        } else {
-            self
-        }
-    }
-
     /// The soft scroll edge under the bar on iPadOS 26 and later; nothing before that.
     @ViewBuilder
     func litmusSoftTopEdge() -> some View {

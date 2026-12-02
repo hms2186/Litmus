@@ -84,6 +84,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
     var rechecked: [String] = []
     var recheckFlipped: [String] = []
+    /// Where each re-check of a model \"no\" stopped (\"ask: no\", \"prove: ...\", \"confirm: no\") or that it flipped.
+    var recheckStages: [String] = []
     /// Flagged misconceptions ruled out because the student's own words explicitly reject or correct them.
     var misconceptionRuledOut: [String] = []
     /// Checks a model "no" or "uncertain" on which the student's own words showed the textbook evidence (RubricMatrix).
@@ -587,27 +589,36 @@ nonisolated struct GradingCoordinator: Sendable {
         let minimumWords = settings.minimumQuoteWords
         let contextSentences = settings.confirmContextSentences
         var flipped: [String: String] = [:]
-        await withTaskGroup(of: (String, String)?.self) { group in
+        var stages: [String] = []
+        await withTaskGroup(of: (String, String?, String).self) { group in
             for check in candidates {
                 group.addTask {
                     func left() -> Double { Self.seconds(until: deadline) }
-                    guard left() > 0,
-                          let again = try? await Self.withTimeout(min(perBatch, left()), {
+                    // Where a re-check stopped is kept in the log (`recheckStages`), to show which step turns a stated point down.
+                    guard left() > 0 else { return (check.id, nil, "no time") }
+                    guard let again = try? await Self.withTimeout(min(perBatch, left()), {
                               try await grader.grade([check], style: .screening, answers: [transcript], strictFormat: true, lenient: true)
-                          }), again[check.id]?.state == .yes,
-                          left() > 0,
+                          }) else { return (check.id, nil, "ask failed") }
+                    guard again[check.id]?.state == .yes else { return (check.id, nil, "ask: \(again[check.id]?.state.rawValue ?? "unset")") }
+                    guard left() > 0,
                           let verdicts = try? await Self.withTimeout(left(), {
                               try await grader.prove([check], transcript: transcript, minimumWords: minimumWords)
-                          }), case .genuine(let quote)? = verdicts[check.id], left() > 0 else { return nil }
+                          }) else { return (check.id, nil, "prove failed") }
+                    guard case .genuine(let quote)? = verdicts[check.id], left() > 0 else { return (check.id, nil, "prove: \(String(describing: verdicts[check.id]))") }
                     let excerpt = ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences)
                     guard let confirmed = try? await Self.withTimeout(left(), {
                         try await grader.grade([check], style: .screening, answers: [excerpt])
-                    }), confirmed[check.id]?.state == .yes else { return nil }
-                    return (check.id, quote)
+                    }) else { return (check.id, nil, "confirm failed") }
+                    guard confirmed[check.id]?.state == .yes else { return (check.id, nil, "confirm: \(confirmed[check.id]?.state.rawValue ?? "unset")") }
+                    return (check.id, quote, "flipped")
                 }
             }
-            for await result in group { if let result { flipped[result.0] = result.1 } }
+            for await result in group {
+                stages.append("\(result.0): \(result.2)")
+                if let quote = result.1 { flipped[result.0] = quote }
+            }
         }
+        log.recheckStages += stages
         log.modelCalls += candidates.count * 3
         for (id, quote) in flipped {
             var result = CheckResult(state: .yes, source: .model, quoteCheck: .proven, quote: quote)

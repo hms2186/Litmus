@@ -818,7 +818,7 @@ struct DeckView: View {
         // A phone's card takes nearly the whole width (a sliver of the next card shows at each edge); text is smaller there
         let width = sizeClass == .compact ? screen.width - 44 : min(screen.width * (landscape ? 0.66 : 0.8), 900)
         // What is left once the carousel's own margin (40) and the slider's room (56) are taken, with a little air
-        let height = min(max(screen.height - (sizeClass == .compact ? 96 : 128), 440), 880)
+        let height = min(max(screen.height - 128, 440), 880)
         return CGSize(width: width, height: height)
     }
 
