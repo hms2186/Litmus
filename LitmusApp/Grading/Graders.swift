@@ -438,11 +438,19 @@ nonisolated struct ModelGrader: Sendable {
     }
 
     /// True only when the model, shown both ideas, says the statement agrees with the wrong one.
-    func takesWrongSide(_ statement: String, wrong: String, fix: String) async throws -> Bool {
-        let reply = try await transport.respond(instructions: GradingPrompts.generalInstructions(GradingPrompts.sideInstructions),
+    /// With `bothOrders`, the question is asked a second time with the two statements swapped; the wrong idea is then also
+    /// confirmed when the swapped question picks it and the first one did not pick the correct idea.
+    func takesWrongSide(_ statement: String, wrong: String, fix: String, bothOrders: Bool = false) async throws -> Bool {
+        let first = try await transport.respond(instructions: GradingPrompts.generalInstructions(GradingPrompts.sideInstructions),
                                                 prompt: GradingPrompts.side(statement: statement, wrong: wrong, fix: fix),
                                                 maximumTokens: 8)
-        return reply.uppercased().split(whereSeparator: { !$0.isLetter }).first == "B"
+        let letter = first.uppercased().split(whereSeparator: { !$0.isLetter }).first
+        if letter == "B" { return true }
+        guard bothOrders, letter != "A" else { return false }
+        let second = try await transport.respond(instructions: GradingPrompts.generalInstructions(GradingPrompts.sideInstructions),
+                                                 prompt: GradingPrompts.side(statement: statement, wrong: fix, fix: wrong),
+                                                 maximumTokens: 8)
+        return second.uppercased().split(whereSeparator: { !$0.isLetter }).first == "A"
     }
 
     /// Pass 2: the exact words behind each decisive yes.

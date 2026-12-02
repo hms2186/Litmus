@@ -57,6 +57,8 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// Experiment (off): a misconception flag whose quote is word for word the quote that proves a key point it is bound to
     /// is held as uncertain instead of accusing the student (the same sentence cannot state both the right and the wrong idea).
     var holdMisconceptionOnSharedQuote = false
+    /// Experiment: confirm a misconception also when the side question, asked with the statements swapped, picks the wrong idea. Off.
+    var confirmMisconceptionBothOrders = false
     static let maxRechecks = 3
     var clarificationRounds = 1
     /// Set when the drift check fails after an OS update: the best outcome is Likely mastered.
@@ -986,6 +988,7 @@ nonisolated struct GradingCoordinator: Sendable {
         guard !pairs.isEmpty else { return [] }
         let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
         var confirmed: Set<String> = []
+        let bothOrders = settings.confirmMisconceptionBothOrders
         await withTaskGroup(of: String?.self) { group in
             for (check, quote, style) in pairs {
                 let side = sides[check.id]
@@ -993,7 +996,7 @@ nonisolated struct GradingCoordinator: Sendable {
                     let remaining = Self.seconds(until: deadline)
                     if let side {
                         guard remaining > 0, let wrongSide = try? await Self.withTimeout(remaining, {
-                            try await grader.takesWrongSide(quote, wrong: side.wrong, fix: side.fix)
+                            try await grader.takesWrongSide(quote, wrong: side.wrong, fix: side.fix, bothOrders: bothOrders)
                         }), wrongSide else { return nil }
                         return check.id
                     }

@@ -413,6 +413,7 @@ if let only, only.contains("e2e") {
         gradingSettings.rubricEvidence = ProcessInfo.processInfo.environment["NO_RUBRIC"] == nil
     gradingSettings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
     gradingSettings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    gradingSettings.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
         let coordinator = GradingCoordinator(transport: ExperimentTransport(variant: variant, stats: stats, box: ebox), settings: gradingSettings)
         var match = 0, total = 0, blocked = 0, wrongPass = 0, missedPass = 0
         var seconds = 0.0
@@ -456,6 +457,7 @@ if let only, only.contains("adv") {
     settings.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
     settings.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     settings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    settings.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
     let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
     var falsePass = 0, missed = 0, right = 0
     for a in advSet.answers {
@@ -480,6 +482,7 @@ if let only, only.contains("rows") {
     settings.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
     settings.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     settings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    settings.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
     let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
     var greenWrong = 0, redWrong = 0, rowsChecked = 0
     for a in set.answers where a.category != "misconception" {
@@ -540,6 +543,7 @@ if let only, only.contains("stress") {
     st.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
     st.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     st.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    st.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
     let coord = GradingCoordinator(transport: FoundationModelsTransport(), settings: st)
     let outPath = ProcessInfo.processInfo.environment["STRESS_OUT"] ?? "/private/tmp/claude-502/stress.jsonl"
     FileManager.default.createFile(atPath: outPath, contents: nil)
@@ -647,6 +651,7 @@ if let only, only.contains("kwlist") {
     var kwSettings = GradingSettings()
     kwSettings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
     kwSettings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    kwSettings.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
     let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: kwSettings)
     var passed = 0, total = 0
     // every 40th concept, plus the two concepts that have accepted phrasings (their anchor words as a list)
@@ -692,6 +697,7 @@ if let only, only.contains("demo") {
     gradingSettings.rubricEvidence = ProcessInfo.processInfo.environment["NO_RUBRIC"] == nil
     gradingSettings.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
     gradingSettings.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
+    gradingSettings.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] == "1"
     let box = ContextBox()
     // DEMO_APP=1 grades exactly as the shipped app does (its own transport and prompts), not an experiment variant
     let coordinator: GradingCoordinator = ProcessInfo.processInfo.environment["DEMO_APP"] != nil
@@ -718,6 +724,7 @@ if let only, only.contains("demo") {
             if let q = r.quote, r.state == .yes { print("        student's own words: \"\(q)\"") }
         }
         print("\nENGINE DECISION: \(o.decision.outcome)   (weight passed \(o.decision.passedWeight) of \(o.decision.scoredWeight))")
+        print("GATE LOG: proofRejected \(o.log.proofRejected) | miscNotConfirmed \(o.log.misconceptionNotConfirmed) | proofNotChecked \(o.log.proofNotChecked) | ruledOut \(o.log.misconceptionRuledOut) | failedBatches \(o.log.failedBatches)")
         print("PARAKH LEVEL: \(RubricMatrix.level(of: o.decision.outcome).map { $0.rawValue } ?? "n/a")")
         print("RULE TRACE: \(o.decision.trace.joined(separator: " | "))\n")
     }
