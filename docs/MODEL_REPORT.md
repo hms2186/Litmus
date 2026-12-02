@@ -916,3 +916,16 @@ single check as "reply with one word: true or false" was built, with four unit t
 The regression gate then failed: 30-answer set 23/30, below the floor of 24 (false passes 0, lost correct 0, adversarial
 19/21 at its floor). The change does not beat the current behaviour on the gate, so under the rule "add only if truly
 better" it was reverted. The patch is kept outside the repo; the grader is unchanged from the last committed version.
+
+## 2 Dec 2026, 30-answer set at 23/30: not caused by the grader
+
+The full gate on the current build gave 23/30 on the 30-answer set (floor 24): false passes 0, correct answers not passed 0,
+adversarial 19/21, stress 75/80, dev set 85/100 (floor 78), keyword lists 0. Run alone again it gave 23/30 with the same seven rows.
+The same stage on the commit before the last grader change (88cbeca~1) also gave 23/30 with the same seven rows. So the drop is not
+from any recent grader edit; the grader is unchanged and the on-device model now returns "not yet" where earlier runs returned a
+more specific outcome.
+
+- Rows that differ (all non-passes, none changes pass or not pass): `fed_M1`, `sec_M1`, `pci_M1`, `jfm_M1`, `dam_M1` come back "not
+  yet" instead of "needs correction"; `allu_P1`, `ero_P1` come back "not yet" instead of "partial".
+- **Decision:** no grader change (nothing in these runs shows a change that is better), and the floor is left at 24 so the gate keeps
+  reporting the shortfall. The learner-visible effect is the wording of a not-passed result, not a wrong pass or a lost pass.
