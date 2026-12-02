@@ -574,3 +574,152 @@ each; no real students; no physical iPad.
   other tick was checked in the final result, and a few more are borderline. One reader.
 - Not adopted: it trades missed correct answers for wrong green ticks.
 
+### 1 Dec 2026: textbook text from 32 topics (screen content check)
+
+- Four random topics from each of eight subject groups, Classes 9 and 10. The answer was the opening of the topic's
+  textbook passage (about 600 characters), so many answers left out later ideas. First answer, one run each, Mac.
+- 13 passed, 19 went to the review. Of 23 points the reviews listed as needed, 2 had most of their words already in the
+  answer (one, Kerala's infant mortality figures, is a grader miss). This is a word-match estimate.
+- **False correction:** on Routes of Federalism, the textbook sentence saying India is a *holding* together federation
+  was told it had the wrong idea that India is a coming together one. Not fixed.
+
+
+### 2 Dec 2026: overnight tests of five fixes (Mac, real on-device model)
+
+How to read these: the model repeats itself (the same answer gave the same result on rerun; every answer that changed
+in the reply-fix run had a copied "<ID>" reply), so each change was run only on the answers it can touch, with a random
+sample of other answers as a check. Sets: the 1,092 labelled answers (381 correct, 711 should fail), 240 + 240 wrong-idea
+and corrected answers, 60 + 80 textbook answers; the "test" halves were not used to choose anything.
+Baseline: 229 of 381 correct answers pass; 13 of 711 should-fail answers pass (all 13 leave out only a fact the pass
+rules do not require).
+
+| Change | Correct passes | New wrong passes | Decision |
+|---|---|---|---|
+| Confirmation without the textbook passage, plus a "same words, opposite meaning" warning | +7 of 152 | +3 real wrong passes; 8 of 13 allowed passes stopped; 22 of 61 new ticks unearned | Dropped |
+| Contrast guard in the wrong-idea check | no change | blocked reworded wrong ideas | Dropped |
+| Reading a copied `{"<ID>": true}` reply (single check) | 0 gained, 0 lost (also none among the 229) | 0 | **Not added.** 16 hidden topic checks became readable; the app treats an unread topic check like a "yes", so only 1 answer on screen changed ("Money is important in the economy." went from Not yet to "I couldn't match that to this topic"). No real gain. |
+| Look for a verb in the whole sentence a quote comes from, not only in the quoted piece | +6 (dev: frm_R, ele_P, t5_c1_S, W074_T, book geo10_ch1_t1_c2; held out: sci9_ch12_t3_c1), 0 lost | 0 (11 should-fail answers touched, none pass) | **Added** |
+| Figures after "e.g." / "for example" in a lesson check are not required of the student | +2 (neu_P, neu_S, both correct), 0 lost | 0 | **Added** |
+
+- All new ticks were read. Every one of the passes gained quotes the student's own words for the point. Borderline:
+  one tick on misc_prudential_moral (no pass change).
+- Why the verb change is safe: the later in-context confirmation still has to say yes, and the keyword-list guards run
+  earlier; it only stops a fragment ("reactants, products") from failing when the sentence it sits in has a verb.
+- Still open (not changed): 45 correct answers lose a tick at the in-context confirmation; 12 checks with real dates,
+  article numbers or counts the student did not give (content decision); the relevance retry is unreadable in 80 of
+  1,092 answers, which has no effect on results.
+
+- Final checks (same day): the app's own grading code was rerun on all 27 affected answers plus 80 random others: the
+  only 11 changes were in the affected set (+6 correct passes, none lost, 0 should-fail passes). The 17 demo answers gave
+  identical results to before. iPad simulator: "Decomposition and Thermal Decomposition" with the answer "in decomposition
+  one substance splits up ... thermal decomposition like heating ferrous sulphate crystals" (earlier asked a follow-up)
+  now passes with both points ticked. The four test suites pass (grader 138, app flow 65, maintenance 29, engine).
+
+### 2 Dec 2026, later: false "wrong idea" guard added; two ideas tested and dropped
+
+- **Added:** a wrong-idea flag is only held against the student if the quoted words share at least one content word
+  (first five letters, stop words left out) with the wrong idea itself. Cause: the model read "there is no leave, no
+  appointment letter and he can be asked to leave anytime" as "There are no rules for the unorganised sector".
+- Offline over all 257 flags the model kept: it cancels exactly 2 (dev_set org_P, org_S, both correct answers), none of
+  the 202 real catches in the wrong-idea sets and none of the 52 flags on should-fail answers. On the real model, on all
+  68 answers where it can act: both false corrections gone (those answers now show Partial, not "one idea needs fixing"),
+  no other outcome, tick or pass changed, wrong-idea catches unchanged (the 240 held-out misconception answers: none
+  touched). The rule was found from the two cases, so it is judged on the 254 others, not on them. A student who states the
+  wrong idea in words sharing nothing with it would no longer be corrected (a miss, not a false accusation).
+  Tests: grader 141 checks; the 17 demo answers unchanged.
+- **Dropped, wider verb detection:** the tagger reads "democracies share power" and "genes control traits" as nouns, but
+  the probe that could fix it (does "they X it" read as a verb) says yes for "products" and "tax" too, so it would pass
+  lists of terms. Not applied.
+- **Found:** the 96 unreadable topic-retry replies are all the "is this about the topic" check: the model answers under the
+  heading text "IDEAS TO LOOK FOR (ID: idea)" instead of the check's ID. A "yes" there changes nothing in the rules (only a
+  "no" does, and only with no keyword overlap and no point yes or uncertain), so it was left alone.
+
+### 2 Dec 2026, night: wider-context confirmation, first version dropped, gated version added
+
+- **Idea:** when the in-context confirmation rejects a tick the model had already quoted, ask once more with two extra
+  sentences around the quote (aimed at correct answers that lose a tick there).
+- **First version, on the real model** (368 answers it could touch): +17 correct passes, 0 lost, wrong-idea catching
+  unchanged. **Dropped** as it was, because it also let 2 should-fail answers pass (a keyword-salad answer and a
+  leave-one-fact-out nervous-tissue answer), added 10 ticks to keyword-salad answers, and a few ticks on correct answers
+  carried a quote that did not back the claim.
+- **Gated version, added to the app:** the wider reading is only used for answers of four sentences that say different
+  things (in a shorter answer the wider window is the whole answer, which says nothing about where the idea was said; a
+  sentence that repeats most of an earlier one's content words does not count), and the quote must
+  share at least two content words with the point it is offered for. The rule was written after seeing the first
+  version's failures, so it is a limit on a result already measured, not a new model behaviour: every row it blocks goes
+  back to the earlier result.
+- **Result on the app's real code, on the 56 answers the first version changed:** +12 correct passes (7 textbook-style
+  answers, 5 book-section answers incl. 4 of the 15 held-out book_test answers), 0 lost, all 9 should-fail answers
+  unchanged (still 0 new should-fail passes), no change to any correction. 19 new ticks on the pass rows and 18 on the
+  book rows were read: each claim is something the answer says; the 3 ticks whose quote shared only one word with the
+  claim were removed by the two-word rule, and a few remaining quotes back the claim only in part (not needed for any pass). The 17 demo answers are identical. Tests: grader 143 checks, app flow 65, maintenance 29, engine all pass.
+- **Padded keyword salad (tested, then guarded):** 60 salad answers lengthened to 5 sentences by repeating their own
+  phrases: the gated version first added 4 green ticks to 3 of them (no pass change), caused by the repeated sentences
+  backing each other up. After counting only sentences that say something new, those ticks are gone (0 ticks added, 1 of
+  60 passes before and after, the same one as the old code), the 56 gain answers give the same result, and the 17 demo
+  answers are identical. Tests: grader 143, app flow 65, maintenance 29, engine all pass; build succeeds.
+- **Still open, measured from the saved results:** of 152 correct answers that did not pass at the start, 96 lost a tick
+  at the in-context check; 82 of those are three sentences or fewer, where a wider window is the whole answer, so more
+  context cannot help them (the model simply rejects the point). That needs a different confirmation question, which
+  earlier tests did not improve. Real dates, article numbers and counts: the rule asks for them because they are the
+  point of those checks, so it is left as a content decision.
+- **Waiting time of the wider reading:** on the 56 answers where it can act it adds 0.6 s on average (largest 2.5 s,
+  slowest answer 27.7 s, none over the 30 s budget); on the 60 padded salad answers it adds nothing.
+- **What the 82 short answers lose (9 read by hand):** about two thirds are the model being strict on a point that
+  bundles several details the student left out (for example "22 matched pairs plus a pair of sex chromosomes",
+  "yeast buds", "magnitude expresses strength"); about one third are plain model slips (a student who says Kerala has 6
+  infant deaths per 1000 against 28 in Haryana still lost the point "Kerala has a much lower rate"). The first kind is a
+  question of how detailed a key point should be (content), the second needs a more consistent confirmation, and the one
+  context-based try at it (the wider reading on short answers) let salad and a missing-fact answer through, so it stays off.
+
+### 2 Dec 2026, morning: "any wording" second question for rejected points, tested and dropped
+
+- **Idea:** the 82 short correct answers that lose a tick (see above) cannot be helped by more context, so a point still
+  rejected after the in-context check was asked once more with the app's existing "any wording counts" question
+  (`lenientInstructions`), with the same safeguards (a statement with a verb, at least two shared content words).
+- **Result on the real model** (the 368 answers with a rejected tick, current code against the new code): +27 correct
+  passes in the labelled correct answers and +3 in the book sections, 0 lost, wrong-idea answers unchanged.
+- **Why it was dropped:** 7 should-fail answers now pass (4 leave-one-fact-out answers from the "unsaid" sets and 3
+  keyword-salad answers; they were 2 of 100 before) and 59 green ticks are added to the should-fail answers (49 more on
+  the misconception-fix answers). The "any wording" question cannot tell a student who left a fact out from one who
+  stated it loosely, which is the same gap as the wider reading on short answers. Not in the app.
+- **Where this leaves the 82 short answers:** both ways of rereading a rejected point (more context, a looser question)
+  gain correct answers and let omissions or salad through at the same time. The next step would be a way to check that
+  the missing detail really was said (a per-detail check), which is a larger change to how key points are written and was
+  not attempted tonight.
+- **Per-detail proxy tried offline on that run:** how much of each point's content words appear in the answer. It does
+  not separate the ticks the looser question added correctly from the wrong ones (median coverage 0.43 for correct
+  answers, 0.56 for should-fail answers), so no code-level check can tell them apart; it would need a model question per
+  detail. Not applied.
+- **Per-detail check with the model (tested, replaces the keyword proxy above):** after the looser question said yes, the
+  model was asked to list any specific fact of the point the student's words do not say, and the tick was kept only if it
+  listed none. On the 368 answers: no pass, tick or outcome changed anywhere (every looser yes was refused). Reading the
+  model's 56 replies on the 41 answers the looser question had gained: it never answered "none" (0 of 56) and its lists
+  include facts the student did say ("Switzerland, Spain, Belgium" for an answer that names them; "women are XX ..." for
+  an answer that says it). The on-device model cannot do a per-detail check reliably, so this route is closed until the
+  key points are rewritten into single-detail checks (a content change, not a prompt change).
+- **Failed or timed-out batches (reliability check on the saved baseline, 1,092 answers):** 118 answers (11%) logged a
+  failed batch; 96 of the 118 entries are the already-known unreadable "is this about the topic" retry (no effect on
+  results) and 12 are a topic batch whose reply was unusable, which the app grades check by check instead. No time-out
+  and no guardrail refusal appears; the slowest answer took 24.6 s (mean 6.3 s, 90th percentile 11.1 s), inside the 30 s
+  budget. Correct answers with a failed batch pass at 56% against 61% without (36 vs 345 answers), too small a gap to
+  separate from chance.
+- **Would rewriting detail-heavy key points pay off? (measured on the saved baseline, correct answers only):** the 156
+  ticks lost at the in-context check are spread over 129 different checks, at most 3 each, so no short list of points
+  explains them. The lost checks are not longer than average (22.6 words against 21.8), and the loss rate is 5% for
+  criteria of 25 words or more against 3% for criteria under 20 words. Splitting long points into single details would
+  recover at most about two points in a hundred checks, and the 1 in 3 "model slips" would stay. So this rewrite is not
+  recommended as the next step; it is not worth the content risk.
+
+### 2 Dec 2026, morning: dates, article numbers and counts rule switched off, measured (not applied)
+
+- **Test:** the rule that drops a tick when the point names a date, article number or count the student did not give
+  (`unbackedChecks`) was switched off in a copy, and run on all 24 answers it touched (current code against the copy).
+- **Result:** +7 correct passes (of 16 correct answers), 0 lost, but **2 should-fail answers now pass** (both from the
+  user's 24 civics answers: one that says Belgium changed its constitution "several times" without the figure, one that says
+  some north-eastern states get special protections without naming Article 371), and 14 new ticks on the correct answers, 4 on
+  the should-fail ones and 5 on the other sets. About half of the new ticks lack a figure that is part of what the
+  point asks for (for example "Article 243(d) reserves one-third of seats" ticked by "seats are reserved for women").
+- **Verdict:** not applied. It trades 7 correct passes for 2 wrong passes and several ticks for figures the student never
+  gave, so it fails the rule of no new should-fail pass. Keeping the rule is the safe choice; a narrower version (only
+  figures that are examples, already done for "e.g." figures) is what is in the app.

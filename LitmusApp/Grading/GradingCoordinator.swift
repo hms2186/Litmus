@@ -81,6 +81,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Mastery checks whose quote was genuine but, read on its own, did not state the check (found by the
     /// Milestone 6 dry run: a real sentence about per capita income was accepted as proof of a World Bank check).
     var quoteNotConfirmed: [String] = []
+    /// Checks the first in-context reading did not confirm but the wider reading (longer answers only) did.
+    var confirmedWider: [String] = []
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
     var rechecked: [String] = []
     var recheckFlipped: [String] = []
@@ -736,23 +738,44 @@ nonisolated struct GradingCoordinator: Sendable {
         // A genuine quote only proves the words exist. Each quote is read on its own: a misconception is held
         // against the student, and a mastery check counts, only if that quote alone states it.
         let contextSentences = settings.confirmContextSentences
-        let confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
+        var confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
             guard case .genuine(let quote)? = verdicts[id], let check = catalog[id] else { return nil }
             if misconceptionSet.contains(id) {
-                // "India is …" cannot be what a learner said if they never mentioned India
+                // "India is …" cannot be what a learner said if they never mentioned India, and words with nothing in common with
+                // the wrong idea cannot state it ("no leave, no appointment letter" is not "there are no rules")
                 let wrong = concept.misconceptions.first { $0.checkId == id }?.wrong ?? ""
-                return Self.mentionsNames(of: wrong, in: transcript) ? (check, quote, .topic) : nil
+                return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.sharesContent(quote, with: wrong) ? (check, quote, .topic) : nil
             }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
-            guard CodeGrader.hasFiniteVerb(ModelGrader.excerpt(around: quote, in: transcript, contextSentences: 0)) else { return nil }
+            guard CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)) else { return nil }
             return (check, ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences), .screening)
         }, sides: Dictionary(concept.misconceptions.map { ($0.checkId, (wrong: $0.wrong, fix: $0.fix)) }, uniquingKeysWith: { first, _ in first }),
            deadline: deadline, log: &log)
 
+        // A quote read with one neighbouring sentence can still lack what it refers to. In a longer answer (four sentences that say different
+        // things; in a shorter one the wider reading is the whole answer and says nothing about where the idea was said), a point the first
+        // reading did not confirm is read once more with two more sentences of the student's own answer around it. The question and
+        // the quote stay the same, and the quote must share at least two content words with the point it is offered for.
+        if ModelGrader.distinctSentenceCount(of: transcript) >= 4 {
+            let wider = ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
+                guard !misconceptionSet.contains(id), !confirmed.contains(id), case .genuine(let quote)? = verdicts[id], let check = catalog[id],
+                      CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)),
+                      CodeGrader.sharesContent(quote, with: check.criterion, atLeast: 2) else { return nil }
+                let near = ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences)
+                let far = ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences + 2)
+                return far == near ? nil : (check, far, .screening)
+            }
+            if !wider.isEmpty {
+                let again = await confirm(wider, deadline: deadline, log: &log)
+                log.confirmedWider += again.sorted()
+                confirmed.formUnion(again)
+            }
+        }
+
         for id in ids {
             switch verdicts[id] {
             case .genuine(let quote)? where !misconceptionSet.contains(id)
-                && !CodeGrader.hasFiniteVerb(ModelGrader.excerpt(around: quote, in: transcript, contextSentences: 0)):
+                && !CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)):
                 log.proofRejected.append("\(id): noStatement")
                 results[id]?.state = .uncertain
                 results[id]?.quote = quote
@@ -934,7 +957,7 @@ nonisolated struct GradingCoordinator: Sendable {
             let retry = eligible.filter { check in
                 switch verdicts[check.id] {
                 case .invented?, .copiedCriterion?: return true
-                case .genuine(let quote)?: return !CodeGrader.hasFiniteVerb(ModelGrader.excerpt(around: quote, in: transcript, contextSentences: 0))
+                case .genuine(let quote)?: return !CodeGrader.hasFiniteVerb(quote)
                 default: return false
                 }
             }

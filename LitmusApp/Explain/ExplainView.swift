@@ -80,6 +80,8 @@ struct ExplainView: View {
     @State private var showLeaveWarning = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The parts of the review the learner has opened with Show more
+    /// The summary's optional points are open
+    @State private var showsExtraIdeas = false
     @State private var expandedRows: Set<Int> = []
     @State private var debriefShown = false
     @StateObject private var voice = EngineerVoice()
@@ -1369,27 +1371,26 @@ struct ExplainView: View {
     }
     
     // MARK: - Helper Design Components (Figma 1264:2970 & 1264:3088)
-    private var resolvedConcepts: [(title: String, isMastered: Bool)] {
-        if let report = engineReport {
-            // One row to an idea, every row alike. Checks on how the answer is written are not ideas, and a cause link
-            // only joins two ideas that already have rows of their own. Your Answer shows the learner's own words
-            let notIdeas = Set(feedback.activeArticulationCriteria + (feedback.activeConcept?.causeLinks.map(\.criterion) ?? []))
-            return report.right.filter { !notIdeas.contains($0) }.map { (FeedbackPhrasing.idea($0), true) }
-                + (report.corrections + report.missing + report.vague + report.conflicts)
-                    .filter { !notIdeas.contains($0) }
-                    .map { (FeedbackPhrasing.idea($0), false) }
+    /// The summary's rows: what was covered, then anything still needed, then the rest of the lesson. `isOptional` is
+    /// true for an idea that is not needed to pass, which must never look like a mistake.
+    private var resolvedConcepts: [(title: String, isMastered: Bool, isOptional: Bool)] {
+        if let points = feedback.lessonPoints {
+            let needed = points.needed + points.choices.flatMap(\.points)
+            return points.covered.map { ($0, true, false) } + needed.map { ($0, false, false) }
+                + points.more.map { ($0, false, true) }
         }
         // No engine report: one row for the topic itself. (This used to name fixed concepts such as "Newton's First Law"
         // whatever the topic was.)
         guard !activeTopicTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
-        return [(activeTopicTitle, clarityScore >= 80 || latestEvaluationResult?.passedParakh == true)]
+        return [(activeTopicTitle, clarityScore >= 80 || latestEvaluationResult?.passedParakh == true, false)]
     }
     
     private var debriefDiagnosticRows: (passed: String, vague: String, missing: String) {
         if let report = engineReport {
             // From the Rule Engine's report, the compiled concept and the student's own words (see DebriefComposer)
             let rows = DebriefComposer.rows(report: report, outcome: feedback.decision?.outcome,
-                                            concept: feedback.activeConcept, answers: feedback.attemptAnswers)
+                                            concept: feedback.activeConcept, answers: feedback.attemptAnswers,
+                                            points: feedback.lessonPoints)
             return (rows.right, rows.vague, rows.missing)
         }
         // The engine produced no report for this answer
@@ -1550,8 +1551,10 @@ struct ExplainView: View {
             // The rows scroll when the learner opens more than the card holds
             VStack(alignment: .leading, spacing: 20) {
                 // A wrong idea the learner stated is not something "missing"
-                debriefRow(order: 0, icon: "xmark.square", color: Color(red: 233/255, green: 30/255, blue: 30/255), title: hasWrongIdea ? "What was wrong" : "What was missing",
-                           text: rows.missing.isEmpty ? (attemptPassed ? "Nothing missing: you covered the main ideas." : "I could not check this answer against the topic. Try again in your own words.") : rows.missing, preview: 2)
+                debriefRow(order: 0, icon: "xmark.square", color: Color(red: 233/255, green: 30/255, blue: 30/255), // Not "missed": the grader can fail to accept something the learner did say
+                           title: hasWrongIdea ? "What was wrong" : !attemptPassed && feedback.lessonPoints?.hasGaps == true ? "What you could say" : "What was missing",
+                           // Enough lines open that the points to say are seen without tapping
+                           text: rows.missing.isEmpty ? (attemptPassed ? "Nothing missing: you covered the main ideas." : "I could not check this answer against the topic. Try again in your own words.") : rows.missing, preview: 5)
                 Divider().overlay(Color.white.opacity(0.15))
                 debriefRow(order: 1, icon: "exclamationmark.triangle.fill", color: AppTheme.focusGold, title: "What to improve",
                            text: rows.vague.isEmpty ? (attemptPassed ? "Nothing vague: your explanation was clear." : "Add a little more detail, step by step.") : rows.vague, preview: 1)
@@ -1752,14 +1755,11 @@ struct ExplainView: View {
                                 .foregroundStyle(.white.opacity(0.75))
                         }
                         .frame(width: 330)
-                        // Side by side: stacked, they made this column taller than the screen and pushed the buttons
-                        // down against the bottom edge
-                        HStack(spacing: 12) {
-                            timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: 159, height: 96)
-                            timeTile(seconds: studySeconds, label: "FOCUS TIME", width: 159, height: 96)
-                        }
-                        .frame(width: 330)
-                        Spacer(minLength: 0)
+                        // One above the other, centred under the coins. 90 high rather than 110, so the column ends beside
+                        // the Key Ideas panel and the buttons stay where they are
+                        timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", height: 90).frame(width: 330)
+                        timeTile(seconds: studySeconds, label: "FOCUS TIME", height: 90).frame(width: 330)
+                        // No spacer after this: its gap alone moved the buttons down
                     }
                 }
                 .padding(.horizontal, 28)
@@ -1836,11 +1836,12 @@ struct ExplainView: View {
     private var summaryRadioLine: String {
         let rows = resolvedConcepts
         guard !rows.isEmpty else { return feedback.engineTopicActive ? feedback.radioPrompt : "Well done!" }
-        let clear = rows.filter(\.isMastered).count
-        if clear < rows.count {
-            return "\(clear) of \(rows.count) points covered. Check the ones marked Needs review."
-        }
-        return "All \(rows.count) points covered. Well done!"
+        let covered = rows.filter(\.isMastered).count
+        let needed = rows.filter { !$0.isMastered && !$0.isOptional }.count
+        let points = covered == 1 ? "1 point" : "\(covered) points"
+        if needed > 0 { return "\(points) covered. Check the ones marked Needed to pass." }
+        if rows.contains(where: \.isOptional) { return "You passed with \(points) covered. Well done!" }
+        return "All \(points) covered. Well done!"
     }
 
     private func timeTile(seconds: Int, label: String, width: CGFloat = 257, height: CGFloat = 110) -> some View {
@@ -1849,7 +1850,7 @@ struct ExplainView: View {
                 .font(.system(size: 32, weight: .regular).monospacedDigit())
                 .foregroundStyle(.white)
             Text(label)
-                .scaledFont(size: width < 200 ? 15 : 22, weight: .regular)
+                .scaledFont(size: 22, weight: .regular)
                 .foregroundStyle(.white.opacity(0.6))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -1859,31 +1860,22 @@ struct ExplainView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// The text the app graded, in a standard sheet: a navigation title, a Done button, a drag indicator, and a
-    /// medium detent that opens to large for a long answer. The text can be selected and copied.
+    /// The latest answer the app graded, in a standard sheet: a navigation title, a Done button, a drag indicator, and a
+    /// medium detent that opens to large for a long answer. The text can be selected and copied. Earlier tries are not
+    /// shown: the learner wants the answer they ended with, though some ticks may have come from an earlier one.
     private var answerSheet: some View {
-        let answers = feedback.attemptAnswers.isEmpty
-            ? [transcriptionText.trimmingCharacters(in: .whitespacesAndNewlines)].filter { !$0.isEmpty }
-            : feedback.attemptAnswers
+        let answer = feedback.attemptAnswers.last ?? transcriptionText.trimmingCharacters(in: .whitespacesAndNewlines)
         return NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if answers.isEmpty {
+                    if answer.isEmpty {
                         Text("There is no answer text to show.")
                             .foregroundStyle(.secondary)
-                    }
-                    ForEach(Array(answers.enumerated()), id: \.offset) { index, answer in
-                        VStack(alignment: .leading, spacing: 8) {
-                            if answers.count > 1 {
-                                Text(index == 0 ? "Your answer" : "Follow-up \(index)")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(.secondary)
-                            }
-                            Text(answer)
-                                .font(.body)
-                                .textSelection(.enabled)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
+                    } else {
+                        Text(answer)
+                            .font(.body)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
                 .padding(20)
@@ -1901,6 +1893,35 @@ struct ExplainView: View {
         .preferredColorScheme(.dark)
     }
 
+    private func ideaRow(_ concept: (title: String, isMastered: Bool, isOptional: Bool)) -> some View {
+        let symbol = concept.isMastered ? "checkmark.circle.fill" : concept.isOptional ? "plus.circle" : "exclamationmark.triangle.fill"
+        let tint = concept.isMastered ? Color(red: 58/255, green: 221/255, blue: 1/255)
+            : concept.isOptional ? Color.white.opacity(0.6) : AppTheme.focusGold
+        let status = concept.isMastered ? "covered" : concept.isOptional ? "more in this lesson, not needed to pass" : "needed to pass"
+        return HStack(alignment: .firstTextBaseline, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.system(size: 24))
+                .foregroundStyle(tint)
+                .frame(width: 32)
+            // Whole text, never cut off with "…": the list scrolls instead
+            Text(concept.title)
+                .scaledFont(size: 20, weight: .regular)
+                .foregroundStyle(.white.opacity(concept.isOptional ? 0.8 : 1))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            // The green tick already says it was covered; only a gap in what was needed gets a word
+            if !concept.isMastered && !concept.isOptional {
+                Text("Needed to pass")
+                    .scaledFont(size: 18, weight: .medium)
+                    .foregroundStyle(AppTheme.focusGold)
+                    .fixedSize()
+            }
+        }
+        // One element for VoiceOver: the idea and where it stands, not a loose symbol and two texts
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(concept.title), \(status)")
+    }
+
     private var perConceptPanel: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Key Ideas")
@@ -1909,30 +1930,29 @@ struct ExplainView: View {
             // Every idea is listed: the list scrolls inside the panel instead of being cut at four rows
             ScrollView {
               VStack(alignment: .leading, spacing: 12) {
-              ForEach(Array(resolvedConcepts.enumerated()), id: \.offset) { _, concept in
-                HStack(alignment: .firstTextBaseline, spacing: 14) {
-                    Image(systemName: concept.isMastered ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                        .font(.system(size: 24))
-                        .foregroundStyle(concept.isMastered ? Color(red: 58/255, green: 221/255, blue: 1/255) : AppTheme.focusGold)
-                        .frame(width: 32)
-                    // Whole text, never cut off with "…": the list scrolls instead
-                    Text(concept.title)
-                        .scaledFont(size: 20, weight: .regular)
-                        .foregroundStyle(.white)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    // The green tick already says it was covered; only a missing idea gets a word
-                    if !concept.isMastered {
-                        Text("Needs review")
-                            .scaledFont(size: 18, weight: .medium)
-                            .foregroundStyle(AppTheme.focusGold)
-                            .fixedSize()
+                let rows = resolvedConcepts
+                ForEach(Array(rows.filter { !$0.isOptional }.enumerated()), id: \.offset) { _, concept in
+                    ideaRow(concept)
+                }
+                // The learner has passed without these, so they stay closed until asked for
+                let extras = rows.filter(\.isOptional)
+                if !extras.isEmpty {
+                    Button(showsExtraIdeas ? "Hide optional points"
+                           : extras.count == 1 ? "Show 1 optional point" : "Show \(extras.count) optional points") {
+                        withAnimation(reduceMotion ? nil : .snappy(duration: 0.35)) { showsExtraIdeas.toggle() }
+                    }
+                    .scaledFont(size: 17, weight: .semibold)
+                    .buttonStyle(.borderless)
+                    .tint(Color(red: 100/255, green: 181/255, blue: 255/255))
+                    // At least 44 pt to hit (HIG, Buttons)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                    if showsExtraIdeas {
+                        ForEach(Array(extras.enumerated()), id: \.offset) { _, concept in
+                            ideaRow(concept)
+                        }
                     }
                 }
-                // One element for VoiceOver: the idea and whether it was covered, not a loose symbol and two texts
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(concept.title), \(concept.isMastered ? "covered" : "needs review")")
-              }
               }
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -1945,6 +1965,8 @@ struct ExplainView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+        // Closed again for the next summary
+        .onDisappear { showsExtraIdeas = false }
     }
 
     // MARK: - Modal: USE REWARDS (Figma 802:3825)

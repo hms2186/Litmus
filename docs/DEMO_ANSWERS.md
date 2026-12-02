@@ -1,13 +1,15 @@
 # Demo answers (Class 10)
 
-Checked on 1 December 2026. Copy each answer exactly. A changed word can change the result, because the on-device model
-judges the wording.
+Rechecked on 1 December 2026, after that day's two grading fixes. Copy each answer exactly. A changed word can change the
+result, because the on-device model judges the wording.
 
-**Checked** means:
-- **iPad + Mac:** pasted into the Type screen in the iPad Air simulator once, and also gave this result on the Mac
-  every time.
-- **Mac only:** gave this result on the Mac with the app's grading code in all 3 final runs (with and without the last
-  full stop; the off-topic line only with it) and in 5 earlier runs before the last grading fix. Not yet seen on screen.
+- **Mac:** every answer here gave the expected type of result with the app's grading code in all 3 runs, and once more
+  without its final full stop. The off-topic line was run on all four topics.
+- **2 December:** all 17 answers here (the off-topic line on all four topics, every pass, follow-up pair, fail and wrong
+  idea) gave the same result after that day's three later grading fixes (MODEL_REPORT.md, "2 Dec 2026"), on the Mac.
+- **iPad simulator:** only the Federalism follow-up pair was run again after the fixes. Answers marked **iPad + Mac**
+  below also gave their result in the simulator earlier that day, before the fixes. **Mac only** ones have not been
+  seen on screen.
 
 None of this was tried on a physical iPad, with speech, or with Sketch. Rehearse on the device you will present on.
 
@@ -32,8 +34,8 @@ Social Science → Civics → Federalism → **Routes of Federalism: Coming Toge
 ### Passes (iPad + Mac)
 > Some federations form when independent states agree to join together and become one country, like the USA. Others form when a big country decides to share its power with its provinces, like India, where the centre is stronger.
 
-Expected: summary screen. In the simulator, 5 of 6 points were ticked. The sixth (equal power in coming together
-federations) is not required to pass and shows "Needs review".
+Expected: summary screen. 5 points ticked. The sixth (equal power in coming together federations) is under
+**Show 1 optional point**.
 
 ### Follow-up: weak first answer, then pass (iPad + Mac)
 First answer:
@@ -44,8 +46,9 @@ created. Tap **Try again**, then give the second answer:
 
 > Some federations are formed when independent states agree on their own to join together and pool their sovereignty into a bigger unit, like the USA, and the states stay equally strong. Others are formed when a large country divides its power between the states and the centre, like India, Spain and Belgium, and there the centre is usually more powerful.
 
-Expected: summary screen, "All 5 points covered". Use this exact pair: most correct second answers in testing did not
-pass.
+Expected: summary screen, 5 points ticked. Use this exact pair: most correct second answers in testing did not pass.
+The example of a holding together federation is under **Show 1 optional point**, without a tick, although the second
+answer names India, Spain and Belgium: the grader could not confirm it. Do not say every point was ticked.
 
 ### Wrong idea (iPad + Mac)
 > India is a coming together federation because the independent states joined together to form it and all the states have equal power.
@@ -61,7 +64,9 @@ Social Science → Geography → Lifelines of National Economy → **Metalled an
 > Roads can be grouped by what they are made of. Metalled roads are made of materials like cement, concrete or bitumen, so they work in all weather. Unmetalled roads cannot be used in the rainy season.
 
 ### Fails (Mac only)
-> Roads can be classified.
+> Roads are very important and they can be classified into groups.
+
+(The earlier line, "Roads can be classified.", is too short to be graded: the app asks you to say more.)
 
 ### Wrong idea (Mac only)
 > Unmetalled roads are all weather roads made of concrete, while metalled roads cannot be used in the rainy season.
@@ -88,8 +93,7 @@ Science → Carbon and its Compounds → **How Soap Cleans: Micelles**
 ### Passes (iPad + Mac)
 > Dirt is oily and does not dissolve in water. A soap molecule has a water-loving ionic end and a water-hating carbon chain. They form micelles with the chains inside holding the oil and the ionic ends outside in water, which pulls the dirt off.
 
-Expected: summary screen with **only 2 of 4 points ticked**. It passes because the other two are not required. Be ready
-to explain that, or show Roads or Millets first.
+Expected: summary screen with 2 points ticked and the other two under **Show 2 optional points**.
 
 ### Fails (Mac only)
 > A soap solution looks cloudy.
@@ -102,5 +106,5 @@ to explain that, or show Roads or Millets first.
 ## If a result differs on the day
 Do not retype the same answer repeatedly in front of the audience. Move to the next topic. It is accurate to say that
 the grading is cautious and still rejects many correct answers: in the 996-answer test on 1 December, 218 of 369 correct
-answers passed (see `MODEL_REPORT.md` 8r). These demo answers were picked from ones that already passed or failed as
+answers passed (see `MODEL_REPORT.md` 8r; run before the day's two later grading fixes). These demo answers were picked from ones that already passed or failed as
 intended, so they do not show how often the app is right.

@@ -17,9 +17,56 @@ nonisolated struct DebriefRows: Equatable, Sendable {
     var right: String
 }
 
+/// Every idea of the topic, sorted by where this learner stands on it. The summary and the review are both read from
+/// this, so they cannot disagree. It comes from the result of each check, not from the report: the report leaves out
+/// an idea the grader was unsure of (a point vanished from the summary) and lists optional ideas beside needed ones.
+nonisolated struct LessonPoints: Equatable, Sendable {
+    /// Ideas still needed from a group where any `count` of them will do
+    struct Choice: Equatable, Sendable {
+        var count: Int
+        var points: [String]
+    }
+    var covered: [String] = []
+    /// Needed to pass and not ticked yet
+    var needed: [String] = []
+    var choices: [Choice] = []
+    /// In the lesson and not ticked, but not needed to pass. Not ticked can also mean the grader could not confirm it,
+    /// so this is never worded as something the learner failed to say
+    var more: [String] = []
+
+    var hasGaps: Bool { !needed.isEmpty || !choices.isEmpty }
+
+    static func make(_ concept: CompiledConcept, results: ResultSet, outcomes: [String: KeyPointOutcome]) -> LessonPoints {
+        var points = LessonPoints()
+        func ideas(_ checks: [CompiledCheck]) -> [String] { checks.map { FeedbackPhrasing.idea($0.criterion) } }
+        for keyPoint in concept.keyPoints {
+            let ticked = keyPoint.checks.filter { results[$0.id]?.state == .yes }
+            let open = keyPoint.checks.filter { results[$0.id]?.state != .yes }
+            points.covered += ideas(ticked)
+            // Only a core group that has not passed holds anything the learner still has to say
+            guard keyPoint.role == .core, outcomes[keyPoint.id] != .pass else {
+                points.more += ideas(open)
+                continue
+            }
+            switch keyPoint.passRule {
+            case .allRequired:
+                points.needed += ideas(open.filter(\.isRequired))
+                points.more += ideas(open.filter { !$0.isRequired })
+            case .anyOf:
+                if !open.isEmpty { points.choices.append(Choice(count: 1, points: ideas(open))) }
+            case .minCount(let wanted):
+                let count = min(max(1, wanted - ticked.count), open.count)
+                if count > 0 { points.choices.append(Choice(count: count, points: ideas(open))) }
+            }
+        }
+        return points
+    }
+}
+
 nonisolated enum DebriefComposer {
 
-    static func rows(report: EvaluationReport, outcome: EvaluationOutcome?, concept: CompiledConcept?, answers: [String]) -> DebriefRows {
+    static func rows(report: EvaluationReport, outcome: EvaluationOutcome?, concept: CompiledConcept?, answers: [String],
+                     points: LessonPoints? = nil) -> DebriefRows {
         let report = withoutRepeats(report, concept: concept)
         let passing: Bool
         switch outcome {
@@ -27,8 +74,14 @@ nonisolated enum DebriefComposer {
         default: passing = false
         }
         let gaps = neededGaps(report.missing + report.conflicts, concept: concept)
+        var missing = missingLine(report, gaps: gaps, passing: passing, concept: concept, answers: answers)
+        // What the learner could have said, written out in the lesson's own words, so a gap is never only "one idea"
+        if !passing, let points, points.hasGaps {
+            let could = couldSay(points)
+            missing = report.corrections.isEmpty ? could : missing + "\n\nAlso needed to pass:" + could.drop { $0 != "\n" }
+        }
         return DebriefRows(
-            missing: missingLine(report, gaps: gaps, passing: passing, concept: concept, answers: answers),
+            missing: missing,
             vague: vagueLine(report, firstGap: gaps.first, passing: passing, concept: concept),
             right: rightLine(report, concept: concept, answers: answers)
         )
@@ -62,6 +115,14 @@ nonisolated enum DebriefComposer {
     /// One point is written after the label; several are listed under a short lead-in.
     private static func list(_ lead: String, _ points: [String]) -> String {
         lead + points.map { "\n• " + $0 }.joined()
+    }
+
+    private static func couldSay(_ points: LessonPoints) -> String {
+        if points.needed.isEmpty, points.choices.count == 1, let choice = points.choices.first {
+            return list("To pass, say at least \(choice.count) of these clearly:", choice.points.map(stop))
+        }
+        let choices = points.choices.map { "At least \($0.count) of these: " + $0.points.map(whole).joined(separator: "; ") + "." }
+        return list("To pass, say these clearly:", points.needed.map(stop) + choices)
     }
 
     // MARK: Right

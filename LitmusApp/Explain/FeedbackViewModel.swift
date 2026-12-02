@@ -44,6 +44,11 @@ final class FeedbackViewModel: ObservableObject {
 
     /// The student's own answers of the current attempt (Answer 1, then any follow-ups), for quoting their words on the review.
     var attemptAnswers: [String] { lastGrading?.answers ?? [] }
+    /// Where the learner stands on every idea of the topic, over all the answers of this attempt.
+    var lessonPoints: LessonPoints? {
+        guard let concept = activeConcept, let graded = lastGrading else { return nil }
+        return LessonPoints.make(concept, results: graded.results, outcomes: graded.decision.keyPointOutcomes)
+    }
     /// The compiled concept the attempt is graded against.
     var activeConcept: CompiledConcept? { activeEntry?.concept }
     /// The chapter's checks on how an answer is written, which are not ideas of the topic.

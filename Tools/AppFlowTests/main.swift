@@ -341,6 +341,39 @@ do {
     }
 }
 
+// MARK: - 7. The lesson points both screens are made from
+
+do {
+    let routes = store.entry(forLabel: "Routes of Federalism: Coming Together vs Holding Together")!.concept
+    let checks = routes.keyPoints.flatMap(\.checks)
+    func idea(_ id: String) -> String { FeedbackPhrasing.idea(checks.first { $0.id == id }!.criterion) }
+    let pool = "chk_ch2_route_coming_pool", divide = "chk_ch2_route_holding_divide", example = "chk_ch2_route_holding_examples"
+    var results: ResultSet = [:]
+    for check in checks { results[check.id] = CheckResult(state: .yes, source: .model) }
+    results[example] = CheckResult(state: .uncertain, source: .model)
+    var outcomes: [String: KeyPointOutcome] = [:]
+    for keyPoint in routes.keyPoints { outcomes[keyPoint.id] = .pass }
+    let passed = LessonPoints.make(routes, results: results, outcomes: outcomes)
+    expect(passed.covered.count + passed.more.count == checks.count && !passed.hasGaps, "P1 every point is listed once, none lost", "\(passed)")
+    expect(passed.more == [idea(example)], "P2 an unsure optional point is listed as more, not as needed", "\(passed)")
+
+    results[divide] = CheckResult(state: .uncertain, source: .model)
+    for keyPoint in routes.keyPoints where keyPoint.checks.contains(where: { $0.id == divide }) { outcomes[keyPoint.id] = .clarify }
+    let open = LessonPoints.make(routes, results: results, outcomes: outcomes)
+    expect(open.needed == [idea(divide)] && open.covered.contains(idea(pool)) && !open.covered.contains(idea(divide)),
+           "P3 only the unpassed core point is needed", "\(open)")
+    var report = EvaluationReport(); report.followUp = "How is it created?"
+    let review = DebriefComposer.rows(report: report, outcome: .needsClarification(targetCheckId: divide), concept: routes,
+                                      answers: ["Some states join together."], points: open)
+    expect(review.missing == "To pass, say these clearly:\n• \(idea(divide)).", "P4 the review writes out what could have been said", review.missing)
+    let done = DebriefComposer.rows(report: EvaluationReport(), outcome: .mastered, concept: routes, answers: ["Some states join together."], points: passed)
+    expect(done.missing.hasPrefix("Nothing missing"), "P5 a passed answer is told nothing is missing", done.missing)
+    var wrong = EvaluationReport(); wrong.corrections = [routes.misconceptions[0].fix]
+    let fix = DebriefComposer.rows(report: wrong, outcome: .needsCorrection, concept: routes, answers: ["Some states join together."], points: open)
+    expect(fix.missing.contains(routes.misconceptions[0].fix) && fix.missing.contains("Also needed to pass:\n• \(idea(divide))."),
+           "P6 a correction comes first, then what is still needed", fix.missing)
+}
+
 print("App-flow tests: \(checksRun) checks")
 
 if failures.isEmpty {

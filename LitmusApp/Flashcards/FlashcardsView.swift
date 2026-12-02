@@ -495,10 +495,11 @@ struct ReviseView: View {
         .navigationTitle("Revise")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            // A full-screen cover closes with the standard Close button
+            // Back, because it returns to the screen Revise was opened from. A full-screen cover has no back button of its
+            // own, so this one uses the system's back symbol
             ToolbarItem(placement: .topBarLeading) {
-                Button(role: .cancel) { dismiss() } label: { Image(systemName: "xmark") }
-                    .accessibilityLabel("Close Revise")
+                Button { dismiss() } label: { Image(systemName: "chevron.backward") }
+                    .accessibilityLabel("Back")
             }
         }
         // The coin counter and Settings sit where they do on the other screens: the same capsule and 44 pt round button,
@@ -521,6 +522,9 @@ struct ReviseView: View {
             .ignoresSafeArea(edges: .top)
         }
         }
+        // Nothing here is typed. Opened after a typed answer, the screen was still laid out above a keyboard that had gone,
+        // which squeezed the card up under the title and left the space below Done empty
+        .ignoresSafeArea(.keyboard)
         .onChange(of: index) { _, _ in showPitfall = false }
         .fullScreenCover(isPresented: $showSettings) { SettingsView() }
     }

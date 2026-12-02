@@ -645,8 +645,32 @@ nonisolated struct ModelGrader: Sendable {
     /// refers to ("both must want what the other has"), so mastery quotes are confirmed with this context.
     /// Falls back to the quote itself when it cannot be located.
     static func excerpt(around quote: String, in transcript: String, contextSentences: Int) -> String {
+        guard contextSentences > 0 else { return quote }
+        return window(around: quote, in: transcript, context: contextSentences)
+    }
+
+    /// How many sentences of the answer say something of their own: a sentence that repeats most of the content words of an
+    /// earlier one ("Also, it has ...") adds length, not another idea.
+    static func distinctSentenceCount(of transcript: String) -> Int {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = transcript
+        var kept: [Set<String>] = []
+        for range in tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex) {
+            let own = CodeGrader.contentStems(String(transcript[range]))
+            if !own.isEmpty, kept.contains(where: { !$0.isEmpty && Double($0.intersection(own).count) >= 0.6 * Double(min($0.count, own.count)) }) { continue }
+            kept.append(own)
+        }
+        return kept.count
+    }
+
+    /// The whole sentence or sentences the quote was taken from, as the student wrote them (the quote itself when it cannot be located).
+    static func sentence(of quote: String, in transcript: String) -> String {
+        window(around: quote, in: transcript, context: 0)
+    }
+
+    private static func window(around quote: String, in transcript: String, context contextSentences: Int) -> String {
         let quoteWords = normalise(quote).split(separator: " ").map(String.init)
-        guard !quoteWords.isEmpty, contextSentences > 0 else { return quote }
+        guard !quoteWords.isEmpty else { return quote }
         let tokenizer = NLTokenizer(unit: .sentence)
         tokenizer.string = transcript
         let sentences = tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex).map { String(transcript[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -881,7 +905,10 @@ nonisolated enum CodeGrader {
         for keyPoint in concept.keyPoints {
             for check in keyPoint.checks where results[check.id]?.state == .yes && results[check.id]?.source == .model {
                 let own = tokens(check.criterion)
-                let figures = own.filter(isFigure)
+                // Figures that only illustrate ("e.g. iron 26 and 30") are not facts the student must repeat
+                let stated = check.criterion.range(of: #"(\(|\b)(e\.g\.|for example|for instance)"#, options: [.regularExpression, .caseInsensitive])
+                    .map { String(check.criterion[..<$0.lowerBound]) } ?? check.criterion
+                let figures = tokens(stated).filter(isFigure)
                 if !figures.isEmpty && !numberInWords && !figures.contains(where: said.contains) {
                     found.append(check.id)
                     continue
@@ -894,6 +921,23 @@ nonisolated enum CodeGrader {
             }
         }
         return found
+    }
+
+    /// True when the quote has at least `atLeast` content words (first five letters, stop words left out) in common with the
+    /// statement. A statement with no content words of its own is not tested.
+    static func sharesContent(_ quote: String, with statement: String, atLeast: Int = 1) -> Bool {
+        let own = contentStems(statement)
+        return own.isEmpty || own.intersection(contentStems(quote)).count >= min(atLeast, own.count)
+    }
+
+    /// The content words of a text, cut to their first five letters, with the small joining words left out.
+    static func contentStems(_ text: String) -> Set<String> {
+        let stop: Set<String> = ["the", "and", "are", "was", "were", "been", "its", "that", "this", "these", "those", "there", "their", "they",
+            "them", "for", "with", "from", "into", "not", "only", "any", "some", "more", "most", "than", "then", "when", "which", "who", "what",
+            "how", "why", "can", "could", "will", "would", "should", "must", "may", "might", "have", "has", "had", "does", "did", "his", "her",
+            "our", "your", "because", "also", "very", "much", "many", "other", "each", "both", "such", "just", "own", "same", "all", "once"]
+        return Set(text.lowercased().components(separatedBy: CharacterSet.letters.inverted)
+            .filter { $0.count > 2 && !stop.contains($0) }.map { String($0.prefix(5)) })
     }
 
     /// True when the text has a verb that makes a statement: any verb that is not an -ing form. A gerund or a bare noun

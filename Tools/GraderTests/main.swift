@@ -147,6 +147,21 @@ expect(ModelGrader.excerpt(around: "Both must want what the other has", in: stor
 expect(ModelGrader.excerpt(around: "the shoe maker sells shoes for money. Then he buys wheat", in: story, contextSentences: 1)
        == "Both must want what the other has! Money fixes this: the shoe maker sells shoes for money. Then he buys wheat.", "U14 a quote spanning two sentences")
 expect(ModelGrader.excerpt(around: "words that are not there", in: story, contextSentences: 1) == "words that are not there", "U15 an unlocatable quote falls back to itself")
+expect(ModelGrader.sentence(of: "Both must want what the other has", in: story) == "Both must want what the other has!", "U15a the sentence a quote is taken from, no neighbours")
+expect(ModelGrader.sentence(of: "words that are not there", in: story) == "words that are not there", "U15b an unlocatable quote is its own sentence")
+expect(!CodeGrader.sharesContent("there is no leave, no appointment letter and he can be asked to leave anytime", with: "There are no rules for the unorganised sector."),
+       "U15d words with nothing in common with a wrong idea cannot state it")
+expect(CodeGrader.sharesContent("unmetalled roads cannot be used in the rainy season", with: "Metalled roads cannot be used in the rainy season."),
+       "U15e a quote that shares content words with the wrong idea is still tested")
+expect(CodeGrader.sharesContent("anything at all", with: "It is."), "U15f a statement with no content words is not tested")
+expect(CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 1)
+       && !CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 2),
+       "U15g a quote needs the asked number of content words in common with the point")
+expect(ModelGrader.distinctSentenceCount(of: "Plants make food by photosynthesis. Chlorophyll absorbs sunlight. Water rises through the xylem. Roots take in minerals.") == 4
+       && ModelGrader.distinctSentenceCount(of: "It has higher price with excess supply. Also, it has higher price with excess supply. Also, it has higher price with supply.") == 1,
+       "U15h only sentences that say something new are counted")
+expect(CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: "reactants and products", in: "Reactants and products are the two sides of an equation."))
+       && !CodeGrader.hasFiniteVerb("reactants and products"), "U15c a quote that is a phrase of a full sentence counts as a statement")
 expect(ModelGrader.excerpt(around: "the farmer wants shoes", in: story, contextSentences: 2).hasPrefix("The farmer wants shoes.") , "U16 context stops at the start of the answer")
 
 let paired = ModelGrader.parseStates("```json {\"criterion\": \"a1\", \"answer\": \"true\", \"criterion\": \"b2\", \"answer\": false} ```", ids: ["a1", "b2"])
@@ -231,6 +246,11 @@ do {
            "U12c a fact made of figures is not ticked when the answer has none of them")
     expect(CodeGrader.unbackedChecks(yes("chk_sci10c5_np_volume"), concept: kidney, transcript: "About 180 L is filtered each day but only a litre or two leaves.").isEmpty,
            "U12d with the figure in the answer the tick stands")
+    let neutrons = try! loadChapter("ncert_science_9_ch8.compiled.json").concepts
+        .first { $0.keyPoints.flatMap(\.checks).contains { $0.id == "chk_sci9c8_hv_more" } }!
+    expect(CodeGrader.unbackedChecks(yes("chk_sci9c8_hv_more"), concept: neutrons,
+                                     transcript: "Lighter atoms like carbon have equal protons and neutrons but heavier atoms like uranium have many more neutrons.").isEmpty,
+           "U12e figures that only illustrate (e.g. iron 26 and 30) are not required of the student")
 }
 
 // MARK: - Failure modes
