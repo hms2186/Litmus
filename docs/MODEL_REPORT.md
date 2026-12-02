@@ -812,10 +812,10 @@ rules do not require).
 
 ### 2 Dec 2026, what the 13 remaining wrong passes are (read on the final build)
 
-- Read all 13 (unsaid_dev_set U00, U02, U04, U12, U38, U40, U42; unsaid_test_set U07, U13, U15, U27, U29, U39). In 12 the ticks are
-  earned: the answer states several of the concept's points correctly and leaves other points out, and the pass rule lets that pass.
+- Read all 13 (unsaid_dev_set U00, U02, U04, U12, U38, U40, U42; unsaid_test_set U07, U13, U15, U27, U29, U39). In the other 12 the ticks look earned on the quotes
+  I could see (U42's "rate of change" tick is a loose match): the answer states several of the concept's points correctly and leaves other points out, and the pass rule lets that pass.
   Those are a pass-rule decision (how many points make a pass), not a model slip, so no grading change can fix them.
-- 1 is a real model slip: unsaid_test_set:U29 ticks "reserved constituencies for weaker sections and women" using the quote
+- 1 is a clear model slip: unsaid_test_set:U29 ticks "reserved constituencies for weaker sections and women" using the quote
   "This gives minority communities a fair share in power", which names the purpose but not the arrangement. This is the same
   half-match weakness as the two-part points; no safe fix was found (see the two entries above).
 - Nothing changed in the app from this reading.
