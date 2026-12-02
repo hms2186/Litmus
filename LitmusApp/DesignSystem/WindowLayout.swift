@@ -80,3 +80,10 @@ extension View {
     /// Shows the 11-inch design in proportion on the 13-inch iPad and the iPad mini.
     func scaledToDevice() -> some View { modifier(DesignScaled()) }
 }
+
+
+/// The words for the device in user-facing copy: "this iPhone" on a phone, "this iPad" on a tablet
+enum DeviceKind {
+    static var name: String { UIDevice.current.userInterfaceIdiom == .phone ? "iPhone" : "iPad" }
+    static var osName: String { UIDevice.current.userInterfaceIdiom == .phone ? "iOS" : "iPadOS" }
+}

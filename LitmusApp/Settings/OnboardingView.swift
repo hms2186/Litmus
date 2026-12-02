@@ -674,7 +674,7 @@ public struct OnboardingView: View {
     /// The tablet picture, then the curriculum chips two to a row and the grade chips.
     private func compactEducation(cardWidth: CGFloat) -> some View {
         // Half the row each, less the padding the glass button style adds around the label (about 28 points)
-        let chipWidth = max(96, (cardWidth - 48 - 12) / 2 - 28)
+        let chipWidth: CGFloat = 116
         return ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
                 // No picture here, so everything fits above Next
@@ -774,7 +774,7 @@ public struct OnboardingView: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 8)
-                .frame(width: width, height: 36)  // the glass style adds its own padding: about 50 pt in all, a standard control
+                .frame(width: width, height: 40)  // the glass style adds its own padding: about 50 pt in all, a standard control
         }
         .litmusGlassStyle(prominent: selected)
         .buttonBorderShape(.capsule)
@@ -786,7 +786,7 @@ public struct OnboardingView: View {
             Text(title)
                 .scaledFont(size: 18, weight: .medium)
                 .foregroundStyle(.white)
-                .frame(width: 170, height: 36)
+                .frame(width: 120, height: 40)
         }
         .litmusProminentGlassButton()
         .buttonBorderShape(.capsule)

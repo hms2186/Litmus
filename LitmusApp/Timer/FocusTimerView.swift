@@ -837,7 +837,7 @@ public struct FocusTimerView: View {
                     Text(startLabel)
                         .scaledFont(size: 18, weight: .semibold)
                         .foregroundStyle(.white)
-                        .frame(width: 116, height: 38)
+                        .frame(width: 104, height: 42)
                 }
                 .litmusProminentGlassButton()
                 .tint(AppTheme.accent)
@@ -853,7 +853,7 @@ public struct FocusTimerView: View {
                     }
                     .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(.white.opacity(0.9))
-                    .frame(width: 130, height: 38)
+                    .frame(width: 116, height: 42)
                 }
                 .litmusGlassButton()
                 .disabled(sprintProgress != nil)

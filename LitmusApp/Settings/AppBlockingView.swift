@@ -114,7 +114,7 @@ public struct AppBlockingView: View {
                 SettingsLabel(title: denied ? "Screen Time Access Is Off" : "Allow Screen Time Access",
                               symbol: denied ? "xmark.shield.fill" : "lock.shield.fill", color: denied ? .red : .orange)
                     .font(.headline)
-                Text(denied ? "Allow Litmus in iPadOS Settings so it can block apps while you focus."
+                Text(denied ? "Allow Litmus in \(DeviceKind.osName) Settings so it can block apps while you focus."
                             : "Litmus needs it to block apps while you focus.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

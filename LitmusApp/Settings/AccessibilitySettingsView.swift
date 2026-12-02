@@ -20,13 +20,13 @@ struct AccessibilitySettingsView: View {
     var body: some View {
         SettingsScroll {
             SettingsGroup(header: "Text Size") { textSizeControl }
-            SettingsGroup(footer: "Makes the text in the app heavier and easier to read. It is also on when it is on in iPadOS Settings.") {
+            SettingsGroup(footer: "Makes the text in the app heavier and easier to read. It is also on when it is on in \(DeviceKind.osName) Settings.") {
                 Toggle(isOn: boldBinding) { SettingsLabel(title: "Bold Text", symbol: "bold", color: .blue) }.tint(.green).settingsRow()
             }
-            SettingsGroup(footer: "Replaces sliding, zooming and spinning with simple fades. It is also on when it is on in iPadOS Settings.") {
+            SettingsGroup(footer: "Replaces sliding, zooming and spinning with simple fades. It is also on when it is on in \(DeviceKind.osName) Settings.") {
                 Toggle(isOn: $reduceMotion) { SettingsLabel(title: "Reduce Motion", symbol: "figure.walk.motion", color: .blue) }.tint(.green).settingsRow()
             }
-            SettingsGroup(footer: "Taps you can feel when you choose, finish a step or earn a coin. These settings follow iPadOS until you change them here.") {
+            SettingsGroup(footer: "Taps you can feel when you choose, finish a step or earn a coin. These settings follow \(DeviceKind.osName) until you change them here.") {
                 Toggle(isOn: $haptics) { SettingsLabel(title: "Haptic Feedback", symbol: "iphone.radiowaves.left.and.right", color: .pink) }.tint(.green).settingsRow()
             }
         }
@@ -34,7 +34,7 @@ struct AccessibilitySettingsView: View {
         .animation(.smooth(duration: 0.25), value: shownStep)
     }
 
-    /// Shows on when iPadOS Bold Text is on; turning it off here only turns off the app's own switch
+    /// Shows on when the system Bold Text is on; turning it off here only turns off the app's own switch
     private var boldBinding: Binding<Bool> {
         Binding(get: { boldText || systemWeight == .bold }, set: { boldText = $0 })
     }
@@ -53,7 +53,7 @@ struct AccessibilitySettingsView: View {
                 Text("A").font(.system(size: 26, weight: .medium)).foregroundStyle(.secondary)
             }
             if textStep != TextSize.followDevice {
-                Button("Match iPadOS Text Size") { textStep = TextSize.followDevice }
+                Button("Match \(DeviceKind.osName) Text Size") { textStep = TextSize.followDevice }
                     .font(.subheadline)
                     .buttonStyle(.borderless)
             }

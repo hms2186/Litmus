@@ -323,7 +323,7 @@ struct SettingsView: View {
                 dismiss()
             }
         } message: {
-            Text("All profiles, coins, streaks and study history on this iPad will be deleted, and Litmus will start setup again. This can’t be undone.")
+            Text("All profiles, coins, streaks and study history on this \(DeviceKind.name) will be deleted, and Litmus will start setup again. This can’t be undone.")
         }
     }
 
@@ -804,9 +804,9 @@ struct PrivacyView: View {
     var body: some View {
         SettingsScroll {
             SettingsGroup(inset: 58) {
-                note("mic", .red, "Your voice and speech", "Speech is turned into text on this iPad when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
-                note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this iPad. Litmus doesn’t send them to its own or anyone else’s grading server.")
-                note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this iPad only.")
+                note("mic", .red, "Your voice and speech", "Speech is turned into text on this \(DeviceKind.name) when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
+                note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
+                note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name) only.")
             }
             SettingsGroup(footer: "Streaks, study minutes and sessions are cleared. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {

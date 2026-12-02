@@ -690,7 +690,7 @@ struct ExplainView: View {
                 if isCompact {
                     // A phone is too narrow for the modes beside the radio card: the card spans the top, the modes sit under it
                     VStack(alignment: .leading, spacing: 14) {
-                        radioCard(message: currentRadioMessage ?? "")
+                        radioCard(message: currentRadioMessage ?? "", compact: true)
                             .frame(maxWidth: .infinity)
                             .coachTarget(.explainPrompt, active: isTabActive)
                         ZStack(alignment: .topLeading) {
@@ -707,7 +707,8 @@ struct ExplainView: View {
                         }
                     }
                     .padding(.horizontal, 16)
-                    .padding(.top, 64)
+                    // Just under the corner controls, so the engineer keeps the middle of the screen
+                    .padding(.top, Self.canvasTopInset - 38)
                 } else {
                     HStack(alignment: .top, spacing: 20) {
                         ZStack(alignment: .topLeading) {
@@ -745,7 +746,7 @@ struct ExplainView: View {
                 Spacer()
 
                 micDock
-                    .padding(.bottom, isListeningStage ? 56 : 40)
+                    .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : (isListeningStage ? 56 : 40))
             }
         }
         .animation(.smooth(duration: 0.55), value: isListeningStage)
@@ -767,7 +768,7 @@ struct ExplainView: View {
     private var micDock: some View {
         let shape = RoundedRectangle(cornerRadius: 36, style: .continuous)
         // Widths are limits, not fixed sizes, so the dock never asks for more room than the screen has (portrait included)
-        let dockMax: CGFloat = isListeningStage ? 1080 : 590
+        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? 200 : 590)
         return ZStack {
             // The words so far, in the part of the glass the mic has left
             HStack(spacing: 0) {
@@ -789,26 +790,26 @@ struct ExplainView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .padding(.leading, 36)
-                .padding(.vertical, 18)
-                Color.clear.frame(width: 220)
+                .padding(.leading, isCompact ? 20 : 36)
+                .padding(.vertical, isCompact ? 12 : 18)
+                Color.clear.frame(width: isCompact ? 120 : 220)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 206)
+            .frame(height: isCompact ? 140 : 206)
             .opacity(isListeningStage ? 1 : 0)
             .allowsHitTesting(isListeningStage)
 
             micButton
                 .frame(maxWidth: .infinity, alignment: isListeningStage ? .trailing : .center)
-                .offset(x: isListeningStage ? -40 : 0)
+                .offset(x: isListeningStage ? (isCompact ? -16 : -40) : 0)
         }
         .frame(maxWidth: dockMax)
-        .frame(height: isListeningStage ? 206 : 190)
+        .frame(height: isCompact ? (isListeningStage ? 140 : 118) : (isListeningStage ? 206 : 190))
         // Liquid Glass (HIG): the standard regular material, applied straight to the panel that holds the controls, no tint or extra stroke
         .litmusGlass(in: shape)
         // The tour lights the glass itself, not the margin beside it
         .coachTarget(.explainMic, active: isTabActive)
-        .padding(.horizontal, 36)
+        .padding(.horizontal, isCompact ? 16 : 36)
     }
 
     private var micButton: some View {
@@ -824,17 +825,17 @@ struct ExplainView: View {
             VStack(spacing: 8) {
                 ZStack {
                     PulsingMicRing(isRecording: isRecording)
-                        .frame(width: 140, height: 140)
+                        .frame(width: isCompact ? 92 : 140, height: isCompact ? 92 : 140)
                         .opacity(isListeningStage ? 1 : 0)
                     Circle()
                         .fill(isListeningStage ? Color(red: 238/255, green: 0, blue: 0) : Color.white)
-                        .frame(width: isListeningStage ? 132 : 124, height: isListeningStage ? 132 : 124)
+                        .frame(width: isCompact ? (isListeningStage ? 84 : 66) : (isListeningStage ? 132 : 124), height: isCompact ? (isListeningStage ? 84 : 66) : (isListeningStage ? 132 : 124))
                     Image(systemName: "mic.fill")
-                        .font(.system(size: isListeningStage ? 56 : 54, weight: .semibold))
+                        .font(.system(size: isCompact ? (isListeningStage ? 36 : 30) : (isListeningStage ? 56 : 54), weight: .semibold))
                         .foregroundStyle(isListeningStage ? Color.white : Color(red: 238/255, green: 0, blue: 0))
                 }
                 Text(isListeningStage && isRecording ? "Tap to finish" : "Tap to speak")
-                    .scaledFont(size: isListeningStage ? 20 : 14)
+                    .scaledFont(size: isCompact ? (isListeningStage ? 15 : 13) : (isListeningStage ? 20 : 14))
                     .foregroundStyle(.white.opacity(0.85))
             }
         }
@@ -987,9 +988,9 @@ struct ExplainView: View {
             compactModeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil)
             compactModeButton(.type, icon: "keyboard", label: "Type", mode: .keyboard)
         }
-        .padding(.vertical, 10)
-        .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+        .padding(.vertical, 6)
+        .litmusGlass(in: Capsule())
+        .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
     }
 
     /// One mode for the phone row: does exactly what the iPad mode button does.
@@ -1006,14 +1007,14 @@ struct ExplainView: View {
                 }
             }
         } label: {
-            VStack(spacing: 6) {
+            VStack(spacing: 3) {
                 Image(systemName: icon)
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
+                    .frame(width: 38, height: 38)
                     .background(chosen ? AppTheme.accent : Color.white.opacity(0.12), in: Circle())
                 Text(label)
-                    .scaledFont(size: 14, weight: chosen ? .semibold : .regular)
+                    .scaledFont(size: 12, weight: chosen ? .semibold : .regular)
                     .foregroundStyle(.white.opacity(chosen ? 1 : 0.85))
             }
             .frame(maxWidth: .infinity)
@@ -1559,7 +1560,7 @@ struct ExplainView: View {
                     Text("Try again")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 38)
+                        .frame(width: 140, height: 42)
                 }
                 // One prominent button: Try again is the main action only while the attempt has not passed
                 .litmusGlassStyle(prominent: !attemptPassed)
@@ -1571,7 +1572,7 @@ struct ExplainView: View {
                         Text("Session Summary")
                             .scaledFont(size: 18, weight: .medium)
                             .foregroundStyle(.white)
-                            .frame(width: 200, height: 38)
+                            .frame(width: 164, height: 42)
                     }
                     .litmusProminentGlassButton()
                     .buttonBorderShape(.capsule)
@@ -1595,7 +1596,7 @@ struct ExplainView: View {
                             }
                         }
                         .foregroundStyle(.white)
-                        .frame(width: 190, height: 38)
+                        .frame(width: 156, height: 42)
                     }
                     .litmusGlassButton()
                     .buttonBorderShape(.capsule)
@@ -1836,7 +1837,7 @@ struct ExplainView: View {
                     Text("Your Answer")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 38)
+                        .frame(width: 140, height: 42)
                 }
                 .litmusGlassButton()
                 .buttonBorderShape(.capsule)
@@ -1847,7 +1848,7 @@ struct ExplainView: View {
                     Text("Revise")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 38)
+                        .frame(width: 140, height: 42)
                 }
                 .litmusGlassButton()
                 .buttonBorderShape(.capsule)
@@ -1855,7 +1856,7 @@ struct ExplainView: View {
                     Text("Done")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 38)
+                        .frame(width: 140, height: 42)
                 }
                 .litmusProminentGlassButton()
                 .buttonBorderShape(.capsule)

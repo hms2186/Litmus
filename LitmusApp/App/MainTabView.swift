@@ -520,25 +520,29 @@ struct MainTabView: View {
             .navigationTitle("")
             .navigationBarTitleDisplayMode(showSettings ? .large : .inline)
             // Hidden under Settings too, so its large title arrives with its own bar instead of growing out of this one
-            .toolbarVisibility(showSettings ? .hidden : .visible, for: .navigationBar)
+            .toolbarVisibility(showSettings || usesControlsBar ? .hidden : .visible, for: .navigationBar)
             // The profile picture and Settings, a little way down from the top edge. They are drawn over the tab's content (not
             // in the navigation bar, whose items are rebuilt each time a screen is pushed and popped, which made them flicker).
             // Liquid Glass is around Settings alone.
+            // On an iPhone the scrolling pages (Home, Study Deck) carry these controls in a safe-area bar, which is what
+            // makes the system's scroll edge effect fade the page under them (Apple: custom bars with controls over
+            // scrolling content register the effect with safeAreaBar). Other screens keep them floating.
+            .litmusTopControlsBar(enabled: usesControlsBar) {
+                cornerControls
+                    .padding(.top, 4)
+                    .padding(.bottom, 8)
+                    .padding(.trailing, 16)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
             .overlay(alignment: .topTrailing) {
-                do {
-                    HStack(spacing: 12) {
-                        // Switching profile is a Home screen thing; Settings is on every screen
-                        if selectedTab == .home { ProfileSwitcherButton() }
-                        // Explain spends coins. The tour also shows them on the Timer, to say how they are earned before a timer starts
-                        if selectedTab == .explain { CoinCounter(count: progress.coins) }
-                        settingsButton
-                    }
-                    // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
-                    // (HIG: keep controls clear of the island); on iPad the original corner position is kept
-                    .padding(.top, isPhone ? Self.windowTopInset + 6 : 24)
-                    .padding(.trailing, isPhone ? 16 : 24)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .ignoresSafeArea(edges: .top)
+                if !usesControlsBar {
+                    cornerControls
+                        // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
+                        // (HIG: keep controls clear of the island); on iPad the original corner position is kept
+                        .padding(.top, isPhone ? Self.windowTopInset + 6 : 24)
+                        .padding(.trailing, isPhone ? 16 : 24)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                        .ignoresSafeArea(edges: .top)
                 }
             }
             // Settings is pushed on the tab's NavigationStack: the system back button, and the "Settings" navigation title
@@ -554,6 +558,22 @@ struct MainTabView: View {
         .id(demoReset)
         // A pushed screen can ask for the tab bar to step away (the flashcard deck does)
         .onPreferenceChange(HidesTabBarKey.self) { pushedHidesTabBar = $0 }
+    }
+
+    /// The profile picture, the coin count and Settings in the top corner
+    private var cornerControls: some View {
+        HStack(spacing: 12) {
+            // Switching profile is a Home screen thing; Settings is on every screen
+            if selectedTab == .home { ProfileSwitcherButton() }
+            // Explain spends coins. The tour also shows them on the Timer, to say how they are earned before a timer starts
+            if selectedTab == .explain { CoinCounter(count: progress.coins) }
+            settingsButton
+        }
+    }
+
+    /// Home and Study Deck on an iPhone with iOS 26 or later: the controls sit in a safe-area bar
+    private var usesControlsBar: Bool {
+        isPhone && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards)
     }
 
     /// The window's own top safe-area inset (the status bar and the Dynamic Island), not the larger one that includes the

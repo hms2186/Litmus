@@ -136,9 +136,9 @@ public final class ScreenTimeManager: ObservableObject {
         } catch let authError as FamilyControlsError {
             switch authError {
             case .restricted:
-                statusMessage = "Screen Time access is restricted on this iPad."
+                statusMessage = "Screen Time access is restricted on this \(DeviceKind.name)."
             case .unavailable:
-                statusMessage = "Screen Time is unavailable on this iPad."
+                statusMessage = "Screen Time is unavailable on this \(DeviceKind.name)."
             case .invalidArgument:
                 statusMessage = "Invalid Screen Time configuration."
             case .invalidAccountType:
@@ -213,7 +213,7 @@ public final class ScreenTimeManager: ObservableObject {
         }
     }
 
-    /// Opens iPadOS Settings app to allow user to adjust Screen Time permissions.
+    /// Opens the Settings app to allow user to adjust Screen Time permissions.
     public func openSystemSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.open(url)

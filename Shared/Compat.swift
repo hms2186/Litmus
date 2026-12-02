@@ -77,6 +77,17 @@ extension View {
             .hoverEffect(.highlight)
     }
 
+    /// Puts `content` in a top safe-area bar (`safeAreaBar`, iOS 26) when `enabled`: the page insets below it and the system's scroll edge
+    /// effect fades scrolling content under it. Does nothing otherwise.
+    @ViewBuilder
+    func litmusTopControlsBar<Bar: View>(enabled: Bool, @ViewBuilder content: () -> Bar) -> some View {
+        if enabled, #available(iOS 26.0, *) {
+            self.safeAreaBar(edge: .top, spacing: 0) { content() }
+        } else {
+            self
+        }
+    }
+
     /// The soft scroll edge under the bar on iPadOS 26 and later; nothing before that.
     @ViewBuilder
     func litmusSoftTopEdge() -> some View {
@@ -173,4 +184,10 @@ private struct AdaptiveGlass<S: Shape>: ViewModifier {
             content.background(clear ? .ultraThinMaterial : .thinMaterial, in: shape)
         }
     }
+}
+
+
+enum LitmusTopControlsBar {
+    /// `safeAreaBar` needs iOS 26
+    static var isSupported: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
 }

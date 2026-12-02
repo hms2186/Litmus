@@ -262,7 +262,7 @@ public struct TimerSetupView: View {
                 if isCompact {
                     // Too wide for a phone: the choices stack as full-width rows, each easy to see and to tap
                     // (replaced: a phone shows all five choices as rows, so nothing is hidden off to the side)
-                    VStack(spacing: 10) {
+                    VStack(spacing: 14) {
                         ForEach(presets) { preset in
                             presetRow(preset)
                         }
@@ -284,8 +284,8 @@ public struct TimerSetupView: View {
                 }
 
                 // Action Buttons Row: "Skip timer" & "Begin"
-                HStack(spacing: isCompact ? 12 : 18) {
-                    if !isCompact { Spacer() }
+                HStack(spacing: isCompact ? 14 : 18) {
+                    Spacer()
 
                     // Skip Timer Button (Official Apple Bordered)
                     Button {
@@ -294,9 +294,8 @@ public struct TimerSetupView: View {
                         Text("Skip timer")
                             .scaledFont(size: 17, weight: .semibold)
                             .lineLimit(1)
-                            .padding(.horizontal, isCompact ? 0 : 24)
+                            .padding(.horizontal, isCompact ? 14 : 24)
                             .padding(.vertical, 4)
-                            .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusGlassButton()
                     .buttonBorderShape(.capsule)
@@ -311,9 +310,8 @@ public struct TimerSetupView: View {
                         Text("Begin")
                             .scaledFont(size: 17, weight: .semibold)
                             .lineLimit(1)
-                            .padding(.horizontal, isCompact ? 0 : 32)
+                            .padding(.horizontal, isCompact ? 22 : 32)
                             .padding(.vertical, 4)
-                            .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusProminentGlassButton()
                     .buttonBorderShape(.capsule)
@@ -321,9 +319,9 @@ public struct TimerSetupView: View {
                     .tint(AppTheme.accent)
                     .accessibilityLabel("Begin Focus Stint")
 
-                    if !isCompact { Spacer() }
+                    Spacer()
                 }
-                .padding(.top, 8)
+                .padding(.top, isCompact ? 14 : 8)
             }
             .haptic(.selection, trigger: selectedTyre)
             .modifier(TimerCardChrome(enabled: !isCompact))
@@ -394,8 +392,8 @@ public struct TimerSetupView: View {
             Text(preset.letter).font(.system(size: 26, weight: .bold)).foregroundStyle(preset.color)
         }
         .frame(width: 80, height: 80)
-        .scaleEffect(0.6)
-        .frame(width: 48, height: 48)
+        .scaleEffect(0.8)
+        .frame(width: 64, height: 64)
     }
 
     /// One strategy as a full-width row on a phone: badge, minutes and purpose, and a tick when chosen
@@ -410,7 +408,7 @@ public struct TimerSetupView: View {
                 rowBadge(preset)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 8) {
-                        Text(preset.title).scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                        Text(preset.title).scaledFont(size: 21, weight: .semibold).foregroundStyle(.white)
                         if recommended {
                             Text("Recommended")
                                 .scaledFont(size: 12, weight: .semibold)
@@ -421,7 +419,7 @@ public struct TimerSetupView: View {
                                 .background(AppTheme.focusGold, in: Capsule())
                         }
                     }
-                    Text(preset.subtitle).scaledFont(size: 14, weight: .medium).foregroundStyle(.white.opacity(0.75))
+                    Text(preset.subtitle).scaledFont(size: 15, weight: .medium).foregroundStyle(.white.opacity(0.75))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
@@ -429,17 +427,17 @@ public struct TimerSetupView: View {
                     Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(AppTheme.accent)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity, minHeight: 92, alignment: .leading)
+            .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(isSelected ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isSelected ? 3 : 0.75)
             )
         }
         .buttonStyle(.cardPressSpring)
-        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityLabel("Select \(preset.title) tyre strategy\(recommended ? ", recommended for your topic" : "")")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
@@ -451,30 +449,30 @@ public struct TimerSetupView: View {
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "timer")
-                    .font(.system(size: 30, weight: .medium))
+                    .font(.system(size: 38, weight: .medium))
                     .foregroundStyle(AppTheme.focusGold)
-                    .frame(width: 48, height: 48)
+                    .frame(width: 64, height: 64)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Custom Timer").scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                    Text("Custom Timer").scaledFont(size: 21, weight: .semibold).foregroundStyle(.white)
                     Text(isCustom ? customDuration : "Set your own time")
-                        .scaledFont(size: 14, weight: .medium).foregroundStyle(.white.opacity(0.75))
+                        .scaledFont(size: 15, weight: .medium).foregroundStyle(.white.opacity(0.75))
                 }
                 Spacer(minLength: 8)
                 if isCustom {
                     Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(AppTheme.accent)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity, minHeight: 92, alignment: .leading)
+            .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(isCustom ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isCustom ? 3 : 0.75)
             )
         }
         .buttonStyle(.cardPressSpring)
-        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityLabel(isCustom ? "Custom Timer, \(customDuration)" : "Custom Timer")
         .accessibilityAddTraits(isCustom ? .isSelected : [])
     }
