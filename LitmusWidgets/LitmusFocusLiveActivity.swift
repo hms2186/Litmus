@@ -49,8 +49,12 @@ struct LitmusFocusLiveActivity: Widget {
                         .frame(height: 36, alignment: .center)
                 }
                 DynamicIslandExpandedRegion(.trailing, priority: 1) {
-                    CountdownText(state: context.state, size: 30, alignment: .trailing)
-                        .frame(width: 104, height: 36, alignment: .trailing)
+                    VStack(alignment: .trailing, spacing: 0) {
+                        CountdownText(state: context.state, size: 30, alignment: .trailing)
+                            .frame(width: 104, height: 36, alignment: .trailing)
+                        // The unit the digits are in: minutes and seconds
+                        TimeUnitCaption(size: 11)
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 8) {
@@ -60,6 +64,7 @@ struct LitmusFocusLiveActivity: Widget {
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                        SessionInfo(state: context.state)
                         SectorBars(state: context.state, height: 6, showsCar: true, tyre: Paint.tyre(context.attributes.tyreCompound))
                     }
                     .padding(.top, 2)
@@ -77,6 +82,45 @@ struct LitmusFocusLiveActivity: Widget {
             }
             .keylineTint(Paint.sectorRed)
         }
+    }
+}
+
+// MARK: - What the time means
+
+/// "25 min session · ends 10:27 PM": the length and the clock time it ends, which the countdown alone does not say.
+/// Paused, there is no end time to promise, so it says so.
+private struct SessionInfo: View {
+    let state: FocusTimerAttributes.ContentState
+    var subject: String = ""
+
+    private var minutes: Int { max(1, Int((Double(state.totalSeconds) / 60).rounded())) }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if !subject.isEmpty { Text(subject + " ·") }
+            Text("\(minutes) min session ·")
+            if state.isPaused {
+                Text("Paused")
+            } else {
+                Text("ends") + Text(" ") + Text(state.endTime, style: .time)
+            }
+        }
+        .font(.system(size: 13, weight: .medium))
+        .foregroundStyle(.white.opacity(0.7))
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+}
+
+/// The unit the digits are in. With the screen dimmed only the minutes show, so only they are named.
+private struct TimeUnitCaption: View {
+    let size: CGFloat
+    @Environment(\.isLuminanceReduced) private var dimmed
+
+    var body: some View {
+        Text(dimmed ? "min" : "min : sec")
+            .font(.system(size: size, weight: .semibold))
+            .foregroundStyle(.white.opacity(0.6))
     }
 }
 
@@ -98,12 +142,14 @@ private struct LockScreenTimer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center, spacing: 10) {
-                // The headline: the time in the accent colour, then the subject
-                CountdownText(state: state, size: 34)
-                Text(subject)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .lineLimit(1)
+                // The headline: the time in the accent colour with its unit, the subject and length under it
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        CountdownText(state: state, size: 34)
+                        TimeUnitCaption(size: 12)
+                    }
+                    SessionInfo(state: state, subject: subject)
+                }
                 Spacer(minLength: 0)
                 FocusEngineer(height: 46)
             }

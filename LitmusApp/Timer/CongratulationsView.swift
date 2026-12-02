@@ -42,65 +42,71 @@ public struct CongratulationsView: View {
     /// The sheet: the popper on top, the congratulation and the question under it, the two choices at the foot, all
     /// centred in one column (HIG, Sheets: one clear task, the main action first and as wide as the content).
     private var sheetBody: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: 16)
+        ZStack(alignment: .bottom) {
+            // The popper stands at the foot of the sheet: the picture is cut off at the waist, so its cut edge is the
+            // sheet's own edge and the choices rest on it in glass
             Image("congratulations_character")
                 .resizable()
                 .scaledToFit()
-                .frame(maxHeight: 240)
-                .scaleEffect(appeared ? 1 : 0.85)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 12)
+                .offset(y: appeared ? 0 : 60)
                 .opacity(appeared ? 1 : 0)
                 .accessibilityHidden(true)
-            VStack(spacing: 12) {
-                Text("Congratulations \(driverName.isEmpty ? "Driver" : driverName)")
-                    .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(headlineColor)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.7)
-                    .lineLimit(2)
-                Text(question)
-                    .font(.title3)
-                    .foregroundStyle(.white.opacity(0.9))
-                    .multilineTextAlignment(.center)
-                    .lineLimit(4)
-            }
-            .padding(.top, 20)
-            .opacity(appeared ? 1 : 0)
-            .offset(y: appeared ? 0 : 14)
-            Spacer(minLength: 24)
-            VStack(spacing: 12) {
-                Button(action: onStartRadio) {
-                    Text("Start")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 38)
+
+            VStack(spacing: 0) {
+                VStack(spacing: 10) {
+                    Text("Congratulations \(driverName.isEmpty ? "Driver" : driverName)")
+                        .font(.largeTitle.weight(.bold))
+                        .foregroundStyle(headlineColor)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(2)
+                    Text(question)
+                        .font(.title3)
+                        .foregroundStyle(.white.opacity(0.9))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(4)
                 }
-                .litmusProminentGlassButton()
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .tint(AppTheme.accent)
-                .accessibilityLabel("Yes, start explaining")
-                Button(action: onMoreTime) {
-                    Text("Not Yet")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 38)
+                .padding(.top, 48)
+                .opacity(appeared ? 1 : 0)
+                .offset(y: appeared ? 0 : 14)
+                Spacer(minLength: 0)
+                VStack(spacing: 12) {
+                    Button(action: onStartRadio) {
+                        Text("Start")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 38)
+                    }
+                    .litmusProminentGlassButton()
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .tint(AppTheme.accent)
+                    .accessibilityLabel("Yes, start explaining")
+                    Button(action: onMoreTime) {
+                        Text("Not Yet")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 38)
+                    }
+                    .litmusGlassButton()
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .tint(.white)
+                    .accessibilityLabel("Not yet, I want more time")
                 }
-                .litmusGlassButton()
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .tint(.white)
-                .accessibilityLabel("Not yet, I want more time")
+                .opacity(appeared ? 1 : 0)
             }
-            .opacity(appeared ? 1 : 0)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 16)
         }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background { AppBackground().ignoresSafeArea() }
+        // The system sheet's own black, not the app's red backdrop
+        .presentationBackground(.black)
         .overlay {
             if !reduceMotion {
-                ConfettiBurst(origin: UnitPoint(x: 0.5, y: 0.28))
+                ConfettiBurst(origin: UnitPoint(x: 0.6, y: 0.55))
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }

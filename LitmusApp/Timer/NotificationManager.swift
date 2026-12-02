@@ -31,7 +31,8 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// The Notifications switch in Settings. Every notification the app sends checks it first.
-    static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "settings_study_reminders") }
+    /// Not yet chosen counts as on: the system's own permission is still what decides whether anything is shown.
+    static var isEnabled: Bool { UserDefaults.standard.object(forKey: "settings_study_reminders") as? Bool ?? true }
 
     /// The switch was turned off: nothing already scheduled may still arrive, and nothing shown stays in the list.
     func cancelAll() {
@@ -42,11 +43,11 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     // MARK: Timer finished
 
     /// Schedules "Timer finished" for when the session ends. The first time, this is where permission is asked for.
-    func scheduleTimerFinished(topic: String, after seconds: TimeInterval) async {
+    func scheduleTimerFinished(topic: String, after seconds: TimeInterval, totalMinutes: Int? = nil) async {
         guard Self.isEnabled else { return }
         guard await authorizedOrAsk() else { return }
         let content = UNMutableNotificationContent()
-        let minutes = max(1, Int((seconds / 60).rounded()))
+        let minutes = totalMinutes ?? max(1, Int((seconds / 60).rounded()))
         content.title = topic.isEmpty ? "Focus lap complete" : "\(topic) lap complete"
         content.subtitle = "\(minutes) min of focus"
         content.body = "Nice work. Open Litmus to collect your coins, then explain what you learned in your own words."
@@ -54,10 +55,21 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)
         try? await center.add(UNNotificationRequest(identifier: timerID, content: content, trigger: trigger))
+
+        // A second, quieter nudge 15 minutes later if the app was never opened: explaining soon is what makes it stick
+        let nudge = UNMutableNotificationContent()
+        nudge.title = topic.isEmpty ? "Explain what you just studied" : "Explain \(topic)"
+        nudge.body = "It is still fresh. A one-minute explanation in your own words locks it in."
+        nudge.threadIdentifier = "litmus.session"
+        nudge.sound = .default
+        let later = UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds) + 15 * 60, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: explainNudgeID, content: nudge, trigger: later))
     }
 
+    private var explainNudgeID: String { "litmus_explain_nudge" }
+
     func cancelTimerFinished() {
-        center.removePendingNotificationRequests(withIdentifiers: [timerID])
+        center.removePendingNotificationRequests(withIdentifiers: [timerID, explainNudgeID])
     }
 
     // MARK: Revisit

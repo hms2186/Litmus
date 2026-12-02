@@ -377,22 +377,23 @@ struct ExplainView: View {
     }
 
     /// "Time Taken to Explain" tile from the listening screen design.
-    private var explainTimerTile: some View {
+    private func explainTimerTile(compact: Bool) -> some View {
         TimelineView(.periodic(from: explainStartedAt, by: 1)) { context in
             let seconds = max(0, Int(context.date.timeIntervalSince(explainStartedAt)))
-            VStack(spacing: 4) {
+            VStack(spacing: compact ? 0 : 4) {
                 Text(String(format: "%02d:%02d", seconds / 60, seconds % 60))
-                    .font(.system(size: 40, weight: .regular).monospacedDigit())
+                    .font(.system(size: compact ? 28 : 40, weight: compact ? .medium : .regular).monospacedDigit())
                     .foregroundStyle(.white)
-                Text("Time Taken to Explain")
-                    .scaledFont(size: 15)
+                Text(compact ? "Time taken" : "Time Taken to Explain")
+                    .scaledFont(size: compact ? 12 : 15)
                     .foregroundStyle(.white.opacity(0.7))
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 18)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .padding(.horizontal, compact ? 16 : 28)
+            .padding(.vertical, compact ? 10 : 18)
+            .litmusGlass(in: RoundedRectangle(cornerRadius: compact ? 18 : 24, style: .continuous))
         }
         .accessibilityElement(children: .combine)
+        .accessibilityLabel("Time taken to explain")
     }
 
     private var gradingOverlay: some View {
@@ -688,26 +689,23 @@ struct ExplainView: View {
 
             VStack(spacing: 0) {
                 if isCompact && !isListeningStage {
-                    // The same arrangement as on iPad, sized for a phone: the three ways to explain in a glass pill on the left,
-                    // the radio card beside it. Both sit above the engineer's head.
-                    HStack(alignment: .top, spacing: 12) {
-                        modeSelectionButtons
-                            .coachTarget(.explainModes, active: isTabActive)
-                        radioCard(message: currentRadioMessage ?? "", compact: true)
-                            .frame(maxWidth: .infinity)
-                            .coachTarget(.explainPrompt, active: isTabActive)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.top, Self.canvasTopInset - 38)
+                    // A phone: the radio card across the top, as while listening, and the ways to answer down with the mic,
+                    // where the thumb is (the pill beside the card left too little width for either)
+                    radioCard(message: currentRadioMessage ?? "", compact: true)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 16)
+                        .padding(.top, Self.canvasTopInset - 38)
+                        .coachTarget(.explainPrompt, active: isTabActive)
                 } else if isCompact {
                     // Listening on a phone: the radio card spans the top, with the topic and the timer under it
                     VStack(alignment: .leading, spacing: 14) {
                         radioCard(message: currentRadioMessage ?? "", compact: true)
                             .frame(maxWidth: .infinity)
                             .coachTarget(.explainPrompt, active: isTabActive)
-                        VStack(alignment: .leading, spacing: 12) {
-                            topicHeading()
-                            explainTimerTile
+                        HStack(alignment: .center, spacing: 12) {
+                            topicHeading(size: 22)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            explainTimerTile(compact: true)
                         }
                         .allowsHitTesting(false)
                     }
@@ -723,7 +721,7 @@ struct ExplainView: View {
                                 .allowsHitTesting(!isListeningStage)
                             VStack(alignment: .leading, spacing: 24) {
                                 topicHeading()
-                                explainTimerTile
+                                explainTimerTile(compact: false)
                             }
                             .frame(maxWidth: 760, alignment: .leading)
                             .padding(.top, -28)
@@ -749,8 +747,15 @@ struct ExplainView: View {
 
                 Spacer()
 
-                micDock
-                    .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : (isListeningStage ? 56 : 40))
+                VStack(spacing: 14) {
+                    if isPhoneDevice && !isListeningStage {
+                        phoneModePill
+                            .coachTarget(.explainModes, active: isTabActive)
+                            .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                    }
+                    micDock
+                }
+                .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : (isListeningStage ? 56 : 40))
             }
         }
         .animation(.smooth(duration: 0.55), value: isListeningStage)
@@ -772,7 +777,7 @@ struct ExplainView: View {
     private var micDock: some View {
         let shape = RoundedRectangle(cornerRadius: 36, style: .continuous)
         // Widths are limits, not fixed sizes, so the dock never asks for more room than the screen has (portrait included)
-        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? 200 : 590)
+        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? 260 : 590)
         return ZStack {
             // The words so far, in the part of the glass the mic has left
             HStack(spacing: 0) {
@@ -808,7 +813,7 @@ struct ExplainView: View {
                 .offset(x: isListeningStage ? (isCompact ? -16 : -40) : 0)
         }
         .frame(maxWidth: dockMax)
-        .frame(height: isCompact ? (isListeningStage ? 140 : 118) : (isListeningStage ? 206 : 190))
+        .frame(height: isCompact ? (isListeningStage ? 140 : 156) : (isListeningStage ? 206 : 190))
         // Liquid Glass (HIG): the standard regular material, applied straight to the panel that holds the controls, no tint or extra stroke
         .litmusGlass(in: shape)
         // The tour lights the glass itself, not the margin beside it
@@ -833,13 +838,13 @@ struct ExplainView: View {
                         .opacity(isListeningStage ? 1 : 0)
                     Circle()
                         .fill(isListeningStage ? Color(red: 238/255, green: 0, blue: 0) : Color.white)
-                        .frame(width: isCompact ? (isListeningStage ? 84 : 66) : (isListeningStage ? 132 : 124), height: isCompact ? (isListeningStage ? 84 : 66) : (isListeningStage ? 132 : 124))
+                        .frame(width: isCompact ? (isListeningStage ? 84 : 92) : (isListeningStage ? 132 : 124), height: isCompact ? (isListeningStage ? 84 : 92) : (isListeningStage ? 132 : 124))
                     Image(systemName: "mic.fill")
-                        .font(.system(size: isCompact ? (isListeningStage ? 36 : 30) : (isListeningStage ? 56 : 54), weight: .semibold))
+                        .font(.system(size: isCompact ? (isListeningStage ? 36 : 40) : (isListeningStage ? 56 : 54), weight: .semibold))
                         .foregroundStyle(isListeningStage ? Color.white : Color(red: 238/255, green: 0, blue: 0))
                 }
                 Text(isListeningStage && isRecording ? "Tap to finish" : "Tap to speak")
-                    .scaledFont(size: isCompact ? (isListeningStage ? 15 : 13) : (isListeningStage ? 20 : 14))
+                    .scaledFont(size: isCompact ? 15 : (isListeningStage ? 20 : 14))
                     .foregroundStyle(.white.opacity(0.85))
             }
         }
@@ -961,10 +966,10 @@ struct ExplainView: View {
     // MARK: - Topic heading: one style on every Explain screen
     /// "Topic : <title>", the same size and weight wherever it appears. A long title wraps and is never cut off with
     /// dots: three lines hold the longest topic name, and the screen below gives way instead of squeezing it.
-    private func topicHeading() -> some View {
+    private func topicHeading(size: CGFloat = 34) -> some View {
         (Text("Topic").foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
             + Text(" : \(activeTopicTitle)").foregroundStyle(.white))
-            .scaledFont(size: 34, weight: .regular)
+            .scaledFont(size: size, weight: .regular)
             .lineLimit(3)
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
@@ -975,7 +980,7 @@ struct ExplainView: View {
         // Leading, so the three circles stay in one column when larger text makes the words different widths
         VStack(alignment: .leading, spacing: isCompact ? 8 : 10) {
             modeButton(.speak, icon: "mic.fill", label: "Speak", mode: .voice)
-            modeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil)
+            if !isPhoneDevice { modeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil) }
             modeButton(.type, icon: "keyboard", label: "Type", mode: .keyboard)
         }
         .padding(isCompact ? 8 : 10)
@@ -985,19 +990,72 @@ struct ExplainView: View {
         .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
     }
 
-    private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {
-        let chosen = target == (activeInputMode ?? .speak)
-        let choose = {
-            if target == .speak {
-                beginListening()
-            } else {
-                withAnimation(AppMotionSystem.snappy) {
-                    activeInputMode = target
-                    inputMode = mode
-                    isActivelyExplaining = true
-                }
+    /// An iPhone cannot take Apple Pencil, so it offers Speak and Type only
+    private var isPhoneDevice: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
+    @State private var modesExpanded = true
+
+    private func chooseMode(_ target: ExplainInputMode, mode: StudioInputMode) {
+        if target == .speak {
+            beginListening()
+        } else {
+            withAnimation(AppMotionSystem.snappy) {
+                activeInputMode = target
+                inputMode = mode
+                isActivelyExplaining = true
             }
         }
+    }
+
+    /// The ways to answer on an iPhone, folding like the tab bar does: both choices side by side until one is picked, then
+    /// only the chosen one, a tap on which opens both again.
+    private var phoneModePill: some View {
+        let options: [(target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode)] = [
+            (.speak, "mic.fill", "Speak", .voice), (.type, "keyboard", "Type", .keyboard)
+        ]
+        let current = options.first { $0.target == (activeInputMode ?? .speak) } ?? options[0]
+        return HStack(spacing: 6) {
+            if modesExpanded {
+                ForEach(options, id: \.label) { option in
+                    Button {
+                        withAnimation(.smooth(duration: 0.35)) { modesExpanded = false }
+                        chooseMode(option.target, mode: option.mode)
+                    } label: {
+                        Label(option.label, systemImage: option.icon)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .frame(height: 44)
+                    }
+                    .litmusGlassStyle(prominent: option.target == current.target)
+                    .buttonBorderShape(.capsule)
+                    .accessibilityLabel("\(option.label) mode")
+                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                }
+            } else {
+                Button {
+                    withAnimation(.smooth(duration: 0.35)) { modesExpanded = true }
+                } label: {
+                    Label(current.label, systemImage: current.icon)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .frame(height: 44)
+                }
+                .litmusGlassStyle(prominent: true)
+                .buttonBorderShape(.capsule)
+                .accessibilityLabel("\(current.label) mode. Show other ways to answer")
+                .transition(.opacity.combined(with: .scale(scale: 0.8)))
+            }
+        }
+        .padding(6)
+        .litmusGlassBackdrop(in: Capsule())
+        .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+    }
+
+    private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {
+        let chosen = target == (activeInputMode ?? .speak)
+        let choose = { chooseMode(target, mode: mode) }
         // A round glass button with its name beside it; the chosen one is the prominent button, the other two plain glass
         return HStack(spacing: isCompact ? 8 : 12) {
             Button(action: choose) {
@@ -1437,10 +1495,43 @@ struct ExplainView: View {
     /// The radio column and the gap beside it, on the review screen in landscape
     private static let sideColumn: CGFloat = 330 + 20
 
+    @ViewBuilder
     private var goodTryAnalysisView: some View {
-        GeometryReader { geo in
-            reviewContent(portrait: geo.size.height > geo.size.width)
+        if isCompact {
+            phoneReviewContent
+        } else {
+            GeometryReader { geo in
+                reviewContent(portrait: geo.size.height > geo.size.width)
+            }
         }
+    }
+
+    /// The review on an iPhone: a smaller heading, the radio card across the full width, the card of findings taking the
+    /// rest, and two buttons that share the width. The iPad layout's fixed 330-pt card and 34-pt heading do not fit.
+    private var phoneReviewContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            topicHeading(size: 22)
+                .padding(.horizontal, 20)
+                .padding(.top, Self.canvasTopInset - 66)
+            radioCard(message: debriefRadioMessage, compact: true)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+            debriefPanel
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+            debriefButtons
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+                .padding(.bottom, 24)
+        }
+        .onAppear {
+            debriefShown = false
+            expandedRows = []
+            withAnimation(.smooth(duration: 0.5)) { debriefShown = true }
+        }
+        .onDisappear { debriefShown = false }
     }
 
     /// Laid out as the session summary is, so the two read as one pair of screens: the topic heading, then the big card on
@@ -1515,13 +1606,14 @@ struct ExplainView: View {
     /// Try again and Get Hints (or Session Summary), below the card like the session summary's buttons, so the card's
     /// whole height is for the text.
     private var debriefButtons: some View {
-        HStack(spacing: 20) {
-                Spacer()
+        HStack(spacing: isCompact ? 12 : 20) {
+                if !isCompact { Spacer() }
                 Button { restartAttempt() } label: {
                     Text("Try again")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 140, height: 42)
+                        .frame(width: isCompact ? nil : 140, height: isCompact ? 48 : 42)
+                        .frame(maxWidth: isCompact ? .infinity : nil)
                 }
                 // One prominent button: Try again is the main action only while the attempt has not passed
                 .litmusGlassStyle(prominent: !attemptPassed)
@@ -1533,7 +1625,8 @@ struct ExplainView: View {
                         Text("Session Summary")
                             .scaledFont(size: 18, weight: .medium)
                             .foregroundStyle(.white)
-                            .frame(width: 164, height: 42)
+                            .frame(width: isCompact ? nil : 164, height: isCompact ? 48 : 42)
+                            .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusProminentGlassButton()
                     .buttonBorderShape(.capsule)
@@ -1557,12 +1650,13 @@ struct ExplainView: View {
                             }
                         }
                         .foregroundStyle(.white)
-                        .frame(width: 156, height: 42)
+                        .frame(width: isCompact ? nil : 156, height: isCompact ? 48 : 42)
+                        .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusGlassButton()
                     .buttonBorderShape(.capsule)
                 }
-                Spacer()
+                if !isCompact { Spacer() }
             }
     }
 
@@ -1596,12 +1690,12 @@ struct ExplainView: View {
             // HIG (Scroll views): the system's own cues. The scroll bar flashes when the review appears
             .scrollIndicatorsFlash(onAppear: true)
         }
-        .padding(.leading, 28)
-        .padding(.trailing, 16)
-        .padding(.vertical, 20)
+        .padding(.leading, isCompact ? 18 : 28)
+        .padding(.trailing, isCompact ? 8 : 16)
+        .padding(.vertical, isCompact ? 16 : 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .litmusGlass(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+        .litmusGlass(in: RoundedRectangle(cornerRadius: isCompact ? 28 : 36, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: isCompact ? 28 : 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
         .alert("Not Enough Coins", isPresented: $showNotEnoughCoins) {
             Button("OK") {}
         } message: {
@@ -1722,10 +1816,77 @@ struct ExplainView: View {
     }
 
     // MARK: - Session summary (Figma: times, radio line, coins, per-concept status, Revise / Done)
+    @ViewBuilder
     private var wellDoneSummaryView: some View {
-        GeometryReader { geo in
-            summaryContent(portrait: geo.size.height > geo.size.width)
+        if isCompact {
+            phoneSummaryContent
+        } else {
+            GeometryReader { geo in
+                summaryContent(portrait: geo.size.height > geo.size.width)
+            }
         }
+    }
+
+    /// The session summary on an iPhone: heading, radio card, the two times side by side, coins and streak on one line,
+    /// the Key Ideas card taking the rest, and three buttons that share the width.
+    private var phoneSummaryContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            topicHeading(size: 22)
+                .padding(.horizontal, 20)
+                .padding(.top, Self.canvasTopInset - 66)
+            radioCard(message: "“\(summaryRadioLine)”", compact: true)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+            HStack(spacing: 10) {
+                timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
+                timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            HStack {
+                (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
+                    .scaledFont(size: 17, weight: .regular)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 8)
+                summaryStreakBadge
+                    .scaleEffect(0.7, anchor: .trailing)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            .frame(minHeight: 36)
+            perConceptPanel
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+            HStack(spacing: 10) {
+                phoneSummaryButton("Your Answer", style: .quiet) { showAnswerSheet = true }
+                    .accessibilityHint("Shows the text of your answer that was graded")
+                phoneSummaryButton("Revise", style: .quiet) {
+                    if let onNavigateToRevise { onNavigateToRevise() } else { getHints() }
+                }
+                phoneSummaryButton("Done", style: .main) { onDone() }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
+        }
+    }
+
+    private enum PhoneButtonStyle { case main, quiet }
+
+    private func phoneSummaryButton(_ title: String, style: PhoneButtonStyle, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .scaledFont(size: 17, weight: .medium)
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 48)
+        }
+        .litmusGlassStyle(prominent: style == .main)
+        .buttonBorderShape(.capsule)
     }
 
     private func summaryContent(portrait: Bool) -> some View {
@@ -1867,18 +2028,20 @@ struct ExplainView: View {
         return "All \(points) covered. Well done!"
     }
 
-    private func timeTile(seconds: Int, label: String, width: CGFloat = 257, height: CGFloat = 110) -> some View {
+    private func timeTile(seconds: Int, label: String, width: CGFloat? = 257, height: CGFloat = 110,
+                          timeSize: CGFloat = 32, labelSize: CGFloat = 22) -> some View {
         VStack(spacing: 4) {
             Text(String(format: "%02d:%02d", seconds / 60, seconds % 60))
-                .font(.system(size: 32, weight: .regular).monospacedDigit())
+                .font(.system(size: timeSize, weight: .regular).monospacedDigit())
                 .foregroundStyle(.white)
             Text(label)
-                .scaledFont(size: 22, weight: .regular)
+                .scaledFont(size: labelSize, weight: .regular)
                 .foregroundStyle(.white.opacity(0.6))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
         .frame(width: width, height: height)
+        .frame(maxWidth: width == nil ? .infinity : nil)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .combine)
     }
@@ -1921,19 +2084,28 @@ struct ExplainView: View {
         let tint = concept.isMastered ? Color(red: 58/255, green: 221/255, blue: 1/255)
             : concept.isOptional ? Color.white.opacity(0.6) : AppTheme.focusGold
         let status = concept.isMastered ? "covered" : concept.isOptional ? "more in this lesson, not needed to pass" : "needed to pass"
-        return HStack(alignment: .firstTextBaseline, spacing: 14) {
+        let needed = !concept.isMastered && !concept.isOptional
+        return HStack(alignment: .firstTextBaseline, spacing: isCompact ? 10 : 14) {
             Image(systemName: symbol)
-                .font(.system(size: 24))
+                .font(.system(size: isCompact ? 20 : 24))
                 .foregroundStyle(tint)
-                .frame(width: 32)
+                .frame(width: isCompact ? 26 : 32)
             // Whole text, never cut off with "…": the list scrolls instead
-            Text(concept.title)
-                .scaledFont(size: 20, weight: .regular)
-                .foregroundStyle(.white.opacity(concept.isOptional ? 0.8 : 1))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(concept.title)
+                    .scaledFont(size: isCompact ? 17 : 20, weight: .regular)
+                    .foregroundStyle(.white.opacity(concept.isOptional ? 0.8 : 1))
+                    .fixedSize(horizontal: false, vertical: true)
+                // On a phone the word goes under the idea, so the idea keeps the full width
+                if needed && isCompact {
+                    Text("Needed to pass")
+                        .scaledFont(size: 14, weight: .medium)
+                        .foregroundStyle(AppTheme.focusGold)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             // The green tick already says it was covered; only a gap in what was needed gets a word
-            if !concept.isMastered && !concept.isOptional {
+            if needed && !isCompact {
                 Text("Needed to pass")
                     .scaledFont(size: 18, weight: .medium)
                     .foregroundStyle(AppTheme.focusGold)
@@ -1983,11 +2155,11 @@ struct ExplainView: View {
             .scrollIndicatorsFlash(onAppear: true)
         }
         // Compact: the heading and the first row sit close together so more ideas fit before the list scrolls
-        .padding(.horizontal, 28)
-        .padding(.vertical, 20)
+        .padding(.horizontal, isCompact ? 18 : 28)
+        .padding(.vertical, isCompact ? 16 : 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .litmusGlass(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+        .litmusGlass(in: RoundedRectangle(cornerRadius: isCompact ? 28 : 36, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: isCompact ? 28 : 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
         // Closed again for the next summary
         .onDisappear { showsExtraIdeas = false }
     }

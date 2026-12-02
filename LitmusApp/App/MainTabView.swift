@@ -369,6 +369,13 @@ struct MainTabView: View {
             // The widget shows Paused, or runs again from the time that is left
             guard isLapActive else { return }
             LiveActivityManager.shared.updateLapProgress(remainingSeconds: lapClock.remaining, totalMinutes: focusMinutes, isPaused: !running, topicTitle: customTopicText)
+            // The "timer finished" notification follows the clock: gone while paused, set again for the time left on resume
+            if running {
+                let topic = customTopicText, left = Double(lapClock.remaining)
+                Task { await NotificationManager.shared.scheduleTimerFinished(topic: topic, after: left, totalMinutes: Int(focusMinutes)) }
+            } else {
+                NotificationManager.shared.cancelTimerFinished()
+            }
         }
     }
 
@@ -851,7 +858,7 @@ struct MainTabView: View {
         AppBlocker.shared.startBlocking(for: Double(lapTotalSeconds))
         let topic = customTopicText
         let seconds = Double(lapTotalSeconds)
-        Task { await NotificationManager.shared.scheduleTimerFinished(topic: topic, after: seconds) }
+        Task { await NotificationManager.shared.scheduleTimerFinished(topic: topic, after: seconds, totalMinutes: Int(focusMinutes)) }
         // With Widget Timer on, the timer also runs as a Live Activity on the Lock Screen, with the app in the background
         if UserDefaults.standard.object(forKey: "settings_widget_timer") as? Bool ?? true {
             LiveActivityManager.shared.startLapActivity(topicTitle: customTopicText, subject: sessionTopic.subject, durationMinutes: focusMinutes, tyreCompound: selectedTyre.name)

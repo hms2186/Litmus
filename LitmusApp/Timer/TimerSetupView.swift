@@ -136,6 +136,9 @@ public struct TimerSetupView: View {
 
     /// The Custom Timer tile was tapped. A time that no preset offers is custom too.
     @State private var customTapped = false
+    /// On an iPhone the wheels open in a sheet that grows out of the Custom tile, as a chapter's topics do on Home
+    @State private var showCustomSheet = false
+    @Namespace private var customZoom
     private var isCustom: Bool { customTapped || !presets.contains { $0.minutes == Int(focusMinutes) } }
 
     private var customDuration: String {
@@ -164,6 +167,12 @@ public struct TimerSetupView: View {
     public var body: some View {
         ScrollViewReader { proxy in
             timerBody
+                .sheet(isPresented: $showCustomSheet) {
+                    customSheet
+                        .navigationTransition(.zoom(sourceID: "customTimer", in: customZoom))
+                        .presentationDetents([.height(400)])
+                        .presentationCornerRadius(36)
+                }
                 // Choosing Custom Timer opens the wheels below the tiles, where they could be out of sight: the page moves
                 // to them, so the next step (set the hours and minutes) is on screen and the choice is not left unexplained
                 .onChange(of: isCustom) { _, nowCustom in
@@ -304,7 +313,7 @@ public struct TimerSetupView: View {
 
                 // The wheels open out of the Custom tile and fold back into it, as the chapters do on Home
                 Group {
-                    if isCustom {
+                    if isCustom && !isCompact {
                         customWheel
                             .id("customWheel")
                             .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .top)))
@@ -371,6 +380,39 @@ public struct TimerSetupView: View {
                 selectedTyre = matching.compound
             }
         }
+    }
+
+    /// The wheels in their own sheet (iPhone): close at the top left like a chapter's topics, the chosen time in the title
+    private var customSheet: some View {
+        NavigationStack {
+            VStack(spacing: 18) {
+                customWheel
+                Button { showCustomSheet = false } label: {
+                    Text("Set \(customDuration)")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                }
+                .litmusProminentGlassButton()
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(AppTheme.accent)
+                .padding(.horizontal, 24)
+            }
+            .padding(.top, 8)
+            .navigationTitle("Custom Timer")
+            .navigationBarTitleDisplayMode(.inline)
+            .containerBackground(for: .navigation) { AppBackground(showsLaunchBackdrop: false) }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .cancel) { showCustomSheet = false } label: { Image(systemName: "xmark") }
+                        .tint(.white)
+                        .accessibilityLabel("Close")
+                }
+            }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
     }
 
     /// Hours and minutes, like the Clock app's timer
@@ -508,6 +550,7 @@ public struct TimerSetupView: View {
     private var customCard: some View {
         Button {
             withAnimation(AppMotionSystem.snappy) { customTapped = true }
+            if isCompact { showCustomSheet = true }
         } label: {
             VStack(spacing: 14) {
                 Image(systemName: "timer")
@@ -551,6 +594,7 @@ public struct TimerSetupView: View {
         }
         .buttonStyle(.cardPressSpring)
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .matchedTransitionSource(id: "customTimer", in: customZoom) { $0.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous)) }
         .hoverEffect(.lift)
         .accessibilityLabel(isCustom ? "Custom Timer, \(customDuration)" : "Custom Timer")
         .accessibilityAddTraits(isCustom ? .isSelected : [])

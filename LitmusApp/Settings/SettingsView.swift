@@ -19,9 +19,20 @@ enum StudyReminder {
     /// switch on; not allowed leaves it off. A learner who has already answered, or set the switch, is not asked again.
     static func askOnFirstSession() async {
         let key = "settings_study_reminders"
-        guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined else { return }
-        UserDefaults.standard.set(true, forKey: key)
-        if await !setEnabled(true) { UserDefaults.standard.set(false, forKey: key) }
+        switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
+        case .notDetermined:
+            UserDefaults.standard.set(true, forKey: key)
+            if await !setEnabled(true) { UserDefaults.standard.set(false, forKey: key) }
+        case .authorized, .provisional, .ephemeral:
+            // Allowed already (an earlier install, or from the system's Settings) but the switch was never set: turn it on,
+            // so "timer finished" is not silently dropped
+            if UserDefaults.standard.object(forKey: key) == nil {
+                UserDefaults.standard.set(true, forKey: key)
+                _ = await setEnabled(true)
+            }
+        default:
+            break
+        }
     }
 
     static func setEnabled(_ enabled: Bool) async -> Bool {
