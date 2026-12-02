@@ -838,3 +838,8 @@ rules do not require).
   detail), so it needs the owner's approval. Not applied tonight.
 - Harness note: the eval harness skips rows already in the output file, so a rerun must delete the old output first (this cost
   two invalid runs in this test, caught before any number was used).
+
+- **Size of the full split (counted 2 Dec):** the compiled content has 3,879 checks; 1,408 are 25 words or longer and 286 are 35 or
+  longer. Splitting means deciding by hand where each real two-part point divides, and a wrong split makes a correct answer lose a tick
+  (the opposite harm). That is too much unreviewed content to rewrite overnight, so it waits for a reviewed pass (start with the
+  286 longest, then rerun the full labelled and held-out sets).
