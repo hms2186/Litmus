@@ -801,11 +801,11 @@ rules do not require).
 ### 2 Dec 2026, final build on the full 1,092 labelled answers (confirmed)
 
 - **Run:** the committed code (fixes 1 to 3, no wider re-reading) on all 1,092 labelled answers, compared row by row with the baseline.
-- **Wrong passes (711 answers that must fail):** 13 before, 13 now; 0 gained, 0 changed. Two extra green ticks on failing answers
-  (stress_set:dis_S, user_civ24_set:civ1_s02 and user_pool20_set:eco3_05 are among the ticks shown; none changes a pass) were read and are earned.
+- **Wrong passes (711 answers that must fail):** 13 before, 13 now; 0 gained, 0 changed. 2 new green ticks on failing answers (both in
+  user_civ24_set:civ1_s02: "equal ministers at the centre", "equal say in Brussels"); they are stated in the answer and change no pass.
 - **Correct passes (381 answers):** 229 before, 235 now; 6 gained, 0 lost. Outcome moves: 5 needsClarification -> mastered, 1 -> likelyMastered,
   2 needsCorrection -> partial (the 2 false corrections on org_P and org_S are gone).
-- **New ticks (11 on passing answers):** each was read against its quote. All are stated in the answer. The one to watch is neu_P and
+- **New ticks (13 in all, 11 on correct-pass answers):** each was read against its quote. All are stated in the answer. The one to watch is neu_P and
   neu_S, where the point's example figures (iron 26 and 30, uranium 92 and 146) are not in the quote; the example-figure exemption
   (fix 2) lets that through, as designed.
 - This matches the expected result stated above. Batch failures or time-outs: 118 rows, identical in the baseline and now.
