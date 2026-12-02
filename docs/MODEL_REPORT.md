@@ -897,3 +897,12 @@ rules do not require).
 - **What was not done and why:** no grader change. Every earlier change to this step either did nothing or added wrong passes beyond the limit, and a
   change made on one night's spot check, without a wrong-answer run to bound the false passes, would risk the harm that matters more. The
   next safe step is the reviewed split of the long checks (start with the 286 longest) followed by the labelled and held-out reruns.
+
+### 2 Dec 2026, re-check stages on the 200 answers that did not pass (diagnostic only, no grader change)
+- Ran the 200 answers of the all-topics set that ended Partial (124) or Not yet (76) with the detail print on, and read the re-check stage of each row.
+- Stages recorded: the re-check answered "no" 178 times (it agreed with the first answer), flipped 12 rows (none of those rows then passed on its
+  own), and the quote check rejected 15 quotes as invented and 4 as copied from the criterion. "confirm failed" and "ask failed" came up twice each.
+- Reading: in about nine out of ten of these rows the second look agrees with the first, so a re-check or a second yes/no pass would not recover
+  them; the loss sits in the checks themselves (long, example-laden points that want every example), as already noted for the 286 longest checks.
+- **Decision:** nothing in the grader changed. A change here has no wrong-answer run to bound false passes, and wrong passes must stay at 13 of 711.
+  The next safe step is unchanged: the reviewed split of the longest checks, then the labelled and held-out reruns.
