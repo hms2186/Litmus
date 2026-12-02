@@ -1167,6 +1167,55 @@ struct ExplainView: View {
     // MARK: - Freeform-style canvas (Sketch and Type)
 
     private var freeformCanvas: some View {
+        if isCompact { return AnyView(phoneCanvas) }
+        return AnyView(tabletCanvas)
+    }
+
+    /// On a phone the radio card sits across the top and the page takes the rest, so a typed line is never squeezed
+    /// beside the card and the card never hides what is written
+    private var phoneCanvas: some View {
+        ZStack(alignment: .top) {
+            ZStack(alignment: .topLeading) {
+                Color(white: 0.08).opacity(0.94)
+                if inputMode != .pencil { canvasDotGrid }
+            }
+            .ignoresSafeArea()
+
+            VStack(spacing: 8) {
+                radioCard(message: currentRadioMessage ?? "“\(stageRadioMessage)”", compact: true)
+                    .padding(.horizontal, 16)
+                canvasInteractiveContent
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .overlay(alignment: .bottomLeading) {
+                        if inputMode == .pencil { sketchReadout.padding(.horizontal, 16).padding(.bottom, 96) }
+                    }
+            }
+            .padding(.top, Self.canvasTopInset + 4)
+            .ignoresSafeArea(.container)
+        }
+    }
+
+    /// What the handwriting reads as, kept short; it scrolls when it is longer
+    private var sketchReadout: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("What I can read on your page")
+                .scaledFont(size: 13, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.6))
+            ScrollView(.vertical, showsIndicators: true) {
+                Text(sketchText.isEmpty ? "Your handwriting and text boxes appear here" : sketchText)
+                    .scaledFont(size: 17)
+                    .foregroundStyle(sketchText.isEmpty ? .white.opacity(0.45) : .white)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(maxHeight: 72)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .frame(maxWidth: 560, alignment: .leading)
+        .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var tabletCanvas: some View {
         return ZStack(alignment: .topLeading) {
             // The page itself runs edge to edge, under the navigation bar, the home indicator and the keyboard, so the
             // keyboard's bar floats over the page instead of leaving a band of another colour beneath it
@@ -1337,14 +1386,26 @@ struct ExplainView: View {
         VStack(alignment: .leading, spacing: 12) {
             // Row 1: name and "Radio"
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(driverName.isEmpty ? "Aarushi" : driverName)
-                        .scaledFont(size: 23, weight: .bold)
-                        .foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
-                    
-                    Text("Radio")
-                        .scaledFont(size: 18, weight: .bold)
-                        .foregroundStyle(Color.white)
+                if compact && isCompact {
+                    // On a phone the name and "Radio" share one line to leave room for the page below
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(driverName.isEmpty ? "Aarushi" : driverName)
+                            .scaledFont(size: 20, weight: .bold)
+                            .foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
+                        Text("Radio")
+                            .scaledFont(size: 17, weight: .bold)
+                            .foregroundStyle(Color.white)
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(driverName.isEmpty ? "Aarushi" : driverName)
+                            .scaledFont(size: 23, weight: .bold)
+                            .foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
+                        
+                        Text("Radio")
+                            .scaledFont(size: 18, weight: .bold)
+                            .foregroundStyle(Color.white)
+                    }
                 }
                 Spacer()
             }
@@ -1359,7 +1420,7 @@ struct ExplainView: View {
                 .scaledFont(size: 19, weight: .medium)
             // The card is as tall as its line, up to about six lines. A longer one scrolls inside it, with the scroll bar
             // shown so that it is clear there is more to read; so does any line when there is less room than that
-            RadioLine(maxHeight: 144 * max(1, textScale)) { line }
+            RadioLine(maxHeight: (compact && isCompact ? 76 : 144) * max(1, textScale)) { line }
         }
         .padding(16)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))

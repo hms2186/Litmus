@@ -34,6 +34,9 @@ public struct OnboardingView: View {
     /// Adding another profile (the + in the profile picker): a back chevron steps back, and leaves from the first step.
     /// The first-time onboarding has no chevron.
     public var showsBackChevron: Bool
+    /// Shown in the system's own sheet (iPhone): the sheet supplies the rounded card, the grabber and the dimming, so no
+    /// card of our own is drawn inside it.
+    public var asSheet: Bool
     
     // State properties for interactive flow
     @State private var currentStep: OnboardingStep = .welcome
@@ -68,8 +71,10 @@ public struct OnboardingView: View {
         onDismiss: (() -> Void)? = nil,
         onAvatarChosen: @escaping (Int) -> Void = { _ in },
         onMonogramSeedChosen: @escaping (Int) -> Void = { _ in },
-        showsBackChevron: Bool = false
+        showsBackChevron: Bool = false,
+        asSheet: Bool = false
     ) {
+        self.asSheet = asSheet
         self.onAvatarChosen = onAvatarChosen
         self.onMonogramSeedChosen = onMonogramSeedChosen
         // A new profile starts on one of the characters; the first-time setup starts on the saved picture
@@ -92,20 +97,22 @@ public struct OnboardingView: View {
     public var body: some View {
         NavigationStack {
             GeometryReader { geo in
-                let cardWidth: CGFloat = max(0, min(960, geo.size.width - 48))
+                let cardWidth: CGFloat = asSheet ? geo.size.width : max(0, min(960, geo.size.width - 48))
                 // iPad keeps the 620-point design height; a phone's narrow card may use more of its tall screen
-                let cardHeight: CGFloat = max(0, min(isCompact ? 780 : 620, geo.size.height - 48))
+                let cardHeight: CGFloat = asSheet ? geo.size.height : max(0, min(isCompact ? 780 : 620, geo.size.height - 48))
                 
                 ZStack {
                     // Liquid Glass card over the launch backdrop
                     ZStack(alignment: .topLeading) {
-                        RoundedRectangle(cornerRadius: 32, style: .continuous)
-                            .fill(Color(red: 22/255, green: 22/255, blue: 25/255).opacity(0.96))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                                    .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                            )
-                            .shadow(color: Color.black.opacity(0.60), radius: 30, y: 12)
+                        if !asSheet {
+                            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                                .fill(Color(red: 22/255, green: 22/255, blue: 25/255).opacity(0.96))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 32, style: .continuous)
+                                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                                )
+                                .shadow(color: Color.black.opacity(0.60), radius: 30, y: 12)
+                        }
                         
                         // Card Content
                         VStack(spacing: 0) {
@@ -138,23 +145,33 @@ public struct OnboardingView: View {
                         }
                         .frame(width: cardWidth, height: cardHeight)
                         .clipped()
+                        // On a phone the page scrolls under Next, so the button gets a soft backing and never sits on top of a picture
+                        .overlay(alignment: .bottom) {
+                            if isCompact && currentStep != .welcome {
+                                LinearGradient(colors: [Color(red: 14/255, green: 14/255, blue: 16/255).opacity(0),
+                                                        Color(red: 14/255, green: 14/255, blue: 16/255)],
+                                               startPoint: .top, endPoint: .bottom)
+                                    .frame(height: 150)
+                                    .allowsHitTesting(false)
+                            }
+                        }
                         // Next sits at the centre of the sheet, at the same height on both steps
                         .overlay(alignment: .bottom) {
                             if currentStep == .name {
                                 onboardingButton("Next", enabled: !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
                                     withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .education }
                                 }
-                                .padding(.bottom, 44)
+                                .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
                             } else if currentStep == .education {
                                 onboardingButton("Next", enabled: !curriculum.isEmpty && !academicYear.isEmpty) {
                                     withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .goal }
                                 }
-                                .padding(.bottom, 44)
+                                .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
                             } else if currentStep == .goal {
                                 onboardingButton("Let’s Begin!", enabled: true) { finish() }
-                                .padding(.bottom, 44)
+                                .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
                             }
                         }
@@ -194,7 +211,7 @@ public struct OnboardingView: View {
                 // Full-bleed, including the bottom safe area, so no grey strip shows under the sheet
                 ZStack {
                     Color(red: 14/255, green: 14/255, blue: 16/255)
-                    SplashBackdrop()
+                    if !asSheet { SplashBackdrop() }
                 }
                 .ignoresSafeArea()
             }
@@ -204,6 +221,10 @@ public struct OnboardingView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
         .presentationBackground(Color(red: 14/255, green: 14/255, blue: 16/255))
+        // As a sheet it opens full height with the system grabber; the first-time setup cannot be swiped away half done
+        .presentationDetents([.large])
+        .presentationDragIndicator(asSheet ? .visible : .hidden)
+        .interactiveDismissDisabled(asSheet && !showsBackChevron)
         // Long enough for any first and last name, short enough to fit the greeting and the radio card
         .onChange(of: name) { _, new in if new.count > 30 { name = String(new.prefix(30)) } }
         // Presented from the screen itself, not from a picture in the grid inside the sliding card, so it opens at once
@@ -653,6 +674,7 @@ public struct OnboardingView: View {
             .padding(.top, 72)
             .padding(.bottom, 120)
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     /// The tablet picture, then the curriculum chips two to a row and the grade chips.

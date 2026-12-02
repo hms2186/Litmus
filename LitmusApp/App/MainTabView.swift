@@ -92,6 +92,36 @@ struct MainTabView: View {
         )
     }
 
+    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
+    private func onboardingView(asSheet: Bool) -> some View {
+        OnboardingView(
+                        initialName: learnerName,
+                        initialAcademicYear: learnerGrade,
+                        initialNationality: learnerNationality,
+                        onSave: { name, year, nationality, curriculum in
+                            withAnimation(AppMotionSystem.interactiveSpring) {
+                                learnerName = name
+                                learnerGrade = year
+                                learnerNationality = nationality
+                                learnerCurriculum = curriculum
+                                studentCountry = StudentCountry.from(nationality: nationality)
+                                hasCompletedOnboarding = true
+                                showOnboarding = false
+                            }
+                        },
+                        onDismiss: {
+                            withAnimation(AppMotionSystem.interactiveSpring) {
+                                hasCompletedOnboarding = true
+                                showOnboarding = false
+                            }
+                        },
+                        onAvatarChosen: { UserDefaults.standard.set($0, forKey: "learner_avatar") },
+                        onMonogramSeedChosen: { UserDefaults.standard.set($0, forKey: "learner_monogram_color") },
+                        asSheet: asSheet
+                    )
+    }
+
     var body: some View {
         ZStack {
             AppBackground()
@@ -220,34 +250,25 @@ struct MainTabView: View {
                 selectedTab = .flashcards
             }
         }
+        // iPhone: the first-time setup is the system's own sheet, over a plain backdrop so the dashboard never shows
         .overlay {
-            if showOnboarding {
+            if showOnboarding && isPhone {
+                ZStack {
+                    Color(red: 14/255, green: 14/255, blue: 16/255)
+                    SplashBackdrop()
+                }
+                .ignoresSafeArea()
+                .transition(.opacity)
+            }
+        }
+        .sheet(isPresented: Binding(get: { showOnboarding && isPhone }, set: { _ in })) {
+            onboardingView(asSheet: true)
+        }
+        .overlay {
+            if showOnboarding && !isPhone {
                 ZStack {
                     Color.black.ignoresSafeArea()
-                    OnboardingView(
-                        initialName: learnerName,
-                        initialAcademicYear: learnerGrade,
-                        initialNationality: learnerNationality,
-                        onSave: { name, year, nationality, curriculum in
-                            withAnimation(AppMotionSystem.interactiveSpring) {
-                                learnerName = name
-                                learnerGrade = year
-                                learnerNationality = nationality
-                                learnerCurriculum = curriculum
-                                studentCountry = StudentCountry.from(nationality: nationality)
-                                hasCompletedOnboarding = true
-                                showOnboarding = false
-                            }
-                        },
-                        onDismiss: {
-                            withAnimation(AppMotionSystem.interactiveSpring) {
-                                hasCompletedOnboarding = true
-                                showOnboarding = false
-                            }
-                        },
-                        onAvatarChosen: { UserDefaults.standard.set($0, forKey: "learner_avatar") },
-                        onMonogramSeedChosen: { UserDefaults.standard.set($0, forKey: "learner_monogram_color") }
-                    )
+                    onboardingView(asSheet: false)
                 }
                 .transition(.opacity)
                 .accessibilityAddTraits(.isModal)

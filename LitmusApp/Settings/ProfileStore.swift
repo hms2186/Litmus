@@ -440,17 +440,10 @@ private struct ProfilePickerPanel: View {
 
     private let columns = [GridItem(.fixed(104), spacing: 22), GridItem(.fixed(104), spacing: 22), GridItem(.fixed(104), spacing: 22)]
 
-    var body: some View {
-        LazyVGrid(columns: columns, spacing: 20) {
-            ForEach(store.profiles) { profile in
-                profileButton(profile)
-            }
-            addButton
-        }
-        .padding(24)
-        .preferredColorScheme(.dark)
-        .fullScreenCover(isPresented: $showAdd) {
-            OnboardingView(
+    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
+    private func addProfileFlow(asSheet: Bool) -> some View {
+        OnboardingView(
                 initialName: "",
                 initialAcademicYear: "Grade 10",
                 initialNationality: "India",
@@ -467,9 +460,23 @@ private struct ProfilePickerPanel: View {
                 onDismiss: { showAdd = false },
                 onAvatarChosen: { newAvatar = $0 },
                 onMonogramSeedChosen: { newMonogramSeed = $0 },
-                showsBackChevron: true
+                showsBackChevron: true,
+                asSheet: asSheet
             )
+    }
+
+    var body: some View {
+        LazyVGrid(columns: columns, spacing: 20) {
+            ForEach(store.profiles) { profile in
+                profileButton(profile)
+            }
+            addButton
         }
+        .padding(24)
+        .preferredColorScheme(.dark)
+        // A phone shows it as the system's own sheet; an iPad as a full screen page
+        .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false) }
+        .sheet(isPresented: Binding(get: { showAdd && isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: true) }
         .confirmationDialog("Delete this profile?", isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { profile in
             Button("Delete \(profile.name.isEmpty ? "profile" : profile.name)", role: .destructive) { store.delete(profile) }
