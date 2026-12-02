@@ -213,7 +213,8 @@ public struct OnboardingView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
         // The sheet carries the app's own red backdrop, not flat black
-        .presentationBackground { OnboardingSheetBackdrop() }
+        // HIG: a sheet keeps the system's own background and material, so it reads as a layer above the app
+
         // As a sheet it opens full height with the system grabber; the first-time setup cannot be swiped away half done
         .presentationDetents([.large])
         .presentationDragIndicator(.hidden)
@@ -664,7 +665,7 @@ public struct OnboardingView: View {
                 avatarGrid(columnCount: 5, size: pictureSize)
             }
             .padding(.horizontal, 24)
-            .padding(.top, 72)
+            .padding(.top, 104)
             .padding(.bottom, 120)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -713,7 +714,7 @@ public struct OnboardingView: View {
                 .padding(.bottom, 26)
             }
             .padding(.horizontal, 24)
-            .padding(.top, 64)
+            .padding(.top, 104)
             .padding(.bottom, 120)
         }
     }
@@ -741,7 +742,7 @@ public struct OnboardingView: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 24)
             // Room for Back and the progress bar above, and the button below; the content sits in the middle of the rest
-            .padding(.top, 72)
+            .padding(.top, 96)
             .padding(.bottom, 108)
             .frame(minHeight: cardHeight, alignment: .center)
         }
@@ -773,7 +774,7 @@ public struct OnboardingView: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 8)
-                .frame(width: width, height: 54)
+                .frame(width: width, height: 36)  // the glass style adds its own padding: about 50 pt in all, a standard control
         }
         .litmusGlassStyle(prominent: selected)
         .buttonBorderShape(.capsule)
@@ -785,7 +786,7 @@ public struct OnboardingView: View {
             Text(title)
                 .scaledFont(size: 18, weight: .medium)
                 .foregroundStyle(.white)
-                .frame(width: 170, height: 54)
+                .frame(width: 170, height: 36)
         }
         .litmusProminentGlassButton()
         .buttonBorderShape(.capsule)

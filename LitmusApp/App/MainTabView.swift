@@ -533,8 +533,10 @@ struct MainTabView: View {
                         if selectedTab == .explain { CoinCounter(count: progress.coins) }
                         settingsButton
                     }
-                    .padding(.top, 24)
-                    .padding(.trailing, 24)
+                    // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
+                    // (HIG: keep controls clear of the island); on iPad the original corner position is kept
+                    .padding(.top, isPhone ? Self.windowTopInset + 6 : 24)
+                    .padding(.trailing, isPhone ? 16 : 24)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                     .ignoresSafeArea(edges: .top)
                 }
@@ -552,6 +554,14 @@ struct MainTabView: View {
         .id(demoReset)
         // A pushed screen can ask for the tab bar to step away (the flashcard deck does)
         .onPreferenceChange(HidesTabBarKey.self) { pushedHidesTabBar = $0 }
+    }
+
+    /// The window's own top safe-area inset (the status bar and the Dynamic Island), not the larger one that includes the
+    /// hidden navigation bar, so the corner controls sit just below the island
+    private static var windowTopInset: CGFloat {
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.windows.first(where: \.isKeyWindow) }.first
+        return window?.safeAreaInsets.top ?? 59
     }
 
     /// Settings: the standard gear symbol on a round glass button, 44 pt, the minimum touch target

@@ -99,7 +99,7 @@ public struct CongratulationsView: View {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                                 .padding(.horizontal, 12)
-                                .frame(width: 180, height: 54)
+                                .frame(width: 180, height: 40)
                         }
                         .litmusGlassButton()
                         .buttonBorderShape(.capsule)
@@ -111,7 +111,7 @@ public struct CongratulationsView: View {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                                 .padding(.horizontal, 12)
-                                .frame(width: 180, height: 54)
+                                .frame(width: 180, height: 40)
                         }
                         .litmusProminentGlassButton()
                         .buttonBorderShape(.capsule)

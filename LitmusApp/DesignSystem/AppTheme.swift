@@ -1107,21 +1107,6 @@ struct SplashBackdrop: View {
     }
 }
 
-/// The onboarding sheet's backdrop: the app's red-streak background, with the same red brought up to the top edge
-/// so the sheet is not a dark slab above the pictures
-struct OnboardingSheetBackdrop: View {
-    var body: some View {
-        ZStack(alignment: .top) {
-            AppBackground()
-            LinearGradient(
-                colors: [Color(red: 0.62, green: 0.03, blue: 0.06).opacity(0.75), Color(red: 0.35, green: 0.0, blue: 0.03).opacity(0.3), .clear],
-                startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.45)
-            )
-            .allowsHitTesting(false)
-        }
-    }
-}
-
 struct AppBackground: View {
     /// Full screens carry the launch backdrop; sheets pass false and stay neutral carbon so they read as a separate layer.
     var showsLaunchBackdrop = true

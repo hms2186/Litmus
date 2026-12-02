@@ -557,7 +557,7 @@ struct ReviseView: View {
             Text("Done")
                 .scaledFont(size: 18, weight: .medium)
                 .foregroundStyle(.white)
-                .frame(width: 190, height: 58)
+                .frame(width: 190, height: 44)
         }
         .litmusProminentGlassButton()
         .buttonBorderShape(.capsule)

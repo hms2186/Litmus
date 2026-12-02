@@ -1559,7 +1559,7 @@ struct ExplainView: View {
                     Text("Try again")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 52)
+                        .frame(width: 170, height: 38)
                 }
                 // One prominent button: Try again is the main action only while the attempt has not passed
                 .litmusGlassStyle(prominent: !attemptPassed)
@@ -1571,7 +1571,7 @@ struct ExplainView: View {
                         Text("Session Summary")
                             .scaledFont(size: 18, weight: .medium)
                             .foregroundStyle(.white)
-                            .frame(width: 200, height: 52)
+                            .frame(width: 200, height: 38)
                     }
                     .litmusProminentGlassButton()
                     .buttonBorderShape(.capsule)
@@ -1595,7 +1595,7 @@ struct ExplainView: View {
                             }
                         }
                         .foregroundStyle(.white)
-                        .frame(width: 190, height: 52)
+                        .frame(width: 190, height: 38)
                     }
                     .litmusGlassButton()
                     .buttonBorderShape(.capsule)
@@ -1836,7 +1836,7 @@ struct ExplainView: View {
                     Text("Your Answer")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 52)
+                        .frame(width: 170, height: 38)
                 }
                 .litmusGlassButton()
                 .buttonBorderShape(.capsule)
@@ -1847,7 +1847,7 @@ struct ExplainView: View {
                     Text("Revise")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 52)
+                        .frame(width: 170, height: 38)
                 }
                 .litmusGlassButton()
                 .buttonBorderShape(.capsule)
@@ -1855,7 +1855,7 @@ struct ExplainView: View {
                     Text("Done")
                         .scaledFont(size: 18, weight: .medium)
                         .foregroundStyle(.white)
-                        .frame(width: 170, height: 52)
+                        .frame(width: 170, height: 38)
                 }
                 .litmusProminentGlassButton()
                 .buttonBorderShape(.capsule)
