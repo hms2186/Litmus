@@ -800,7 +800,8 @@ struct HomeView: View {
                     Text(open.topic)
                         .scaledFont(size: d(22), weight: .medium)
                         .foregroundStyle(yellow)
-                        .lineLimit(1)
+                        // A long topic wraps in full instead of ending in an ellipsis
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(open.focusDone ? "Explain it to finish this session." : "The focus session was not finished.")
                         .scaledFont(size: d(17))
                         .foregroundStyle(.white.opacity(0.7))

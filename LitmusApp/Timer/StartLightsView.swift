@@ -14,6 +14,9 @@ struct StartLightsView: View {
     var onComplete: () -> Void
 
     @Environment(\.appReduceMotion) private var reduceMotion
+    /// On a phone everything is drawn smaller, so the five lights and a long topic fit the width instead of running off both edges.
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var compact: Bool { sizeClass == .compact }
     @State private var lit = 0
     @State private var appeared = false
 
@@ -26,34 +29,34 @@ struct StartLightsView: View {
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
 
-            VStack(spacing: 44) {
+            VStack(spacing: compact ? 30 : 44) {
                 if !topic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     // SF Pro Display (the system font from 20 pt up)
                     Text(topic)
-                        .font(.system(size: 44, weight: .semibold))
+                        .font(.system(size: compact ? 30 : 44, weight: .semibold))
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
+                        .lineLimit(compact ? 4 : 2)
                         .minimumScaleFactor(0.6)
-                        .padding(.horizontal, 60)
+                        .padding(.horizontal, compact ? 24 : 60)
                         .padding(.bottom, -8)
                 }
-                HStack(spacing: 34) {
+                HStack(spacing: compact ? 12 : 34) {
                     ForEach(0..<count, id: \.self) { index in
                         light(isOn: index < lit)
                     }
                 }
-                .padding(.horizontal, 40)
-                .padding(.vertical, 30)
+                .padding(.horizontal, compact ? 18 : 40)
+                .padding(.vertical, compact ? 18 : 30)
                 .background(Color.black.opacity(0.35), in: Capsule())
                 .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 1))
 
                 VStack(spacing: 8) {
                     Text("Let's Start Studying...")
-                        .font(.system(size: 40, weight: .semibold))
+                        .font(.system(size: compact ? 28 : 40, weight: .semibold))
                         .foregroundStyle(.white)
                     Text("No distractions")
-                        .font(.system(size: 26, weight: .medium))
+                        .font(.system(size: compact ? 20 : 26, weight: .medium))
                         .foregroundStyle(.white.opacity(0.7))
                 }
                 .multilineTextAlignment(.center)
@@ -75,15 +78,15 @@ struct StartLightsView: View {
             // The glow around the light
             Circle()
                 .fill(red)
-                .blur(radius: 26)
+                .blur(radius: compact ? 14 : 26)
                 .opacity(isOn ? 0.75 : 0)
             Circle()
                 .fill(RadialGradient(colors: [Color(red: 1, green: 0.55, blue: 0.5), red, Color(red: 0.7, green: 0.0, blue: 0.05)],
-                                     center: UnitPoint(x: 0.4, y: 0.35), startRadius: 2, endRadius: 52))
-                .padding(7)
+                                     center: UnitPoint(x: 0.4, y: 0.35), startRadius: 2, endRadius: compact ? 28 : 52))
+                .padding(compact ? 4 : 7)
                 .opacity(isOn ? 1 : 0)
         }
-        .frame(width: 96, height: 96)
+        .frame(width: compact ? 52 : 96, height: compact ? 52 : 96)
         .scaleEffect(isOn ? 1.0 : 0.96)
         .animation(.spring(response: 0.25, dampingFraction: 0.7), value: isOn)
     }

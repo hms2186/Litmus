@@ -195,24 +195,26 @@ public struct TimerSetupView: View {
                     // The topic stays a label; changing it is its own standard button beside it (HIG: a control looks
                     // like a control and is not mixed into a label).
                     HStack(spacing: 12) {
-                        HStack(spacing: 10) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Image(systemName: "book.fill")
                                 .foregroundStyle(AppTheme.focusGold)
-                            Text("Studying")
-                                .foregroundStyle(Color(white: 0.75))
-                            // One line, like the "No topic chosen" pill, so the page does not move when a topic is chosen. A long
-                            // topic shrinks a little first and is cut at the end only when it still does not fit.
-                            Text(topicTitle)
-                                .foregroundStyle(AppTheme.focusGold)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
+                            // One line on iPad, like the "No topic chosen" pill, so the page does not move when a topic is chosen (a long
+                            // topic shrinks a little first). On a phone a long topic wraps onto as many lines as it needs, never cut
+                            // off with dots, and the pill grows with it.
+                            (Text("Studying  ").foregroundStyle(Color(white: 0.75))
+                                + Text(topicTitle).foregroundStyle(AppTheme.focusGold))
+                                .lineLimit(isCompact ? nil : 1)
+                                .minimumScaleFactor(isCompact ? 1 : 0.7)
                                 .truncationMode(.tail)
+                                .fixedSize(horizontal: false, vertical: isCompact)
+                                .multilineTextAlignment(.leading)
                         }
                         .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(AppTheme.focusGold.opacity(0.14), in: Capsule())
-                        .overlay(Capsule().stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1))
+                        .frame(maxWidth: isCompact ? .infinity : nil, alignment: .leading)
+                        .background(AppTheme.focusGold.opacity(0.14), in: isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule()))
+                        .overlay((isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule())).stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Studying \(topicTitle)")
 

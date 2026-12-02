@@ -47,6 +47,8 @@ public struct FocusTimerView: View {
     @ObservedObject private var progressManager = StudyProgressManager.shared
     @State private var timerPublisher = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
     @Environment(\.appReduceMotion) private var reduceMotion
+    /// On a phone the topic is set smaller so a long one wraps in full beside the coin badge instead of ending in an ellipsis.
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// The checkpoint coin: 0 none, 1 below the screen, 2 in the middle, 3 on its way to the badge.
     @State private var coinStage = 0
@@ -522,10 +524,11 @@ public struct FocusTimerView: View {
                         .scaledFont(size: 16, weight: .medium)
                         .foregroundStyle(Color(white: 0.60))
                     Text(topicTitle.isEmpty ? "Focus Session" : topicTitle)
-                        .scaledFont(size: 40, weight: .bold)
+                        .scaledFont(size: sizeClass == .compact ? 28 : 40, weight: .bold)
                         .foregroundStyle(Color.white)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.7)
+                        .lineLimit(sizeClass == .compact ? nil : 4)
+                        .minimumScaleFactor(sizeClass == .compact ? 1 : 0.7)
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel("Studying \(topicTitle)")
                 }
             }
