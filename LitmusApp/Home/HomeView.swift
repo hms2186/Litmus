@@ -69,6 +69,11 @@ struct HomeView: View {
         return width > 0 ? width : 1194
     }
     private var scale: CGFloat { screenWidth / (isPortrait ? 820 : 1312) }
+    /// The window's width right now (0 when there is none yet)
+    private static var liveWindowWidth: CGFloat {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        return scene?.keyWindow?.bounds.width ?? 0
+    }
 
 
     private enum Subject: String, CaseIterable, Identifiable {
@@ -259,8 +264,12 @@ struct HomeView: View {
                     // 1180 points). Taking it drew the narrow layout for a moment at every launch. A narrow Split View or
                     // Slide Over window is narrow itself, so its real width still passes
                     guard width + 116 >= max(320, HomeView.startingWidth * 0.6) else { return }
+                    // Content that is wider than the screen widens this spacer too; the window itself never grows past its own
+                    // width, so the measurement is held to it. Without this a wide row zoomed the whole page, and the zoom stayed
+                    let window = HomeView.liveWindowWidth
+                    let measured = window > 0 ? min(width + 116, window + 116) : width + 116
                     // Eases to the new layout once, after the sidebar (or a turn of the iPad) has finished moving
-                    if hasMeasured { withAnimation(.smooth(duration: 0.35)) { screenWidth = width + 116 } } else { screenWidth = width + 116; hasMeasured = true }
+                    if hasMeasured { withAnimation(.smooth(duration: 0.35)) { screenWidth = measured } } else { screenWidth = measured; hasMeasured = true }
                 }
             firstScreen
                 .id("home_bottom_cards")
@@ -642,41 +651,20 @@ struct HomeView: View {
                 Spacer(minLength: 0)
                 subjectPicker(width: d(330))
             }
-            HStack(alignment: .center, spacing: d(20)) {
-                HStack(spacing: 6) {
-                    Image(systemName: "magnifyingglass").font(.subheadline).foregroundStyle(.secondary)
-                    TextField("Search", text: $chapterSearch)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.search)
-                    if !chapterSearch.isEmpty {
-                        Button { chapterSearch = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Clear search")
+            // Wide screens keep the search field and the book picker on one row. A phone has no room for both (the four
+            // Class 10 books made the row wider than the screen, which widened the whole page), so the picker gets its own row
+            Group {
+                if isPhoneWidth {
+                    VStack(alignment: .leading, spacing: 12) {
+                        chapterSearchField
+                        socialBookPicker(partWidth: nil, branchWidth: nil)
                     }
-                }
-                .padding(.horizontal, 12)
-                // Grows with larger text instead of squeezing it
-                .padding(.vertical, 6)
-                .frame(width: 190)
-                .frame(minHeight: 36)
-                .litmusGlass(in: Capsule())
-                Spacer(minLength: 0)
-                if showsPartPicker {
-                    Picker("Book", selection: $socialPart) {
-                        ForEach(SocialPart.allCases) { Text($0.rawValue).tag($0) }
+                } else {
+                    HStack(alignment: .center, spacing: d(20)) {
+                        chapterSearchField
+                        Spacer(minLength: 0)
+                        socialBookPicker(partWidth: d(330), branchWidth: d(480))
                     }
-                    .pickerStyle(.segmented)
-                    .frame(width: d(330), height: 36)
-                    .transition(.opacity)
-                }
-                if showsBranchPicker {
-                    Picker("Book", selection: $socialBranch) {
-                        ForEach(SocialBranch.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(width: d(480), height: 36)
-                    .transition(.opacity)
                 }
             }
             .animation(.default, value: showsPartPicker)
@@ -708,6 +696,50 @@ struct HomeView: View {
                 }
             }
 
+        }
+    }
+
+    private var chapterSearchField: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass").font(.subheadline).foregroundStyle(.secondary)
+            TextField("Search", text: $chapterSearch)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !chapterSearch.isEmpty {
+                Button { chapterSearch = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 12)
+        // Grows with larger text instead of squeezing it
+        .padding(.vertical, 6)
+        .frame(width: 190)
+        .frame(minHeight: 36)
+        .litmusGlass(in: Capsule())
+    }
+
+    /// Class 9 picks one of two books, Class 10 one of four. A nil width fills the row it is given.
+    @ViewBuilder
+    private func socialBookPicker(partWidth: CGFloat?, branchWidth: CGFloat?) -> some View {
+        if showsPartPicker {
+            Picker("Book", selection: $socialPart) {
+                ForEach(SocialPart.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: partWidth == nil ? .infinity : nil)
+            .frame(width: partWidth, height: 36)
+            .transition(.opacity)
+        }
+        if showsBranchPicker {
+            Picker("Book", selection: $socialBranch) {
+                ForEach(SocialBranch.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: branchWidth == nil ? .infinity : nil)
+            .frame(width: branchWidth, height: 36)
+            .transition(.opacity)
         }
     }
 

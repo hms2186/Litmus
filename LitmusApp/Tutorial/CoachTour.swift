@@ -133,6 +133,9 @@ struct CoachStep {
     var follow: [CoachEvent: CoachGuide] = [:]
     /// Doing this has already moved the app on to the next step's screen, so the tour moves with it
     var advances: CoachEvent? = nil
+    /// Once the step has been done right, the tour moves on by itself this many seconds after the event (long enough to see
+    /// the result); Next in the bar goes at once
+    var autoNext: [CoachEvent: Double] = [:]
 }
 
 enum CoachScript {
@@ -146,7 +149,8 @@ enum CoachScript {
                   focus: [.explainModes, .explainMic, .explainPrompt],
                   follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
                            .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback; the tour moves on in a moment, or tap Next.", done: true)],
+                  autoNext: [.explainChecked: 8])
         }
         return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
                   text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
@@ -156,7 +160,8 @@ enum CoachScript {
                   follow: [.explainSpeaking: CoachGuide(text: "Explain the topic aloud, then stop. Tap Next any time.", done: true),
                            .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done. Tap Next any time.", done: true),
                            .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done. Tap Next any time.", done: true),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback; the tour moves on in a moment, or tap Next.", done: true)],
+                  autoNext: [.explainChecked: 8])
     }
 
     static let steps: [CoachStep] = [
@@ -169,21 +174,24 @@ enum CoachScript {
                   focus: [.chapters],
                   follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
                            .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters]),
-                           .topicPicked: CoachGuide(text: "Topic chosen. Tap Next to set a timer.", done: true)]),
+                           .topicPicked: CoachGuide(text: "Topic chosen. On to the timer.", done: true)],
+                  autoNext: [.topicPicked: 1.2]),
         CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
                   text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
                   action: "Try it: pick a time, then tap Begin.",
                   guide: "Tap a focus time, then tap Begin.",
                   focus: [.timerCard],
-                  follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next when ready.", done: true)],
-                  advances: .timerSkipped),
+                  follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Moving on in a moment, or tap Next.", done: true)],
+                  advances: .timerSkipped,
+                  autoNext: [.timerStarted: 3]),
         explainStep,
         CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
                   text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
                   action: "Try it: open a deck.",
                   guide: "Tap any chapter to open its deck.",
                   focus: [.decks],
-                  follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
+                  follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards. Moving on in a moment, or tap Next.", done: true)],
+                  autoNext: [.deckOpened: 5]),
         CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
                   text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
         CoachStep(tab: .home, title: "You are ready",
@@ -217,6 +225,8 @@ struct CoachTourView: View {
     @State private var barMeasured: CGFloat = 64
     /// False for the first frames: the card is placed before anything is allowed to animate, so it opens where it belongs
     @State private var appeared = false
+    /// The pending move on to the next step after a step has been done right
+    @State private var autoNextTask: Task<Void, Never>?
 
     /// Every move in the tour: quick, and settling without a bounce
     private var motion: Animation { .smooth(duration: 0.3) }
@@ -272,6 +282,16 @@ struct CoachTourView: View {
                 if !trying { startTrying() }
                 // Once the step has been tried, a later "not yet" message does not take Next away again
                 if next.done || guide?.done != true { withAnimation(stateMotion) { guide = next } }
+                // Done right: on to the next step without another tap
+                if let delay = step.autoNext[event] {
+                    autoNextTask?.cancel()
+                    let current = index
+                    autoNextTask = Task { @MainActor in
+                        try? await Task.sleep(for: .seconds(delay))
+                        guard !Task.isCancelled, index == current else { return }
+                        go(to: current + 1)
+                    }
+                }
             }
         }
         .onChange(of: trying) { _, on in onTrying(on) }
@@ -283,17 +303,21 @@ struct CoachTourView: View {
         withAnimation(stateMotion) { trying = true }
     }
 
-    /// Start Over in the guide bar: this step's card again, with its screen as it was before the try
+    /// Start Over in the guide bar: the screen as it was before the try, and the try itself again from its first message
+    /// (not the step's card: the learner has read it and asked only to do the action once more)
     private func restartStep() {
+        autoNextTask?.cancel()
         onStep(step.tab)
         withAnimation(stateMotion) {
-            trying = false
+            trying = true
             guide = nil
+            barOffset = .zero
         }
     }
 
     private func go(to next: Int) {
         guard CoachScript.steps.indices.contains(next) else { return }
+        autoNextTask?.cancel()
         withAnimation(stateMotion) {
             trying = false
             guide = nil

@@ -998,6 +998,7 @@ struct ExplainView: View {
     private var isPhoneDevice: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
     private let answerModeTip = AnswerModeTip()
+    @State private var modesExpanded = true
 
     private func chooseMode(_ target: ExplainInputMode, mode: StudioInputMode) {
         if target == .speak {
@@ -1011,33 +1012,53 @@ struct ExplainView: View {
         }
     }
 
-    /// The ways to answer on an iPhone: a microphone and a keyboard, icons only, in one glass pill. The chosen one is the
-    /// prominent button. A tip says once that tapping the other icon changes how you answer.
+    /// The ways to answer on an iPhone, folding like the tab bar does: a round microphone button and a round keyboard button
+    /// side by side until one is picked, then only the chosen one, a tap on which opens both again. Icons only; a tip says
+    /// once that the icon changes how you answer.
     private var phoneModePill: some View {
         let options: [(target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode)] = [
             (.speak, "mic.fill", "Speak", .voice), (.type, "keyboard", "Type", .keyboard)
         ]
-        let current = activeInputMode ?? .speak
+        let currentTarget = activeInputMode ?? .speak
+        let current = options.first { $0.target == currentTarget } ?? options[0]
         return VStack(spacing: 8) {
             if !CoachDemo.isRunning {
                 TipView(answerModeTip, arrowEdge: .bottom)
                     .padding(.horizontal, 24)
             }
             HStack(spacing: 6) {
-                ForEach(options, id: \.label) { option in
+                if modesExpanded {
+                    ForEach(options, id: \.label) { option in
+                        Button {
+                            answerModeTip.invalidate(reason: .actionPerformed)
+                            withAnimation(.smooth(duration: 0.35)) { modesExpanded = false }
+                            chooseMode(option.target, mode: option.mode)
+                        } label: {
+                            Image(systemName: option.icon)
+                                .font(.system(size: 20, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                        }
+                        .litmusGlassStyle(prominent: option.target == currentTarget)
+                        .buttonBorderShape(.circle)
+                        .accessibilityLabel("\(option.label) mode")
+                        .accessibilityAddTraits(option.target == currentTarget ? .isSelected : [])
+                        .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                    }
+                } else {
                     Button {
                         answerModeTip.invalidate(reason: .actionPerformed)
-                        chooseMode(option.target, mode: option.mode)
+                        withAnimation(.smooth(duration: 0.35)) { modesExpanded = true }
                     } label: {
-                        Image(systemName: option.icon)
+                        Image(systemName: current.icon)
                             .font(.system(size: 20, weight: .semibold))
                             .foregroundStyle(.white)
-                            .frame(width: 52, height: 44)
+                            .frame(width: 44, height: 44)
                     }
-                    .litmusGlassStyle(prominent: option.target == current)
-                    .buttonBorderShape(.capsule)
-                    .accessibilityLabel("\(option.label) mode")
-                    .accessibilityAddTraits(option.target == current ? .isSelected : [])
+                    .litmusGlassStyle(prominent: true)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel("\(current.label) mode. Show other ways to answer")
+                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
                 }
             }
             .padding(6)

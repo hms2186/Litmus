@@ -565,9 +565,11 @@ struct MainTabView: View {
             .litmusBottomFadeBar(enabled: usesControlsBar && isPhoneLandscape, height: 60)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
-                    .padding(.top, 4)
+                    // Sideways there is no status bar, so the controls get a little more room from the top edge, and on Home
+                    // their right edge lines up with the right edge of the cards (the page keeps a wider right margin there)
+                    .padding(.top, isPhoneLandscape ? 10 : 4)
                     .padding(.bottom, 8)
-                    .padding(.trailing, 16)
+                    .padding(.trailing, isPhoneLandscape && selectedTab == .home ? 42 : 16)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .overlay(alignment: .topTrailing) {
