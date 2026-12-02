@@ -746,3 +746,47 @@ rules do not require).
 - **Useful side result:** with the model failing completely, the app falls back to keyword grading and every one of the 17
   answers came out "needs clarification": none passed (so no wrong passes, but the 5 correct answers did not pass either).
   Safe, but a student on a device whose model fails would not be able to pass.
+
+### 2 Dec 2026, end-to-end check of the four fixes on the full labelled set (1,092 answers)
+
+- **Tried:** the current app code (all four fixes) against the original baseline on every labelled answer, including the 229
+  must-pass answers that already passed: 381 should-pass, 711 should-fail. Same model, run one at a time.
+- **Correct passes:** 229 -> 243. Gained 14, **lost 0** (so all 229 still pass). Two more answers moved from "needs correction"
+  to "partial" and two false corrections were removed (dev_set org_P, org_S).
+- **Wrong passes:** 13 of 711 before, 13 of 711 now. The same 13; none gained, none lost.
+- **Green ticks:** 33 new, 0 removed, across 31 rows (31 on should-pass rows, 2 on one should-fail row that did not pass).
+  Audited by hand against the answer text: 32 earned. One is doubtful: stress_set dam_P, "irrigation from dams shifting farmers
+  to water-intensive crops leads to salinisation", where the answer only says "irrigation led to salinisation". That row was
+  already Mastered, so no outcome changed. In several rows the quote shown is weaker than the claim (W094, W098), but the
+  answer does state the fact elsewhere.
+- **Failed or timed-out batches:** 118 rows both before and after (96 of them the harmless unreadable-reply case).
+- **Decision:** the bar holds (no lost passes, no new wrong passes, no unearned outcome), so the four fixes stay.
+
+### 2 Dec 2026, held-out test on never-used topics: wider re-reading removed
+
+- **Test set:** 301 answers on 63 topics never used in any earlier test or in building the fixes: textbook-copy answers (111, should pass),
+  missing-fact answers (107, one core point removed, should fail), own-words answers (20), web-informed answers (30: 6 + 24, rewritten
+  from board answers found by web search, own wording), keyword lists (20, should fail) and wrong-fact answers (13, should fail).
+  Labels are kept outside the app. Original baseline vs the code with all four fixes, same model, one run at a time.
+- **Result with all four fixes:** textbook-copy 99 -> 105 of 111, web-informed 26 -> 27 of 30, own-words 16 of 20 (no change),
+  keyword lists 0 of 20 and wrong-fact answers 0 of 13 pass (no change). No correct pass was lost.
+- **Missing-fact bucket, audited by hand:** 45 of 107 passed (35 baseline, 10 more with the fixes). Reading each: 21 still contain every
+  required fact (my removal only took an optional or repeated sentence: a labelling error of mine, so correct passes), 14 miss only a minor
+  detail (a term, a date, an example), and **10 miss a whole required fact or half of one: 5 already passed in the baseline, 5 are new**.
+- **Cause:** all 5 new ones come from the gated wider-context re-confirmation (fix 4). The quote was the same one the baseline had
+  rejected because it covers only half of a two-part point ("society" defined but not "State"; "number of sellers" but not "alternative
+  goods"; inland trade but not seaborne trade); with two extra sentences of context the model accepted it. Word overlap between quote and
+  point does not separate these from the correct gains (0.20 to 0.44 for wrong ones, 0.25 to 0.72 for right ones).
+- **Fix 4 switched off, rerun on the 68 answers where the fixes changed anything:** the 5 new wrong passes disappear. The gains kept are 6
+  of the 14 on the labelled set (neu_P, neu_S, frm_R, ele_P, t5_c1_S, W074_T) and 1 on the held-out set (civ10_ch4_t4_c3_T); the other
+  8 labelled and 16 held-out gains needed fix 4. No pass lost, no new wrong pass, the 2 false corrections stay removed, and all new ticks
+  (13 labelled rows, 6 held-out) were read and are earned.
+- **Decision:** fix 4 is removed (new commit; fixes 1 to 3 stay). It gave 8 labelled and about 10 held-out correct passes but also 5
+  wrong passes on new topics, and the rule is that wrong passes must not rise above the baseline. A way to keep its gains would need
+  the check to see that the quote covers every part of a two-part point; word overlap cannot do that.
+- **After removal:** grader tests 142 checks, app-flow 65, maintenance 29, engine ALL PASSED; the 17 demo answers are unchanged.
+  Expected full-set result of the app as it now stands: correct passes 229 -> 235, wrong passes 13 of 711 (unchanged). The full 1,092
+  set was not rerun on the final build: only the 68 rows that differ were, which is exact if fix 4 has no effect on the others.
+- **Limit:** the missing-fact bucket exposed that 5 of 107 answers missing a whole fact already pass in the baseline (and about the same
+  share of two-part points). That is a weakness of the existing grader on two-part points, not of the fixes, and a real lead for a
+  later change; every change must be checked on this bucket as well.

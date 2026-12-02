@@ -157,9 +157,6 @@ expect(CodeGrader.sharesContent("anything at all", with: "It is."), "U15f a stat
 expect(CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 1)
        && !CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 2),
        "U15g a quote needs the asked number of content words in common with the point")
-expect(ModelGrader.distinctSentenceCount(of: "Plants make food by photosynthesis. Chlorophyll absorbs sunlight. Water rises through the xylem. Roots take in minerals.") == 4
-       && ModelGrader.distinctSentenceCount(of: "It has higher price with excess supply. Also, it has higher price with excess supply. Also, it has higher price with supply.") == 1,
-       "U15h only sentences that say something new are counted")
 expect(CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: "reactants and products", in: "Reactants and products are the two sides of an equation."))
        && !CodeGrader.hasFiniteVerb("reactants and products"), "U15c a quote that is a phrase of a full sentence counts as a statement")
 expect(ModelGrader.excerpt(around: "the farmer wants shoes", in: story, contextSentences: 2).hasPrefix("The farmer wants shoes.") , "U16 context stops at the start of the answer")

@@ -649,20 +649,6 @@ nonisolated struct ModelGrader: Sendable {
         return window(around: quote, in: transcript, context: contextSentences)
     }
 
-    /// How many sentences of the answer say something of their own: a sentence that repeats most of the content words of an
-    /// earlier one ("Also, it has ...") adds length, not another idea.
-    static func distinctSentenceCount(of transcript: String) -> Int {
-        let tokenizer = NLTokenizer(unit: .sentence)
-        tokenizer.string = transcript
-        var kept: [Set<String>] = []
-        for range in tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex) {
-            let own = CodeGrader.contentStems(String(transcript[range]))
-            if !own.isEmpty, kept.contains(where: { !$0.isEmpty && Double($0.intersection(own).count) >= 0.6 * Double(min($0.count, own.count)) }) { continue }
-            kept.append(own)
-        }
-        return kept.count
-    }
-
     /// The whole sentence or sentences the quote was taken from, as the student wrote them (the quote itself when it cannot be located).
     static func sentence(of quote: String, in transcript: String) -> String {
         window(around: quote, in: transcript, context: 0)

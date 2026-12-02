@@ -81,8 +81,6 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Mastery checks whose quote was genuine but, read on its own, did not state the check (found by the
     /// Milestone 6 dry run: a real sentence about per capita income was accepted as proof of a World Bank check).
     var quoteNotConfirmed: [String] = []
-    /// Checks the first in-context reading did not confirm but the wider reading (longer answers only) did.
-    var confirmedWider: [String] = []
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
     var rechecked: [String] = []
     var recheckFlipped: [String] = []
@@ -751,26 +749,6 @@ nonisolated struct GradingCoordinator: Sendable {
             return (check, ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences), .screening)
         }, sides: Dictionary(concept.misconceptions.map { ($0.checkId, (wrong: $0.wrong, fix: $0.fix)) }, uniquingKeysWith: { first, _ in first }),
            deadline: deadline, log: &log)
-
-        // A quote read with one neighbouring sentence can still lack what it refers to. In a longer answer (four sentences that say different
-        // things; in a shorter one the wider reading is the whole answer and says nothing about where the idea was said), a point the first
-        // reading did not confirm is read once more with two more sentences of the student's own answer around it. The question and
-        // the quote stay the same, and the quote must share at least two content words with the point it is offered for.
-        if ModelGrader.distinctSentenceCount(of: transcript) >= 4 {
-            let wider = ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
-                guard !misconceptionSet.contains(id), !confirmed.contains(id), case .genuine(let quote)? = verdicts[id], let check = catalog[id],
-                      CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)),
-                      CodeGrader.sharesContent(quote, with: check.criterion, atLeast: 2) else { return nil }
-                let near = ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences)
-                let far = ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences + 2)
-                return far == near ? nil : (check, far, .screening)
-            }
-            if !wider.isEmpty {
-                let again = await confirm(wider, deadline: deadline, log: &log)
-                log.confirmedWider += again.sorted()
-                confirmed.formUnion(again)
-            }
-        }
 
         for id in ids {
             switch verdicts[id] {
