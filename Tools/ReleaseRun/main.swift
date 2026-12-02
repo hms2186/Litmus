@@ -104,6 +104,10 @@ for (pathName, transport) in paths {
             row = "\(answer.id),\(pathName),\(name(outcome.decision.outcome)),\(String(format: "%.2f", seconds)),"
                 + "\(outcome.log.modelCalls),\(outcome.log.failedBatches.count),\(csvField(outcome.decision.trace.last ?? ""))"
         }
+        // LITMUS_DETAIL=1: print the whole decision trace and the grading log for each answer (to see why a check was not credited)
+        if ProcessInfo.processInfo.environment["LITMUS_DETAIL"] != nil, case .graded(let outcome) = result {
+            print("== \(answer.id)\n  trace: \(outcome.decision.trace)\n  log: \(outcome.log)")
+        }
         handle.write((row + "\n").data(using: .utf8)!)
         graded += 1
         if graded % 10 == 0 { print("\(pathName): \(graded) graded") }

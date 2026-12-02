@@ -874,3 +874,26 @@ rules do not require).
   quote replies. So the misses are mostly the confirmation step, not the quote guard. Every earlier change to that step (few-shot examples, a
   looser question, a per-detail check, a wider re-reading) either did nothing or added wrong passes beyond the 13 of 711 limit (see the entries
   above), so no fix was attempted on it. The quote-guard cases (about 24) are too few to move the result and sit next to the keyword-stuffing guard.
+
+### 2 Dec 2026 (night), second all-topics check: 348 more topics (current build, no grader changes)
+
+- **Set (`Tools/model_experiments/allset_348_set.json`):** one answer for each of 348 of the topics left out of the 322 set (Civics 5, Economics 8,
+  Geography 10: 36, History 10: 55, Science 10: 84, Science 9: 103, Social Science 9: 57). Written by me in my own words, **no web sources, no
+  wrong-answer variants**; each is 3 to 4 sentences (200 to 450 characters) and meant to be right. Most of these are the long cards, and an answer this
+  short does not cover every required point, so this set measures completeness at least as much as the grader.
+- **Result:** 80 of 348 pass (23%): 56 mastered, 24 likely mastered; 124 partial, 76 not yet, 64 needs clarification, 4 needs correction.
+  By subject: Civics 0/5, Economics 0/8, Geography 13/36, History 1/55, Science 10 34/84, Science 9 12/103, Social Science 9 20/57.
+  58 answers (17%) had a failed batch (12% in the 322 set). Mean 11.4 s per answer. Wrong passes cannot be measured from this set (all answers are
+  meant to be right); the 4 "needs correction" outcomes were answers with nothing wrong in them and are false accusations to read.
+- **Why this is lower than the 60% of the 322 set (not a regression):** the same build; the 322 set took the short early topics and I saw most
+  of those cards in full. These are the long topics, and answers of one paragraph leave out required points (History 10 has two to five
+  required checks per concept). Do not read 23% as the app's pass rate for a complete answer.
+- **Spot check of 5 "not yet" answers against the points (with a diagnostic print added to `Tools/ReleaseRun`, `LITMUS_DETAIL=1`):**
+  two answers really lack the point (Models in Science leaves out assumptions; Protista leaves out the food-chain role). Three state the point and
+  are not credited, and they repeat on a second run: Sorrieu's dream (the answer gives year, artist, four prints and "democratic and social
+  republics"; the model answered "no" to the check, again on the re-check), Water and industrialisation (both checks "no"), and Landslides
+  (natural and human causes stated; the check lists mining and eruptions as examples, and the model wants all of them). The last is the known
+  long, example-laden check (286 are 35 words or longer), the first is the confirmation step answering "no" on a close restatement.
+- **What was not done and why:** no grader change. Every earlier change to this step either did nothing or added wrong passes beyond the limit, and a
+  change made on one night's spot check, without a wrong-answer run to bound the false passes, would risk the harm that matters more. The
+  next safe step is the reviewed split of the long checks (start with the 286 longest) followed by the labelled and held-out reruns.
