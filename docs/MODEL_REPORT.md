@@ -843,3 +843,28 @@ rules do not require).
   longer. Splitting means deciding by hand where each real two-part point divides, and a wrong split makes a correct answer lose a tick
   (the opposite harm). That is too much unreviewed content to rewrite overnight, so it waits for a reviewed pass (start with the
   286 longest, then rerun the full labelled and held-out sets).
+
+### 2 Dec 2026, all-topics check: 322 student-style answers on never-tested topics (current build, no changes)
+
+- **What was asked:** test the app as it stands on all topics, with answers a student would give, and see how the grader works overall.
+- **Set (`Tools/model_experiments/allset_322_set.json`):** one answer for each of 322 topics that were in neither the labelled nor the held-out set
+  (of 559 untested; every second topic from the Geography 10 chapter 1 onward, all of Civics, Economics and the first 85 in the file). Covers every subject and
+  chapter of the app: Science 9 (89), Science 10 (69), Geography 10 (76), History 10 (34), Economics 10 (16), Civics 10 (10), Social
+  Science 9 (28). **Honest limit:** these were written by me in my own words, as a student explaining the card, not copied from students
+  on the web (a web search per topic was not possible). For long cards (History and Science chapters mostly) I saw only the first
+  500 to 700 characters, so many answers leave out details the topic requires. Each answer is meant to pass; nothing in it is wrong.
+- **Result (current build, original content):** 192 of 322 pass (60%): Civics 8/10, Economics 15/16, Geography 67/76, Science 10 46/69,
+  Science 9 37/89, Social Science 9 10/28, History 9/34. Outcomes: 164 mastered, 28 likely mastered, 79 partial, 45 needs clarification,
+  3 needs correction, 3 not yet. 40 answers (12%) had a failed batch, as in the earlier sets. This matches the 62% (235 of 381) the same build
+  gives on the labelled correct answers.
+- **Why the 130 failures fail (read 38 of them, answers against the points not credited):** about 60 per cent are answers that really
+  leave out a required detail (mostly the ones where I saw a truncated card: History and Science 9), so the grader is right. About 40
+  per cent are the grader missing something the student plainly said. Examples where the answer states the point and it is not credited:
+  Resources "classification in four ways" (all four named; quote rejected as copied from the criterion), Intensive farming (inheritance
+  divides land into uneconomical holdings; not confirmed), Hazards of mining (dust and fumes cause lung disease), Frankfurt parliament
+  (women only observers), bee-sting acid and nettle methanoic acid, Rowlatt satyagraha limited to towns, provincial administration. Scaled up,
+  roughly 40 to 50 of the 130 failures are grader misses, so with complete answers the pass rate would be near 70 to 75 per cent, not 60.
+- **Pattern in the misses:** the same two causes as earlier runs: a quote rejected as copied from or not a statement of the criterion
+  (`copiedCriterion`, `noStatement`, `unparsed`), and the in-context re-check answering "uncertain" for a plain restatement of the point.
+  Students who restate the card closely, as these answers do, are the ones hit by "copied from the criterion". No change was made.
+- **Not run:** the 237 remaining topics, and any wrong-answer variants for these topics, so this says nothing about wrong passes.
