@@ -868,3 +868,9 @@ rules do not require).
   (`copiedCriterion`, `noStatement`, `unparsed`), and the in-context re-check answering "uncertain" for a plain restatement of the point.
   Students who restate the card closely, as these answers do, are the ones hit by "copied from the criterion". No change was made.
 - **Not run:** the 237 remaining topics, and any wrong-answer variants for these topics, so this says nothing about wrong passes.
+
+- **Where the all-topics misses sit (counted, no model run):** of the 68 failures with an unconfirmed or "uncertain" core point, 57 are
+  quotes that the in-context confirmation did not accept; only 4 are "copied from the criterion", 7 "not a statement" and 13 unparsed
+  quote replies. So the misses are mostly the confirmation step, not the quote guard. Every earlier change to that step (few-shot examples, a
+  looser question, a per-detail check, a wider re-reading) either did nothing or added wrong passes beyond the 13 of 711 limit (see the entries
+  above), so no fix was attempted on it. The quote-guard cases (about 24) are too few to move the result and sit next to the keyword-stuffing guard.
