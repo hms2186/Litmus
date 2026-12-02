@@ -160,7 +160,8 @@ struct HomeView: View {
     /// from, the topics of the chosen one with Start, and last Revise beside Study analysis. In portrait the top row stacks.
     private var firstScreen: some View {
         VStack(alignment: .leading, spacing: isPhoneWidth ? 32 : d(28)) {
-            if isPortrait {
+            // An iPhone turned sideways is as wide as the landscape iPad drawing, so it gets the same row: the greeting with Daily goal beside it
+            if isPortrait && !isPhoneLandscape {
                 VStack(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)) {
                     greetingHeader
                     dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal)
@@ -170,7 +171,8 @@ struct HomeView: View {
                     greetingHeader
                     Spacer(minLength: 0)
                     dailyGoalCard
-                        .frame(width: d(480), height: d(140))
+                        .frame(width: d(480), height: isPhoneLandscape ? nil : d(140))
+                        .frame(minHeight: isPhoneLandscape ? d(140) : nil)
                         .coachTarget(.dailyGoal)
                 }
             }
@@ -249,6 +251,8 @@ struct HomeView: View {
     /// An iPhone turned sideways is wide (so the iPad drawing is used) but only about 400 points tall. Its headings take the phone
     /// sizes too, so Home reads at the same size as every other screen instead of at the larger iPad size.
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    /// Only an iPhone turned sideways; an iPad keeps its own layout in every window size.
+    private var isPhoneLandscape: Bool { UIDevice.current.userInterfaceIdiom == .phone && verticalSizeClass == .compact }
     private var usesPhoneTextSizes: Bool { isPhoneWidth || verticalSizeClass == .compact }
 
     // MARK: - Body

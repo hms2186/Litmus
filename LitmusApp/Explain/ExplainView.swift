@@ -752,10 +752,10 @@ struct ExplainView: View {
                 Spacer()
 
                 VStack(spacing: 14) {
-                    if isPhoneDevice && !isListeningStage {
-                        phoneModePill
-                            .coachTarget(.explainModes, active: isTabActive)
-                            .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                    if isPhoneDevice && !isListeningStage && !CoachDemo.isRunning {
+                        TipView(answerModeTip, arrowEdge: .bottom)
+                            .padding(.horizontal, 24)
+                            .transition(.opacity)
                     }
                     micDock
                 }
@@ -781,7 +781,7 @@ struct ExplainView: View {
     private var micDock: some View {
         let shape = RoundedRectangle(cornerRadius: 36, style: .continuous)
         // Widths are limits, not fixed sizes, so the dock never asks for more room than the screen has (portrait included)
-        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? 260 : 590)
+        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? (isPhoneDevice ? 300 : 260) : 590)
         return ZStack {
             // The words so far, in the part of the glass the mic has left
             HStack(spacing: 0) {
@@ -815,6 +815,17 @@ struct ExplainView: View {
             micButton
                 .frame(maxWidth: .infinity, alignment: isListeningStage ? .trailing : .center)
                 .offset(x: isListeningStage ? (isCompact ? -16 : -40) : 0)
+
+            // On an iPhone, typing is the one other way to answer. It is a secondary round glass button inside the same dock as the
+            // microphone, level with the mic circle, instead of a separate control above it.
+            if isPhoneDevice {
+                typeInsteadButton
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .padding(.trailing, 18)
+                    .offset(y: -13)
+                    .opacity(isListeningStage ? 0 : 1)
+                    .allowsHitTesting(!isListeningStage)
+            }
         }
         .frame(maxWidth: dockMax)
         .frame(height: isCompact ? (isListeningStage ? 140 : 156) : (isListeningStage ? 206 : 190))
@@ -998,7 +1009,6 @@ struct ExplainView: View {
     private var isPhoneDevice: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
     private let answerModeTip = AnswerModeTip()
-    @State private var modesExpanded = true
 
     private func chooseMode(_ target: ExplainInputMode, mode: StudioInputMode) {
         if target == .speak {
@@ -1012,59 +1022,21 @@ struct ExplainView: View {
         }
     }
 
-    /// The ways to answer on an iPhone, folding like the tab bar does: a round microphone button and a round keyboard button
-    /// side by side until one is picked, then only the chosen one, a tap on which opens both again. Icons only; a tip says
-    /// once that the icon changes how you answer.
-    private var phoneModePill: some View {
-        let options: [(target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode)] = [
-            (.speak, "mic.fill", "Speak", .voice), (.type, "keyboard", "Type", .keyboard)
-        ]
-        let currentTarget = activeInputMode ?? .speak
-        let current = options.first { $0.target == currentTarget } ?? options[0]
-        return VStack(spacing: 8) {
-            if !CoachDemo.isRunning {
-                TipView(answerModeTip, arrowEdge: .bottom)
-                    .padding(.horizontal, 24)
-            }
-            HStack(spacing: 6) {
-                if modesExpanded {
-                    ForEach(options, id: \.label) { option in
-                        Button {
-                            answerModeTip.invalidate(reason: .actionPerformed)
-                            withAnimation(.smooth(duration: 0.35)) { modesExpanded = false }
-                            chooseMode(option.target, mode: option.mode)
-                        } label: {
-                            Image(systemName: option.icon)
-                                .font(.system(size: 20, weight: .semibold))
-                                .foregroundStyle(.white)
-                                .frame(width: 44, height: 44)
-                        }
-                        .litmusGlassStyle(prominent: option.target == currentTarget)
-                        .buttonBorderShape(.circle)
-                        .accessibilityLabel("\(option.label) mode")
-                        .accessibilityAddTraits(option.target == currentTarget ? .isSelected : [])
-                        .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                    }
-                } else {
-                    Button {
-                        answerModeTip.invalidate(reason: .actionPerformed)
-                        withAnimation(.smooth(duration: 0.35)) { modesExpanded = true }
-                    } label: {
-                        Image(systemName: current.icon)
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                    }
-                    .litmusGlassStyle(prominent: true)
-                    .buttonBorderShape(.circle)
-                    .accessibilityLabel("\(current.label) mode. Show other ways to answer")
-                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                }
-            }
-            .padding(6)
-            .litmusGlassBackdrop(in: Capsule())
-            .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
+    /// The keyboard button of the iPhone dock: a round glass button, labelled for VoiceOver, that opens the typed answer.
+    private var typeInsteadButton: some View {
+        Button {
+            answerModeTip.invalidate(reason: .actionPerformed)
+            chooseMode(.type, mode: .keyboard)
+        } label: {
+            Image(systemName: "keyboard")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
         }
+        .litmusGlassStyle(prominent: false)
+        .buttonBorderShape(.circle)
+        .coachTarget(.explainModes, active: isTabActive)
+        .accessibilityLabel("Type your answer instead")
     }
 
     private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {

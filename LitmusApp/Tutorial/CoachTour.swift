@@ -139,7 +139,7 @@ struct CoachStep {
 }
 
 enum CoachScript {
-    /// An iPhone cannot take Apple Pencil, so its Explain step offers Speak and Type only (the icons in the pill)
+    /// An iPhone cannot take Apple Pencil, so its Explain step offers Speak and Type only (the mic and the keyboard in the dock)
     private static var explainStep: CoachStep {
         if UIDevice.current.userInterfaceIdiom == .phone {
             return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",

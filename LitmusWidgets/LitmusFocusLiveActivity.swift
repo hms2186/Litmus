@@ -57,17 +57,21 @@ struct LitmusFocusLiveActivity: Widget {
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(alignment: .leading, spacing: 8) {
+                    // The island gives the bottom region only so much height, and the bars are its last row, so a taller stack cut
+                    // the coins and the flag off at the bottom. Tighter spacing and a slightly smaller bar row keep all of it in view,
+                    // and the same side margins keep the car at the start and the flag at the end clear of the rounded corners.
+                    VStack(alignment: .leading, spacing: 4) {
                         Text(context.state.topicTitle)
-                            .font(.system(.subheadline, weight: .semibold))
+                            .font(.system(.footnote, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         SessionInfo(state: context.state)
-                        SectorBars(state: context.state, height: 6, showsCar: true, tyre: Paint.tyre(context.attributes.tyreCompound))
+                        SectorBars(state: context.state, height: 5, showsCar: true, tyre: Paint.tyre(context.attributes.tyreCompound), iconWidth: 18, carWidth: 34)
                     }
-                    .padding(.top, 2)
+                    .padding(.horizontal, 8)
+                    .padding(.bottom, 4)
                 }
             } compactLeading: {
                 StudyingMark(size: 15)
@@ -252,12 +256,13 @@ private struct SectorBars: View {
     let height: CGFloat
     var showsCar = false
     var tyre: Color = .white
+    /// The checkpoint marks and the car are a little smaller in the Dynamic Island, which has less height to give
+    var iconWidth: CGFloat = 24
+    var carWidth: CGFloat = 40
     @Environment(\.isLuminanceReduced) private var dimmed
 
     private let colors = [Paint.sectorRed, Paint.sectorBlue, Paint.sectorYellow]
-    private let carWidth: CGFloat = 40
     private static let spacing: CGFloat = 8
-    private static let iconWidth: CGFloat = 24
 
     /// How far through the timer it is as this view is drawn: from the clock while it runs, as it stood while paused.
     private var progress: Double {
@@ -278,7 +283,7 @@ private struct SectorBars: View {
     /// The car's centre: sector by sector, then along that sector's bar.
     private func carCentre(in width: CGFloat) -> CGFloat {
         let segment = (width - 2 * Self.spacing) / 3
-        let bar = max(1, segment - Self.iconWidth - Self.spacing)
+        let bar = max(1, segment - iconWidth - Self.spacing)
         let p = leadProgress * 3
         let sector = min(2, Int(p))
         let fraction = min(1, max(0, p - Double(sector)))
@@ -292,8 +297,8 @@ private struct SectorBars: View {
             ForEach(0..<3, id: \.self) { index in
                 HStack(spacing: Self.spacing) {
                     bar(index)
-                    if index == 2 { FinishFlag(size: Self.iconWidth, passed: progress >= 1) }
-                    else { CoinMark(size: Self.iconWidth, passed: progress * 3 >= Double(index + 1)) }
+                    if index == 2 { FinishFlag(size: iconWidth, passed: progress >= 1) }
+                    else { CoinMark(size: iconWidth, passed: progress * 3 >= Double(index + 1)) }
                 }
             }
         }
