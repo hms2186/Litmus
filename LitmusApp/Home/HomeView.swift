@@ -391,7 +391,10 @@ struct HomeView: View {
                     Button { streakDay = StreakDay(id: weekDate(index)) } label: {
                         streakTile(index)
                     }
-                    .buttonStyle(.pressSpring)
+                    // The tile is interactive glass, like the back and close buttons: it lifts under a finger and
+                    // highlights under a pointer (the glass supplies the press animation, so no extra spring here)
+                    .buttonStyle(.plain)
+                    .hoverEffect(.highlight)
                     .accessibilityHint("Shows what was studied that day")
                 }
             }
@@ -496,9 +499,10 @@ struct HomeView: View {
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)
         .padding(.vertical, d(8))
-        .background(shape.fill(Color.white.opacity(isPhoneWidth ? 0 : isToday ? 0.12 : 0.04)))
+        .litmusGlass(interactive: true, in: shape)
         .overlay { if isToday && !isPhoneWidth { shape.strokeBorder(yellow, lineWidth: 1.5) } }
         .contentShape(shape)
+        .contentShape(.hoverEffect, shape)
         .animation(AppMotionSystem.smooth, value: done)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(date.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(status)\(isToday ? ", today" : "")")
@@ -1009,7 +1013,7 @@ struct HomeView: View {
         let summary = "\(GoalText.duration(Int(studied.rounded()))) of \(GoalText.duration(goal))"
         let bar = GoalBar(fraction: fraction)
         // Headed like Study activity: the icon and title on the left, the time studied on the right, then the progress
-        return VStack(alignment: .leading, spacing: d(10)) {
+        return VStack(alignment: .leading, spacing: isPhoneWidth ? 16 : d(10)) {
             HStack(spacing: 12) {
                 Image(systemName: "target")
                     .font(.system(size: d(28), weight: .bold))
@@ -1037,7 +1041,8 @@ struct HomeView: View {
             }
         }
         .padding(.horizontal, d(26))
-        .padding(.vertical, d(16))
+        // Taller on a phone, where the tile is otherwise a thin strip between the greeting and the chapters
+        .padding(.vertical, isPhoneWidth ? 24 : d(16))
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Daily goal, \(percent) percent, \(summary)")

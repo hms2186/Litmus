@@ -158,6 +158,7 @@ public struct TimerSetupView: View {
     /// Compact width (iPhone): smaller type, tighter padding and a sideways-scrolling row of tyres.
     /// Regular width (iPad) keeps the Figma layout exactly.
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     private var isCompact: Bool { sizeClass == .compact }
 
     public var body: some View {
@@ -262,14 +263,24 @@ public struct TimerSetupView: View {
 
                 // The four presets and Custom Timer
                 if isCompact {
-                    // Too wide for a phone: the choices stack as full-width rows, each easy to see and to tap
-                    // (replaced: a phone shows all five choices as rows, so nothing is hidden off to the side)
-                    VStack(spacing: 14) {
-                        ForEach(presets) { preset in
-                            presetRow(preset)
+                    // The same boxes as on iPad, in a grid: two across in portrait, four across in landscape
+                    // (five choices, so the last row is only partly filled)
+                    let across = verticalSizeClass == .compact ? 4 : 2
+                    let tiles: [AnyView] = presets.map { AnyView(presetCard($0)) } + [AnyView(customCard)]
+                    Grid(horizontalSpacing: 14, verticalSpacing: 22) {
+                        ForEach(Array(stride(from: 0, to: tiles.count, by: across)), id: \.self) { start in
+                            GridRow {
+                                ForEach(0..<across, id: \.self) { column in
+                                    if start + column < tiles.count {
+                                        tiles[start + column]
+                                    } else {
+                                        Color.clear
+                                    }
+                                }
+                            }
                         }
-                        customRow
                     }
+                    .padding(.top, 8)
                 } else {
                     HStack(spacing: 20) {
                         ForEach(presets) { preset in

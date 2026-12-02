@@ -1022,15 +1022,19 @@ struct ScreenTransition: Transition {
 /// A transition cannot read the environment, so Reduce Motion is chosen here, where the view can: a plain fade instead.
 private struct ScreenChangeModifier: ViewModifier {
     @Environment(\.appReduceMotion) private var reduceMotion
+    /// Arrive with a plain fade (leaving still uses the screen change), for a screen that takes over from another
+    /// full-screen one that stays under it until it is fully there
+    var fadesIn = false
 
     func body(content: Content) -> some View {
-        content.transition(reduceMotion ? AnyTransition.opacity : AnyTransition(ScreenTransition()))
+        let change = reduceMotion ? AnyTransition.opacity : AnyTransition(ScreenTransition())
+        content.transition(fadesIn ? .asymmetric(insertion: .opacity, removal: change) : change)
     }
 }
 
 extension View {
     /// How one full screen gives way to the next; a plain fade with Reduce Motion on.
-    func screenChangeTransition() -> some View { modifier(ScreenChangeModifier()) }
+    func screenChangeTransition(fadesIn: Bool = false) -> some View { modifier(ScreenChangeModifier(fadesIn: fadesIn)) }
 }
 
 public struct AppMotionSystem {

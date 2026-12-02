@@ -44,7 +44,10 @@ struct LitmusFocusLiveActivity: Widget {
                 // the left, the time left on the right with a width of its own so the system never cuts it to "4...",
                 // and the topic with the sector bars below, where there is room for it to wrap
                 DynamicIslandExpandedRegion(.leading) {
-                    TyreBadge(compound: context.attributes.tyreCompound)
+                    HStack(spacing: 8) {
+                        StudyingMark(size: 20)
+                        TyreBadge(compound: context.attributes.tyreCompound)
+                    }
                 }
                 DynamicIslandExpandedRegion(.trailing, priority: 1) {
                     CountdownText(state: context.state, size: 30)
@@ -63,7 +66,10 @@ struct LitmusFocusLiveActivity: Widget {
                     .padding(.top, 2)
                 }
             } compactLeading: {
-                TyreBadge(compound: context.attributes.tyreCompound, compact: true)
+                HStack(spacing: 5) {
+                    StudyingMark(size: 13)
+                    TyreBadge(compound: context.attributes.tyreCompound, compact: true)
+                }
             } compactTrailing: {
                 CountdownText(state: context.state, size: 14)
                     .frame(maxWidth: 54)
@@ -79,144 +85,60 @@ struct LitmusFocusLiveActivity: Widget {
 
 // MARK: - Lock Screen
 
-/// The Lock Screen card: the subject and topic and a stopwatch pill on the left, the engineer leaning in from the
-/// right, and the three sector bars along the bottom with the car on its way to the next coin. Text is SF Pro
-/// (the system font, which is SF Pro Display from 20 pt up).
+/// The Lock Screen card, laid out like a trip-progress card: the time left as the headline with the topic beneath it
+/// and the engineer on the right, then one progress line along the bottom with a coin at each checkpoint, a flag at the
+/// end and the car riding on the line at the point the timer has reached. Only what a glance needs: the time, the topic
+/// and how far along it is. (HIG: keep a Live Activity to what people need at a glance.)
 private struct LockScreenTimer: View {
     let attributes: FocusTimerAttributes
     let state: FocusTimerAttributes.ContentState
 
-    private var subjectLabel: String {
+    private var subject: String {
         let subject = attributes.subject.trimmingCharacters(in: .whitespacesAndNewlines)
-        return "LITMUS · " + (subject.isEmpty ? "FOCUS" : subject.uppercased())
+        return subject.isEmpty ? "Focus" : subject
     }
-
-    /// The topic gets only the column beside the engineer (about 19 characters a line), so a long one would be cut to
-    /// "How W...". Past this length the card uses the slim arrangement below, where the topic has the full width.
-    private var isLongTopic: Bool { state.topicTitle.count > 34 }
 
     var body: some View {
-        Group {
-            if isLongTopic { slimBody } else { standardBody }
-        }
-        .padding(.leading, 22)
-        .padding(.trailing, 18)
-        .padding(.top, 13)
-        .padding(.bottom, 8)
-        // A red edge on the left, like the pit-wall display
-        .overlay(alignment: .leading) {
-            Capsule().fill(Paint.sectorRed).frame(width: 3.5).padding(.vertical, 12)
-        }
-    }
-
-    /// Long topic: the topic across the full width (two lines), then the time with a small engineer, then the bars.
-    /// Stays inside the Lock Screen's 160 pt height limit, which the larger arrangement would pass.
-    private var slimBody: some View {
-        VStack(spacing: 9) {
-            Text(state.topicTitle)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.white)
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(alignment: .center, spacing: 0) {
-                TimerPill(state: state)
-                Spacer(minLength: 8)
-                FocusEngineer(height: 46, showsNote: false)
-            }
-            SectorBars(state: state, height: 6, showsCar: true)
-        }
-    }
-
-    private var standardBody: some View {
-        VStack(spacing: 11) {
-            HStack(alignment: .center, spacing: 0) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
-                        Circle().fill(Paint.sectorRed).frame(width: 7, height: 7)
-                        Text(subjectLabel)
-                            .font(.system(size: 11, weight: .semibold))
-                            .tracking(2.6)
-                            .foregroundStyle(.white.opacity(0.7))
+        VStack(spacing: 12) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                    // The headline, like "1 min until pickup": the time in the accent colour, then what it is
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        CountdownText(state: state, size: 34)
+                            .frame(width: 112, alignment: .leading)
+                        Text("left · \(subject)")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.85))
                             .lineLimit(1)
                     }
-                    // A long topic wraps to a second line (smaller, so the card stays within the Lock Screen's height)
                     Text(state.topicTitle)
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(.white)
                         .lineLimit(2)
-                        .minimumScaleFactor(0.8)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    TimerPill(state: state)
-                        .padding(.top, 2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                FocusEngineer()
-                    .padding(.leading, 6)
+                FocusEngineer(height: 62)
             }
 
-            SectorBars(state: state, height: 6, showsCar: true)
+            SectorBars(state: state, height: 6, showsCar: true, tyre: Paint.tyre(attributes.tyreCompound))
         }
+        .padding(.horizontal, 18)
+        .padding(.top, 14)
+        .padding(.bottom, 14)
     }
 }
 
-/// The stopwatch and the time left, in a dark pill with a red edge.
-private struct TimerPill: View {
-    let state: FocusTimerAttributes.ContentState
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "stopwatch")
-                .font(.system(size: 22, weight: .regular))
-                .foregroundStyle(Paint.sectorYellow)
-            // The system draws the running timer, so it is given a width of its own (mm:ss in 36 pt italic) to keep the pill snug
-            CountdownText(state: state, size: 28, italic: true)
-                .frame(width: 96, alignment: .leading)
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 18)
-        .padding(.vertical, 3)
-        .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(LinearGradient(colors: [Paint.sectorRed.opacity(0.9), Paint.sectorRed.opacity(0.12), .clear], startPoint: .leading, endPoint: .trailing), lineWidth: 1.5)
-        )
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Time left")
-    }
-}
-
-/// The engineer resting on the sector bars, with his note.
+/// The engineer, the picture on the right of the card.
 private struct FocusEngineer: View {
-    var height: CGFloat = 96
-    var showsNote = true
+    var height: CGFloat = 62
 
     var body: some View {
         Image("focus_boy")
             .resizable()
             .scaledToFit()
             .frame(height: height)
-            .overlay(alignment: .topTrailing) {
-              if showsNote {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Keep\nGoing!")
-                        .font(.custom("BradleyHandITCTT-Bold", size: 15))
-                        .foregroundStyle(.white.opacity(0.95))
-                        .multilineTextAlignment(.leading)
-                        .lineSpacing(-3)
-                        .rotationEffect(.degrees(-8))
-                    Capsule().fill(.white.opacity(0.9)).frame(width: 22, height: 1.5)
-                        .rotationEffect(.degrees(-20))
-                        .offset(x: 10, y: 2)
-                }
-                .fixedSize()
-                .offset(x: 24, y: 12)
-              }
-            }
-            .padding(.trailing, showsNote ? 18 : 0)
             .accessibilityHidden(true)
     }
 }
@@ -227,54 +149,49 @@ private struct FocusEngineer: View {
 private struct CountdownText: View {
     let state: FocusTimerAttributes.ContentState
     let size: CGFloat
-    var italic = false
+    /// With the screen dimmed (Always On) the glow is dropped, so the digits stay crisp
+    @Environment(\.isLuminanceReduced) private var dimmed
+
+    /// A fixed range for the system's timer text. A range built from "now" on each draw is a different value every time
+    /// the view is drawn, which made the digits jump when the system redrew the card (Always On in particular).
+    private var range: ClosedRange<Date> {
+        let lower = min(state.startTime, state.endTime)
+        return lower...max(state.endTime, lower.addingTimeInterval(1))
+    }
 
     var body: some View {
         Group {
             if state.isPaused {
                 Text(String(format: "%d:%02d", state.secondsRemaining / 60, state.secondsRemaining % 60))
             } else {
-                Text(timerInterval: Date.now...max(state.endTime, Date.now.addingTimeInterval(1)), pauseTime: nil, countsDown: true, showsHours: false)
+                Text(timerInterval: range, pauseTime: nil, countsDown: true, showsHours: false)
             }
         }
-        .font(italic ? .system(size: size, weight: .heavy).italic().monospacedDigit() : .system(size: size, weight: .heavy).monospacedDigit())
+        .font(.system(size: size, weight: .heavy).monospacedDigit())
         .foregroundStyle(Paint.sectorYellow)
-        .shadow(color: Paint.sectorYellow.opacity(italic ? 0.45 : 0), radius: 8)
         .multilineTextAlignment(.leading)
         .minimumScaleFactor(0.6)
         .lineLimit(1)
+        .contentTransition(.identity)
+        .transaction { $0.animation = nil }
     }
 }
 
-/// Three bars, one per sector of the circuit; each fills during its third of the timer and ends on a coin. The car
-/// drives along the top edge of the bars, to the point the timer has reached.
+/// Three bars, one per sector of the circuit, each filling during its third of the timer and ending on a coin (the last
+/// on the chequered flag). On the Lock Screen the car rides on the line at the point the timer has reached.
 private struct SectorBars: View {
     let state: FocusTimerAttributes.ContentState
     let height: CGFloat
-    /// The car is only drawn on the Lock Screen card, not in the Dynamic Island
     var showsCar = false
+    var tyre: Color = .white
+    @Environment(\.isLuminanceReduced) private var dimmed
 
     private let colors = [Paint.sectorRed, Paint.sectorBlue, Paint.sectorYellow]
-    private let carWidth: CGFloat = 92
-    private static let outer: CGFloat = 10      // between sectors
-    private static let inner: CGFloat = 8       // between bar and coin
-    private static let labelHeight: CGFloat = 13
-    /// Room before the first bar on the Lock Screen, where the car starts from
-    private var carRoom: CGFloat { showsCar ? 32 : 0 }
-    /// What each bar leads to
-    private let names = ["ChkPt 1", "ChkPt 2", "Finish"]
-    private static let iconWidth: CGFloat = 26
-
-    /// The car's front sits on the edge of the bar that is filling: sector by sector, then along that sector's bar.
-    private func carOffset(in width: CGFloat) -> CGFloat {
-        let segment = (width - carRoom - 2 * Self.outer) / 3
-        let bar = max(1, segment - Self.iconWidth - Self.inner)
-        let p = progress * 3
-        let sector = min(2, Int(p))
-        let fraction = min(1, max(0, p - Double(sector)))
-        let barStart = carRoom + CGFloat(sector) * (segment + Self.outer)
-        return barStart + bar * CGFloat(fraction) - carWidth * 0.92
-    }
+    private let carWidth: CGFloat = 60
+    private static let spacing: CGFloat = 8
+    private static let iconWidth: CGFloat = 24
+    /// Room before the first bar, where the car stands at the start
+    private var carRoom: CGFloat { showsCar ? 26 : 0 }
 
     /// How far through the timer it is as this view is drawn: from the clock while it runs, as it stood while paused.
     private var progress: Double {
@@ -283,36 +200,35 @@ private struct SectorBars: View {
         return min(1, max(0, Date.now.timeIntervalSince(state.startTime) / total))
     }
 
+    /// The car's centre: sector by sector, then along that sector's bar.
+    private func carCentre(in width: CGFloat) -> CGFloat {
+        let segment = (width - carRoom - 2 * Self.spacing) / 3
+        let bar = max(1, segment - Self.iconWidth - Self.spacing)
+        let p = progress * 3
+        let sector = min(2, Int(p))
+        let fraction = min(1, max(0, p - Double(sector)))
+        return carRoom + CGFloat(sector) * (segment + Self.spacing) + bar * CGFloat(fraction)
+    }
+
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Self.spacing) {
             ForEach(0..<3, id: \.self) { index in
-                HStack(spacing: Self.inner) {
-                    // The name sits under its bar, so the bar keeps its length. The same space above keeps the bar level
-                    // with the middle of the coin, where the car drives.
-                    VStack(spacing: 1) {
-                        Color.clear.frame(height: Self.labelHeight)
-                        bar(index)
-                        Text(names[index])
-                            .font(.system(size: 11, weight: .heavy))
-                            .foregroundStyle(colors[index])
-                            .shadow(color: colors[index].opacity(0.55), radius: 5)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .frame(height: Self.labelHeight)
-                    }
+                HStack(spacing: Self.spacing) {
+                    bar(index)
                     if index == 2 { FinishFlag(size: Self.iconWidth) } else { CoinMark(size: Self.iconWidth) }
                 }
             }
         }
         .padding(.leading, carRoom)
-        // The car drives along the top edge of the bars, to the point the timer has reached
-        .overlay(alignment: .topLeading) {
+        // The car sits on the line (centred on it), where the timer has reached
+        .overlay(alignment: .leading) {
             if showsCar {
                 GeometryReader { geo in
-                    // Each update glides the car to its new place (a linear move of up to 2 s, the longest a widget animates)
-                    CarMark(width: carWidth)
-                        .offset(x: carOffset(in: geo.size.width), y: -15)
-                        .animation(.linear(duration: 2), value: progress)
+                    // The same car as on the timer screen's track
+                    F1CarView(ring: tyre, running: !state.isPaused, width: carWidth)
+                        .position(x: carCentre(in: geo.size.width), y: geo.size.height / 2)
+                        .animation(dimmed ? nil : .linear(duration: 2), value: progress)
+                        .accessibilityHidden(true)
                 }
             }
         }
@@ -337,28 +253,18 @@ private struct SectorBars: View {
         }
         .tint(colors[sector])
         .frame(height: height)
-        .shadow(color: colors[sector].opacity(0.5), radius: 4)
     }
 }
 
-/// The car with a red motion trail behind it.
-private struct CarMark: View {
-    let width: CGFloat
+/// The study book from the timer screen's "Studying" label, in the same gold.
+private struct StudyingMark: View {
+    let size: CGFloat
 
     var body: some View {
-        ZStack(alignment: .trailing) {
-            LinearGradient(colors: [.clear, Paint.sectorRed.opacity(0.9)], startPoint: .leading, endPoint: .trailing)
-                .frame(width: width * 0.55, height: 4)
-                .clipShape(Capsule())
-                .blur(radius: 1.2)
-                .offset(x: -width * 0.42)
-            Image("focus_car")
-                .resizable()
-                .scaledToFit()
-                .frame(width: width)
-        }
-        .frame(width: width)
-        .accessibilityHidden(true)
+        Image(systemName: "book.fill")
+            .font(.system(size: size, weight: .semibold))
+            .foregroundStyle(Paint.sectorYellow)
+            .accessibilityLabel("Studying")
     }
 }
 

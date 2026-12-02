@@ -599,9 +599,13 @@ struct FlashcardsView: View {
     var topic: NCERTTopic? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
     private var isRegular: Bool { sizeClass == .regular }
-    /// Four tiles to a row on iPad; two on a phone, so a screen shows four decks at once and the list is short
+    /// A phone on its side is short but wide (compact height)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var isLandscapePhone: Bool { !isRegular && verticalSizeClass == .compact }
+    /// Four tiles to a row on iPad and on a phone held sideways, where the width allows it; two on a phone upright,
+    /// so a screen shows four decks at once and the list is short
     private var deckColumns: [GridItem] {
-        isRegular ? Array(repeating: GridItem(.flexible(), spacing: 18), count: 4)
+        isRegular || isLandscapePhone ? Array(repeating: GridItem(.flexible(), spacing: isRegular ? 18 : 14), count: 4)
                   : [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
     }
     private var tileCorner: CGFloat { 22 }

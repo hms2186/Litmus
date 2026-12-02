@@ -69,6 +69,8 @@ struct MainTabView: View {
     @AppStorage("hasSeenTour") private var hasSeenTour = false
     @State private var showTour = false
     @State private var settingsTabBarHidden = false
+    /// The window's top safe-area inset, kept current across rotations (see the corner controls' overlay)
+    @State private var topInset: CGFloat = MainTabView.windowTopInset
     @State private var pushedHidesTabBar = false
     /// The tab bar leaves a moment before Settings is pushed, so its large title is in place when the screen arrives
     @State private var showRevise = false
@@ -175,7 +177,8 @@ struct MainTabView: View {
                         }
                     }
                 )
-                .screenChangeTransition()
+                // Arrives with a fade over the start lights, which stay under it until it is fully there
+                .screenChangeTransition(fadesIn: true)
                 .zIndex(200)
                 .ignoresSafeArea()
             }
@@ -183,7 +186,8 @@ struct MainTabView: View {
             // The start lights run between choosing the timer and the lap; the clock starts when the fifth one is on
             if showStartLights {
                 StartLightsView(topic: customTopicText) { startLap() }
-                    .transition(.opacity)
+                    // Fades in; on leaving it is simply removed once the timer screen is fully opaque above it
+                    .transition(.asymmetric(insertion: .opacity, removal: .identity))
                     .zIndex(190)
             }
 
@@ -543,10 +547,19 @@ struct MainTabView: View {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept
-                        .padding(.top, isPhone ? Self.windowTopInset + 6 : 24)
+                        .padding(.top, isPhone ? topInset + 6 : 24)
                         .padding(.trailing, isPhone ? 16 : 24)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                         .ignoresSafeArea(edges: .top)
+                        // The inset was read once when the page was drawn, so a turn to landscape and back (where the
+                        // top inset is 0) left the controls under the status bar. It is read again after each size
+                        // change, once the window has settled (the inset is 0 in landscape, which is right there).
+                        .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in
+                            Task { @MainActor in
+                                try? await Task.sleep(for: .milliseconds(400))
+                                topInset = Self.windowTopInset
+                            }
+                        }
                 }
             }
             // Settings is pushed on the tab's NavigationStack: the system back button, and the "Settings" navigation title
@@ -808,11 +821,18 @@ struct MainTabView: View {
 
     /// The fifth light is on: the cockpit opens and the timer starts ticking.
     private func startLap() {
-        withAnimation(.smooth(duration: 0.4)) {
+        // The timer screen fades in over the lights (they stay under it, so the Timer page never shows through the
+        // cross-fade); once it is fully there the lights are taken away without an animation
+        withAnimation(.easeInOut(duration: 0.45)) {
             lapClock.remaining = lapTotalSeconds
             isFocusTimerRunning = true
             isLapActive = true
-            showStartLights = false
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
+            var instant = Transaction()
+            instant.disablesAnimations = true
+            withTransaction(instant) { showStartLights = false }
         }
         // The tour's demo timer blocks no apps, sends nothing and is not remembered
         guard !showTour else { return }
