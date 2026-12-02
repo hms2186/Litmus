@@ -213,10 +213,10 @@ public struct OnboardingView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
         // The sheet carries the app's own red backdrop, not flat black
-        .presentationBackground { AppBackground() }
+        .presentationBackground { OnboardingSheetBackdrop() }
         // As a sheet it opens full height with the system grabber; the first-time setup cannot be swiped away half done
         .presentationDetents([.large])
-        .presentationDragIndicator(asSheet ? .visible : .hidden)
+        .presentationDragIndicator(.hidden)
         .interactiveDismissDisabled(asSheet && !showsBackChevron)
         // Long enough for any first and last name, short enough to fit the greeting and the radio card
         .onChange(of: name) { _, new in if new.count > 30 { name = String(new.prefix(30)) } }

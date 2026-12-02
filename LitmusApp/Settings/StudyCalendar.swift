@@ -170,18 +170,20 @@ struct StudyCalendarSheet: View {
     private var header: some View {
         HStack(spacing: 12) {
             (Text(monthStart.formatted(.dateTime.month(.wide))).fontWeight(.bold) + Text(" " + monthStart.formatted(.dateTime.year())).fontWeight(.regular))
-                .scaledFont(size: 34)
+                .scaledFont(size: sizeClass == .compact ? 28 : 34)
                 .foregroundStyle(.white)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Spacer(minLength: 8)
+                .minimumScaleFactor(0.6)
+            Spacer(minLength: 4)
             // Back, Today and forward as three independent glass buttons
-            HStack(spacing: 10) {
+            HStack(spacing: sizeClass == .compact ? 6 : 10) {
                 Button { step(-1) } label: { Image(systemName: "chevron.left").frame(width: 24, height: 24) }
                     .buttonBorderShape(.circle)
                     .disabled(!canGoBack)
                     .accessibilityLabel("Previous Month")
-                Button("Today") { withAnimation(.smooth) { monthOffset = 0; selected = Date() } }
+                Button { withAnimation(.smooth) { monthOffset = 0; selected = Date() } } label: {
+                    Text("Today").lineLimit(1).fixedSize()
+                }
                     .buttonBorderShape(.capsule)
                 Button { step(1) } label: { Image(systemName: "chevron.right").frame(width: 24, height: 24) }
                     .buttonBorderShape(.circle)
@@ -189,7 +191,8 @@ struct StudyCalendarSheet: View {
                     .accessibilityLabel("Next Month")
             }
             .litmusGlassButton()
-            .controlSize(.large)
+            .controlSize(sizeClass == .compact ? .regular : .large)
+            .fixedSize()
         }
     }
 
