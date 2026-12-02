@@ -388,7 +388,12 @@ struct CoachTourView: View {
 
     /// Dims and blocks everything but the holes, and outlines them in the guide bar's yellow so the eye goes there.
     private func focusLayer(_ lit: [(target: CoachTarget, rect: CGRect)]) -> some View {
-        let holes = lit.map(\.rect)
+        // Even-odd filling would turn a target that sits inside another (the keyboard button inside the iPhone's mic dock)
+        // back into dimmed, blocked screen, so a target inside another is left to the bigger one's hole
+        let all = lit.map(\.rect)
+        let holes = all.enumerated().filter { i, r in
+            !all.enumerated().contains { j, other in j != i && other.insetBy(dx: -0.5, dy: -0.5).contains(r) && (other != r || j < i) }
+        }.map(\.element)
         // Something to read is left bright without an outline: the outline means "use this"
         let ringed = lit.filter { $0.target != .explainPrompt }.map(\.rect)
         return ZStack {
