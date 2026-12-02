@@ -819,3 +819,22 @@ rules do not require).
   "This gives minority communities a fair share in power", which names the purpose but not the arrangement. This is the same
   half-match weakness as the two-part points; no safe fix was found (see the two entries above).
 - Nothing changed in the app from this reading.
+
+### 2 Dec 2026, single-detail key points: the route that works (tested on 3 points in a copy, not applied)
+
+- **Test:** in a copy of the compiled content (the real files are untouched), three two-part key points whose half-match quotes had
+  produced wrong passes were each split into two required checks, one per part: society / State (soc9a_ch5_t1_c1), alternative goods /
+  number of sellers (soc9a_ch9_t2_c2), inland trade / seaborne trade (soc9b_ch3_t5_c2). The second check sits in its own screening batch.
+  Run on the full-answer row (T) and the missing-half row (O) of each concept, 6 answers.
+- **Final build (no fix 4), split content:** the 3 full answers still pass (mastered or likelyMastered), the 3 missing-half answers still
+  fail, and now say so precisely: they end as "partial" with the missing half marked, instead of needsClarification.
+- **Fix 4 build (the one that wrongly passed all 3 missing-half answers), split content:** the 3 full answers still pass and the
+  3 wrong passes are gone (all three now fail as "partial"). So fix 4's wrong passes came entirely from half-matching two-part points,
+  and with single-detail checks they do not happen.
+- **What this does and does not show:** the mechanism works on the 3 cases it was built from, so it is proof of the route, not proof of
+  a result; the wins of fix 4 (8 labelled and about 10 held-out correct passes) are only safe to bring back after every two-part key
+  point is split and the full labelled and held-out sets are rerun with the rule "wrong passes not above 13 of 711, no new wrong pass
+  on the held-out set". Splitting is a content change (the compiler, Tools/compile_curriculum.py, would need to write one check per
+  detail), so it needs the owner's approval. Not applied tonight.
+- Harness note: the eval harness skips rows already in the output file, so a rerun must delete the old output first (this cost
+  two invalid runs in this test, caught before any number was used).
