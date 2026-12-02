@@ -40,21 +40,27 @@ struct LitmusFocusLiveActivity: Widget {
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
+                // Expanded (HIG: wrap content tightly around the camera, only what is needed at a glance): the tyre on
+                // the left, the time left on the right with a width of its own so the system never cuts it to "4...",
+                // and the topic with the sector bars below, where there is room for it to wrap
                 DynamicIslandExpandedRegion(.leading) {
                     TyreBadge(compound: context.attributes.tyreCompound)
                 }
-                DynamicIslandExpandedRegion(.trailing) {
+                DynamicIslandExpandedRegion(.trailing, priority: 1) {
                     CountdownText(state: context.state, size: 30)
-                }
-                DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.topicTitle)
-                        .font(.system(.subheadline, weight: .semibold))
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, alignment: .center)
+                        .frame(width: 104, alignment: .trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    SectorBars(state: context.state, height: 6)
-                        .padding(.top, 4)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(context.state.topicTitle)
+                            .font(.system(.subheadline, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        SectorBars(state: context.state, height: 6)
+                    }
+                    .padding(.top, 2)
                 }
             } compactLeading: {
                 TyreBadge(compound: context.attributes.tyreCompound, compact: true)
@@ -85,7 +91,45 @@ private struct LockScreenTimer: View {
         return "LITMUS · " + (subject.isEmpty ? "FOCUS" : subject.uppercased())
     }
 
+    /// The topic gets only the column beside the engineer (about 19 characters a line), so a long one would be cut to
+    /// "How W...". Past this length the card uses the slim arrangement below, where the topic has the full width.
+    private var isLongTopic: Bool { state.topicTitle.count > 34 }
+
     var body: some View {
+        Group {
+            if isLongTopic { slimBody } else { standardBody }
+        }
+        .padding(.leading, 22)
+        .padding(.trailing, 18)
+        .padding(.top, 13)
+        .padding(.bottom, 8)
+        // A red edge on the left, like the pit-wall display
+        .overlay(alignment: .leading) {
+            Capsule().fill(Paint.sectorRed).frame(width: 3.5).padding(.vertical, 12)
+        }
+    }
+
+    /// Long topic: the topic across the full width (two lines), then the time with a small engineer, then the bars.
+    /// Stays inside the Lock Screen's 160 pt height limit, which the larger arrangement would pass.
+    private var slimBody: some View {
+        VStack(spacing: 9) {
+            Text(state.topicTitle)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.white)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .center, spacing: 0) {
+                TimerPill(state: state)
+                Spacer(minLength: 8)
+                FocusEngineer(height: 46, showsNote: false)
+            }
+            SectorBars(state: state, height: 6, showsCar: true)
+        }
+    }
+
+    private var standardBody: some View {
         VStack(spacing: 11) {
             HStack(alignment: .center, spacing: 0) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -97,14 +141,16 @@ private struct LockScreenTimer: View {
                             .foregroundStyle(.white.opacity(0.7))
                             .lineLimit(1)
                     }
+                    // A long topic wraps to a second line (smaller, so the card stays within the Lock Screen's height)
                     Text(state.topicTitle)
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     TimerPill(state: state)
-                        .padding(.top, 4)
+                        .padding(.top, 2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -113,14 +159,6 @@ private struct LockScreenTimer: View {
             }
 
             SectorBars(state: state, height: 6, showsCar: true)
-        }
-        .padding(.leading, 22)
-        .padding(.trailing, 18)
-        .padding(.top, 13)
-        .padding(.bottom, 8)
-        // A red edge on the left, like the pit-wall display
-        .overlay(alignment: .leading) {
-            Capsule().fill(Paint.sectorRed).frame(width: 3.5).padding(.vertical, 12)
         }
     }
 }
@@ -135,8 +173,8 @@ private struct TimerPill: View {
                 .font(.system(size: 22, weight: .regular))
                 .foregroundStyle(Paint.sectorYellow)
             // The system draws the running timer, so it is given a width of its own (mm:ss in 36 pt italic) to keep the pill snug
-            CountdownText(state: state, size: 32, italic: true)
-                .frame(width: 92, alignment: .leading)
+            CountdownText(state: state, size: 28, italic: true)
+                .frame(width: 96, alignment: .leading)
         }
         .padding(.leading, 14)
         .padding(.trailing, 18)
@@ -153,12 +191,16 @@ private struct TimerPill: View {
 
 /// The engineer resting on the sector bars, with his note.
 private struct FocusEngineer: View {
+    var height: CGFloat = 96
+    var showsNote = true
+
     var body: some View {
         Image("focus_boy")
             .resizable()
             .scaledToFit()
-            .frame(height: 96)
+            .frame(height: height)
             .overlay(alignment: .topTrailing) {
+              if showsNote {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Keep\nGoing!")
                         .font(.custom("BradleyHandITCTT-Bold", size: 15))
@@ -172,8 +214,9 @@ private struct FocusEngineer: View {
                 }
                 .fixedSize()
                 .offset(x: 24, y: 12)
+              }
             }
-            .padding(.trailing, 18)
+            .padding(.trailing, showsNote ? 18 : 0)
             .accessibilityHidden(true)
     }
 }
@@ -357,14 +400,14 @@ private struct TyreBadge: View {
     var body: some View {
         let size: CGFloat = compact ? 20 : 34
         ZStack {
-            Circle().fill(.black.opacity(0.35))
+            // A plain dark disc, not glass: glass has nothing behind it on the black island, so the badge vanished there
+            Circle().fill(Color(white: 0.14))
             Circle().stroke(Paint.tyre(compound), lineWidth: compact ? 3 : 4.5)
             Text(String(compound.prefix(1)).uppercased())
                 .font(.system(size: size * 0.42, weight: .heavy))
                 .foregroundStyle(.white)
         }
         .frame(width: size, height: size)
-        .litmusGlass(in: Circle())
         .accessibilityLabel("\(compound) tyres")
     }
 }

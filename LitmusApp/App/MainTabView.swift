@@ -498,7 +498,11 @@ struct MainTabView: View {
                                     onChooseTopic: { withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .home } },
                                     onChangeTopic: { showTopicChange = true }
                                 )
-                                .containerRelativeFrame(.vertical, alignment: .center) { length, _ in max(0, length - 120) }
+                                // At least the visible height, never exactly it: with the custom wheel open the page is taller
+                                // than the screen, so it grows and scrolls (Begin can be brought above the tab bar) instead of
+                                // being squeezed into a fixed frame that pushed its top under the status bar and its buttons
+                                // behind the tab bar
+                                .modifier(MinimumVisibleHeight(reserved: 120))
                             }
                         }
                         .padding(.horizontal, horizontalSizeClass == .regular ? 24 : 16)
@@ -864,5 +868,19 @@ struct MainTabView: View {
         LiveActivityManager.shared.endLapActivity()
         AppBlocker.shared.stopBlocking()
         NotificationManager.shared.cancelTimerFinished()
+    }
+}
+
+
+/// Makes a page inside a vertical scroll view at least as tall as the visible area (less `reserved`), and taller when its
+/// content needs it. `containerRelativeFrame` alone fixes the height, which clips content that does not fit.
+private struct MinimumVisibleHeight: ViewModifier {
+    let reserved: CGFloat
+    func body(content: Content) -> some View {
+        ZStack(alignment: .top) {
+            Color.clear
+                .containerRelativeFrame(.vertical, alignment: .top) { length, _ in max(0, length - reserved) }
+            content
+        }
     }
 }
