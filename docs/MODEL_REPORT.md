@@ -848,7 +848,7 @@ rules do not require).
 
 - **What was asked:** test the app as it stands on all topics, with answers a student would give, and see how the grader works overall.
 - **Set (`Tools/model_experiments/allset_322_set.json`):** one answer for each of 322 topics that were in neither the labelled nor the held-out set
-  (of 559 untested; every second topic from the Geography 10 chapter 1 onward, all of Civics, Economics and the first 85 in the file). Covers every subject and
+  (of 559 untested: the first 85 in file order, which is Civics, Economics and the start of Geography 10, plus every second topic after that). Covers every subject and
   chapter of the app: Science 9 (89), Science 10 (69), Geography 10 (76), History 10 (34), Economics 10 (16), Civics 10 (10), Social
   Science 9 (28). **Honest limit:** these were written by me in my own words, as a student explaining the card, not copied from students
   on the web (a web search per topic was not possible). For long cards (History and Science chapters mostly) I saw only the first
