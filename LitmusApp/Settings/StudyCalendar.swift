@@ -87,6 +87,7 @@ struct StudyCalendarSheet: View {
     @ObservedObject private var progress = StudyProgressManager.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var monthOffset = 0
     @State private var selected: Date?
 
@@ -135,19 +136,33 @@ struct StudyCalendarSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
-                header.padding(.horizontal, 20)
-                FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays).padding(.horizontal, 20)
-                // The month grid fills the sheet's width, as in Apple's Calendar
-                VStack(spacing: 0) {
-                    weekdayRow
-                    grid
-                        // Inset with rounded, outlined corners so all four corners of the grid show inside the sheet
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay { RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 0.5) }
+            Group {
+                if verticalSizeClass == .compact {
+                    // Landscape is short: the month grid takes the right side at the full height, and the month, the
+                    // freezes and the chosen day's topics are in a column beside it, which scrolls if it must
+                    HStack(alignment: .top, spacing: 16) {
+                        ScrollView(showsIndicators: false) {
+                            VStack(alignment: .leading, spacing: 12) {
+                                // The month on its own line, so its name is never cut short beside the buttons
+                                monthTitle
+                                monthControls
+                                FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays)
+                                dayDetail.fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .frame(width: 300)
+                        monthGrid.frame(maxHeight: .infinity)
+                    }
+                    .padding(.horizontal, 20)
+                } else {
+                    VStack(spacing: 12) {
+                        header.padding(.horizontal, 20)
+                        FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays).padding(.horizontal, 20)
+                        // The month grid fills the sheet's width, as in Apple's Calendar
+                        monthGrid.padding(.horizontal, 12)
+                        dayDetail.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20)
+                    }
                 }
-                .padding(.horizontal, 12)
-                dayDetail.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20)
             }
             .padding(.bottom, 16)
             .navigationTitle("Calendar")
@@ -164,36 +179,54 @@ struct StudyCalendarSheet: View {
         .presentationBackground(.regularMaterial)
     }
 
+    /// Weekday names over the month grid, in an inset block with rounded, outlined corners so all four corners show
+    private var monthGrid: some View {
+        VStack(spacing: 0) {
+            weekdayRow
+            grid
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 0.5) }
+        }
+    }
+
     // MARK: Header
 
     /// The month and year on the left; on the right one control, as in Apple's Calendar: back, Today, forward in a single glass pill
     private var header: some View {
         HStack(spacing: 12) {
-            (Text(monthStart.formatted(.dateTime.month(.wide))).fontWeight(.bold) + Text(" " + monthStart.formatted(.dateTime.year())).fontWeight(.regular))
-                .scaledFont(size: sizeClass == .compact ? 28 : 34)
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+            monthTitle
             Spacer(minLength: 4)
-            // Back, Today and forward as three independent glass buttons
-            HStack(spacing: sizeClass == .compact ? 6 : 10) {
-                Button { step(-1) } label: { Image(systemName: "chevron.left").frame(width: 24, height: 24) }
-                    .buttonBorderShape(.circle)
-                    .disabled(!canGoBack)
-                    .accessibilityLabel("Previous Month")
-                Button { withAnimation(.smooth) { monthOffset = 0; selected = Date() } } label: {
-                    Text("Today").lineLimit(1).fixedSize()
-                }
-                    .buttonBorderShape(.capsule)
-                Button { step(1) } label: { Image(systemName: "chevron.right").frame(width: 24, height: 24) }
-                    .buttonBorderShape(.circle)
-                    .disabled(!canGoForward)
-                    .accessibilityLabel("Next Month")
-            }
-            .litmusGlassButton()
-            .controlSize(sizeClass == .compact ? .regular : .large)
-            .fixedSize()
+            monthControls
         }
+    }
+
+    private var monthTitle: some View {
+        (Text(monthStart.formatted(.dateTime.month(.wide))).fontWeight(.bold) + Text(" " + monthStart.formatted(.dateTime.year())).fontWeight(.regular))
+            .scaledFont(size: sizeClass == .compact ? 28 : 34)
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+    }
+
+    /// Back, Today and forward as three independent glass buttons
+    private var monthControls: some View {
+        HStack(spacing: sizeClass == .compact ? 6 : 10) {
+            Button { step(-1) } label: { Image(systemName: "chevron.left").frame(width: 24, height: 24) }
+                .buttonBorderShape(.circle)
+                .disabled(!canGoBack)
+                .accessibilityLabel("Previous Month")
+            Button { withAnimation(.smooth) { monthOffset = 0; selected = Date() } } label: {
+                Text("Today").lineLimit(1).fixedSize()
+            }
+                .buttonBorderShape(.capsule)
+            Button { step(1) } label: { Image(systemName: "chevron.right").frame(width: 24, height: 24) }
+                .buttonBorderShape(.circle)
+                .disabled(!canGoForward)
+                .accessibilityLabel("Next Month")
+        }
+        .litmusGlassButton()
+        .controlSize(sizeClass == .compact ? .regular : .large)
+        .fixedSize()
     }
 
     /// Weekday names in the day numbers' own right-aligned column, as in Apple's Calendar
@@ -233,7 +266,7 @@ struct StudyCalendarSheet: View {
                 }
             }
         }
-        .frame(minHeight: 300, maxHeight: .infinity)
+        .frame(minHeight: verticalSizeClass == .compact ? 150 : 300, maxHeight: .infinity)
         .animation(.smooth(duration: 0.2), value: monthOffset)
     }
 

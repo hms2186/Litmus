@@ -212,6 +212,9 @@ struct CoachTourView: View {
     @State private var index = 0
     /// The learner has the whole screen, and the card is a small bar
     @State private var trying = false
+    /// True for a moment after Start Over, while the screen is put back and the highlighted parts settle
+    @State private var settling = false
+    @State private var settleTask: Task<Void, Never>?
     /// What the guide bar says now, once the learner has done something in the step being tried
     @State private var guide: CoachGuide?
     /// Where the small bar has been dragged to
@@ -254,7 +257,9 @@ struct CoachTourView: View {
             let rect = spotlightRect(frames: local)
             ZStack {
                 if trying {
-                    focusLayer(focusRects(frames: local, in: size))
+                    // Right after Start Over the screen is put back and the highlighted parts move, so the highlight waits
+                    // for them to settle and then fades in on the final spot instead of jumping about
+                    focusLayer(settling ? [] : focusRects(frames: local, in: size))
                     tryingBar(size: size, top: top)
                 } else {
                     dim(rect: rect)
@@ -305,17 +310,26 @@ struct CoachTourView: View {
     /// (not the step's card: the learner has read it and asked only to do the action once more)
     private func restartStep() {
         autoNextTask?.cancel()
+        settling = true
         onStep(step.tab)
         withAnimation(stateMotion) {
             trying = true
             guide = nil
             barOffset = .zero
         }
+        settleTask?.cancel()
+        settleTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(650))
+            guard !Task.isCancelled else { return }
+            withAnimation(stateMotion) { settling = false }
+        }
     }
 
     private func go(to next: Int) {
         guard CoachScript.steps.indices.contains(next) else { return }
         autoNextTask?.cancel()
+        settleTask?.cancel()
+        settling = false
         withAnimation(stateMotion) {
             trying = false
             guide = nil

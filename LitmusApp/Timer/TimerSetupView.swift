@@ -359,7 +359,8 @@ public struct TimerSetupView: View {
 
                     Spacer()
                 }
-                .padding(.top, isCompact ? 14 : 8)
+                // On a phone the buttons sit close under the last tile (the stack's own 32 pt gap is pulled in to 16)
+                .padding(.top, isCompact ? -16 : 8)
             }
             .haptic(.selection, trigger: selectedTyre)
             .modifier(TimerCardChrome(enabled: !isCompact))

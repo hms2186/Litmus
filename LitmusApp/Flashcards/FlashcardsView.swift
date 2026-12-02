@@ -335,9 +335,10 @@ private struct DeckCardFace: View, Equatable {
                     // Clear of the two round buttons in the corner: beside them on iPad, under them on a phone
                     .padding(.leading, sizeClass == .compact ? 8 : (showsEnlarge ? 44 : 62))
                     .padding(.trailing, sizeClass == .compact ? 8 : (showsEnlarge ? 132 : 62))
-                    .padding(.top, sizeClass == .compact && selected ? 56 : 0)
+                    .padding(.top, sizeClass == .compact ? 56 : 0)
                     .frame(maxWidth: .infinity)
-                if selected {
+                // Laid out on every card (so a card moving to the front does not shift), but only the front one shows them
+                Group {
                     HStack(spacing: 10) {
                         if showsEnlarge {
                             Button(action: onEnlarge) {
@@ -362,47 +363,20 @@ private struct DeckCardFace: View, Equatable {
                         .accessibilityLabel(reading ? "Stop reading this card" : "Read this card aloud")
                     }
                     .offset(x: 6, y: -8)
+                    .opacity(selected ? 1 : 0)
+                    .allowsHitTesting(selected)
+                    .accessibilityHidden(!selected)
                 }
             }
             .padding(.top, 26)
             .padding(.horizontal, 18)
             Rectangle().fill(Color.white.opacity(0.35)).frame(height: 1).padding(.horizontal, 30)
-            if selected {
-                // The whole text is always reachable: long text scrolls inside the card, and the diagram scrolls with it
-                NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
-                             imageName: card.imageName, imageMaxHeight: max(128, size.height * 0.27),
-                             imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption, onZoom: card.imageName == nil ? nil : onZoom)
-            } else {
-                // The same text in the same place, fixed: the cards beside the front one are not scrolled
-                // laid out exactly like the front card's scrolling content (picture first, then the text), so the two match
-                // while the deck moves and the blur-to-sharp change is only the blur
-                VStack(alignment: .leading, spacing: 0) {
-                    if let name = card.imageName {
-                        HStack(spacing: 0) {
-                            Spacer(minLength: 0)
-                            Image(name)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxHeight: max(128, size.height * 0.27))
-                                .padding(6)
-                                .background(ConceptDiagrams.backdrop(for: name), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            Spacer(minLength: 0)
-                        }
-                        .padding(.top, 14)
-                        .padding(.bottom, 18)
-                    }
-                    Text(card.body)
-                        .scaledFont(size: sizeClass == .compact ? 20 : 25, weight: .regular)
-                        .foregroundStyle(.white.opacity(0.97))
-                        .lineSpacing(sizeClass == .compact ? 5.6 : 7)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                    .padding(.horizontal, sizeClass == .compact ? 22 : 30)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .clipped()
-                    .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.92), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
-            }
+            // The same text view on every card, so a card coming to the front keeps its wrapping, its gold words and its place;
+            // only the front one scrolls
+            NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
+                         imageName: card.imageName, imageMaxHeight: max(128, size.height * 0.27),
+                         imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption,
+                         onZoom: card.imageName == nil || !selected ? nil : onZoom, scrolls: selected)
             ZStack {
                 Text("\(position + 1)/\(count)")
                     .scaledFont(size: 18)
@@ -822,7 +796,9 @@ struct DeckView: View {
         // A phone's card takes nearly the whole width (a sliver of the next card shows at each edge); text is smaller there
         let width = sizeClass == .compact ? screen.width - 44 : min(screen.width * (landscape ? 0.66 : 0.8), 900)
         // What is left once the carousel's own margin (40) and the slider's room (56) are taken, with a little air
-        let height = min(max(screen.height - 128, 440), 880)
+        var height = min(max(screen.height - 128, 440), 880)
+        // A phone's card keeps the proportions of a card (about 5 by 7), not the whole screen's height, so it reads as a flashcard
+        if sizeClass == .compact && screen.height > screen.width { height = min(height, (width * 1.4).rounded()) }
         return CGSize(width: width, height: height)
     }
 
@@ -874,6 +850,8 @@ struct NarratedText: View {
     /// Printed under the diagram: its figure number and caption
     var figureCaption: String?
     var onZoom: (() -> Void)?
+    /// False on the cards beside the front one: same layout, but nothing to scroll or tap
+    var scrolls = true
     @Environment(\.appReduceMotion) private var reduceMotion
 
     private struct Sentence: Identifiable {
@@ -887,7 +865,9 @@ struct NarratedText: View {
     private let sentences: [Sentence]
 
     init(text: String, keywords: [String], spokenRange: NSRange?, fontSize: CGFloat = 25,
-         imageName: String? = nil, imageMaxHeight: CGFloat = 160, imageLabel: String = "", figureCaption: String? = nil, onZoom: (() -> Void)? = nil) {
+         imageName: String? = nil, imageMaxHeight: CGFloat = 160, imageLabel: String = "", figureCaption: String? = nil, onZoom: (() -> Void)? = nil,
+         scrolls: Bool = true) {
+        self.scrolls = scrolls
         self.fontSize = fontSize
         self.figureCaption = figureCaption
         self.imageName = imageName
@@ -954,6 +934,8 @@ struct NarratedText: View {
                 .padding(.bottom, 8)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .scrollDisabled(!scrolls)
+            .allowsHitTesting(scrolls)
             .onChange(of: index(of: spokenRange)) { _, sentence in
                 guard let sentence else { return }
                 withAnimation(reduceMotion ? nil : .smooth(duration: 0.6)) { proxy.scrollTo(sentence, anchor: .center) }
