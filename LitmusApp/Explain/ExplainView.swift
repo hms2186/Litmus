@@ -687,27 +687,31 @@ struct ExplainView: View {
             engineerFigure
 
             VStack(spacing: 0) {
-                if isCompact {
-                    // A phone is too narrow for the modes beside the radio card: the card spans the top, the modes sit under it
+                if isCompact && !isListeningStage {
+                    // The same arrangement as on iPad, sized for a phone: the three ways to explain in a glass pill on the left,
+                    // the radio card beside it. Both sit above the engineer's head.
+                    HStack(alignment: .top, spacing: 12) {
+                        modeSelectionButtons
+                            .coachTarget(.explainModes, active: isTabActive)
+                        radioCard(message: currentRadioMessage ?? "", compact: true)
+                            .frame(maxWidth: .infinity)
+                            .coachTarget(.explainPrompt, active: isTabActive)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, Self.canvasTopInset - 38)
+                } else if isCompact {
+                    // Listening on a phone: the radio card spans the top, with the topic and the timer under it
                     VStack(alignment: .leading, spacing: 14) {
                         radioCard(message: currentRadioMessage ?? "", compact: true)
                             .frame(maxWidth: .infinity)
                             .coachTarget(.explainPrompt, active: isTabActive)
-                        ZStack(alignment: .topLeading) {
-                            compactModeRow
-                                .coachTarget(.explainModes, active: isTabActive)
-                                .opacity(isListeningStage ? 0 : 1)
-                                .allowsHitTesting(!isListeningStage)
-                            VStack(alignment: .leading, spacing: 12) {
-                                topicHeading()
-                                explainTimerTile
-                            }
-                            .opacity(isListeningStage ? 1 : 0)
-                            .allowsHitTesting(false)
+                        VStack(alignment: .leading, spacing: 12) {
+                            topicHeading()
+                            explainTimerTile
                         }
+                        .allowsHitTesting(false)
                     }
                     .padding(.horizontal, 16)
-                    // Just under the corner controls, so the engineer keeps the middle of the screen
                     .padding(.top, Self.canvasTopInset - 38)
                 } else {
                     HStack(alignment: .top, spacing: 20) {
@@ -969,59 +973,16 @@ struct ExplainView: View {
     // MARK: - Mode menu (Figma "Explain": Speak, Sketch, Type in a vertical glass pill)
     private var modeSelectionButtons: some View {
         // Leading, so the three circles stay in one column when larger text makes the words different widths
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: isCompact ? 8 : 10) {
             modeButton(.speak, icon: "mic.fill", label: "Speak", mode: .voice)
             modeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil)
             modeButton(.type, icon: "keyboard", label: "Type", mode: .keyboard)
         }
-        .padding(10)
+        .padding(isCompact ? 8 : 10)
         // The pill is a layer behind the three glass buttons, not a glass that wraps them, so each button's pointer
         // hover is drawn on the button itself
         .litmusGlassBackdrop(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
-    }
-
-    /// The three ways to explain as one row of round buttons with their names under them (iPhone).
-    private var compactModeRow: some View {
-        HStack(spacing: 0) {
-            compactModeButton(.speak, icon: "mic.fill", label: "Speak", mode: .voice)
-            compactModeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil)
-            compactModeButton(.type, icon: "keyboard", label: "Type", mode: .keyboard)
-        }
-        .padding(.vertical, 6)
-        .litmusGlass(in: Capsule())
-        .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 0.75))
-    }
-
-    /// One mode for the phone row: does exactly what the iPad mode button does.
-    private func compactModeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {
-        let chosen = target == (activeInputMode ?? .speak)
-        return Button {
-            if target == .speak {
-                beginListening()
-            } else {
-                withAnimation(AppMotionSystem.snappy) {
-                    activeInputMode = target
-                    inputMode = mode
-                    isActivelyExplaining = true
-                }
-            }
-        } label: {
-            VStack(spacing: 3) {
-                Image(systemName: icon)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 38, height: 38)
-                    .background(chosen ? AppTheme.accent : Color.white.opacity(0.12), in: Circle())
-                Text(label)
-                    .scaledFont(size: 12, weight: chosen ? .semibold : .regular)
-                    .foregroundStyle(.white.opacity(chosen ? 1 : 0.85))
-            }
-            .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(label) mode")
-        .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 
     private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {
@@ -1038,23 +999,23 @@ struct ExplainView: View {
             }
         }
         // A round glass button with its name beside it; the chosen one is the prominent button, the other two plain glass
-        return HStack(spacing: 12) {
+        return HStack(spacing: isCompact ? 8 : 12) {
             Button(action: choose) {
                 Image(systemName: icon)
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: isCompact ? 19 : 22, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 52, height: 52)
+                    .frame(width: isCompact ? 44 : 52, height: isCompact ? 44 : 52)
             }
             .litmusGlassStyle(prominent: chosen)
             .buttonBorderShape(.circle)
             .accessibilityLabel("\(label) mode")
 
             Text(label)
-                .scaledFont(size: 17, weight: chosen ? .semibold : .regular)
+                .scaledFont(size: isCompact ? 15 : 17, weight: chosen ? .semibold : .regular)
                 .foregroundStyle(.white.opacity(chosen ? 1 : 0.85))
                 // Wide enough for the word at any text size
                 .fixedSize()
-                .frame(minWidth: 60, alignment: .leading)
+                .frame(minWidth: isCompact ? 44 : 60, alignment: .leading)
                 .contentShape(Rectangle())
                 .onTapGesture(perform: choose)
                 .accessibilityHidden(true)
@@ -1418,10 +1379,10 @@ struct ExplainView: View {
             // The whole line is laid out from the start and the words appear in place as they are spoken, so the card never resizes
             let parts = voice.displayParts(for: message)
             let line = (Text(parts.shown).foregroundStyle(Color.white) + Text(parts.hidden).foregroundStyle(Color.clear))
-                .scaledFont(size: 19, weight: .medium)
+                .scaledFont(size: isCompact ? 17 : 19, weight: .medium)
             // The card is as tall as its line, up to about six lines. A longer one scrolls inside it, with the scroll bar
             // shown so that it is clear there is more to read; so does any line when there is less room than that
-            RadioLine(maxHeight: (compact && isCompact ? 76 : 144) * max(1, textScale)) { line }
+            RadioLine(maxHeight: (compact && isCompact ? 112 : 144) * max(1, textScale)) { line }
         }
         .padding(16)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))

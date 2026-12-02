@@ -454,45 +454,58 @@ struct HomeView: View {
             : "\(Int(day.minutes.rounded())) of \(day.goal) minutes studied"
         let shape = RoundedRectangle(cornerRadius: d(18), style: .continuous)
         let number = date.formatted(.dateTime.day())
-        return Group {
-            if done {
-                StreakFlame(letter: number, size: marker, caption: isPhoneWidth ? nil : name)
-            } else {
-                ZStack {
-                    // No label of its own: this style draws one in the middle even when hidden. The tile speaks for the ring
-                    Gauge(value: fraction) { EmptyView() }
-                        .gaugeStyle(.accessoryCircularCapacity)
-                        .tint(frozen ? .cyan : fraction > 0 ? yellow : .white)
-                        // The system draws this gauge at one size; it is scaled to fit the tile
-                        .scaleEffect(marker / 58)
-                    VStack(spacing: 0) {
-                        if !isPhoneWidth {
-                            Text(name)
-                                .scaledFont(size: marker * 0.17, weight: isToday ? .bold : .medium, maxScale: 1.15)
-                                .foregroundStyle(isToday ? yellow : .white.opacity(0.75))
+        // On a phone the weekday sits under the ring (the ring is too small to hold both); today is picked out in yellow,
+        // ring and text, rather than by a box.
+        let phoneName = String(name.prefix(3))
+        let todayColor: Color = isToday ? yellow : .white
+        return VStack(spacing: isPhoneWidth ? 4 : 0) {
+            Group {
+                if done {
+                    StreakFlame(letter: number, size: marker, caption: isPhoneWidth ? nil : name)
+                } else {
+                    ZStack {
+                        // No label of its own: this style draws one in the middle even when hidden. The tile speaks for the ring
+                        Gauge(value: fraction) { EmptyView() }
+                            .gaugeStyle(.accessoryCircularCapacity)
+                            .tint(frozen ? .cyan : isPhoneWidth ? (isToday ? yellow : .white) : fraction > 0 ? yellow : .white)
+                            // The system draws this gauge at one size; it is scaled to fit the tile
+                            .scaleEffect(marker / 58)
+                        VStack(spacing: 0) {
+                            if !isPhoneWidth {
+                                Text(name)
+                                    .scaledFont(size: marker * 0.17, weight: isToday ? .bold : .medium, maxScale: 1.15)
+                                    .foregroundStyle(isToday ? yellow : .white.opacity(0.75))
+                            }
+                            if frozen {
+                                Image(systemName: "snowflake")
+                                    .font(.system(size: marker * 0.26, weight: .bold))
+                                    .foregroundStyle(.cyan)
+                            } else {
+                                Text(number)
+                                    .scaledFont(size: marker * 0.26, weight: isToday && isPhoneWidth ? .bold : .semibold, maxScale: 1.15)
+                                    .foregroundStyle(isPhoneWidth ? todayColor : .white)
+                            }
                         }
-                        if frozen {
-                            Image(systemName: "snowflake")
-                                .font(.system(size: marker * 0.26, weight: .bold))
-                                .foregroundStyle(.cyan)
-                        } else {
-                            Text(number)
-                                .scaledFont(size: marker * 0.26, weight: .semibold, maxScale: 1.15)
-                                .foregroundStyle(.white)
-                        }
+                        .lineLimit(1)
+                        .frame(width: marker * 0.68)
+                        .minimumScaleFactor(0.7)
                     }
-                    .lineLimit(1)
-                    .frame(width: marker * 0.68)
-                    .minimumScaleFactor(0.7)
                 }
             }
+            .frame(width: marker, height: marker)
+            if isPhoneWidth {
+                Text(phoneName)
+                    .scaledFont(size: 11, weight: isToday ? .bold : .medium, maxScale: 1.2)
+                    .foregroundStyle(isToday ? yellow : .white.opacity(0.7))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
         }
-        .frame(width: marker, height: marker)
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)
         .padding(.vertical, d(8))
-        .background(shape.fill(Color.white.opacity(isToday ? 0.12 : isPhoneWidth ? 0 : 0.04)))
-        .overlay { if isToday { shape.strokeBorder(yellow, lineWidth: 1.5) } }
+        .background(shape.fill(Color.white.opacity(isPhoneWidth ? 0 : isToday ? 0.12 : 0.04)))
+        .overlay { if isToday && !isPhoneWidth { shape.strokeBorder(yellow, lineWidth: 1.5) } }
         .contentShape(shape)
         .animation(AppMotionSystem.smooth, value: done)
         .accessibilityElement(children: .ignore)

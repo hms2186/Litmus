@@ -152,8 +152,10 @@ private struct LaunchScene: View {
                     .zIndex(1)
             }
         }
-        // Full screen: no system clock or date over the app
-        .persistentSystemOverlays(.hidden)
+        // iPad keeps its full-screen canvas. On iPhone the status bar (time, signal, battery) stays visible: HIG says not to
+        // hide it permanently, and the corner controls sit just below it.
+        .statusBarHidden(UIDevice.current.userInterfaceIdiom != .phone)
+        .persistentSystemOverlays(UIDevice.current.userInterfaceIdiom == .phone ? .automatic : .hidden)
         .scaledToDevice()
         }
     }

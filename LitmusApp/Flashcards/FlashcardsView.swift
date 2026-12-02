@@ -142,6 +142,7 @@ struct DeckCarousel: View {
     @State private var showsRate = false
     @AppStorage(CardNarrator.rateKey) private var speechRate = Double(AVSpeechUtteranceDefaultSpeechRate)
     @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         DeckStrip(count: cards.count, index: index, size: size, reduceMotion: reduceMotion, onMove: move(to:)) { position, offset in
@@ -185,9 +186,10 @@ struct DeckCarousel: View {
         .scaledFont(size: 19)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .frame(width: 440)
+        .frame(maxWidth: 440)
         .litmusGlass(in: Capsule())
-        .padding(.trailing, 28)
+        .padding(.horizontal, sizeClass == .compact ? 16 : 0)
+        .padding(.trailing, sizeClass == .compact ? 0 : 28)
         .padding(.bottom, -56)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Reading speed")
@@ -325,7 +327,7 @@ private struct DeckCardFace: View, Equatable {
         VStack(spacing: 14) {
             ZStack(alignment: .topTrailing) {
                 Text(card.title)
-                    .scaledFont(size: 32, weight: .medium)
+                    .scaledFont(size: sizeClass == .compact ? 26 : 32, weight: .medium)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
@@ -367,7 +369,7 @@ private struct DeckCardFace: View, Equatable {
             Rectangle().fill(Color.white.opacity(0.35)).frame(height: 1).padding(.horizontal, 30)
             if selected {
                 // The whole text is always reachable: long text scrolls inside the card, and the diagram scrolls with it
-                NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange,
+                NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
                              imageName: card.imageName, imageMaxHeight: max(128, size.height * 0.27),
                              imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption, onZoom: card.imageName == nil ? nil : onZoom)
             } else {
@@ -390,13 +392,13 @@ private struct DeckCardFace: View, Equatable {
                         .padding(.bottom, 18)
                     }
                     Text(card.body)
-                        .scaledFont(size: 25, weight: .regular)
+                        .scaledFont(size: sizeClass == .compact ? 20 : 25, weight: .regular)
                         .foregroundStyle(.white.opacity(0.97))
-                        .lineSpacing(7)
+                        .lineSpacing(sizeClass == .compact ? 5.6 : 7)
                         .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                    .padding(.horizontal, 30)
+                    .padding(.horizontal, sizeClass == .compact ? 22 : 30)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .clipped()
                     .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.92), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
@@ -451,26 +453,37 @@ struct ReviseView: View {
     @State private var pitfallHeight: CGFloat = 0
     @State private var showSettings = false
     @State private var screenHeight: CGFloat = 834
+    @State private var screenWidth: CGFloat = 1210
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// The card is as large as the screen allows while leaving room for the reading-speed slider under it,
     /// the pitfall panel when it is open, and the Done button.
     private var cardScale: CGFloat {
+        if sizeClass == .compact { return 1 }      // a phone's card is sized to fit, not scaled
         let cardHeight: CGFloat = (showPitfall ? 380 : 520) + 40
         let reserved: CGFloat = showPitfall ? 420 : 300
         return min(1.15, max(0.8, (screenHeight - reserved) / cardHeight))
+    }
+
+    private var reviseCardSize: CGSize {
+        if sizeClass == .compact {
+            let available = screenHeight - (showPitfall ? 420 : 260)
+            return CGSize(width: screenWidth - 44, height: min(showPitfall ? 340 : 560, max(320, available)))
+        }
+        return CGSize(width: 680, height: showPitfall ? 380 : 520)
     }
 
     var body: some View {
         NavigationStack {
         ZStack {
             AppBackground()
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { screenHeight = $0 }
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { screenHeight = $0.height; screenWidth = $0.width }
 
             VStack(spacing: 0) {
                 Spacer()
 
-                DeckCarousel(cards: cards, index: $index, size: CGSize(width: 680, height: showPitfall ? 380 : 520), scale: cardScale, showsBulb: true, bulbOn: showPitfall) {
+                DeckCarousel(cards: cards, index: $index, size: reviseCardSize, scale: cardScale, showsBulb: true, bulbOn: showPitfall) {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showPitfall.toggle() }
                 }
 
@@ -547,7 +560,7 @@ struct ReviseView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .padding(22)
-        .frame(width: 680, alignment: .leading)
+        .frame(width: sizeClass == .compact ? screenWidth - 44 : 680, alignment: .leading)
         .litmusGlass(tint: Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1.5))
     }
@@ -792,6 +805,7 @@ struct DeckView: View {
     @State private var screen = CGSize(width: 1210, height: 834)
     private let keyTermsTip = KeyTermsTip()
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// The buttons sit a comfortable way in from the corners, not on them
     private let sideInset: CGFloat = 56
@@ -801,9 +815,10 @@ struct DeckView: View {
     /// either side) and all the height that is left, with room under it for the reading-speed slider.
     private var cardSize: CGSize {
         let landscape = screen.width > screen.height
-        let width = min(screen.width * (landscape ? 0.66 : 0.8), 900)
+        // A phone's card takes nearly the whole width (a sliver of the next card shows at each edge); text is smaller there
+        let width = sizeClass == .compact ? screen.width - 44 : min(screen.width * (landscape ? 0.66 : 0.8), 900)
         // What is left once the carousel's own margin (40) and the slider's room (56) are taken, with a little air
-        let height = min(max(screen.height - 128, 440), 880)
+        let height = min(max(screen.height - (sizeClass == .compact ? 96 : 128), 440), 880)
         return CGSize(width: width, height: height)
     }
 

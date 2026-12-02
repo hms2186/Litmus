@@ -150,6 +150,7 @@ struct MainTabView: View {
             }
             // The tab bar on top, with no sidebar button
             .tabViewStyle(.tabBarOnly)
+            .litmusTabBarMinimize(enabled: isPhone)
             // Gold applies to the tab bar only; each tab's content puts buttons back to their own colour
             .tint(AppTheme.tabAccent)
 
