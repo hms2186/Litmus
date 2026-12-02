@@ -253,12 +253,9 @@ struct MainTabView: View {
         // iPhone: the first-time setup is the system's own sheet, over a plain backdrop so the dashboard never shows
         .overlay {
             if showOnboarding && isPhone {
-                ZStack {
-                    Color(red: 14/255, green: 14/255, blue: 16/255)
-                    SplashBackdrop()
-                }
-                .ignoresSafeArea()
-                .transition(.opacity)
+                AppBackground()
+                    .ignoresSafeArea()
+                    .transition(.opacity)
             }
         }
         .sheet(isPresented: Binding(get: { showOnboarding && isPhone }, set: { _ in })) {

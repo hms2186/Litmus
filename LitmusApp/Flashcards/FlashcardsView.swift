@@ -586,12 +586,12 @@ struct FlashcardsView: View {
     var topic: NCERTTopic? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
     private var isRegular: Bool { sizeClass == .regular }
-    /// Four tiles to a row on iPad; a phone keeps tiles that are big enough to read
+    /// Four tiles to a row on iPad; two on a phone, so a screen shows four decks at once and the list is short
     private var deckColumns: [GridItem] {
         isRegular ? Array(repeating: GridItem(.flexible(), spacing: 18), count: 4)
-                  : [GridItem(.adaptive(minimum: 270, maximum: 420), spacing: 36)]
+                  : [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
     }
-    private var tileCorner: CGFloat { isRegular ? 22 : 36 }
+    private var tileCorner: CGFloat { 22 }
     /// The screen width, measured like Home's, so the pickers here match Home's in size.
     @State private var screenWidth: CGFloat = 1194
 
@@ -720,7 +720,7 @@ struct FlashcardsView: View {
     }
 
     private func deckGrid(_ decks: [DeckChapter]) -> some View {
-        LazyVGrid(columns: deckColumns, spacing: isRegular ? 18 : 36) {
+        LazyVGrid(columns: deckColumns, spacing: isRegular ? 18 : 14) {
             ForEach(decks) { chapter in
                 chapterCard(chapter).id(chapter.id)
             }
@@ -747,27 +747,27 @@ struct FlashcardsView: View {
                             Image(cover)
                                 .resizable()
                                 .scaledToFit()
-                                .padding(.top, isRegular ? 46 : 84)
-                                .padding(.bottom, isRegular ? 8 : 16)
-                                .padding(.horizontal, isRegular ? 10 : 20)
+                                .padding(.top, 46)
+                                .padding(.bottom, 8)
+                                .padding(.horizontal, 10)
                                 .accessibilityHidden(true)
                         } else {
                             Image(systemName: "book.closed.fill")
-                                .font(.system(size: isRegular ? 36 : 64))
+                                .font(.system(size: 36))
                                 .foregroundStyle(Color(red: 0.2, green: 0.35, blue: 0.7).opacity(0.5))
                                 .frame(maxHeight: .infinity)
-                                .padding(.top, isRegular ? 32 : 60)
+                                .padding(.top, 32)
                                 .accessibilityHidden(true)
                         }
                         if !chapter.coverHasTitle {
                             Text(chapter.title)
-                                .scaledFont(size: isRegular ? 15 : 30, weight: .bold)
+                                .scaledFont(size: 15, weight: .bold)
                                 .foregroundStyle(Color.black.opacity(0.85))
                                 .multilineTextAlignment(.center)
                                 .lineLimit(2)
                                 .minimumScaleFactor(0.7)
-                                .padding(.top, isRegular ? 10 : 18)
-                                .padding(.horizontal, isRegular ? 8 : 20)
+                                .padding(.top, 10)
+                                .padding(.horizontal, 8)
                         }
                     }
                 }

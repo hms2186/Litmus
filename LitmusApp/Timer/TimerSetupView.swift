@@ -166,8 +166,8 @@ public struct TimerSetupView: View {
 
     private var timerBody: some View {
         VStack {
-            // Keeps the card clear of the tab bar on the smaller iPads
-            Spacer(minLength: 56)
+            // Keeps the card clear of the tab bar on the smaller iPads; a phone has no card, so the page starts near the top
+            if !isCompact { Spacer(minLength: 56) }
 
             // Main Figma 589:4885 Card
             VStack(alignment: .leading, spacing: 32) {
@@ -175,7 +175,7 @@ public struct TimerSetupView: View {
                 if isCompact {
                     (Text("Choose Your ").foregroundStyle(Color.white)
                      + Text("Timer").foregroundStyle(AppTheme.focusGold))
-                        .scaledFont(size: 32, weight: .bold)
+                        .scaledFont(size: 40, weight: .bold)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                 HStack(spacing: 0) {
@@ -285,7 +285,7 @@ public struct TimerSetupView: View {
 
                 // Action Buttons Row: "Skip timer" & "Begin"
                 HStack(spacing: isCompact ? 12 : 18) {
-                    Spacer()
+                    if !isCompact { Spacer() }
 
                     // Skip Timer Button (Official Apple Bordered)
                     Button {
@@ -294,8 +294,9 @@ public struct TimerSetupView: View {
                         Text("Skip timer")
                             .scaledFont(size: 17, weight: .semibold)
                             .lineLimit(1)
-                            .padding(.horizontal, isCompact ? 10 : 24)
+                            .padding(.horizontal, isCompact ? 0 : 24)
                             .padding(.vertical, 4)
+                            .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusGlassButton()
                     .buttonBorderShape(.capsule)
@@ -310,8 +311,9 @@ public struct TimerSetupView: View {
                         Text("Begin")
                             .scaledFont(size: 17, weight: .semibold)
                             .lineLimit(1)
-                            .padding(.horizontal, isCompact ? 18 : 32)
+                            .padding(.horizontal, isCompact ? 0 : 32)
                             .padding(.vertical, 4)
+                            .frame(maxWidth: isCompact ? .infinity : nil)
                     }
                     .litmusProminentGlassButton()
                     .buttonBorderShape(.capsule)
@@ -319,25 +321,21 @@ public struct TimerSetupView: View {
                     .tint(AppTheme.accent)
                     .accessibilityLabel("Begin Focus Stint")
 
-                    Spacer()
+                    if !isCompact { Spacer() }
                 }
                 .padding(.top, 8)
             }
             .haptic(.selection, trigger: selectedTyre)
-            .padding(isCompact ? 20 : 36)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 32, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .stroke(Color.white.opacity(0.18), lineWidth: 0.75)
-            )
-            .shadow(color: Color.black.opacity(0.35), radius: 24, y: 12)
+            .modifier(TimerCardChrome(enabled: !isCompact))
             .frame(maxWidth: 1040)
             .coachTarget(.timerCard)
 
-            Spacer()
+            if !isCompact { Spacer() }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, isCompact ? 14 : 24)
+        // A phone's page starts under the top buttons and runs down, instead of floating in the middle
+        .padding(.top, isCompact ? 8 : 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.horizontal, isCompact ? 4 : 24)
         .onAppear {
             if focusMinutes <= 0 {
                 focusMinutes = 45
@@ -618,5 +616,25 @@ public struct TimerSetupView: View {
             }
         }
         .accessibilityLabel("Select \(preset.title) tyre strategy\(recommendation?.minutes == preset.minutes ? ", recommended for your topic" : "")")
+    }
+}
+
+
+/// The glass card around the timer choices on iPad. A phone has no card: the choices are the page, and it scrolls freely.
+private struct TimerCardChrome: ViewModifier {
+    let enabled: Bool
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .padding(36)
+                .litmusGlass(in: RoundedRectangle(cornerRadius: 32, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 32, style: .continuous)
+                        .stroke(Color.white.opacity(0.18), lineWidth: 0.75)
+                )
+                .shadow(color: Color.black.opacity(0.35), radius: 24, y: 12)
+        } else {
+            content
+        }
     }
 }

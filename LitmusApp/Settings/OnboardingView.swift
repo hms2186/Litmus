@@ -145,16 +145,6 @@ public struct OnboardingView: View {
                         }
                         .frame(width: cardWidth, height: cardHeight)
                         .clipped()
-                        // On a phone the page scrolls under Next, so the button gets a soft backing and never sits on top of a picture
-                        .overlay(alignment: .bottom) {
-                            if isCompact && currentStep != .welcome {
-                                LinearGradient(colors: [Color(red: 14/255, green: 14/255, blue: 16/255).opacity(0),
-                                                        Color(red: 14/255, green: 14/255, blue: 16/255)],
-                                               startPoint: .top, endPoint: .bottom)
-                                    .frame(height: 150)
-                                    .allowsHitTesting(false)
-                            }
-                        }
                         // Next sits at the centre of the sheet, at the same height on both steps
                         .overlay(alignment: .bottom) {
                             if currentStep == .name {
@@ -210,8 +200,10 @@ public struct OnboardingView: View {
             .background {
                 // Full-bleed, including the bottom safe area, so no grey strip shows under the sheet
                 ZStack {
-                    Color(red: 14/255, green: 14/255, blue: 16/255)
-                    if !asSheet { SplashBackdrop() }
+                    if !asSheet {
+                        Color(red: 14/255, green: 14/255, blue: 16/255)
+                        SplashBackdrop()
+                    }
                 }
                 .ignoresSafeArea()
             }
@@ -220,7 +212,8 @@ public struct OnboardingView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
-        .presentationBackground(Color(red: 14/255, green: 14/255, blue: 16/255))
+        // The sheet carries the app's own red backdrop, not flat black
+        .presentationBackground { AppBackground() }
         // As a sheet it opens full height with the system grabber; the first-time setup cannot be swiped away half done
         .presentationDetents([.large])
         .presentationDragIndicator(asSheet ? .visible : .hidden)
