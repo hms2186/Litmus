@@ -1187,7 +1187,7 @@ struct ExplainView: View {
                 canvasInteractiveContent
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .overlay(alignment: .bottomLeading) {
-                        if inputMode == .pencil { sketchReadout.padding(.horizontal, 16).padding(.bottom, 96) }
+                        if inputMode == .pencil { sketchReadout.padding(.horizontal, 16).padding(.bottom, 140) }
                     }
             }
             .padding(.top, Self.canvasTopInset + 4)
