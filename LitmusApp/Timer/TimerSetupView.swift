@@ -260,17 +260,13 @@ public struct TimerSetupView: View {
 
                 // The four presets and Custom Timer
                 if isCompact {
-                    // Too wide for a phone: the same cards, scrolling sideways
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 14) {
-                            ForEach(presets) { preset in
-                                presetCard(preset).frame(width: 132)
-                            }
-                            customCard.frame(width: 160)
+                    // Too wide for a phone: the choices stack as full-width rows, each easy to see and to tap
+                    // (replaced: a phone shows all five choices as rows, so nothing is hidden off to the side)
+                    VStack(spacing: 10) {
+                        ForEach(presets) { preset in
+                            presetRow(preset)
                         }
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.vertical, 14)   // room for the Recommended tag above a card
-                        .padding(.horizontal, 2)
+                        customRow
                     }
                 } else {
                     HStack(spacing: 20) {
@@ -386,6 +382,99 @@ public struct TimerSetupView: View {
             )
             Spacer()
         }
+    }
+
+
+    // MARK: - Phone rows
+
+    /// The tyre badge at a smaller size for a row
+    private func rowBadge(_ preset: PresetStrategy) -> some View {
+        ZStack {
+            Circle().fill(Color(white: 0.10)).frame(width: 80, height: 80)
+            Circle().stroke(Color(white: 0.22), lineWidth: 8).frame(width: 72, height: 72)
+            Circle().stroke(preset.color, lineWidth: 5).frame(width: 58, height: 58)
+            Text(preset.letter).font(.system(size: 26, weight: .bold)).foregroundStyle(preset.color)
+        }
+        .frame(width: 80, height: 80)
+        .scaleEffect(0.6)
+        .frame(width: 48, height: 48)
+    }
+
+    /// One strategy as a full-width row on a phone: badge, minutes and purpose, and a tick when chosen
+    private func presetRow(_ preset: PresetStrategy) -> some View {
+        let isSelected = (pickedByHand || recommendation != nil)
+            && !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
+        let recommended = recommendation?.minutes == preset.minutes
+        return Button {
+            withAnimation(AppMotionSystem.snappy) { selectStrategy(preset) }
+        } label: {
+            HStack(spacing: 14) {
+                rowBadge(preset)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(preset.title).scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                    Text(preset.subtitle).scaledFont(size: 14, weight: .medium).foregroundStyle(.white.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                if recommended {
+                    Text("Recommended")
+                        .scaledFont(size: 12, weight: .semibold)
+                        .foregroundStyle(.black.opacity(0.85))
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(AppTheme.focusGold, in: Capsule())
+                }
+                if isSelected {
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(AppTheme.accent)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .litmusGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(isSelected ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isSelected ? 3 : 0.75)
+            )
+        }
+        .buttonStyle(.cardPressSpring)
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityLabel("Select \(preset.title) tyre strategy\(recommended ? ", recommended for your topic" : "")")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// The custom time as a full-width row on a phone
+    private var customRow: some View {
+        Button {
+            withAnimation(AppMotionSystem.snappy) { customTapped = true }
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "timer")
+                    .font(.system(size: 30, weight: .medium))
+                    .foregroundStyle(AppTheme.focusGold)
+                    .frame(width: 48, height: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Custom Timer").scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
+                    Text(isCustom ? customDuration : "Set your own time")
+                        .scaledFont(size: 14, weight: .medium).foregroundStyle(.white.opacity(0.75))
+                }
+                Spacer(minLength: 8)
+                if isCustom {
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(AppTheme.accent)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .litmusGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(isCustom ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isCustom ? 3 : 0.75)
+            )
+        }
+        .buttonStyle(.cardPressSpring)
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityLabel(isCustom ? "Custom Timer, \(customDuration)" : "Custom Timer")
+        .accessibilityAddTraits(isCustom ? .isSelected : [])
     }
 
     /// The fifth tile: a time of the learner's own, with the timer symbol where the others have a tyre

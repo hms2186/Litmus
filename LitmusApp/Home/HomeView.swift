@@ -257,8 +257,9 @@ struct HomeView: View {
             firstScreen
                 .id("home_bottom_cards")
         }
-        .padding(.leading, 40)
-        .padding(.trailing, 28)
+        // The page already has 16 points each side on a phone, which is the standard margin; the extra 40 and 28 made a narrow column
+        .padding(.leading, isPhoneWidth ? 4 : 40)
+        .padding(.trailing, isPhoneWidth ? 4 : 28)
         .padding(.bottom, 48)
         .haptic(.selection, trigger: subject)
         .haptic(.selection, trigger: socialPart)
