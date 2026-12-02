@@ -723,3 +723,26 @@ rules do not require).
 - **Verdict:** not applied. It trades 7 correct passes for 2 wrong passes and several ticks for figures the student never
   gave, so it fails the rule of no new should-fail pass. Keeping the rule is the safe choice; a narrower version (only
   figures that are examples, already done for "e.g." figures) is what is in the app.
+
+### 2 Dec 2026, later: "main claim only" question with worked examples, tested and dropped
+
+- **Idea:** the closest thing to training the model that still works on OS 27 (adapters are gone): a second question for a
+  point that is still rejected, telling the model that only the main claim has to be stated (details in brackets, examples
+  and numbers are not needed) and showing it two worked examples from outside the syllabus (true, false for related words
+  only, false for contradicted).
+- **Result on the 368 answers with a rejected tick** (current code against the new question): +23 correct passes in the
+  labelled correct answers, +2 in the book sections, 0 lost, but **6 should-fail answers now pass** (4 leave-one-fact-out
+  answers and keyword-salad answers; 2 of 100 before) and 63 ticks are added to the should-fail answers. This is almost the
+  same as the plain "any wording" question (7 wrong passes), so the worked examples did not teach the model to tell a
+  loose statement from a missing fact. Not added to the app.
+
+### 2 Dec 2026, later: iOS 26.5 simulator check
+
+- **Tried:** the grading code was compiled for the iOS simulator and run on the iPad (A16) iOS 26.5 simulator with the 17 demo
+  answers, to see the iOS 26 model.
+- **Result:** every model call failed (`FoundationModels ... GenerationError`, underlying `ModelManagerError 1026`) on all
+  17 answers: the simulator has no model of its own and this Mac runs macOS 27.2.1, so the iOS 26.5 runtime cannot reach a
+  matching model. The simulator therefore cannot be used to measure the iOS 26 model; a real device on iOS 26 is needed.
+- **Useful side result:** with the model failing completely, the app falls back to keyword grading and every one of the 17
+  answers came out "needs clarification": none passed (so no wrong passes, but the 5 correct answers did not pass either).
+  Safe, but a student on a device whose model fails would not be able to pass.
