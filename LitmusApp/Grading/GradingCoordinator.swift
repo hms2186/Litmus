@@ -57,8 +57,9 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// Experiment (off): a misconception flag whose quote is word for word the quote that proves a key point it is bound to
     /// is held as uncertain instead of accusing the student (the same sentence cannot state both the right and the wrong idea).
     var holdMisconceptionOnSharedQuote = false
-    /// Experiment: confirm a misconception also when the side question, asked with the statements swapped, picks the wrong idea. Off.
-    var confirmMisconceptionBothOrders = false
+    /// Also confirm a misconception when the side question, asked again with the statements swapped, picks the wrong idea
+    /// (asked only when the first answer chose neither statement). On since 3 Dec 2026, see docs/MODEL_REPORT.md.
+    var confirmMisconceptionBothOrders = true
     static let maxRechecks = 3
     var clarificationRounds = 1
     /// Set when the drift check fails after an OS update: the best outcome is Likely mastered.

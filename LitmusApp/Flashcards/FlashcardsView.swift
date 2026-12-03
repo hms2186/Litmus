@@ -320,7 +320,6 @@ private struct DeckCardFace: View, Equatable {
             }
             .overlay(shape.stroke(Color.white.opacity(0.14), lineWidth: 1))
             .clipShape(shape)
-            .modifier(FlattenedWhenBehind(flatten: !selected))
     }
 
     private var content: some View {
@@ -399,18 +398,6 @@ private struct DeckCardFace: View, Equatable {
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 12)
-        }
-    }
-}
-
-/// A card beside the front one is drawn once into a single layer, so moving it costs one texture, not its whole tree.
-private struct FlattenedWhenBehind: ViewModifier {
-    let flatten: Bool
-    func body(content: Content) -> some View {
-        if flatten {
-            content.drawingGroup()
-        } else {
-            content
         }
     }
 }

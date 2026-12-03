@@ -289,7 +289,7 @@ do {
            "D14 every missing idea is written out", lines.missing)
     var writing = EvaluationReport()
     writing.vague = ["The answer is written in complete sentences, not a list of fragments."]
-    expect(DebriefComposer.rows(report: writing, outcome: .notYet, concept: money, answers: [goodAnswer]).vague == "Write in full sentences, not as a list of words.",
+    expect(DebriefComposer.rows(report: writing, outcome: .notYet, concept: money, answers: [goodAnswer]).vague == "Say a little more, in full sentences.",
            "D16 a writing check is worded as advice, not as praise")
     expect(lines.vague.contains("• Show the link: connect a push") && lines.vague.contains("• Try to name a unit of force."), "D15 every point to improve is written out", lines.vague)
     let reaction = store.entry(forLabel: "What a Chemical Reaction Is and How We Know One Has Happened")!.concept

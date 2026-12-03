@@ -929,3 +929,27 @@ more specific outcome.
   yet" instead of "needs correction"; `allu_P1`, `ero_P1` come back "not yet" instead of "partial".
 - **Decision:** no grader change (nothing in these runs shows a change that is better), and the floor is left at 24 so the gate keeps
   reporting the shortfall. The learner-visible effect is the wording of a not-passed result, not a wrong pass or a lost pass.
+
+## 3 Dec 2026, side question asked in both orders: turned on
+
+The misconception confirmation shows the student's sentence with the correct idea (A) and the wrong idea (B) and confirms only on
+"B". Some real misconceptions got "C" (neither). `confirmMisconceptionBothOrders` asks once more with the two statements swapped,
+only when the first reply was neither A nor B, and confirms if the swapped question picks the wrong idea.
+
+Full regression gate with it on (on-device model, developer-written answer sets):
+
+| Set | On | Before | Floor | False passes |
+|---|---|---|---|---|
+| 30-answer | 25/30 | 23/30 | 24 | 0 |
+| Adversarial | 19/21 | 19/21 | 19 | 0 |
+| Stress, own topic | 75/80 | 75/80 | 74 | 0 |
+| Dev, own topic | 85/100 | 85/100 | 78 | 0 |
+
+Keyword lists passed 0, wrong-topic passes 0, correct answers not passed on the 30-answer set 0. Gate result: PASSED.
+
+The ten misconception answers of the 30-answer set were also run through the app's own model transport (`DEMO_APP=1`): 8 of 10
+were shown a correction with the check on and 6 of 10 with it off. `sec_M1` and `jfm_M1` were missed both ways.
+
+- **Decision:** on by default. The experiment runner follows the same default; `SIDE2=0` turns it off for comparison.
+- **Limits:** the gain is two rows of the 30-answer set (in targeted runs it recovered 2 of 4 missed corrections), it adds one short
+  model call when the first reply is neither A nor B, and the sets are developer-written, not real students.

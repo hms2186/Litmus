@@ -461,8 +461,12 @@ struct CoachTourView: View {
         let sharesTopRow = size.width >= 700 + 2 * Self.cornerRoom
         let barWidth = min(700, size.width - 32)
         let barTop = top + Self.topRowInset + (sharesTopRow ? 0 : 68)
-        // With large text the message and the buttons cannot share one row: the buttons go under it and the bar grows
-        let stacked = textScale > 1.15
+        // With large text, or on a bar as narrow as a phone's, the message and the buttons cannot share one row (the message
+        // would be cut off): the buttons go under it and the bar grows
+        let largeText = textScale > 1.15
+        let stacked = largeText || barWidth < 500
+        // On a phone the step's name shares the buttons' row, so the bar stays low enough to clear what is under it
+        let nameBesideButtons = stacked && !largeText
         // A dragged bar stays on the screen
         let limitX = max(0, (size.width - barWidth) / 2 - 8)
         let limitY = max(0, size.height - barTop - barMeasured - 24)
@@ -472,6 +476,10 @@ struct CoachTourView: View {
         let position = kept(CGSize(width: barOffset.width + barDrag.width, height: barOffset.height + barDrag.height))
         let done = guide?.done == true
         let message = guide?.text ?? step.guide ?? ""
+        let name = Text(step.title)
+            .scaledFont(size: 12, weight: .semibold)
+            .foregroundStyle(.white.opacity(0.75))
+            .lineLimit(1)
         let words = HStack(spacing: 12) {
             Image(systemName: done ? "checkmark.circle.fill" : "hand.tap.fill")
                 .font(.system(size: 22, weight: .semibold))
@@ -479,14 +487,12 @@ struct CoachTourView: View {
                 .contentTransition(.symbolEffect(.replace))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(step.title)
-                    .scaledFont(size: 12, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.75))
-                    .lineLimit(1)
+                if !nameBesideButtons { name }
                 Text(message)
                     .scaledFont(size: 15, weight: .semibold)
                     .foregroundStyle(.white)
-                    .lineLimit(stacked ? nil : 2)
+                    // Two lines are always kept under the buttons' row, so the bar keeps one height as the message changes
+                    .lineLimit(largeText ? 10 : 2, reservesSpace: stacked && !largeText)
                     .minimumScaleFactor(0.85)
                     .fixedSize(horizontal: false, vertical: stacked)
                     .contentTransition(.opacity)
@@ -507,14 +513,22 @@ struct CoachTourView: View {
             }
             endButton
         }
-        let layout = stacked ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .trailing, spacing: largeText ? 12 : 8)) : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             words
-            buttons
+            if nameBesideButtons {
+                HStack(spacing: 12) {
+                    name
+                    Spacer(minLength: 0)
+                    buttons
+                }
+            } else {
+                buttons
+            }
         }
         .padding(.leading, 16)
         .padding(.trailing, 10)
-        .padding(.vertical, stacked ? 14 : 0)
+        .padding(.vertical, stacked ? (largeText ? 14 : 10) : 0)
         .controlSize(.regular)
         .frame(width: barWidth)
         .frame(minHeight: Self.barBaseHeight)

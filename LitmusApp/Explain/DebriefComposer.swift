@@ -198,8 +198,9 @@ nonisolated enum DebriefComposer {
 
     /// A link not made reads "Show the link: connect ...", anything else "Try to ..." as in the missing line.
     private static func improvement(_ criterion: String) -> String {
-        // The two checks on how an answer is written are worded as descriptions; here they are advice
-        if criterion.hasPrefix("The answer is written in complete sentences") { return "Write in full sentences, not as a list of words." }
+        // The two checks on how an answer is written are worded as descriptions; here they are advice. A short but correct
+        // sentence fails the first one too, so the advice does not call what was written a list of words
+        if criterion.hasPrefix("The answer is written in complete sentences") { return "Say a little more, in full sentences." }
         if criterion.hasPrefix("The answer correctly uses at least one term") { return "Use at least one important word from this chapter." }
         let text = FeedbackPhrasing.missing(criterion)
         guard text.hasPrefix("Try to connect ") else { return text }
