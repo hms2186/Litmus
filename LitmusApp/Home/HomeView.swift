@@ -63,16 +63,28 @@ struct HomeView: View {
     private var isPortrait: Bool { screenWidth < 1100 }
     /// The window's own width, so the first frame already has the right layout. A fixed landscape guess drew the wide
     /// layout first on a narrow screen (and the other way about) and then moved everything.
+    /// The window's design-space width, matching `DesignScaled`, so Frame 1 matches the settled layout on every device.
+    private static func designCanvasWidth(for size: CGSize) -> CGFloat {
+        guard size.width > 0, size.height > 0 else { return 1194 }
+        let reference = size.width >= size.height ? CGSize(width: 1194, height: 834) : CGSize(width: 834, height: 1194)
+        let raw = min(size.width / reference.width, size.height / reference.height)
+        let scale = abs(raw - 1) <= 0.04 ? 1 : min(max(raw, 0.85), 1.25)
+        return size.width / scale
+    }
     private static var startingWidth: CGFloat {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        let width = scene?.keyWindow?.bounds.width ?? scene?.screen.bounds.width ?? 1194
-        return width > 0 ? width : 1194
+        let size = (scene?.windows.first(where: \.isKeyWindow) ?? scene?.windows.first)?.bounds.size
+            ?? scene?.screen.bounds.size
+            ?? CGSize(width: 1194, height: 834)
+        return designCanvasWidth(for: size)
     }
     private var scale: CGFloat { screenWidth / (isPortrait ? 820 : 1312) }
-    /// The window's width right now (0 when there is none yet)
-    private static var liveWindowWidth: CGFloat {
+    /// The window's design-space width right now (0 when there is none yet)
+    private static var liveDesignWidth: CGFloat {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        return scene?.keyWindow?.bounds.width ?? 0
+        guard let size = (scene?.windows.first(where: \.isKeyWindow) ?? scene?.windows.first)?.bounds.size,
+              size.width > 0 else { return 0 }
+        return designCanvasWidth(for: size)
     }
 
 
@@ -164,7 +176,7 @@ struct HomeView: View {
             if isPortrait && !isPhoneLandscape {
                 VStack(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)) {
                     greetingHeader
-                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal)
+                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal, cornerRadius: d(28))
                 }
             } else {
                 HStack(alignment: .top, spacing: d(36)) {
@@ -173,7 +185,7 @@ struct HomeView: View {
                     dailyGoalCard
                         .frame(width: d(480), height: isPhoneLandscape ? nil : d(140))
                         .frame(minHeight: isPhoneLandscape ? d(140) : nil)
-                        .coachTarget(.dailyGoal)
+                        .coachTarget(.dailyGoal, cornerRadius: d(28))
                 }
             }
 
@@ -267,11 +279,14 @@ struct HomeView: View {
                     // While the screen is first laid out, a passing width far narrower than the window is reported (612 of
                     // 1180 points). Taking it drew the narrow layout for a moment at every launch. A narrow Split View or
                     // Slide Over window is narrow itself, so its real width still passes
-                    guard width + 116 >= max(320, HomeView.startingWidth * 0.6) else { return }
+                    // Phone margins outside this spacer total 40 pt (16*2 + 4*2); iPad/landscape totals 116 pt (24*2 + 40 + 28).
+                    let horizontalPad: CGFloat = width + 40 < 600 ? 40 : 116
+                    guard width + horizontalPad >= max(320, HomeView.startingWidth * 0.6) else { return }
                     // Content that is wider than the screen widens this spacer too; the window itself never grows past its own
                     // width, so the measurement is held to it. Without this a wide row zoomed the whole page, and the zoom stayed
-                    let window = HomeView.liveWindowWidth
-                    let measured = window > 0 ? min(width + 116, window + 116) : width + 116
+                    let windowDesign = HomeView.liveDesignWidth
+                    let measured = windowDesign > 0 ? min(width + horizontalPad, windowDesign) : width + horizontalPad
+                    guard !hasMeasured || abs(screenWidth - measured) >= 2 else { return }
                     // Eases to the new layout once, after the sidebar (or a turn of the iPad) has finished moving
                     if hasMeasured { withAnimation(.smooth(duration: 0.35)) { screenWidth = measured } } else { screenWidth = measured; hasMeasured = true }
                 }
@@ -296,7 +311,11 @@ struct HomeView: View {
             }
         }
         .task { restoreSelection() }
-        .task(id: grade) {
+        .onChange(of: catalog.isLoaded) { _, loaded in
+            if loaded { restoreSelection() }
+        }
+        .task(id: "\(grade)|\(catalog.isLoaded)") {
+            guard catalog.isLoaded else { return }
             let science = FlashcardLibrary.chapters(subject: "Science", grade: grade)
             reviseChapters = science.filter { $0.coverImage != nil }
             let social = FlashcardLibrary.chapters(subject: "Social Science", grade: grade)
@@ -664,15 +683,18 @@ struct HomeView: View {
                         socialBookPicker(partWidth: nil, branchWidth: nil)
                     }
                 } else {
-                    HStack(alignment: .center, spacing: d(20)) {
+                    HStack(alignment: .center, spacing: d(16)) {
                         chapterSearchField
                         Spacer(minLength: 0)
-                        socialBookPicker(partWidth: d(330), branchWidth: d(480))
+                        socialBookPicker(
+                            partWidth: d(330),
+                            branchWidth: isPortrait ? min(d(440), max(360, screenWidth - 116 - 190 - d(24))) : d(480)
+                        )
                     }
+                    // Keep the row height invariant when toggling Science <-> Social Science so the shelf stays rock-solid.
+                    .frame(minHeight: 38, alignment: .center)
                 }
             }
-            .animation(.default, value: showsPartPicker)
-            .animation(.default, value: showsBranchPicker)
             let all = chapters
             let term = chapterSearch.trimmingCharacters(in: .whitespaces)
             let list = term.isEmpty ? all : all.filter { $0.chapterName.localizedCaseInsensitiveContains(term) }
@@ -688,13 +710,15 @@ struct HomeView: View {
                 .padding(.vertical, 6)
                 .padding(.horizontal, 6)
             }
+            .frame(height: d(isPortrait ? 250 : 290) + 12)
+            .id("\(subject.rawValue)-\(showsPartPicker ? socialPart.rawValue : "")-\(showsBranchPicker ? socialBranch.rawValue : "")")
             .scrollTargetBehavior(.viewAligned)
             .padding(d(16))
             .frame(maxWidth: .infinity, alignment: .leading)
             .litmusGlassBackdrop(clear: true, in: RoundedRectangle(cornerRadius: d(40), style: .continuous))
-            .coachTarget(.chapters)
+            .coachTarget(.chapters, cornerRadius: d(40))
             .overlay {
-                if list.isEmpty {
+                if list.isEmpty && catalog.isLoaded {
                     Text("No chapters match \u{201C}\(term)\u{201D}")
                         .font(.headline).foregroundStyle(.white.opacity(0.7))
                 }
@@ -734,7 +758,7 @@ struct HomeView: View {
             .pickerStyle(.segmented)
             .frame(maxWidth: partWidth == nil ? .infinity : nil)
             .frame(width: partWidth, height: 36)
-            .transition(.opacity)
+            .transaction { $0.animation = nil }
         }
         if showsBranchPicker {
             Picker("Book", selection: $socialBranch) {
@@ -743,7 +767,7 @@ struct HomeView: View {
             .pickerStyle(.segmented)
             .frame(maxWidth: branchWidth == nil ? .infinity : nil)
             .frame(width: branchWidth, height: 36)
-            .transition(.opacity)
+            .transaction { $0.animation = nil }
         }
     }
 

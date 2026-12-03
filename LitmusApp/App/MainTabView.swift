@@ -31,6 +31,7 @@ struct MainTabView: View {
     @AppStorage("learner_curriculum") private var learnerCurriculum = "NCERT"
     @AppStorage("learner_daily_goal_minutes") private var dailyGoalMinutes = 120
     @ObservedObject private var progress = StudyProgressManager.shared
+    @ObservedObject private var catalog = CurriculumCatalog.shared
     @State private var studentCountry: StudentCountry = .india
 
     // Study session (the lap): one source of truth for the Timer tab, the cockpit HUD and the clock
@@ -68,7 +69,11 @@ struct MainTabView: View {
     @State private var showEndLap = false
     @State private var showSettings = false
     @AppStorage("hasSeenTour") private var hasSeenTour = false
-    @State private var showTour = false
+    @ObservedObject private var tourState = CoachTourState.shared
+    private var showTour: Bool {
+        get { tourState.isShowing }
+        nonmutating set { tourState.isShowing = newValue }
+    }
     @State private var settingsTabBarHidden = false
     /// The window's top safe-area inset, kept current across rotations (see the corner controls' overlay)
     @State private var topInset: CGFloat = MainTabView.windowTopInset
@@ -223,10 +228,49 @@ struct MainTabView: View {
                 .zIndex(250)
                 .ignoresSafeArea()
             }
+
+            CoachTourOverlayHost(
+                onStep: { tab in coachMove(to: tab) },
+                onTrying: { tourTrying = $0 },
+                onFinish: {
+                    hasSeenTour = true
+                    endDemo()
+                    tourTrying = false
+                    withAnimation(.smooth(duration: 0.3)) { CoachTourState.shared.isShowing = false }
+                    withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .home }
+                }
+            )
+            .zIndex(300)
         }
         .background(AppTheme.trackAsphalt.ignoresSafeArea())
         .tint(.white)
         .preferredColorScheme(.dark)
+        // The tour is a demo: what is tried in it works, and none of it is saved
+        .onChange(of: tourState.isShowing) { _, running in
+            CoachDemo.isRunning = running
+            if running { beforeTour = (chosenTopic, customTopicText, focusMinutes) }
+            feedback.modelContext = running ? nil : modelContext
+        }
+        // The tour: once after first-time setup, and again when Settings asks for it
+        .task(id: showOnboarding) {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-tourStep") {
+                hasCompletedOnboarding = true
+                if showOnboarding {
+                    showOnboarding = false
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(350))
+                showTour = true
+                return
+            }
+            #endif
+            guard !showOnboarding, hasCompletedOnboarding, !hasSeenTour else { return }
+            // Let the dashboard settle before the pointer arrives
+            try? await Task.sleep(for: .milliseconds(1400))
+            guard !Task.isCancelled, !showOnboarding else { return }
+            withAnimation(.smooth(duration: 0.3)) { showTour = true }
+        }
         // Actionable: the button takes them to where a topic is chosen
         .alert("Choose a Study Topic", isPresented: $showTopicRequired) {
             Button("Cancel", role: .cancel) {}
@@ -286,35 +330,6 @@ struct MainTabView: View {
             congratulationsView(asSheet: true)
         }
         .sheet(isPresented: $showTopicChange) { topicChangeSheet }
-        // The tour is a demo: what is tried in it works, and none of it is saved
-        .onChange(of: showTour) { _, running in
-            CoachDemo.isRunning = running
-            if running { beforeTour = (chosenTopic, customTopicText, focusMinutes) }
-            feedback.modelContext = running ? nil : modelContext
-        }
-        // The tour: once after first-time setup, and again when Settings asks for it
-        .overlay {
-            if showTour {
-                CoachTourView(
-                    onStep: { tab in coachMove(to: tab) },
-                    onTrying: { tourTrying = $0 },
-                    onFinish: {
-                        hasSeenTour = true
-                        endDemo()
-                        tourTrying = false
-                        withAnimation(.smooth(duration: 0.3)) { showTour = false }
-                        withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .home }
-                    }
-                )
-            }
-        }
-        .task(id: showOnboarding) {
-            guard !showOnboarding, hasCompletedOnboarding, !hasSeenTour else { return }
-            // Let the dashboard settle before the pointer arrives
-            try? await Task.sleep(for: .milliseconds(1400))
-            guard !Task.isCancelled, !showOnboarding else { return }
-            withAnimation(.smooth(duration: 0.3)) { showTour = true }
-        }
         .onReceive(NotificationCenter.default.publisher(for: .litmusReplayTour)) { _ in
             showSettings = false
             settingsTabBarHidden = false
@@ -328,7 +343,7 @@ struct MainTabView: View {
             feedback.modelContext = modelContext
             WidgetSync.refresh(fallback: sessionTopic)
         }
-        .task(id: customTopicText) { updateSessionTopic() }
+        .task(id: "\(customTopicText)|\(catalog.isLoaded)") { updateSessionTopic() }
         // A new daily goal changes whether today has its flame
         .onChange(of: dailyGoalMinutes) { _, _ in
             StudyProgressManager.shared.dailyGoalChanged()
@@ -690,7 +705,9 @@ struct MainTabView: View {
         // The timer and the explanation need a topic to demonstrate with
         if tab == .timer || tab == .explain, customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             let catalog = CurriculumCatalog.shared
-            if let topic = catalog.chapters(forGrade: studyGrade, subject: "Science").first.flatMap({ catalog.topics(forChapter: $0).first }) {
+            let fallback = catalog.chapters(forGrade: studyGrade, subject: "Science").first.flatMap { catalog.topics(forChapter: $0).first }
+                ?? NCERTTopic.sampleChapter.first
+            if let topic = fallback {
                 chosenTopic = topic
                 customTopicText = topic.title
                 Task { @MainActor in applyRecommendedTimer() }

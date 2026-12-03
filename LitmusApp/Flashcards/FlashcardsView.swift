@@ -552,6 +552,7 @@ struct FlashcardsView: View {
     let grade: String
     @Binding var request: DeckRequest?
     @State private var subject = "Science"
+    @ObservedObject private var catalog = CurriculumCatalog.shared
     @State private var chapters: [DeckChapter] = []
     @State private var selected: DeckChapter?
     @State private var highlighted: String?
@@ -622,7 +623,7 @@ struct FlashcardsView: View {
                         }
                     }
                     .padding(.vertical, 8)
-                    .coachTarget(.decks)
+                    .coachTarget(.decks, cornerRadius: tileCorner)
 
                     if chapters.isEmpty {
                         Text("No flashcards for this subject in \(grade) yet.")
@@ -652,7 +653,10 @@ struct FlashcardsView: View {
         .onAppear {
             if let topic, let wanted = ["Science", "Social Science"].first(where: { $0 == topic.subject }), subject != wanted { subject = wanted }
         }
-        .task(id: subject) { chapters = FlashcardLibrary.chapters(subject: subject, grade: grade) }
+        .task(id: "\(subject)|\(catalog.isLoaded)") {
+            guard catalog.isLoaded else { return }
+            chapters = FlashcardLibrary.chapters(subject: subject, grade: grade)
+        }
         .onChange(of: request) { _, _ in openRequestedDeck() }
         .onChange(of: selected) { _, deck in if deck != nil { CoachDemo.send(.deckOpened) } }
         .onAppear { openRequestedDeck() }

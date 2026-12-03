@@ -213,6 +213,7 @@ enum FlashcardLibrary {
 
     /// Built once per subject and grade: it reads the whole curriculum, so it is kept after the first time.
     static func chapters(subject: String, grade: String) -> [DeckChapter] {
+        guard CurriculumCatalog.shared.isLoaded else { return [] }
         let key = subject + "|" + grade
         if let cached = chapterCache[key] { return cached }
         let built = buildChapters(subject: subject, grade: grade)

@@ -22,7 +22,7 @@ struct LitmusSplashView: View {
 
     @Environment(\.appReduceMotion) private var reduceMotion
 
-    @State private var backdropIn = false
+    @State private var backdropIn = true
     @State private var locked = false
     @State private var titleIn = false
         @State private var filament = false
@@ -46,13 +46,14 @@ struct LitmusSplashView: View {
                 tagline
             }
             .scaleEffect(fit)
-            // Leaves in place: a soft fade with a barely-there swell, so the name never travels off its spot
+            // Dissolve the lock-up into the crimson backdrop before the backdrop itself clears onto Home, so "LITMUS" never
+            // ghosts over Home cards and never triggers offscreen compositing artifacts.
             .scaleEffect(leaving ? 1.04 : 1)
             .opacity(leaving ? 0 : 1)
+            .animation(.easeOut(duration: 0.16), value: leaving)
         }
         // The lock-up is pinned to the middle of the full screen from the first frame
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        .opacity(leaving ? 0 : 1)
         .ignoresSafeArea()
         .onGeometryChange(for: CGFloat.self) { min(1, $0.size.width / 700) } action: { fit = $0 }
         .haptic(.impact(weight: .light), trigger: locked)
@@ -76,6 +77,7 @@ struct LitmusSplashView: View {
         // Solid from the first frame, so the dashboard never shows through; it comes up out of black
         .overlay(Color.black.opacity(backdropIn ? 0 : 1))
         .opacity(leaving ? 0 : 1)
+        .animation(.easeInOut(duration: 0.32), value: leaving)
     }
 
     /// The name fades in and settles from a touch smaller. No blur: a blurred layer is soft while it animates and
@@ -123,36 +125,43 @@ struct LitmusSplashView: View {
 
     private func play() async {
         if reduceMotion {
-            onHold()
             withAnimation(.easeIn(duration: 0.3)) { backdropIn = true; locked = true; titleIn = true; taglineIn = true; filament = true }
-            try? await Task.sleep(for: .seconds(0.6))
-            while !dashboardReady && !Task.isCancelled { try? await Task.sleep(for: .seconds(0.1)) }
-            withAnimation(.easeOut(duration: 0.4)) { leaving = true }
-            try? await Task.sleep(for: .seconds(0.4))
+            try? await Task.sleep(for: .seconds(0.45))
+            guard !Task.isCancelled else { return }
+            onHold()
+            let waitStart = Date()
+            while (!dashboardReady || !CurriculumCatalog.shared.isLoaded) && !Task.isCancelled && Date().timeIntervalSince(waitStart) < 1.8 {
+                try? await Task.sleep(for: .milliseconds(40))
+            }
+            withAnimation(.easeOut(duration: 0.35)) { leaving = true }
+            try? await Task.sleep(for: .seconds(0.35))
             onFinished()
             return
         }
 
-        // 1. Build the dashboard first, while only the still backdrop is on screen: building it takes the main thread, and
-        // an animation running meanwhile drops frames. Then the animation has the thread to itself.
-        onHold()
-        withAnimation(.easeOut(duration: 0.2)) { backdropIn = true }
-        let waitStart = Date()
-        while !dashboardReady && !Task.isCancelled && Date().timeIntervalSince(waitStart) < 2 { try? await Task.sleep(for: .seconds(0.03)) }
+        // 1. Reveal LITMUS first on an uncontended main actor + CPU (no dashboard mount or JSON decode yet)
+        withAnimation(.easeOut(duration: 0.45)) { backdropIn = true; locked = true; titleIn = true }
+        try? await Task.sleep(for: .seconds(0.32))
+        guard !Task.isCancelled else { return }
 
-        // 2. The light warms the room and the name appears
-        withAnimation(.easeOut(duration: 0.5)) { locked = true; titleIn = true }
-        try? await Task.sleep(for: .seconds(0.4))
-
-        // 3. The filament and the tagline
+        // 2. Filament and tagline animate while the main thread and CPU remain uncontended
         withAnimation(.easeOut(duration: 0.35)) { filament = true }
-        try? await Task.sleep(for: .seconds(0.12))
+        try? await Task.sleep(for: .seconds(0.10))
+        guard !Task.isCancelled else { return }
         withAnimation(.easeOut(duration: 0.35)) { taglineIn = true }
-        try? await Task.sleep(for: .seconds(0.75))
+        try? await Task.sleep(for: .seconds(0.42))
+        guard !Task.isCancelled else { return }
 
-        // 4. Fade into the dashboard
-        withAnimation(.easeInOut(duration: 0.3)) { leaving = true }
-        try? await Task.sleep(for: .seconds(0.3))
+        // 3. Animations finished: mount MainTabView & decode curriculum at utility priority during the hold
+        onHold()
+        let waitStart = Date()
+        while (!dashboardReady || !CurriculumCatalog.shared.isLoaded) && !Task.isCancelled && Date().timeIntervalSince(waitStart) < 1.8 {
+            try? await Task.sleep(for: .milliseconds(30))
+        }
+
+        // 4. Fade into the settled dashboard
+        withAnimation(.easeInOut(duration: 0.32)) { leaving = true }
+        try? await Task.sleep(for: .seconds(0.32))
         onFinished()
     }
 }

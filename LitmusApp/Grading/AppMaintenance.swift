@@ -32,7 +32,7 @@ final class AppMaintenance {
         running = true
         defer { running = false }
         let context = container.mainContext
-        let store = CompiledCurriculumStore.shared
+        let store = await Task.detached(priority: .utility) { CompiledCurriculumStore.shared }.value
         let build = DriftMonitor.currentBuild
 
         lastReport = await ProvisionalMaintenance.run(context: context, store: store,

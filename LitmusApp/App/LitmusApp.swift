@@ -74,11 +74,17 @@ struct LitmusApp: App {
     var body: some Scene {
         WindowGroup {
             // The shell stays put; only the dashboard is rebuilt for another learner (see LaunchScene)
-            #if DEBUG
-            if let grade = ClassTest.requestedClass { ClassTestView(grade: grade) } else { ContentView() }
-            #else
-            ContentView()
-            #endif
+            Group {
+                #if DEBUG
+                if let grade = ClassTest.requestedClass { ClassTestView(grade: grade) } else { ContentView() }
+                #else
+                ContentView()
+                #endif
+            }
+            // Apply status bar visibility at the root outside GeometryReader so iPad hides it from frame 1 without flicker,
+            // while iPhone portrait keeps its status bar visible continuously.
+            .statusBarHidden(UIDevice.current.userInterfaceIdiom == .pad)
+            .persistentSystemOverlays(UIDevice.current.userInterfaceIdiom == .pad ? .hidden : .automatic)
         }
         .onChange(of: scenePhase) { _, phase in
             let active = Self.container(for: profiles.activeStorageKey)
@@ -86,7 +92,9 @@ struct LitmusApp: App {
             case .active:
                 ScreenTimeManager.shared.reconcileShield(coldLaunch: false)
                 Task { await PushRegistration.registerIfAuthorized() }
-                Task { await AppMaintenance.shared.run(container: active, transport: Self.transport) }
+                if LaunchContainer.splashShown || ProcessInfo.processInfo.arguments.contains("-skipSplash") {
+                    Task { await AppMaintenance.shared.run(container: active, transport: Self.transport) }
+                }
             case .background:
                 AppMaintenance.scheduleBackgroundTask(container: active)
             default:
@@ -149,15 +157,16 @@ private struct LaunchScene: View {
                     }
             }
             if showSplash {
-                LitmusSplashView(onHold: { showDashboard = true }, dashboardReady: $dashboardReady) { showSplash = false; LaunchContainer.splashShown = true }
-                    .transition(.opacity.animation(.smooth(duration: 0.35)))
-                    .zIndex(1)
+                LitmusSplashView(onHold: { showDashboard = true }, dashboardReady: $dashboardReady) {
+                    showSplash = false
+                    LaunchContainer.splashShown = true
+                    let active = LitmusApp.container(for: profiles.activeStorageKey)
+                    Task { await AppMaintenance.shared.run(container: active, transport: LitmusApp.transport) }
+                }
+                .transition(.opacity.animation(.smooth(duration: 0.35)))
+                .zIndex(1)
             }
         }
-        // iPad keeps its full-screen canvas. On iPhone the status bar (time, signal, battery) stays visible: HIG says not to
-        // hide it permanently, and the corner controls sit just below it.
-        .statusBarHidden(UIDevice.current.userInterfaceIdiom != .phone)
-        .persistentSystemOverlays(UIDevice.current.userInterfaceIdiom == .phone ? .automatic : .hidden)
         .scaledToDevice()
         }
     }

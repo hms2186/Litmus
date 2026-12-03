@@ -4,7 +4,7 @@ import Combine
 
 // MARK: - Codable Models matching your JSON structure
 
-struct ChapterData: Codable, Identifiable {
+nonisolated struct ChapterData: Codable, Identifiable, Sendable {
     var id: String { chapterName }
     let framework: String
     let gradeLevel: String
@@ -33,7 +33,7 @@ struct ChapterData: Codable, Identifiable {
     }
 }
 
-extension ChapterData {
+nonisolated extension ChapterData {
     /// Presents a schema 4 chapter through the existing topic UI: one topic per concept.
     init(feynman curriculum: FeynmanCurriculum) {
         self.init(
@@ -57,14 +57,14 @@ extension ChapterData {
     }
 }
 
-struct ChapterTopic: Codable, Identifiable {
+nonisolated struct ChapterTopic: Codable, Identifiable, Sendable {
     var id: String { topicId }
     let topicId: String
     let title: String
     let pillars: [ChapterPillar]
 }
 
-struct ChapterPillar: Codable {
+nonisolated struct ChapterPillar: Codable, Sendable {
     let requiredConcept: String
     let expected_examples: [String]? // Optional to support all chapter variations
     let successMessage: String
@@ -77,7 +77,7 @@ struct ChapterPillar: Codable {
 
 // MARK: - Curriculum Loader Helper
 
-class CurriculumLoader {
+nonisolated class CurriculumLoader {
     
     /// Normalizes raw subject strings across curriculum variations
     static func normalizeSubject(_ raw: String) -> String {
@@ -236,39 +236,55 @@ class CurriculumLoader {
 
 // MARK: - Central Curriculum Catalog & Dropdown Indexer
 
+@MainActor
 class CurriculumCatalog: ObservableObject {
     static let shared = CurriculumCatalog()
     
     @Published var allChapters: [ChapterData] = []
+    @Published private(set) var isLoaded = false
     @Published var grades: [String] = ["Class 10", "Class 9"]
     @Published var mainSubjects: [String] = ["Science", "Social Science"]
     @Published var socialBranches: [String] = ["History", "Political Science", "Geography", "Civics", "Economics"]
     
     private var topicsByChapterName: [String: [NCERTTopic]] = [:]
     private var allTopicsByTitle: [String: NCERTTopic] = [:]
+    private var loadTask: Task<Void, Never>?
     
     init() {
-        loadData()
+        startLoading()
     }
-    
-    func loadData() {
-        let loaded = CurriculumLoader.loadAllChapters()
-        self.allChapters = loaded
-        
-        var chapterTopicsMap: [String: [NCERTTopic]] = [:]
-        var titleMap: [String: NCERTTopic] = [:]
-        
-        for chapter in loaded {
-            let grade = chapter.normalizedGrade.isEmpty ? "Class 10" : chapter.normalizedGrade
-            let topics = NCERTTopic.topics(from: chapter, className: grade)
-            chapterTopicsMap[chapter.chapterName] = topics
-            for t in topics {
-                titleMap[t.title] = t
+
+    /// Decodes the curriculum and compiled store off `@MainActor` at utility priority so launch animations stay smooth.
+    func startLoading() {
+        guard !isLoaded, loadTask == nil else { return }
+        loadTask = Task.detached(priority: .utility) {
+            let loaded = CurriculumLoader.loadAllChapters()
+            var chapterTopicsMap: [String: [NCERTTopic]] = [:]
+            var titleMap: [String: NCERTTopic] = [:]
+            for chapter in loaded {
+                let grade = chapter.normalizedGrade.isEmpty ? "Class 10" : chapter.normalizedGrade
+                let topics = NCERTTopic.topics(from: chapter, className: grade)
+                chapterTopicsMap[chapter.chapterName] = topics
+                for t in topics {
+                    titleMap[t.title] = t
+                }
+            }
+            _ = CompiledCurriculumStore.shared
+            let chapterTopicsSnapshot = chapterTopicsMap
+            let titleSnapshot = titleMap
+            await MainActor.run {
+                let catalog = CurriculumCatalog.shared
+                catalog.topicsByChapterName = chapterTopicsSnapshot
+                catalog.allTopicsByTitle = titleSnapshot
+                catalog.allChapters = loaded
+                catalog.isLoaded = true
+                catalog.loadTask = nil
             }
         }
-        
-        self.topicsByChapterName = chapterTopicsMap
-        self.allTopicsByTitle = titleMap
+    }
+
+    func loadData() {
+        startLoading()
     }
     
     /// Returns chapters filtered by Grade, Main Subject (Science / Social Science), and Social Science Branch

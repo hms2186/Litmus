@@ -679,11 +679,18 @@ struct ExplainView: View {
         .onChange(of: activeInputMode) { _, mode in
             // The tour's guide follows the way of answering that was opened
             if mode == .write { CoachDemo.send(.explainSketching) } else if mode == .type { CoachDemo.send(.explainTyping) }
+            CoachTourState.shared.explainCanvasActive = (mode == .write || mode == .type || isEvaluating || evaluated)
             if mode != nil {
                 isActivelyExplaining = true
             } else if !isRecording && !evaluated && !isEvaluating {
                 isActivelyExplaining = false
             }
+        }
+        .onChange(of: isEvaluating || evaluated) { _, busy in
+            CoachTourState.shared.explainCanvasActive = (activeInputMode == .write || activeInputMode == .type || busy)
+        }
+        .onDisappear {
+            CoachTourState.shared.explainCanvasActive = false
         }
     }
     
@@ -700,15 +707,15 @@ struct ExplainView: View {
                     // where the thumb is (the pill beside the card left too little width for either)
                     radioCard(message: currentRadioMessage ?? "", compact: true)
                         .frame(maxWidth: .infinity)
+                        .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
                         .padding(.horizontal, 16)
                         .padding(.top, Self.canvasTopInset - 38)
-                        .coachTarget(.explainPrompt, active: isTabActive)
                 } else if isCompact {
                     // Listening on a phone: the radio card spans the top, with the topic and the timer under it
                     VStack(alignment: .leading, spacing: 14) {
                         radioCard(message: currentRadioMessage ?? "", compact: true)
                             .frame(maxWidth: .infinity)
-                            .coachTarget(.explainPrompt, active: isTabActive)
+                            .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
                         HStack(alignment: .center, spacing: 12) {
                             topicHeading(size: 22)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -722,7 +729,7 @@ struct ExplainView: View {
                     HStack(alignment: .top, spacing: 20) {
                         ZStack(alignment: .topLeading) {
                             modeSelectionButtons
-                                .coachTarget(.explainModes, active: isTabActive)
+                                .coachTarget(.explainModes, cornerRadius: 36, active: isTabActive && activeInputMode == nil && !isListeningStage)
                                 .opacity(isListeningStage ? 0 : 1)
                                 .offset(x: isListeningStage ? -24 : 0)
                                 .allowsHitTesting(!isListeningStage)
@@ -743,7 +750,7 @@ struct ExplainView: View {
                             radioCard(message: currentRadioMessage ?? "")
                                 .frame(width: 330)
                                 // It names the topic, so the tour keeps it readable while the learner starts explaining
-                                .coachTarget(.explainPrompt, active: isTabActive)
+                                .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
                         }
                     }
                     .padding(.horizontal, 28)
@@ -835,7 +842,7 @@ struct ExplainView: View {
         // Liquid Glass (HIG): the standard regular material, applied straight to the panel that holds the controls, no tint or extra stroke
         .litmusGlass(in: shape)
         // The tour lights the glass itself, not the margin beside it
-        .coachTarget(.explainMic, active: isTabActive)
+        .coachTarget(.explainMic, cornerRadius: 36, active: isTabActive && activeInputMode == nil)
         .padding(.horizontal, isCompact ? 16 : 36)
     }
 
@@ -1038,7 +1045,7 @@ struct ExplainView: View {
         }
         .litmusGlassStyle(prominent: false)
         .buttonBorderShape(.circle)
-        .coachTarget(.explainModes, active: isTabActive)
+        .coachTarget(.explainModes, capsule: true, active: isTabActive && activeInputMode == nil && !isListeningStage)
         .accessibilityLabel("Type your answer instead")
     }
 
@@ -1199,7 +1206,7 @@ struct ExplainView: View {
                         if inputMode == .pencil { sketchReadout.padding(.horizontal, 16).padding(.bottom, 140) }
                     }
             }
-            .padding(.top, Self.canvasTopInset + 4)
+            .padding(.top, Self.canvasTopInset + (CoachDemo.isRunning ? 104 : 4))
             .ignoresSafeArea(.container)
         }
     }

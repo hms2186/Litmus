@@ -365,7 +365,7 @@ public struct TimerSetupView: View {
             .haptic(.selection, trigger: selectedTyre)
             .modifier(TimerCardChrome(enabled: !isCompact))
             .frame(maxWidth: 1040)
-            .coachTarget(.timerCard)
+            .coachTarget(.timerCard, cornerRadius: isCompact ? 22 : 32)
 
             if !isCompact { Spacer() }
         }

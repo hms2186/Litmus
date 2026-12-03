@@ -19,7 +19,7 @@ private struct SettledWidth: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width.rounded() } action: { width = $0 }
             .task(id: width) {
                 guard width > 0 else { return }
                 // The first width is reported at once; later ones when the size has held still

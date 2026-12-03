@@ -9,12 +9,12 @@ struct EvaluationResult {
     let passedParakh: Bool
 }
 
-struct ConceptGroup: Codable {
+nonisolated struct ConceptGroup: Codable, Sendable {
     let label: String      // Shown in Race Engineer feedback when this sub-idea is missing
     let terms: [String]    // Single-word lemmas or multi-word phrases
 }
 
-struct PillarRule: Codable {
+nonisolated struct PillarRule: Codable, Sendable {
     let groups: [ConceptGroup]
     let minGroups: Int
     let anchors: [String]
@@ -26,7 +26,7 @@ struct PillarRule: Codable {
 
 // MARK: - Unified NCERTTopic Model (Supports Sample Data & JSON Decoding)
 
-struct NCERTTopic: Codable, Identifiable {
+nonisolated struct NCERTTopic: Codable, Identifiable, Sendable {
     var id: String { title }
     let className: String
     let subject: String

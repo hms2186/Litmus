@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - Root Curriculum Contract (schemaVersion 4)
 // Percentage scoring was removed: the JSON "scoring" block is ignored on decode.
-struct FeynmanCurriculum: Codable, Sendable {
+nonisolated struct FeynmanCurriculum: Codable, Sendable {
     let schemaVersion: Int
     let framework: String
     let gradeLevel: String
@@ -25,13 +25,13 @@ struct FeynmanCurriculum: Codable, Sendable {
 typealias ArticulationCheck = FeynmanCheck
 
 // MARK: - Topic & Concept Breakdown
-struct FeynmanTopic: Codable, Sendable {
+nonisolated struct FeynmanTopic: Codable, Sendable {
     let topicId: String
     let title: String
     let concepts: [FeynmanConcept]
 }
 
-struct FeynmanConcept: Codable, Sendable {
+nonisolated struct FeynmanConcept: Codable, Sendable {
     let conceptId: String
     let label: String
     let headingType: String?
@@ -58,35 +58,35 @@ struct FeynmanConcept: Codable, Sendable {
 }
 
 /// A boolean check that the student connected two facts (cause -> effect).
-struct FeynmanCauseLink: Codable, Sendable {
+nonisolated struct FeynmanCauseLink: Codable, Sendable {
     let id: String
     let linksChecks: [String]
     let criterion: String
     let isRequired: Bool
 }
 
-struct FeynmanMisconception: Codable, Sendable {
+nonisolated struct FeynmanMisconception: Codable, Sendable {
     let id: String
     let wrong: String
     let fix: String
 }
 
 /// Source traceability: the NCERT page and quote that support one or more keyPoints.
-struct FeynmanVerifyEntry: Codable, Sendable {
+nonisolated struct FeynmanVerifyEntry: Codable, Sendable {
     let page: Int
     let quote: String
     let supports: [String]
 }
 
 // MARK: - Atomic Grading Criteria (The Hybrid Core)
-struct FeynmanKeyPoint: Codable, Sendable {
+nonisolated struct FeynmanKeyPoint: Codable, Sendable {
     let id: String
     let weight: Int
     let text: String
     let assessment: FeynmanAssessment
 }
 
-struct FeynmanAssessment: Codable, Sendable {
+nonisolated struct FeynmanAssessment: Codable, Sendable {
     let requiredEvidence: [String]
     /// "allRequired", "anyOf" or "minCount:N"
     let passRule: String
@@ -94,7 +94,7 @@ struct FeynmanAssessment: Codable, Sendable {
     let misconceptionIds: [String]?
 }
 
-struct FeynmanCheck: Codable, Sendable {
+nonisolated struct FeynmanCheck: Codable, Sendable {
     let id: String
     let criterion: String
     let isRequired: Bool

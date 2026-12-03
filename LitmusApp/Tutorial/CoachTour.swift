@@ -45,15 +45,36 @@ enum CoachDemo {
     }
 }
 
+/// The shape of a highlighted view, so the tour's cutout and focus ring hug its corners cleanly.
+enum CoachShape: Equatable {
+    case rounded(CGFloat)
+    case capsule
+}
+
+/// A tagged view's frame and corner shape in the screen's coordinate space.
+struct CoachTargetFrame: Equatable {
+    let frame: CGRect
+    let shape: CoachShape
+}
+
+/// Separate observable presentation state so frame updates do not rebuild hosts observing tour visibility.
+final class CoachTourState: ObservableObject {
+    static let shared = CoachTourState()
+    @Published var isShowing = false
+    /// True on Explain when Sketch, Type, or Debrief is open so `tryingBar` stays at the top clear of the keyboard.
+    @Published var explainCanvasActive = false
+}
+
 /// Frames of tagged views, in the screen's coordinate space, kept current as they move.
 final class CoachFrameStore: ObservableObject {
     static let shared = CoachFrameStore()
-    @Published var frames: [CoachTarget: CGRect] = [:]
+    @Published var entries: [CoachTarget: CoachTargetFrame] = [:]
 }
 
 /// Reports a view's frame to the tour, only while the view is the copy on screen.
 private struct CoachTargetModifier: ViewModifier {
     let target: CoachTarget
+    let shape: CoachShape
     let active: Bool
     @State private var frame = CGRect.zero
 
@@ -65,23 +86,25 @@ private struct CoachTargetModifier: ViewModifier {
             }
             // A copy that comes on screen without moving still has to say where it is
             .onChange(of: active) { report() }
+            .onChange(of: shape) { report() }
     }
 
     private func report() {
         guard active, frame != .zero else { return }
         // As with the card's height, a fraction of a point is not a move
-        if let old = CoachFrameStore.shared.frames[target],
-           abs(old.minX - frame.minX) < 1, abs(old.minY - frame.minY) < 1,
-           abs(old.width - frame.width) < 1, abs(old.height - frame.height) < 1 { return }
-        CoachFrameStore.shared.frames[target] = frame
+        if let old = CoachFrameStore.shared.entries[target],
+           old.shape == shape,
+           abs(old.frame.minX - frame.minX) < 1, abs(old.frame.minY - frame.minY) < 1,
+           abs(old.frame.width - frame.width) < 1, abs(old.frame.height - frame.height) < 1 { return }
+        CoachFrameStore.shared.entries[target] = CoachTargetFrame(frame: frame, shape: shape)
     }
 }
 
 extension View {
-    /// Lets the tour find this view. (Geometry is read live, so a frame is right even after a transition or scroll moved it.)
+    /// Lets the tour find this view and match the spotlight cutout to its corner shape.
     /// Pass `active: false` on a hidden copy: two copies writing one target would keep overwriting each other for ever.
-    func coachTarget(_ target: CoachTarget, active: Bool = true) -> some View {
-        modifier(CoachTargetModifier(target: target, active: active))
+    func coachTarget(_ target: CoachTarget, cornerRadius: CGFloat = 28, capsule: Bool = false, active: Bool = true) -> some View {
+        modifier(CoachTargetModifier(target: target, shape: capsule ? .capsule : .rounded(cornerRadius), active: active))
     }
 }
 
@@ -139,68 +162,100 @@ struct CoachStep {
 }
 
 enum CoachScript {
-    /// An iPhone cannot take Apple Pencil, so its Explain step offers Speak and Type only (the mic and the keyboard in the dock)
-    private static var explainStep: CoachStep {
-        if UIDevice.current.userInterfaceIdiom == .phone {
-            // The whole dock is lit (the microphone and the keyboard button in it), since either one is a way to answer
-            return CoachStep(tab: .explain, target: .explainMic, title: "3. Explain it",
-                  text: "Say it or type it: tap the microphone to speak, or the keyboard to type. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
-                  action: "Try it: speak or type.",
-                  guide: "Tap the microphone to speak, or the keyboard to type.",
-                  focus: [.explainMic, .explainPrompt],
-                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic in your own words, then tap Tap to finish."),
-                           .explainTyping: CoachGuide(text: "Type a sentence or two in your own words, then tap Done at the top."),
-                           .explainChecking: CoachGuide(text: "Checking your answer…"),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+    /// Two focused steps on Explain: Speak via the mic dock, and Sketch (iPad) or Type (iPhone) via the mode control.
+    private static var explainSteps: [CoachStep] {
+        let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        let speakStep = CoachStep(
+            tab: .explain,
+            target: .explainMic,
+            title: "3. Speak to explain",
+            text: "Tap the microphone and explain the topic out loud in your own words. Natural phrasing works best.",
+            action: "Try it: tap the mic, say a sentence, then tap Tap to finish.",
+            guide: "Tap the microphone to start speaking.",
+            focus: [.explainMic, .explainPrompt],
+            follow: [
+                .explainSpeaking: CoachGuide(text: "Explain in your own words, then tap Tap to finish."),
+                .explainChecking: CoachGuide(text: "Checking your explanation…"),
+                .explainChecked: CoachGuide(text: "Done! Tap Next to see another way to answer.", done: true)
+            ]
+        )
+
+        let alternateStep: CoachStep
+        if isPhone {
+            alternateStep = CoachStep(
+                tab: .explain,
+                target: .explainModes,
+                title: "4. Type instead",
+                text: "In a quiet spot? Tap the keyboard button inside the dock to write out your answer instead of speaking.",
+                action: "Try it: tap the keyboard button.",
+                guide: "Tap the keyboard button inside the dock.",
+                focus: [.explainModes, .explainPrompt],
+                follow: [
+                    .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done at the top right."),
+                    .explainChecking: CoachGuide(text: "Checking your explanation…"),
+                    .explainChecked: CoachGuide(text: "Answer checked! Tap Next to continue.", done: true)
+                ]
+            )
+        } else {
+            alternateStep = CoachStep(
+                tab: .explain,
+                target: .explainModes,
+                title: "4. Sketch or type",
+                text: "Prefer writing or diagrams? Choose Sketch for Apple Pencil and + shapes/labels, or choose Type.",
+                action: "Try it: open Sketch or Type.",
+                guide: "Tap Sketch or Type in the mode menu.",
+                focus: [.explainModes, .explainPrompt],
+                follow: [
+                    .explainSketching: CoachGuide(text: "Draw or write, or tap + for text and shapes, then tap Done."),
+                    .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done at the top right."),
+                    .explainChecking: CoachGuide(text: "Checking your explanation…"),
+                    .explainChecked: CoachGuide(text: "Answer checked! Tap Next to continue.", done: true)
+                ]
+            )
         }
-        return CoachStep(tab: .explain, target: .explainModes, title: "3. Explain it",
-                  text: "Say it, sketch it or type it. In Sketch, the + button adds text and shapes for a diagram. The engineer shows what was missing. Hints cost \(StudyProgressManager.hintCost) coins, free in this tour.",
-                  action: "Try it: speak, sketch or type.",
-                  guide: "Choose Sketch or Type, or tap the big microphone to speak.",
-                  focus: [.explainModes, .explainMic, .explainPrompt],
-                  follow: [.explainSpeaking: CoachGuide(text: "Explain the topic in your own words, then tap Tap to finish."),
-                           .explainSketching: CoachGuide(text: "Draw, write or add text with +, then tap Done."),
-                           .explainTyping: CoachGuide(text: "Type a sentence or two in your own words, then tap Done."),
-                           .explainChecking: CoachGuide(text: "Checking your answer…"),
-                           .explainChecked: CoachGuide(text: "Your answer is checked. Read the feedback, then tap Next.", done: true)])
+
+        return [speakStep, alternateStep]
     }
 
-    static let steps: [CoachStep] = [
-        CoachStep(tab: .home, character: .side, title: "Welcome to Litmus",
-                  text: "Study a topic, explain it back in your own words, and revise it. Try each step as you go: nothing you study during the tour is saved."),
-        CoachStep(tab: .home, target: .chapters, character: .down, title: "1. Pick a chapter",
-                  text: "Swipe through your chapters and tap one, then choose the topic you want to study today.",
-                  action: "Try it: tap a chapter, then a topic.",
-                  guide: "Tap any chapter card. Swipe sideways to see more.",
-                  focus: [.chapters],
-                  follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
-                           .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters]),
-                           .topicPicked: CoachGuide(text: "Topic chosen. Tap Next to set the timer.", done: true)]),
-        CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
-                  text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
-                  action: "Try it: pick a time, then tap Begin.",
-                  guide: "Tap a focus time, then tap Begin.",
-                  focus: [.timerCard],
-                  follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next to go on.", done: true)],
-                  advances: .timerSkipped),
-        explainStep,
-        CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
-                  text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
-                  action: "Try it: open a deck.",
-                  guide: "Tap any chapter to open its deck.",
-                  focus: [.decks],
-                  follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
-        CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
-                  text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
-        CoachStep(tab: .home, title: "You are ready",
-                  text: "Fill your goal each day to keep your streak. Change the goal or set reminders in Settings, where you can also replay this tour."),
-    ]
+    static var steps: [CoachStep] {
+        [
+            CoachStep(tab: .home, character: .side, title: "Welcome to Litmus",
+                      text: "Study a topic, explain it back in your own words, and revise it. Try each step as you go: nothing you study during the tour is saved."),
+            CoachStep(tab: .home, target: .chapters, character: .down, title: "1. Pick a chapter",
+                      text: "Swipe through your chapters and tap one, then choose the topic you want to study today.",
+                      action: "Try it: tap a chapter, then a topic.",
+                      guide: "Tap any chapter card. Swipe sideways to see more.",
+                      focus: [.chapters],
+                      follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
+                               .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters]),
+                               .topicPicked: CoachGuide(text: "Topic chosen. Tap Next to set the timer.", done: true)]),
+            CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
+                      text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
+                      action: "Try it: pick a time, then tap Begin.",
+                      guide: "Tap a focus time, then tap Begin.",
+                      focus: [.timerCard],
+                      follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next to go on.", done: true)],
+                      advances: .timerSkipped),
+        ] + explainSteps + [
+            CoachStep(tab: .flashcards, target: .decks, title: "5. Revise",
+                      text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
+                      action: "Try it: open a deck.",
+                      guide: "Tap any chapter to open its deck.",
+                      focus: [.decks],
+                      follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
+            CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "6. Fill your daily goal",
+                      text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
+            CoachStep(tab: .home, title: "You are ready",
+                      text: "Fill your goal each day to keep your streak. Change the goal or set reminders in Settings, where you can also replay this tour."),
+        ]
+    }
 }
 
 /// The full-screen overlay that runs the steps.
 struct CoachTourView: View {
     /// Observed here and nowhere higher, so a view that moves redraws only the tour, never the app under it
     @ObservedObject private var store = CoachFrameStore.shared
+    @ObservedObject private var tourState = CoachTourState.shared
     var onStep: (AppNavigationTab) -> Void
     /// The app hides its tab bar while a step is being tried, so the learner cannot wander off the tour
     var onTrying: (Bool) -> Void = { _ in }
@@ -209,9 +264,23 @@ struct CoachTourView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
     @Environment(\.appTextScale) private var textScale
-    @State private var index = 0
+    @State private var index: Int = {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-tourStep"), i + 1 < args.count, let step = Int(args[i + 1]), CoachScript.steps.indices.contains(step) {
+            return step
+        }
+        #endif
+        return 0
+    }()
     /// The learner has the whole screen, and the card is a small bar
-    @State private var trying = false
+    @State private var trying: Bool = {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-tourTry")
+        #else
+        return false
+        #endif
+    }()
     /// True for a moment after Start Over, while the screen is put back and the highlighted parts settle
     @State private var settling = false
     @State private var settleTask: Task<Void, Never>?
@@ -251,22 +320,32 @@ struct CoachTourView: View {
             // The app is drawn in a design-sized space and scaled to the screen (see scaledToDevice), so window frames and
             // fixed distances are converted into that space
             let k = unit(size)
-            let top = Self.windowTopInset * k
+            let top = max(Self.windowTopInset, geo.safeAreaInsets.top) * k
+            let bottom = geo.safeAreaInsets.bottom * k
             // Everything inside the tab content reports window units
-            let local = store.frames.mapValues { f in CGRect(x: f.minX * k, y: f.minY * k, width: f.width * k, height: f.height * k) }
-            let rect = spotlightRect(frames: local)
+            let local: [CoachTarget: CoachTargetFrame] = store.entries.mapValues { entry in
+                let f = entry.frame
+                let scaledFrame = CGRect(x: f.minX * k, y: f.minY * k, width: f.width * k, height: f.height * k)
+                let scaledShape: CoachShape = switch entry.shape {
+                case .capsule: .capsule
+                case .rounded(let r): .rounded(r * k)
+                }
+                return CoachTargetFrame(frame: scaledFrame, shape: scaledShape)
+            }
+            let hole = spotlightHole(entries: local)
+            let rect = hole.rect
             ZStack {
                 if trying {
                     // Right after Start Over the screen is put back and the highlighted parts move, so the highlight waits
                     // for them to settle and then fades in on the final spot instead of jumping about
-                    focusLayer(settling ? [] : focusRects(frames: local, in: size))
-                    tryingBar(size: size, top: top)
+                    focusLayer(settling ? [] : focusHoles(entries: local, in: size))
+                    tryingBar(size: size, top: top, entries: local)
                 } else {
-                    dim(rect: rect)
-                        .animation(reduceMotion || !appeared ? nil : motion, value: rect)
+                    dim(hole: hole)
+                        .animation(reduceMotion || !appeared ? nil : motion, value: hole)
                         .allowsHitTesting(false)
                     blockers(around: rect, in: size)
-                    callout(size: size, rect: rect, top: top)
+                    callout(size: size, rect: rect, top: top, bottom: bottom, entries: local)
                 }
             }
             .task {
@@ -310,7 +389,9 @@ struct CoachTourView: View {
     /// (not the step's card: the learner has read it and asked only to do the action once more)
     private func restartStep() {
         autoNextTask?.cancel()
+        settleTask?.cancel()
         settling = true
+        tourState.explainCanvasActive = false
         onStep(step.tab)
         withAnimation(stateMotion) {
             trying = true
@@ -330,6 +411,7 @@ struct CoachTourView: View {
         autoNextTask?.cancel()
         settleTask?.cancel()
         settling = false
+        tourState.explainCanvasActive = false
         withAnimation(stateMotion) {
             trying = false
             guide = nil
@@ -340,12 +422,13 @@ struct CoachTourView: View {
 
     // MARK: Dim with a hole
 
-    private func dim(rect: CGRect) -> some View {
-        Color.black.opacity(0.72)
+    private func dim(hole: CoachHole) -> some View {
+        let rect = hole.rect
+        return Color.black.opacity(0.72)
             .mask {
                 ZStack {
                     Rectangle()
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
                         .frame(width: rect.width, height: rect.height)
                         .position(x: rect.midX, y: rect.midY)
                         .blendMode(.destinationOut)
@@ -354,7 +437,7 @@ struct CoachTourView: View {
             }
             .overlay {
                 if rect != .zero {
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
                         .stroke(Color.white.opacity(0.75), lineWidth: 2)
                         .frame(width: rect.width, height: rect.height)
                         .position(x: rect.midX, y: rect.midY)
@@ -387,27 +470,28 @@ struct CoachTourView: View {
 
     /// What stays bright during a try. It is all or nothing: if any part the learner needs cannot be found on screen,
     /// nothing is dimmed, so the tour can never shut them out of the thing it is asking for.
-    private func focusRects(frames: [CoachTarget: CGRect], in size: CGSize) -> [(target: CoachTarget, rect: CGRect)] {
+    private func focusHoles(entries: [CoachTarget: CoachTargetFrame], in size: CGSize) -> [(target: CoachTarget, hole: CoachHole)] {
         let wanted = guide?.focus ?? step.focus
         let screen = CGRect(origin: .zero, size: size)
-        let found = wanted.compactMap { target -> (target: CoachTarget, rect: CGRect)? in
-            let r = rect(for: target, in: frames)
+        let found = wanted.compactMap { target -> (target: CoachTarget, hole: CoachHole)? in
+            let h = hole(for: target, in: entries)
+            let r = h.rect
             let seen = r.intersection(screen)
-            return r != .zero && !seen.isNull && seen.width * seen.height > r.width * r.height * 0.4 ? (target, r) : nil
+            return r != .zero && !seen.isNull && seen.width * seen.height > r.width * r.height * 0.4 ? (target, h) : nil
         }
         return found.count == wanted.count ? found : []
     }
 
     /// Dims and blocks everything but the holes, and outlines them in the guide bar's yellow so the eye goes there.
-    private func focusLayer(_ lit: [(target: CoachTarget, rect: CGRect)]) -> some View {
+    private func focusLayer(_ lit: [(target: CoachTarget, hole: CoachHole)]) -> some View {
         // Even-odd filling would turn a target that sits inside another (the keyboard button inside the iPhone's mic dock)
         // back into dimmed, blocked screen, so a target inside another is left to the bigger one's hole
-        let all = lit.map(\.rect)
-        let holes = all.enumerated().filter { i, r in
-            !all.enumerated().contains { j, other in j != i && other.insetBy(dx: -0.5, dy: -0.5).contains(r) && (other != r || j < i) }
+        let all = lit.map(\.hole)
+        let holes = all.enumerated().filter { i, h in
+            !all.enumerated().contains { j, other in j != i && other.rect.insetBy(dx: -0.5, dy: -0.5).contains(h.rect) && (other.rect != h.rect || j < i) }
         }.map(\.element)
         // Something to read is left bright without an outline: the outline means "use this"
-        let ringed = lit.filter { $0.target != .explainPrompt }.map(\.rect)
+        let ringed = lit.filter { $0.target != .explainPrompt }.map(\.hole)
         return ZStack {
             if !holes.isEmpty {
                 Group {
@@ -430,8 +514,9 @@ struct CoachTourView: View {
         .accessibilityHidden(true)
     }
 
-    private func focusRing(_ rect: CGRect) -> some View {
-        let ring = RoundedRectangle(cornerRadius: 28, style: .continuous)
+    private func focusRing(_ hole: CoachHole) -> some View {
+        let rect = hole.rect
+        let ring = RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
             .stroke(AppTheme.typographyYellow, lineWidth: 3)
         return Group {
             if reduceMotion {
@@ -455,12 +540,20 @@ struct CoachTourView: View {
     /// The room each side of the bar needs for the corner buttons when it shares their row
     private static let cornerRoom: CGFloat = 140
 
-    private func tryingBar(size: CGSize, top: CGFloat) -> some View {
-        // On a wide screen the bar sits in the top row, between the back button and the corner buttons, level with them. Where
-        // it would cover them (a narrow or portrait window) it takes a row of its own underneath.
-        let sharesTopRow = size.width >= 700 + 2 * Self.cornerRoom
-        let barWidth = min(700, size.width - 32)
-        let barTop = top + Self.topRowInset + (sharesTopRow ? 0 : 68)
+    private func tryingBar(size: CGSize, top: CGFloat, entries: [CoachTarget: CoachTargetFrame]) -> some View {
+        // On a wide screen (including iPad portrait) the bar sits in the top row between the back button and corner controls;
+        // on narrow screens it takes a row of its own underneath, or sits above the mic dock on Explain when radioCard is on top.
+        let cornerRoom = size.width >= 900 ? Self.cornerRoom : 155
+        let sharesTopRow = size.width >= 760
+        let barWidth = sharesTopRow ? min(700, size.width - 2 * cornerRoom) : min(700, size.width - 32)
+        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : 68)
+        let barTop: CGFloat = {
+            if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive,
+               let micRect = entries[.explainMic]?.frame {
+                return max(defaultBarTop, micRect.minY - barMeasured - 22)
+            }
+            return defaultBarTop
+        }()
         // With large text, or on a bar as narrow as a phone's, the message and the buttons cannot share one row (the message
         // would be cut off): the buttons go under it and the bar grows
         let largeText = textScale > 1.15
@@ -469,9 +562,10 @@ struct CoachTourView: View {
         let nameBesideButtons = stacked && !largeText
         // A dragged bar stays on the screen
         let limitX = max(0, (size.width - barWidth) / 2 - 8)
+        let minDragY = min(0, top + Self.topRowInset - barTop)
         let limitY = max(0, size.height - barTop - barMeasured - 24)
         func kept(_ offset: CGSize) -> CGSize {
-            CGSize(width: min(max(offset.width, -limitX), limitX), height: min(max(offset.height, 0), limitY))
+            CGSize(width: min(max(offset.width, -limitX), limitX), height: min(max(offset.height, minDragY), limitY))
         }
         let position = kept(CGSize(width: barOffset.width + barDrag.width, height: barOffset.height + barDrag.height))
         let done = guide?.done == true
@@ -555,7 +649,7 @@ struct CoachTourView: View {
 
     // MARK: Card
 
-    private func callout(size: CGSize, rect: CGRect, top: CGFloat) -> some View {
+    private func callout(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, entries: [CoachTarget: CoachTargetFrame]) -> some View {
         let wide = sizeClass != .compact
         let character = step.character
         // Never taller than the box
@@ -570,11 +664,11 @@ struct CoachTourView: View {
         // right margin with him standing in the room on its left; centred, it would be as narrow as that room is on both sides
         let phoneCard = !wide && character != nil
         let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : (phoneCard ? size.width - 32 - edge : widest), widest + (phoneCard ? 2 * (edge + 8) : 0)))
-        let centreX = phoneCard ? size.width - 16 - cardWidth / 2 : size.width / 2
-        let centre = CGPoint(x: centreX, y: cardY(size: size, rect: rect, top: top))
+        let centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries)
         return card(leadingRoom: reach)
             .frame(width: cardWidth)
             .fixedSize(horizontal: false, vertical: true)
+            .transaction { $0.animation = nil }
             .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 0.75))
             // A card with nothing to use behind it keeps VoiceOver on itself. One with a highlighted part leaves it reachable
@@ -588,16 +682,15 @@ struct CoachTourView: View {
             .overlay(alignment: .leading) {
                 if let character {
                     CoachCharacterView(character: character, height: characterHeight)
-                        .id(character)          // a new picture pops out again
+                        .id(character)          // a new picture pops out again cleanly without ghosting the old pose
                         .offset(x: -edge)
-                        .transition(.opacity)
+                        .transition(.identity)
                 }
             }
             .scaleEffect(appeared || reduceMotion ? 1 : 0.94)
             .opacity(appeared ? 1 : 0)
             .position(centre)
             .animation(reduceMotion || !appeared ? nil : motion, value: centre)
-            .animation(reduceMotion || !appeared ? nil : motion, value: index)
             .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: appeared)
     }
 
@@ -710,31 +803,104 @@ struct CoachTourView: View {
         if isLast { finish() } else { go(to: index + 1) }
     }
 
+    /// Positions the tutorial card clear of spotlight cutouts, safe areas, and active Explain controls.
+    private func cardCenter(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, cardWidth: CGFloat, phoneCard: Bool, entries: [CoachTarget: CoachTargetFrame]) -> CGPoint {
+        let defaultX = phoneCard ? size.width - 16 - cardWidth / 2 : size.width / 2
+        let half = calloutHeight / 2
+        let minY = top + half + 8
+        let maxY = max(minY, size.height - bottom - half - 16)
+        func clampedY(_ y: CGFloat) -> CGFloat { min(max(y, minY), maxY) }
+
+        guard step.tab == .explain, rect != .zero else {
+            return CGPoint(x: defaultX, y: cardY(size: size, rect: rect, top: top, bottom: bottom))
+        }
+
+        let promptRect = hole(for: .explainPrompt, in: entries).rect
+        let micRect = hole(for: .explainMic, in: entries).rect
+        let modesRect = hole(for: .explainModes, in: entries).rect
+
+        if sizeClass != .compact {
+            // Wide (iPad): anchor beside the left mode menu or below/left of the top-right radio card so none of the
+            // Explain controls (mode menu, radio card, mic dock) are covered.
+            func box(cx: CGFloat, cy: CGFloat) -> CGRect {
+                CGRect(x: cx - cardWidth / 2, y: cy - half, width: cardWidth, height: calloutHeight)
+            }
+            func isClear(_ candidate: CGRect, ignoring target: CoachTarget) -> Bool {
+                let obstacles: [CGRect] = [
+                    (CoachTarget.explainModes, modesRect),
+                    (CoachTarget.explainPrompt, promptRect),
+                    (CoachTarget.explainMic, micRect),
+                ]
+                    .filter { $0.0 != target && $0.1 != .zero }
+                    .map(\.1)
+                return obstacles.allSatisfy { !candidate.insetBy(dx: -12, dy: -12).intersects($0) }
+            }
+
+            if step.target == .explainModes {
+                let cx = min(rect.maxX + 24 + cardWidth / 2, size.width - cardWidth / 2 - 16)
+                let cy = clampedY(max(rect.midY, top + half + 16))
+                if isClear(box(cx: cx, cy: cy), ignoring: .explainModes) {
+                    return CGPoint(x: cx, y: cy)
+                }
+                let belowTop = max(rect.maxY, promptRect.maxY)
+                let belowY = clampedY(belowTop + 20 + half)
+                return CGPoint(x: defaultX, y: belowY)
+            }
+
+            // .explainMic on iPad: sit cleanly above the mic dock
+            let upperFloor = max(modesRect == .zero ? top : modesRect.maxY, promptRect == .zero ? top : promptRect.maxY)
+            let gap = rect.minY - upperFloor
+            if gap >= calloutHeight + 24 {
+                return CGPoint(x: defaultX, y: clampedY((upperFloor + rect.minY) / 2))
+            }
+            return CGPoint(x: defaultX, y: clampedY(rect.minY - 20 - half))
+        }
+
+        // Compact (iPhone): keep clear of both the top radio card and the bottom mic dock (which also houses the keyboard button).
+        let bottomControlMinY = micRect == .zero ? rect.minY : min(rect.minY, micRect.minY)
+        if promptRect != .zero, bottomControlMinY - promptRect.maxY >= calloutHeight + 24 {
+            return CGPoint(x: defaultX, y: clampedY((promptRect.maxY + bottomControlMinY) / 2))
+        }
+        return CGPoint(x: defaultX, y: clampedY(bottomControlMinY - 20 - half))
+    }
+
     /// Below the highlighted part when it fits there, else above it; dead centre when nothing is highlighted. A part too
     /// big for either keeps its highlight, and the card goes to the top, over its heading rather than its controls.
-    private func cardY(size: CGSize, rect: CGRect, top: CGFloat) -> CGFloat {
+    private func cardY(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat) -> CGFloat {
         if rect == .zero { return size.height * 0.5 }
         let half = calloutHeight / 2
-        let roomBelow = size.height - rect.maxY - 36 >= calloutHeight
+        let roomBelow = size.height - bottom - rect.maxY - 36 >= calloutHeight
         let y = roomBelow ? rect.maxY + 20 + half : rect.minY - 20 - half
-        return min(max(y, top + half + 8), size.height - half - 16)
+        return min(max(y, top + half + 8), size.height - bottom - half - 16)
     }
 
     // MARK: Positions
 
     /// The part of the screen kept bright and usable.
-    private func spotlightRect(frames: [CoachTarget: CGRect]) -> CGRect {
-        step.target.map { rect(for: $0, in: frames) } ?? .zero
+    private func spotlightHole(entries: [CoachTarget: CoachTargetFrame]) -> CoachHole {
+        step.target.map { hole(for: $0, in: entries) } ?? .zero
     }
 
-    private func rect(for target: CoachTarget, in frames: [CoachTarget: CGRect]) -> CGRect {
-        guard let frame = frames[target], frame.width > 0 else { return .zero }
-        return frame.insetBy(dx: -8, dy: -8)
+    private func hole(for target: CoachTarget, in entries: [CoachTarget: CoachTargetFrame]) -> CoachHole {
+        guard let entry = entries[target], entry.frame.width > 0 else { return .zero }
+        let rect = entry.frame.insetBy(dx: -8, dy: -8)
+        let maxR = min(rect.width, rect.height) / 2
+        let radius: CGFloat = switch entry.shape {
+        case .capsule: maxR
+        case .rounded(let r): min(r + 8, maxR)
+        }
+        return CoachHole(rect: rect, radius: radius)
     }
 
     private func finish() {
         onFinish()
     }
+}
+
+private struct CoachHole: Equatable {
+    static let zero = CoachHole(rect: .zero, radius: 0)
+    let rect: CGRect
+    let radius: CGFloat
 }
 
 private extension View {
@@ -746,11 +912,12 @@ private extension View {
 
 /// The whole screen with rounded holes in it. Filled, or hit-tested, with the even-odd rule the holes stay open.
 private struct FocusHoles: Shape {
-    let holes: [CGRect]
+    let holes: [CoachHole]
     func path(in rect: CGRect) -> Path {
         var path = Path(rect)
         for hole in holes {
-            path.addRoundedRect(in: hole, cornerSize: CGSize(width: 28, height: 28), style: .continuous)
+            let r = min(hole.radius, min(hole.rect.width, hole.rect.height) / 2)
+            path.addRoundedRect(in: hole.rect, cornerSize: CGSize(width: r, height: r), style: .continuous)
         }
         return path
     }
@@ -783,5 +950,19 @@ private struct CoachCharacterView: View {
             }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
+    }
+}
+
+/// Hosts `CoachTourView` in its own view identity observing `CoachTourState.shared`.
+struct CoachTourOverlayHost: View {
+    let onStep: (AppNavigationTab) -> Void
+    let onTrying: (Bool) -> Void
+    let onFinish: () -> Void
+    @ObservedObject private var tourState = CoachTourState.shared
+
+    var body: some View {
+        if tourState.isShowing {
+            CoachTourView(onStep: onStep, onTrying: onTrying, onFinish: onFinish)
+        }
     }
 }
