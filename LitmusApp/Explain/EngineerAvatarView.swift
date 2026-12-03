@@ -142,7 +142,7 @@ struct EngineerAvatarView: View {
 enum EngineerImages {
     private static var cache: [String: UIImage] = [:]
     private static var warming = false
-    private static let names = ["race_engineer", "engineer_listening", "engineer_confused", "engineer_success"]
+    nonisolated private static let names = ["race_engineer", "engineer_listening", "engineer_confused", "engineer_success"]
 
     static func image(_ name: String) -> UIImage {
         if let c = cache[name] { return c }

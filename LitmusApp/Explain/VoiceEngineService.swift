@@ -45,6 +45,18 @@ final class VoiceEngineService: NSObject {
     /// Synthesizers that have been given something to say and not been stopped since.
     private static var busy: Set<ObjectIdentifier> = []
 
+    /// Speaks through `synthesizer`, keeping the utterance alive and ensuring `.playback` is active.
+    static func speakWithSession(_ utterance: AVSpeechUtterance, on synthesizer: AVSpeechSynthesizer) {
+        if AppAudioSession.currentMode() == .playback {
+            say(utterance, on: synthesizer)
+        } else {
+            Task { @MainActor in
+                await ensurePlaybackSession()
+                say(utterance, on: synthesizer)
+            }
+        }
+    }
+
     /// Speaks through `synthesizer`, keeping the utterance alive.
     static func say(_ utterance: AVSpeechUtterance, on synthesizer: AVSpeechSynthesizer) {
         recentUtterances.append(utterance)
@@ -74,12 +86,13 @@ final class VoiceEngineService: NSObject {
         // Shared, so whoever is speaking now hears about the words
         Self.relay.owner = self
         if synthesizer.delegate == nil { synthesizer.delegate = Self.relay }
-        if Self.sessionReady {
+        if AppAudioSession.currentMode() == .playback {
             Self.say(utterance, on: synthesizer)
         } else {
-            // The first line waits for the audio session, so the session change cannot cut it off mid-sentence
+            // Wait for the audio session off-main-thread when switching back from `.record` or `.ambient`,
+            // so the engineer's voice cannot be cut off or misrouted mid-sentence.
             Task { @MainActor in
-                await Self.prepareAudioSession()
+                await Self.ensurePlaybackSession()
                 if self.current === utterance { Self.say(utterance, on: self.synthesizer) }
             }
         }
@@ -117,15 +130,13 @@ final class VoiceEngineService: NSObject {
 
     // MARK: - Audio session
 
-    private static var sessionReady = false
-
-    /// The session is set up once, off the main thread (AVAudioSession calls can block it and make the UI lag)
-    private static func prepareAudioSession() async {
-        guard !sessionReady else { return }
+    /// Configures `.playback` off the main thread whenever the session isn't already in `.playback`
+    /// (for example after `LiveSpeechRecorder` switched it to `.record`).
+    private static func ensurePlaybackSession() async {
+        guard AppAudioSession.currentMode() != .playback else { return }
         await Task.detached(priority: .userInitiated) {
             try? AppAudioSession.applyBlocking(.playback)
         }.value
-        sessionReady = true
     }
 
     // MARK: - Events from the relay

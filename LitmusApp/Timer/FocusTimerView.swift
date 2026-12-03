@@ -442,6 +442,8 @@ public struct FocusTimerView: View {
                                 Text("Lap 1/1 · \(Int(displayProgress * 100))% complete")
                                     .scaledFont(size: 13, weight: .bold)
                                     .foregroundStyle(Color(white: 0.55))
+                                    .contentTransition(.numericText())
+                                    .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: Int(displayProgress * 100))
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
                                     .padding(.trailing, 24)
@@ -455,6 +457,8 @@ public struct FocusTimerView: View {
                             Text(timeRemainingFormatted)
                                 .font(.system(size: 76, weight: .regular).monospacedDigit())
                                 .foregroundStyle(Color.white)
+                                .contentTransition(.numericText(countsDown: true))
+                                .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: focusSecondsRemaining)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -746,6 +750,8 @@ public struct FocusTimerView: View {
                     Text(startLabel)
                         .scaledFont(size: 18, weight: .semibold)
                         .foregroundStyle(.white)
+                        .contentTransition(.opacity)
+                        .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: startLabel)
                         .frame(width: 104, height: 42)
                 }
                 .litmusProminentGlassButton()

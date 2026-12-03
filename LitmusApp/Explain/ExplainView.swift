@@ -81,6 +81,7 @@ struct ExplainView: View {
     @State private var hintsPaid: Bool = false
     @State private var typedText: String = ""
     @State private var isListeningStage = false
+    @State private var micAppeared = false
     @State private var showLeaveWarning = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The parts of the review the learner has opened with Show more
@@ -241,6 +242,7 @@ struct ExplainView: View {
 
     /// Leaves the explanation and returns to the Explain start page.
     private func leaveExplanation() {
+        let wasReviewed = hasEvaluated
         stopRecordingIfNeeded()
         voice.stop()
         withAnimation(AppMotionSystem.fluidSpring) {
@@ -258,6 +260,7 @@ struct ExplainView: View {
             isActivelyExplaining = false
         }
         feedback.reset()
+        if wasReviewed && isTabActive { CoachDemo.send(.explainReviewClosed) }
     }
 
     private func restartAttempt() {
@@ -603,20 +606,28 @@ struct ExplainView: View {
             speakRadioLine()
         }
         .onChange(of: showSummary) { _, showing in if showing { onSessionSummary?(explainSeconds) } }
-        #if DEBUG
-        // Layout checking only: opens the session summary straight away, with no graded answer behind it
         .onAppear {
+            if isTabActive {
+                if reduceMotion { micAppeared = true }
+                else {
+                    micAppeared = false
+                    withAnimation(.smooth(duration: 0.36).delay(0.06)) { micAppeared = true }
+                }
+            }
+            #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-debugSummary") {
                 hasEvaluated = true; clarityScore = 90; showSummary = true; isActivelyExplaining = true
             }
+            #endif
         }
-        #endif
         // The stage changes are visual (the dock grows, the screen fades), so VoiceOver is told in words
         .onChange(of: isListeningStage) { _, listening in
             if listening {
                 AccessibilityNotification.Announcement("Listening. Explain the topic in your own words.").post()
                 // Tapping the microphone is the try. The tour must not wait for audio to start, which can be slow or fail
                 CoachDemo.send(.explainSpeaking)
+            } else if !isEvaluating && !evaluated && activeInputMode == nil {
+                CoachDemo.send(.explainExitedMode)
             }
         }
         .onChange(of: isEvaluating) { _, checking in
@@ -638,8 +649,17 @@ struct ExplainView: View {
             if showing { AccessibilityNotification.Announcement("Session summary").post() }
         }
         .onChange(of: isTabActive) { _, active in
-            if active { StartLightsSound.shared.radioNotification(); lastSpokenLine = ""; speakRadioLine() }
-            else {
+            if active {
+                StartLightsSound.shared.radioNotification(); lastSpokenLine = ""; speakRadioLine()
+                if reduceMotion { micAppeared = true }
+                else {
+                    micAppeared = false
+                    withAnimation(.smooth(duration: 0.36).delay(0.06)) { micAppeared = true }
+                }
+            } else {
+                micAppeared = false
+                isFieldFocused = false
+                stopRecordingIfNeeded()
                 speechTask?.cancel(); lastSpokenLine = ""; voice.stop(); VoiceEngineService.silence(speechSynthesizer)
                 // Leaving Explain from the debrief, hints or summary starts fresh next time, instead of coming back to a stuck screen
                 if reviewingResult { leaveExplanation() }
@@ -679,6 +699,7 @@ struct ExplainView: View {
         .onChange(of: activeInputMode) { _, mode in
             // The tour's guide follows the way of answering that was opened
             if mode == .write { CoachDemo.send(.explainSketching) } else if mode == .type { CoachDemo.send(.explainTyping) }
+            else if !isRecording && !isEvaluating && !evaluated { CoachDemo.send(.explainExitedMode) }
             CoachTourState.shared.explainCanvasActive = (mode == .write || mode == .type || isEvaluating || evaluated)
             if mode != nil {
                 isActivelyExplaining = true
@@ -690,6 +711,8 @@ struct ExplainView: View {
             CoachTourState.shared.explainCanvasActive = (activeInputMode == .write || activeInputMode == .type || busy)
         }
         .onDisappear {
+            isFieldFocused = false
+            stopRecordingIfNeeded()
             CoachTourState.shared.explainCanvasActive = false
         }
     }
@@ -843,6 +866,8 @@ struct ExplainView: View {
         .litmusGlass(in: shape)
         // The tour lights the glass itself, not the margin beside it
         .coachTarget(.explainMic, cornerRadius: 36, active: isTabActive && activeInputMode == nil)
+        .scaleEffect(micAppeared || reduceMotion ? 1 : 0.96)
+        .opacity(micAppeared || reduceMotion ? 1 : 0)
         .padding(.horizontal, isCompact ? 16 : 36)
     }
 
@@ -1024,7 +1049,7 @@ struct ExplainView: View {
         if target == .speak {
             beginListening()
         } else {
-            withAnimation(AppMotionSystem.snappy) {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) {
                 activeInputMode = target
                 inputMode = mode
                 isActivelyExplaining = true
@@ -1787,8 +1812,8 @@ struct ExplainView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .opacity(debriefShown ? 1 : 0)
-        .offset(y: debriefShown ? 0 : 14)
-        .animation(.smooth(duration: 0.5).delay(0.15 + Double(order) * 0.14), value: debriefShown)
+        .offset(y: (debriefShown || reduceMotion) ? 0 : 14)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.5).delay(0.15 + Double(order) * 0.14), value: debriefShown)
     }
 
     private var miniCoin: some View {
@@ -1804,7 +1829,7 @@ struct ExplainView: View {
             guard spendCoins(StudyProgressManager.hintCost) else { showNotEnoughCoins = true; return }
             hintsPaid = true
         }
-        withAnimation(AppMotionSystem.fluidSpring) { showHintsCarousel = true }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.fluidSpring) { showHintsCarousel = true }
     }
 
     // MARK: - Dynamic Debrief Feedback Rows for Well Done / Mastery
@@ -1942,6 +1967,8 @@ struct ExplainView: View {
                         VStack(spacing: 2) {
                             (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
                                 .scaledFont(size: 26, weight: .regular)
+                                .contentTransition(.numericText())
+                                .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: coinsEarned)
                             Text(coinsEarned > 0 ? "1 coin for each timer checkpoint passed" : "Pass a timer checkpoint to earn coins")
                                 .scaledFont(size: 15)
                                 .foregroundStyle(.white.opacity(0.75))
@@ -2042,6 +2069,7 @@ struct ExplainView: View {
             Text(String(format: "%02d:%02d", seconds / 60, seconds % 60))
                 .font(.system(size: timeSize, weight: .regular).monospacedDigit())
                 .foregroundStyle(.white)
+                .contentTransition(.numericText())
             Text(label)
                 .scaledFont(size: labelSize, weight: .regular)
                 .foregroundStyle(.white.opacity(0.6))
@@ -2380,7 +2408,7 @@ struct ExplainView: View {
         } else {
             let utterance = AVSpeechUtterance(string: textToSpeak)
             VoiceEngineService.configure(utterance)
-            VoiceEngineService.say(utterance, on: speechSynthesizer)
+            VoiceEngineService.speakWithSession(utterance, on: speechSynthesizer)
         }
     }
 }

@@ -120,11 +120,15 @@ final class LiveSpeechRecorder: ObservableObject {
         if usingFallback {
             fallback?.stop()
             isRecording = false
+            AppAudioSession.invalidateIfRecording()
+            Task { if !self.isRecording { try? await AppAudioSession.apply(.playback) } }
             return
         }
         guard isRecording else { return }
         isRecording = false
         if #available(iOS 26.0, *) { stopAnalyzer() }
+        AppAudioSession.invalidateIfRecording()
+        Task { if !self.isRecording { try? await AppAudioSession.apply(.playback) } }
     }
 
     @available(iOS 26.0, *)

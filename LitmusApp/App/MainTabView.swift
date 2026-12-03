@@ -16,6 +16,8 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.litmusCanvasWidth) private var canvasWidth
     @StateObject private var feedback = FeedbackViewModel(transport: LitmusApp.transport)
     @AppStorage("hasCompletedSuperLicenseOnboarding") private var hasCompletedOnboarding = false
 
@@ -150,6 +152,7 @@ struct MainTabView: View {
                     resetAttempt()
                     selectedTab = .explain
                 }
+                CoachDemo.send(.timerCompleted)
             },
             asSheet: asSheet
         )
@@ -206,6 +209,7 @@ struct MainTabView: View {
                             resetAttempt()
                             selectedTab = .explain
                         }
+                        CoachDemo.send(.timerCompleted)
                     }
                 )
                 // Arrives with a fade over the start lights, which stay under it until it is fully there
@@ -242,6 +246,7 @@ struct MainTabView: View {
             )
             .zIndex(300)
         }
+        .frame(maxWidth: canvasWidth)
         .background(AppTheme.trackAsphalt.ignoresSafeArea())
         .tint(.white)
         .preferredColorScheme(.dark)
@@ -251,7 +256,7 @@ struct MainTabView: View {
             if running { beforeTour = (chosenTopic, customTopicText, focusMinutes) }
             feedback.modelContext = running ? nil : modelContext
         }
-        // The tour: once after first-time setup, and again when Settings asks for it
+        // The tour: starts immediately once first-time setup finishes, or when Settings asks for it
         .task(id: showOnboarding) {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-tourStep") {
@@ -260,16 +265,18 @@ struct MainTabView: View {
                     showOnboarding = false
                     return
                 }
-                try? await Task.sleep(for: .milliseconds(350))
+                await Task.yield()
                 showTour = true
                 return
             }
             #endif
             guard !showOnboarding, hasCompletedOnboarding, !hasSeenTour else { return }
-            // Let the dashboard settle before the pointer arrives
-            try? await Task.sleep(for: .milliseconds(1400))
+            await Task.yield()
             guard !Task.isCancelled, !showOnboarding else { return }
             withAnimation(.smooth(duration: 0.3)) { showTour = true }
+        }
+        .onChange(of: selectedTab) { _, tab in
+            if showTour { CoachDemo.send(.enteredTab(tab)) }
         }
         // Actionable: the button takes them to where a topic is chosen
         .alert("Choose a Study Topic", isPresented: $showTopicRequired) {
@@ -292,6 +299,7 @@ struct MainTabView: View {
                 recordStudiedTime()
                 abortLap()
                 WidgetSync.refresh(fallback: sessionTopic)
+                CoachDemo.send(.timerAborted)
             }
         } message: {
             Text(lapElapsedSeconds >= Self.shortestStudy
@@ -302,7 +310,9 @@ struct MainTabView: View {
             ReviseView(cards: FlashcardLibrary.cards(for: sessionTopic), coins: progress.coins) {
                 showRevise = false
                 resetAttempt()
-                selectedTab = .flashcards
+                withAnimation(reduceMotion ? nil : AppMotionSystem.fluidPageSpring) {
+                    selectedTab = .flashcards
+                }
             }
         }
         // iPhone: the first-time setup is the system's own sheet, over a plain backdrop so the dashboard never shows
@@ -334,7 +344,7 @@ struct MainTabView: View {
             showSettings = false
             settingsTabBarHidden = false
             Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(600))
+                await Task.yield()
                 selectedTab = .home
                 withAnimation(.smooth(duration: 0.3)) { showTour = true }
             }
@@ -602,7 +612,8 @@ struct MainTabView: View {
                         .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in
                             Task { @MainActor in
                                 try? await Task.sleep(for: .milliseconds(400))
-                                topInset = Self.windowTopInset
+                                let nextInset = Self.windowTopInset
+                                if abs(nextInset - topInset) >= 1 { topInset = nextInset }
                             }
                         }
                 }
@@ -701,7 +712,11 @@ struct MainTabView: View {
 
     /// The tour moves to a step: whatever was opened while trying the last one is closed first.
     private func coachMove(to tab: AppNavigationTab) {
-        closeDemoScreens()
+        let needsReset = selectedTab != tab
+            || isLapActive || showStartLights || showCongratulations
+            || showTopicChange || showRevise || showSettings
+            || isActivelyExplaining || isRecording || tourState.explainCanvasActive
+        if needsReset { closeDemoScreens() }
         // The timer and the explanation need a topic to demonstrate with
         if tab == .timer || tab == .explain, customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             let catalog = CurriculumCatalog.shared
@@ -717,6 +732,7 @@ struct MainTabView: View {
     }
 
     private func closeDemoScreens() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         if isLapActive || showStartLights || showCongratulations {
             abortLap()
             withAnimation(.smooth(duration: 0.3)) { showStartLights = false; showCongratulations = false }

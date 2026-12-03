@@ -64,7 +64,9 @@ public struct HintsView: View {
 
     @State private var activeIndex: Int = 0
     @State private var rootWidth: CGFloat = 1194
+    @State private var bulbLit = false
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.appReduceMotion) private var reduceMotion
     private var isPhone: Bool { sizeClass == .compact }
 
     public init(
@@ -81,7 +83,10 @@ public struct HintsView: View {
 
     
     public var body: some View {
-        if isPhone { phoneBody } else { tabletBody }
+        Group {
+            if isPhone { phoneBody } else { tabletBody }
+        }
+        .onAppear { bulbLit = true }
     }
 
     /// An iPhone: one column the width of the screen, the cards at a reading size, the two choices side by side at the
@@ -98,6 +103,7 @@ public struct HintsView: View {
                         .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(AppTheme.focusGold)
                         .shadow(color: AppTheme.focusGold.opacity(0.6), radius: 10)
+                        .symbolEffect(.bounce, value: bulbLit && !reduceMotion)
                     Spacer(minLength: 0)
                     Image("engineer_hints")
                         .resizable()
@@ -182,6 +188,7 @@ public struct HintsView: View {
                         .font(.system(size: 42, weight: .bold))
                         .foregroundStyle(AppTheme.focusGold)
                         .shadow(color: AppTheme.focusGold.opacity(0.6), radius: 14)
+                        .symbolEffect(.bounce, value: bulbLit && !reduceMotion)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // The same place as the Topic heading on the other Explain screens

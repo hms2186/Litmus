@@ -68,6 +68,7 @@ struct StartLightsView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Start lights: \(lit) of \(count) on")
         .task { await run() }
+        .onDisappear { StartLightsSound.shared.stopSequence() }
     }
 
     private func light(isOn: Bool) -> some View {
@@ -93,7 +94,10 @@ struct StartLightsView: View {
 
     private func run() async {
         withAnimation(.smooth(duration: 0.5)) { appeared = true }
+        let prewarm = Task { await StartLightsSound.shared.prepareSequence() }
         try? await Task.sleep(for: .seconds(0.5))
+        _ = prewarm
+        guard !Task.isCancelled else { return }
         let clock = ContinuousClock()
         let start = clock.now
         // The recording's five beeps (a second apart) are the five lights: each light comes on with its beep, and the
@@ -114,7 +118,6 @@ struct StartLightsView: View {
                 if lit < count { try? await Task.sleep(for: .seconds(step)) }
             }
             try? await Task.sleep(for: .seconds(0.5))
-            StartLightsSound.shared.lightsOut()
         }
         // Taken off screen before the lights are out (the tour closed its demo): no timer starts
         guard !Task.isCancelled else { return }

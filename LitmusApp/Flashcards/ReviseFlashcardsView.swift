@@ -32,6 +32,7 @@ public struct ReviseFlashcardsView: View {
     @State private var selectedMissedCards: [FlashcardItem]?
     @State private var selectedSubjectFilter: String = "SOCIAL"
     @State private var selectedCardId: String = "money_and_credit"
+    @Environment(\.appReduceMotion) private var reduceMotion
     
     private let availableSubjects = ["SOCIAL", "SCIENCE"]
     
@@ -119,7 +120,14 @@ public struct ReviseFlashcardsView: View {
                 
                 Spacer()
                 
-                Picker("Subject", selection: $selectedSubjectFilter) {
+                Picker("Subject", selection: Binding(
+                    get: { selectedSubjectFilter },
+                    set: { next in
+                        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) {
+                            selectedSubjectFilter = next
+                        }
+                    }
+                )) {
                     ForEach(availableSubjects, id: \.self) { subj in
                         Text(subj).tag(subj)
                     }

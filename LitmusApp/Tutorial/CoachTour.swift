@@ -20,9 +20,10 @@ enum CoachTarget: Hashable {
 /// Something the learner did that the tour follows.
 enum CoachEvent: Hashable {
     case chapterOpened, chapterClosed, topicPicked
-    case timerStarted, timerSkipped
-    case explainSpeaking, explainSketching, explainTyping, explainChecking, explainChecked
-    case deckOpened
+    case timerStarted, timerSkipped, timerCompleted, timerAborted
+    case explainSpeaking, explainSketching, explainTyping, explainExitedMode, explainChecking, explainChecked, explainReviewClosed
+    case deckOpened, deckClosed
+    case enteredTab(AppNavigationTab)
 }
 
 /// What the guide bar says while a step is being tried. `done` means the learner has tried it, and Next is offered.
@@ -154,8 +155,8 @@ struct CoachStep {
     var focus: [CoachTarget] = []
     /// How the guide bar follows what the learner does
     var follow: [CoachEvent: CoachGuide] = [:]
-    /// Doing this has already moved the app on to the next step's screen, so the tour moves with it
-    var advances: CoachEvent? = nil
+    /// Doing any of these has already moved the app on to the next step's screen or completed the milestone
+    var advances: Set<CoachEvent> = []
     /// Once the step has been done right, the tour moves on by itself this many seconds after the event (long enough to see
     /// the result); Next in the bar goes at once
     var autoNext: [CoachEvent: Double] = [:]
@@ -170,14 +171,17 @@ enum CoachScript {
             target: .explainMic,
             title: "3. Speak to explain",
             text: "Tap the microphone and explain the topic out loud in your own words. Natural phrasing works best.",
-            action: "Try it: tap the mic, say a sentence, then tap Tap to finish.",
+            action: "Try it: tap the mic to explain aloud.",
             guide: "Tap the microphone to start speaking.",
             focus: [.explainMic, .explainPrompt],
             follow: [
-                .explainSpeaking: CoachGuide(text: "Explain in your own words, then tap Tap to finish."),
+                .explainSpeaking: CoachGuide(text: isPhone ? "Speaking active! Next up: Type…" : "Speaking active! Next up: Sketch or Type…", done: true, focus: [.explainMic, .explainPrompt]),
+                .explainExitedMode: CoachGuide(text: "Tap the microphone to start speaking.", focus: [.explainMic, .explainPrompt]),
                 .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                .explainChecked: CoachGuide(text: "Done! Tap Next to see another way to answer.", done: true)
-            ]
+                .explainChecked: CoachGuide(text: isPhone ? "Done! Next up: Type…" : "Done! Next up: Sketch or Type…", done: true)
+            ],
+            advances: [.explainReviewClosed],
+            autoNext: [.explainSpeaking: 1.5, .explainChecked: 1.5]
         )
 
         let alternateStep: CoachStep
@@ -191,10 +195,13 @@ enum CoachScript {
                 guide: "Tap the keyboard button inside the dock.",
                 focus: [.explainModes, .explainPrompt],
                 follow: [
-                    .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done at the top right."),
+                    .explainTyping: CoachGuide(text: "Type canvas opened! Moving to Revise…", done: true),
+                    .explainExitedMode: CoachGuide(text: "Tap the keyboard button inside the dock.", focus: [.explainModes, .explainPrompt]),
                     .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                    .explainChecked: CoachGuide(text: "Answer checked! Tap Next to continue.", done: true)
-                ]
+                    .explainChecked: CoachGuide(text: "Answer checked! Moving to Revise…", done: true)
+                ],
+                advances: [.explainReviewClosed],
+                autoNext: [.explainTyping: 1.4, .explainChecked: 1.5]
             )
         } else {
             alternateStep = CoachStep(
@@ -206,11 +213,14 @@ enum CoachScript {
                 guide: "Tap Sketch or Type in the mode menu.",
                 focus: [.explainModes, .explainPrompt],
                 follow: [
-                    .explainSketching: CoachGuide(text: "Draw or write, or tap + for text and shapes, then tap Done."),
-                    .explainTyping: CoachGuide(text: "Type a sentence or two, then tap Done at the top right."),
+                    .explainSketching: CoachGuide(text: "Sketch canvas opened! Moving to Revise…", done: true),
+                    .explainTyping: CoachGuide(text: "Type canvas opened! Moving to Revise…", done: true),
+                    .explainExitedMode: CoachGuide(text: "Tap Sketch or Type in the mode menu.", focus: [.explainModes, .explainPrompt]),
                     .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                    .explainChecked: CoachGuide(text: "Answer checked! Tap Next to continue.", done: true)
-                ]
+                    .explainChecked: CoachGuide(text: "Answer checked! Moving to Revise…", done: true)
+                ],
+                advances: [.explainReviewClosed],
+                autoNext: [.explainSketching: 1.4, .explainTyping: 1.4, .explainChecked: 1.5]
             )
         }
 
@@ -227,22 +237,24 @@ enum CoachScript {
                       guide: "Tap any chapter card. Swipe sideways to see more.",
                       focus: [.chapters],
                       follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
-                               .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters]),
-                               .topicPicked: CoachGuide(text: "Topic chosen. Tap Next to set the timer.", done: true)]),
+                               .chapterClosed: CoachGuide(text: "Tap any chapter card. Swipe sideways to see more.", focus: [.chapters])],
+                      advances: [.topicPicked]),
             CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
                       text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
                       action: "Try it: pick a time, then tap Begin.",
                       guide: "Tap a focus time, then tap Begin.",
                       focus: [.timerCard],
-                      follow: [.timerStarted: CoachGuide(text: "The lights go out, then your focus timer runs. Tap Next to go on.", done: true)],
-                      advances: .timerSkipped),
+                      follow: [.timerStarted: CoachGuide(text: "Tap Finish (or wait for 0:00) to move on to Explain.", done: true),
+                               .timerAborted: CoachGuide(text: "Tap a focus time, then tap Begin.", focus: [.timerCard])],
+                      advances: [.timerSkipped, .timerCompleted]),
         ] + explainSteps + [
             CoachStep(tab: .flashcards, target: .decks, title: "5. Revise",
                       text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
                       action: "Try it: open a deck.",
                       guide: "Tap any chapter to open its deck.",
                       focus: [.decks],
-                      follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then tap Next.", done: true)]),
+                      follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then go back or tap Next.", done: true)],
+                      advances: [.deckClosed]),
             CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "6. Fill your daily goal",
                       text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
             CoachStep(tab: .home, title: "You are ready",
@@ -289,14 +301,18 @@ struct CoachTourView: View {
     /// Where the small bar has been dragged to
     @State private var barOffset = CGSize.zero
     @GestureState private var barDrag = CGSize.zero
-    /// The measured height of the card, used to keep it clear of the spotlight and to size the character
+    /// The measured height of the card, cached per step so revisiting Next/Back never bounces vertically
     @State private var calloutHeight: CGFloat = 200
+    @State private var calloutHeights: [Int: CGFloat] = [:]
+    @State private var lastHole: CoachHole = .zero
     /// The guide bar's height, which grows with the text
     @State private var barMeasured: CGFloat = 64
     /// False for the first frames: the card is placed before anything is allowed to animate, so it opens where it belongs
     @State private var appeared = false
     /// The pending move on to the next step after a step has been done right
     @State private var autoNextTask: Task<Void, Never>?
+    /// True when the app already navigated to the next step's tab, so `onStep` does not reset the newly entered screen
+    @State private var suppressNextStepMove = false
 
     /// Every move in the tour: quick, and settling without a bounce
     private var motion: Animation { .smooth(duration: 0.3) }
@@ -341,25 +357,60 @@ struct CoachTourView: View {
                     focusLayer(settling ? [] : focusHoles(entries: local, in: size))
                     tryingBar(size: size, top: top, entries: local)
                 } else {
+                    let animateHole = !reduceMotion && appeared && hole != .zero && lastHole != .zero
                     dim(hole: hole)
-                        .animation(reduceMotion || !appeared ? nil : motion, value: hole)
+                        .animation(animateHole ? motion : nil, value: hole)
                         .allowsHitTesting(false)
                     blockers(around: rect, in: size)
                     callout(size: size, rect: rect, top: top, bottom: bottom, entries: local)
                 }
             }
+            .onChange(of: hole) { old, _ in lastHole = old }
             .task {
-                try? await Task.sleep(for: .milliseconds(80))
+                await Task.yield()
                 appeared = true
             }
-            .task(id: index) { onStep(step.tab) }
+            .task(id: index) {
+                if suppressNextStepMove {
+                    suppressNextStepMove = false
+                    return
+                }
+                onStep(step.tab)
+            }
         }
         .ignoresSafeArea()
         .transition(.opacity)
         .onReceive(NotificationCenter.default.publisher(for: .litmusCoachEvent)) { note in
             guard let event = note.object as? CoachEvent else { return }
-            if event == step.advances { go(to: index + 1) }
-            else if let next = step.follow[event] {
+            if case .enteredTab(let tab) = event {
+                guard tab != step.tab else { return }
+                if let targetIndex = CoachScript.steps[index...].firstIndex(where: { $0.tab == tab })
+                    ?? CoachScript.steps.firstIndex(where: { $0.tab == tab }) {
+                    go(to: targetIndex, fromAppNavigation: true)
+                }
+                return
+            }
+            if step.advances.contains(event) {
+                let fromNavigation = event == .topicPicked || event == .timerSkipped || event == .timerCompleted
+                go(to: index + 1, fromAppNavigation: fromNavigation)
+                return
+            }
+            // If Sketch or Type opens while still on the Speak step, switch directly into the Sketch/Type step so
+            // neither the Speak banner nor the bottom mic spotlight stays orphaned over the Type/Sketch canvas.
+            if step.tab == .explain, step.target == .explainMic,
+               (event == .explainTyping || event == .explainSketching),
+               CoachScript.steps.indices.contains(index + 1) {
+                autoNextTask?.cancel()
+                settleTask?.cancel()
+                settling = false
+                barOffset = .zero
+                suppressNextStepMove = true
+                index += 1
+            }
+            if event == .explainTyping || event == .explainSketching {
+                tourState.explainCanvasActive = true
+            }
+            if let next = step.follow[event] {
                 // Doing it straight from the highlighted part starts the try as well
                 if !trying { startTrying() }
                 // Once the step has been tried, a later "not yet" message does not take Next away again
@@ -400,43 +451,45 @@ struct CoachTourView: View {
         }
         settleTask?.cancel()
         settleTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(650))
+            try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
             withAnimation(stateMotion) { settling = false }
         }
     }
 
-    private func go(to next: Int) {
+    private func go(to next: Int, fromAppNavigation: Bool = false) {
         guard CoachScript.steps.indices.contains(next) else { return }
         autoNextTask?.cancel()
         settleTask?.cancel()
         settling = false
         tourState.explainCanvasActive = false
-        withAnimation(stateMotion) {
-            trying = false
-            guide = nil
-            barOffset = .zero
-            index = next
-        }
+        if fromAppNavigation { suppressNextStepMove = true }
+        trying = false
+        guide = nil
+        barOffset = .zero
+        index = next
     }
 
     // MARK: Dim with a hole
 
     private func dim(hole: CoachHole) -> some View {
         let rect = hole.rect
+        let hasHole = rect.width > 0 && rect.height > 0
         return Color.black.opacity(0.72)
             .mask {
                 ZStack {
                     Rectangle()
-                    RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
-                        .frame(width: rect.width, height: rect.height)
-                        .position(x: rect.midX, y: rect.midY)
-                        .blendMode(.destinationOut)
+                    if hasHole {
+                        RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
+                            .frame(width: rect.width, height: rect.height)
+                            .position(x: rect.midX, y: rect.midY)
+                            .blendMode(.destinationOut)
+                    }
                 }
                 .compositingGroup()
             }
             .overlay {
-                if rect != .zero {
+                if hasHole {
                     RoundedRectangle(cornerRadius: hole.radius, style: .continuous)
                         .stroke(Color.white.opacity(0.75), lineWidth: 2)
                         .frame(width: rect.width, height: rect.height)
@@ -548,7 +601,7 @@ struct CoachTourView: View {
         let barWidth = sharesTopRow ? min(700, size.width - 2 * cornerRoom) : min(700, size.width - 32)
         let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : 68)
         let barTop: CGFloat = {
-            if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive,
+            if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive, guide?.done != true,
                let micRect = entries[.explainMic]?.frame {
                 return max(defaultBarTop, micRect.minY - barMeasured - 22)
             }
@@ -652,8 +705,9 @@ struct CoachTourView: View {
     private func callout(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, entries: [CoachTarget: CoachTargetFrame]) -> some View {
         let wide = sizeClass != .compact
         let character = step.character
+        let effectiveHeight = calloutHeights[index] ?? calloutHeight
         // Never taller than the box
-        let characterHeight = min(wide ? 190 : 128, calloutHeight - 20)
+        let characterHeight = min(wide ? 190 : 128, max(110, effectiveHeight - 20))
         let characterWidth = character.map { characterHeight * $0.aspect } ?? 0
         let edge = character.map { characterWidth * $0.edge } ?? 0     // what stands left of the card
         let reach = characterWidth - edge                              // his fingers, over the card
@@ -664,7 +718,7 @@ struct CoachTourView: View {
         // right margin with him standing in the room on its left; centred, it would be as narrow as that room is on both sides
         let phoneCard = !wide && character != nil
         let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : (phoneCard ? size.width - 32 - edge : widest), widest + (phoneCard ? 2 * (edge + 8) : 0)))
-        let centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries)
+        let centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries, height: effectiveHeight)
         return card(leadingRoom: reach)
             .frame(width: cardWidth)
             .fixedSize(horizontal: false, vertical: true)
@@ -676,6 +730,9 @@ struct CoachTourView: View {
             // Changes of a point or less are ignored: pixel rounding makes the height differ by a fraction with the
             // card's position, and following that moves the card, which changes the height again, for ever
             .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded(.up) } action: { height in
+                if abs(height - (calloutHeights[index] ?? 0)) > 1 {
+                    calloutHeights[index] = height
+                }
                 if abs(height - calloutHeight) > 1 { calloutHeight = height }
             }
             // Out of the middle of the left edge
@@ -684,6 +741,7 @@ struct CoachTourView: View {
                     CoachCharacterView(character: character, height: characterHeight)
                         .id(character)          // a new picture pops out again cleanly without ghosting the old pose
                         .offset(x: -edge)
+                        .transaction { $0.animation = nil }
                         .transition(.identity)
                 }
             }
@@ -804,15 +862,15 @@ struct CoachTourView: View {
     }
 
     /// Positions the tutorial card clear of spotlight cutouts, safe areas, and active Explain controls.
-    private func cardCenter(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, cardWidth: CGFloat, phoneCard: Bool, entries: [CoachTarget: CoachTargetFrame]) -> CGPoint {
+    private func cardCenter(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, cardWidth: CGFloat, phoneCard: Bool, entries: [CoachTarget: CoachTargetFrame], height: CGFloat) -> CGPoint {
         let defaultX = phoneCard ? size.width - 16 - cardWidth / 2 : size.width / 2
-        let half = calloutHeight / 2
+        let half = height / 2
         let minY = top + half + 8
         let maxY = max(minY, size.height - bottom - half - 16)
         func clampedY(_ y: CGFloat) -> CGFloat { min(max(y, minY), maxY) }
 
         guard step.tab == .explain, rect != .zero else {
-            return CGPoint(x: defaultX, y: cardY(size: size, rect: rect, top: top, bottom: bottom))
+            return CGPoint(x: defaultX, y: cardY(size: size, rect: rect, top: top, bottom: bottom, height: height))
         }
 
         let promptRect = hole(for: .explainPrompt, in: entries).rect
@@ -823,7 +881,7 @@ struct CoachTourView: View {
             // Wide (iPad): anchor beside the left mode menu or below/left of the top-right radio card so none of the
             // Explain controls (mode menu, radio card, mic dock) are covered.
             func box(cx: CGFloat, cy: CGFloat) -> CGRect {
-                CGRect(x: cx - cardWidth / 2, y: cy - half, width: cardWidth, height: calloutHeight)
+                CGRect(x: cx - cardWidth / 2, y: cy - half, width: cardWidth, height: height)
             }
             func isClear(_ candidate: CGRect, ignoring target: CoachTarget) -> Bool {
                 let obstacles: [CGRect] = [
@@ -850,7 +908,7 @@ struct CoachTourView: View {
             // .explainMic on iPad: sit cleanly above the mic dock
             let upperFloor = max(modesRect == .zero ? top : modesRect.maxY, promptRect == .zero ? top : promptRect.maxY)
             let gap = rect.minY - upperFloor
-            if gap >= calloutHeight + 24 {
+            if gap >= height + 24 {
                 return CGPoint(x: defaultX, y: clampedY((upperFloor + rect.minY) / 2))
             }
             return CGPoint(x: defaultX, y: clampedY(rect.minY - 20 - half))
@@ -858,7 +916,7 @@ struct CoachTourView: View {
 
         // Compact (iPhone): keep clear of both the top radio card and the bottom mic dock (which also houses the keyboard button).
         let bottomControlMinY = micRect == .zero ? rect.minY : min(rect.minY, micRect.minY)
-        if promptRect != .zero, bottomControlMinY - promptRect.maxY >= calloutHeight + 24 {
+        if promptRect != .zero, bottomControlMinY - promptRect.maxY >= height + 24 {
             return CGPoint(x: defaultX, y: clampedY((promptRect.maxY + bottomControlMinY) / 2))
         }
         return CGPoint(x: defaultX, y: clampedY(bottomControlMinY - 20 - half))
@@ -866,10 +924,10 @@ struct CoachTourView: View {
 
     /// Below the highlighted part when it fits there, else above it; dead centre when nothing is highlighted. A part too
     /// big for either keeps its highlight, and the card goes to the top, over its heading rather than its controls.
-    private func cardY(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat) -> CGFloat {
+    private func cardY(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, height: CGFloat) -> CGFloat {
         if rect == .zero { return size.height * 0.5 }
-        let half = calloutHeight / 2
-        let roomBelow = size.height - bottom - rect.maxY - 36 >= calloutHeight
+        let half = height / 2
+        let roomBelow = size.height - bottom - rect.maxY - 36 >= height
         let y = roomBelow ? rect.maxY + 20 + half : rect.minY - 20 - half
         return min(max(y, top + half + 8), size.height - bottom - half - 16)
     }

@@ -147,16 +147,20 @@ struct ActivityHeatmap: View {
             let isToday = calendar.isDateInToday(day)
             let isFuture = day > Date() && !isToday
             let shape = RoundedRectangle(cornerRadius: max(2.5, size * 0.22), style: .continuous)
-            shape
-                .fill(isFuture ? Color.white.opacity(0.06) : HeatPalette.color(forConcepts: concepts))
-                .frame(width: size, height: size)
-                .overlay { if isToday { shape.strokeBorder(.white.opacity(0.9), lineWidth: 1.5) } }
-                .contentShape(Rectangle())
+            Button {
                 // A day still to come has nothing to show, so it opens the calendar on today
-                .onTapGesture { onOpen(isFuture ? Date() : day) }
-                .accessibilityElement()
-                .accessibilityAddTraits(.isButton)
-                .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(concepts) \(concepts == 1 ? "concept" : "concepts")")
+                onOpen(isFuture ? Date() : day)
+            } label: {
+                shape
+                    .fill(isFuture ? Color.white.opacity(0.06) : HeatPalette.color(forConcepts: concepts))
+                    .frame(width: size, height: size)
+                    .overlay { if isToday { shape.strokeBorder(.white.opacity(0.9), lineWidth: 1.5) } }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.pressSpring)
+            .accessibilityElement()
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(concepts) \(concepts == 1 ? "concept" : "concepts")")
         } else {
             Color.clear.frame(width: size, height: size)
         }

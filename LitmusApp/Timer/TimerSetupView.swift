@@ -139,6 +139,7 @@ public struct TimerSetupView: View {
     /// On an iPhone the wheels open in a sheet that grows out of the Custom tile, as a chapter's topics do on Home
     @State private var showCustomSheet = false
     @Namespace private var customZoom
+    @Environment(\.appReduceMotion) private var reduceMotion
     private var isCustom: Bool { customTapped || !presets.contains { $0.minutes == Int(focusMinutes) } }
 
     private var customDuration: String {
@@ -276,7 +277,7 @@ public struct TimerSetupView: View {
                         .background(Color.white.opacity(0.08), in: Capsule())
                         .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.pressSpring)
                     .padding(.top, -16)
                     .accessibilityLabel("No topic chosen. Choose a topic")
                 }
@@ -316,10 +317,10 @@ public struct TimerSetupView: View {
                     if isCustom && !isCompact {
                         customWheel
                             .id("customWheel")
-                            .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .top)))
+                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.85, anchor: .top)))
                     }
                 }
-                .animation(AppMotionSystem.smooth, value: isCustom)
+                .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.smooth, value: isCustom)
 
                 // Action Buttons Row: "Skip timer" & "Begin"
                 HStack(spacing: isCompact ? 14 : 18) {
@@ -481,7 +482,7 @@ public struct TimerSetupView: View {
             && !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
         let recommended = recommendation?.minutes == preset.minutes
         return Button {
-            withAnimation(AppMotionSystem.snappy) { selectStrategy(preset) }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { selectStrategy(preset) }
         } label: {
             HStack(spacing: 14) {
                 rowBadge(preset)
@@ -524,7 +525,7 @@ public struct TimerSetupView: View {
     /// The custom time as a full-width row on a phone
     private var customRow: some View {
         Button {
-            withAnimation(AppMotionSystem.snappy) { customTapped = true }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { customTapped = true }
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "timer")
@@ -559,7 +560,7 @@ public struct TimerSetupView: View {
     /// The fifth tile: a time of the learner's own, with the timer symbol where the others have a tyre
     private var customCard: some View {
         Button {
-            withAnimation(AppMotionSystem.snappy) { customTapped = true }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { customTapped = true }
             if isCompact { showCustomSheet = true }
         } label: {
             VStack(spacing: 14) {
@@ -567,8 +568,8 @@ public struct TimerSetupView: View {
                     .font(.system(size: 52, weight: .medium))
                     .foregroundStyle(AppTheme.focusGold)
                     .frame(width: 80, height: 80)
-                    .scaleEffect(isCustom ? 1.06 : 1.0)
-                    .animation(AppMotionSystem.snappy, value: isCustom)
+                    .scaleEffect(isCustom && !reduceMotion ? 1.06 : 1.0)
+                    .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isCustom)
                     .padding(.top, 8)
                 VStack(spacing: 4) {
                     // One line at full size like the other tiles' minutes; two lines only where the tile is too narrow for
@@ -617,7 +618,7 @@ public struct TimerSetupView: View {
             && !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
 
         Button {
-            withAnimation(AppMotionSystem.snappy) {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) {
                 selectStrategy(preset)
             }
         } label: {
@@ -643,8 +644,8 @@ public struct TimerSetupView: View {
                         .scaledFont(size: 26, weight: .bold)
                         .foregroundStyle(preset.color)
                 }
-                .scaleEffect(isSelected ? 1.06 : 1.0)
-                .animation(AppMotionSystem.snappy, value: isSelected)
+                .scaleEffect(isSelected && !reduceMotion ? 1.06 : 1.0)
+                .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isSelected)
                 .padding(.top, 8)
 
                 // Duration & Subtitle

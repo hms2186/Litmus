@@ -216,7 +216,7 @@ struct DeckCarousel: View {
             spokenRange: selected ? bodySpokenRange(for: card) : nil,
             onSpeaker: {
                 narrator.toggle(cardID: card.id, title: card.title, body: card.body)
-                withAnimation(.smooth(duration: 0.3)) { showsRate = narrator.narratingCardID == card.id }
+                withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.3)) { showsRate = narrator.narratingCardID == card.id }
             },
             onEnlarge: { narrator.stop(); showsRate = false; enlarged = card },
             onZoom: { if let name = card.imageName { zoomed = ZoomImage(name: name, title: card.title) } },
@@ -355,6 +355,7 @@ private struct DeckCardFace: View, Equatable {
                                 .font(.system(size: 17, weight: .semibold))
                                 .foregroundStyle(reading ? AppTheme.focusGold : .white)
                                 .frame(width: 40, height: 40)
+                                .contentTransition(.symbolEffect(.replace))
                                 .symbolEffect(.variableColor.iterative, isActive: reading && !reduceMotion)
                         }
                         .litmusGlassButton()
@@ -390,7 +391,8 @@ private struct DeckCardFace: View, Equatable {
                                 .shadow(color: AppTheme.focusGold.opacity(bulbOn ? 0.95 : 0), radius: 10)
                                 .shadow(color: Color(red: 255/255, green: 160/255, blue: 40/255).opacity(bulbOn ? 0.7 : 0), radius: 22)
                                 .frame(width: 44, height: 44)
-                                .animation(.smooth(duration: 0.35), value: bulbOn)
+                                .contentTransition(.symbolEffect(.replace))
+                                .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35), value: bulbOn)
                         }
                         .accessibilityLabel("Show key pitfall to avoid")
                     }
@@ -560,6 +562,7 @@ struct FlashcardsView: View {
     /// The topic chosen on Home: its subject and chapter are shown first and ringed in orange.
     var topic: NCERTTopic? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.appReduceMotion) private var reduceMotion
     private var isRegular: Bool { sizeClass == .regular }
     /// A phone on its side is short but wide (compact height)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -655,10 +658,16 @@ struct FlashcardsView: View {
         }
         .task(id: "\(subject)|\(catalog.isLoaded)") {
             guard catalog.isLoaded else { return }
-            chapters = FlashcardLibrary.chapters(subject: subject, grade: grade)
+            let loaded = FlashcardLibrary.chapters(subject: subject, grade: grade)
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) {
+                chapters = loaded
+            }
         }
         .onChange(of: request) { _, _ in openRequestedDeck() }
-        .onChange(of: selected) { _, deck in if deck != nil { CoachDemo.send(.deckOpened) } }
+        .onChange(of: selected) { old, deck in
+            if deck != nil { CoachDemo.send(.deckOpened) }
+            else if old != nil { CoachDemo.send(.deckClosed) }
+        }
         .onAppear { openRequestedDeck() }
     }
 
@@ -710,7 +719,8 @@ struct FlashcardsView: View {
     }
 
     private func chapterCard(_ chapter: DeckChapter) -> some View {
-        Button {
+        let reduce = reduceMotion
+        return Button {
             highlighted = chapter.id
             selected = chapter
         } label: {
@@ -759,7 +769,9 @@ struct FlashcardsView: View {
         .buttonStyle(.cardPressSpring)
         .matchedTransitionSource(id: chapter.id, in: zoomNamespace)
         .scrollTransition(.interactive, axis: .vertical) { content, phase in
-            content.opacity(phase.isIdentity ? 1 : 0.55).scaleEffect(phase.isIdentity ? 1 : 0.96)
+            content
+                .opacity(reduce || phase.isIdentity ? 1 : 0.55)
+                .scaleEffect(reduce || phase.isIdentity ? 1 : 0.96)
         }
         .accessibilityLabel("\(chapter.title), \(chapter.cards.count) flashcards")
     }
@@ -982,6 +994,7 @@ struct NarratedText: View {
 struct CardFullScreenView: View {
     let card: FlashcardCard
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appReduceMotion) private var reduceMotion
     @StateObject private var narrator = CardNarrator()
     @State private var showsRate = false
     @State private var zoomedImage: ZoomImage?
@@ -1022,6 +1035,7 @@ struct CardFullScreenView: View {
     private func cornerButton(symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(label, systemImage: symbol).labelStyle(.iconOnly)
+                .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: 17, weight: .semibold)).frame(width: 40, height: 40)
         }
         .litmusGlassButton().buttonBorderShape(.circle).tint(.white)
@@ -1061,7 +1075,7 @@ struct CardFullScreenView: View {
                         Spacer()
                         cornerButton(symbol: reading ? "speaker.wave.2.fill" : "speaker.wave.2", label: reading ? "Stop reading this card" : "Read this card aloud") {
                             narrator.toggle(cardID: card.id, title: card.title, body: card.body)
-                            withAnimation(.smooth(duration: 0.3)) { showsRate = narrator.narratingCardID == card.id }
+                            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.3)) { showsRate = narrator.narratingCardID == card.id }
                         }
                     }
                 }

@@ -10,6 +10,8 @@ import SwiftUI
 struct ReviewCardView: View {
     let card: ReviewCardInfo
     let onDismiss: () -> Void
+    @State private var appeared = false
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -64,5 +66,12 @@ struct ReviewCardView: View {
                 .fill(.ultraThinMaterial)
                 .overlay(RoundedRectangle(cornerRadius: 24).fill(Color.black.opacity(0.65)))
         )
+        .scaleEffect(appeared || reduceMotion ? 1 : 0.96)
+        .opacity(appeared ? 1 : 0)
+        .onAppear {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.fluidSpring) {
+                appeared = true
+            }
+        }
     }
 }

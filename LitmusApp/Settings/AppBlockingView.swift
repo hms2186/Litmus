@@ -24,7 +24,10 @@ public struct AppBlockingView: View {
     public var body: some View {
         SettingsScroll {
             // Only while permission is missing: nothing else on this screen works without it
-            if !manager.isAuthorized { accessSection }
+            if !manager.isAuthorized {
+                accessSection
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+            }
 
             SettingsGroup(footer: "Chosen apps are blocked while a timer runs. Strict Mode does not let a session be paused or stopped early.", inset: 58) {
                 Toggle(isOn: $manager.isAppBlockingEnabled) {
@@ -60,9 +63,12 @@ public struct AppBlockingView: View {
                         Text("Clear Selection").foregroundStyle(.red)
                     }
                     .buttonStyle(SettingsRowButton())
+                    .transition(.opacity)
                 }
             }
         }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: manager.isAuthorized)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: manager.hasSelection)
         .settingsScreen("App Blocking")
         .toolbarVisibility(.hidden, for: .tabBar)
         .toolbar(.hidden, for: .tabBar)

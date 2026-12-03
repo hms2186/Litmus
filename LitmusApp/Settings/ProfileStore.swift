@@ -383,6 +383,7 @@ struct AvatarPicker: View {
 struct ProfileSwitcherButton: View {
     @ObservedObject private var store = ProfileStore.shared
     @State private var showsPicker = false
+    @Environment(\.appReduceMotion) private var reduceMotion
     // The picture in the corner follows the settings the app is using now, so a change made anywhere shows at once
     @AppStorage("learner_name") private var activeName = ""
     @AppStorage("learner_avatar") private var activeAvatar = 0
@@ -397,6 +398,8 @@ struct ProfileSwitcherButton: View {
         ProfileAvatar(index: activeAvatar, size: 44, ring: .white.opacity(0.35), name: activeName,
                       monogramSeed: activeMonogramSeed >= 0 ? activeMonogramSeed : ProfileAvatar.hashSeed(ProfileAvatar.initials(of: activeName)))
             .frame(width: 44, height: 44)
+            .scaleEffect(showsPicker && !reduceMotion ? 0.94 : 1.0)
+            .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: showsPicker)
             .contentShape(Circle())
             .onTapGesture(count: 2) { switchToNextProfile() }
             .onTapGesture { openPicker() }
@@ -424,7 +427,7 @@ struct ProfileSwitcherButton: View {
         guard store.profiles.count > 1,
               let current = store.profiles.firstIndex(where: { $0.id == store.activeID }) else { return }
         let next = store.profiles[(current + 1) % store.profiles.count]
-        withAnimation(.smooth(duration: 0.3)) { store.switchTo(next.id) }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.smooth) { store.switchTo(next.id) }
         switchCount += 1
     }
 }

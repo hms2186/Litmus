@@ -43,6 +43,7 @@ public struct OnboardingView: View {
     /// Compact width (iPhone, or a narrow iPad window): each step stacks its picture above its content.
     /// Regular width keeps the iPad layout exactly as designed.
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.appReduceMotion) private var reduceMotion
     private var isCompact: Bool { sizeClass == .compact }
     @State private var name: String
     @State private var academicYear: String
@@ -119,25 +120,25 @@ public struct OnboardingView: View {
                             switch currentStep {
                             case .welcome:
                                 welcomeStepView(cardWidth: cardWidth, cardHeight: cardHeight)
-                                    .transition(.asymmetric(
+                                    .transition(reduceMotion ? .opacity : .asymmetric(
                                         insertion: .opacity.combined(with: .scale(scale: 0.98)),
                                         removal: .opacity.combined(with: .offset(x: -40))
                                     ))
                             case .name:
                                 nameStepView(cardWidth: cardWidth, cardHeight: cardHeight)
-                                    .transition(.asymmetric(
+                                    .transition(reduceMotion ? .opacity : .asymmetric(
                                         insertion: .opacity.combined(with: .offset(x: 40)),
                                         removal: .opacity.combined(with: .offset(x: -40))
                                     ))
                             case .education:
                                 educationStepView(cardWidth: cardWidth, cardHeight: cardHeight)
-                                    .transition(.asymmetric(
+                                    .transition(reduceMotion ? .opacity : .asymmetric(
                                         insertion: .opacity.combined(with: .offset(x: 40)),
                                         removal: .opacity.combined(with: .offset(x: -40))
                                     ))
                             case .goal:
                                 goalStepView(cardWidth: cardWidth, cardHeight: cardHeight)
-                                    .transition(.asymmetric(
+                                    .transition(reduceMotion ? .opacity : .asymmetric(
                                         insertion: .opacity.combined(with: .offset(x: 40)),
                                         removal: .opacity.combined(with: .scale(scale: 0.98))
                                     ))
@@ -149,13 +150,13 @@ public struct OnboardingView: View {
                         .overlay(alignment: .bottom) {
                             if currentStep == .name {
                                 onboardingButton("Next", enabled: !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
-                                    withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .education }
+                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .education }
                                 }
                                 .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
                             } else if currentStep == .education {
                                 onboardingButton("Next", enabled: !curriculum.isEmpty && !academicYear.isEmpty) {
-                                    withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .goal }
+                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .goal }
                                 }
                                 .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
@@ -232,7 +233,7 @@ public struct OnboardingView: View {
             onDismiss?()
             dismiss()
         } else {
-            withAnimation(.smooth(duration: 0.35)) {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35)) {
                 switch currentStep {
                 case .goal: currentStep = .education
                 case .education: currentStep = .name
@@ -271,7 +272,7 @@ public struct OnboardingView: View {
                 Spacer().frame(height: 38)
                 
                 Button {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) {
+                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) {
                         currentStep = .name
                     }
                 } label: {

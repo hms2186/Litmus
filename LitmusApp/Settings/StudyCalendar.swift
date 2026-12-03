@@ -88,6 +88,7 @@ struct StudyCalendarSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var monthOffset = 0
     @State private var selected: Date?
 
@@ -131,7 +132,9 @@ struct StudyCalendarSheet: View {
     private var canGoForward: Bool { monthOffset < maxForward }
 
     private func step(_ delta: Int) {
-        withAnimation(.smooth(duration: 0.25)) { monthOffset = max(-maxBack, min(maxForward, monthOffset + delta)) }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.25)) {
+            monthOffset = max(-maxBack, min(maxForward, monthOffset + delta))
+        }
     }
 
     var body: some View {
@@ -206,6 +209,8 @@ struct StudyCalendarSheet: View {
             .foregroundStyle(.white)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
+            .contentTransition(.numericText())
+            .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: monthOffset)
     }
 
     /// Back, Today and forward as three independent glass buttons
@@ -215,7 +220,12 @@ struct StudyCalendarSheet: View {
                 .buttonBorderShape(.circle)
                 .disabled(!canGoBack)
                 .accessibilityLabel("Previous Month")
-            Button { withAnimation(.smooth) { monthOffset = 0; selected = Date() } } label: {
+            Button {
+                withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth) {
+                    monthOffset = 0
+                    selected = Date()
+                }
+            } label: {
                 Text("Today").lineLimit(1).fixedSize()
             }
                 .buttonBorderShape(.capsule)
@@ -267,7 +277,7 @@ struct StudyCalendarSheet: View {
             }
         }
         .frame(minHeight: verticalSizeClass == .compact ? 150 : 300, maxHeight: .infinity)
-        .animation(.smooth(duration: 0.2), value: monthOffset)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.2), value: monthOffset)
     }
 
     /// One dot for each topic studied (up to three), drawn just below the day number
@@ -296,7 +306,7 @@ struct StudyCalendarSheet: View {
         let number = showsMonth ? day.formatted(.dateTime.day().month(.abbreviated)) : day.formatted(.dateTime.day())
         return Button {
             guard !isFuture, !beyondRange else { return }
-            selected = day
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) { selected = day }
         } label: {
             VStack(alignment: .trailing, spacing: 3) {
                 HStack(spacing: 4) {
@@ -398,6 +408,8 @@ struct StudyCalendarSheet: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentTransition(.opacity)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.22), value: selected)
     }
 }
 
@@ -407,6 +419,7 @@ struct WeekStudySheet: View {
     @State var selected: Date
     @ObservedObject private var progress = StudyProgressManager.shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     private let calendar = Calendar.current
 
@@ -446,7 +459,7 @@ struct WeekStudySheet: View {
         let isFuture = day > Date() && !isToday
         let count = progress.record(for: day)?.topics.count ?? 0
         return Button {
-            withAnimation(.smooth(duration: 0.2)) { selected = day }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.2)) { selected = day }
         } label: {
             VStack(spacing: 6) {
                 Text(day.formatted(.dateTime.weekday(.abbreviated)))
@@ -537,5 +550,7 @@ struct WeekStudySheet: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentTransition(.opacity)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.22), value: selected)
     }
 }

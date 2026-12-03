@@ -25,6 +25,8 @@ struct HomeView: View {
 
     @ObservedObject private var catalog = CurriculumCatalog.shared
     @ObservedObject private var progressManager = StudyProgressManager.shared
+    @ObservedObject private var tourState = CoachTourState.shared
+    @Environment(\.appReduceMotion) private var reduceMotion
     /// The day the calendar sheet opens on, from Study activity
     @State private var calendarDay: CalendarDay?
     private let calendarTip = StudyCalendarTip()
@@ -43,7 +45,6 @@ struct HomeView: View {
     @State private var streakDay: StreakDay?
     private struct StreakDay: Identifiable { let id: Date }
     private struct OpenChapter: Identifiable { let id: String }
-    @State private var startButtonWidth: CGFloat = 146
     @State private var revisePage = 0
     @State private var reviseChapters: [DeckChapter] = []
     @State private var chapterCovers: [String: String] = [:]
@@ -117,6 +118,13 @@ struct HomeView: View {
         self.activeProfile = activeProfile
         self.onStartLap = onStartLap
         self.onNavigateToRevise = onNavigateToRevise
+        let digits = activeProfile.academicYear.filter(\.isNumber)
+        let initialGrade = CurriculumCatalog.shared.grades.contains("Class \(digits)") ? "Class \(digits)" : "Class 10"
+        if CurriculumCatalog.shared.isLoaded {
+            let loaded = Self.loadCoverState(forGrade: initialGrade)
+            _reviseChapters = State(initialValue: loaded.reviseChapters)
+            _chapterCovers = State(initialValue: loaded.covers)
+        }
     }
 
     // MARK: - Curriculum choices
@@ -166,6 +174,22 @@ struct HomeView: View {
 
     private func d(_ figma: CGFloat) -> CGFloat { figma * scale }
 
+    /// Unified continuous squircle radius shared across all five Home cards (`Daily goal`,
+    /// `Choose a Chapter` shelf, `Continue where you left off`, `Weekly Streaks`, and `Study activity`).
+    private var homeCardCornerRadius: CGFloat {
+        isPhoneWidth ? d(40) : d(26)
+    }
+
+    /// Adaptive square tile size for the Choose a Chapter dock across portrait/landscape iPhone, iPad, and Split View.
+    private var chapterTileSide: CGFloat {
+        d(isPortrait ? 250 : 290)
+    }
+
+    /// Inner Apple TV–style continuous squircle radius derived from rendered tile size (`min(width, height) * 0.125`).
+    private var chapterCardCornerRadius: CGFloat {
+        chapterTileSide * 0.125
+    }
+
     // MARK: - Layout
 
     /// Greeting and subject on the left, Weekly Streaks (with the engineer waving) on the right; then the chapters to pick
@@ -176,7 +200,7 @@ struct HomeView: View {
             if isPortrait && !isPhoneLandscape {
                 VStack(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)) {
                     greetingHeader
-                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal, cornerRadius: d(28))
+                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
                 }
             } else {
                 HStack(alignment: .top, spacing: d(36)) {
@@ -185,7 +209,7 @@ struct HomeView: View {
                     dailyGoalCard
                         .frame(width: d(480), height: isPhoneLandscape ? nil : d(140))
                         .frame(minHeight: isPhoneLandscape ? d(140) : nil)
-                        .coachTarget(.dailyGoal, cornerRadius: d(28))
+                        .coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
                 }
             }
 
@@ -194,21 +218,26 @@ struct HomeView: View {
                 .padding(.top, d(24))
 
             // At the foot of the first screen, pointing down at what is still out of sight
-            if !CoachDemo.isRunning {
+            if !tourState.isShowing {
                 TipView(scrollTip, arrowEdge: .bottom)
+                    .transition(.opacity)
             }
 
             // Only while a session is waiting to be finished
             if progressManager.incompleteSession != nil {
                 // Room above the box for the engineer, who leans on its top edge and points down at it
                 continueSection
-                    .padding(.top, d(isPortrait ? 110 : 120))
-                    .overlay(alignment: .topTrailing) {
-                        // Centred over the Start button, leaning on the box's top edge
-                        engineerPointing
-                            .padding(.trailing, d(22) + startButtonWidth / 2 - d(170) * 1.02 / 2)
-                            .padding(.top, d(isPortrait ? 110 : 120))
+                    .overlayPreferenceValue(StartButtonBoundsKey.self) { anchor in
+                        GeometryReader { proxy in
+                            if let anchor {
+                                let buttonMidX = proxy[anchor].midX
+                                let engineerWidth = d(170) * 1.02
+                                engineerPointing
+                                    .offset(x: buttonMidX - engineerWidth / 2)
+                            }
+                        }
                     }
+                    .padding(.top, d(isPortrait ? 110 : 120))
             }
 
             // The week's streaks, with the look back below them
@@ -217,8 +246,9 @@ struct HomeView: View {
                 .task(id: progressManager.hasFinishedSession) { StudyCalendarTip.hasStudied = progressManager.hasFinishedSession }
 
             // Inline, so it covers nothing: it sits just above Study activity and points down at it
-            if !CoachDemo.isRunning {
+            if !tourState.isShowing {
                 TipView(calendarTip, arrowEdge: .bottom)
+                    .transition(.opacity)
             }
 
             // Revise arrives once a session has been finished; until then Study activity has the whole row
@@ -286,9 +316,19 @@ struct HomeView: View {
                     // width, so the measurement is held to it. Without this a wide row zoomed the whole page, and the zoom stayed
                     let windowDesign = HomeView.liveDesignWidth
                     let measured = windowDesign > 0 ? min(width + horizontalPad, windowDesign) : width + horizontalPad
-                    guard !hasMeasured || abs(screenWidth - measured) >= 2 else { return }
+                    // Ignore minor (< 4 pt) layout rounding / safe-area noise on fixed screens so cards never micro-rescale
+                    if !hasMeasured {
+                        var noAnimation = Transaction(animation: nil)
+                        noAnimation.disablesAnimations = true
+                        withTransaction(noAnimation) {
+                            if abs(screenWidth - measured) >= 4 { screenWidth = measured }
+                            hasMeasured = true
+                        }
+                        return
+                    }
+                    guard abs(screenWidth - measured) >= 4 else { return }
                     // Eases to the new layout once, after the sidebar (or a turn of the iPad) has finished moving
-                    if hasMeasured { withAnimation(.smooth(duration: 0.35)) { screenWidth = measured } } else { screenWidth = measured; hasMeasured = true }
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) { screenWidth = measured }
                 }
             firstScreen
                 .id("home_bottom_cards")
@@ -314,12 +354,8 @@ struct HomeView: View {
         .onChange(of: catalog.isLoaded) { _, loaded in
             if loaded { restoreSelection() }
         }
-        .task(id: "\(grade)|\(catalog.isLoaded)") {
-            guard catalog.isLoaded else { return }
-            let science = FlashcardLibrary.chapters(subject: "Science", grade: grade)
-            reviseChapters = science.filter { $0.coverImage != nil }
-            let social = FlashcardLibrary.chapters(subject: "Social Science", grade: grade)
-            chapterCovers = Dictionary(uniqueKeysWithValues: (science + social).compactMap { chapter in chapter.coverImage.map { (chapter.title, $0) } })
+        .onChange(of: "\(grade)|\(catalog.isLoaded)") { _, _ in
+            refreshCoverStateIfNeeded()
         }
         // The tour's guide follows the topic sheet
         .onChange(of: openChapter?.id) { old, new in
@@ -341,7 +377,10 @@ struct HomeView: View {
         .sheet(item: $streakDay) { day in
             WeekStudySheet(selected: day.id)
         }
-        .onAppear { isVisible = true }
+        .onAppear {
+            if chapterCovers.isEmpty && catalog.isLoaded { refreshCoverStateIfNeeded() }
+            isVisible = true
+        }
         .onDisappear { isVisible = false }
         // "Change" on the Timer: show the chosen chapter's topics, so the learner picks another one right away
         .task(id: openTopicsRequest) {
@@ -380,13 +419,14 @@ struct HomeView: View {
     // MARK: - Greeting
 
     private var greetingHeader: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: isPhoneWidth ? d(2) : 0) {
             Text(greeting)
                 .foregroundStyle(.white)
             Text(activeProfile.name.isEmpty ? "Driver" : activeProfile.name)
                 .foregroundStyle(yellow)
         }
-        .scaledFont(size: usesPhoneTextSizes ? 34 : d(58), weight: .semibold)
+        // On portrait phones scale cleanly relative to screen width above HIG Large Title (34 pt) without clipping.
+        .scaledFont(size: isPhoneWidth ? d(74) : isPhoneLandscape ? d(34) : d(58), weight: .semibold)
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .accessibilityElement(children: .combine)
@@ -414,14 +454,17 @@ struct HomeView: View {
     /// Seven equal tiles run from the title's leading edge to the card's trailing edge. Each ring is that day's daily
     /// goal; once it is filled the day shows a flame. The line beside the title says what is left today.
     private var weeklyStreaksCard: some View {
-        VStack(alignment: .leading, spacing: d(14)) {
+        let horizontalPad = isPhoneWidth ? d(32) : d(22)
+        let topPad = isPhoneWidth ? d(38) : d(24)
+        let bottomPad = isPhoneWidth ? d(38) : d(24)
+        return VStack(alignment: .leading, spacing: isPhoneWidth ? d(32) : d(22)) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     streakTitle
                     Spacer(minLength: 8)
                     streakHint
                 }
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: isPhoneWidth ? d(12) : 6) {
                     streakTitle
                     streakHint
                 }
@@ -439,10 +482,16 @@ struct HomeView: View {
                 }
             }
         }
-        .padding(.horizontal, d(26))
-        .padding(.vertical, d(20))
+        .padding(.horizontal, horizontalPad)
+        .padding(.top, topPad)
+        .padding(.bottom, bottomPad)
         .frame(maxWidth: .infinity)
-        .glassCard(cornerRadius: d(28))
+        .glassCard(cornerRadius: homeCardCornerRadius)
+    }
+
+    private var streakMarkerSize: CGFloat {
+        let tileWidth = (screenWidth - 116 - d(40) - d(96)) / 7
+        return isPhoneWidth ? 42 : min(d(70), 70, tileWidth - 20)
     }
 
     private var streakTitle: some View {
@@ -485,11 +534,7 @@ struct HomeView: View {
         let fraction = isFuture ? 0 : min(1, day.minutes / Double(day.goal))
         let done = !isFuture && day.met
         let frozen = !done && progressManager.isFrozen(date)
-        // The day and date sit inside the ring, so the ring takes the whole tile and can be larger. It must also fit the tile:
-        // seven rings at full size are wider than a portrait iPad, which pushed all of Home past the right edge.
-        // (screenWidth - 116 is the row's width; d(52) its padding and d(60) the six gaps)
-        let tileWidth = (screenWidth - 116 - d(52) - d(96)) / 7
-        let marker: CGFloat = isPhoneWidth ? 44 : min(d(70), 70, tileWidth - 20)
+        let marker = streakMarkerSize
         let name = date.formatted(.dateTime.weekday(.abbreviated))
         let status = done ? "daily goal filled, streak day"
             : frozen ? "kept by a streak freeze"
@@ -542,7 +587,6 @@ struct HomeView: View {
         }
         .opacity(isFuture ? 0.5 : 1)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, d(8))
         .contentShape(shape)
         .contentShape(.hoverEffect, Circle())
         .animation(AppMotionSystem.smooth, value: done)
@@ -645,9 +689,11 @@ struct HomeView: View {
 
     private var subjectBinding: Binding<Subject> {
         Binding(get: { subject }, set: { newValue in
-            subject = newValue
-            if !chapters(in: newValue).contains(where: { $0.chapterName == chapterName }) {
-                chapterName = ""; chapterQuery = ""; topicQuery = ""; topicEntryID = ""; customTopicText = ""; chosenTopic = nil
+            withAnimation(reduceMotion ? nil : AppMotionSystem.snappy) {
+                subject = newValue
+                if !chapters(in: newValue).contains(where: { $0.chapterName == chapterName }) {
+                    chapterName = ""; chapterQuery = ""; topicQuery = ""; topicEntryID = ""; customTopicText = ""; chosenTopic = nil
+                }
             }
         })
     }
@@ -698,7 +744,11 @@ struct HomeView: View {
             let all = chapters
             let term = chapterSearch.trimmingCharacters(in: .whitespaces)
             let list = term.isEmpty ? all : all.filter { $0.chapterName.localizedCaseInsensitiveContains(term) }
-            // The glass shelf is the width of the screen's content, and the tiles scroll inside it
+            let tileSide = chapterTileSide
+            let innerRadius = chapterCardCornerRadius
+            let glassPadding = min(max(innerRadius * 0.52, 10), 16)
+            let outerRadius = innerRadius + glassPadding
+            // The glass dock is the width of the screen's content, with a uniform concentric bezel around the scrolling tiles
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: d(20)) {
                     ForEach(Array(list.enumerated()), id: \.element.chapterName) { index, chapter in
@@ -707,16 +757,16 @@ struct HomeView: View {
                     }
                 }
                 .scrollTargetLayout()
-                .padding(.vertical, 6)
-                .padding(.horizontal, 6)
             }
-            .frame(height: d(isPortrait ? 250 : 290) + 12)
+            .frame(height: tileSide)
+            .clipShape(RoundedRectangle(cornerRadius: innerRadius, style: .continuous))
             .id("\(subject.rawValue)-\(showsPartPicker ? socialPart.rawValue : "")-\(showsBranchPicker ? socialBranch.rawValue : "")")
             .scrollTargetBehavior(.viewAligned)
-            .padding(d(16))
+            .padding(glassPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .litmusGlassBackdrop(clear: true, in: RoundedRectangle(cornerRadius: d(40), style: .continuous))
-            .coachTarget(.chapters, cornerRadius: d(40))
+            // Sweet-spot concentric geometry: outerRadius = innerRadius + glassPadding (clamped 10–16 pt)
+            .litmusGlassBackdrop(clear: true, in: RoundedRectangle(cornerRadius: outerRadius, style: .continuous))
+            .coachTarget(.chapters, cornerRadius: outerRadius)
             .overlay {
                 if list.isEmpty && catalog.isLoaded {
                     Text("No chapters match \u{201C}\(term)\u{201D}")
@@ -735,11 +785,17 @@ struct HomeView: View {
                 .autocorrectionDisabled()
                 .submitLabel(.search)
             if !chapterSearch.isEmpty {
-                Button { chapterSearch = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear search")
+                Button {
+                    withAnimation(reduceMotion ? nil : AppMotionSystem.snappy) { chapterSearch = "" }
+                } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel("Clear search")
             }
         }
+        .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: chapterSearch.isEmpty)
         .padding(.horizontal, 12)
         // Grows with larger text instead of squeezing it
         .padding(.vertical, 6)
@@ -772,14 +828,15 @@ struct HomeView: View {
     }
 
     private func chapterCard(_ chapter: ChapterData, number: Int) -> some View {
+        let reduce = reduceMotion
         let selected = chapter.chapterName == chapterName
         let cover = chapterCovers[chapter.chapterName]
         let titled = DeckChapter.coverHasTitle(chapter.chapterName)
-        let side = d(isPortrait ? 250 : 290)
+        let side = chapterTileSide
         let width = side
-        let shape = RoundedRectangle(cornerRadius: d(26), style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: chapterCardCornerRadius, style: .continuous)
         return Button {
-            withAnimation(.smooth(duration: 0.25)) { choose(chapter: chapter, in: subject, thenTopic: false) }
+            withAnimation(reduce ? .easeInOut(duration: 0.2) : .smooth(duration: 0.25)) { choose(chapter: chapter, in: subject, thenTopic: false) }
             openChapter = OpenChapter(id: chapter.chapterName)
         } label: {
             ZStack(alignment: .bottomLeading) {
@@ -807,7 +864,7 @@ struct HomeView: View {
                         .multilineTextAlignment(.leading)
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
-                        .padding(d(14))
+                        .padding(isPhoneWidth ? d(14) : d(12))
                 }
             }
             .frame(width: width, height: side)
@@ -824,7 +881,7 @@ struct HomeView: View {
                 // whole count is also in the card's VoiceOver label
                 .scaledFont(size: d(isPhoneWidth ? 12 : 14), weight: .medium, maxScale: 1.0)
                 .foregroundStyle(.white)
-                .padding(d(12))
+                .padding(isPhoneWidth ? d(14) : d(12))
                 .shadow(color: .black.opacity(0.6), radius: 4)
             }
             .overlay(shape.stroke(Color.white.opacity(0.12), lineWidth: 1))
@@ -833,6 +890,11 @@ struct HomeView: View {
             .contentShape(shape)
         }
         .buttonStyle(.cardPressSpring)
+        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+            content
+                .opacity(reduce || phase.isIdentity ? 1 : 0.88)
+                .scaleEffect(reduce || phase.isIdentity ? 1 : 0.97)
+        }
         .accessibilityLabel("\(chapter.chapterName), \(catalog.topics(forChapter: chapter).count) topics")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
@@ -851,8 +913,8 @@ struct HomeView: View {
                 openChapter = nil
                 // On the next turn, when the chosen topic has reached the app shell
                 Task { @MainActor in
-                    // In the tour the learner stays here and moves on with the guide's Next
-                    if CoachDemo.isRunning { CoachDemo.send(.topicPicked) } else { onStartLap() }
+                    onStartLap()
+                    CoachDemo.send(.topicPicked)
                 }
             },
             onClose: { openChapter = nil }
@@ -863,8 +925,8 @@ struct HomeView: View {
 
     private var continueSection: some View {
         let open = progressManager.incompleteSession
-        return HStack(alignment: .center, spacing: d(20)) {
-            VStack(alignment: .leading, spacing: d(8)) {
+        return HStack(alignment: .center, spacing: isPhoneWidth ? d(28) : d(20)) {
+            VStack(alignment: .leading, spacing: isPhoneWidth ? d(12) : d(8)) {
                 Text("Continue where you left off")
                     .scaledFont(size: sectionTitleSize, weight: .semibold)
                     .foregroundStyle(.white)
@@ -893,11 +955,12 @@ struct HomeView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.extraLarge)
             .tint(AppTheme.accent)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { startButtonWidth = $0 }
+            .anchorPreference(key: StartButtonBoundsKey.self, value: .bounds) { $0 }
         }
-        .padding(d(22))
+        .padding(.horizontal, isPhoneWidth ? d(32) : d(22))
+        .padding(.vertical, isPhoneWidth ? d(30) : d(20))
         .frame(maxWidth: .infinity)
-        .glassCard(cornerRadius: 28)
+        .glassCard(cornerRadius: homeCardCornerRadius)
     }
 
     /// Start: back to the unfinished topic, at the explanation when its focus time is done, else at the timer.
@@ -1058,11 +1121,12 @@ struct HomeView: View {
         }
         return heatSection
             .frame(maxHeight: .infinity, alignment: .top)
-        .padding(22)
+        .padding(.horizontal, isPhoneWidth ? d(32) : d(22))
+        .padding(.vertical, isPhoneWidth ? d(32) : d(22))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .glassCard(cornerRadius: 32)
+        .glassCard(cornerRadius: homeCardCornerRadius)
         // A tap anywhere on the card opens the calendar; sliding across the squares still scrolls the year
-        .contentShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: homeCardCornerRadius, style: .continuous))
         .onTapGesture { calendarDay = CalendarDay(id: Date()) }
         .accessibilityAction(named: "Open Calendar") { calendarDay = CalendarDay(id: Date()) }
     }
@@ -1071,7 +1135,7 @@ struct HomeView: View {
     private var dailyGoalCard: some View {
         dailyGoalTile
             .frame(maxHeight: .infinity)
-            .glassCard(cornerRadius: d(28))
+            .glassCard(cornerRadius: homeCardCornerRadius)
     }
 
     /// Today's study time against the goal set in About You
@@ -1112,12 +1176,34 @@ struct HomeView: View {
                 bar
             }
         }
-        .padding(.horizontal, d(26))
-        // Taller on a phone, where the tile is otherwise a thin strip between the greeting and the chapters
-        .padding(.vertical, isPhoneWidth ? 24 : d(16))
+        .padding(.horizontal, isPhoneWidth ? d(32) : d(20))
+        .padding(.vertical, isPhoneWidth ? d(32) : d(20))
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Daily goal, \(percent) percent, \(summary)")
+    }
+
+    private static func loadCoverState(forGrade grade: String) -> (reviseChapters: [DeckChapter], covers: [String: String]) {
+        let science = FlashcardLibrary.chapters(subject: "Science", grade: grade)
+        let social = FlashcardLibrary.chapters(subject: "Social Science", grade: grade)
+        let covers = Dictionary(uniqueKeysWithValues: (science + social).compactMap { chapter in
+            chapter.coverImage.map { (chapter.title, $0) }
+        })
+        return (science.filter { $0.coverImage != nil }, covers)
+    }
+
+    private func refreshCoverStateIfNeeded() {
+        guard catalog.isLoaded else { return }
+        let loaded = Self.loadCoverState(forGrade: grade)
+        reviseChapters = loaded.reviseChapters
+        chapterCovers = loaded.covers
+    }
+}
+
+private struct StartButtonBoundsKey: PreferenceKey {
+    static var defaultValue: Anchor<CGRect>? = nil
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
+        value = nextValue() ?? value
     }
 }
 

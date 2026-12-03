@@ -95,6 +95,7 @@ struct SettingsRowButton: ButtonStyle {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.55 : 1)
+            .animation(.easeOut(duration: 0.14), value: configuration.isPressed)
     }
 }
 

@@ -10,6 +10,7 @@ struct AccessibilitySettingsView: View {
     @AppStorage(A11yKey.textStep) private var textStep = TextSize.followDevice
     @Environment(\.dynamicTypeSize) private var systemTextSize
     @Environment(\.legibilityWeight) private var systemWeight
+    @Environment(\.appReduceMotion) private var appReduceMotion
 
     /// The step shown: the one chosen here, or the iPad's own until one is chosen
     private var shownStep: Int { textStep == TextSize.followDevice ? TextSize.step(forSystem: systemTextSize) : textStep }
@@ -31,7 +32,8 @@ struct AccessibilitySettingsView: View {
             }
         }
         .settingsScreen("Accessibility")
-        .animation(.smooth(duration: 0.25), value: shownStep)
+        .animation(appReduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.25), value: shownStep)
+        .animation(appReduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: textStep == TextSize.followDevice)
     }
 
     /// Shows on when the system Bold Text is on; turning it off here only turns off the app's own switch
@@ -53,9 +55,14 @@ struct AccessibilitySettingsView: View {
                 Text("A").font(.system(size: 26, weight: .medium)).foregroundStyle(.secondary)
             }
             if textStep != TextSize.followDevice {
-                Button("Match \(DeviceKind.osName) Text Size") { textStep = TextSize.followDevice }
-                    .font(.subheadline)
-                    .buttonStyle(.borderless)
+                Button("Match \(DeviceKind.osName) Text Size") {
+                    withAnimation(appReduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) {
+                        textStep = TextSize.followDevice
+                    }
+                }
+                .font(.subheadline)
+                .buttonStyle(.borderless)
+                .transition(appReduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
         }
         .settingsRow()

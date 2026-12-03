@@ -750,7 +750,7 @@ nonisolated struct GradingCoordinator: Sendable {
         // A genuine quote only proves the words exist. Each quote is read on its own: a misconception is held
         // against the student, and a mastery check counts, only if that quote alone states it.
         let contextSentences = settings.confirmContextSentences
-        var confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
+        let confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
             guard case .genuine(let quote)? = verdicts[id], let check = catalog[id] else { return nil }
             if misconceptionSet.contains(id) {
                 // "India is …" cannot be what a learner said if they never mentioned India, and words with nothing in common with

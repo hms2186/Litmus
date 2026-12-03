@@ -59,6 +59,7 @@ enum GoalText {
 struct GoalBar: View {
     let fraction: Double
     var height: CGFloat = 12
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { bar in
@@ -72,7 +73,7 @@ struct GoalBar: View {
             }
         }
         .frame(height: height)
-        .animation(.smooth, value: fraction)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.fluidSpring, value: fraction)
     }
 }
 
@@ -369,7 +370,7 @@ public let sampleRaceEngineers: [RaceEngineer] = [
 ]
 
 
-public struct FlashcardItem: Identifiable, Sendable, Equatable, Hashable {
+nonisolated public struct FlashcardItem: Identifiable, Sendable, Equatable, Hashable {
     public let id: String
     public let title: String
     public let content: String

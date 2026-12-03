@@ -92,6 +92,7 @@ struct TopicPickerSheet: View {
                     Image(systemName: marked ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 24))
                         .foregroundStyle(marked ? AppTheme.accent : Color.white.opacity(0.35))
+                        .contentTransition(.symbolEffect(.replace))
                 }
                 Text(item.title)
                     .scaledFont(size: 19)
@@ -144,8 +145,14 @@ struct TopicPickerSheet: View {
                 .submitLabel(.search)
                 .foregroundStyle(.white)
             if !search.isEmpty {
-                Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5)) }
-                    .accessibilityLabel("Clear search")
+                Button {
+                    withAnimation(reduceMotion ? nil : AppMotionSystem.snappy) { search = "" }
+                } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5))
+                }
+                .buttonStyle(.plain)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel("Clear search")
             }
             Button {
                 voiceSearch.toggleRecording { text in search = text }
@@ -153,6 +160,7 @@ struct TopicPickerSheet: View {
                 Image(systemName: voiceSearch.isRecording ? "mic.fill" : "mic")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(voiceSearch.isRecording ? Color.red : .white.opacity(0.8))
+                    .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.pulse, isActive: voiceSearch.isRecording && !reduceMotion)
                     // At least 44 pt to hit (HIG, Buttons); the symbol itself stays the same size
                     .frame(width: 44, height: 44)
@@ -160,6 +168,7 @@ struct TopicPickerSheet: View {
             }
             .accessibilityLabel(voiceSearch.isRecording ? "Stop voice search" : "Search by voice")
         }
+        .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: search.isEmpty)
         .padding(.horizontal, 16)
         .frame(height: 44)
         .litmusGlass(in: Capsule())

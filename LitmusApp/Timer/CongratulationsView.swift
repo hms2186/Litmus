@@ -72,7 +72,7 @@ public struct CongratulationsView: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 52)
             .opacity(appeared ? 1 : 0)
-            .offset(y: appeared ? 0 : 14)
+            .offset(y: appeared || reduceMotion ? 0 : 14)
 
             // The popper stands above the choices, so it is seen whole: the picture is cut off at the waist, and the
             // choices sit directly under that edge
@@ -82,7 +82,7 @@ public struct CongratulationsView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 12)
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .offset(y: appeared ? 0 : 60)
+                .offset(y: appeared || reduceMotion ? 0 : 60)
                 .opacity(appeared ? 1 : 0)
                 .accessibilityHidden(true)
 
@@ -130,7 +130,7 @@ public struct CongratulationsView: View {
         .presentationDragIndicator(.hidden)
         .accessibilityElement(children: .contain)
         .onAppear {
-            withAnimation(reduceMotion ? nil : .smooth(duration: 0.7)) { appeared = true }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.7)) { appeared = true }
         }
     }
 
@@ -144,7 +144,7 @@ public struct CongratulationsView: View {
         }
         .accessibilityElement(children: .contain)
         .onAppear {
-            withAnimation(reduceMotion ? nil : .smooth(duration: 0.8)) { appeared = true }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.8)) { appeared = true }
         }
     }
 
@@ -170,9 +170,9 @@ public struct CongratulationsView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: 520, maxHeight: 440, alignment: .bottomLeading)
-                        .offset(x: appeared ? 0 : -60)
+                        .offset(x: appeared || reduceMotion ? 0 : -60)
                         .opacity(appeared ? 1 : 0)
-                        .animation(reduceMotion ? nil : .spring(response: 0.7, dampingFraction: 0.78).delay(0.1), value: appeared)
+                        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.7, dampingFraction: 0.78).delay(0.1), value: appeared)
                         .accessibilityHidden(true)
                 }
                 Spacer()
@@ -195,7 +195,7 @@ public struct CongratulationsView: View {
             .padding(.top, 96)
             .padding(.horizontal, 40)
             .opacity(appeared ? 1 : 0)
-            .offset(y: appeared ? 0 : -18)
+            .offset(y: appeared || reduceMotion ? 0 : -18)
 
             HStack {
                 Spacer()
@@ -231,8 +231,8 @@ public struct CongratulationsView: View {
                 .padding(.trailing, 60)
                 .padding(.top, 150)
                 .opacity(appeared ? 1 : 0)
-                .offset(y: appeared ? 0 : 18)
-                .animation(reduceMotion ? nil : .smooth(duration: 0.8).delay(0.35), value: appeared)
+                .offset(y: appeared || reduceMotion ? 0 : 18)
+                .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.8).delay(0.35), value: appeared)
             }
         }
         .overlay {

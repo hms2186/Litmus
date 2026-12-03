@@ -46,6 +46,17 @@ extension View {
 // drawing is laid out in a proportionally scaled window and shown at that scale, so every size, gap and line of text
 // keeps its proportion and nothing is redrawn or moved. The extra (or missing) room is only the difference in aspect ratio.
 
+private struct LitmusCanvasWidthKey: EnvironmentKey {
+    static let defaultValue: CGFloat? = nil
+}
+
+extension EnvironmentValues {
+    var litmusCanvasWidth: CGFloat? {
+        get { self[LitmusCanvasWidthKey.self] }
+        set { self[LitmusCanvasWidthKey.self] = newValue }
+    }
+}
+
 private struct DesignScaled: ViewModifier {
     /// The 11-inch iPad the screens are drawn for
     static let landscape = CGSize(width: 1194, height: 834)
@@ -66,7 +77,9 @@ private struct DesignScaled: ViewModifier {
             // views to SwiftUI: rotating or resizing the window across them rebuilt the whole app and lost its state, which sent
             // the tour back to its first card.
             let scaled = scale != 1
+            let canvasWidth = scaled ? full.width / scale : geo.size.width
             content
+                .environment(\.litmusCanvasWidth, canvasWidth > 0 ? canvasWidth : nil)
                 .safeAreaPadding(scaled ? EdgeInsets(top: insets.top / scale, leading: insets.leading / scale, bottom: insets.bottom / scale, trailing: insets.trailing / scale) : EdgeInsets())
                 .frame(width: scaled ? full.width / scale : nil, height: scaled ? full.height / scale : nil)
                 .scaleEffect(scale, anchor: .topLeading)
