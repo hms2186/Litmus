@@ -2603,14 +2603,16 @@ struct RadioEqualizerWaveformView: View {
 struct PulsingMicRing: View {
     var isRecording: Bool
     @State private var isPulsing: Bool = false
+    @Environment(\.appReduceMotion) private var reduceMotion
     
     var body: some View {
         Circle()
             .stroke(Color(red: 233/255, green: 30/255, blue: 30/255).opacity(isRecording ? 0.50 : 0.0), lineWidth: 3)
-            .scaleEffect(isPulsing ? 1.35 : 1.0)
-            .opacity(isPulsing ? 0.0 : 0.8)
+            // HIG Motion: with Reduce Motion on, the repeating pulse is replaced by a still ring (recording still shows)
+            .scaleEffect(isPulsing && !reduceMotion ? 1.35 : 1.0)
+            .opacity(isPulsing && !reduceMotion ? 0.0 : 0.8)
             // The repeating pulse runs only while recording
-            .animation(isPulsing ? .easeOut(duration: 1.2).repeatForever(autoreverses: false) : .default, value: isPulsing)
+            .animation(isPulsing && !reduceMotion ? .easeOut(duration: 1.2).repeatForever(autoreverses: false) : .default, value: isPulsing)
             .onChange(of: isRecording, initial: true) { _, recording in isPulsing = recording }
     }
 }

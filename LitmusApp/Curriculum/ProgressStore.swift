@@ -157,6 +157,7 @@ enum ProgressRecorder {
                                              transcripts: graded.answers, results: results, createdAt: now))
         }
         try? context.save()
+        CloudBackup.shared.scheduleBackup()
         return true
     }
 }

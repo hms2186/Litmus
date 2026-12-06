@@ -69,6 +69,8 @@ struct LitmusApp: App {
         ScreenTimeManager.shared.reconcileShield(coldLaunch: true)
         // Likewise a timer's Live Activity: with the lap gone, one still counting on the Lock Screen is a leftover
         Task { @MainActor in LiveActivityManager.shared.endFocusActivity() }
+        // Progress is kept in the learner's private iCloud, so it survives deleting the app (does nothing without iCloud)
+        Task { @MainActor in CloudBackup.shared.start() }
     }
 
     var body: some Scene {
@@ -96,6 +98,7 @@ struct LitmusApp: App {
                     Task { await AppMaintenance.shared.run(container: active, transport: Self.transport) }
                 }
             case .background:
+                CloudBackup.shared.backUpNow()
                 AppMaintenance.scheduleBackgroundTask(container: active)
             default:
                 break
@@ -170,4 +173,12 @@ private struct LaunchScene: View {
         .scaledToDevice()
         }
     }
+}
+
+/// Diagnostics go to the console in debug builds only; a release build prints nothing.
+/// Declared in the app module, so it is used wherever the code calls `print`.
+nonisolated func print(_ items: Any..., separator: String = " ", terminator: String = "\n") {
+    #if DEBUG
+    Swift.print(items.map { "\($0)" }.joined(separator: separator), terminator: terminator)
+    #endif
 }

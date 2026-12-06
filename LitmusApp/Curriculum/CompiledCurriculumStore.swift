@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 nonisolated final class CompiledCurriculumStore: Sendable {
 
@@ -37,10 +38,19 @@ nonisolated final class CompiledCurriculumStore: Sendable {
         var byId: [String: Entry] = [:]
         var refused: [(String, String)] = []
         var seen = Set<String>()
-        for url in urls.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) where seen.insert(url.lastPathComponent).inserted {
+        let ordered = urls.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }).filter { seen.insert($0.lastPathComponent).inserted }
+        // Files are independent, so they are decoded on all cores and merged in order afterwards
+        var decoded = [Result<CompiledChapter, Error>?](repeating: nil, count: ordered.count)
+        decoded.withUnsafeMutableBufferPointer { buffer in
+            let slots = buffer
+            DispatchQueue.concurrentPerform(iterations: ordered.count) { index in
+                slots[index] = Result { try JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: ordered[index])) }
+            }
+        }
+        for (url, result) in zip(ordered, decoded) {
             let name = url.lastPathComponent
-            do {
-                let chapter = try JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: url))
+            switch result {
+            case .success(let chapter):
                 if let reason = Self.unsupported(chapter) {
                     refused.append((name, reason))
                     continue
@@ -50,8 +60,10 @@ nonisolated final class CompiledCurriculumStore: Sendable {
                     byLabel[concept.label] = entry
                     byId[concept.conceptId] = entry
                 }
-            } catch {
+            case .failure(let error):
                 refused.append((name, "could not be read: \(error.localizedDescription)"))
+            case nil:
+                break
             }
         }
         entriesByLabel = byLabel

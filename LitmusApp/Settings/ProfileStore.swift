@@ -106,6 +106,15 @@ final class ProfileStore: ObservableObject {
         persist()
     }
 
+    /// Puts back the learners from an iCloud backup (see CloudBackup): their settings, with the active one applied.
+    func adopt(_ restored: [LearnerProfile], activeID restoredActive: UUID?) {
+        guard !restored.isEmpty else { return }
+        profiles = restored
+        activeID = restored.contains(where: { $0.id == restoredActive }) ? restoredActive! : restored[0].id
+        apply(active)
+        persist()
+    }
+
     func canDelete(_ profile: LearnerProfile) -> Bool {
         profiles.count > 1 && profile.id != activeID
     }
@@ -138,12 +147,15 @@ final class ProfileStore: ObservableObject {
             }
         }
         persist()
+        // The iCloud copy of this learner goes too, or a restore would bring it back
+        CloudBackup.shared.removeProfile(profile.id)
     }
 
     /// Reset App: every profile, setting and bit of progress on this iPad is erased and the app returns to first-time setup.
     func resetAll() {
         for profile in profiles where !profile.storageKey.isEmpty { _ = LitmusApp.container(for: profile.storageKey) }
         LitmusApp.eraseAllStudyData()
+        CloudBackup.shared.eraseCloudCopy()
         if let domain = Bundle.main.bundleIdentifier { defaults.removePersistentDomain(forName: domain) }
         let blank = LearnerProfile()
         profiles = [blank]

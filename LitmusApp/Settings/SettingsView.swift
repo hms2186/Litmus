@@ -814,13 +814,46 @@ struct AboutYouView: View {
 struct PrivacyView: View {
     @ObservedObject private var progress = StudyProgressManager.shared
     @State private var confirmDelete = false
+    @ObservedObject private var backup = CloudBackup.shared
+    @State private var confirmRestore = false
+
+    private var backupStatus: String {
+        guard backup.availability == .available else { return "iCloud is off" }
+        guard let date = backup.lastBackup else { return "Not yet" }
+        return date.formatted(.relative(presentation: .named))
+    }
 
     var body: some View {
         SettingsScroll {
             SettingsGroup(inset: 58) {
                 note("mic", .red, "Your voice and speech", "Speech is turned into text on this \(DeviceKind.name) when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
                 note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
-                note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name) only.")
+                note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name). A summary of your progress (never your spoken answers) is also kept in your private iCloud, so it can come back if Litmus is deleted.")
+            }
+            SettingsGroup(footer: backup.availability == .available
+                          ? (backup.message ?? "Backed up automatically. Restoring adds anything missing here and never replaces newer progress.")
+                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.") {
+                LabeledContent {
+                    Text(backupStatus)
+                } label: {
+                    SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
+                }
+                .settingsRow()
+                Button { backup.message = backup.backUpNow() ? "Backed up just now." : "Couldn’t back up right now." } label: {
+                    Text("Back Up Now").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(backup.availability != .available)
+                Button { confirmRestore = true } label: {
+                    Text("Restore from iCloud").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(backup.availability != .available || !backup.hasBackup)
+                .confirmationDialog("Restore from iCloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
+                    Button("Restore") { backup.restore() }
+                } message: {
+                    Text("Progress from your iCloud backup is added to this \(DeviceKind.name). Newer progress here is kept.")
+                }
             }
             SettingsGroup(footer: "Streaks, study minutes and sessions are cleared. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {

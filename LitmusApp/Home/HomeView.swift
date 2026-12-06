@@ -59,8 +59,11 @@ struct HomeView: View {
     /// The width of the screen: measured from a spacer that the content cannot widen
     @State private var screenWidth: CGFloat = HomeView.startingWidth
     @State private var hasMeasured = false
+    /// Width of the scrolling chapter tiles, measured so a whole number of tiles fits
+    @State private var shelfWidth: CGFloat = 0
     @State private var firstScreenHeight: CGFloat = 730
     /// The Figma frame is 1312 points wide; everything on the first screen is sized from it and scales with the screen.
+    @Environment(\.litmusScale) private var litmusScale
     private var isPortrait: Bool { screenWidth < 1100 }
     /// The window's own width, so the first frame already has the right layout. A fixed landscape guess drew the wide
     /// layout first on a narrow screen (and the other way about) and then moved everything.
@@ -129,7 +132,7 @@ struct HomeView: View {
 
     // MARK: - Curriculum choices
 
-    /// "Grade 10" in the profile is "Class 10" in the curriculum files; only classes 9 and 10 are loaded.
+    /// "Grade 10" in the profile is "Class 10" in the curriculum files; a class with no chapters yet uses Class 10.
     private var grade: String {
         let digits = activeProfile.academicYear.filter(\.isNumber)
         return catalog.grades.contains("Class \(digits)") ? "Class \(digits)" : "Class 10"
@@ -181,9 +184,39 @@ struct HomeView: View {
     }
 
     /// Adaptive square tile size for the Choose a Chapter dock across portrait/landscape iPhone, iPad, and Split View.
-    private var chapterTileSide: CGFloat {
-        d(isPortrait ? 250 : 290)
+    private var chapterTileBase: CGFloat { d(isPortrait ? 250 : 290) }
+    /// Sideways on a phone the gap between tiles is the one they have upright (about 10 pt), not the wider iPad gap
+    private var chapterTileSpacing: CGFloat { isPhoneLandscape ? d(10.5) : (isPhoneWidth ? d(20) : d(14)) }
+
+    /// How many tiles are in view across the shelf, counting the cut-off one. The next tile is deliberately left peeking
+    /// (Apple's guidance for horizontal scrollers: show that there is more beyond the edge). A phone shows about 2.3 tiles
+    /// upright and as many sideways as keep the tile near its upright size; an iPad shows the count nearest the designed tile size, less half a tile.
+    private var chapterVisibleTiles: CGFloat {
+        guard shelfWidth > 0 else { return 0 }
+        if isPhoneWidth { return 2.3 }
+        if isPhoneLandscape {
+            // Sideways the shelf is wide but short: keep the tiles about the size they have upright (about 145 pt) and show
+            // more of them, with the next one still peeking, instead of stretching three across the wide shelf
+            return max(2.5, ((shelfWidth + chapterTileSpacing) / (145 + chapterTileSpacing)).rounded() - 0.5)
+        }
+        // On a larger iPad the whole drawing is magnified, which would keep the same few tiles on every size. HIG: judge by the
+        // space available. So tiles are counted from the real screen width: a target tile size in screen points, per orientation.
+        let s = max(litmusScale, 0.01)
+        let realTile: CGFloat = isPortrait ? 175 : 230
+        let count = max(2, ((shelfWidth * s + chapterTileSpacing * s) / (realTile + chapterTileSpacing * s)).rounded())
+        return count - 0.5
     }
+
+    /// Square tile side, measured from the shelf itself so the peek holds in every orientation and window size; before the
+    /// first measurement it is the designed size.
+    private var chapterTileSide: CGFloat {
+        let visible = chapterVisibleTiles
+        guard visible > 0 else { return chapterTileBase }
+        return max(1, (shelfWidth - chapterTileSpacing * visible.rounded(.down)) / visible)
+    }
+
+    /// How much larger or smaller than designed the tile is; the card's labels and padding follow it.
+    private var chapterTileFactor: CGFloat { chapterTileSide / chapterTileBase }
 
     /// Inner Apple TV–style continuous squircle radius derived from rendered tile size (`min(width, height) * 0.125`).
     private var chapterCardCornerRadius: CGFloat {
@@ -197,20 +230,18 @@ struct HomeView: View {
     private var firstScreen: some View {
         VStack(alignment: .leading, spacing: isPhoneWidth ? 32 : d(28)) {
             // An iPhone turned sideways is as wide as the landscape iPad drawing, so it gets the same row: the greeting with Daily goal beside it
-            if isPortrait && !isPhoneLandscape {
-                VStack(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)) {
-                    greetingHeader
-                    dailyGoalCard.frame(minHeight: d(140)).coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
-                }
-            } else {
-                HStack(alignment: .top, spacing: d(36)) {
-                    greetingHeader
-                    Spacer(minLength: 0)
-                    dailyGoalCard
-                        .frame(width: d(480), height: isPhoneLandscape ? nil : d(140))
-                        .frame(minHeight: isPhoneLandscape ? d(140) : nil)
-                        .coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
-                }
+            // One set of views for both arrangements, so turning the device moves them instead of rebuilding them
+            let stacked = isPortrait && !isPhoneLandscape
+            let topRow = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)))
+                : AnyLayout(HStackLayout(alignment: isPhoneLandscape ? .center : .top, spacing: d(36)))
+            topRow {
+                greetingHeader
+                if !stacked { Spacer(minLength: 0) }
+                dailyGoalCard
+                    .frame(width: stacked ? nil : d(480), height: stacked || isPhoneLandscape ? nil : d(140))
+                    .frame(minHeight: stacked || isPhoneLandscape ? d(140) : nil)
+                    .coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
             }
 
             // Extra space sets today's summary apart from the choosing below it
@@ -305,12 +336,12 @@ struct HomeView: View {
             // The width of the screen, read from a spacer the content cannot widen
             Color.clear
                 .frame(height: 0)
-                .onSettledWidth { width in
+                .onSettledWidth(delay: .milliseconds(60)) { width in
                     // While the screen is first laid out, a passing width far narrower than the window is reported (612 of
                     // 1180 points). Taking it drew the narrow layout for a moment at every launch. A narrow Split View or
                     // Slide Over window is narrow itself, so its real width still passes
                     // Phone margins outside this spacer total 40 pt (16*2 + 4*2); iPad/landscape totals 116 pt (24*2 + 40 + 28).
-                    let horizontalPad: CGFloat = width + 40 < 600 ? 40 : 116
+                    let horizontalPad: CGFloat = width + 40 < 600 || isPhoneLandscape ? 40 : 116
                     guard width + horizontalPad >= max(320, HomeView.startingWidth * 0.6) else { return }
                     // Content that is wider than the screen widens this spacer too; the window itself never grows past its own
                     // width, so the measurement is held to it. Without this a wide row zoomed the whole page, and the zoom stayed
@@ -334,8 +365,9 @@ struct HomeView: View {
                 .id("home_bottom_cards")
         }
         // The page already has 16 points each side on a phone, which is the standard margin; the extra 40 and 28 made a narrow column
-        .padding(.leading, isPhoneWidth ? 4 : 40)
-        .padding(.trailing, isPhoneWidth ? 4 : 28)
+        // A phone turned sideways is short of width too, so it gets the phone's slim margin instead of the iPad's 40 and 28
+        .padding(.leading, isPhoneWidth || isPhoneLandscape ? 4 : 40)
+        .padding(.trailing, isPhoneWidth || isPhoneLandscape ? 4 : 28)
         .padding(.bottom, 48)
         .haptic(.selection, trigger: subject)
         .haptic(.selection, trigger: socialPart)
@@ -419,14 +451,14 @@ struct HomeView: View {
     // MARK: - Greeting
 
     private var greetingHeader: some View {
-        VStack(alignment: .leading, spacing: isPhoneWidth ? d(2) : 0) {
+        VStack(alignment: .leading, spacing: isPhoneWidth ? d(2) : isPhoneLandscape ? d(4) : 0) {
             Text(greeting)
                 .foregroundStyle(.white)
             Text(activeProfile.name.isEmpty ? "Driver" : activeProfile.name)
                 .foregroundStyle(yellow)
         }
         // On portrait phones scale cleanly relative to screen width above HIG Large Title (34 pt) without clipping.
-        .scaledFont(size: isPhoneWidth ? d(74) : isPhoneLandscape ? d(34) : d(58), weight: .semibold)
+        .scaledFont(size: isPhoneWidth ? d(74) : isPhoneLandscape ? d(44) : d(58), weight: .semibold)
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .accessibilityElement(children: .combine)
@@ -709,7 +741,8 @@ struct HomeView: View {
     // MARK: - Chapters
 
     private var chapterSection: some View {
-        VStack(alignment: .leading, spacing: d(16)) {
+        // Sideways on a phone the title, search field and shelf keep the gaps they have upright
+        VStack(alignment: .leading, spacing: isPhoneLandscape ? d(7.5) : d(16)) {
             HStack(alignment: .center, spacing: d(20)) {
                 Text("Choose a Chapter")
                     .scaledFont(size: sectionTitleSize, weight: .semibold)
@@ -746,11 +779,12 @@ struct HomeView: View {
             let list = term.isEmpty ? all : all.filter { $0.chapterName.localizedCaseInsensitiveContains(term) }
             let tileSide = chapterTileSide
             let innerRadius = chapterCardCornerRadius
-            let glassPadding = min(max(innerRadius * 0.52, 10), 16)
+            // The gap between tiles equals the bezel around them, so the spacing reads as one even rhythm (HIG: consistent spacing)
+            let glassPadding = isPhoneWidth ? min(max(innerRadius * 0.52, 10), 16) : chapterTileSpacing
             let outerRadius = innerRadius + glassPadding
             // The glass dock is the width of the screen's content, with a uniform concentric bezel around the scrolling tiles
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: d(20)) {
+                LazyHStack(spacing: chapterTileSpacing) {
                     ForEach(Array(list.enumerated()), id: \.element.chapterName) { index, chapter in
                         // Numbered by its place among all the chapters: counted among search results, Chapter 9 read "CH 01"
                         chapterCard(chapter, number: (all.firstIndex { $0.chapterName == chapter.chapterName } ?? index) + 1)
@@ -759,6 +793,9 @@ struct HomeView: View {
                 .scrollTargetLayout()
             }
             .frame(height: tileSide)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                if abs(shelfWidth - width) >= 1 { shelfWidth = width }
+            }
             .clipShape(RoundedRectangle(cornerRadius: innerRadius, style: .continuous))
             .id("\(subject.rawValue)-\(showsPartPicker ? socialPart.rawValue : "")-\(showsBranchPicker ? socialBranch.rawValue : "")")
             .scrollTargetBehavior(.viewAligned)
@@ -834,6 +871,7 @@ struct HomeView: View {
         let titled = DeckChapter.coverHasTitle(chapter.chapterName)
         let side = chapterTileSide
         let width = side
+        let f = chapterTileFactor
         let shape = RoundedRectangle(cornerRadius: chapterCardCornerRadius, style: .continuous)
         return Button {
             withAnimation(reduce ? .easeInOut(duration: 0.2) : .smooth(duration: 0.25)) { choose(chapter: chapter, in: subject, thenTopic: false) }
@@ -845,26 +883,26 @@ struct HomeView: View {
                 } else if let cover {
                     // A textbook diagram, shown whole on a light page
                     Color(red: 238/255, green: 242/255, blue: 250/255)
-                    Image(cover).resizable().scaledToFit().padding(d(20)).padding(.bottom, d(40))
+                    Image(cover).resizable().scaledToFit().padding(d(20) * f).padding(.bottom, d(40) * f)
                 } else {
                     LinearGradient(colors: [Color(red: 70/255, green: 24/255, blue: 30/255), Color(red: 18/255, green: 18/255, blue: 24/255)], startPoint: .topLeading, endPoint: .bottomTrailing)
                     Image(systemName: "book.closed.fill")
-                        .font(.system(size: d(70)))
+                        .font(.system(size: d(70) * f))
                         .foregroundStyle(.white.opacity(0.18))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.bottom, d(30))
+                        .padding(.bottom, d(30) * f)
                 }
                 // A soft shade behind the chapter number and topic count, so they read on any picture
                 LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: .init(x: 0.5, y: 0.28))
                 if !titled {
                     LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
                     Text(chapter.chapterName)
-                        .scaledFont(size: d(22), weight: .semibold)
+                        .scaledFont(size: d(22) * f, weight: .semibold)
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.leading)
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
-                        .padding(isPhoneWidth ? d(14) : d(12))
+                        .padding((isPhoneWidth ? d(14) : d(12)) * f)
                 }
             }
             .frame(width: width, height: side)
@@ -879,9 +917,9 @@ struct HomeView: View {
                 // smaller there and keep clear of it (iPad is unchanged)
                 // These sit on the cover art, either side of its "Chapter N" pill, so they grow only as far as that allows. The
                 // whole count is also in the card's VoiceOver label
-                .scaledFont(size: d(isPhoneWidth ? 12 : 14), weight: .medium, maxScale: 1.0)
+                .scaledFont(size: d(isPhoneWidth ? 12 : 14) * f, weight: .medium, maxScale: 1.0)
                 .foregroundStyle(.white)
-                .padding(isPhoneWidth ? d(14) : d(12))
+                .padding((isPhoneWidth ? d(14) : d(12)) * f)
                 .shadow(color: .black.opacity(0.6), radius: 4)
             }
             .overlay(shape.stroke(Color.white.opacity(0.12), lineWidth: 1))

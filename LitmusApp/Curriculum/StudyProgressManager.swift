@@ -448,3 +448,42 @@ public final class StudyProgressManager: ObservableObject {
         saveSessions()
     }
 }
+
+// MARK: - iCloud backup access
+
+extension StudyProgressManager {
+    /// One learner's coins, streak freezes and study days exactly as saved in the settings, for the iCloud backup.
+    struct StoredState {
+        var coins: Int?
+        var freezesAvailable = 0
+        var frozenDays: [String] = []
+        var freezeMilestone = 0
+        var dayLog: [String: DayRecord] = [:]
+    }
+
+    private static func storedKey(_ base: String, _ namespace: String) -> String { namespace.isEmpty ? base : base + "_" + namespace }
+
+    static func storedState(namespace: String) -> StoredState {
+        let defaults = UserDefaults.standard
+        func key(_ base: String) -> String { storedKey(base, namespace) }
+        return StoredState(
+            coins: defaults.object(forKey: key(Key.coins)) as? Int,
+            freezesAvailable: defaults.integer(forKey: key(Key.freezes)),
+            frozenDays: defaults.stringArray(forKey: key(Key.frozen)) ?? [],
+            freezeMilestone: defaults.integer(forKey: key(Key.milestone)),
+            dayLog: defaults.data(forKey: key(Key.dayLog)).flatMap { try? JSONDecoder().decode([String: DayRecord].self, from: $0) } ?? [:])
+    }
+
+    static func writeStoredState(_ state: StoredState, namespace: String) {
+        let defaults = UserDefaults.standard
+        func key(_ base: String) -> String { storedKey(base, namespace) }
+        if let coins = state.coins { defaults.set(coins, forKey: key(Key.coins)) }
+        defaults.set(state.freezesAvailable, forKey: key(Key.freezes))
+        defaults.set(state.frozenDays, forKey: key(Key.frozen))
+        defaults.set(state.freezeMilestone, forKey: key(Key.milestone))
+        if let data = try? JSONEncoder().encode(state.dayLog) { defaults.set(data, forKey: key(Key.dayLog)) }
+    }
+
+    /// Reads the saved values again after a restore wrote them.
+    func reloadFromStorage() { awardedKeys.removeAll(); load() }
+}

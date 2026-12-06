@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 public struct OnboardingView: View {
     @Environment(\.dismiss) private var dismiss
@@ -40,10 +41,16 @@ public struct OnboardingView: View {
     
     // State properties for interactive flow
     @State private var currentStep: OnboardingStep = .welcome
+    /// Top edge of the on-screen keyboard in screen coordinates (nil while it is hidden)
+    @State private var keyboardTop: CGFloat?
+    @State private var cardFrame: CGRect = .zero
+    /// A learner reinstalling Litmus is offered the progress kept in their iCloud before setup begins.
+    @ObservedObject private var cloudBackup = CloudBackup.shared
     /// Compact width (iPhone, or a narrow iPad window): each step stacks its picture above its content.
     /// Regular width keeps the iPad layout exactly as designed.
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.litmusScale) private var litmusScale
     private var isCompact: Bool { sizeClass == .compact }
     @State private var name: String
     @State private var academicYear: String
@@ -95,6 +102,10 @@ public struct OnboardingView: View {
         self._currentStep = State(initialValue: .welcome)
     }
     
+    private var restoreOffer: Binding<Bool> {
+        Binding(get: { !showsBackChevron && currentStep == .welcome && cloudBackup.offer != nil }, set: { _ in })
+    }
+
     public var body: some View {
         NavigationStack {
             GeometryReader { geo in
@@ -102,7 +113,19 @@ public struct OnboardingView: View {
                 // iPad keeps the 620-point design height; a phone's narrow card may use more of its tall screen
                 let cardHeight: CGFloat = asSheet ? geo.size.height : max(0, min(isCompact ? 780 : 620, geo.size.height - 48))
                 
+                // The card keeps its size under the keyboard (see below), so it is moved up just enough to keep its bottom,
+                // and the Next button on it, clear of the keyboard. Only iPad needs this: a phone resizes the card instead.
+                // Its position is measured (cardFrame), not worked out, so it is right at every iPad size. The lift never goes
+                // so far that the card's top leaves the screen: where the keyboard is too tall for both (landscape), the
+                // Return key moves on instead.
+                let keyboardLift: CGFloat = (isCompact || asSheet || cardFrame == .zero) ? 0
+                    : min(max(0, cardFrame.maxY - (keyboardTop ?? .infinity) + 16), max(0, cardFrame.minY - 24)) / max(litmusScale, 0.01)
                 ZStack {
+                    // Where the card really sits on screen, measured without the lift applied to it
+                    Color.clear
+                        .frame(width: cardWidth, height: cardHeight)
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { cardFrame = $0 }
+                        .allowsHitTesting(false)
                     // Liquid Glass card over the launch backdrop
                     ZStack(alignment: .topLeading) {
                         if !asSheet {
@@ -150,13 +173,13 @@ public struct OnboardingView: View {
                         .overlay(alignment: .bottom) {
                             if currentStep == .name {
                                 onboardingButton("Next", enabled: !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
-                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .education }
+                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35)) { currentStep = .education }
                                 }
                                 .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
                             } else if currentStep == .education {
                                 onboardingButton("Next", enabled: !curriculum.isEmpty && !academicYear.isEmpty) {
-                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .goal }
+                                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35)) { currentStep = .goal }
                                 }
                                 .padding(.bottom, isCompact ? 12 : 44)
                                 .transition(.opacity)
@@ -192,8 +215,14 @@ public struct OnboardingView: View {
                         }
                     }
                     .frame(width: cardWidth, height: cardHeight)
+                    .offset(y: -keyboardLift)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: keyboardLift)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+                guard let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+                keyboardTop = frame.minY < UIScreen.main.bounds.height ? frame.minY : nil
             }
             // On iPad the card keeps its size under the keyboard: the name field is above it, and squeezing the card into
             // the space left pushed the heading off screen and Next onto the pictures. A phone still makes room
@@ -222,6 +251,18 @@ public struct OnboardingView: View {
         .interactiveDismissDisabled(asSheet && !showsBackChevron)
         // Long enough for any first and last name, short enough to fit the greeting and the radio card
         .onChange(of: name) { _, new in if new.count > 30 { name = String(new.prefix(30)) } }
+        // Reinstalling: the progress in the learner's iCloud comes back before setup begins
+        .alert("Welcome back", isPresented: restoreOffer) {
+            Button("Restore") {
+                if CloudBackup.shared.restore() {
+                    onDismiss?()
+                    dismiss()
+                }
+            }
+            Button("Start Fresh", role: .cancel) {}
+        } message: {
+            Text("Litmus found progress saved in your iCloud. Restore it?")
+        }
         // Presented from the screen itself, not from a picture in the grid inside the sliding card, so it opens at once
         .sheet(isPresented: $showAllAvatars) {
             AvatarPicker(selection: $avatar, name: name, monogramSeed: monogramSeed)
@@ -272,7 +313,7 @@ public struct OnboardingView: View {
                 Spacer().frame(height: 38)
                 
                 Button {
-                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 1.0)) {
+                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35)) {
                         currentStep = .name
                     }
                 } label: {
@@ -314,6 +355,12 @@ public struct OnboardingView: View {
         if isCompact { compactName(cardWidth: cardWidth) } else { regularName(cardWidth: cardWidth, cardHeight: cardHeight) }
     }
 
+    /// The Return key does what Next does, once there is a name.
+    private func advanceFromName() {
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35)) { currentStep = .education }
+    }
+
     private func regularName(cardWidth: CGFloat, cardHeight: CGFloat) -> some View {
         let formWidth = min(520, cardWidth * 0.55)
         return HStack(spacing: 0) {
@@ -331,6 +378,7 @@ public struct OnboardingView: View {
                         .foregroundStyle(.white)
                         .textInputAutocapitalization(.words)
                         .submitLabel(.next)
+                        .onSubmit { advanceFromName() }
                     if !name.isEmpty {
                         Button { name = "" } label: {
                             Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5))
@@ -613,7 +661,7 @@ public struct OnboardingView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer().frame(height: 18)
             Button {
-                withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { currentStep = .name }
+                withAnimation(.smooth(duration: 0.35)) { currentStep = .name }
             } label: {
                 Text("Get Started")
                     .scaledFont(size: 17, weight: .semibold)
@@ -647,6 +695,7 @@ public struct OnboardingView: View {
                         .foregroundStyle(.white)
                         .textInputAutocapitalization(.words)
                         .submitLabel(.next)
+                        .onSubmit { advanceFromName() }
                     if !name.isEmpty {
                         Button { name = "" } label: {
                             Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5))
@@ -795,3 +844,4 @@ public struct OnboardingView: View {
         .disabled(!enabled)
     }
 }
+

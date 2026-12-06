@@ -181,8 +181,7 @@ nonisolated class CurriculumLoader {
     
     /// Loads and decodes a specific chapter JSON file from the app bundle
     static func loadChapter(named filename: String) -> ChapterData? {
-        let bundle = Bundle.main
-        guard let url = bundle.url(forResource: filename, withExtension: "json") else {
+        guard let url = Bundle.main.url(forResource: filename, withExtension: "json") else {
             print("❌ FILE NOT FOUND: \(filename).json is missing.")
             return nil
         }
@@ -230,7 +229,14 @@ nonisolated class CurriculumLoader {
     
     /// Loads all available chapters into an array
     static func loadAllChapters() -> [ChapterData] {
-        return chapterFiles.compactMap { loadChapter(named: $0) }
+        let names = chapterFiles
+        // Each file is independent, so they are decoded on all cores; the order of the list is kept
+        var loaded = [ChapterData?](repeating: nil, count: names.count)
+        loaded.withUnsafeMutableBufferPointer { buffer in
+            let slots = buffer
+            DispatchQueue.concurrentPerform(iterations: names.count) { slots[$0] = loadChapter(named: names[$0]) }
+        }
+        return loaded.compactMap { $0 }
     }
 }
 
@@ -242,6 +248,7 @@ class CurriculumCatalog: ObservableObject {
     
     @Published var allChapters: [ChapterData] = []
     @Published private(set) var isLoaded = false
+    /// The classes that have chapters, taken from the loaded data so a class added later appears by itself (highest first).
     @Published var grades: [String] = ["Class 10", "Class 9"]
     @Published var mainSubjects: [String] = ["Science", "Social Science"]
     @Published var socialBranches: [String] = ["History", "Political Science", "Geography", "Civics", "Economics"]
@@ -258,17 +265,7 @@ class CurriculumCatalog: ObservableObject {
     func startLoading() {
         guard !isLoaded, loadTask == nil else { return }
         loadTask = Task.detached(priority: .utility) {
-            let loaded = CurriculumLoader.loadAllChapters()
-            var chapterTopicsMap: [String: [NCERTTopic]] = [:]
-            var titleMap: [String: NCERTTopic] = [:]
-            for chapter in loaded {
-                let grade = chapter.normalizedGrade.isEmpty ? "Class 10" : chapter.normalizedGrade
-                let topics = NCERTTopic.topics(from: chapter, className: grade)
-                chapterTopicsMap[chapter.chapterName] = topics
-                for t in topics {
-                    titleMap[t.title] = t
-                }
-            }
+            let (loaded, chapterTopicsMap, titleMap) = Self.decodeAll()
             _ = CompiledCurriculumStore.shared
             let chapterTopicsSnapshot = chapterTopicsMap
             let titleSnapshot = titleMap
@@ -277,10 +274,32 @@ class CurriculumCatalog: ObservableObject {
                 catalog.topicsByChapterName = chapterTopicsSnapshot
                 catalog.allTopicsByTitle = titleSnapshot
                 catalog.allChapters = loaded
+                catalog.grades = Self.grades(in: loaded)
                 catalog.isLoaded = true
                 catalog.loadTask = nil
             }
         }
+    }
+
+    /// Every class that has chapters, highest first ("Class 10", "Class 9", "Class 8" …), never empty.
+    nonisolated static func grades(in chapters: [ChapterData]) -> [String] {
+        let found = Set(chapters.map { $0.normalizedGrade.isEmpty ? "Class 10" : $0.normalizedGrade })
+        let sorted = found.sorted { (Int($0.filter(\.isNumber)) ?? 0) > (Int($1.filter(\.isNumber)) ?? 0) }
+        return sorted.isEmpty ? ["Class 10", "Class 9"] : sorted
+    }
+
+    /// The chapters and the topic lookups built from them, decoded off the main actor.
+    nonisolated private static func decodeAll() -> ([ChapterData], [String: [NCERTTopic]], [String: NCERTTopic]) {
+        let loaded = CurriculumLoader.loadAllChapters()
+        var chapterTopicsMap: [String: [NCERTTopic]] = [:]
+        var titleMap: [String: NCERTTopic] = [:]
+        for chapter in loaded {
+            let grade = chapter.normalizedGrade.isEmpty ? "Class 10" : chapter.normalizedGrade
+            let topics = NCERTTopic.topics(from: chapter, className: grade)
+            chapterTopicsMap[chapter.chapterName] = topics
+            for t in topics { titleMap[t.title] = t }
+        }
+        return (loaded, chapterTopicsMap, titleMap)
     }
 
     func loadData() {

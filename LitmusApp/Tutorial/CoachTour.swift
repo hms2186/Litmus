@@ -170,8 +170,8 @@ enum CoachScript {
             tab: .explain,
             target: .explainMic,
             title: "3. Speak to explain",
-            text: "Tap the microphone and explain the topic out loud in your own words. Natural phrasing works best.",
-            action: "Try it: tap the mic to explain aloud.",
+            text: "Tap the microphone and explain the topic out loud in your own words. Prefer typing? Use the keyboard button in the dock.",
+            action: nil,
             guide: "Tap the microphone to start speaking.",
             focus: [.explainMic, .explainPrompt],
             follow: [
@@ -184,56 +184,15 @@ enum CoachScript {
             autoNext: [.explainSpeaking: 1.5, .explainChecked: 1.5]
         )
 
-        let alternateStep: CoachStep
-        if isPhone {
-            alternateStep = CoachStep(
-                tab: .explain,
-                target: .explainModes,
-                title: "4. Type instead",
-                text: "In a quiet spot? Tap the keyboard button inside the dock to write out your answer instead of speaking.",
-                action: "Try it: tap the keyboard button.",
-                guide: "Tap the keyboard button inside the dock.",
-                focus: [.explainModes, .explainPrompt],
-                follow: [
-                    .explainTyping: CoachGuide(text: "Type canvas opened! Moving to Revise…", done: true),
-                    .explainExitedMode: CoachGuide(text: "Tap the keyboard button inside the dock.", focus: [.explainModes, .explainPrompt]),
-                    .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                    .explainChecked: CoachGuide(text: "Answer checked! Moving to Revise…", done: true)
-                ],
-                advances: [.explainReviewClosed],
-                autoNext: [.explainTyping: 1.4, .explainChecked: 1.5]
-            )
-        } else {
-            alternateStep = CoachStep(
-                tab: .explain,
-                target: .explainModes,
-                title: "4. Sketch or type",
-                text: "Prefer writing or diagrams? Choose Sketch for Apple Pencil and + shapes/labels, or choose Type.",
-                action: "Try it: open Sketch or Type.",
-                guide: "Tap Sketch or Type in the mode menu.",
-                focus: [.explainModes, .explainPrompt],
-                follow: [
-                    .explainSketching: CoachGuide(text: "Sketch canvas opened! Moving to Revise…", done: true),
-                    .explainTyping: CoachGuide(text: "Type canvas opened! Moving to Revise…", done: true),
-                    .explainExitedMode: CoachGuide(text: "Tap Sketch or Type in the mode menu.", focus: [.explainModes, .explainPrompt]),
-                    .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                    .explainChecked: CoachGuide(text: "Answer checked! Moving to Revise…", done: true)
-                ],
-                advances: [.explainReviewClosed],
-                autoNext: [.explainSketching: 1.4, .explainTyping: 1.4, .explainChecked: 1.5]
-            )
-        }
-
-        return [speakStep, alternateStep]
+        return [speakStep]
     }
 
     static var steps: [CoachStep] {
         [
             CoachStep(tab: .home, character: .side, title: "Welcome to Litmus",
-                      text: "Study a topic, explain it back in your own words, and revise it. Try each step as you go: nothing you study during the tour is saved."),
+                      text: "Study a topic, explain it back in your own words, and revise it. A quick look around, about a minute. Nothing you do during the tour is saved."),
             CoachStep(tab: .home, target: .chapters, character: .down, title: "1. Pick a chapter",
                       text: "Swipe through your chapters and tap one, then choose the topic you want to study today.",
-                      action: "Try it: tap a chapter, then a topic.",
                       guide: "Tap any chapter card. Swipe sideways to see more.",
                       focus: [.chapters],
                       follow: [.chapterOpened: CoachGuide(text: "Now tap one topic in the list.", hidesBar: true),
@@ -241,21 +200,19 @@ enum CoachScript {
                       advances: [.topicPicked]),
             CoachStep(tab: .timer, target: .timerCard, character: .watch, title: "2. Set a timer",
                       text: "Pick a focus time, then begin and study without distractions. Each session earns up to 3 coins.",
-                      action: "Try it: pick a time, then tap Begin.",
                       guide: "Tap a focus time, then tap Begin.",
                       focus: [.timerCard],
-                      follow: [.timerStarted: CoachGuide(text: "Tap Finish (or wait for 0:00) to move on to Explain.", done: true),
+                      follow: [.timerStarted: CoachGuide(text: "Timer started. Tap Finish when you are ready (or wait for 0:00), then go on to Explain.", done: true),
                                .timerAborted: CoachGuide(text: "Tap a focus time, then tap Begin.", focus: [.timerCard])],
                       advances: [.timerSkipped, .timerCompleted]),
         ] + explainSteps + [
-            CoachStep(tab: .flashcards, target: .decks, title: "5. Revise",
+            CoachStep(tab: .flashcards, target: .decks, title: "4. Revise",
                       text: "Every chapter has a flashcard deck. The gold words are key terms: use them when you explain.",
-                      action: "Try it: open a deck.",
                       guide: "Tap any chapter to open its deck.",
                       focus: [.decks],
                       follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then go back or tap Next.", done: true)],
                       advances: [.deckClosed]),
-            CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "6. Fill your daily goal",
+            CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
                       text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
             CoachStep(tab: .home, title: "You are ready",
                       text: "Fill your goal each day to keep your streak. Change the goal or set reminders in Settings, where you can also replay this tour."),
@@ -276,6 +233,7 @@ struct CoachTourView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
     @Environment(\.appTextScale) private var textScale
+    @Environment(\.litmusScale) private var litmusScale
     @State private var index: Int = {
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
@@ -323,7 +281,8 @@ struct CoachTourView: View {
     private var isLast: Bool { index == CoachScript.steps.count - 1 }
 
     /// Layout units per point: the app can be laid out larger than the screen, so fixed distances are scaled to match.
-    private func unit(_ size: CGSize) -> CGFloat { max(1, size.width / UIScreen.main.bounds.width) }
+    /// Above 1 on the mini (drawn larger than the screen), below 1 on the 13-inch iPad (drawn smaller and magnified).
+    private func unit(_ size: CGSize) -> CGFloat { 1 / max(litmusScale, 0.01) }
 
     private static var windowTopInset: CGFloat {
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -599,7 +558,8 @@ struct CoachTourView: View {
         let cornerRoom = size.width >= 900 ? Self.cornerRoom : 155
         let sharesTopRow = size.width >= 760
         let barWidth = sharesTopRow ? min(700, size.width - 2 * cornerRoom) : min(700, size.width - 32)
-        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : 68)
+        // On the Timer tab a phone's topic title and coin pill sit under the top row, so the bar drops below them (further once the timer runs, when a long title wraps to two lines)
+        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : (step.tab == .timer ? (guide?.done == true ? 140 : 118) : 68))
         let barTop: CGFloat = {
             if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive, guide?.done != true,
                let micRect = entries[.explainMic]?.frame {
@@ -610,7 +570,8 @@ struct CoachTourView: View {
         // With large text, or on a bar as narrow as a phone's, the message and the buttons cannot share one row (the message
         // would be cut off): the buttons go under it and the bar grows
         let largeText = textScale > 1.15
-        let stacked = largeText || barWidth < 500
+        // (iPad portrait's bar is about 540 pt: beside the buttons the longer messages were cut off with "...")
+        let stacked = largeText || barWidth < 620
         // On a phone the step's name shares the buttons' row, so the bar stays low enough to clear what is under it
         let nameBesideButtons = stacked && !largeText
         // A dragged bar stays on the screen
@@ -712,14 +673,19 @@ struct CoachTourView: View {
         let edge = character.map { characterWidth * $0.edge } ?? 0     // what stands left of the card
         let reach = characterWidth - edge                              // his fingers, over the card
         // The card stays centred, so a phone leaves the same room on both sides of it for him to stand in
-        let widest = size.width - (character == nil ? 32 : 2 * (edge + 8))
+        // On a phone the card is as wide as the screen's margins allow and centred, with him peeking over its top edge, so the
+        // text keeps the full width and the card lines up with the rest of the app's cards
+        let phoneCard = !wide && character != nil
+        let widest = size.width - (character == nil || phoneCard ? 32 : 2 * (edge + 8))
+        let peek = phoneCard ? characterHeight * 0.5 : 0
         // Larger text gets a wider card, so it does not grow tall enough to cover what it is about
         // On a phone the card takes all the width the engineer leaves (16 points of margin each side), so it sits against the
         // right margin with him standing in the room on its left; centred, it would be as narrow as that room is on both sides
-        let phoneCard = !wide && character != nil
-        let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : (phoneCard ? size.width - 32 - edge : widest), widest + (phoneCard ? 2 * (edge + 8) : 0)))
-        let centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries, height: effectiveHeight)
-        return card(leadingRoom: reach)
+        let cardWidth = max(0, min(wide ? 420 * min(max(textScale, 1), 1.35) : widest, 560))
+        var centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries, height: effectiveHeight + peek)
+        // The room he needs above the card is part of its place, so the card itself sits lower by that much
+        centre.y += peek / 2
+        return card(leadingRoom: phoneCard ? 0 : reach)
             .frame(width: cardWidth)
             .fixedSize(horizontal: false, vertical: true)
             .transaction { $0.animation = nil }
@@ -737,10 +703,19 @@ struct CoachTourView: View {
             }
             // Out of the middle of the left edge
             .overlay(alignment: .leading) {
-                if let character {
+                if let character, !phoneCard {
                     CoachCharacterView(character: character, height: characterHeight)
                         .id(character)          // a new picture pops out again cleanly without ghosting the old pose
                         .offset(x: -edge)
+                        .transaction { $0.animation = nil }
+                        .transition(.identity)
+                }
+            }
+            .background(alignment: .topLeading) {
+                if let character, phoneCard {
+                    CoachCharacterView(character: character, height: characterHeight)
+                        .id(character)
+                        .offset(x: 8, y: -peek)
                         .transaction { $0.animation = nil }
                         .transition(.identity)
                 }
@@ -772,12 +747,6 @@ struct CoachTourView: View {
                 .foregroundStyle(.white.opacity(0.85))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
-            if let action = step.action {
-                Text(action)
-                    .scaledFont(size: 15, weight: .semibold)
-                    .foregroundStyle(AppTheme.typographyYellow)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             // One row where it fits; at large text sizes, one button to a line with the main one first
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) {
@@ -825,21 +794,17 @@ struct CoachTourView: View {
             Button("Skip Tour") { finish() }
                 .tourButtonText()
                 .litmusGlassButton()
-        } else if step.guide != nil {
-            skipStepButton
         }
     }
 
-    /// One button forward: a step that opens up the screen is tried first, and only then offers Next
+    /// One button forward, always available: the tour only shows what each part does, and nothing has to be tried first
+    /// (Apple's onboarding guidance: brief, and easy to skip or move through)
     private var primaryButton: some View {
-        let mustTry = step.guide != nil
-        return Button(mustTry ? "Try It" : (isLast ? "Start Studying" : (index == 0 ? "Show Me" : "Next"))) {
-            if mustTry { startTrying() } else { next() }
-        }
-        .tourButtonText()
-        .litmusProminentGlassButton()
-        // The likeliest choice is the default button: Return on a keyboard presses it
-        .keyboardShortcut(.defaultAction)
+        Button(isLast ? "Start Studying" : (index == 0 ? "Show Me" : "Next")) { next() }
+            .tourButtonText()
+            .litmusProminentGlassButton()
+            // The likeliest choice is the default button: Return on a keyboard presses it
+            .keyboardShortcut(.defaultAction)
     }
 
     /// Passes this step only: the next one opens from its start
@@ -863,7 +828,7 @@ struct CoachTourView: View {
 
     /// Positions the tutorial card clear of spotlight cutouts, safe areas, and active Explain controls.
     private func cardCenter(size: CGSize, rect: CGRect, top: CGFloat, bottom: CGFloat, cardWidth: CGFloat, phoneCard: Bool, entries: [CoachTarget: CoachTargetFrame], height: CGFloat) -> CGPoint {
-        let defaultX = phoneCard ? size.width - 16 - cardWidth / 2 : size.width / 2
+        let defaultX = size.width / 2
         let half = height / 2
         let minY = top + half + 8
         let maxY = max(minY, size.height - bottom - half - 16)
@@ -928,7 +893,10 @@ struct CoachTourView: View {
         if rect == .zero { return size.height * 0.5 }
         let half = height / 2
         let roomBelow = size.height - bottom - rect.maxY - 36 >= height
-        let y = roomBelow ? rect.maxY + 20 + half : rect.minY - 20 - half
+        let roomAbove = rect.minY - top - 36 >= height
+        // The chapter shelf is read top-down: the card sits above it, with the greeting and goal, so the shelf stays clear to tap.
+        let above = step.target == .chapters ? roomAbove || !roomBelow : !roomBelow
+        let y = above ? rect.minY - 20 - half : rect.maxY + 20 + half
         return min(max(y, top + half + 8), size.height - bottom - half - 16)
     }
 

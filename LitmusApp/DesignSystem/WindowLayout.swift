@@ -57,6 +57,19 @@ extension EnvironmentValues {
     }
 }
 
+private struct LitmusScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    /// How much the drawing is magnified on screen (1 when unscaled). Window-space frames and keyboard heights are
+    /// divided by this to get layout units inside the scaled canvas.
+    var litmusScale: CGFloat {
+        get { self[LitmusScaleKey.self] }
+        set { self[LitmusScaleKey.self] = newValue }
+    }
+}
+
 private struct DesignScaled: ViewModifier {
     /// The 11-inch iPad the screens are drawn for
     static let landscape = CGSize(width: 1194, height: 834)
@@ -80,6 +93,7 @@ private struct DesignScaled: ViewModifier {
             let canvasWidth = scaled ? full.width / scale : geo.size.width
             content
                 .environment(\.litmusCanvasWidth, canvasWidth > 0 ? canvasWidth : nil)
+                .environment(\.litmusScale, scale)
                 .safeAreaPadding(scaled ? EdgeInsets(top: insets.top / scale, leading: insets.leading / scale, bottom: insets.bottom / scale, trailing: insets.trailing / scale) : EdgeInsets())
                 .frame(width: scaled ? full.width / scale : nil, height: scaled ? full.height / scale : nil)
                 .scaleEffect(scale, anchor: .topLeading)

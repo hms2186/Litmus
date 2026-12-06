@@ -418,7 +418,7 @@ Six topics, answers typed in the app (iPad Air 11-inch simulator). A small hand-
 | Geography 1: Alluvial soils | Not passed, then passed (5 of 5) after "Try again" with a full answer | `chk_geo1_alluvial_dense` shown as covered; dense population was never mentioned |
 | History 3: Bretton Woods | Not passed (the answer did leave out required facts) | `chk_hist3_bw_aim` shown as covered; the answer never states that aim |
 
-**Open model problem:** in three topics a check was marked yes for a fact the answer did not state. Two were optional checks; one (`chk_hist3_bw_aim`) is required, so this can affect pass or fail. Not fixed. It needs a measured set of "unsaid neighbour fact" cases before any change.
+**Open model problem:** in three topics a check was marked yes for a fact the answer did not state. Two were optional checks; one (`chk_hist3_bw_aim`) is required, so this can affect pass or fail. Not fixed at the time. Later work built that measured set (leave-one-fact-out sets, `unsaid_build.py`) and added the `unbackedChecks` guard; see the leave-one-fact-out results further down (left-out fact ticked 2/24 tuning, 1/24 unseen, none required). The three app cases above were typed by hand and were not re-run after the guard.
 
 **Fixed (wording and order only, no change to pass or fail):** optional ideas are no longer listed as missing while a required idea is open; the question under "What to improve" is about the idea listed as missing; "The question below" now names the section; "Defines" and "Distinguishes" points read as whole phrases. Backups: `ModelBackups/2026-11-30-before-review-wording/`. Grader, app flow, maintenance and engine tests pass.
 
@@ -953,3 +953,66 @@ were shown a correction with the check on and 6 of 10 with it off. `sec_M1` and 
 - **Decision:** on by default. The experiment runner follows the same default; `SIDE2=0` turns it off for comparison.
 - **Limits:** the gain is two rows of the 30-answer set (in targeted runs it recovered 2 of 4 missed corrections), it adds one short
   model call when the first reply is neither A nor B, and the sets are developer-written, not real students.
+
+## Keyword-stuffing guard trial (not adopted)
+
+The guard (`CodeGrader.isKeywordStuffing`, noun-to-verb ratio) flags 18 of 381 correct answers in the test sets (4.7%) and 98 wrong
+answers that are not term lists. A throwaway build that switches the guard off when the text has a finite verb was run on both groups.
+
+| Group | Guard on | Guard off |
+|---|---|---|
+| 18 flagged correct answers passing | 14 | 16 |
+| 98 flagged wrong answers passing | 0 | 0 |
+| Wrong-topic answers (9) / green rows (37) passing | 0 / 0 | 0 / 0 |
+
+Guard off moved two wrong answers up to "partial" (a school analogy for federalism, which is arguably right, and a garbled list for
+aluminium, which is not) and two correct answers up to a pass. No change was made: two more passes on 18 rows is too small a sample to
+call it better than the current guard. A full run of every set with the guard off would be the next step.
+
+Follow-up: the same switch also affects 27 flagged term-list answers that contain a finite verb. All 27 are wrong answers; with the
+guard on and off, none passed and no outcome changed. So the variant is safe on every flagged row we have (zero wrong passes), but
+the gain is still two passes on 18 rows, so the guard stays as it is.
+
+## 8q. Re-check of the three typed "unsaid fact" cases (2026-12-06)
+
+One run, shipped configuration (`PHRASING=1`, Mac model), 8 hand-written answers on `hist10_ch3_t4_c2`, `eco10_ch1_t3_c2` and `geo10_ch1_t6_c2`, locked before the run (`Tools/model_experiments/unsaid_typed3_set.json`, sha256 `ca73361f…b2bc`). Written by the developer, not students. Run with `STRESS_SET` and the `stress` experiment; no shipped code changed.
+
+- **Reproduced, required check:** `chk_hist3_bw_aim` was ticked yes in both the typed and the spoken answer that never state the aim. The quote was a long run of the lessons sentences, with no "aim", "stability" or "preserve". `lnk_hist3_lessons_bw` was also ticked, from the conference sentence. Neither answer passed, because `chk_hist3_bw_wb` was ticked no on an answer that states it. So this wrong tick did not decide a pass here, and a second wrong tick covered for a missed one.
+- **Not reproduced as a wrong tick:** `chk_geo1_alluvial_dense` was "uncertain", not yes (its quote is the fertility sentence). `chk_eco1_pds` was not ticked.
+- **Labelling correction:** `G_unsaid` passed as likely mastered with `lnk_geo1_fertile_to_population` no. That is the designed rule (only key points are core; links are not), not a wrong pass.
+- **Missed pass:** the spoken `E_unsaid_S` (correct, optional PDS left out) went to a clarification question instead of passing.
+- **Not changed.** `unbackedChecks` was limited to optional checks on purpose (section 8o): the same words test on required checks threw out correct answers in everyday words. Eight answers cannot show that a required-check version is safe, so this is a lead, not a fix. A proper trial would need the 176-correct-yes tuning sets and a leave-one-fact-out set for required checks, with wrong passes staying 0.
+
+## 8u. Required-check variant trial: no gain, not adopted (2026-12-06)
+
+Baseline against the required-check variant, same shipped configuration (`PHRASING=1`, Mac model), on the three unsaid sets run complete: `unsaid_typed3_set` (8), `unsaid_dev_set` (24), `unsaid_test_set` (24). Wrong passes (FALSE PASS) were 1 / 7 / 6 for the baseline and 1 / 7 / 6 for the variant; wrong fails were 0 in every run; correct passes were 6 / 17 / 18 in both. The variant removed no wrong pass and changed no verdict, so it does not meet the bar (fewer wrong required ticks, wrong passes still 0, no correct answer lost). The grader is unchanged. The wrong passes that remain come from answers that state a related fact without the required one; they need a leave-one-fact-out set for required checks before another change is judged.
+
+## 8t. What the 13 remaining "wrong passes" are (2026-12-06, analysis of the section 8r runs, no new model run)
+
+For each wrong pass on `unsaid_dev_set` and `unsaid_test_set` (7 + 6), the check the answer leaves out was looked up in the compiled chapters and compared with how the model ticked it.
+
+- **Model ticked it correctly in 11 of 13:** the left-out check came back no or uncertain. The answer still passed because the engine does not require that check: it belongs to a supporting key point (8 of 13: `chk_eco1_haryana_income`, `chk_eco2_half_workers_sixth`, `chk_geo3_jjm`, `chk_sci9c13_wc_links`, `chk_sci10c5_np_volume`, `chk_sci10c1_dl_energy`, `chk_sci9c11_ov_ivf`, `chk_ss9a9_dm_market`) or is an optional check (`isRequired` false) on a core key point (`chk_eco5_safety_rules`, `chk_geo2_jfm_odisha`, `chk_hist1_vis_marianne_public`). None of the 13 is a required check on a core key point.
+- **Wrong tick in 2 of 13:** `chk_sci9c4_vel_rate` (U42; the quote is the answer's own definition sentence, so the fact is arguably said) and `chk_reserved_constituencies` (U29, supporting).
+- **So the "wrong pass" count mostly measures the label, not the model.** These sets expect a fail whenever any one fact is left out. The shipped rule passes when every required check of every core key point is met. Counting only a left-out *required check of a core key point*, the number of wrong passes on these 48 answers is 0.
+- **Decision for the owner, not changed:** if a core key point's optional check (the three core ones above) should block a pass, that is a rule change in the compiler/engine, with its own trial on the tuning sets. Nothing was changed here; the grader and the sets are as they were.
+
+## 8v. Leave-one-fact-out set for required checks of core key points: baseline only (2026-12-07)
+
+The set §8u asked for: `Tools/model_experiments/unsaid_reqcore_set.json` (30 answers, built by `unsaid_reqcore_build.py`, seed 20261207, sha256 `2e668e68…b6ba` in `unsaid_sets.sha256`). Each answer states every check of one concept except one *required check of a core key point*, which is the check the shipped rule depends on. Shipped configuration (`PHRASING=1`, Mac model), one run, `stress` experiment.
+
+- **Result:** 28 of 30 as labelled; wrong passes 2 (U21, U29); wrong fails 0; mean 11.8 s per answer. The model ticked the left-out check no in 19, uncertain in 9, yes in 2.
+- **The two wrong ticks:** U21 `chk_geo3_renewable` (quote: freshwater "is continually renewed and recharged through the hydrological cycle", which is close to the left-out fact) and U29 `chk_sci9c9_nm_examples` (quote: "H2S is hydrogen sulfide, not dihydrogen sulfide", itself an example of naming). Both quotes are arguably the fact, so they may be label artifacts like most of §8t.
+- **Decision:** no grader change. 28 of 30 left-out required facts were stopped, and the two misses are arguable. Any change would have to remove these two without losing a correct pass, and one run of 30 cannot show that. A second, disjoint set of this kind would be needed before judging a change.
+
+## 8w. Second disjoint required-core set: result and decision (2026-12-07)
+
+`Tools/model_experiments/unsaid_reqcore2_set.json` (30 answers, `unsaid_reqcore2_build.py`, sha256 `bccde159…1f8f` in `unsaid_sets.sha256`), disjoint from the §8v set. Shipped configuration (`PHRASING=1`, Mac model), one complete run (an earlier run was killed and its partial output discarded).
+
+- **Result:** 26 of 30 as labelled; wrong passes 4 (U00, U16, U18, U27); missed passes 0. Across both sets: 54 of 60 correct, 6 wrong passes, 0 missed passes.
+- **The four, read against the left-out check:**
+  - **U00 `chk_sci10c8_mn_f2` (a real wrong tick).** The check needs the F2 generation, one quarter short, self-pollination. The answer says none of it; the model's quote for the check is the F1 sentence plus the dominance sentence, which is evidence for two other checks. This is the only clear model error of the six.
+  - **U16 `chk_sci9c9_mb_ways`:** the answer states both ways atoms combine (sharing and transfer) but not the octet reasoning the criterion opens with. Arguable.
+  - **U18 `chk_sci9c11_cl_clone`:** the answer says mitosis gives daughter cells identical to the parent cell, without the word "clones" or "genetically identical offspring". Arguable.
+  - **U27 `chk_sci10c1_cr_def`:** magnesium forming magnesium oxide shows a substance changing into a different one, but the answer never says so as a definition. Arguable.
+  - Together with U21 and U29 from §8v, 5 of the 6 are arguable label artifacts (§8t); one is a genuine over-tick.
+- **Decision: grader unchanged.** The one genuine case is a quote reused from other checks. A guard against that (for example, refuse a required tick whose quote equals or contains the quote of a different check that was satisfied) was not built: the same sentence legitimately supports several checks in everyday answers, so it could fail correct passes, and the bar (fewer wrong ticks, wrong passes still 0, no correct answer lost) needs the 176-correct-yes tuning sets run with it, which one overnight session without a second model run cannot do safely. Recorded as the lead for the next trial; wrong passes stay a count to drive to 0, not to hide by loosening labels.
