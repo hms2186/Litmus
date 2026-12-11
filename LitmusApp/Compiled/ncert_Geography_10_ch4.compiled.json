@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_10_ch4.json",
-  "sourceSha256": "3c632c0c4004dd34963c9bdbd59ebdecb158b298a173a07a155c2592e756f0b8",
+  "sourceSha256": "6cb3c3a11fd16bd618b7d81df7abf68fbc467cb0a6e4239c1972a5982c9955e4",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -61,7 +61,7 @@
       "sourcePages": [
         30
       ],
-      "conceptHash": "5ec2129be66664ff0f04dff688d2c5dda710890ea432a23c94240904cf7e6ef5",
+      "conceptHash": "3c4ece94cb030e795ba043d841de3e20f179002e86d03021dcb5be6be2df2e43",
       "cardText": "India is an agriculturally important country. Two-thirds of its population is engaged in agricultural activities. Agriculture is a primary activity, which produces most of the food that we consume. Besides food grains, it also produces raw material for various industries, and some agricultural products like tea, coffee and spices are exported.",
       "hint": "How much of India's population depends on agriculture, and what does it supply besides food?",
       "probe": "Why is agriculture important for India?",
@@ -90,14 +90,54 @@
               "criterion": "States that about two-thirds of India's population is engaged in agricultural activities.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What share of India's people depend on agriculture, and what kind of activity is it?"
+              "followUp": "What share of India's people depend on agriculture, and what kind of activity is it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "engage*"
+                    ],
+                    [
+                      "third"
+                    ],
+                    [
+                      "popula*"
+                    ],
+                    [
+                      "agricu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_primary_food",
               "criterion": "States that agriculture is a primary activity that produces most of the food we consume.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What share of India's people depend on agriculture, and what kind of activity is it?"
+              "followUp": "What share of India's people depend on agriculture, and what kind of activity is it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "primar*"
+                    ],
+                    [
+                      "consum*"
+                    ],
+                    [
+                      "agricu*"
+                    ],
+                    [
+                      "activi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -170,7 +210,7 @@
       "sourcePages": [
         30
       ],
-      "conceptHash": "b602a81e38e4c2d7c183e8b847c1c5dc0e6b0ee14af002eb978089a13318b5d1",
+      "conceptHash": "3929bd72c251c22ea7df50109ceecb4da5b28c9275ba54399f470922156dbfc4",
       "cardText": "Agriculture is an age-old economic activity in our country. Over the years cultivation methods have changed significantly depending upon the characteristics of the physical environment, technological know-how and socio-cultural practices. Farming varies from subsistence to commercial type.",
       "hint": "What three things have changed cultivation methods, and between which two types does farming vary?",
       "probe": "What are the different farming systems in India, and why do cultivation methods differ?",
@@ -200,7 +240,27 @@
               "criterion": "Explains that cultivation methods depend on the physical environment, technological know-how and socio-cultural practices.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What has changed the way farming is done in India, and what is the range of farming from one end to the other?"
+              "followUp": "What has changed the way farming is done in India, and what is the range of farming from one end to the other?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "know"
+                    ],
+                    [
+                      "socio"
+                    ],
+                    [
+                      "cultiv*"
+                    ],
+                    [
+                      "physic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_sub_to_comm",
@@ -243,7 +303,7 @@
       "sourcePages": [
         30
       ],
-      "conceptHash": "682685e18c58b1fab1bf18195455c56d29f03f9168f394b30fee8ade173559f0",
+      "conceptHash": "33f39b86b7e428afa45a3c24e62ea952136c3c1d8b547cd3e82a2e15ffa7863d",
       "cardText": "Primitive subsistence agriculture is practised on small patches of land with primitive tools like hoe, dao and digging sticks, and family or community labour. It depends upon monsoon and the natural fertility of the soil. It is 'slash and burn' agriculture: farmers clear a patch, grow food crops, and when the soil fertility decreases they shift to a fresh patch, which lets nature replenish the soil. Productivity is low because no fertilisers or modern inputs are used. It is called jhumming in the north-eastern states.",
       "hint": "Why do the farmers shift to a fresh patch, and what happens to the old one?",
       "probe": "What is primitive subsistence farming? Why do farmers keep shifting their fields?",
@@ -315,14 +375,58 @@
               "criterion": "Explains that when the soil fertility decreases, the farmers shift to a fresh patch of land.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do farmers do when a cleared plot stops giving good crops, why does this work, and why are yields low?"
+              "followUp": "What do farmers do when a cleared plot stops giving good crops, why does this work, and why are yields low?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fresh",
+                      "freshe"
+                    ],
+                    [
+                      "patch",
+                      "patche"
+                    ],
+                    [
+                      "shift"
+                    ],
+                    [
+                      "farmer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_replenish",
               "criterion": "Explains that shifting allows nature to replenish the fertility of the soil through natural processes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do farmers do when a cleared plot stops giving good crops, why does this work, and why are yields low?"
+              "followUp": "What do farmers do when a cleared plot stops giving good crops, why does this work, and why are yields low?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "shifti*"
+                    ],
+                    [
+                      "replen*"
+                    ],
+                    [
+                      "fertil*"
+                    ],
+                    [
+                      "nature*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_low_productivity",
@@ -436,7 +540,7 @@
       "sourcePages": [
         31
       ],
-      "conceptHash": "83f4673a2973797fff4782dd7dea58c600091e46cc3f58cfba9dae180014a0e5",
+      "conceptHash": "08fd1d3581893229973d86b917f2d86a7d23f93b5d945345c904fa4d9f46463c",
       "cardText": "Intensive subsistence farming is practised in areas of high population pressure on land. It is labour-intensive farming, where high doses of biochemical inputs and irrigation are used for obtaining higher production. The right of inheritance divides land among successive generations and has made land-holding size uneconomical, yet farmers continue to take maximum output from the limited land in the absence of an alternative source of livelihood, so there is enormous pressure on agricultural land.",
       "hint": "Why do farmers with very small holdings still try to take the maximum output from the land?",
       "probe": "What is intensive subsistence farming, and why is there so much pressure on agricultural land?",
@@ -466,7 +570,27 @@
               "criterion": "Describes intensive subsistence farming as labour-intensive farming in areas of high population pressure on land.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where is this type of farming practised, and what does it rely on to get more from the land?"
+              "followUp": "Where is this type of farming practised, and what does it rely on to get more from the land?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "farmin*"
+                    ],
+                    [
+                      "pressu*"
+                    ],
+                    [
+                      "popula*"
+                    ],
+                    [
+                      "land"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_intensive_inputs",
@@ -500,7 +624,28 @@
               "criterion": "Explains that the right of inheritance divides land among successive generations and makes land-holdings uneconomical.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why are land-holdings so small here, and why do farmers still try to take as much as they can from them?"
+              "followUp": "Why are land-holdings so small here, and why do farmers still try to take as much as they can from them?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "inheri*"
+                    ],
+                    [
+                      "unecon*"
+                    ],
+                    [
+                      "holdin*"
+                    ],
+                    [
+                      "succes*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_max_output",
@@ -584,7 +729,7 @@
       "sourcePages": [
         31
       ],
-      "conceptHash": "888010c796f346af24eeb675e451526da4a700f8d4bfb000c2c9b8ae96cdaef5",
+      "conceptHash": "8839c1d3d327b221a53384ba950aae528c7e7d1c574a0c0dfb3679eabaada2ad",
       "cardText": "The main characteristic of commercial farming is the use of higher doses of modern inputs, such as high yielding variety (HYV) seeds, chemical fertilisers, insecticides and pesticides, in order to obtain higher productivity. The degree of commercialisation of agriculture varies from one region to another. For example, rice is a commercial crop in Haryana and Punjab, but in Odisha it is a subsistence crop.",
       "hint": "Which modern inputs mark commercial farming, and how can the same crop be commercial in one place and subsistence in another?",
       "probe": "What is commercial farming? Why can one crop be commercial in one region and subsistence in another?",
@@ -615,7 +760,27 @@
               "criterion": "States that commercial farming uses higher doses of modern inputs such as HYV seeds, chemical fertilisers, insecticides and pesticides to get higher productivity.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is the main feature of this type of farming, and what is it meant to achieve?"
+              "followUp": "What is the main feature of this type of farming, and what is it meant to achieve?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "dose"
+                    ],
+                    [
+                      "input"
+                    ],
+                    [
+                      "farmin*"
+                    ],
+                    [
+                      "modern*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -642,7 +807,29 @@
               "criterion": "States that the degree of commercialisation of agriculture varies from one region to another.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Is a crop's commercial character the same everywhere? Give an example of a crop that differs between regions."
+              "followUp": "Is a crop's commercial character the same everywhere? Give an example of a crop that differs between regions.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "degree*"
+                    ],
+                    [
+                      "vary",
+                      "varie"
+                    ],
+                    [
+                      "commer*"
+                    ],
+                    [
+                      "agricu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_rice_example",
@@ -703,7 +890,7 @@
       "sourcePages": [
         31
       ],
-      "conceptHash": "6bc149a7d73ae7ce8fcebccce2e00fe3652b26fadfe908d925a360cb9d7477e1",
+      "conceptHash": "a4a358cfad54d5e15966724b3908a809a165bffb29e0d264b0dd56273d38788f",
       "cardText": "Plantation is also a type of commercial farming. A single crop is grown on a large area. The plantation has an interface of agriculture and industry. Plantations cover large tracts of land, using capital intensive inputs, with the help of migrant labourers, and all the produce is used as raw material in the respective industries. Tea, coffee, rubber, sugarcane and banana are important plantation crops. Since production is mainly for the market, a well-developed network of transport and communication connecting the plantation areas, processing industries and markets plays an important role.",
       "hint": "What links a plantation to industry, and why does it need good transport and communication?",
       "probe": "What is plantation agriculture, and what does it need to develop?",
@@ -735,7 +922,27 @@
               "criterion": "States that in plantation farming a single crop is grown on a large area.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How many crops are grown in a plantation, on how much land, and how are plantations linked to industry?"
+              "followUp": "How many crops are grown in a plantation, on how much land, and how are plantations linked to industry?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "farmin*"
+                    ],
+                    [
+                      "grown"
+                    ],
+                    [
+                      "single*"
+                    ],
+                    [
+                      "crop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_plant_features",
@@ -810,14 +1017,51 @@
               "criterion": "States that plantation production is mainly for the market.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What links a plantation to industry, and why does it need good transport and communication?"
+              "followUp": "What links a plantation to industry, and why does it need good transport and communication?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "planta*"
+                    ],
+                    [
+                      "mainly*"
+                    ],
+                    [
+                      "market*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_plant_transport",
               "criterion": "States that a well-developed network of transport and communication connecting plantation areas, processing industries and markets matters for plantations.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What links a plantation to industry, and why does it need good transport and communication?"
+              "followUp": "What links a plantation to industry, and why does it need good transport and communication?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "networ*"
+                    ],
+                    [
+                      "planta*"
+                    ],
+                    [
+                      "connec*"
+                    ],
+                    [
+                      "market*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -872,7 +1116,7 @@
       "sourcePages": [
         32
       ],
-      "conceptHash": "df2bb7a1409c61d0dd92f3a125f4fb668cfe371f3518753ea6bc1343d71d4ce2",
+      "conceptHash": "313e0c62397852137bb9f2b084bbdd89f07a8580ce71dfde3d7cd84fea95e654",
       "cardText": "India has three cropping seasons: rabi, kharif and zaid. Rabi crops are sown in winter from October to December and harvested in summer from April to June; wheat, barley, peas, gram and mustard are important rabi crops, helped by winter precipitation from western temperate cyclones. Kharif crops are grown with the onset of monsoon and harvested in September-October; paddy, maize, jowar, bajra, tur, moong, urad, cotton, jute, groundnut and soyabean are important. In between, a short summer season called zaid produces watermelon, muskmelon, cucumber, vegetables and fodder crops.",
       "hint": "When is each season's crop sown and harvested, and what helps rabi crops in winter?",
       "probe": "Name India's three cropping seasons and explain how they differ.",
@@ -904,14 +1148,56 @@
               "criterion": "Names the three cropping seasons: rabi, kharif and zaid.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When are rabi crops sown and harvested, and what are some examples?"
+              "followUp": "When are rabi crops sown and harvested, and what are some examples?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "croppi*"
+                    ],
+                    [
+                      "rabi"
+                    ],
+                    [
+                      "zaid"
+                    ],
+                    [
+                      "kharif*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_rabi_season",
               "criterion": "States that rabi crops are sown in winter and harvested in summer.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When are rabi crops sown and harvested, and what are some examples?"
+              "followUp": "When are rabi crops sown and harvested, and what are some examples?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sown"
+                    ],
+                    [
+                      "summer*"
+                    ],
+                    [
+                      "rabi"
+                    ],
+                    [
+                      "winter*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_rabi_crops",
@@ -944,7 +1230,27 @@
               "criterion": "States that winter precipitation from western temperate cyclones helps rabi crops succeed.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When is each season's crop sown and harvested, and what helps rabi crops in winter?"
+              "followUp": "When is each season's crop sown and harvested, and what helps rabi crops in winter?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "cyclon*"
+                    ],
+                    [
+                      "winter*"
+                    ],
+                    [
+                      "precip*"
+                    ],
+                    [
+                      "wester*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -970,7 +1276,27 @@
               "criterion": "States that kharif crops are grown with the onset of monsoon and harvested in September-October.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What triggers the sowing of kharif crops, and when are they harvested?"
+              "followUp": "What triggers the sowing of kharif crops, and when are they harvested?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "onset"
+                    ],
+                    [
+                      "septem*"
+                    ],
+                    [
+                      "kharif*"
+                    ],
+                    [
+                      "octobe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_kharif_crops",
@@ -1082,7 +1408,7 @@
         32,
         34
       ],
-      "conceptHash": "22c361ee99540591a701bd573a619023237ee49741f4db3a73a0f5df48c32502",
+      "conceptHash": "e549b4835c56a7b723da132e17b43e0773fdaa63a2ab5fbaf4cc5d1f34b72ecd",
       "cardText": "Rice is the staple food crop of a majority of the people in India. India is the second largest producer of rice in the world after China. It is a kharif crop that requires high temperature (above 25 degrees C), high humidity and annual rainfall above 100 cm; where rainfall is less it grows with the help of irrigation. Rice is grown in the plains of north and north-eastern India, coastal areas and deltaic regions, and a dense network of canal irrigation and tubewells has made it possible to grow it in Punjab, Haryana, western Uttar Pradesh and parts of Rajasthan.",
       "hint": "What conditions does rice need, and how is it grown where rainfall is low?",
       "probe": "Describe the geographical conditions required for the growth of rice and where it is grown.",
@@ -1111,7 +1437,27 @@
               "criterion": "States that rice is the staple food crop of a majority of Indians.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How important is rice as food in India, and where does India stand among world producers?"
+              "followUp": "How important is rice as food in India, and where does India stand among world producers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "staple*"
+                    ],
+                    [
+                      "rice"
+                    ],
+                    [
+                      "majori*"
+                    ],
+                    [
+                      "crop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_rice_second",
@@ -1145,7 +1491,28 @@
               "criterion": "States that rice is a kharif crop needing high temperature (above 25°C), high humidity and annual rainfall above 100 cm.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which season is rice grown in, what temperature, moisture and rainfall does it need, and how is it grown where rain is short?"
+              "followUp": "Which season is rice grown in, what temperature, moisture and rainfall does it need, and how is it grown where rain is short?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "humidi*"
+                    ],
+                    [
+                      "annual*"
+                    ],
+                    [
+                      "kharif*"
+                    ],
+                    [
+                      "25"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_rice_irrigation",
@@ -1257,7 +1624,7 @@
       "sourcePages": [
         34
       ],
-      "conceptHash": "1871b91f9075cce4d86164dbf3c0cd614ef1619fe6af410188a9d515771044d4",
+      "conceptHash": "752d69d0c377657bd99efe6925475fb283efb12a794e73ab934844eba148de45",
       "cardText": "Wheat is the second most important cereal crop and the main food crop in the north and north-western part of the country. This rabi crop requires a cool growing season and bright sunshine at the time of ripening, and 50 to 75 cm of annual rainfall evenly distributed over the growing season. There are two important wheat-growing zones: the Ganga-Satluj plains in the north-west and the black soil region of the Deccan.",
       "hint": "What kind of season and rainfall does wheat need, and where are its two main zones?",
       "probe": "Describe the conditions needed for wheat and where it is grown.",
@@ -1285,7 +1652,24 @@
               "criterion": "States that wheat is the second most important cereal crop and the main food crop of the north and north-west.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where does wheat rank among India's cereals, and in which part of the country is it the main food?"
+              "followUp": "Where does wheat rank among India's cereals, and in which part of the country is it the main food?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "crop"
+                    ],
+                    [
+                      "north"
+                    ],
+                    [
+                      "main"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1311,7 +1695,27 @@
               "criterion": "States that wheat is a rabi crop needing a cool growing season and bright sunshine at ripening.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In which cropping season is wheat grown, and what weather and rainfall does it need?"
+              "followUp": "In which cropping season is wheat grown, and what weather and rainfall does it need?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "rabi"
+                    ],
+                    [
+                      "sunshi*"
+                    ],
+                    [
+                      "ripeni*"
+                    ],
+                    [
+                      "bright*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_wheat_rain",
@@ -1384,7 +1788,7 @@
       "sourcePages": [
         34
       ],
-      "conceptHash": "08268288def9c0f2e6ea27736cc312b27471f734adcdac5117812ef248cc7314",
+      "conceptHash": "3f8bf6ff6a9d5e2b03cffe3b559f054b822fc215db7baf27e69d6f50721a06ca",
       "cardText": "Jowar, bajra and ragi are the important millets grown in India. Though known as coarse grains, they have very high nutritional value; ragi is very rich in iron, calcium, other micro nutrients and roughage. Jowar is the third most important food crop with respect to area and production, a rain-fed crop mostly grown in moist areas which hardly needs irrigation. Bajra grows well on sandy soils and shallow black soil. Ragi is a crop of dry regions and grows well on red, black, sandy, loamy and shallow black soils.",
       "hint": "Why are the 'coarse grains' still valuable, and which soils suit bajra and ragi?",
       "probe": "Name the important millets, and explain why they are valuable even though they are called coarse grains.",
@@ -1415,7 +1819,28 @@
               "criterion": "Names the important millets: jowar, bajra and ragi.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which crops are the important millets, and why are they valuable despite their common label?"
+              "followUp": "Which crops are the important millets, and why are they valuable despite their common label?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "millet*"
+                    ],
+                    [
+                      "jowar"
+                    ],
+                    [
+                      "ragi"
+                    ],
+                    [
+                      "bajra"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_millet_nutrition",
@@ -1532,7 +1957,7 @@
       "sourcePages": [
         34
       ],
-      "conceptHash": "08e3cd21df80dd43be2d78fdb6ee5e6cb76508f304816f937cf61dd7e5d42090",
+      "conceptHash": "c1e3a2fffb72effe5465e2803c37c2665c426e395af7d847a2e6df1e89fa7bc9",
       "cardText": "Maize is used both as food and fodder. It is a kharif crop which requires a temperature between 21 degrees C and 27 degrees C and grows well in old alluvial soil. In some states like Bihar it is grown in the rabi season also. The use of modern inputs such as HYV seeds, fertilisers and irrigation has contributed to the increasing production of maize.",
       "hint": "Is maize only a food crop? What helped its production to increase?",
       "probe": "Describe maize: its uses, conditions and what raised its production.",
@@ -1569,7 +1994,27 @@
               "criterion": "States that maize is a kharif crop needing a temperature of 21°C to 27°C and growing well in old alluvial soil.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is maize used for, in which season is it mainly grown, and what temperature and soil suit it?"
+              "followUp": "What is maize used for, in which season is it mainly grown, and what temperature and soil suit it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "27"
+                    ],
+                    [
+                      "alluvi*"
+                    ],
+                    [
+                      "kharif*"
+                    ],
+                    [
+                      "21"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1636,7 +2081,7 @@
       "sourcePages": [
         36
       ],
-      "conceptHash": "3789717fb3762fc5f80483b15bc705eaee0d98f8cbb66ce7d1a0dff4844a8fe7",
+      "conceptHash": "da86e1da10e640ed74d2eef414c429e192ca1701696817f65ef50b16f3c0b6f9",
       "cardText": "India is the largest producer as well as the consumer of pulses in the world. Pulses are the major source of protein in a vegetarian diet; tur (arhar), urad, moong, masur, peas and gram are the major ones. Pulses need less moisture and survive even in dry conditions. Being leguminous crops, all of them except arhar help restore soil fertility by fixing nitrogen from the air, so they are mostly grown in rotation with other crops.",
       "hint": "Why are pulses grown in rotation with other crops?",
       "probe": "What are pulses, and why are they useful for soil fertility?",
@@ -1667,7 +2112,27 @@
               "criterion": "States that pulses are the major source of protein in a vegetarian diet.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where does India stand in producing and eating pulses, and why are they important in a vegetarian diet?"
+              "followUp": "Where does India stand in producing and eating pulses, and why are they important in a vegetarian diet?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "diet"
+                    ],
+                    [
+                      "vegeta*"
+                    ],
+                    [
+                      "protei*"
+                    ],
+                    [
+                      "source*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_pulse_producer",
@@ -1715,14 +2180,56 @@
               "criterion": "Explains that, being leguminous crops, pulses restore soil fertility by fixing nitrogen from the air.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How much water do pulses need, what do they do for the soil, and how are they usually grown as a result?"
+              "followUp": "How much water do pulses need, what do they do for the soil, and how are they usually grown as a result?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "legumi*"
+                    ],
+                    [
+                      "fixing*"
+                    ],
+                    [
+                      "restor*"
+                    ],
+                    [
+                      "nitrog*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_pulse_rotation",
               "criterion": "States that pulses are therefore mostly grown in rotation with other crops.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How much water do pulses need, what do they do for the soil, and how are they usually grown as a result?"
+              "followUp": "How much water do pulses need, what do they do for the soil, and how are they usually grown as a result?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "rotati*"
+                    ],
+                    [
+                      "grown"
+                    ],
+                    [
+                      "mostly*"
+                    ],
+                    [
+                      "theref*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2038,7 +2545,7 @@
         36,
         37
       ],
-      "conceptHash": "4224feeec0d5f20c41b03eaea418adf9d9e76f1cc9d25ba138495c6ed345fe6e",
+      "conceptHash": "9c8b721842c15a026793f7f67ffbb1b1e6091e025082da3191cbe53ea97323e8",
       "cardText": "Tea cultivation is an example of plantation agriculture. It is an important beverage crop introduced in India initially by the British, and today most tea plantations are owned by Indians. The tea plant grows well in tropical and sub-tropical climates with deep, fertile, well-drained soil rich in humus and organic matter. Tea bushes require a warm and moist frost-free climate all through the year, and frequent showers evenly distributed over the year ensure continuous growth of tender leaves. Tea is labour-intensive and requires abundant, cheap and skilled labour, and it is processed within the tea garden to restore its freshness. Major tea-producing states are Assam, the hills of Darjeeling and Jalpaiguri in West Bengal, Tamil Nadu and Kerala.",
       "hint": "What soil and climate does tea need, and why is it processed inside the garden?",
       "probe": "Name an important beverage crop and describe the conditions needed for its growth.",
@@ -2102,14 +2609,56 @@
               "criterion": "States that tea needs deep, fertile, well-drained soil rich in humus and organic matter.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What soil and climate does the tea plant need, and what rainfall pattern keeps the leaves growing?"
+              "followUp": "What soil and climate does the tea plant need, and what rainfall pattern keeps the leaves growing?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "draine*"
+                    ],
+                    [
+                      "matter*"
+                    ],
+                    [
+                      "humu"
+                    ],
+                    [
+                      "deep"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_tea_climate",
               "criterion": "States that tea needs a warm, moist, frost-free climate all through the year.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What soil and climate does the tea plant need, and what rainfall pattern keeps the leaves growing?"
+              "followUp": "What soil and climate does the tea plant need, and what rainfall pattern keeps the leaves growing?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "frost"
+                    ],
+                    [
+                      "moist"
+                    ],
+                    [
+                      "warm"
+                    ],
+                    [
+                      "free"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_tea_showers",
@@ -2221,7 +2770,7 @@
       "sourcePages": [
         37
       ],
-      "conceptHash": "501e2d1550f9ec3a185ae77416120ae2a8f987f02372692406b554148c13caed",
+      "conceptHash": "f5097e081d67d2fc6a4f556dc10503d82e21f24397a9005f18b7f66cb64dc358",
       "cardText": "Indian coffee is known in the world for its good quality. The Arabica variety, initially brought from Yemen, is produced in the country and is in great demand all over the world. Its cultivation was first introduced on the Baba Budan Hills, and even today it is confined to the Nilgiri region in Karnataka, Kerala and Tamil Nadu.",
       "hint": "Which variety of coffee does India produce, where did it come from, and where is it grown?",
       "probe": "What do you know about coffee cultivation in India?",
@@ -2251,7 +2800,24 @@
               "criterion": "States that India produces the Arabica variety of coffee, initially brought from Yemen, which is in great demand worldwide.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What variety of coffee does India produce, where was it first brought from, and how is it regarded in the world?"
+              "followUp": "What variety of coffee does India produce, where was it first brought from, and how is it regarded in the world?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "variet*"
+                    ],
+                    [
+                      "great"
+                    ],
+                    [
+                      "demand*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2316,7 +2882,7 @@
         37,
         38
       ],
-      "conceptHash": "2a6dab95356c2a57bcc0359f5b777d06e7aa0521c556b8f01f67d3f7b5bb05f0",
+      "conceptHash": "920b864cbf302852e238407ce234b15cec2661f0fc51e01f01692c6165c409d8",
       "cardText": "In 2020 India was the second largest producer of fruits and vegetables in the world after China. India produces tropical as well as temperate fruits. Mangoes of Maharashtra, Andhra Pradesh, Telangana, Uttar Pradesh and West Bengal, oranges of Nagpur and Cherrapunjee, bananas of Kerala, Mizoram, Maharashtra and Tamil Nadu, pineapples of Meghalaya, grapes of Andhra Pradesh, Telangana and Maharashtra, and apples, pears, apricots and walnuts of Jammu and Kashmir and Himachal Pradesh are in great demand the world over. India is also an important producer of pea, cauliflower, onion, cabbage, tomato, brinjal and potato.",
       "hint": "Where does India rank as a producer of fruits and vegetables, and which fruits come from which regions?",
       "probe": "Describe India's horticulture crops, with examples of fruits and where they are grown.",
@@ -2345,7 +2911,27 @@
               "criterion": "States that India is the second largest producer of fruits and vegetables in the world after China.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where does India rank among world producers of fruit crops and vegetable crops, and what climatic range of fruits does it grow?"
+              "followUp": "Where does India rank among world producers of fruit crops and vegetable crops, and what climatic range of fruits does it grow?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fruit"
+                    ],
+                    [
+                      "vegeta*"
+                    ],
+                    [
+                      "china"
+                    ],
+                    [
+                      "larges*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_hort_kinds",
@@ -2553,7 +3139,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "0b72a285510c62abd9613a28b57c78cd6ac7f902bbd0f37701518350dc740091",
+      "conceptHash": "33edece0c8edd2bb7c21f902ce5c0a1628159a8f4059f3b57c5597c621e2bded",
       "cardText": "Cotton, jute, hemp and natural silk are the four major fibre crops grown in India. The first three are derived from crops grown in the soil; silk is obtained from the cocoons of silkworms fed on green leaves, specially mulberry. Rearing of silkworms for the production of silk fibre is known as sericulture.",
       "hint": "Which four fibres are grown in India, and which one does not come from a crop grown in the soil?",
       "probe": "Name the major fibre crops of India and explain how silk differs from the others.",
@@ -2583,14 +3169,56 @@
               "criterion": "Names the four major fibre crops: cotton, jute, hemp and natural silk.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Name India's major fibre crops, and say which one comes from an animal rather than from the soil."
+              "followUp": "Name India's major fibre crops, and say which one comes from an animal rather than from the soil.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fibre"
+                    ],
+                    [
+                      "hemp"
+                    ],
+                    [
+                      "silk"
+                    ],
+                    [
+                      "jute"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_silk_source",
               "criterion": "States that silk is obtained from the cocoons of silkworms fed on mulberry leaves, unlike the other three fibres grown in the soil.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Name India's major fibre crops, and say which one comes from an animal rather than from the soil."
+              "followUp": "Name India's major fibre crops, and say which one comes from an animal rather than from the soil.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "cocoon*"
+                    ],
+                    [
+                      "silkwo*"
+                    ],
+                    [
+                      "mulber*"
+                    ],
+                    [
+                      "grown"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2671,7 +3299,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "8a3f2bc7a3d61ed9e9c16e4e5b60c67420cef18d235e61c2d194fd2911802367",
+      "conceptHash": "7326db480987fd7e3fe152f44f399f800386ff37d2de6db7fa6652862a617b7a",
       "cardText": "India is believed to be the original home of the cotton plant, and cotton is one of the main raw materials for the cotton textile industry. India is the second largest producer of cotton after China. Cotton grows well in the drier parts of the black cotton soil of the Deccan plateau. It requires high temperature, light rainfall or irrigation, 210 frost-free days and bright sunshine. It is a kharif crop and requires 6 to 8 months to mature.",
       "hint": "What soil, temperature and frost-free period does cotton need?",
       "probe": "Describe the conditions needed for cotton and why it is an important crop.",
@@ -2735,14 +3363,54 @@
               "criterion": "States that cotton grows well in the drier parts of the black cotton soil of the Deccan plateau.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What soil does cotton grow best in, what weather does it need, and how long does it take to mature?"
+              "followUp": "What soil does cotton grow best in, what weather does it need, and how long does it take to mature?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "drier"
+                    ],
+                    [
+                      "deccan*"
+                    ],
+                    [
+                      "platea*"
+                    ],
+                    [
+                      "black"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_cotton_climate",
               "criterion": "States that cotton needs high temperature, light rainfall or irrigation, 210 frost-free days and bright sunshine.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What soil does cotton grow best in, what weather does it need, and how long does it take to mature?"
+              "followUp": "What soil does cotton grow best in, what weather does it need, and how long does it take to mature?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "210"
+                    ],
+                    [
+                      "bright*"
+                    ],
+                    [
+                      "frost"
+                    ],
+                    [
+                      "rainfa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo4_cotton_kharif",
@@ -2788,7 +3456,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "9f2de91b8beabc8e8d3f08fe636ae4847d787cdb97e2a2b28c9a22348a4856ae",
+      "conceptHash": "5e55293450bbb7859516176bb1fadd41dfd07cdd5ad2cfeb2d7b0e7a72b4068b",
       "cardText": "Jute is known as the golden fibre. It grows well on well-drained fertile soils in the flood plains where soils are renewed every year, and needs high temperature during the time of growth. West Bengal, Bihar, Assam, Odisha and Meghalaya are the major jute-producing states. It is used in making gunny bags, mats, ropes, yarn, carpets and other artefacts.",
       "hint": "Why is jute grown on flood plains, and what is it used for?",
       "probe": "Describe jute: why it is called the golden fibre, where it grows and what it is used for.",
@@ -2826,7 +3494,28 @@
               "criterion": "States that jute grows well on well-drained fertile soils in the flood plains.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What nickname does jute have, and what kind of land and temperature suit it?"
+              "followUp": "What nickname does jute have, and what kind of land and temperature suit it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "draine*"
+                    ],
+                    [
+                      "jute"
+                    ],
+                    [
+                      "plain"
+                    ],
+                    [
+                      "flood"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_jute_flood",
@@ -2938,7 +3627,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "123ac31453c543204dd1eb13c881dfff092f4072c0fa58faafc35a88b63f26b5",
+      "conceptHash": "ae4f92a7aa1237665d223825084543f055e53f09fd3aea4e1f70fde3b9ea7813",
       "cardText": "Sustained use of land without compatible techno-institutional changes has hindered the pace of agricultural development. Most farmers still depend on the monsoon and natural fertility, which is a serious challenge for a growing population. Agriculture, which provides livelihood for more than 60 per cent of the population, needs serious technical and institutional reforms. After Independence, collectivisation, consolidation of holdings, cooperation and abolition of zamindari were given priority. Land reform was the main focus of the First Five Year Plan; the right of inheritance had already fragmented holdings, so consolidation was needed, but the laws were enacted while implementation was lacking or lukewarm.",
       "hint": "Why did Indian agriculture need reforms, and which institutional reforms were given priority after Independence?",
       "probe": "Why did Indian agriculture need technical and institutional reforms, and what was done after Independence?",
@@ -3035,7 +3724,28 @@
               "criterion": "States that the right of inheritance had fragmented land holdings, which made consolidation of holdings necessary.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did Indian agriculture need reforms, and which institutional reforms were given priority after Independence?"
+              "followUp": "Why did Indian agriculture need reforms, and which institutional reforms were given priority after Independence?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fragme*"
+                    ],
+                    [
+                      "consol*"
+                    ],
+                    [
+                      "holdin*"
+                    ],
+                    [
+                      "inheri*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo4_weak_implementation",
@@ -3245,7 +3955,7 @@
       "sourcePages": [
         39
       ],
-      "conceptHash": "027a7289a19046c014595537bba408f2d9058ab113f05ed05b790fc2bd5c0d96",
+      "conceptHash": "64142f2d633b4f69beb53d1f8c831ca562fda06454433ecee946271a6d306d64",
       "cardText": "The land development programme included provision for crop insurance against drought, flood, cyclone, fire and disease, and the establishment of Grameen banks, cooperative societies and banks to give farmers loans at lower rates of interest. The Kisan Credit Card (KCC) and the Personal Accident Insurance Scheme (PAIS) were introduced for farmers' benefit, along with special weather bulletins and agricultural programmes on radio and television. The government also announces minimum support price, remunerative and procurement prices for important crops to check the exploitation of farmers by speculators and middlemen.",
       "hint": "Which supports protect farmers against crop loss, costly loans and exploitation by middlemen?",
       "probe": "What support measures has the government introduced for farmers?",
@@ -3334,7 +4044,27 @@
               "criterion": "States that the government announces minimum support, remunerative and procurement prices to check the exploitation of farmers by speculators and middlemen.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does the government announce for important crops, and whom does it protect farmers from?"
+              "followUp": "What does the government announce for important crops, and whom does it protect farmers from?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "remune*"
+                    ],
+                    [
+                      "specul*"
+                    ],
+                    [
+                      "middle*"
+                    ],
+                    [
+                      "announ*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3385,7 +4115,7 @@
       "sourcePages": [
         39
       ],
-      "conceptHash": "09910a4d921420a2cb1f66d581e2047ea18b38a51b13c99775213ae14858b690",
+      "conceptHash": "da4bd27357f80d0fafa6bb35046eb985e2117beece73c0846cc2d4c6c92fe1ea",
       "cardText": "Mahatma Gandhi declared Vinoba Bhave his spiritual heir. After Gandhiji's martyrdom, Vinoba Bhave undertook padyatra across almost the entire country to spread Gandhiji's message. At Pochampally in Telangana, poor landless villagers demanded land. Shri Ram Chandra Reddy stood up and offered 80 acres to be distributed among 80 landless villagers; this act was known as Bhoodan. Some zamindars, owners of many villages, offered to distribute villages among the landless, which was known as Gramdan, and many land-owners gave part of their land out of fear of the land ceiling act. The movement is also known as the Blood-less Revolution.",
       "hint": "What did Shri Ram Chandra Reddy offer at Pochampally, and what was the movement called?",
       "probe": "What was the Bhoodan-Gramdan movement and how did it begin?",
@@ -3415,7 +4145,27 @@
               "criterion": "States that Vinoba Bhave, Gandhi's spiritual heir, undertook padyatra across the country to spread Gandhiji's message.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Whom did Gandhi name as his heir, and what did this person do after Gandhi's death?"
+              "followUp": "Whom did Gandhi name as his heir, and what did this person do after Gandhi's death?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "padyat*"
+                    ],
+                    [
+                      "vinoba*"
+                    ],
+                    [
+                      "bhave"
+                    ],
+                    [
+                      "undert*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3449,7 +4199,29 @@
               "criterion": "States that Shri Ram Chandra Reddy offered 80 acres of land to 80 landless villagers, an act known as Bhoodan.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What happened during a lecture in Telangana when poor villagers asked for land, and what was this act called?"
+              "followUp": "What happened during a lecture in Telangana when poor villagers asked for land, and what was this act called?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "reddy",
+                      "reddie"
+                    ],
+                    [
+                      "shri"
+                    ],
+                    [
+                      "acre"
+                    ],
+                    [
+                      "chandr*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [

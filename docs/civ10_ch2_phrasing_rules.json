@@ -1,0 +1,2581 @@
+{
+ "formatVersion": "trial-3-lite",
+ "chapterId": "civ10_ch2",
+ "chapterName": "Federalism",
+ "rules": "Same fields as docs/civ10_ch1_base_additional_v3.json (rule, sayings, negatives, misconception wrongSayings) for the required checks only. `rule` is compiled into the chapter as acceptedPhrasings. `mayLift` lists checks a wrong sentence may legitimately lift because it truly states that idea. Test: V3=docs/civ10_ch2_phrasing_rules.json PREFIX=civ10_ch2 Tools/model_experiments/run.sh phrasecheck.",
+ "concepts": [
+  {
+   "conceptId": "civ10_ch2_t1_c1",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_fed_def_division",
+      "rule": {
+       "all": [
+        [
+         "federal*",
+         "federation*"
+        ],
+        [
+         "divid*",
+         "shar*",
+         "split*",
+         "distribut*",
+         "spread*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "union*",
+         "national*"
+        ],
+        [
+         "state*",
+         "unit*",
+         "provinc*",
+         "region*",
+         "level*",
+         "local*"
+        ],
+        [
+         "power*",
+         "authorit*",
+         "govern*"
+        ]
+       ],
+       "exclude": [
+        "legislature*",
+        "executive*",
+        "judiciary*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Federalism is a system of government in which power is divided between a central authority and the states."
+      ],
+      "negatives": [
+       "India is a federal country."
+      ]
+     },
+     {
+      "id": "chk_ch2_unitary_def",
+      "rule": {
+       "all": [
+        [
+         "unitary*",
+         "unitary system*"
+        ],
+        [
+         "one level*",
+         "single level*",
+         "subordinate*",
+         "under the central*",
+         "obey*",
+         "answer*",
+         "orders*",
+         "take orders*",
+         "sub units*",
+         "only one*"
+        ],
+        [
+         "government*",
+         "govt*",
+         "power*",
+         "level*"
+        ]
+       ],
+       "exclude": [
+        "dictator*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "In a unitary system there is only one level of government.",
+       "In a unitary system the sub units are subordinate to the central government."
+      ],
+      "negatives": [
+       "India is not a unitary country."
+      ]
+     },
+     {
+      "id": "chk_ch2_unitary_can_order",
+      "rule": {
+       "all": [
+        [
+         "unitary*",
+         "unitary system*"
+        ],
+        [
+         "order*",
+         "command*",
+         "instruct*",
+         "direct*",
+         "pass on",
+         "dictate*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "national*"
+        ],
+        [
+         "provinc*",
+         "local*",
+         "state*",
+         "region*",
+         "sub unit*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "In a unitary system the central government can pass on orders to the provincial or local government."
+      ],
+      "negatives": [
+       "In a unitary system there is one government."
+      ]
+     },
+     {
+      "id": "chk_ch2_fed_cannot_order_state",
+      "rule": {
+       "all": [
+        [
+         "federal*",
+         "federation*"
+        ],
+        [
+         "cannot order*",
+         "can not order*",
+         "cannot command*",
+         "cannot force*",
+         "cannot tell*",
+         "cannot pass orders*",
+         "not allowed to order*",
+         "unable to order*",
+         "not answerable*",
+         "do not take orders*",
+         "not take orders*",
+         "no orders*",
+         "not obey*",
+         "not controlled*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "union*",
+         "national*"
+        ],
+        [
+         "government*",
+         "govt*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "In a federal system the central government cannot order the state government to do something."
+      ],
+      "negatives": [
+       "In a federal system there are states."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_unitary_dictatorship",
+      "wrongSayings": [
+       "A unitary system means the country is ruled by a dictator."
+      ]
+     },
+     {
+      "id": "misc_ch2_srilanka_federation",
+      "wrongSayings": [
+       "Sri Lanka is a federation because the country is divided into provinces."
+      ]
+     },
+     {
+      "id": "misc_ch2_federal_is_organs",
+      "wrongSayings": [
+       "Federalism means dividing power among the legislature, executive and judiciary."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t1_c2",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_feat_jurisdiction",
+      "rule": {
+       "all": [
+        [
+         "same citizen*",
+         "same people*",
+         "same population*"
+        ],
+        [
+         "own jurisdiction*",
+         "own power*",
+         "separate power*",
+         "own area*",
+         "different jurisdiction*",
+         "own legislat*",
+         "legislation*",
+         "taxation*",
+         "administration*"
+        ],
+        [
+         "level*",
+         "tier*",
+         "government*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Both levels govern the same citizens but each has its own jurisdiction in legislation, taxation and administration."
+      ],
+      "negatives": [
+       "There are two levels of government."
+      ]
+     },
+     {
+      "id": "chk_ch2_feat_guaranteed",
+      "rule": {
+       "all": [
+        [
+         "constitution*",
+         "constitutional*"
+        ],
+        [
+         "guarante*",
+         "specif*",
+         "lay down*",
+         "defin*",
+         "written*",
+         "protect*",
+         "secure*"
+        ],
+        [
+         "jurisdiction*",
+         "power*",
+         "authorit*",
+         "existence*",
+         "right*"
+        ],
+        [
+         "level*",
+         "tier*",
+         "government*",
+         "state*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The constitution specifies and guarantees the powers and existence of each tier of government."
+      ],
+      "negatives": [
+       "India has a constitution."
+      ]
+     },
+     {
+      "id": "chk_ch2_feat_no_unilateral_change",
+      "rule": {
+       "all": [
+        [
+         "fundamental*",
+         "basic*",
+         "important*",
+         "key*",
+         "constitution*",
+         "provision*",
+         "arrangement*",
+         "power sharing*"
+        ],
+        [
+         "cannot be changed*",
+         "cannot change*",
+         "can not change*",
+         "not be changed*",
+         "need consent*",
+         "needs consent*",
+         "need the consent*",
+         "consent*",
+         "agree*",
+         "both level*",
+         "both tier*",
+         "alone*"
+        ],
+        [
+         "level*",
+         "tier*",
+         "government*",
+         "parliament*",
+         "state*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Fundamental provisions cannot be changed by one level of government alone, both levels must agree."
+      ],
+      "negatives": [
+       "The constitution is important."
+      ]
+     },
+     {
+      "id": "chk_ch2_feat_courts_umpire",
+      "rule": {
+       "all": [
+        [
+         "court*",
+         "judiciary*",
+         "judge*",
+         "supreme*"
+        ],
+        [
+         "umpire*",
+         "interpret*",
+         "referee*",
+         "settle*",
+         "resolv*",
+         "decid*",
+         "disput*"
+        ],
+        [
+         "level*",
+         "tier*",
+         "government*",
+         "union*",
+         "state*",
+         "power*",
+         "constitution*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The courts interpret the constitution and decide disputes between the levels of government."
+      ],
+      "negatives": [
+       "There are courts in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_feat_financial_autonomy",
+      "rule": {
+       "all": [
+        [
+         "revenue*",
+         "tax*",
+         "financ*",
+         "resource*",
+         "money*",
+         "fund*",
+         "income*"
+        ],
+        [
+         "specif*",
+         "clear*",
+         "separate*",
+         "own*",
+         "autonom*",
+         "independen*",
+         "guarantee*"
+        ],
+        [
+         "level*",
+         "tier*",
+         "government*",
+         "state*",
+         "union*",
+         "central*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Sources of revenue for each level are clearly specified to ensure its financial autonomy."
+      ],
+      "negatives": [
+       "Governments collect taxes."
+      ]
+     },
+     {
+      "id": "chk_ch2_feat_dual_objectives",
+      "rule": {
+       "all": [
+        [
+         "unity*",
+         "united*",
+         "integrity*",
+         "together*"
+        ],
+        [
+         "diversit*",
+         "regional*",
+         "differenc*",
+         "variet*",
+         "accommodat*"
+        ],
+        [
+         "object*",
+         "aim*",
+         "goal*",
+         "purpose*",
+         "two*",
+         "dual*",
+         "both*",
+         "safeguard*",
+         "promot*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Federalism has two objectives: to safeguard unity and to accommodate regional diversity."
+      ],
+      "negatives": [
+       "Federalism promotes unity."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_states_separate_countries",
+      "wrongSayings": [
+       "In a federation, each state works like a separate country."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t1_c3",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_route_coming_equal_power",
+      "rule": {
+       "all": [
+        [
+         "coming together*",
+         "come together*",
+         "usa",
+         "united states*",
+         "switzerland*",
+         "australia*",
+         "independent state*"
+        ],
+        [
+         "equal*",
+         "same power*",
+         "equally*"
+        ],
+        [
+         "strong*",
+         "power*",
+         "state*"
+        ]
+       ],
+       "lemma": true,
+       "exclude": [
+        "india*"
+       ]
+      },
+      "sayings": [
+       "In coming together federations the states have equal power and are strong."
+      ],
+      "negatives": [
+       "The USA is a federation.",
+       "India is a coming together federation because independent states joined on their own to form it, and the states are equally strong."
+      ]
+     },
+     {
+      "id": "chk_ch2_route_holding_divide",
+      "rule": {
+       "all": [
+        [
+         "holding together*",
+         "hold together*",
+         "large country*",
+         "big country*",
+         "india*",
+         "spain*",
+         "belgium*"
+        ],
+        [
+         "divid*",
+         "shar*",
+         "split*",
+         "distribut*",
+         "decid*"
+        ],
+        [
+         "power*",
+         "authorit*"
+        ],
+        [
+         "state*",
+         "provinc*",
+         "unit*",
+         "national*",
+         "central*"
+        ]
+       ],
+       "exclude": [
+        "coming together*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "In holding together federations a large country divides its power between the constituent states and the national government."
+      ],
+      "negatives": [
+       "India is a large country."
+      ]
+     },
+     {
+      "id": "chk_ch2_route_holding_centre_powerful",
+      "rule": {
+       "all": [
+        [
+         "holding together*",
+         "hold together*",
+         "india*",
+         "spain*",
+         "belgium*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "national*",
+         "union*"
+        ],
+        [
+         "more powerful*",
+         "stronger*",
+         "powerful*",
+         "strong*",
+         "tends to be more*",
+         "dominant*"
+        ]
+       ],
+       "exclude": [
+        "coming together*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "In holding together federations the central government tends to be more powerful than the states."
+      ],
+      "negatives": [
+       "India has a central government."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_india_coming_together",
+      "wrongSayings": [
+       "India is a coming together federation."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t2_c1",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_union_of_states",
+      "rule": {
+       "all": [
+        [
+         "union of state*",
+         "union*"
+        ],
+        [
+         "india*",
+         "constitution*"
+        ],
+        [
+         "federal*",
+         "declare*",
+         "called*",
+         "described*",
+         "principle*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Constitution declared India a Union of States based on federal principles."
+      ],
+      "negatives": [
+       "India has states."
+      ]
+     },
+     {
+      "id": "chk_ch2_union_list",
+      "rule": {
+       "all": [
+        [
+         "union list*",
+         "union subjects*"
+        ],
+        [
+         "defence*",
+         "defense*",
+         "foreign*",
+         "bank*",
+         "currency*",
+         "national*",
+         "only union*",
+         "only the union*",
+         "uniform*"
+        ],
+        [
+         "law*",
+         "legislat*",
+         "subject*",
+         "make*",
+         "power*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Union List has subjects like defence and foreign affairs on which only the Union Government makes laws."
+      ],
+      "negatives": [
+       "There is a Union List."
+      ]
+     },
+     {
+      "id": "chk_ch2_state_list",
+      "rule": {
+       "all": [
+        [
+         "state list*",
+         "state subjects*"
+        ],
+        [
+         "police*",
+         "trade*",
+         "agricultur*",
+         "irrigation*",
+         "only state*",
+         "local*"
+        ],
+        [
+         "law*",
+         "legislat*",
+         "subject*",
+         "make*",
+         "power*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The State List has subjects like police and agriculture on which only the State Governments make laws."
+      ],
+      "negatives": [
+       "There is a State List."
+      ]
+     },
+     {
+      "id": "chk_ch2_concurrent_list",
+      "rule": {
+       "all": [
+        [
+         "concurrent list*",
+         "concurrent subjects*"
+        ],
+        [
+         "education*",
+         "forest*",
+         "trade union*",
+         "marriage*",
+         "adoption*",
+         "succession*",
+         "both*",
+         "common interest*"
+        ],
+        [
+         "law*",
+         "legislat*",
+         "subject*",
+         "make*",
+         "union*",
+         "state*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Concurrent List has subjects like education and forests on which both the Union and State governments can make laws."
+      ],
+      "negatives": [
+       "There is a Concurrent List."
+      ]
+     },
+     {
+      "id": "chk_ch2_concurrent_conflict_union_prevails",
+      "rule": {
+       "all": [
+        [
+         "concurrent*",
+         "conflict*",
+         "clash*",
+         "disagree*",
+         "contradict*"
+        ],
+        [
+         "union law*",
+         "union government*",
+         "central law*",
+         "centre*",
+         "union*",
+         "parliament*"
+        ],
+        [
+         "prevail*",
+         "overrid*",
+         "supersede*",
+         "win*",
+         "valid*",
+         "take precedence*",
+         "overrul*",
+         "more power*",
+         "supreme*"
+        ]
+       ],
+       "exclude": [
+        "state law prevail*",
+        "state laws prevail*",
+        "state wins*",
+        "state law win*",
+        "state law overrid*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "If Union and State laws on a concurrent subject conflict, the Union law prevails."
+      ],
+      "negatives": [
+       "Concurrent subjects are common interest subjects."
+      ]
+     },
+     {
+      "id": "chk_ch2_residuary_powers",
+      "rule": {
+       "all": [
+        [
+         "residuary*",
+         "residual*",
+         "left over*",
+         "remaining*",
+         "not in any list*",
+         "computer software*",
+         "new subject*"
+        ],
+        [
+         "union*",
+         "central*",
+         "centre*"
+        ],
+        [
+         "law*",
+         "legislat*",
+         "make*",
+         "power*",
+         "subject*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Residuary subjects like computer software are legislated on by the Union Government."
+      ],
+      "negatives": [
+       "There are some residuary subjects."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_centre_interferes_state_list",
+      "wrongSayings": [
+       "The Union Government can make laws on State List subjects whenever it wants."
+      ]
+     },
+     {
+      "id": "misc_ch2_concurrent_state_prevails",
+      "wrongSayings": [
+       "If Union and State laws on a Concurrent subject conflict, the State law prevails."
+      ]
+     },
+     {
+      "id": "misc_ch2_residuary_local",
+      "wrongSayings": [
+       "Residuary subjects belong to the States or to local governments."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t2_c2",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_two_to_three_tiers",
+      "rule": {
+       "all": [
+        [
+         "two tier*",
+         "two level*",
+         "two*"
+        ],
+        [
+         "third*",
+         "three tier*",
+         "three level*",
+         "panchayat*",
+         "municipalit*",
+         "local*"
+        ],
+        [
+         "add*",
+         "later*",
+         "new*",
+         "introduc*",
+         "began*",
+         "originally*",
+         "first*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Constitution originally had two tiers and a third tier of panchayats and municipalities was added later."
+      ],
+      "negatives": [
+       "India has panchayats."
+      ]
+     },
+     {
+      "id": "chk_ch2_cannot_change_alone",
+      "rule": {
+       "all": [
+        [
+         "parliament*",
+         "centre*",
+         "union*",
+         "central*"
+        ],
+        [
+         "cannot change*",
+         "can not change*",
+         "cannot alone*",
+         "cannot on its own*",
+         "cannot modify*",
+         "cannot amend*",
+         "cannot alter*",
+         "not change*"
+        ],
+        [
+         "power*",
+         "arrangement*",
+         "division*",
+         "constitution*",
+         "federal*",
+         "provision*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Parliament cannot change the power sharing arrangement on its own."
+      ],
+      "negatives": [
+       "Parliament makes laws."
+      ]
+     },
+     {
+      "id": "chk_ch2_amendment_procedure",
+      "rule": {
+       "all": [
+        [
+         "two thirds*",
+         "2 3*",
+         "majority*"
+        ],
+        [
+         "both house*",
+         "both the house*",
+         "lok sabha*",
+         "rajya sabha*",
+         "parliament*"
+        ],
+        [
+         "ratif*",
+         "half*",
+         "legislature*",
+         "approv*",
+         "consent*"
+        ],
+        [
+         "state*",
+         "state legislature*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "A change needs a two-thirds majority in both Houses and ratification by at least half of the State legislatures."
+      ],
+      "negatives": [
+       "A majority is needed to pass laws."
+      ]
+     },
+     {
+      "id": "chk_ch2_judiciary_disputes",
+      "rule": {
+       "all": [
+        [
+         "high court*",
+         "supreme court*",
+         "court*",
+         "judiciary*"
+        ],
+        [
+         "disput*",
+         "decid*",
+         "settle*",
+         "resolv*",
+         "umpire*",
+         "interpret*"
+        ],
+        [
+         "power*",
+         "divis*",
+         "union*",
+         "state*",
+         "level*",
+         "constitution*",
+         "centre*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The High Courts and the Supreme Court decide disputes about the division of powers."
+      ],
+      "negatives": [
+       "There are courts in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_both_levy_taxes",
+      "rule": {
+       "all": [
+        [
+         "tax*",
+         "levy*",
+         "revenue*",
+         "resource*"
+        ],
+        [
+         "union*",
+         "central*",
+         "centre*"
+        ],
+        [
+         "state*",
+         "state government*"
+        ],
+        [
+         "both*",
+         "raise*",
+         "collect*",
+         "levy*",
+         "can*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Both the Union and State governments can raise resources by levying taxes."
+      ],
+      "negatives": [
+       "Governments need money."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_parliament_alone",
+      "wrongSayings": [
+       "Parliament can change the division of powers between the Union and the States on its own."
+      ]
+     },
+     {
+      "id": "misc_ch2_devolution_ends_federation",
+      "wrongSayings": [
+       "India is no longer a federation because some powers of the States have been devolved to local government bodies."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t2_c3",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_unequal_powers",
+      "rule": {
+       "all": [
+        [
+         "not have identical*",
+         "not identical*",
+         "not equal*",
+         "not same*",
+         "different power*",
+         "unequal*",
+         "special power*",
+         "not all*"
+        ],
+        [
+         "state*",
+         "indian union*"
+        ],
+        [
+         "power*",
+         "status*",
+         "right*",
+         "not have identical power*",
+         "not identical power*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "All states in the Indian Union do not have identical powers."
+      ],
+      "negatives": [
+       "India has many states."
+      ]
+     },
+     {
+      "id": "chk_ch2_special_status_article371",
+      "rule": {
+       "all": [
+        [
+         "article 371*",
+         "371*",
+         "special power*",
+         "special status*",
+         "special provision*"
+        ],
+        [
+         "assam*",
+         "nagaland*",
+         "arunachal*",
+         "mizoram*",
+         "north east*",
+         "manipur*",
+         "sikkim*"
+        ],
+        [
+         "state*",
+         "indian union*"
+        ],
+        [
+         "power*",
+         "status*",
+         "provision*",
+         "right*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Some states such as Nagaland and Mizoram enjoy special powers under Article 371."
+      ],
+      "negatives": [
+       "Assam is a state."
+      ]
+     },
+     {
+      "id": "chk_ch2_protect_indigenous",
+      "rule": {
+       "all": [
+        [
+         "protect*",
+         "safeguard*",
+         "preserve*",
+         "save*"
+        ],
+        [
+         "indigenous*",
+         "tribal*",
+         "native*",
+         "local people*",
+         "culture*",
+         "land*",
+         "employment*",
+         "job*"
+        ],
+        [
+         "special*",
+         "article*",
+         "power*",
+         "status*",
+         "state*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "These special powers protect the land rights and culture of indigenous peoples and give preference in government jobs."
+      ],
+      "negatives": [
+       "Special powers are given to some states."
+      ]
+     },
+     {
+      "id": "chk_ch2_union_territories",
+      "rule": {
+       "all": [
+        [
+         "union territor*",
+         "chandigarh*",
+         "lakshadweep*",
+         "delhi*"
+        ],
+        [
+         "small*",
+         "could not be merged*",
+         "cannot be merged*",
+         "not merged*",
+         "cannot become*"
+        ],
+        [
+         "state*",
+         "merge*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Union Territories are areas too small to become a state that could not be merged with existing states."
+      ],
+      "negatives": [
+       "Chandigarh is a city."
+      ]
+     },
+     {
+      "id": "chk_ch2_ut_central_admin",
+      "rule": {
+       "all": [
+        [
+         "union territor*",
+         "chandigarh*",
+         "lakshadweep*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "union government*"
+        ],
+        [
+         "special power*",
+         "run*",
+         "administ*",
+         "control*",
+         "rule*",
+         "govern*"
+        ],
+        [
+         "not have*",
+         "no power*",
+         "less power*",
+         "lack*",
+         "without*",
+         "special*",
+         "more power*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Union Territories do not have the powers of a state and the central government has special powers in running them."
+      ],
+      "negatives": [
+       "Union Territories are small areas."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_all_states_equal",
+      "wrongSayings": [
+       "Because India is a federation, every State has exactly the same powers."
+      ]
+     },
+     {
+      "id": "misc_ch2_ut_are_states",
+      "wrongSayings": [
+       "Union Territories have the same powers as States."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t3_c0",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_democratic_politics",
+      "rule": {
+       "all": [
+        [
+         "democratic politic*",
+         "nature of democratic*",
+         "democratic nature*",
+         "politics*"
+        ],
+        [
+         "real success*",
+         "success*",
+         "succeed*",
+         "works*",
+         "worked*"
+        ],
+        [
+         "federalism*",
+         "federal*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The real success of federalism in India comes from the nature of democratic politics."
+      ],
+      "negatives": [
+       "Federalism is a system of government."
+      ]
+     },
+     {
+      "id": "chk_ch2_shared_ideals",
+      "rule": {
+       "all": [
+        [
+         "spirit of federalism*",
+         "respect for diversity*",
+         "respect diversity*",
+         "living together*",
+         "live together*",
+         "shared ideal*"
+        ],
+        [
+         "ideal*",
+         "value*",
+         "belief*",
+         "spirit*",
+         "desire*"
+        ],
+        [
+         "shared*",
+         "share*",
+         "common*",
+         "became*",
+         "become*",
+         "people*",
+         "country*",
+         "india*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The spirit of federalism, respect for diversity and the desire to live together became shared ideals."
+      ],
+      "negatives": [
+       "India respects diversity."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_constitution_enough",
+      "wrongSayings": [
+       "Federalism works in India simply because the Constitution says so."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t3_c1",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_linguistic_states_created",
+      "rule": {
+       "all": [
+        [
+         "linguistic*",
+         "language*"
+        ],
+        [
+         "state*",
+         "province*"
+        ],
+        [
+         "boundar*",
+         "border*",
+         "reorgani*",
+         "created*",
+         "formed*",
+         "changed*",
+         "redrawn*",
+         "same language*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "State boundaries were changed to create linguistic states so people who speak the same language live in the same state."
+      ],
+      "negatives": [
+       "India has many languages."
+      ]
+     },
+     {
+      "id": "chk_ch2_states_culture_geography",
+      "rule": {
+       "all": [
+        [
+         "culture*",
+         "cultural*",
+         "ethnic*",
+         "geograph*",
+         "nagaland*",
+         "uttarakhand*",
+         "jharkhand*"
+        ],
+        [
+         "state*",
+         "province*"
+        ],
+        [
+         "created*",
+         "formed*",
+         "made*",
+         "basis*",
+         "based*",
+         "carved*",
+         "separate*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Some states like Nagaland, Uttarakhand and Jharkhand were created on the basis of culture, ethnicity or geography."
+      ],
+      "negatives": [
+       "Nagaland is a state."
+      ]
+     },
+     {
+      "id": "chk_ch2_ling_states_increased_unity",
+      "rule": {
+       "all": [
+        [
+         "linguistic*",
+         "language*"
+        ],
+        [
+         "united*",
+         "unity*",
+         "unite*",
+         "strong*",
+         "stable*",
+         "easier*",
+         "easy*",
+         "better administ*",
+         "did not divide*",
+         "not divide*"
+        ],
+        [
+         "country*",
+         "india*",
+         "nation*",
+         "administ*",
+         "state*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Linguistic states actually made the country more united and administration easier."
+      ],
+      "negatives": [
+       "Linguistic states were created."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_linguistic_states_divided",
+      "wrongSayings": [
+       "Drawing State borders on the basis of language divided the country."
+      ],
+      "mayLift": [
+       "chk_ch2_linguistic_states_created"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t3_c2",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_no_national_language",
+      "rule": {
+       "all": [
+        [
+         "national language*",
+         "not the national language*",
+         "not a national language*",
+         "no national language*"
+        ],
+        [
+         "did not give*",
+         "not given*",
+         "no national language*",
+         "no language*",
+         "not the national language*",
+         "not a national language*",
+         "no single*"
+        ],
+        [
+         "hindi*",
+         "constitution*",
+         "official*",
+         "language*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Hindi is not the national language, it is only the official language.",
+       "The Constitution did not give the status of national language to any one language."
+      ],
+      "negatives": [
+       "Hindi is spoken in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_scheduled_languages",
+      "rule": {
+       "all": [
+        [
+         "scheduled language*",
+         "21*",
+         "twenty one*",
+         "other language*"
+        ],
+        [
+         "recogni*",
+         "scheduled*",
+         "besides hindi*",
+         "apart from hindi*",
+         "other*"
+        ],
+        [
+         "hindi*",
+         "language*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Besides Hindi, 21 other languages are recognised as Scheduled Languages."
+      ],
+      "negatives": [
+       "India has many languages."
+      ]
+     },
+     {
+      "id": "chk_ch2_english_1965_protest",
+      "rule": {
+       "all": [
+        [
+         "english*",
+         "english language*"
+        ],
+        [
+         "1965*",
+         "stop*",
+         "end*",
+         "discontinu*",
+         "official*"
+        ],
+        [
+         "demand*",
+         "protest*",
+         "non hindi*",
+         "tamil nadu*",
+         "south*",
+         "continue*",
+         "oppos*",
+         "against*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "English was to stop being used officially in 1965 but non-Hindi speaking states demanded that it continue."
+      ],
+      "negatives": [
+       "English is spoken in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_english_continued",
+      "rule": {
+       "all": [
+        [
+         "english*",
+         "english language*"
+        ],
+        [
+         "continue*",
+         "retain*",
+         "kept*",
+         "keep*",
+         "along with*",
+         "alongside*",
+         "together with*",
+         "also*"
+        ],
+        [
+         "hindi*",
+         "central*",
+         "centre*",
+         "government*",
+         "agreed*",
+         "decided*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Central Government agreed to continue the use of English along with Hindi."
+      ],
+      "negatives": [
+       "English is used in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_promotion_not_imposition",
+      "rule": {
+       "all": [
+        [
+         "promot*",
+         "encourag*",
+         "spread*"
+        ],
+        [
+         "cannot impose*",
+         "can not impose*",
+         "not impose*",
+         "does not mean*",
+         "not mean*",
+         "cannot force*",
+         "not force*",
+         "no right to impose*",
+         "cannot make*"
+        ],
+        [
+         "hindi*",
+         "hindi language*"
+        ],
+        [
+         "state*",
+         "speak*",
+         "language*",
+         "people*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Promoting Hindi does not mean the Central Government can impose it on states where people speak other languages."
+      ],
+      "negatives": [
+       "Hindi is promoted."
+      ]
+     },
+     {
+      "id": "chk_ch2_avoided_srilanka",
+      "rule": {
+       "all": [
+        [
+         "sri lanka*",
+         "sri lankan*"
+        ],
+        [
+         "avoid*",
+         "prevent*",
+         "escape*",
+         "unlike*",
+         "did not*",
+         "not like*",
+         "saved*",
+         "helped*"
+        ],
+        [
+         "india*",
+         "flexib*",
+         "language*",
+         "policy*",
+         "situation*",
+         "conflict*",
+         "compromise*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "This flexibility helped India avoid the situation Sri Lanka is in."
+      ],
+      "negatives": [
+       "Sri Lanka is a country."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_hindi_national_language",
+      "wrongSayings": [
+       "Hindi is the national language of India."
+      ]
+     },
+     {
+      "id": "misc_ch2_hindi_imposed",
+      "wrongSayings": [
+       "Because Hindi is the official language, the Central Government can make every State use it."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t3_c3",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_restructuring_relations",
+      "rule": {
+       "all": [
+        [
+         "restructur*",
+         "change*",
+         "improv*",
+         "new*",
+         "reform*"
+        ],
+        [
+         "centre state*",
+         "center state*",
+         "union state*",
+         "relations*",
+         "relationship*"
+        ],
+        [
+         "strengthen*",
+         "stronger*",
+         "better*",
+         "improv*",
+         "federalism*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Restructuring Centre-State relations has strengthened federalism in practice."
+      ],
+      "negatives": [
+       "There are Centre-State relations."
+      ]
+     },
+     {
+      "id": "chk_ch2_past_misuse_dismissal",
+      "rule": {
+       "all": [
+        [
+         "misus*",
+         "abus*",
+         "wrongly*",
+         "arbitrar*",
+         "unfair*",
+         "illegal*"
+        ],
+        [
+         "dismiss*",
+         "remov*",
+         "dissol*",
+         "sack*",
+         "topple*",
+         "president rule*"
+        ],
+        [
+         "state government*",
+         "state*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "union*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Central Government often misused the Constitution to dismiss state governments of rival parties."
+      ],
+      "negatives": [
+       "State governments are elected."
+      ]
+     },
+     {
+      "id": "chk_ch2_rise_regional_parties",
+      "rule": {
+       "all": [
+        [
+         "regional part*",
+         "regional political*",
+         "regional*"
+        ],
+        [
+         "rise*",
+         "rose*",
+         "emerg*",
+         "grew*",
+         "growth*",
+         "came up*",
+         "increas*"
+        ],
+        [
+         "1990*",
+         "after 1990*",
+         "state*",
+         "many*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Regional parties rose in many states after 1990."
+      ],
+      "negatives": [
+       "There are regional parties."
+      ]
+     },
+     {
+      "id": "chk_ch2_era_of_coalitions",
+      "rule": {
+       "all": [
+        [
+         "coalition*",
+         "alliance*",
+         "allied*",
+         "ally*",
+         "allies*",
+         "form alliances*"
+        ],
+        [
+         "no single party*",
+         "no party*",
+         "clear majority*",
+         "majority*",
+         "hung*"
+        ],
+        [
+         "regional part*",
+         "regional*",
+         "national part*",
+         "parties*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "With no single party getting a clear majority, national parties allied with regional parties, leading to coalition governments."
+      ],
+      "negatives": [
+       "There are coalition governments."
+      ]
+     },
+     {
+      "id": "chk_ch2_new_culture_power_sharing",
+      "rule": {
+       "all": [
+        [
+         "culture*",
+         "era*",
+         "spirit*",
+         "tradition*",
+         "practice*"
+        ],
+        [
+         "power shar*",
+         "sharing power*",
+         "share power*",
+         "respect*",
+         "autonomy*"
+        ],
+        [
+         "state*",
+         "regional*",
+         "federal*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "This led to a new culture of power sharing and respect for the autonomy of state governments."
+      ],
+      "negatives": [
+       "Power sharing is important."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_coalition_loses_power",
+      "wrongSayings": [
+       "Coalition governments at the Centre made State governments weaker."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t4_c1",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_decentralisation_def",
+      "rule": {
+       "all": [
+        [
+         "decentralis*",
+         "decentraliz*"
+        ],
+        [
+         "local*",
+         "local government*"
+        ],
+        [
+         "power*",
+         "authorit*"
+        ],
+        [
+         "central*",
+         "centre*",
+         "state*",
+         "union*"
+        ],
+        [
+         "take*",
+         "give*",
+         "shift*",
+         "transfer*",
+         "hand*",
+         "devolv*",
+         "move*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "When power is taken away from the Central and State governments and given to local government it is called decentralisation."
+      ],
+      "negatives": [
+       "Decentralisation is a word."
+      ]
+     },
+     {
+      "id": "chk_ch2_local_ideas_efficiency",
+      "rule": {
+       "all": [
+        [
+         "local*",
+         "people*",
+         "villag*",
+         "community*"
+        ],
+        [
+         "know*",
+         "understand*",
+         "aware*",
+         "better idea*",
+         "better*"
+        ],
+        [
+         "problem*",
+         "need*",
+         "issue*",
+         "spend*",
+         "money*",
+         "manag*",
+         "solv*",
+         "settl*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Local people know the local problems better and have better ideas on where to spend money."
+      ],
+      "negatives": [
+       "Local government is good."
+      ]
+     },
+     {
+      "id": "chk_ch2_before_1992_weak",
+      "rule": {
+       "all": [
+        [
+         "before 1992*",
+         "earlier*",
+         "previously*",
+         "before the amendment*"
+        ],
+        [
+         "control*",
+         "under*",
+         "subordinate*",
+         "not regular*",
+         "irregular*",
+         "no regular*",
+         "weak*",
+         "not held*",
+         "no election*",
+         "no money*",
+         "no power*"
+        ],
+        [
+         "local*",
+         "panchayat*",
+         "municipal*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Before 1992 local governments were under the control of state governments and elections were not held regularly."
+      ],
+      "negatives": [
+       "Local governments exist."
+      ]
+     },
+     {
+      "id": "chk_ch2_1992_amendment",
+      "rule": {
+       "all": [
+        [
+         "1992*",
+         "73rd*",
+         "74th*",
+         "amend*"
+        ],
+        [
+         "constitution*",
+         "constitutional*"
+        ],
+        [
+         "third tier*",
+         "local*",
+         "panchayat*",
+         "municipal*",
+         "powerful*",
+         "effective*",
+         "strong*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The Constitution was amended in 1992 to make the third tier of democracy more powerful and effective."
+      ],
+      "negatives": [
+       "The Constitution has been amended."
+      ]
+     },
+     {
+      "id": "chk_ch2_regular_elections",
+      "rule": {
+       "all": [
+        [
+         "regular*",
+         "every five year*",
+         "five year*",
+         "compulsory*",
+         "mandatory*",
+         "must*"
+        ],
+        [
+         "election*",
+         "vote*",
+         "polls*"
+        ],
+        [
+         "local*",
+         "panchayat*",
+         "municipal*",
+         "constitution*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "It is now constitutionally mandatory to hold regular elections to local government bodies."
+      ],
+      "negatives": [
+       "Local elections are held."
+      ]
+     },
+     {
+      "id": "chk_ch2_women_reservation",
+      "rule": {
+       "all": [
+        [
+         "women*",
+         "woman*"
+        ],
+        [
+         "one third*",
+         "33*",
+         "third*",
+         "1 3*"
+        ],
+        [
+         "reserv*",
+         "seat*",
+         "position*",
+         "quota*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "At least one-third of all positions are reserved for women."
+      ],
+      "negatives": [
+       "Women vote in elections."
+      ]
+     },
+     {
+      "id": "chk_ch2_state_election_commission",
+      "rule": {
+       "all": [
+        [
+         "state election commission*",
+         "election commission*"
+        ],
+        [
+         "independent*",
+         "each state*",
+         "every state*",
+         "state*"
+        ],
+        [
+         "conduct*",
+         "hold*",
+         "organi*",
+         "panchayat*",
+         "municipal*",
+         "election*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Each state has an independent State Election Commission that conducts panchayat and municipal elections."
+      ],
+      "negatives": [
+       "Elections are held in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_share_revenue",
+      "rule": {
+       "all": [
+        [
+         "state government*",
+         "state*"
+        ],
+        [
+         "share*",
+         "transfer*",
+         "devolv*",
+         "give*"
+        ],
+        [
+         "revenue*",
+         "power*",
+         "resource*",
+         "fund*",
+         "money*"
+        ],
+        [
+         "local*",
+         "panchayat*",
+         "municipal*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "State governments have to share some powers and revenue with local government bodies."
+      ],
+      "negatives": [
+       "State governments have revenue."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_decentralisation_officials",
+      "wrongSayings": [
+       "Decentralisation means sending State government officials to work in villages."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t4_c2",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_gram_panchayat",
+      "rule": {
+       "all": [
+        [
+         "gram panchayat*",
+         "village council*"
+        ],
+        [
+         "panch",
+         "sarpanch*",
+         "president*",
+         "ward member*"
+        ],
+        [
+         "decision*",
+         "council*",
+         "make*",
+         "take*",
+         "run*",
+         "govern*"
+        ]
+       ],
+       "exclude": [
+        "gram sabha*",
+        "samiti*",
+        "zilla*"
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The gram panchayat is the village council of ward members called panch and a president called sarpanch that takes decisions for the village."
+      ],
+      "negatives": [
+       "There is a panchayat in the village.",
+       "Panchayat samiti members are elected by all the panchayat members in that area.",
+       "The panch and sarpanch are directly elected by the adult population of the ward or village."
+      ]
+     },
+     {
+      "id": "chk_ch2_gram_sabha",
+      "rule": {
+       "all": [
+        [
+         "gram sabha*",
+         "village assembly*"
+        ],
+        [
+         "all the voter*",
+         "all voter*",
+         "all the people*",
+         "all adult*",
+         "every voter*",
+         "voters*",
+         "all villagers*",
+         "everyone*"
+        ],
+        [
+         "supervis*",
+         "approv*",
+         "budget*",
+         "oversee*",
+         "watch*",
+         "control*",
+         "accountab*",
+         "monitor*"
+        ],
+        [
+         "panchayat*",
+         "village*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "The gram sabha is made up of all the voters in the village and supervises the gram panchayat."
+      ],
+      "negatives": [
+       "The gram sabha is in the village."
+      ]
+     },
+     {
+      "id": "chk_ch2_panchayat_samiti",
+      "rule": {
+       "all": [
+        [
+         "panchayat samiti*",
+         "block*",
+         "mandal*"
+        ],
+        [
+         "few*",
+         "group*",
+         "several*",
+         "many*",
+         "together*",
+         "form*",
+         "combin*",
+         "cluster*"
+        ],
+        [
+         "gram panchayat*",
+         "panchayat*",
+         "villag*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "A few gram panchayats are grouped together to form a panchayat samiti."
+      ],
+      "negatives": [
+       "There is a panchayat samiti."
+      ]
+     },
+     {
+      "id": "chk_ch2_zilla_parishad",
+      "rule": {
+       "all": [
+        [
+         "zilla parishad*",
+         "zila parishad*",
+         "zilla*",
+         "district panchayat*"
+        ],
+        [
+         "panchayat samiti*",
+         "samiti*",
+         "block*",
+         "mandal*"
+        ],
+        [
+         "district*",
+         "together*",
+         "constitut*",
+         "form*",
+         "all*",
+         "make up*",
+         "comprise*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "All the panchayat samitis in a district together form the zilla parishad."
+      ],
+      "negatives": [
+       "There is a zilla parishad."
+      ]
+     },
+     {
+      "id": "chk_ch2_urban_local_gov",
+      "rule": {
+       "all": [
+        [
+         "municipalit*",
+         "municipal corporation*",
+         "corporation*"
+        ],
+        [
+         "town*",
+         "city*",
+         "citie*",
+         "urban*",
+         "big city*"
+        ],
+        [
+         "elect*",
+         "chairperson*",
+         "mayor*",
+         "controlled*",
+         "headed*",
+         "body*",
+         "bodies*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Municipalities work in towns and municipal corporations in big cities, controlled by elected bodies headed by a chairperson or mayor."
+      ],
+      "negatives": [
+       "Towns have a government."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_gram_sabha_panchayat_same",
+      "wrongSayings": [
+       "The gram panchayat and the gram sabha are the same thing."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "conceptId": "civ10_ch2_t4_c3",
+   "base": {
+    "checks": [
+     {
+      "id": "chk_ch2_largest_experiment",
+      "rule": {
+       "all": [
+        [
+         "largest*",
+         "biggest*",
+         "greatest*"
+        ],
+        [
+         "experiment*",
+         "trial*"
+        ],
+        [
+         "democra*",
+         "democratic*"
+        ],
+        [
+         "local*",
+         "panchayat*",
+         "world*",
+         "india*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Local government in India is the largest experiment in democracy in the world."
+      ],
+      "negatives": [
+       "Local government is a democratic experiment."
+      ]
+     },
+     {
+      "id": "chk_ch2_increased_womens_voice",
+      "rule": {
+       "all": [
+        [
+         "women*",
+         "woman*",
+         "deepen*",
+         "voice*"
+        ],
+        [
+         "represent*",
+         "voice*",
+         "increas*",
+         "deepen*",
+         "more*",
+         "rose*",
+         "improv*"
+        ],
+        [
+         "constitution*",
+         "status*",
+         "local*",
+         "panchayat*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Constitutional status for local government has deepened democracy and increased women's representation and voice."
+      ],
+      "negatives": [
+       "Women live in India."
+      ]
+     },
+     {
+      "id": "chk_ch2_gram_sabhas_irregular",
+      "rule": {
+       "all": [
+        [
+         "gram sabha*",
+         "sabha*"
+        ],
+        [
+         "not held regularly*",
+         "not regular*",
+         "irregular*",
+         "not held*",
+         "rarely*",
+         "do not meet*",
+         "not meet*",
+         "not conducted*",
+         "do not hold*",
+         "not hold*"
+        ],
+        [
+         "not held regularly*",
+         "not regular*",
+         "irregular*",
+         "not held*",
+         "rarely*",
+         "regular*",
+         "often*",
+         "meet*",
+         "hold*",
+         "conduct*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Gram sabhas are not held regularly."
+      ],
+      "negatives": [
+       "Gram sabhas exist in villages."
+      ]
+     },
+     {
+      "id": "chk_ch2_states_no_transfer",
+      "rule": {
+       "all": [
+        [
+         "state government*",
+         "state*",
+         "most state*"
+        ],
+        [
+         "not transferred*",
+         "have not transferred*",
+         "not given*",
+         "not shared*",
+         "not devolved*",
+         "failed to*",
+         "not handed*",
+         "not provided*",
+         "no transfer*",
+         "not enough*"
+        ],
+        [
+         "not transferred*",
+         "not given*",
+         "not devolved*",
+         "not shared*",
+         "power*",
+         "resource*",
+         "fund*",
+         "money*",
+         "revenue*"
+        ],
+        [
+         "local*",
+         "panchayat*",
+         "municipal*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "Most state governments have not transferred significant powers or adequate resources to local governments."
+      ],
+      "negatives": [
+       "State governments transfer funds."
+      ]
+     },
+     {
+      "id": "chk_ch2_long_way_self_gov",
+      "rule": {
+       "all": [
+        [
+         "long way*",
+         "far from*",
+         "still*",
+         "not yet*",
+         "yet to*",
+         "far away*"
+        ],
+        [
+         "self government*",
+         "ideal*",
+         "local self*"
+        ],
+        [
+         "india*",
+         "we*",
+         "country*",
+         "realis*",
+         "achiev*",
+         "reach*"
+        ]
+       ],
+       "lemma": true
+      },
+      "sayings": [
+       "We are still a long way from realising the ideal of self-government."
+      ],
+      "negatives": [
+       "India has local government."
+      ]
+     }
+    ],
+    "misconceptions": [
+     {
+      "id": "misc_ch2_local_has_full_power",
+      "wrongSayings": [
+       "Local governments now have full powers and enough resources of their own."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

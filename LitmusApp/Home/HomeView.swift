@@ -730,7 +730,13 @@ struct HomeView: View {
         })
     }
 
-    private func subjectPicker(width: CGFloat) -> some View {
+    private var chapterTitle: some View {
+        Text("Choose a Chapter")
+            .scaledFont(size: sectionTitleSize, weight: .semibold)
+            .foregroundStyle(.white)
+    }
+
+    private func subjectPicker(width: CGFloat?) -> some View {
         Picker("Subject", selection: subjectBinding) {
             ForEach(Subject.allCases) { Text($0.rawValue).tag($0) }
         }
@@ -743,15 +749,29 @@ struct HomeView: View {
     private var chapterSection: some View {
         // Sideways on a phone the title, search field and shelf keep the gaps they have upright
         VStack(alignment: .leading, spacing: isPhoneLandscape ? d(7.5) : d(16)) {
-            HStack(alignment: .center, spacing: d(20)) {
-                Text("Choose a Chapter")
-                    .scaledFont(size: sectionTitleSize, weight: .semibold)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                    .layoutPriority(1)
-                Spacer(minLength: 0)
-                subjectPicker(width: d(330))
+            if isPhoneWidth {
+                // A phone: the picker takes the width its words need, on the title's row when both fit and on a row of
+                // its own when they do not, so "Social Science" is never cut short
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: d(20)) {
+                        chapterTitle.lineLimit(1)
+                        Spacer(minLength: 0)
+                        subjectPicker(width: nil).fixedSize()
+                    }
+                    VStack(alignment: .leading, spacing: 12) {
+                        chapterTitle.lineLimit(1)
+                        subjectPicker(width: nil)
+                    }
+                }
+            } else {
+                HStack(alignment: .center, spacing: d(20)) {
+                    chapterTitle
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                        .layoutPriority(1)
+                    Spacer(minLength: 0)
+                    subjectPicker(width: d(330))
+                }
             }
             // Wide screens keep the search field and the book picker on one row. A phone has no room for both (the four
             // Class 10 books made the row wider than the screen, which widened the whole page), so the picker gets its own row

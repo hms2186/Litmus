@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Civics_10_ch1.json",
-  "sourceSha256": "a2a2d7873ba4ce60fc3e448dd895e58d8c47913a2a0b6958670f48a3916e7967",
+  "sourceSha256": "66595d34f7b39799b3337ad45d9e7aaab1c9092775a5f44a34accc639c4a37cd",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -80,8 +80,8 @@
       "sourcePages": [
         2
       ],
-      "conceptHash": "cfc19cba5e13c201bd9ab0a74d92a2ca1f1ff66acad62f89df36ad9f7632f971",
-      "cardText": "Belgium has three language communities: 59 per cent speak Dutch (Flemish region), 40 per cent speak French (Wallonia) and one per cent speak German. In Brussels, 80 per cent speak French. The French-speaking minority was relatively rich and powerful, which the Dutch-speaking community resented.",
+      "conceptHash": "e884e055cb5fbc7b7e0500d4dff96175e11f98e31136d6d87630bc4f63ecedf6",
+      "cardText": "Belgium has three language communities: 59 per cent speak Dutch (Flemish region), 40 per cent speak French (Wallonia) and one per cent speak German. In Brussels, 80 per cent speak French. The French-speaking minority was relatively rich and powerful, which the Dutch-speaking community resented. This led to tensions between the Dutch-speaking and French-speaking communities during the 1950s and 1960s. The tension was more acute in Brussels. Brussels presented a special problem: the Dutch-speaking people constituted a majority in the country, but a minority in the capital.",
       "hint": "Who was the majority in the country, and who was the majority in Brussels?",
       "probe": "Why was the tension between the two communities more acute in Brussels?",
       "relevanceCheck": {
@@ -111,14 +111,81 @@
               "criterion": "States that Dutch speakers (Flemish region) are the majority of Belgium's population, about 59 per cent.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How was Belgium's population divided by region and by the language people speak?"
+              "followUp": "How was Belgium's population divided by region and by the language people speak?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "dutch*",
+                      "flemish*",
+                      "flander*"
+                    ],
+                    [
+                      "majorit*",
+                      "most",
+                      "biggest*",
+                      "largest*",
+                      "59*",
+                      "60*",
+                      "fifty*"
+                    ],
+                    [
+                      "speak*",
+                      "spoken*",
+                      "language*",
+                      "population*",
+                      "people*",
+                      "belgian*",
+                      "belgium*",
+                      "live*"
+                    ]
+                  ],
+                  "exclude": [
+                    "everywhere*",
+                    "including brussels*",
+                    "in brussels too*",
+                    "also in brussels*"
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_be_french_wallonia",
               "criterion": "States that French speakers (Wallonia) are about 40 per cent of the population.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How was Belgium's population divided by region and by the language people speak?"
+              "followUp": "How was Belgium's population divided by region and by the language people speak?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "french*",
+                      "walloon*"
+                    ],
+                    [
+                      "40*",
+                      "forty*",
+                      "wallonia*",
+                      "walloon*",
+                      "second largest*"
+                    ],
+                    [
+                      "speak*",
+                      "spoken*",
+                      "language*",
+                      "native*",
+                      "population*",
+                      "people*",
+                      "belgian*",
+                      "belgium*",
+                      "live*",
+                      "percent*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_be_german_one",
@@ -149,7 +216,25 @@
               "criterion": "States that French speakers are the majority in Brussels, about 80 per cent.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who was the majority in the country, and who was the majority in Brussels?"
+              "followUp": "Who was the majority in the country, and who was the majority in Brussels?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "brusse*"
+                    ],
+                    [
+                      "80"
+                    ],
+                    [
+                      "french*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -176,7 +261,38 @@
               "criterion": "States that the minority French-speaking community was relatively rich and powerful.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which community in Belgium was better off, and how did the other community feel about it?"
+              "followUp": "Which community in Belgium was better off, and how did the other community feel about it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "french*",
+                      "walloon*"
+                    ],
+                    [
+                      "rich*",
+                      "wealth*",
+                      "powerful*",
+                      "influen*",
+                      "better off*",
+                      "prosper*",
+                      "well off*",
+                      "privileg*",
+                      "money*"
+                    ],
+                    [
+                      "minorit*",
+                      "few*",
+                      "small*",
+                      "communit*",
+                      "speaker*",
+                      "group*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_be_french_weak is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_dutch_resentment",
@@ -209,7 +325,28 @@
               "criterion": "States that there were tensions between the Dutch-speaking and French-speaking communities (during the 1950s and 1960s).",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who was the majority in the country, and who was the majority in Brussels?"
+              "followUp": "Who was the majority in the country, and who was the majority in Brussels?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "tensio*"
+                    ],
+                    [
+                      "1950"
+                    ],
+                    [
+                      "1960"
+                    ],
+                    [
+                      "dutch",
+                      "dutche"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -233,7 +370,39 @@
               "criterion": "States that Dutch speakers were a majority in the country but a minority in Brussels.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What was unusual about the Dutch-speaking people's position in Brussels compared with the rest of Belgium?"
+              "followUp": "What was unusual about the Dutch-speaking people's position in Brussels compared with the rest of Belgium?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "dutch*",
+                      "flemish*"
+                    ],
+                    [
+                      "majorit*",
+                      "most",
+                      "larger*",
+                      "biggest*"
+                    ],
+                    [
+                      "minorit*",
+                      "outnumber*",
+                      "fewer*",
+                      "smaller*"
+                    ],
+                    [
+                      "brussel*",
+                      "capital*"
+                    ]
+                  ],
+                  "exclude": [
+                    "everywhere*",
+                    "including brussels*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_be_dutch_majority_everywhere is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -332,7 +501,7 @@
         2,
         3
       ],
-      "conceptHash": "e05ee7f415f080b80be9fe6bcd2d9a72e0f4200f0c926c0c80a60603a0ef551d",
+      "conceptHash": "a4c2b0d1b82ee1bd377447ab88c5b5fbcda2ae886c96afd8bb622d5d7cac552f",
       "cardText": "Sri Lanka has a diverse population. Sinhala-speakers are 74 per cent and Tamil-speakers 18 per cent. Among Tamils, Sri Lankan Tamils (13 per cent) are natives of the country; Indian Tamils came from India as plantation workers during the colonial period. Sri Lankan Tamils are concentrated in the north and east.",
       "hint": "There are two groups of Tamils. What separates them?",
       "probe": "Who are the Sri Lankan Tamils and the Indian Tamils, and where are the Sri Lankan Tamils concentrated?",
@@ -361,7 +530,34 @@
               "criterion": "States that Sinhala-speakers are the majority in Sri Lanka, about 74 per cent.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which two language groups make up most of Sri Lanka's population, and roughly how big is each?"
+              "followUp": "Which two language groups make up most of Sri Lanka's population, and roughly how big is each?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sinhala*",
+                      "sinhalese*"
+                    ],
+                    [
+                      "majorit*",
+                      "74*",
+                      "most",
+                      "largest*",
+                      "biggest*",
+                      "quarters*"
+                    ],
+                    [
+                      "speak*",
+                      "population*",
+                      "people*",
+                      "sri lanka*",
+                      "communit*",
+                      "language*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_lk_tamil_minority",
@@ -394,7 +590,39 @@
               "criterion": "Distinguishes Sri Lankan Tamils (natives of the country) from Indian Tamils.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How are the two groups of Tamils in Sri Lanka different from each other?"
+              "followUp": "How are the two groups of Tamils in Sri Lanka different from each other?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sri lankan tamil*",
+                      "native*",
+                      "indigenous*",
+                      "local*"
+                    ],
+                    [
+                      "indian tamil*",
+                      "plantation*",
+                      "came from india*",
+                      "ancestor*",
+                      "forefather*",
+                      "descendant*",
+                      "from india*"
+                    ],
+                    [
+                      "tamil*",
+                      "tamils*"
+                    ]
+                  ],
+                  "exclude": [
+                    "all tamils*",
+                    "same group*",
+                    "one group*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lk_tamils_one_group is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_lk_indian_tamils_origin",
@@ -426,7 +654,27 @@
               "criterion": "States that Sri Lankan Tamils are concentrated in the north and east.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "There are two groups of Tamils. What separates them?"
+              "followUp": "There are two groups of Tamils. What separates them?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "lankan*"
+                    ],
+                    [
+                      "east"
+                    ],
+                    [
+                      "north"
+                    ],
+                    [
+                      "tamil"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -518,7 +766,7 @@
         3,
         4
       ],
-      "conceptHash": "f821433bb39e633a8148e099e56c0f1851cb1dbe43e10abec0bef50c18ffe8e1",
+      "conceptHash": "4cf394a086a861c9e49737fe9a50fd0f437c6e850bdb9837e7b3ef5214ae8db8",
       "cardText": "After independence in 1948, Sinhala leaders sought to secure dominance over government by virtue of their majority. Majoritarian measures (the 1956 language Act, preferential policies and state protection of Buddhism) increased the feeling of alienation among Sri Lankan Tamils. Distrust turned into a civil war, which ended in 2009.",
       "hint": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?",
       "probe": "Which government measures increased the feeling of alienation among Sri Lankan Tamils, and what did that lead to?",
@@ -548,7 +796,32 @@
               "criterion": "States that the leaders of the Sinhala community sought to secure dominance over government by virtue of their majority.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "After independence, what did the leaders of the larger community try to do with their numbers?"
+              "followUp": "After independence, what did the leaders of the larger community try to do with their numbers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sinhala*",
+                      "sinhalese*"
+                    ],
+                    [
+                      "dominan*",
+                      "dominat*",
+                      "supremac*",
+                      "control*",
+                      "rule*",
+                      "upper hand*",
+                      "stay on top*",
+                      "secure*"
+                    ],
+                    [
+                      "majorit*",
+                      "number*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_lk_independence_1948",
@@ -579,7 +852,29 @@
               "criterion": "Defines majoritarianism as the majority community ruling in whichever way it wants, disregarding the wishes and needs of the minority.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?"
+              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "whiche*"
+                    ],
+                    [
+                      "minori*"
+                    ],
+                    [
+                      "disreg*"
+                    ],
+                    [
+                      "wish",
+                      "wishe"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -606,7 +901,38 @@
               "criterion": "States that an Act (of 1956) recognised Sinhala as the only official language, disregarding Tamil.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did the 1956 law say about language, and who did it leave out?"
+              "followUp": "What did the 1956 law say about language, and who did it leave out?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1956*",
+                      "act",
+                      "law",
+                      "sinhala only*",
+                      "declar*",
+                      "recogni*",
+                      "made*",
+                      "passed*"
+                    ],
+                    [
+                      "official language*",
+                      "only language*",
+                      "sole*",
+                      "only official*"
+                    ],
+                    [
+                      "tamil*",
+                      "ignor*",
+                      "disregard*",
+                      "exclud*",
+                      "left out*",
+                      "neglect*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -632,7 +958,27 @@
               "criterion": "States that preferential policies favoured Sinhala applicants for university positions or government jobs.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?"
+              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sinhal*"
+                    ],
+                    [
+                      "applic*"
+                    ],
+                    [
+                      "favour*"
+                    ],
+                    [
+                      "univer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -656,7 +1002,27 @@
               "criterion": "States that the new constitution required the state to protect and foster Buddhism.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?"
+              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "consti*"
+                    ],
+                    [
+                      "foster*"
+                    ],
+                    [
+                      "buddhi*"
+                    ],
+                    [
+                      "protec*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -682,7 +1048,42 @@
               "criterion": "States that the government measures increased the feeling of alienation among Sri Lankan Tamils.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did these government measures make the Sri Lankan Tamils feel about the constitution and government policies?"
+              "followUp": "How did these government measures make the Sri Lankan Tamils feel about the constitution and government policies?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "tamil*",
+                      "sri lankan*"
+                    ],
+                    [
+                      "alienat*",
+                      "discriminat*",
+                      "ignored*",
+                      "denied*",
+                      "left out*",
+                      "unfair*",
+                      "neglect*",
+                      "excluded*",
+                      "isolat*",
+                      "angry*"
+                    ],
+                    [
+                      "feel*",
+                      "felt*",
+                      "made*",
+                      "measure*",
+                      "policy*",
+                      "policies*",
+                      "law",
+                      "act",
+                      "government*",
+                      "treat*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_tamil_denied_rights",
@@ -754,7 +1155,28 @@
               "criterion": "States that the Tamil demand for more autonomy was repeatedly denied.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?"
+              "followUp": "Think of the 1956 Act, the preferential policies and the new constitution. How did the Sri Lankan Tamils respond?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "denied*"
+                    ],
+                    [
+                      "autono*"
+                    ],
+                    [
+                      "repeat*"
+                    ],
+                    [
+                      "tamil"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_tamil_eelam",
@@ -790,7 +1212,48 @@
               "criterion": "States that the distrust between the communities turned into a civil war.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did the conflict between the two communities finally turn into, and what did it cost the country?"
+              "followUp": "What did the conflict between the two communities finally turn into, and what did it cost the country?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "civil war*",
+                      "war",
+                      "fight"
+                    ],
+                    [
+                      "distrust*",
+                      "tension*",
+                      "grievance*",
+                      "conflict*",
+                      "hatred*",
+                      "unrest*",
+                      "mistrust*"
+                    ],
+                    [
+                      "turn*",
+                      "led*",
+                      "lead*",
+                      "result*",
+                      "became*",
+                      "ended*",
+                      "caused*",
+                      "escalat*",
+                      "grew*",
+                      "into*"
+                    ],
+                    [
+                      "tamil*",
+                      "sinhala*",
+                      "communit*",
+                      "sri lanka*",
+                      "ethnic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_power_weakens is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_civil_war_setback",
@@ -946,7 +1409,7 @@
         4,
         5
       ],
-      "conceptHash": "ea95f23987c20b9f425f9be7d42bc84e74c6bcca7ea25cacad45587dcc2a87a0",
+      "conceptHash": "22d2271f905b880235686b8821fbbf34d97f4d0a65550316dca0c0d311bc2dd7",
       "cardText": "Belgian leaders recognised regional differences and cultural diversities. Between 1970 and 1993 they amended the constitution four times: equal Dutch and French-speaking ministers at the Centre, state governments not subordinate to the Centre, equal representation in Brussels, and a community government for each language group. This helped avoid civic strife and a possible division of the country.",
       "hint": "How were ministers divided at the Centre and in Brussels? What is the third kind of government?",
       "probe": "How did Belgium's arrangements make sure that no single community could make decisions unilaterally?",
@@ -976,7 +1439,34 @@
               "criterion": "States that Belgium amended its constitution (four times, between 1970 and 1993) to enable everyone to live together.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did Belgium's leaders change their constitution to deal with the country's differences?"
+              "followUp": "How did Belgium's leaders change their constitution to deal with the country's differences?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "constitution*",
+                      "constitutional law*"
+                    ],
+                    [
+                      "amend*",
+                      "chang*",
+                      "revis*",
+                      "reform*",
+                      "modif*"
+                    ],
+                    [
+                      "belgium*",
+                      "belgian*",
+                      "leader*",
+                      "communit*",
+                      "dutch*",
+                      "french*",
+                      "language*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_be_recognised_diversity",
@@ -1007,7 +1497,27 @@
               "criterion": "States that the number of Dutch and French-speaking ministers is equal in the central government.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does Belgium's constitution make sure both language groups have an equal say among the country's ministers?"
+              "followUp": "How does Belgium's constitution make sure both language groups have an equal say among the country's ministers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "equal*",
+                      "same number*",
+                      "equally*"
+                    ],
+                    [
+                      "minister*",
+                      "cabinet*"
+                    ],
+                    [
+                      "dutch*",
+                      "french*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1058,11 +1568,81 @@
           ],
           "checks": [
             {
-              "id": "chk_states_not_subordinate",
-              "criterion": "States that many powers were given to the state governments and that they are not subordinate to the Central Government.",
+              "id": "chk_powers_to_states",
+              "criterion": "States that many powers of the central government were given to the state governments.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How are powers divided between the central government and the governments of Belgium's regions?"
+              "followUp": "What happened to the powers of the central government in Belgium?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "power*",
+                      "authorit*"
+                    ],
+                    [
+                      "state",
+                      "regional*",
+                      "region*",
+                      "province*"
+                    ],
+                    [
+                      "give*",
+                      "handed*",
+                      "transferred*",
+                      "devolved*",
+                      "shifted*",
+                      "moved*",
+                      "went",
+                      "got",
+                      "shared*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_states_subordinate is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
+            },
+            {
+              "id": "chk_states_not_subordinate",
+              "criterion": "States that the state governments are not subordinate to the Central Government.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How are powers divided between the central government and the governments of Belgium's regions?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "state",
+                      "regional*",
+                      "region*",
+                      "province*"
+                    ],
+                    [
+                      "not subordinate*",
+                      "not under*",
+                      "do not take orders*",
+                      "not take orders*",
+                      "not controlled*",
+                      "not answer*",
+                      "do not answer*",
+                      "independent of*",
+                      "free from*",
+                      "not answerable*"
+                    ],
+                    [
+                      "central*",
+                      "centre*",
+                      "center*",
+                      "union*",
+                      "federal*",
+                      "government*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_states_subordinate is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1089,7 +1669,28 @@
               "criterion": "States that Brussels has a separate government in which both communities have equal representation.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How were ministers divided at the Centre and in Brussels? What is the third kind of government?"
+              "followUp": "How were ministers divided at the Centre and in Brussels? What is the third kind of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "brusse*"
+                    ],
+                    [
+                      "equal"
+                    ],
+                    [
+                      "separa*"
+                    ],
+                    [
+                      "repres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_brussels_reciprocity",
@@ -1124,7 +1725,41 @@
               "criterion": "Mentions a third kind of government, the community government.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is the third kind of government in Belgium, and who elects it?"
+              "followUp": "What is the third kind of government in Belgium, and who elects it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "community government*",
+                      "communit*",
+                      "language group*"
+                    ],
+                    [
+                      "elect*",
+                      "chosen*",
+                      "vote*"
+                    ],
+                    [
+                      "language*",
+                      "dutch*",
+                      "french*",
+                      "german*",
+                      "cultural*",
+                      "education*"
+                    ],
+                    [
+                      "government*",
+                      "govt*"
+                    ]
+                  ],
+                  "exclude": [
+                    "one region*",
+                    "that region*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_community_govt_regional is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_community_govt_by_language",
@@ -1165,7 +1800,48 @@
               "criterion": "States that the arrangements helped avoid civic strife between the two communities.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did Belgium's arrangements help the country avoid?"
+              "followUp": "What did Belgium's arrangements help the country avoid?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "avoid*",
+                      "prevent*",
+                      "stop*",
+                      "reduc*",
+                      "peace*",
+                      "resolv*",
+                      "solv*"
+                    ],
+                    [
+                      "strife*",
+                      "conflict*",
+                      "division*",
+                      "split*",
+                      "fight",
+                      "tension*",
+                      "clash*",
+                      "divid*"
+                    ],
+                    [
+                      "belgium*",
+                      "belgian*",
+                      "arrangement*",
+                      "communit*",
+                      "dutch*",
+                      "french*",
+                      "country*"
+                    ]
+                  ],
+                  "exclude": [
+                    "split into*",
+                    "divided into*",
+                    "broke up*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_belgium_split is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_avoid_division",
@@ -1289,6 +1965,7 @@
             "chk_amended_constitution",
             "chk_be_recognised_diversity",
             "chk_equal_ministers_central",
+            "chk_powers_to_states",
             "chk_states_not_subordinate"
           ],
           [
@@ -1324,7 +2001,7 @@
       "sourcePages": [
         5
       ],
-      "conceptHash": "4f99db1d55e40e9071a119d5e99988cb6543c0de488cf524434c819f18d28b0e",
+      "conceptHash": "d347cd2d57d128337ba8230630f82c48dce11c4560d53b3c0512175c6511c571",
       "cardText": "Both countries are democracies, yet they dealt with power sharing differently. Belgium's leaders realised that unity is possible only by respecting the feelings and interests of different communities and regions. Sri Lanka shows that if a majority community forces its dominance and refuses to share power, it can undermine the unity of the country.",
       "hint": "Same kind of country, two different choices. What did each choice lead to?",
       "probe": "Belgium and Sri Lanka are both democracies. Why did one stay united while the other's unity was undermined?",
@@ -1352,7 +2029,38 @@
               "criterion": "States that Belgium and Sri Lanka dealt with the question of power sharing differently.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do Belgium and Sri Lanka have in common as countries, and where did they take different paths?"
+              "followUp": "What do Belgium and Sri Lanka have in common as countries, and where did they take different paths?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "differ*",
+                      "unlike*",
+                      "whereas*",
+                      "contrast*",
+                      "opposite*",
+                      "did not*",
+                      "but*"
+                    ],
+                    [
+                      "belgium*",
+                      "sri lanka*",
+                      "countr*",
+                      "both*"
+                    ],
+                    [
+                      "power*",
+                      "shar*",
+                      "accommodat*",
+                      "dominan*",
+                      "approach*",
+                      "way*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lk_not_democracy is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_both_democracies",
@@ -1386,7 +2094,44 @@
               "criterion": "States that Belgium's leaders realised unity was possible only by respecting the feelings and interests of different communities and regions.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did Belgium's leaders realise was needed to keep the country united?"
+              "followUp": "What did Belgium's leaders realise was needed to keep the country united?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "respect*",
+                      "accommodat*",
+                      "recogni*",
+                      "consider*",
+                      "listen*",
+                      "accept*",
+                      "understand*"
+                    ],
+                    [
+                      "feeling*",
+                      "interest*",
+                      "communit*",
+                      "group*",
+                      "need*",
+                      "wish*",
+                      "differenc*"
+                    ],
+                    [
+                      "unit*",
+                      "together*",
+                      "peace*",
+                      "one country*",
+                      "stay*"
+                    ]
+                  ],
+                  "exclude": [
+                    "impose*",
+                    "forced*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_belgium_imposed is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_mutually_acceptable",
@@ -1420,7 +2165,35 @@
               "criterion": "States that when a majority community forces its dominance and refuses to share power, it can undermine the unity of the country, as in Sri Lanka.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does Sri Lanka's story show about a majority that will not share power?"
+              "followUp": "What does Sri Lanka's story show about a majority that will not share power?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "majorit*",
+                      "sinhala*"
+                    ],
+                    [
+                      "forc*",
+                      "impos*",
+                      "dominan*",
+                      "refus*",
+                      "not share*"
+                    ],
+                    [
+                      "undermin*",
+                      "divid*",
+                      "unit*",
+                      "conflict*",
+                      "harm*",
+                      "weaken*",
+                      "suffer*",
+                      "damag*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1502,7 +2275,7 @@
       "sourcePages": [
         6
       ],
-      "conceptHash": "e6f421ce58d3241ea11aa3a4ed3d29e4e93e309375ec46930900616f77dca704",
+      "conceptHash": "56ea053904b8ef87feed77ab5b863a4a4e57717526c97710352c55eda527a3d7",
       "cardText": "Two sets of reasons favour power sharing. Prudential reasons stress that power sharing will bring out better outcomes. Moral reasons emphasise the very act of power sharing as valuable.",
       "hint": "One set is about results; the other is about the value of sharing itself.",
       "probe": "What is the difference between the prudential and the moral reasons for power sharing?",
@@ -1555,14 +2328,82 @@
               "criterion": "States that prudential reasons stress that power sharing brings better outcomes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does each kind of reason focus on: the results of power sharing, or power sharing itself?"
+              "followUp": "What does each kind of reason focus on: the results of power sharing, or power sharing itself?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "prudential*",
+                      "prudence*",
+                      "practical*"
+                    ],
+                    [
+                      "better outcome*",
+                      "good result*",
+                      "benefit*",
+                      "gain*",
+                      "outcome*",
+                      "result*",
+                      "practical*"
+                    ],
+                    [
+                      "power shar*",
+                      "sharing*",
+                      "reason*",
+                      "share*"
+                    ]
+                  ],
+                  "exclude": [
+                    "valuable in itself*",
+                    "very act*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reasons_swapped is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_moral_act_valuable",
               "criterion": "States that moral reasons treat the very act of power sharing as valuable.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does each kind of reason focus on: the results of power sharing, or power sharing itself?"
+              "followUp": "What does each kind of reason focus on: the results of power sharing, or power sharing itself?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "moral*",
+                      "ethic*",
+                      "right thing*",
+                      "principle*"
+                    ],
+                    [
+                      "valuable*",
+                      "value*",
+                      "in itself*",
+                      "act itself*",
+                      "very act*",
+                      "spirit*",
+                      "democratic*",
+                      "worth*",
+                      "right thing*",
+                      "whatever*"
+                    ],
+                    [
+                      "power shar*",
+                      "sharing*",
+                      "share*"
+                    ]
+                  ],
+                  "exclude": [
+                    "efficien*",
+                    "violence*",
+                    "stable*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reasons_swapped is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1620,7 +2461,7 @@
         6,
         7
       ],
-      "conceptHash": "2fa9bb466ec4acd62aba70b93a79d32832bdc9b1f59d8b7345cf1d490374aaed",
+      "conceptHash": "fcdbb8d603fb8c870877bbd9d1ac63048aedb1bce6988aa5bb4298f50defbdda",
       "cardText": "Prudential means based on careful calculation of gains and losses. Power sharing reduces the possibility of conflict between social groups and so ensures the stability of political order. Imposing the will of the majority undermines the unity of the nation in the long run; tyranny of the majority often affects majority adversely as well.",
       "hint": "Think of gains and losses: what does power sharing prevent?",
       "probe": "Why does tyranny of the majority often affect the majority adversely as well?",
@@ -1648,7 +2489,46 @@
               "criterion": "Defines prudential as based on prudence or careful calculation of gains and losses.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does the word 'prudential' mean when we talk about reasons for power sharing?"
+              "followUp": "What does the word 'prudential' mean when we talk about reasons for power sharing?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "prudent*",
+                      "careful*"
+                    ],
+                    [
+                      "gain*",
+                      "loss*",
+                      "calculat*",
+                      "careful*",
+                      "outcome*",
+                      "result*",
+                      "better*",
+                      "benefit*",
+                      "practical*",
+                      "weigh*",
+                      "profit*"
+                    ],
+                    [
+                      "mean*",
+                      "is based*",
+                      "are based*",
+                      "about*",
+                      "idea*",
+                      "reason*",
+                      "refer*",
+                      "stress*"
+                    ]
+                  ],
+                  "exclude": [
+                    "moral*",
+                    "right thing*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_prudential_moral is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1674,7 +2554,48 @@
               "criterion": "States that power sharing reduces the possibility of conflict between social groups.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does power sharing help the different groups in a society get along?"
+              "followUp": "How does power sharing help the different groups in a society get along?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "conflict*",
+                      "clash*",
+                      "tension*",
+                      "violen*",
+                      "strife*",
+                      "fight",
+                      "friction*"
+                    ],
+                    [
+                      "social group*",
+                      "communit*",
+                      "group*",
+                      "minorit*",
+                      "majorit*",
+                      "between*",
+                      "society*"
+                    ],
+                    [
+                      "power shar*",
+                      "sharing*",
+                      "share*",
+                      "reduc*",
+                      "less*",
+                      "lower*",
+                      "avoid*",
+                      "prevent*",
+                      "stop*",
+                      "decreas*"
+                    ]
+                  ],
+                  "exclude": [
+                    "moral*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lebanon_moral is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1700,7 +2621,27 @@
               "criterion": "States that power sharing ensures the stability of political order.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of gains and losses: what does power sharing prevent?"
+              "followUp": "Think of gains and losses: what does power sharing prevent?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "stabil*"
+                    ],
+                    [
+                      "sharin*"
+                    ],
+                    [
+                      "order"
+                    ],
+                    [
+                      "ensure*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1725,7 +2666,41 @@
               "criterion": "States that imposing the majority's will undermines the unity of the nation in the long run.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why might imposing the majority's will seem attractive at first, and what happens over time?"
+              "followUp": "Why might imposing the majority's will seem attractive at first, and what happens over time?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "majorit*",
+                      "dominan*"
+                    ],
+                    [
+                      "undermin*",
+                      "weaken*",
+                      "damag*",
+                      "break*",
+                      "divid*",
+                      "harm*",
+                      "destroy*",
+                      "hurt*",
+                      "split*"
+                    ],
+                    [
+                      "unit*",
+                      "nation*",
+                      "country*",
+                      "long run*",
+                      "later*",
+                      "over time*",
+                      "eventually*"
+                    ]
+                  ],
+                  "exclude": [
+                    "moral*"
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1750,7 +2725,27 @@
               "criterion": "States that tyranny of the majority is oppressive for the minority and often affects majority adversely as well.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of gains and losses: what does power sharing prevent?"
+              "followUp": "Think of gains and losses: what does power sharing prevent?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "majori*"
+                    ],
+                    [
+                      "advers*"
+                    ],
+                    [
+                      "affect*"
+                    ],
+                    [
+                      "often"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1842,7 +2837,7 @@
       "sourcePages": [
         6
       ],
-      "conceptHash": "deb7970828e264a5cac897c078f198a9c405a4b802efb0f7e0efac5d92711743",
+      "conceptHash": "69299a95e7a8b32ccbb92347460eecad2b3d3eb1bd69884c8bc66f55b0244b98",
       "cardText": "Power sharing is the very spirit of democracy. A democratic rule involves sharing power with those affected by its exercise. People have a right to be consulted on how they are to be governed. A legitimate government is one where citizens, through participation, acquire a stake in the system.",
       "hint": "Think about the spirit of democracy and the right to be consulted.",
       "probe": "Why does a government become legitimate when citizens participate and acquire a stake in the system?",
@@ -1869,7 +2864,38 @@
               "criterion": "States that power sharing is the very spirit of democracy.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is power sharing connected to the idea of democracy itself?"
+              "followUp": "How is power sharing connected to the idea of democracy itself?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "spirit*",
+                      "essence*",
+                      "heart*",
+                      "core*",
+                      "soul*",
+                      "very idea*",
+                      "foundation*",
+                      "really about*",
+                      "what democracy is*",
+                      "meaning of democracy*"
+                    ],
+                    [
+                      "democra*",
+                      "self rule*",
+                      "rule of the people*"
+                    ],
+                    [
+                      "power shar*",
+                      "sharing*",
+                      "share*",
+                      "power*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_moral_violence is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1895,7 +2921,38 @@
               "criterion": "States that democratic rule involves sharing power with those affected by its exercise.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In a democracy, who should power be shared with?"
+              "followUp": "In a democracy, who should power be shared with?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "affect*",
+                      "live with*",
+                      "impacted*",
+                      "concerned*",
+                      "effect*"
+                    ],
+                    [
+                      "share*",
+                      "consult*",
+                      "say*",
+                      "participat*",
+                      "voice*",
+                      "right*",
+                      "involve*",
+                      "part in*"
+                    ],
+                    [
+                      "power*",
+                      "decision*",
+                      "govern*",
+                      "rule*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_moral_efficiency is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1946,7 +3003,27 @@
               "criterion": "States that in a legitimate government, citizens acquire a stake in the system through participation.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think about the spirit of democracy and the right to be consulted."
+              "followUp": "Think about the spirit of democracy and the right to be consulted.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "stake"
+                    ],
+                    [
+                      "legiti*"
+                    ],
+                    [
+                      "acquir*"
+                    ],
+                    [
+                      "citize*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2027,7 +3104,7 @@
       "sourcePages": [
         8
       ],
-      "conceptHash": "6ec771e7122acf0e1ee11b0da4a791a5b80ff9bd6aab80856dbaf3dff45a9785",
+      "conceptHash": "4bdc60556782162adfb0521222f5bab8dd4a137cf22e04f10cae04c3e86e3e34",
       "cardText": "It was once believed that all power of a government must reside in one person or group at one place. With democracy this changed: people are the source of all political power and rule themselves through institutions of self-government, so power should be distributed among as many citizens as possible. Modern democracies share power among organs, levels of government, social groups, and parties and pressure groups.",
       "hint": "What was the old belief about power, and why did democracy change it?",
       "probe": "Why did the idea of undivided political power give way to power sharing in democracies?",
@@ -2082,7 +3159,32 @@
               "criterion": "States that in a democracy people are the source of all political power and rule themselves through institutions of self-government.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In a democracy, where does political power come from, and how do people rule themselves?"
+              "followUp": "In a democracy, where does political power come from, and how do people rule themselves?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "people*",
+                      "citizens*"
+                    ],
+                    [
+                      "source*",
+                      "rule themselves*",
+                      "self government*",
+                      "own ruler*",
+                      "power comes*",
+                      "come from*",
+                      "rule*"
+                    ],
+                    [
+                      "power*",
+                      "politic*",
+                      "govern*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2106,7 +3208,27 @@
               "criterion": "States that in a democracy political power should be distributed among as many citizens as possible.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What was the old belief about power, and why did democracy change it?"
+              "followUp": "What was the old belief about power, and why did democracy change it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "should*"
+                    ],
+                    [
+                      "possib*"
+                    ],
+                    [
+                      "distri*"
+                    ],
+                    [
+                      "citize*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2224,7 +3346,7 @@
       "sourcePages": [
         8
       ],
-      "conceptHash": "40bf31c039b3c1b08b97991421173ddb2c09cd43e2136871fb844a8f32438557",
+      "conceptHash": "3e553d992e47abb6f7905bc20e21c259a96132c4fa4480aa2999d469a36a2b7d",
       "cardText": "Power is shared among the legislature, executive and judiciary, placed at the same level. Such a separation ensures that none of the organs can exercise unlimited power. Each organ checks the others, which results in a balance of power called a system of checks and balances.",
       "hint": "Ministers answer to Parliament, and judges can check the executive.",
       "probe": "How does the system of checks and balances stop any one organ of government from exercising unlimited power?",
@@ -2253,7 +3375,41 @@
               "criterion": "States that horizontal distribution means organs of government placed at the same level exercise different powers.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which organs of government share power horizontally, and why is it called 'horizontal'?"
+              "followUp": "Which organs of government share power horizontally, and why is it called 'horizontal'?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "horizontal*",
+                      "side by side*",
+                      "same level*"
+                    ],
+                    [
+                      "same level*",
+                      "different organ*",
+                      "legislature*",
+                      "executive*",
+                      "judiciary*",
+                      "organ*",
+                      "side by side*",
+                      "separate*"
+                    ],
+                    [
+                      "power*",
+                      "share*",
+                      "distribut*",
+                      "govern*"
+                    ]
+                  ],
+                  "exclude": [
+                    "centre*",
+                    "center*",
+                    "union*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_horizontal_levels is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2322,7 +3478,38 @@
               "criterion": "States that the separation ensures none of the organs can exercise unlimited power.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does separating power among the organs of government prevent?"
+              "followUp": "What does separating power among the organs of government prevent?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "no organ*",
+                      "none",
+                      "cannot*",
+                      "no one*",
+                      "no single*",
+                      "not any*"
+                    ],
+                    [
+                      "unlimited*",
+                      "absolute*",
+                      "too much*",
+                      "all the power*",
+                      "too powerful*",
+                      "excessive*",
+                      "cannot exercise unlimited*",
+                      "cannot have unlimited*",
+                      "cannot become too powerful*"
+                    ],
+                    [
+                      "power*",
+                      "organ*",
+                      "govern*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_separation_of_powers_term",
@@ -2354,7 +3541,40 @@
               "criterion": "Names the arrangement a system of checks and balances.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Give an example of how one organ of government keeps a check on another."
+              "followUp": "Give an example of how one organ of government keeps a check on another.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "checks and balances*",
+                      "check and balance*",
+                      "balance of power*",
+                      "checks & balances*"
+                    ],
+                    [
+                      "organ*",
+                      "legislature*",
+                      "executive*",
+                      "judiciary*",
+                      "government*",
+                      "power*",
+                      "system*",
+                      "arrangement*"
+                    ],
+                    [
+                      "call*",
+                      "known*",
+                      "term*",
+                      "named*",
+                      "balance*",
+                      "each other*",
+                      "others*",
+                      "check*"
+                    ]
+                  ],
+                  "lemma": true
+                }
+              ]
             },
             {
               "id": "chk_checks_example",
@@ -2447,8 +3667,8 @@
         8,
         9
       ],
-      "conceptHash": "84d2d43a1634a55f513452ceca577ba62f53e442df44a1db6da32fff5e48e5a5",
-      "cardText": "Power is shared among governments at different levels: a general government for the entire country and governments at the provincial or regional level. In India these are the Central or Union Government and the State Governments. The constitution clearly lays down the powers of each level (federal division of power), and the principle extends to the municipality and panchayat.",
+      "conceptHash": "d0b0cb701897f1637865b5299f42eac9d00bb469909863fe7de801ff9cc51620",
+      "cardText": "Power is shared among governments at different levels: a general government for the entire country and governments at the provincial or regional level. In India these are the Central or Union Government and the State Governments. The constitution clearly lays down the powers of each level (federal division of power), and the principle extends to the municipality and panchayat. Division of powers involving higher and lower levels of government is called vertical division of power.",
       "hint": "Think of higher and lower levels: Union, State, and then municipality or panchayat.",
       "probe": "How is the federal (vertical) division of power different from the horizontal distribution of power?",
       "relevanceCheck": {
@@ -2476,7 +3696,34 @@
               "criterion": "States that power is shared among governments at different levels, a government for the whole country and governments at the provincial or regional level.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "At what different levels can governments share power?"
+              "followUp": "At what different levels can governments share power?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "level*",
+                      "tier*",
+                      "layer*",
+                      "whole country*",
+                      "entire country*",
+                      "hierarch*"
+                    ],
+                    [
+                      "state",
+                      "provinc*",
+                      "region*",
+                      "central*",
+                      "union*"
+                    ],
+                    [
+                      "government*",
+                      "govt*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_vertical_horizontal_mix is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2528,7 +3775,35 @@
               "criterion": "States that the constitution clearly lays down the powers of the different levels of government.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where there are different levels of government, what decides the powers of each level?"
+              "followUp": "Where there are different levels of government, what decides the powers of each level?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "constitution*",
+                      "law",
+                      "written*"
+                    ],
+                    [
+                      "lay down*",
+                      "clearly*",
+                      "specif*",
+                      "defin*",
+                      "list*",
+                      "divid*",
+                      "fix*",
+                      "spell*"
+                    ],
+                    [
+                      "power*",
+                      "level*",
+                      "govern*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_all_countries_federal is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_federal_division_term",
@@ -2569,7 +3844,27 @@
               "criterion": "States that the principle extends to levels lower than the State, such as the municipality and panchayat.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of higher and lower levels: Union, State, and then municipality or panchayat."
+              "followUp": "Think of higher and lower levels: Union, State, and then municipality or panchayat.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "extend*"
+                    ],
+                    [
+                      "princi*"
+                    ],
+                    [
+                      "lower"
+                    ],
+                    [
+                      "level"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2623,6 +3918,44 @@
                     "judiciary"
                   ],
                   "note": "Reviewer: anchors name a higher AND a lower level plus a sharing verb in one sentence; a horizontal split (legislature/executive/judiciary) has no higher/lower words, so it cannot match misc_vertical_horizontal_mix."
+                },
+                {
+                  "all": [
+                    [
+                      "higher*",
+                      "upper*",
+                      "top",
+                      "central*",
+                      "union*"
+                    ],
+                    [
+                      "lower*",
+                      "local*",
+                      "state*",
+                      "panchayat*",
+                      "municipal*"
+                    ],
+                    [
+                      "level*",
+                      "tier*",
+                      "layer*"
+                    ],
+                    [
+                      "divid*",
+                      "shar*",
+                      "split*",
+                      "distribut*",
+                      "vertical*"
+                    ]
+                  ],
+                  "exclude": [
+                    "horizontal*",
+                    "legislature*",
+                    "executive*",
+                    "judiciary*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: names a higher AND a lower level, the word level, and a sharing verb in one sentence; a horizontal split (legislature/executive/judiciary) is excluded, so misc_vertical_horizontal_mix cannot lift it."
                 }
               ]
             }
@@ -2711,7 +4044,7 @@
       "sourcePages": [
         9
       ],
-      "conceptHash": "5ccf1b683ba843bc03e5f75727090908b2dbf102372d26f429e88f463db3605d",
+      "conceptHash": "a8b69b2e104b29a04d67c570af8c08c4797b488e500220159106a600f35b3481",
       "cardText": "Power may be shared among social groups, such as religious and linguistic groups. Belgium's community government is the most glaring example. In India, reserved constituencies give socially weaker sections and women space in legislatures, so groups that might otherwise feel alienated get a fair share in power.",
       "hint": "Think of the community government in Belgium and reserved constituencies in India.",
       "probe": "Why do some democracies use reserved constituencies or community governments?",
@@ -2739,7 +4072,40 @@
               "criterion": "States that power can be shared among social groups such as religious and linguistic groups.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which kinds of social groups can share power with each other?"
+              "followUp": "Which kinds of social groups can share power with each other?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "social group*",
+                      "religious*",
+                      "linguistic*",
+                      "communit*",
+                      "caste*",
+                      "language*"
+                    ],
+                    [
+                      "share*",
+                      "give*",
+                      "reserv*",
+                      "represent*",
+                      "space*",
+                      "part*"
+                    ],
+                    [
+                      "power*",
+                      "govern*",
+                      "legislature*",
+                      "administration*"
+                    ]
+                  ],
+                  "exclude": [
+                    "unfair*",
+                    "not a form*"
+                  ],
+                  "lemma": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2787,7 +4153,28 @@
               "criterion": "Mentions reserved constituencies (or similar legal arrangements) that give socially weaker sections and women representation in legislatures.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of the community government in Belgium and reserved constituencies in India."
+              "followUp": "Think of the community government in Belgium and reserved constituencies in India.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "weaker*"
+                    ],
+                    [
+                      "legisl*"
+                    ],
+                    [
+                      "legal"
+                    ],
+                    [
+                      "sectio*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2814,7 +4201,47 @@
               "criterion": "States that the purpose is to give diverse social groups space in government so they do not feel alienated.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why do some democracies give diverse social groups a guaranteed place in government?"
+              "followUp": "Why do some democracies give diverse social groups a guaranteed place in government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "alienat*",
+                      "left out*",
+                      "excluded*",
+                      "neglect*",
+                      "unfair*",
+                      "ignored*",
+                      "feel included*",
+                      "belong*",
+                      "turn against*",
+                      "dont feel alienated*",
+                      "do not feel alienated*",
+                      "not feel alienated*"
+                    ],
+                    [
+                      "social group*",
+                      "minorit*",
+                      "communit*",
+                      "group*",
+                      "weaker*",
+                      "women*",
+                      "diverse*"
+                    ],
+                    [
+                      "share*",
+                      "space*",
+                      "fair*",
+                      "representation*",
+                      "power*",
+                      "government*",
+                      "included*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reserved_seats_bad is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_minority_fair_share",
@@ -2892,7 +4319,7 @@
       "sourcePages": [
         9
       ],
-      "conceptHash": "d3cefebc8eb4431b72c99f6a36c0f7213437960c171592420d3b309c5bd52580",
+      "conceptHash": "61ffb8abb2f9df13e5c1c4f7c06555fc97e404447a3345210932d8c87f481104",
       "cardText": "Political parties, pressure groups and movements control or influence those in power. Competition among parties ensures that power does not remain in one hand; in the long run power is shared among parties. Sometimes parties form an alliance and a coalition government. Interest groups share power through governmental committees or by influencing decision making.",
       "hint": "Even without a coalition, how does competition between parties share power?",
       "probe": "How does competition among political parties make sure power does not remain in one hand?",
@@ -2920,7 +4347,28 @@
               "criterion": "States that political parties, pressure groups and movements control or influence those in power.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Even without a coalition, how does competition between parties share power?"
+              "followUp": "Even without a coalition, how does competition between parties share power?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "pressu*"
+                    ],
+                    [
+                      "influe*"
+                    ],
+                    [
+                      "party",
+                      "partie"
+                    ],
+                    [
+                      "contro*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2945,7 +4393,39 @@
               "criterion": "States that competition among parties ensures power does not remain in one hand.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do citizens need to be free to do, and how does party competition affect who holds power?"
+              "followUp": "What do citizens need to be free to do, and how does party competition affect who holds power?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "compet*",
+                      "contest*",
+                      "opposition*",
+                      "rival*"
+                    ],
+                    [
+                      "not remain*",
+                      "not stay*",
+                      "one hand*",
+                      "one party*",
+                      "choose*",
+                      "check*",
+                      "alternat*",
+                      "change*",
+                      "shared*",
+                      "share*"
+                    ],
+                    [
+                      "part*",
+                      "power*",
+                      "govern*",
+                      "elect*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_coalition_only is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             },
             {
               "id": "chk_freedom_to_choose",
@@ -2978,7 +4458,28 @@
               "criterion": "States that in the long run power is shared among parties representing different ideologies and social groups.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Even without a coalition, how does competition between parties share power?"
+              "followUp": "Even without a coalition, how does competition between parties share power?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "ideolo*"
+                    ],
+                    [
+                      "social*"
+                    ],
+                    [
+                      "shared*"
+                    ],
+                    [
+                      "party",
+                      "partie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3003,7 +4504,38 @@
               "criterion": "States that two or more parties may form an alliance and, if elected, a coalition government that shares power.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How can parties share power directly with each other after an election?"
+              "followUp": "How can parties share power directly with each other after an election?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "coalition*",
+                      "alliance*",
+                      "joint*",
+                      "together*",
+                      "join*"
+                    ],
+                    [
+                      "parties*",
+                      "party*",
+                      "part*"
+                    ],
+                    [
+                      "govern*",
+                      "elect*",
+                      "power*",
+                      "rule*"
+                    ]
+                  ],
+                  "exclude": [
+                    "only*",
+                    "just*",
+                    "solely*"
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_coalition_only is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -3031,7 +4563,43 @@
               "criterion": "States that interest groups (such as traders, farmers or industrial workers) share power through governmental committees or by influencing decision making.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Apart from parties, which groups in society also share in governmental power, and how?"
+              "followUp": "Apart from parties, which groups in society also share in governmental power, and how?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "interest group*",
+                      "pressure group*",
+                      "movement*",
+                      "trader*",
+                      "farmer*",
+                      "worker*",
+                      "business*",
+                      "union*"
+                    ],
+                    [
+                      "influenc*",
+                      "committee*",
+                      "decision*",
+                      "policy*",
+                      "participat*",
+                      "stake*",
+                      "representation*",
+                      "affect*",
+                      "decide*",
+                      "share power*"
+                    ],
+                    [
+                      "govern*",
+                      "power*",
+                      "decision*",
+                      "politic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_pressure_groups_bad is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                }
+              ]
             }
           ],
           "misconceptionIds": [

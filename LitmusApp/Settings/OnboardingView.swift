@@ -200,7 +200,7 @@ public struct OnboardingView: View {
                             .litmusGlassButton()
                             .buttonBorderShape(.circle)
                             .tint(.white)
-                            .padding(.leading, 24)
+                            .padding(.leading, backChevronLeading)
                             .padding(.top, 24)
                             .accessibilityLabel("Back")
                             .transition(.opacity)
@@ -528,6 +528,13 @@ public struct OnboardingView: View {
                 .padding(.bottom, 24)
                 .accessibilityHidden(true)
         }
+    }
+
+    /// Before iOS 26 the bordered circle is larger than the glass one and starts about 5 points further in; this brings its
+    /// edge back to the content's left margin, as on iOS 26.
+    private var backChevronLeading: CGFloat {
+        if #available(iOS 26.0, *) { return 24 }
+        return 19
     }
 
     // MARK: - Progress (Zeigarnik effect) and Step: daily study time

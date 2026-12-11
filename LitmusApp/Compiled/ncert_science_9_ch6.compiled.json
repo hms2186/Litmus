@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch6.json",
-  "sourceSha256": "57c53ba52f8a9700b6100c0ce609615b4ee121a17469fc2556ac1d6cd187e8f6",
+  "sourceSha256": "81308f7a761a16b320c09c700197958d52764d46e6024813205a18f74151509e",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -53,7 +53,7 @@
         94,
         95
       ],
-      "conceptHash": "3e4df62585739b5eec0bfcd74536ab8e3889d49b1b5f0566ba422fe7d841ed83",
+      "conceptHash": "133b065362cf55123c577504c261cfa58e46ac37c17bbee522db20f605ba32ab",
       "cardText": "A force can make an object move from rest, change the speed and direction of motion of a moving object, and can even change the shape of an object. Force is a physical quantity for which we need to specify direction along with its magnitude and unit, like position, displacement, velocity and acceleration. The SI unit of force is the newton, written with a small n, with the symbol N, and the magnitude of the force expresses its strength. If either the magnitude or direction, or both, of a force applied on an object changes, the effect of the force also changes. A spring balance can be used to measure the weight of an object, which is the gravitational force with which the Earth pulls the object, and more generally the magnitude of a force.",
       "hint": "What can a force do, and what two things must you give to describe it?",
       "probe": "What are the effects of a force, and how is a force described and measured?",
@@ -82,7 +82,27 @@
               "criterion": "States that a force can make an object move from rest, change the speed and direction of a moving object, and change its shape.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What changes can a push or a pull bring about in an object?"
+              "followUp": "What changes can a push or a pull bring about in an object?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "rest"
+                    ],
+                    [
+                      "moving*"
+                    ],
+                    [
+                      "shape"
+                    ],
+                    [
+                      "speed"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -107,7 +127,27 @@
               "criterion": "States that force is a physical quantity for which direction must be specified along with magnitude and unit.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Besides size and unit, what else must be given to describe a push or a pull completely?"
+              "followUp": "Besides size and unit, what else must be given to describe a push or a pull completely?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "quanti*"
+                    ],
+                    [
+                      "magnit*"
+                    ],
+                    [
+                      "unit"
+                    ],
+                    [
+                      "physic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -254,7 +294,7 @@
         96,
         97
       ],
-      "conceptHash": "d5a1b5efe30630f359beb96d398db450d9a30e88150e75eb9c06c8036b2dd439",
+      "conceptHash": "ff80e62266e5fa9cf3ccc94e4d5bf3360d8bc8ca8db7800d126079049121d175",
       "cardText": "In real life usually more than one force acts on an object: when you push a box, the force of friction also acts on it in the direction opposite to its motion, and a ball floating on water has the gravitational force downwards and the buoyant force upwards. Two forces that are equal in magnitude but opposite in direction are called balanced forces; in a tug of war the rope does not move if the forces are balanced but moves if they are unbalanced. If the forces on an object are not balanced, a non-zero net force acts on it. When two forces are opposite in direction but unequal in magnitude, the magnitude of the net force is the difference between the magnitudes and its direction is along the larger force. When two forces act in the same direction, the net force is the sum of the magnitudes in the same direction. Multiple forces may act on an object, but its motion depends only on the net force.",
       "hint": "When do two forces balance, and how do you find the net force of two forces?",
       "probe": "What are balanced and unbalanced forces, and how is the net force found in each case?",
@@ -385,7 +425,25 @@
               "criterion": "States that although multiple forces may act on an object, its motion depends only on the net force.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "If many pushes and pulls act on one object, which single quantity decides its motion?"
+              "followUp": "If many pushes and pulls act on one object, which single quantity decides its motion?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "multip*"
+                    ],
+                    [
+                      "motion*"
+                    ],
+                    [
+                      "depend*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -456,7 +514,7 @@
         97,
         98
       ],
-      "conceptHash": "c1719c3c5c04d40a9ec13192b41a09097f6cd8cb90218523d6357f637b24ab73",
+      "conceptHash": "a1a390c39cbbefcd4879484f30cf9e4406d2b8229649e3f04439bb5a644e1146",
       "cardText": "When you push an object kept at rest on the floor, it may not move because of the force of friction arising between the bottom surface of the box and the floor, acting in a direction opposite to the force you apply. The box starts moving when the force applied is larger than the force of friction, so that a net force acts on the box in the direction of its motion. Other forces on a pushed object are the gravitational force (weight), acting downwards, and the force exerted by the surface on which it is placed, called the normal force, acting upwards perpendicular to the surface; these two are balanced. Air around the object also exerts friction, but in many cases it is so small it can be neglected. A moving object such as a bicycle or ball comes to rest after some distance because the force of friction acts against the direction of motion; to keep an object moving we must continuously apply a force to counter friction.",
       "hint": "Why does a pushed box not move at first, and why does a rolling ball finally stop?",
       "probe": "Explain how friction affects a pushed object and why a moving object comes to rest.",
@@ -485,7 +543,27 @@
               "criterion": "States that the force of friction arising between the box and the floor acts opposite to the applied force.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why might a heavy box on the floor not budge when you push it?"
+              "followUp": "Why might a heavy box on the floor not budge when you push it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "arisin*"
+                    ],
+                    [
+                      "floor"
+                    ],
+                    [
+                      "fricti*"
+                    ],
+                    [
+                      "applie*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -563,7 +641,28 @@
               "criterion": "States that to keep an object moving we must continuously apply a force to counter friction, otherwise friction acting against the motion brings it to rest.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a rolling ball eventually stop, and what would you have to do to keep a moving object going?"
+              "followUp": "Why does a rolling ball eventually stop, and what would you have to do to keep a moving object going?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "otherw*"
+                    ],
+                    [
+                      "acting*"
+                    ],
+                    [
+                      "fricti*"
+                    ],
+                    [
+                      "bring"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -659,7 +758,7 @@
         99,
         100
       ],
-      "conceptHash": "439705af3b11f03693d5628d9364822389cc2b611d33efa28266806fa43384dc",
+      "conceptHash": "5de94c682079e17e4f5e071d754ac4c90540e433e9e4c94cc62f09797e69e3b2",
       "cardText": "In Activity 6.1 a stack of coins is released by a stretched rubber band on surfaces of different materials, and its velocity decreases gradually until it comes to rest. Before release it is stationary, so the forces on it are balanced. On release the force from the stretched rubber band is larger than the force of friction, so a net force acts forward and gives an acceleration in the forward direction. When the coins lose contact with the rubber band, only the force of friction continues to act in the direction opposite to their motion, gradually decreasing the velocity and bringing them to rest. Even though the rubber band is stretched by the same amount each time, the distance travelled on different surfaces changes, which indicates that the force of friction on these surfaces is different. In Activity 6.2 the reading of a spring balance gives an approximate measure of the force of friction: a smaller reading means a smaller force of friction. When the force of friction is smaller, the velocity of the stack decreases more slowly and it travels a larger distance before coming to rest.",
       "hint": "Why does the stack of coins travel farther on a smoother surface?",
       "probe": "What do the coin and spring balance activities show about friction on different surfaces?",
@@ -689,7 +788,27 @@
               "criterion": "States that the stack starts moving because the rubber band's force exceeds friction, so a net force gives it an acceleration in the forward direction.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When the stretched rubber band is let go, why does the stack of coins start to move?"
+              "followUp": "When the stretched rubber band is let go, why does the stack of coins start to move?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "band"
+                    ],
+                    [
+                      "stack"
+                    ],
+                    [
+                      "forwar*"
+                    ],
+                    [
+                      "rubber*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -715,7 +834,27 @@
               "criterion": "States that after losing contact with the rubber band only friction acts, opposite to the motion, gradually decreasing the velocity and bringing the coins to rest.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "After the coins leave the band, which force acts on them and what does it do?"
+              "followUp": "After the coins leave the band, which force acts on them and what does it do?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fricti*"
+                    ],
+                    [
+                      "coin"
+                    ],
+                    [
+                      "opposi*"
+                    ],
+                    [
+                      "motion*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -741,7 +880,28 @@
               "criterion": "States that with the same stretch of the rubber band the distance travelled differs on different surfaces, indicating that the force of friction on these surfaces is different.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "The band was stretched equally every time, yet the coins stopped at different places. What does that tell you?"
+              "followUp": "The band was stretched equally every time, yet the coins stopped at different places. What does that tell you?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "band"
+                    ],
+                    [
+                      "stretc*"
+                    ],
+                    [
+                      "rubber*"
+                    ],
+                    [
+                      "travel*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -769,7 +929,27 @@
               "criterion": "Concludes that when the force of friction is smaller (a smaller spring balance reading), the velocity decreases more slowly and the stack travels a larger distance before stopping.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do the spring balance readings tell you about how far the coins travel on a surface?"
+              "followUp": "What do the spring balance readings tell you about how far the coins travel on a surface?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "conclu*"
+                    ],
+                    [
+                      "stack"
+                    ],
+                    [
+                      "slowly*"
+                    ],
+                    [
+                      "fricti*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -835,7 +1015,7 @@
       "sourcePages": [
         100
       ],
-      "conceptHash": "c9ed776eac01bca2eaf10fc59313a320c294a52545d7ae7f525e123172e6c2a2",
+      "conceptHash": "be924e252419246ef7374a3308e9ab927ee2308fe08d432fb26a2be74f98f44c",
       "cardText": "In ancient times it was well recognised that a force was required to move a stationary object or to stop a moving object. But for ages it was mistakenly thought that a force was also required to keep an object moving with a constant velocity. Only in the 17th century did Galileo Galilei argue, through a series of thought experiments, that if a body moves along a horizontal plane and all impediments to its motion are removed, it will continue to move indefinitely. A thought experiment is done when the conditions required for the experiment are difficult to recreate in the real world, for example imagining an object and a floor so smooth that the force of friction between them is zero. Isaac Newton used the word inertia to describe the tendency of objects to resist change in their state of rest or uniform motion, and used this idea to frame his first law of motion; along with it he presented two more laws of motion in 1687.",
       "hint": "What did Galileo argue about a body moving with all impediments removed?",
       "probe": "What mistaken idea did Galileo overturn, and what did Newton name the tendency to resist a change of motion?",
@@ -894,7 +1074,27 @@
               "criterion": "States that Galileo argued through thought experiments that if all impediments to its motion are removed, a body moving along a horizontal plane will continue to move indefinitely.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did Galileo reason would happen to a body sliding on a smooth level surface?"
+              "followUp": "What did Galileo reason would happen to a body sliding on a smooth level surface?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "galile*"
+                    ],
+                    [
+                      "impedi*"
+                    ],
+                    [
+                      "indefi*"
+                    ],
+                    [
+                      "argued*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -918,7 +1118,27 @@
               "criterion": "States that a thought experiment is done when the conditions required are difficult to recreate in the real world.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did Galileo argue about a body moving with all impediments removed?"
+              "followUp": "What did Galileo argue about a body moving with all impediments removed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "recrea*"
+                    ],
+                    [
+                      "real"
+                    ],
+                    [
+                      "diffic*"
+                    ],
+                    [
+                      "experi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1014,7 +1234,7 @@
         100,
         101
       ],
-      "conceptHash": "e8fff7d0c51a7aa0d88b441cafc3574ecd1a5844c7b0e1f6b71f53c739cb9e59",
+      "conceptHash": "4e396d3e81428a9f28f2fe7d1ceb306b6486bfd819c6a92250d6c33716d16c14",
       "cardText": "Newton's first law of motion states that an object at rest remains at rest, and an object in motion continues to move with a constant velocity, unless a net force acts upon the object. In other words, if the net force acting on an object is zero, the body cannot begin to move or change its velocity, and its acceleration is zero. An object at rest has zero velocity, and constant velocity means no change in the magnitude or the direction of velocity. If a person pushes a moving box with a force equal to the force of friction, the two forces balance, the net force is zero, and the box continues moving with constant velocity. When no net force is acting, either the object is at rest or it moves with a constant velocity. If the force of friction were zero, a net force would be needed to set an object at rest moving, but once moving no further force would be required to keep it moving with a constant velocity; to change the velocity or stop a moving object, a force must be applied.",
       "hint": "What does the first law say happens when the net force is zero?",
       "probe": "State Newton's first law and apply it to a box pushed with a force equal to friction.",
@@ -1043,7 +1263,28 @@
               "criterion": "States Newton's first law: an object at rest remains at rest and an object in motion continues with a constant velocity unless a net force acts on it.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does the first law say an object behaves when nothing pushes or pulls it overall?"
+              "followUp": "How does the first law say an object behaves when nothing pushes or pulls it overall?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "rest"
+                    ],
+                    [
+                      "unless*"
+                    ],
+                    [
+                      "veloci*"
+                    ],
+                    [
+                      "motion*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1095,7 +1336,24 @@
               "criterion": "States that an object at rest has zero velocity and constant velocity means no change in the magnitude or the direction of velocity.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does the first law say happens when the net force is zero?"
+              "followUp": "What does the first law say happens when the net force is zero?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "zero"
+                    ],
+                    [
+                      "veloci*"
+                    ],
+                    [
+                      "rest"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1122,7 +1380,27 @@
               "criterion": "Applies the law: a push equal to the force of friction gives zero net force, so the box continues moving with constant velocity.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A box is pushed with exactly as much force as rubs against it. What happens to the box and why?"
+              "followUp": "A box is pushed with exactly as much force as rubs against it. What happens to the box and why?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "zero"
+                    ],
+                    [
+                      "moving*"
+                    ],
+                    [
+                      "veloci*"
+                    ],
+                    [
+                      "consta*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1218,7 +1496,7 @@
         103,
         104
       ],
-      "conceptHash": "8dd0ea09f7a1a14703bd7664dd302c1a2410efce1b861f633ddafd6e2d260d15",
+      "conceptHash": "bf335c9731067748c2555768c3ed5068109dc83a20973bcf1aa8210bfa258918",
       "cardText": "A force can set an object in motion, bring it to rest, or change its velocity; a change in velocity means the object is accelerating, so a force produces acceleration. In Activity 6.3 a cart is pulled by a cup of weights through a thread over a pulley; doubling the force on the same mass of the cart increases the acceleration, so the acceleration of an object of fixed mass increases as the net force applied on it increases. In Activity 6.4 the mass of the cart is doubled with the same force and the acceleration decreases, so for a given magnitude of force the acceleration produced is inversely related to the mass of the object. Newton's second law of motion states that when a net force acts on an object, the object accelerates in the direction of the net force; the magnitude of the acceleration is proportional to the magnitude of the net force and inversely proportional to the mass of the object, written F = ma, and the direction of acceleration is the same as the direction of the net force. One newton is defined as the force that produces an acceleration of 1 m per second squared on an object of mass 1 kg. In practice, the measured change may be a little less than expected because of friction between the cart's wheels and the surface and measurement errors.",
       "hint": "How does acceleration depend on the net force and on the mass?",
       "probe": "State Newton's second law and explain how force and mass affect acceleration.",
@@ -1273,7 +1551,28 @@
               "criterion": "States that for an object of fixed mass the acceleration increases as the net force applied on it increases.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "If you push the same trolley harder, what happens to its acceleration?"
+              "followUp": "If you push the same trolley harder, what happens to its acceleration?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "applie*"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "fixed"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1297,7 +1596,28 @@
               "criterion": "States that for a given force the acceleration produced is inversely related to the mass of the object.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "If you push a heavier trolley with the same force, what happens to its acceleration?"
+              "followUp": "If you push a heavier trolley with the same force, what happens to its acceleration?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "invers*"
+                    ],
+                    [
+                      "relate*"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "given"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1325,7 +1645,28 @@
               "criterion": "States Newton's second law: a net force makes an object accelerate in the direction of the net force, with acceleration proportional to the net force and inversely proportional to the mass.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "State in words how acceleration depends on the overall push or pull and on the mass of the object."
+              "followUp": "State in words how acceleration depends on the overall push or pull and on the mass of the object.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "invers*"
+                    ],
+                    [
+                      "propor*"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1350,7 +1691,28 @@
               "criterion": "Defines one newton as the force that produces an acceleration of 1 m per second squared on an object of mass 1 kg.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is the unit of force defined using mass and acceleration?"
+              "followUp": "How is the unit of force defined using mass and acceleration?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "newton*"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "1"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1446,7 +1808,7 @@
         104,
         105
       ],
-      "conceptHash": "74cc79117140cea4575cef8885a2335fa3925eacf98c658cfcb2c6178063e95e",
+      "conceptHash": "f7c4481819e54d2ad7683fbf39adbe9003c246350b259aad318b22d4369155d7",
       "cardText": "Under the influence of the gravitational force an object falls towards the Earth, and the acceleration involved is called the acceleration due to the gravitational force by the Earth, denoted by g, with the same unit as acceleration. Using the second law, the gravitational force on an object of mass m is mg. The value of g is 9.8 m per second squared and can be taken to be nearly constant near the surface of the Earth; for quick estimations 10 m per second squared can be used. The acceleration due to gravity does not depend on the mass of the object. A force of 1 N is around the upward force your palm applies on a 100 g mass held in it. In Example 6.4 a barbell of total mass 30 kg has a downward gravitational force of 294 N, so to keep it steady the weightlifter applies an equal force of 294 N in the opposite, upward, direction.",
       "hint": "How is the gravitational force on an object related to its mass?",
       "probe": "What is g, and how do you find the gravitational force on an object?",
@@ -1476,7 +1838,27 @@
               "criterion": "States that under gravitational force an object falls towards the Earth with an acceleration called the acceleration due to gravity, denoted by g.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is the acceleration of a freely falling object called, and what do we call the symbol used for it?"
+              "followUp": "What is the acceleration of a freely falling object called, and what do we call the symbol used for it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "gravit*"
+                    ],
+                    [
+                      "fall"
+                    ],
+                    [
+                      "toward*"
+                    ],
+                    [
+                      "earth"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1501,7 +1883,25 @@
               "criterion": "States that the gravitational force acting on an object of mass m is mg.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do you work out the pull of the Earth on an object from its mass?"
+              "followUp": "How do you work out the pull of the Earth on an object from its mass?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "acting*"
+                    ],
+                    [
+                      "gravit*"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1554,7 +1954,28 @@
               "criterion": "Explains that to keep the barbell steady the weightlifter applies a force equal to its weight, 294 N upward, in the direction opposite to the gravitational force.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why must a weightlifter push against a barbell's weight, and how hard?"
+              "followUp": "Why must a weightlifter push against a barbell's weight, and how hard?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "barbel*"
+                    ],
+                    [
+                      "steady*"
+                    ],
+                    [
+                      "apply",
+                      "applie"
+                    ],
+                    [
+                      "weight*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1622,7 +2043,7 @@
         104,
         105
       ],
-      "conceptHash": "a780754103fa5a621687d6ba1273051d2a905bce5b20d085c059c6c92859ebdb",
+      "conceptHash": "1166b30c4607796f1918ea42a33dd7ba2d97a25574019fa701d4f3a0946fbb88",
       "cardText": "A cricket fielder catching a fast ball gradually pulls their hands backwards with the ball after catching it. This increases the time during which the high velocity of the ball reduces to zero, which reduces the magnitude of the acceleration of the ball, so a smaller force is needed to stop it, which also minimises injury to the fielder. Airbags in vehicles work for a similar reason: in a collision the airbag inflates quickly into a soft compressible cushion, and the passenger's head and chest push into the bag instead of hitting the hard steering wheel or dashboard, so the time over which the hitting occurs increases. Smaller acceleration means a reduced force on the person, lowering the risk of serious injuries, particularly with seat belt use. In cracking a coconut, the coconut hits a hard surface and stops in a very short time; to change its velocity so quickly the ground must exert a very large force, which breaks the shell.",
       "hint": "Why does pulling the hands back while catching a fast ball reduce the force?",
       "probe": "Use Newton's second law to explain catching a ball by pulling back the hands, and airbags.",
@@ -1651,7 +2072,28 @@
               "criterion": "States that the fielder pulls the hands backwards with the ball, increasing the time during which the ball's high velocity reduces to zero.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a cricketer draw back the hands while catching a fast ball?"
+              "followUp": "Why does a cricketer draw back the hands while catching a fast ball?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fielde*"
+                    ],
+                    [
+                      "ball"
+                    ],
+                    [
+                      "pull"
+                    ],
+                    [
+                      "backwa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_sci9c6_tim_force",
@@ -1687,7 +2129,27 @@
               "criterion": "Explains that an airbag inflates into a soft cushion so the time of the hit increases, giving a smaller acceleration and a reduced force on the person.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does a car's inflating bag protect a person in a crash?"
+              "followUp": "How does a car's inflating bag protect a person in a crash?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "smalle*"
+                    ],
+                    [
+                      "person*"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "reduce*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1712,7 +2174,27 @@
               "criterion": "Explains that a coconut stops in a very short time, so the ground exerts a very large force that breaks the shell.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does pulling the hands back while catching a fast ball reduce the force?"
+              "followUp": "Why does pulling the hands back while catching a fast ball reduce the force?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "coconu*"
+                    ],
+                    [
+                      "stop"
+                    ],
+                    [
+                      "short"
+                    ],
+                    [
+                      "ground*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1780,7 +2262,7 @@
         107,
         108
       ],
-      "conceptHash": "7b2672479877ceff2b8069581cd2e9dc5868a91e505523095b62535a569d2b67",
+      "conceptHash": "1a1e8604df6ce76ece3ad239ad74abc036d34d323f99369bc7bdb037aa42b16f",
       "cardText": "At least two objects must interact for a force to come into play: when you push a ball with your foot you feel a force applied by the ball on your foot. In Activity 6.5, pushing a heavy table while sitting on a wheeled chair makes you move in the opposite direction, and pulling the table moves you the other way; each time you apply a force on the table, the table applies a force on you in the opposite direction. In Activity 6.6 two spring balances connected hook to hook and pulled in opposite directions show the same readings every time, indicating that the forces they apply on each other are equal in magnitude. Newton's third law of motion states that whenever one object is exerting a force on a second object, the second object is simultaneously exerting an equal and opposite force on the first object. The forces always occur in pairs but these two forces act on two different objects. A pair of equal and opposite forces acts on two different objects, so they do not balance each other; if two equal and opposite forces act on the same object, they balance each other.",
       "hint": "Why do the two forces of a pair not cancel each other?",
       "probe": "State Newton's third law and explain why the two forces of an action-reaction pair do not cancel.",
@@ -1809,7 +2291,28 @@
               "criterion": "States that at least two objects must interact for a force to come into play, as when a ball pushed by the foot pushes back on the foot.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why do the two forces of a pair not cancel each other?"
+              "followUp": "Why do the two forces of a pair not cancel each other?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "intera*"
+                    ],
+                    [
+                      "least"
+                    ],
+                    [
+                      "play",
+                      "plaie"
+                    ],
+                    [
+                      "must"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1834,7 +2337,24 @@
               "criterion": "Describes Activity 6.5: each time you applied a force on the table, the table applied a force on you in the opposite direction.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "You push a heavy table while sitting on a wheeled chair. What happens to you, and what does it show?"
+              "followUp": "You push a heavy table while sitting on a wheeled chair. What happens to you, and what does it show?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "table"
+                    ],
+                    [
+                      "applie*"
+                    ],
+                    [
+                      "opposi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1886,7 +2406,27 @@
               "criterion": "States Newton's third law: whenever one object exerts a force on a second object, the second simultaneously exerts an equal and opposite force on the first.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "State the third law in your own words."
+              "followUp": "State the third law in your own words.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "simult*"
+                    ],
+                    [
+                      "opposi*"
+                    ],
+                    [
+                      "whenev*"
+                    ],
+                    [
+                      "second*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1910,7 +2450,26 @@
               "criterion": "States that the forces always occur in pairs and the two forces act on two different objects.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why do the forces of such a pair not cancel each other?"
+              "followUp": "Why do the forces of such a pair not cancel each other?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "pair"
+                    ],
+                    [
+                      "alway",
+                      "alwaie"
+                    ],
+                    [
+                      "occur"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2007,7 +2566,7 @@
       "sourcePages": [
         107
       ],
-      "conceptHash": "8706349d5886737907749c1ebe5f0fb7a450dd85c21f99cdb50864135a04549f",
+      "conceptHash": "61ad9a8a5a76b18d8421e7016bb9befb46c105191f3aa128b0b04a63b3eca2ba",
       "cardText": "To move forward on a bicycle without pedalling you push the ground backwards with your feet, and the ground pushes your feet in the opposite direction, so both you and the bicycle move forward. This is how we walk or run: we push the ground backwards with our feet and the ground applies an opposite force, in the form of friction, to make us move forward. In this case friction helps us move rather than oppose us. When the foot tries to slide backwards the force of friction acts in the forward direction; without friction the foot would slip backwards and we would fall down. Grooves on the soles of footwear and treads on tyres increase the force of friction with the floor and road. That is why it is difficult to walk on wet polished floors or ice, and risky to drive on roads covered with water or snow.",
       "hint": "In which direction does friction act on your foot while you walk?",
       "probe": "How does friction help you walk, and why is it hard to walk on ice?",
@@ -2037,7 +2596,29 @@
               "criterion": "Explains that when we push the ground backwards with our feet, the ground applies an opposite, forward force in the form of friction, so friction helps us move.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do you move forward when you walk, and which force really pushes you ahead?"
+              "followUp": "How do you move forward when you walk, and which force really pushes you ahead?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "feet"
+                    ],
+                    [
+                      "forwar*"
+                    ],
+                    [
+                      "apply",
+                      "applie"
+                    ],
+                    [
+                      "ground*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2064,7 +2645,27 @@
               "criterion": "States that without friction the foot would slip backwards while pushing the ground and we would fall down.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What would happen to your foot on a perfectly slippery floor?"
+              "followUp": "What would happen to your foot on a perfectly slippery floor?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "foot"
+                    ],
+                    [
+                      "ground*"
+                    ],
+                    [
+                      "would"
+                    ],
+                    [
+                      "backwa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2090,7 +2691,27 @@
               "criterion": "States that grooves on footwear soles and treads on tyres increase the force of friction with the floor or road.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In which direction does friction act on your foot while you walk?"
+              "followUp": "In which direction does friction act on your foot while you walk?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "groove*"
+                    ],
+                    [
+                      "floor"
+                    ],
+                    [
+                      "footwe*"
+                    ],
+                    [
+                      "sole"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2114,7 +2735,28 @@
               "criterion": "States that it is difficult to walk on wet polished floors or ice and risky to drive on roads covered with water or snow because of low friction.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In which direction does friction act on your foot while you walk?"
+              "followUp": "In which direction does friction act on your foot while you walk?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "walk"
+                    ],
+                    [
+                      "risky",
+                      "riskie"
+                    ],
+                    [
+                      "polish*"
+                    ],
+                    [
+                      "snow"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2182,7 +2824,7 @@
         108,
         109
       ],
-      "conceptHash": "cf3b7d7b1bdfc6a4476333be661d05b5f58a43c86aba5eafc0919f8ea0cca4af",
+      "conceptHash": "3717378a34970b28c09c8edc07a27bdb79f7c0a317ae84cc54fdf57d56f0b340",
       "cardText": "A person climbing a coconut tree pushes down against the trunk and the friction between the trunk and the legs pushes the person upwards by an equal force, so it is harder to climb smooth trunks that have less friction. When a canoeist pushes the water backwards with the paddle, the water pushes the paddle forward with an equal force; the two forces are equal but act on different objects, the paddle and the water, so they do not cancel, and the force on the paddle moves the paddle and canoe forward. When the canoeist pushes harder the forward force is larger and the canoe's velocity increases. In the balloon activity the stretched balloon pushes the air out and the air rushing out exerts an equal force on the balloon in the opposite direction, so the balloon moves opposite to the air. A rocket engine produces gas and expels it downward, which exerts an equal and opposite upward force on the rocket; when this is larger than the weight of the rocket the net force is upward and the rocket lifts off. Firing the engine in the direction of motion slows the rocket, as the Vikram lander of Chandrayaan-3 did.",
       "hint": "What pushes a canoe or a rocket forward?",
       "probe": "Use Newton's third law to explain how a canoe, a balloon and a rocket move.",
@@ -2212,7 +2854,27 @@
               "criterion": "Explains that a person climbing a tree pushes down on the trunk and the friction pushes them up by an equal force, so smooth trunks with less friction are harder to climb.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What pushes a canoe or a rocket forward?"
+              "followUp": "What pushes a canoe or a rocket forward?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "trunk"
+                    ],
+                    [
+                      "climb"
+                    ],
+                    [
+                      "harder*"
+                    ],
+                    [
+                      "smooth*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2266,7 +2928,27 @@
               "criterion": "States that when the canoeist pushes harder on the water the forward force on the paddle is larger and the canoe's velocity increases.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What pushes a canoe or a rocket forward?"
+              "followUp": "What pushes a canoe or a rocket forward?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "canoei*"
+                    ],
+                    [
+                      "canoe"
+                    ],
+                    [
+                      "harder*"
+                    ],
+                    [
+                      "paddle*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2415,7 +3097,7 @@
       "sourcePages": [
         110
       ],
-      "conceptHash": "65ff9d87d4ba9dec61274cbf8094e344487a5d0e323b7be9eda98b7934e6c891",
+      "conceptHash": "04d94ae4b554ac51ff0877eae02537ca5e362e5cd7c0555092633ed8edf81b95",
       "cardText": "Newton's third law applies to all types of forces, contact or non-contact, that we come across in everyday mechanical situations: two bar magnets apply equal and opposite magnetic forces on each other, two similarly charged balloons apply equal and opposite electrostatic forces, and the Earth and a fruit apply equal and opposite gravitational forces on each other. Though the forces on the Earth and the fruit are equal in magnitude, the mass of the Earth is so large that the acceleration of the Earth caused by the force is extremely small and its effect is too small to be noticed. In Example 6.8, when a 0.1 kg bullet is fired from a 5 kg gun the recoil force on the gun is equal to the force on the bullet, but the accelerations are not equal because their masses are different. Even though the forces on two interacting objects are always equal in magnitude they do not, in general, produce equal accelerations, because the masses of the objects may be different.",
       "hint": "Why does a fruit fall towards the Earth, though the Earth is pulled by an equal force?",
       "probe": "Why do equal and opposite forces on two objects not produce equal accelerations?",
@@ -2444,7 +3126,29 @@
               "criterion": "States that Newton's third law applies to all types of forces, contact or non-contact, in everyday mechanical situations, such as magnetic, electrostatic and gravitational forces.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Does the third law work only for pushes you can touch? Give reasons."
+              "followUp": "Does the third law work only for pushes you can touch? Give reasons.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "newton*"
+                    ],
+                    [
+                      "everyd*"
+                    ],
+                    [
+                      "contac*"
+                    ],
+                    [
+                      "apply",
+                      "applie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2472,7 +3176,27 @@
               "criterion": "Explains that the forces on the Earth and the fruit are equal but the Earth's mass is so large that its acceleration is extremely small and unnoticed.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A fruit and the Earth pull on each other equally. Why do we see only the fruit fall?"
+              "followUp": "A fruit and the Earth pull on each other equally. Why do we see only the fruit fall?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "earth"
+                    ],
+                    [
+                      "fruit"
+                    ],
+                    [
+                      "extrem*"
+                    ],
+                    [
+                      "accele*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2498,7 +3222,28 @@
               "criterion": "States that although the forces on two interacting objects are always equal in magnitude, they do not in general produce equal accelerations because the masses may be different.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why do two objects that push on each other with equal strength not speed up equally?"
+              "followUp": "Why do two objects that push on each other with equal strength not speed up equally?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "intera*"
+                    ],
+                    [
+                      "magnit*"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "alway",
+                      "alwaie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2524,7 +3269,28 @@
               "criterion": "Applies it to a bullet and a gun: the pair of forces is equal but the accelerations are not equal because their masses are different.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a fruit fall towards the Earth, though the Earth is pulled by an equal force?"
+              "followUp": "Why does a fruit fall towards the Earth, though the Earth is pulled by an equal force?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "pair"
+                    ],
+                    [
+                      "accele*"
+                    ],
+                    [
+                      "equal"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2591,7 +3357,7 @@
       "sourcePages": [
         111
       ],
-      "conceptHash": "87ca515f055213aa34da9b9cd0527084ce13ee648b5c309285cf695c70a972ae",
+      "conceptHash": "47ce88b9464e5b586532d30bc40e17c4d2b22807621b75413af7929fd2d6ff4d",
       "cardText": "Newton's laws can be applied to two or more objects connected together. For two boxes connected by a string on a frictionless horizontal surface, with a force F pulling Box 1, Box 1 applies a force on Box 2 via the string, and by the third law Box 2 applies an equal and opposite force on Box 1; this force is called tension T. One approach is to calculate the net force on each box separately and then use the second law; a simpler way is to consider the two boxes and the string as a single system. In that approach the forces within the system (internal forces) need not be considered and only forces that act from the outside (external forces) matter: the tension T is the internal force and F is the external force. The system of two boxes accelerates just like a single object of mass m1 + m2. Treating connected objects as a system often simplifies the analysis, and gravitational force on the system is balanced by the normal force from the ground.",
       "hint": "Which forces matter when two connected boxes are treated as one system?",
       "probe": "How do you find the acceleration of two connected boxes by treating them as a system?",
@@ -2701,7 +3467,27 @@
               "criterion": "States that treating connected objects as a system often simplifies the analysis.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which forces matter when two connected boxes are treated as one system?"
+              "followUp": "Which forces matter when two connected boxes are treated as one system?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "treati*"
+                    ],
+                    [
+                      "simpli*"
+                    ],
+                    [
+                      "analys*"
+                    ],
+                    [
+                      "connec*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

@@ -2,6 +2,49 @@
 
 Everything below comes from the code in this repository and from runs I made. Where something was not measured, it says so.
 
+## 0. Standing benchmark: measure every model change against this first (set 2026-12-11)
+
+**What it is.** `Tools/model_experiments/heldout_set.json`: 185 answers on 44 concepts drawn at random (seeded) from concepts that no earlier set used, across all 62 chapters of Class 9 and Class 10 and every subject (Civics ch.1 and ch.2 excluded, their rules are hand-written). 64 correct answers (44 in a textbook-like own-words style, 20 in a loose, spoken style), 87 answers that leave out one required fact (`unsaid` names the check), 34 answers that state the concept's misconception. Written by the developer from the textbook text and the check list, without looking at any rule. They are not real students' answers; see 8zb for what that does and does not show.
+
+**How to run it** (real on-device model, shipped configuration, about 35 minutes, never together with another model run):
+
+```
+python3 -I Tools/compile_curriculum.py          # when chapter files changed
+Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2026-12-11_current.jsonl
+```
+
+The second argument is optional and lists the answers that were gained or lost against that baseline file. `Tools/benchmark_summary.py` prints the table below from any result file.
+
+**Baseline (2026-12-11).**
+
+| Metric | Previous model (last commit's data) | Current model | Direction |
+| --- | --- | --- | --- |
+| Correct answers that pass | 58 / 64 | **60 / 64** | higher |
+| of these, spoken-style | 17 / 20 | **19 / 20** | higher |
+| Misconception answers that pass | 0 / 34 | **0 / 34** | must stay 0 |
+| Answers missing a core fact that pass | 4 / 72 | **4 / 72** | lower |
+| Answers missing a supporting fact that pass | 13 / 15 | 13 / 15 | information only: the app lets these pass by design |
+| Wrong-topic passes | 0 of 64 answers | **0 of 64** | must stay 0 |
+
+Per-answer results are in `docs/benchmarks/` (`heldout_2026-12-11_current.jsonl`, `heldout_2026-12-11_previous_commit_data.jsonl`).
+
+**Rules for using it.**
+1. A model or rule change is accepted only if correct passes are not lower than the baseline, misconception passes and wrong-topic passes are 0, and core-omission passes are not higher.
+2. Do not write rules from these answers or from their concepts, and do not tune against them. If a failing answer is looked at to find the cause, say so here: from then on that answer is "seen" and is a regression case, not a fresh test.
+3. After any round of changes that was guided by looking at failures, write a new fresh set (`heldout_set_2.json`, other concepts), run old and new model on it, and record it as the next baseline. The 185 answers stay as a regression set.
+4. Answers that leave out a fact of a supporting (non-core) key point may pass; label them as such (`benchmark_summary.py` already does).
+5. The sets used while building (`generated6_affected_set.json`, `all_labelled_set.json`, `all_unsaid_set.json`) are regression sets, not benchmarks: rules were tuned with them in view. The no-model checks (`phrasecheck`, the 104 "unsaid" answers) are run after every rule change.
+
+**What we work on next (roadmap from the 2026-12-11 baseline).** Ordered by expected gain for a student, each item data-only unless it says otherwise, and each accepted only by the rules above.
+
+1. **Cover more of the 1,069 required checks that have no rule** (3,073 required, 2,004 covered). Reasons recorded by the derivation (`SKIP_LOG`): about 608 have too few distinctive words, 135 have more than 4 parts, 55 name an example before the claim, and about 279 candidates failed the gate. Work through them chapter by chapter, class 9 and 10, subject by subject; a candidate is accepted only if `phrasecheck` shows 0 problems and the 104 "unsaid" answers still show 0 rules firing. **Tried and not applied (2026-12-11):** allowing 2 anchors instead of 3 gave 350 candidates (the 279 earlier gate failures again, plus 71 new two-anchor ones); 45 two-anchor rules passed the gate, but their anchors are generic pairs such as (`rate`, `done`), (`flora`, `fauna`), (`condit*`, `reacti*`), (`light`, `materi*`), so any sentence holding both words would lift the check. The gate only samples 60 other sentences and cannot show that, so the rules were not written to the sources.
+2. **Criteria whose examples are the content** ("Names ... such as ..."): the derivation drops the example and so makes no rule. A reviewed OR-style hand rule (any one of the listed examples plus the claim words) is the next step; this is what blocks `n04_S0`.
+3. **Hand-written, reviewed rules for the checks that most often block correct answers** (recorded runs: 81 checks missed at least twice, led by `chk_ch2_art_chapter_terms`, `chk_geo1_alluvial_deltas`, `chk_be_tension_1950s`, `chk_dutch_resentment`). Hand rules for Civics ch.1 and ch.2 gave the largest gains so far; repeat for the next chapters with the same method (sayings, negatives, misconception sentences, `validate_chapter_v3.py`).
+4. **A fresh held-out set** (`heldout_set_2.json`, other concepts, more spoken-style answers) after the next round that looked at failures, then record its baseline here.
+5. **Needs a decision before it can be done (changes grading code, not data):** (a) the model-only misconception checks have no negation guard, so a correct negated sentence ("a machine cannot reduce the total work") can be flagged as the misconception (`n02_S0`); (b) core-omission passes (4 of 72) come from the model crediting a neighbouring sentence for a missing check; a quote-reuse guard was tried (8x) and not adopted. Neither is changed without an explicit decision, because the grading architecture stays as it is.
+6. **Card-text test and the per-topic report (2026-12-11, section 8zc).** Every topic's own card, run through the model, passes 905 of 961 after the fix. Next data-only work: cards that do not state a key point (208 topics), the failing topics listed in the report, hand-written rules for single-idea checks without a rule. Details and the ordered list are in `docs/JSON_IMPROVEMENT_REPORT.md`.
+7. **Not measurable here:** real students, the iOS 26 model and iPad hardware. The first thing to do with any real answers is to add them as a new held-out set, labelled by a teacher, and re-run this baseline.
+
 ## 1. What the app is
 Offline iPadOS app for NCERT Class 9 and 10 students. The student explains a topic (spoken or typed). The app
 grades the explanation on the device. Nothing leaves the iPad.
@@ -1016,3 +1059,129 @@ The set §8u asked for: `Tools/model_experiments/unsaid_reqcore_set.json` (30 an
   - **U27 `chk_sci10c1_cr_def`:** magnesium forming magnesium oxide shows a substance changing into a different one, but the answer never says so as a definition. Arguable.
   - Together with U21 and U29 from §8v, 5 of the 6 are arguable label artifacts (§8t); one is a genuine over-tick.
 - **Decision: grader unchanged.** The one genuine case is a quote reused from other checks. A guard against that (for example, refuse a required tick whose quote equals or contains the quote of a different check that was satisfied) was not built: the same sentence legitimately supports several checks in everyday answers, so it could fail correct passes, and the bar (fewer wrong ticks, wrong passes still 0, no correct answer lost) needs the 176-correct-yes tuning sets run with it, which one overnight session without a second model run cannot do safely. Recorded as the lead for the next trial; wrong passes stay a count to drive to 0, not to hide by loosening labels.
+
+## 8x. Quote-reuse guard for required ticks: replayed, not adopted (2026-12-07)
+
+The lead left open in §8w. One fresh baseline run of six sets (shipped configuration, `PHRASING=1`, Mac model, run one after another) reproduced the recorded results exactly: reqcore 28/30 and 26/30, unsaid dev 17/24 (7 wrong passes), unsaid test 18/24 (6), stress 75/80 and dev 85/100 with 0 wrong passes. Every check's state and quote was saved, so the guard was tried on those results without another model run.
+
+Guard tried: a required check the model ticked yes is set to "uncertain" when (a) its quote contains the quote of another check that was ticked yes, and (b) at least two of the words that are this check's alone (not in any other check of the concept) appear nowhere in the answer.
+
+- **Quote containment alone:** flagged 23 ticks on the stress set and 48 on the dev set, nearly all on correct answers (a sentence legitimately supports several checks). Rejected.
+- **With the distinct-words test (a and b):** flagged the two wrong ticks `chk_sci10c8_mn_f2` (U00) and `chk_sci9c9_mb_ways` (U16) on the reqcore2 set, and three ticks on correct-answer sets: `chk_hist2_gudem_cause` on `gud_P` (the answer states the closed forests and forced begar in its own words, so this is a correct tick), `chk_eco1_income_attribute` on `pci_S` and `chk_ch5_dilemma` on `asd_K` (both arguable).
+- **Decision: not adopted.** It would turn a correct, stated tick into "uncertain" on `gud_P`, which can cost a correct answer its pass, against the rule that no correct answer is lost. It fixes 2 of the 6 wrong passes of §8v and §8w, and one of those (U16) is itself arguable. It is the same everyday-wording failure that stopped the words test on required checks in §8o. The grader is unchanged.
+- **Where this leaves the grader:** wrong passes remain 0 on the correct-answer sets and 0 on the wrong-topic sets; the 6 left-out required-fact passes on the two reqcore sets and the 13 on the unsaid sets are mostly label artifacts (§8t, §8w). One real over-tick (U00, a quote assembled from two other checks' quotes) has no safe code fix yet; a fix would need a model-side change (asking the model to quote only text that states this fact), which needs its own paired trial.
+
+## 8y. Civics ch.1: base/additional file (v3) compiled into lemma-aware phrasing rules (2026-12-10)
+
+**What changed.** The trial file `docs/civ10_ch1_base_additional_v3.json` states each base check as anchors (`rule`), student wordings that must tick it (`sayings`), near-miss sentences that must not (`negatives`), and for each misconception the clause-level words that trigger it (`triggers`, `unless`, `wrongSayings`, `notWrong`). Its `rule` blocks are now the chapter's `acceptedPhrasings` (the existing, reviewed mechanism of §8m: one finite-verb sentence, at least 3 anchor groups of at least 2 phrases, `exclude`, reviewer note, lexical yes capped at Likely mastered). NLEmbedding stays off (§8: right and wrong statements overlap completely).
+
+Code: `PhrasingRule.lemma` (optional, default off) makes the matcher compare base forms from `NLTagger(.lemma)`, so "gave"/"given" match "give"; a phrase ending in `*` matches any word starting with it (works on every rule, existing rules have none). Rules without `lemma` or `*` match exactly as before. `Tools/compile_curriculum.py` allows the `lemma` key. Source: 37 checks of `ncert_Civics_10_ch1.json` have rules (36 new, plus a second rule on `chk_vertical_higher_lower`); `chk_states_not_subordinate` was split into `chk_powers_to_states` and `chk_states_not_subordinate` (one idea each). No other chapter changed.
+
+**Tests without the model** (`Tools/model_experiments/run.sh phrasecheck`, app matcher and NL lemmas; `python3 -I Tools/validate_chapter_v3.py` for the file itself): 38 checks, every saying fires its rule, every near-miss negative stays silent, no misconception wrong sentence lifts a check. It found one bad anchor: `most*` matched "mostly" and lifted `chk_be_dutch_majority` on "french people live mostly" (stu02); short stems are now exact words.
+
+**Model runs** (shipped configuration, `PHRASING=1`, Mac model, one run at a time, same set before and after):
+
+| Set | Before | After | False passes | Wrong-topic passes |
+| --- | --- | --- | --- | --- |
+| 27 Civics ch.1 answers (15 from Teachoo/Vedantu text, 12 developer-written, written before the rules) | 20/27 | 22/27 | 0 | 0 |
+| 16 student-voice answers (spoken run-ons, typos, SMS spelling, partial, mixed-up) | 11/16 | 16/16 | 0 | 0 |
+
+Rescued passes are all Likely mastered, never Mastered (the lexical cap). In the 27 set only the two answers whose missing checks were really stated (`web07` prudential, `web11` horizontal) were rescued; the others still lack an idea the card requires (`web03` civil war, `web05` strife/subordinate, `web14` choosing between parties) and correctly stay unpassed.
+
+**Limits.** The 16 student-voice answers were written after the anchors, by the developer, in a student's voice; they show the mechanism works on spoken and typo-ridden wording, not accuracy on real students (that needs real answers). One chapter only. The rules lift only checks a person wrote anchors for; anchors are reviewed, not learned.
+
+## 8z. Phrasing rules for every chapter, from the chapters' own text (2026-12-10)
+
+**Question.** Does the §8y route (anchors compiled into `acceptedPhrasings`, lemma-aware) also help the other chapters, using only the content already in the chapter files (no new content)?
+
+**What was added.**
+- **Civics ch.2 (hand written, 63 required checks).** Anchors, `sayings`, `negatives` and misconception `wrongSayings` are in `docs/civ10_ch2_phrasing_rules.json` (same format as the ch.1 v3 file, required checks only); the rules are in `ncert_Civics_10_ch2.json`. `phrasecheck`: every saying fires, every negative is silent, no misconception sentence lifts a check, 0 problems.
+- **All other required key-point checks (1,126 rules, 56 chapters, generated).** `Tools/derive_phrasings.py` takes the words of a check's criterion that also occur in its key point's textbook sentence, keeps the 3 or 4 rarest across the whole curriculum, and writes them as one rule (`generated: true`, one single-phrase group per word, lemma matching). A rule is kept only if it passes a gate with the app's own matcher (`run.sh gate`): it fires on the key point's own sentence; it does not fire on the concept's misconception sentences, on the concept's other key points, or on 14 to 18 sampled sentences of other concepts of the chapter and of the whole curriculum. 2,943 candidates, 1,126 passed (1,758 did not fire on their own sentence; 38 fired on a negative). Existing rules were not touched. `GradingSettings.generatedPhrasing` (default on) switches only the generated rules off; the compiler accepts single-phrase groups only for `generated` rules.
+
+**No-model check against labelled "unsaid fact" answers.** 104 answers (all sets) are written to state everything except named checks. After the fixes below, no rule of any chapter fires on a check the answer leaves out (0 of 104).
+
+**Model runs** (shipped configuration, `PHRASING=1`, one run at a time, same answers before and after, own topic plus wrong topic):
+
+| Set | Passed before | Passed after | False passes before / after | Wrong-topic passes |
+| --- | --- | --- | --- | --- |
+| Generated rules: 207 labelled answers on which a generated rule fires (all chapters) | 103 | 106 | 14 / 14 | 0 / 0 (35 rows, 1 green row both) |
+| Civics ch.2 hand-written rules: 43 labelled answers + 24 student-voice answers | 12 of 67 | 22 of 67 | 0 / 1, then fixed (below) | 0 (24 rows, 0 green) |
+
+- **Generated:** 3 correct answers gained (`ker_S`, `ker_T`, `W036_T`, all Likely mastered), 0 lost. The 14 false passes are the same 14 on both sides (the "unsaid" answers of §8t, none lifted by a rule: `phrasingLifted` is empty on all of them). A generated rule lifted a check on 16 rows; 9 of those were on answers that must not pass, and none of the 9 changed to a pass.
+- **Civics ch.2:** 10 answers gained, 0 lost. One of them was a real false pass (`U11`): a ch.2 rule I wrote, `chk_ch2_gram_panchayat`, fired on "panchayat samiti members are elected by all the panchayat members" because it accepted a bare "panchayat", "member" and "elect". It now needs "gram panchayat" or "village council", "panch"/"sarpanch"/"president"/"ward member" and a decision/council verb, and excludes gram sabha, samiti and zilla; re-run on all five answers of the concept: `U11` back to partial, `c2s17` still Likely mastered, the others unchanged. A second tightening (`chk_ch2_route_coming_equal_power` now excludes "India") came from the stress answers "India is a coming together federation ... all the states have equal power".
+- **Not a finding:** a 5-answer re-run showed one "wrong-topic" row as likely mastered; with one concept in the set the wrong topic was the answer's own concept. The full-set wrong-topic rows above are the valid ones.
+
+**Cost seen.** 4 of the 125 keyword-frame answers ("This topic is about X. There is Y. It has Z.") had a generated rule fire and moved up one state (not yet to partial, or to needs clarification). None passed. Keyword-list answers without verbs are still stopped by the stuffing and finite-verb guards.
+
+**Limits.** The student-voice answers (16 for ch.1, 24 for ch.2) were written by the developer after the anchors, so they show the mechanism, not accuracy on real students. Generated rules are derived by a script and gated, not reviewed by a person (they carry `generated: true` and a reviewer note on key points with misconceptions). Only 207 of the 1,177 labelled answers are touched by any generated rule, so the measured gain is small (+3 passes). Real student answers are still the missing test.
+
+## 8za. Derived rules, version 5: claim only, every part of a check, sentence level (2026-12-11)
+
+**Why another derivation.** The first batch (§8z) anchored on words of the whole key point and took the 3 or 4 rarest words of the criterion. A first sentence-level and plural-aware regeneration then lifted 10 more correct answers (106 → 116 passes on 213 answers) but also moved false passes from 11 to 14: `chk_sci10c8_sa_unequal` was anchored only on the "e.g. heat-resistant bacteria" example, and `chk_eco4_sez` only on the first half of a two-part criterion. Both were derivation faults, so the derivation was changed rather than the rules edited one by one. A third round found a second fault of the same kind (below).
+
+**What `Tools/derive_phrasings.py` does now (data and offline tool only; the grading code is unchanged).**
+- Anchors come from the claim of the criterion only. An example inside a bracket ("(constant regardless of output, e.g. rent)") is dropped and the text after the bracket is kept; the other words of a bracket belong to the claim. An example outside a bracket ends the claim; if another part follows it (";", ", and", while, whereas, but, which) no rule is derived (55 checks).
+- A criterion with several parts must have at least one anchor from every part, and all anchors must occur in one textbook sentence. More than 4 parts: no rule (135 checks). The earlier version cut the criterion at the first "(" or "e.g.", which silently dropped every later part: the rule for `chk_ss9b6_fin_money` (finance, fixed/variable costs and accounting) was anchored on "planning, obtaining, funds" only. Found by reading the must-not-pass answers on which a new rule fired (the keyword-frame answer `W105_F`), then fixed at the source.
+- Words are matched sentence by sentence, with both plural spellings the app's tokenizer produces ("parties" → "partie", "wishes" → "wishe"); anchors must be rare in the curriculum (document frequency ≤ 3.5 %); at least 3 anchors.
+- A check that describes an "older/earlier/traditional belief" on a key point with a misconception gets no rule: it is the misconception's own claim. The no-model check against the ch.1 trial file had flagged `chk_undivided_power_notion`, whose wrong sentence ("Power must reside in one person or group at one place ...") would have been lifted. In the app the lift is already skipped when the model marked that misconception as stated, so no wrong pass was seen, but the safest answer is no rule (it was the only such check).
+- Same gate as before (fires on the key point's own sentence; silent on misconception sentences, sibling key points, 30 same-chapter and 30 cross-chapter key points).
+
+**Result.** 2,172 candidates, 1,902 passed the gate (213 did not fire on their own sentence, 66 fired on a negative); 608 checks have too few usable anchors. With the 102 hand-written rules, 2,004 required checks carry rules in 61 chapters; Class 9 chapters whose key points are long paragraphs now have rules too. `chk_eco4_sez` and `chk_sci10c8_sa_unequal` are no longer produced.
+
+**Model run** (shipped configuration, `PHRASING=1`, one run at a time, derived rules off then on, same answers, own topic plus wrong topic). The set is every labelled answer on which a derived rule fires: 291 answers, 149 that must pass and 142 that must not.
+
+| | Derived rules off | Derived rules on |
+| --- | --- | --- |
+| Passes | 142 | 151 |
+| As labelled | 246 / 291 | 253 / 291 |
+| Missed passes (should pass, did not) | 26 | 18 |
+| False passes (must not pass, passed) | 19 | 20 |
+| Wrong-topic passes | 0 (54 answers, 1 of 270 rows green) | 0 (1 of 270 rows green, the same row) |
+
+- **Gained 9, lost 0:** `ker_S`, `ker_T`, `H12_S`, `W015_T`, `W036_T`, `W091_T`, `W094_T`, `ero_P` (all labelled must-pass, all Likely mastered) and `H_unsaid` (below). A derived rule lifted a check on 29 rows (15 must-pass, 14 must-not-pass); 11 of those rows pass now, 2 passed before.
+- **The one extra "false pass" is a label artifact.** `unsaid_typed3:H_unsaid` (History ch.3, `chk_hist3_bw_wb`) says "the World Bank finances post-war reconstruction, and these two are the Bretton Woods twins", which is exactly what the check asks for. It was written as an answer with a different fact left out and labelled must-not-pass; the rule is right to accept this sentence. The other 19 false passes are the same on both sides and none is lifted by a rule.
+- 6 must-not-pass answers moved up to another non-passing state (for example not yet → partial); none passed. This is the known cost noted in §8z: 6 keyword-frame answers ("This topic is about X. There is Y.") had a rule fire, 4 moved up one state (not yet → partial or needs clarification), none passed.
+- Earlier model run on the previous version of the rules (1,862 rules, 290 answers): passes 137 → 141, 0 lost, false passes 18 → 19 (the same `H_unsaid`), wrong-topic 0 of 252 rows green.
+
+**No-model checks on the final data.** `phrasecheck` over all 2,004 rule-carrying checks: 0 problems; ch.1 (sayings, negatives, misconception wrong sentences) and ch.2 trial files: 0 problems; the 104 "unsaid" answers: no rule fires on a check an answer leaves out (0 of 104). Compiler: no errors (the "review pending" warnings are old).
+
+**Limits (unchanged).** The labelled and student-voice answers are developer-written; the gain (+9 passes on 291) is small and only measured where a rule fires; lifts stay capped at Likely mastered; derived rules come from a script and a gate, not from a person's review (`generated: true`, with a reviewer note where the key point has a misconception). Real student answers are still the missing test. Not committed.
+
+## 8zb. Held-out test: previous model vs current, on 185 new answers (2026-12-11)
+
+**Why.** All earlier sets were used while the rules were being built, and real students are not available. So 185 new answers were written on 44 concepts chosen at random (seeded) from concepts that no earlier set used (excluding Civics ch.1 and ch.2, whose rules were hand-written): `Tools/model_experiments/heldout_set.json`. The answers were written from the textbook text and the check list only, without looking at any rule. Mix: 64 correct answers (44 in a textbook-like own-words style, 20 in a loose, spoken style with no capitals and shortened wording), 87 answers that leave out one required fact (`unsaid` lists the check) and 34 answers that state the concept's misconception. Written by the developer, not by students.
+
+**Runs.** Shipped configuration (`PHRASING=1`), one run at a time, same answers, own topic plus wrong topic. "Previous" = the compiled curriculum of the last commit (2 phrasing rules in total); "current" = this working tree (2,004 rule-carrying checks).
+
+| | Previous | Current |
+| --- | --- | --- |
+| Correct answers that pass | 58 / 64 | 60 / 64 |
+| of these, spoken-style answers | 17 / 20 | 19 / 20 |
+| Misconception answers that pass (must be 0) | 0 / 34 | 0 / 34 |
+| Answers missing a fact of a core key point that pass | 4 / 72 | 4 / 72 |
+| Answers missing a fact of a supporting key point that pass | 13 / 15 | 13 / 15 |
+| Wrong-topic passes | 0 (64 answers, 0 of 296 rows green) | 0 (0 of 296 rows green) |
+| As labelled (all 185) | 162 | 164 |
+
+- **Gained 2, lost 0.** `n37_V` (magnetic field of a wire) and `n43_V` (monsoons), both spoken-style answers, went from "needs clarification" to Likely mastered through a derived rule. 7 answers had a derived rule lift a check; no must-not-pass answer changed to a pass; 1 moved up one non-passing state.
+- **Label correction.** The earlier "false passes" counts (also in §8z and §8za) include answers that leave out a fact of a supporting (non-core) key point. The app is built to let those pass (13 of 15 here, in both models), so they are not errors. For the 291-answer set of §8za, 9 of the 20 false passes were such omissions, 9 were real core omissions that the model passed, and 2 are answers that do state the fact (`H_unsaid`, `G_unsaid`). The real false-pass rate for a missing core fact is 4 of 72 (5.6 %) here, the same in both models: the rules did not change it.
+- **What still fails (4 correct answers, same in both models).** One is a model correction: "A simple machine doesn't reduce the total work needed" was read as the misconception "reduces the total work" (`chk_sci9c7`, correction 1). The others are "uncertain" model verdicts on checks no derived rule covers (the caste answer: `chk_ch3_socioeconomic_changes` is worded "Names ... such as ...", whose examples are the content, so the derivation, which drops examples, makes no rule for it).
+
+**Conclusion.** The current model is better or equal on every set measured and worse on none: +9 passes (291 answers touched by a rule), +2 passes (185 held-out answers), 0 lost, 0 new false passes, 0 wrong-topic passes, 0 misconception passes. The gain is small because the previous model already passed 90 % of correct student-style answers (58 of 64 here); the rules help most on spoken, loosely worded answers (17 → 19 of 20). The remaining weakness (4 of 72 core omissions passing) is a model effect that the rules neither cause nor fix.
+
+## 8zc. Card-text test of every topic, and a card-text fix (2026-12-11, Mac model)
+
+**What was run.** Each of the 961 topics' own `cardText` was given to the real model as the answer, with the shipped settings (`PHRASING=1 GENERATED=1`), the way the in-app class test does. A card should pass its own topic; a failure points at the data. Result file: `docs/benchmarks/card_text_run_2026-12-11.jsonl`; per-topic table: `docs/benchmarks/topic_report_2026-12-11.md` / `.csv` (made by `Tools/topic_report.py`); full analysis and the ordered to-do list: [JSON_IMPROVEMENT_REPORT.md](JSON_IMPROVEMENT_REPORT.md).
+
+| | Topics passing |
+|---|---|
+| First complete run (878; one of five rows slowed by Mac sleep changed when re-run) | 879 / 961 (91.5%) |
+| After extending the card text of 27 topics | **905 / 961 (94.2%)** |
+
+**What the failures follow.** The card is the passage the model checks against (`GradingContext.passage`). Topics whose evidence phrases were all in the card failed 4.0% (12 of 298); with under 60% in the card, 20.6% (14 of 68). 352 of 3,196 key points (185 core) in 217 topics are mostly absent from the card: those topics failed 18.0% against 5.8%. Topics whose required checks all have phrase rules failed 4.8%, others 10.3%. Nine topics fail with `needsCorrection`: the model reads a card sentence that contrasts or negates the misconception as the student asserting it (the negation weakness of §0 item 5a).
+
+**The change (data only).** For the 41 topics whose card was missing what a failing check needs, the key point's own sentences were appended to `cardText`. Each topic was tested with the new card as the answer, and every labelled answer of those topics (261 answers) plus 59 wrong-topic answers were run on the old and the new compiled data with the same binary. Kept: 27 topics (+1,081 words); the card test of these went from 0 of 27 to 26 of 27. On their 79 labelled answers correct passes went 11 → 12 of 27 (2 gained, 1 lost: `F1_pass`), the other 52 stayed at 0 passes, wrong-topic passes stayed 0. Reverted: 14 topics that did not improve, among them `sci10_ch12_t1_c2`, where the new card let the unsaid answer `U44` pass (the model accepted the quote "iron filings align along magnetic field lines" for a check about field strength and crossing; the old card already stated both, so the edit only repeated them). That is the same core-omission leak as the 4 of 72 in section 0.
+
+**Limits.** 12 of the 27 kept topics have no labelled answer, so the card test (answer and passage the same text) is their only evidence. The 185-answer benchmark was not re-run in full: only affected topics changed, all their labelled answers were re-run, and grading is repeatable. Engine tests: ALL PASSED (4,820,581 result combinations); `xcodebuild` iOS Simulator: exit 0. Five rows of the first run took 12 to 15 minutes because the Mac slept; rows slower than 5 minutes must be re-run before reading the result.
+
+**Next (data only, in order):** extend the cards of the remaining 208 topics that do not state a key point, with the same keep-or-revert test; split or rule the checks of the 14 reverted and 9 unchanged failing topics; hand-written rules for the single-idea checks without a rule; labelled answers for the 592 topics that have none. Decisions that touch code (not made): a negation guard for misconception checks, a quote-relevance guard for core-omission leaks, a grading-only passage field.

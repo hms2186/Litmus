@@ -1,107 +1,208 @@
 # How Litmus's AI works, and what each file does
 
-This page describes the app as built, including what the AI is
-allowed to do and what it is not.
+This page describes the app as built on 11 December 2026, including what the AI is allowed to do and what it is not.
+Numbers come from `docs/MODEL_REPORT.md`, which has the runs behind them. Section 0 of that report holds the standing
+benchmark every grading change is measured against.
 
 ## The idea in one paragraph
 
-A student explains a topic in their own words (spoken or typed). Litmus does **not** ask the on-device language model
-"is this answer good?". It breaks the topic into a short list of small yes/no checks that come from the NCERT
-chapter text, asks the model each check one at a time, asks it to **copy the exact words** from the student's answer as
-proof, and then lets plain, deterministic code decide the result. The model is a reader. The decision is made by rules
-you can read and test.
+A student explains a topic in their own words (spoken, handwritten or typed). Litmus does **not** ask the on-device
+language model "is this answer good?". It breaks the topic into a short list of small yes/no checks that come from the
+NCERT chapter text, asks the model about them, asks it to **copy the exact words** from the student's answer as proof,
+and then lets plain, deterministic code decide the result. The model is a reader. The decision is made by rules you can
+read and test. Where the model says "no" to something the student plainly said, a second, code-only layer (phrase rules
+written from the chapter) can overrule it, but only up to "Likely mastered".
 
 ## Why it is built this way
 
-- A language model can sound sure and be wrong. Apple's own guidance for generative AI says small input changes
-  can change the output, and that hallucination risk should be limited by scoping what the model is asked
-  (Human Interface Guidelines, Generative AI).
-- So the model is only asked narrow questions, never to invent facts, and every "yes" has to be backed by words the student
-  actually said.
+- A language model can sound sure and be wrong. Apple's own guidance for generative AI says small input changes can
+  change the output, and that hallucination risk should be limited by scoping what the model is asked (Human Interface
+  Guidelines, Generative AI).
+- So the model is only asked narrow questions, never to invent facts, and every "yes" has to be backed by words the
+  student actually said.
 - Everything runs on the device with Apple's Foundation Models framework. Nothing the student says leaves the iPad.
-- If the model is unavailable, a non-AI fallback (keyword and phrase matching) still works, and it never gives the top
-  result (see "What the result can be").
+- If the model is unavailable (iOS 18 to 25, no Apple Intelligence, a simulator), a non-AI fallback (keyword and
+  phrase matching) still works, and it never gives the top result.
+
+## What the curriculum looks like
+
+63 chapter files (Class 10: Science 13, Civics 5, Economics 5, Geography 7, History 5; Class 9: Science 13, Social
+Science 15) are compiled into **961 concepts**. A concept has key points (3,196 in all; 2,259 are *core*, the rest
+*supporting*), and each key point has checks. There are 3,073 *required* checks, 825 common misconceptions, and "cause
+link" checks (`lnk_`) that need a real cause and effect. The checks are written from the textbook text and every
+evidence quote in the data is verified against the extracted book by the compiler.
+
+A check has an id (`chk_...`), a criterion in plain words ("States that ..."), and optionally `acceptedPhrasings`, the
+phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_`), misconception (`mchk_`), relevance
+(`chk_relevance`) and comparison/quote checks used for follow-ups.
 
 ## The journey of one answer
 
-1. **Speech or typing.** Spoken answers use Apple's `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26), with the
-   chapter's own terms passed as hints so words like "proto-industrialisation" are heard correctly. Typed text is used
-   exactly as typed.
-2. **Clean-up (speech only).** `TranscriptCleaner` fixes near-miss words to the chapter's vocabulary ("reactant ko" is
-   not changed into something else; only close misspellings of real chapter words are snapped).
-3. **Sorting.** `AnswerSorter` decides if this is gradable at all: empty, too short, "I don't know", off topic, etc.
-   Those get a friendly prompt, not a grade.
-4. **Checks.** `GradingCoordinator` runs the topic's checks against the on-device model in small batches, with time
-   limits so a slow model cannot freeze the screen.
-5. **Proof.** For every "yes", the model must quote the student's own words. If the quote is not really in the answer,
-   or the sentence has no verb (just a list of terms), the "yes" is thrown out.
-6. **Guards (plain code).** A list of keywords with no statements ("reactants, products, coefficients...") is
-   detected and cannot pass, however the model answered.
-7. **Evidence support.** If the model said "no" but the student clearly stated the textbook phrase in a real sentence,
-   `RubricMatrix` can lift it to a "yes", marked as *evidence-supported* (this can only reach "Likely mastered").
-8. **Decision.** `RuleEngine` turns the check results into an outcome. No model involved.
-9. **Feedback.** The review screen shows what was missing, vague and right, using the student's own quoted words.
-10. **Saving.** `ProgressRecorder` stores the result per profile.
+1. **Speech or typing.** Spoken answers use Apple's `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26; `SFSpeechRecognizer`
+   before), with the chapter's own terms passed as hints so words like "proto-industrialisation" are heard correctly.
+   Handwriting is read with Vision. Typed text is used exactly as typed.
+2. **Clean-up (speech only).** `TranscriptCleaner` snaps close misspellings of real chapter words to the chapter's
+   vocabulary. Other words are not changed.
+3. **Sorting.** `AnswerSorter` decides if this is gradable at all: empty, too short, "I don't know", off topic. Those get
+   a friendly prompt, not a grade.
+4. **Checks.** `GradingCoordinator` runs the concept's checks against the on-device model in small batches (15 s per
+   batch, 30 s in total, so a slow model cannot freeze the screen). Key-point and cause-link checks are given the
+   chapter, the topic and the NCERT passage as the source of truth; misconception and relevance checks are given only a
+   role line, because the passage made the model less willing to report what a student said.
+5. **Keyword guard (code).** A list of terms with no statements ("reactants, products, coefficients...") has no
+   finite verb (`NLTagger`) and cannot pass, however the model answered.
+6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
+   wording.
+7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4
+   words, a full statement with a verb, found verbatim in the answer, and then confirmed by the model reading the quote
+   in its context. A misconception flag is confirmed two-sided (does the quote take the wrong side, the right side or
+   neither). A "yes" that fails any step is thrown out.
+8. **Evidence lift (code, `RubricMatrix.supportWithEvidence`).** If the model said "no" but the student's own sentence
+   contains the textbook evidence phrase, not negated, the check is lifted to "yes" and marked *lexical*.
+9. **Phrase-rule lift (code, `RubricMatrix.supportWithPhrasing`).** The same for the compiled `acceptedPhrasings` rules
+   of a check (see next section).
+10. **Decision.** `RuleEngine` turns the check results into an outcome. No model involved. A pass needs every core key
+    point to pass and no stated misconception; supporting points left out are listed, not held against the student.
+    One clarification round is allowed when something is unclear.
+11. **Feedback.** The review screen shows what was missing, vague and right, using the student's own quoted words.
+12. **Saving.** `ProgressRecorder` stores the result per profile, on the device only.
+
+## Phrase rules: how the code can overrule a model "no"
+
+The small on-device model sometimes says "no" or "not sure" to an idea the student did state, especially in loose,
+spoken wording. A *phrase rule* lets one sentence of the student's answer support such a check. A rule is a list of
+**anchor groups**; every group needs one of its phrases in the same sentence.
+
+```json
+"acceptedPhrasings": [{ "all": [["farm*", "agricultur*"], ["credit", "loan*"], ["high interest", "interest rate"]],
+                        "exclude": ["samiti*"], "lemma": true, "note": "reviewer note" }]
+```
+
+How a rule is matched (`RubricMatrix.matches`):
+
+- The answer is split into sentences, and only a sentence with a finite verb counts.
+- Words are lower-cased, apostrophes dropped, and a trailing "s" dropped from words longer than 3 letters, so "parties"
+  matches "partie" and phrases are tokenised the same way. A phrase ending `*` matches any word that starts with it.
+- With `"lemma": true` the base form of each word (NaturalLanguage lemmatiser) is also matched: "causes", "caused"
+  and "causing" all match "cause".
+- A phrase does not count if a negation word ("not", "never", "cannot", ...) is in the three words before it.
+  `exclude` phrases switch the rule off for that sentence.
+- A list of terms or a keyword-stuffed answer never lifts anything.
+
+What a rule may do: lift a model "no", "not sure" or "left out" on a **required key-point check** to "yes", marked
+*lexical*. It cannot create "Mastered" (the best result is "Likely mastered"), it is skipped when the student stated a
+misconception on that key point, and it never fires for a different concept.
+
+Two kinds of rules exist:
+
+| Kind | Where | How made | Count |
+| --- | --- | --- | --- |
+| Hand written | Civics Class 10 ch.1 and ch.2, plus 2 earlier checks | Written from the textbook, each with 3+ student-voice test sentences that must fire and wrong sentences that must not; `Tools/validate_chapter_v3.py` and the `phrasecheck` mode test them | 103 rules on 102 checks |
+| Derived (`"generated": true`) | Every other chapter | `Tools/derive_phrasings.py`: takes the claim of the criterion (examples after "e.g.", "such as" and brackets with examples are dropped), splits it into its parts, and takes the rarest textbook word of every part, all from one textbook sentence. A rule is kept only if it passes a gate: it fires on the key point's own sentence and on none of the concept's misconception sentences, its other key points, or 60 sampled sentences of other concepts | 1,902 (one per check) |
+
+Together 2,004 of the 3,073 required checks carry a rule. `GradingSettings.phrasingSupport` switches all rules off and
+`GradingSettings.generatedPhrasing` switches only the derived ones off. The compiler refuses a hand rule with fewer than
+3 groups or fewer than 2 phrases per group, and requires a reviewer note on a key point that has a misconception.
 
 ## What the result can be
 
 | Result | Meaning |
 | --- | --- |
 | Mastered | Every core idea confirmed by the model with a verified quote (PARAKH "Advanced") |
-| Likely mastered | Core ideas evidenced, but at least one only by the student's own words (PARAKH "Proficient") |
+| Likely mastered | Core ideas evidenced, but at least one only by the student's own words or by a phrase rule (PARAKH "Proficient") |
 | Partial / Not yet | Some ideas stated, the core not yet (PARAKH "Basic") |
 | Needs clarification / correction | Unclear, or a wrong idea was stated |
 | Not gradable / Off topic | Not graded on its merits |
 
-The mapping to the three PARAKH proficiency levels is this app's own, written down in `RubricMatrix.swift` so it can
-be reviewed. PARAKH defines the levels, not a scoring recipe for spoken answers.
+The mapping to the three PARAKH proficiency levels is this app's own, written down in `RubricMatrix.swift` so it can be
+reviewed. PARAKH defines the levels, not a scoring recipe for spoken answers.
 
 ## What each file does
 
 ### Content (the source of truth)
-- `Resources/Chapters/*.json` – the NCERT chapter content: topics, key points, textbook evidence phrases, cause
-  links, common misconceptions. This is what the model is checked against. **The model's own knowledge is not used.**
-- `Resources/Evaluation/*.json` – labelled example answers used to measure how well grading behaves.
-- `Tools/compile_curriculum.py`, `dsl.py` – compile the chapter JSON into the app's fixed list of concepts (961) and
-  freeze a hash of each so content cannot change silently.
+- `LitmusApp/Resources/Chapters/*.json` – the authored chapters: topics, key points with roles, textbook evidence phrases,
+  checks, phrase rules, cause links, common misconceptions. **The model's own knowledge is not used.**
+- `LitmusApp/Compiled/*.compiled.json` – what the app loads (`CompiledCurriculumStore`). A file from an unsupported
+  compiler version is refused whole.
+- `LitmusApp/Resources/Evaluation/` – `drift_set.json` (30 labelled answers for the drift check).
+- `Tools/compile_curriculum.py`, `Tools/chapters/dsl.py` – compile and validate the chapters and verify every quote against
+  the textbook text. `Tools/derive_phrasings.py` – derives the generated phrase rules (`candidates`, `apply`, `strip`).
+  `Tools/validate_chapter_v3.py` – checks a hand-written rule file (sayings, negatives, wrong sayings).
 
-### Grading (`Litmus/Grading`)
-- `AttemptMachine.swift` – the small state machine: ready, grading, follow-up, finished.
-- `GradingCoordinator.swift` – runs the whole pipeline above: batching, time limits, quote proofs, guards.
-- `Graders.swift` – the three graders: `ModelGrader` (on-device model, with the system instructions),
-  `LexicalGrader` (phrase matching), `CodeGrader` (rules like "is this a real sentence or a list of terms").
-  The **system instructions** live here: each check gets the chapter, the topic, and the textbook passage, and is told
-  to judge only what the student *said*.
-- `RubricMatrix.swift` – PARAKH level mapping and evidence support.
+### Grading (`LitmusApp/Grading`)
+- `AttemptMachine.swift` – `AnswerSorter` and the small state machine: ready, grading, follow-up, finished.
+- `GradingCoordinator.swift` – the whole pipeline: batching, time limits, quote proofs, guards, and `GradingSettings` (the
+  switches for every layer; the ones that were measured and turned off are documented there with the report section).
+- `Graders.swift` – `ModelGrader` (the on-device model and its system instructions), `LexicalGrader` (phrase matching,
+  negation window) and `CodeGrader` (finite verb, keyword stuffing, term lists).
+- `RubricMatrix.swift` – PARAKH mapping, the evidence lift, the phrase-rule lift and the experimental meaning match
+  (`NLEmbedding`, off because its distances did not separate right from wrong statements).
 - `RuleEngine.swift` – the final, deterministic decision.
 - `TranscriptCleaner.swift` – snaps misheard speech to chapter vocabulary.
-- `DriftCheck.swift` – re-tests the model on a fixed set after an OS update; until it passes, the best result is
-  "Likely mastered".
-- `AppMaintenance.swift` – background re-grade of saved answers and review cards.
+- `DriftCheck.swift` – re-tests the model on a fixed set after an OS update; until it passes, the best result is "Likely
+  mastered".
+- `AppMaintenance.swift` – 30-day transcript clean-up, background re-grade of saved answers, the drift check.
 - `FeynmanContracts.swift` – the shared data types.
 
-### Screens and speech (`Litmus/Explain`)
-- `FeedbackViewModel.swift` – connects the screen to the engine; pre-loads the model while the student is still choosing.
+### Screens and speech (`LitmusApp/Explain`)
+- `FeedbackViewModel.swift` – connects the screen to the engine; warms the model up (`prewarm`) so the first answer is not slow.
 - `ExplainView.swift` – the Explain stage, the review screen, the session summary and the "Your Answer" sheet.
-- `LiveSpeechRecorder.swift`, `VoiceEngineService.swift` – microphone and Apple speech recognition.
+- `LiveSpeechRecorder.swift`, `VoiceEngineService.swift` – microphone, Apple speech recognition and the engineer's voice.
 - `DebriefComposer.swift`, `FeedbackPhrasing.swift` – turn results into readable feedback.
-- `HintsView.swift`, `ReviewCardView.swift` – hints (cost coins) and revisit cards.
+- `HintsView.swift`, `ReviewCardView.swift` – hints and revisit cards.
 
-### Testing
-- `Tools/GraderTests` and the app-flow tests – run the engine without the app.
-- `Tools/model_experiments` – run the real on-device model over labelled answers to measure it.
+### Testing and measuring
+- `Tools/run_engine_tests.sh` and the other `Tools/run_*_tests.sh` – run the engine without the app.
+- `Tools/model_experiments/` – run the real on-device model over labelled answers. Modes: `stress` (end to end),
+  `phrasecheck` (no model: do the rules fire on the sentences they should and stay silent on the ones they must not),
+  `gate` (no model: test candidate rules).
+- `Tools/run_benchmark.sh` and `Tools/benchmark_summary.py` – the standing held-out benchmark (below).
+- `Tools/topic_report.py` – one row per topic (no model): rule coverage, evidence in the card, card-test result, what to do.
+  `Tools/lint_chapter.py` checks a new chapter file before it is added (used for the Class 6 to 8 templates in `docs/templates/`).
 
 ## What was measured (honestly)
 
-- On 30 self-labelled answers: 24 correct, **0 false passes**.
-- A keyword-only list scored 0 of 24 passes after the guards.
-- The model's wording of borderline answers can change from run to run, and differs between the simulator, an iPad
-  and a Mac. That is why the guards and the proof step exist, and why real student answers are still needed before
-  claiming accuracy.
+**Standing benchmark** (`Tools/model_experiments/heldout_set.json`: 185 answers on 44 concepts that no earlier set or
+rule used; developer-written, 64 correct, 87 missing one fact, 34 with a misconception):
+
+| Measure | Last commit's data | Now |
+| --- | --- | --- |
+| Correct answers that pass | 58 / 64 | **60 / 64** (spoken style 17 → 19 of 20) |
+| Misconception answers that pass (must be 0) | 0 / 34 | 0 / 34 |
+| Answers missing a core fact that pass | 4 / 72 | 4 / 72 |
+| Wrong-topic passes (must be 0) | 0 | 0 |
+
+**Card-text test** (each topic's own card text given as the answer; it should pass, and it is also the passage the model
+checks against): 879 of 961 topics passed at first; after the card text of 27 topics was extended with the key-point
+sentences it was missing, **905 of 961 (94.2%)**, with no new wrong pass in the labelled answers of those topics (11 → 12 of
+27 correct ones pass, 0 of 52 others, 0 of 59 wrong-topic answers). Topics whose evidence phrases are all in the card
+failed 4.0%; with under 60% in the card, 20.6%. The per-topic table and what to do next are in
+`docs/JSON_IMPROVEMENT_REPORT.md`.
+
+Other runs: the hand-written Civics rules lifted passes from 12 to 22 of 67 answers (ch.2) and from 11 to 16 of 16
+student-voice answers (ch.1), and the derived rules gained 9 passes and lost none on the 291 answers they touch. A
+keyword-only list scored 0 of 24 passes after the guards. The model's wording of borderline answers can change from run
+to run and differs between the simulator, an iPad and a Mac.
+
+**Not measured:** accuracy on real students (all test answers were written by the developer), and the iOS 26 version of
+the model (all numbers are from the OS 27 model on a Mac).
+
+## Known weaknesses
+
+- About 6 % of answers that leave out a fact of a core key point still pass (4 of 72): the model credits a nearby sentence for
+  the missing check. The rules neither cause nor fix this.
+- The model sometimes reads a correct negative statement as the misconception it denies ("a machine cannot reduce the
+  total work" flagged as "a machine reduces the work").
+- Long, multi-part criteria often get "not sure" from the model; 1,069 required checks have no phrase rule yet
+  (mostly criteria with few distinctive words, or ideas spread over several sentences).
+- Rules can move a keyword-style answer up one non-passing step; none has passed.
+- The card text is the model's source of truth, so a check whose idea the card does not state can fail even for a perfect answer: 331 key points (168 core) in 208 topics are still mostly absent from their card.
+- 9 topics fail their own card text because the model reads a sentence that contrasts or negates a misconception as the student asserting it.
 
 ## What it will not do
 
 - It will not pass a list of keywords.
 - It will not use outside knowledge, the topic's name, or "what the student probably meant".
-- It will not give the top result when the model is unavailable or has not passed the drift check.
+- It will not give the top result when the model is unavailable or has not passed the drift check, and a phrase rule
+  can never give more than "Likely mastered".
 - It never sends audio or answers off the device.

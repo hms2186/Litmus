@@ -51,9 +51,17 @@ final class CloudBackup: ObservableObject {
         refresh()
     }
 
+    /// iCloud counts as available only with an account signed in AND the iCloud key-value entitlement in this build
+    /// (a free developer team cannot sign it): without the entitlement the store refuses to sync, so backup stays off.
+    private func probe() -> Availability {
+        guard FileManager.default.ubiquityIdentityToken != nil else { return .noAccount }
+        store.set(Date().timeIntervalSince1970, forKey: "availability_probe")
+        return store.synchronize() ? .available : .noAccount
+    }
+
     /// Reads what iCloud holds now, and whether to offer a restore.
     func refresh() {
-        availability = FileManager.default.ubiquityIdentityToken == nil ? .noAccount : .available
+        availability = probe()
         let remote = fetchRemote()
         lastBackup = remote?.savedAt
         if let remote, !remote.isBlank, collectLocal().isBlank { offer = remote } else { offer = nil }
@@ -76,7 +84,7 @@ final class CloudBackup: ObservableObject {
     @discardableResult
     func backUpNow() -> Bool {
         pending?.cancel()
-        availability = FileManager.default.ubiquityIdentityToken == nil ? .noAccount : .available
+        availability = probe()
         guard availability == .available else { return false }
         let local = collectLocal()
         guard !local.isBlank else { return false }

@@ -104,12 +104,15 @@ nonisolated enum RubricMatrix {
         catalog: [String: GradableCheck],
         transcript: String,
         keywordStuffing: Bool,
-        round: Int = 0
+        round: Int = 0,
+        includeGenerated: Bool = true
     ) -> [String] {
         // The coordinator passes its own keyword-stuffing verdict; checking again (and refusing a term list, which can meet no criterion) keeps this safe when called alone.
         guard !keywordStuffing, !CodeGrader.isKeywordStuffing(transcript), !CodeGrader.isTermList(transcript) else { return [] }
         let statements = sentences(of: transcript).filter(CodeGrader.hasFiniteVerb).map(LexicalGrader.tokenize)
         guard !statements.isEmpty else { return [] }
+        // Base forms are only worked out when some rule asks for them
+        let lemmaStatements = catalog.values.contains(where: { $0.phrasings.contains { $0.lemma == true } }) ? statements.map(lemmaTokens) : statements
         var changed: [String] = []
         for keyPoint in concept.keyPoints {
             let statedMisconception = concept.misconceptions.contains { misconception in
@@ -122,7 +125,12 @@ nonisolated enum RubricMatrix {
                 guard let current = results[check.id], current.state != .yes,
                       current.source == .model || current.source == .omitted,
                       let gradable = catalog[check.id], gradable.kind == .keyPoint, !gradable.phrasings.isEmpty,
-                      statements.contains(where: { tokens in gradable.phrasings.contains { matches($0, in: tokens) } })
+                      statements.indices.contains(where: { index in
+                          gradable.phrasings.contains { rule in
+                              (includeGenerated || rule.generated != true)
+                                  && matches(rule, surface: statements[index], lemmas: lemmaStatements[index])
+                          }
+                      })
                 else { continue }
                 var supported = CheckResult(state: .yes, source: .lexical, round: round)
                 supported.history = current.history + [
@@ -138,22 +146,55 @@ nonisolated enum RubricMatrix {
     /// Every anchor group needs a phrase in this one sentence, and that occurrence must not have a negation word in the
     /// words just before it (the window `LexicalGrader.evidence` uses).
     static func matches(_ rule: PhrasingRule, in tokens: [String]) -> Bool {
-        // A sentence that names an excluded phrase (an opposite idea) never lifts the check
-        for phrase in rule.exclude ?? [] {
-            let words = LexicalGrader.tokenize(phrase)
-            if !words.isEmpty, words.count <= tokens.count,
-               (0...(tokens.count - words.count)).contains(where: { Array(tokens[$0..<$0 + words.count]) == words }) { return false }
-        }
-        return !rule.all.isEmpty && rule.all.allSatisfy { group in
-            group.contains { phrase in
-                let words = LexicalGrader.tokenize(phrase)
-                guard !words.isEmpty, words.count <= tokens.count else { return false }
-                return (0...(tokens.count - words.count)).contains { start in
-                    Array(tokens[start..<start + words.count]) == words
-                        && !tokens[max(0, start - LexicalGrader.negationWindow)..<start].contains(where: LexicalGrader.negations.contains)
+        matches(rule, surface: tokens, lemmas: tokens)
+    }
+
+    /// `surface` are the sentence's tokens (`LexicalGrader.tokenize`); `lemmas` are the same tokens in base form (`lemmaTokens`).
+    /// A rule with `lemma == true` compares base forms. A phrase ending in "*" matches any word that starts with it.
+    static func matches(_ rule: PhrasingRule, surface: [String], lemmas: [String]) -> Bool {
+        let useLemma = rule.lemma == true && lemmas.count == surface.count
+        let tokens = useLemma ? lemmas : surface
+        /// Start positions of `phrase` in the sentence, honouring "*" on the last word.
+        func starts(of phrase: String) -> [Int] {
+            let star = phrase.trimmingCharacters(in: .whitespaces).hasSuffix("*")
+            let words = useLemma && !star ? lemmaTokens(LexicalGrader.tokenize(phrase)) : LexicalGrader.tokenize(phrase)
+            guard !words.isEmpty, words.count <= tokens.count else { return [] }
+            return (0...(tokens.count - words.count)).filter { start in
+                words.indices.allSatisfy { offset in
+                    let word = words[offset], index = start + offset
+                    let candidates = useLemma ? [lemmas[index], surface[index]] : [surface[index]]
+                    return star && offset == words.count - 1 ? candidates.contains { $0.hasPrefix(word) } : candidates.contains(word)
                 }
             }
         }
+        // A sentence that names an excluded phrase (an opposite idea) never lifts the check
+        for phrase in rule.exclude ?? [] where !starts(of: phrase).isEmpty { return false }
+        return !rule.all.isEmpty && rule.all.allSatisfy { group in
+            group.contains { phrase in
+                starts(of: phrase).contains { start in
+                    !surface[max(0, start - LexicalGrader.negationWindow)..<start].contains(where: LexicalGrader.negations.contains)
+                }
+            }
+        }
+    }
+
+    /// Base forms of already-tokenised words (NaturalLanguage lemmatiser), one per input word. Negation words and numbers stay as
+    /// written; a word the tagger has no lemma for stays as written. If the tagger splits the words differently, the input is
+    /// returned unchanged so positions never shift.
+    static func lemmaTokens(_ tokens: [String]) -> [String] {
+        guard !tokens.isEmpty else { return tokens }
+        let text = tokens.joined(separator: " ")
+        let tagger = NLTagger(tagSchemes: [.lemma])
+        tagger.string = text
+        var lemmas: [String] = []
+        tagger.enumerateTags(in: text.startIndex..<text.endIndex, unit: .word, scheme: .lemma,
+                             options: [.omitPunctuation, .omitWhitespace]) { tag, range in
+            let word = String(text[range])
+            let lemma = tag?.rawValue.lowercased() ?? word
+            lemmas.append(LexicalGrader.negations.contains(word) || word.contains(where: \.isNumber) ? word : (lemma.isEmpty ? word : lemma))
+            return true
+        }
+        return lemmas.count == tokens.count ? lemmas : tokens
     }
 
     // MARK: - Meaning support (NLEmbedding)

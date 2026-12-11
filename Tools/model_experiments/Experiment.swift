@@ -528,6 +528,114 @@ if let only, only.contains("rows") {
     exit(0)
 }
 
+if let only, only.contains("gate") {
+    // No model. Gate for rules derived by Tools/derive_phrasings.py. GATE_IN: JSON list of {id, rule, positives, negatives}
+    // (paths relative to the repository root); GATE_OUT: JSON list of {id, positiveFires, falseFires: [indexes of negatives]}.
+    // A text "fires" when one of its finite-verb sentences matches the rule with the app's matcher (NaturalLanguage lemmas).
+    struct Cand: Decodable { let id: String; let rule: PhrasingRule; let positives: [String]; let negatives: [String] }
+    let env = ProcessInfo.processInfo.environment
+    let cands = try JSONDecoder().decode([Cand].self, from: Data(contentsOf: URL(fileURLWithPath: env["GATE_IN"]!)))
+    var cache: [String: [([String], [String])]] = [:]
+    func statements(_ text: String) -> [([String], [String])] {
+        if let c = cache[text] { return c }
+        let tokenizer = NLTokenizer(unit: .sentence); tokenizer.string = text
+        let out = tokenizer.tokens(for: text.startIndex..<text.endIndex).map { String(text[$0]) }
+            .filter(CodeGrader.hasFiniteVerb).map { sentence -> ([String], [String]) in
+                let surface = LexicalGrader.tokenize(sentence); return (surface, RubricMatrix.lemmaTokens(surface))
+            }
+        cache[text] = out; return out
+    }
+    func fires(_ rule: PhrasingRule, _ text: String) -> Bool {
+        statements(text).contains { RubricMatrix.matches(rule, surface: $0.0, lemmas: $0.1) }
+    }
+    var results: [[String: Any]] = []
+    for c in cands {
+        let pos = c.positives.filter { fires(c.rule, $0) }.count
+        let neg = c.negatives.indices.filter { fires(c.rule, c.negatives[$0]) }
+        results.append(["id": c.id, "positiveFires": pos, "positives": c.positives.count, "falseFires": neg])
+    }
+    try JSONSerialization.data(withJSONObject: results).write(to: URL(fileURLWithPath: env["GATE_OUT"]!))
+    print("GATE evaluated \(cands.count) candidates")
+    exit(0)
+}
+
+if let only, only.contains("phrasecheck") {
+    // No model. Tests every compiled `acceptedPhrasings` rule with the app's own matcher (RubricMatrix.matches, NaturalLanguage
+    // lemmas, finite-verb guard) against: the V3 file's `sayings` (must fire) and `negatives` (must not fire), and, when STRESS_SET
+    // is given, every answer of that set under its own concept (prints which checks fire, and flags any that fire on an answer
+    // labelled must-not-pass). V3 = path of the trial-3 JSON (relative to the repository root). PREFIX = concept id prefix.
+    func statementsOf(_ text: String) -> [[String]] {
+        let tokenizer = NLTokenizer(unit: .sentence); tokenizer.string = text
+        return tokenizer.tokens(for: text.startIndex..<text.endIndex).map { String(text[$0]) }
+            .filter(CodeGrader.hasFiniteVerb).map(LexicalGrader.tokenize)
+    }
+    func fires(_ rules: [PhrasingRule], _ text: String) -> Bool {
+        statementsOf(text).contains { surface in
+            let lemmas = RubricMatrix.lemmaTokens(surface)
+            return rules.contains { RubricMatrix.matches($0, surface: surface, lemmas: lemmas) }
+        }
+    }
+    let env = ProcessInfo.processInfo.environment
+    let prefix = env["PREFIX"] ?? "civ10_ch1"
+    var ruled: [String: [PhrasingRule]] = [:]
+    var owner: [String: String] = [:]
+    for (cid, e) in store.entriesById where cid.hasPrefix(prefix) {
+        for kp in e.concept.keyPoints { for c in kp.checks { if let r = c.acceptedPhrasings, !r.isEmpty { ruled[c.id] = r; owner[c.id] = cid } } }
+    }
+    print("PHRASECHECK rules on \(ruled.count) checks")
+    var bad = 0
+    if let v3 = env["V3"],
+       let obj = try JSONSerialization.jsonObject(with: Data(contentsOf: root.appending(path: v3))) as? [String: Any],
+       let concepts = obj["concepts"] as? [[String: Any]] {
+        for c in concepts {
+            guard let base = c["base"] as? [String: Any], let checks = base["checks"] as? [[String: Any]] else { continue }
+            for ch in checks {
+                guard let id = ch["id"] as? String, let rules = ruled[id] else { continue }
+                let say = ch["sayings"] as? [String] ?? [], neg = ch["negatives"] as? [String] ?? []
+                let sayHit = say.filter { fires(rules, $0) }.count, negHit = neg.filter { fires(rules, $0) }.count
+                let flag = (sayHit < say.count || negHit > 0) ? "  <-- PROBLEM" : ""
+                if !flag.isEmpty { bad += 1 }
+                print("  \(id.padding(toLength: 30, withPad: " ", startingAt: 0)) sayings \(sayHit)/\(say.count)  negatives fired \(negHit)/\(neg.count)\(flag)")
+                for t in say where !fires(rules, t) { print("      missed saying: \(t)") }
+                for t in neg where fires(rules, t) { print("      fired negative: \(t)") }
+            }
+            // A misconception's wrong sentences must not lift any check of the same concept
+            if let cid = c["conceptId"] as? String, let mis = base["misconceptions"] as? [[String: Any]] {
+                for m in mis {
+                    for wrong in (m["wrongSayings"] as? [String] ?? []) {
+                        let allowed = Set(m["mayLift"] as? [String] ?? [])
+                        let hit = ruled.filter { owner[$0.key] == cid }.keys.sorted().filter { !allowed.contains($0) && fires(ruled[$0]!, wrong) }
+                        if !hit.isEmpty { bad += 1; print("  MISCONCEPTION \(m["id"] ?? "") lifts \(hit): \(wrong)") }
+                    }
+                }
+            }
+        }
+    }
+    if let setPath = env["STRESS_SET"] {
+        struct PA: Decodable { let id: String; let conceptId: String; let category: String; let expectPass: Bool; let text: String }
+        struct PS: Decodable { let answers: [PA] }
+        let pset = try JSONDecoder().decode(PS.self, from: Data(contentsOf: root.appending(path: setPath)))
+        for a in pset.answers where a.conceptId.hasPrefix(prefix) {
+            let own = ruled.filter { owner[$0.key] == a.conceptId }
+            let hit = own.keys.sorted().filter { fires(own[$0]!, a.text) }
+            let flag = (!a.expectPass && !hit.isEmpty) ? "  <-- fires on a must-not-pass answer (read it: is the idea really stated?)" : ""
+            if let fireOut = env["FIRE_OUT"] {
+                // one JSON line per answer: which checks fire and which of them only through a generated rule
+                let gen = hit.filter { id in own[id]!.contains { $0.generated == true && fires([$0], a.text) } }
+                let line: [String: Any] = ["id": a.id, "conceptId": a.conceptId, "fired": hit, "firedByGenerated": gen]
+                if let d = try? JSONSerialization.data(withJSONObject: line) {
+                    if !FileManager.default.fileExists(atPath: fireOut) { FileManager.default.createFile(atPath: fireOut, contents: nil) }
+                    if let h = FileHandle(forWritingAtPath: fireOut) { h.seekToEndOfFile(); h.write(d); h.write(Data("\n".utf8)); h.closeFile() }
+                }
+            } else {
+            print("  \(a.id.padding(toLength: 10, withPad: " ", startingAt: 0)) \(a.category) \(a.expectPass ? "PASS" : "fail") fired \(hit.count)/\(own.count) \(hit)\(flag)")
+            }
+        }
+    }
+    print("PHRASECHECK problems: \(bad)")
+    exit(0)
+}
+
 if let only, only.contains("stress") {
     // Simulated Class 9-10 student answers (written by the developer, NOT real students) over 10 concepts and 8 categories
     // (P full paraphrase, S spoken style, X partial, M misconception, R reversed/swapped, L keyword list, V vague, O off topic).
@@ -539,6 +647,7 @@ if let only, only.contains("stress") {
     let sset = try JSONDecoder().decode(SS.self, from: Data(contentsOf: root.appending(path: ProcessInfo.processInfo.environment["STRESS_SET"] ?? "Tools/model_experiments/stress_set.json")))
     var st = GradingSettings()
     st.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
+    st.generatedPhrasing = ProcessInfo.processInfo.environment["GENERATED"] != "0"
     st.scoredScreening = ProcessInfo.processInfo.environment["SCORED"] != nil
     st.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
     st.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"

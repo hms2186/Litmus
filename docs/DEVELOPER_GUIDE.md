@@ -1,6 +1,6 @@
 # Litmus developer guide
 
-How Litmus is built, how to change it, and why it is built that way. Read the [README](../README.md) first for what the app does and how to run it.
+How Litmus is built, how to change it, and why it is built that way. Read the [README](../README.md) first for what the app does and how to run it. For how grading works, read [HOW_THE_AI_WORKS.md](HOW_THE_AI_WORKS.md); for every grading measurement, [MODEL_REPORT.md](MODEL_REPORT.md) (its section 0 is the standing benchmark). Last updated 11 December 2026.
 
 ## Contents
 
@@ -11,6 +11,8 @@ How Litmus is built, how to change it, and why it is built that way. Read the [R
 - [The focus timer](#the-focus-timer)
 - [Explaining and grading](#explaining-and-grading)
 - [The curriculum](#the-curriculum)
+- [Improving grading: the workflow](#improving-grading-the-workflow)
+- [Other parts worth knowing](#other-parts-worth-knowing)
 - [Data and settings](#data-and-settings)
 - [Accessibility](#accessibility)
 - [Layout that follows the window](#layout-that-follows-the-window)
@@ -22,7 +24,7 @@ How Litmus is built, how to change it, and why it is built that way. Read the [R
 
 ## Code map
 
-`Litmus/` is grouped by what a file is for. The project uses synchronized folders, so a new file placed in one of these folders joins the target on its own; no project edit is needed.
+`LitmusApp/` is grouped by what a file is for. The project uses synchronized folders, so a new file placed in one of these folders joins the target on its own; no project edit is needed.
 
 | Folder | What lives there | Start reading at |
 |---|---|---|
@@ -31,12 +33,15 @@ How Litmus is built, how to change it, and why it is built that way. Read the [R
 | `Timer/` | Timer setup, the running timer on its circuit (`FocusTimerView`), start lights, Live Activity, notifications, widget sync | `TimerSetupView.swift`, `FocusTimerView.swift` |
 | `Explain/` | Speak, Sketch and Type, the race engineer's voice, hints, the review card | `ExplainView.swift` |
 | `Flashcards/` | Decks, the library and covers, revise mode, card narration, concept diagrams | `FlashcardLibrary.swift`, `FlashcardsView.swift` |
-| `Settings/` | Settings, accessibility, app blocking, profiles, onboarding | `SettingsView.swift` |
+| `Settings/` | Settings, accessibility, app blocking, learner profiles (two children can share an iPad), study calendar, onboarding | `SettingsView.swift` |
+| `Tutorial/` | The first-run tour (`CoachTour`): a demo the learner takes part in, shown once after setup and again from Settings | `CoachTour.swift` |
 | `Grading/` | The rule engine, graders, the coordinator, guardrails and the drift check | `RuleEngine.swift`, `GradingCoordinator.swift` |
-| `Curriculum/` | Compiled curriculum, the catalog, progress and streak storage | `CurriculumLoader.swift`, `StudyProgressManager.swift` |
+| `Curriculum/` | Compiled curriculum, the catalog, progress and streak storage, the iCloud progress backup | `CurriculumLoader.swift`, `StudyProgressManager.swift` |
 | `DesignSystem/` | Fonts, haptics, accessibility environment, layout helpers and shared models | `Accessibility.swift`, `WindowLayout.swift` |
 
-Resources (`Assets.xcassets`, the `ncert_*.json` chapter sources, `Compiled/`, videos and sounds) stay at the top of `Litmus/` because the app loads them from the bundle by name. `Info.plist` also stays there: the project excludes it from the target by its path.
+Resources stay in `LitmusApp/` because the app loads them from the bundle by name: `Assets.xcassets`, `Compiled/` (the compiled chapters the app reads), videos, sounds and `short_cards.json`. The authored chapter sources are in `LitmusApp/Resources/Chapters/` and the drift-check answers in `LitmusApp/Resources/Evaluation/`. `Info.plist` also stays there: the project excludes it from the target by its path.
+
+For every other folder (tools, tests, documents, leftovers) and which of them the app needs, see [PROJECT_MAP.md](PROJECT_MAP.md).
 
 Rules for adding code:
 
@@ -50,7 +55,7 @@ Rules for adding code:
 | | |
 |---|---|
 | Xcode | 26.6 or later |
-| Deployment target | iPadOS 18 to iPadOS 27 (the app also builds for iPhone) |
+| Deployment target | iPadOS and iOS 18 or later (iPad and iPhone), tested up to 27; the on-device model needs 26 or later |
 | Language | Swift 5 language mode, SwiftUI throughout |
 | Default isolation | `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`) |
 | Frameworks | SwiftUI, SwiftData, FoundationModels, Speech, AVFoundation, AVKit, PencilKit, Vision, NaturalLanguage, ActivityKit, WidgetKit, UserNotifications, BackgroundTasks |
@@ -62,7 +67,7 @@ The project has two targets.
 | `Litmus` | The app | `dev.Mohith.Litmus` |
 | `LitmusWidgets` | A widget extension, embedded in the app | `dev.Mohith.Litmus.LitmusWidgets` |
 
-Folders are Xcode *synchronized groups*: add a file to `Litmus/`, `LitmusWidgets/` or `Shared/` on disk and it joins its target, with no project edit. `Shared/` belongs to both targets. `Info.plist` in each folder is excluded from compiling and used as the target's Info file.
+Folders are Xcode *synchronized groups*: add a file to `LitmusApp/`, `LitmusWidgets/` or `Shared/` on disk and it joins its target, with no project edit. `Shared/` belongs to both targets. `Info.plist` in each folder is excluded from compiling and used as the target's Info file.
 
 ## How the app starts
 
@@ -87,7 +92,7 @@ Settings opens from the gear in the top right of Home and Timer, as a screen pus
 
 Full-screen moments are layered over the tabs by the router: the **start lights** (`StartLightsView`), the **cockpit** (`FocusTimerView`), the **Congratulations** card and the onboarding.
 
-Back buttons: pushed screens use the system's chevron-only back button (`minimalBackButton()` in `Shared/Compat.swift`; SwiftUI has no modifier for it, so it sets `backButtonDisplayMode` through UIKit). Screens that cover the navigation bar, such as the cockpit and the Explain flow, draw one white chevron button. Only the tab bar is red. Button text and back chevrons are white (`glassButton()` sets the tint to white); the blue accent (`AppTheme.accent`) is kept for prominent button fills, sliders and selection marks.
+Back buttons: pushed screens use the system's own back button, untouched (`minimalBackButton()` in `Shared/Compat.swift` is now a no-op kept so call sites stay readable; no UIKit is used). Screens that cover the navigation bar, such as the cockpit and the Explain flow, draw one white chevron button. Only the tab bar is red. Button text and back chevrons are white (`litmusGlassButton()` sets the tint to white); the blue accent (`AppTheme.accent`) is kept for prominent button fills, sliders and selection marks.
 
 ## The focus timer
 
@@ -142,16 +147,30 @@ For topics in the compiled curriculum, `FeedbackViewModel` runs the engine below
 
 ```
 answer ──▶ AnswerSorter ──▶ AttemptMachine ──▶ GradingCoordinator ──▶ RuleEngine ──▶ ProgressStore
-           (is it gradable?)  (fixed states)    (graders, bounded)     (fixed rules)   (SwiftData)
+           (is it gradable?)  (fixed states)    (model + code layers)   (fixed rules)   (SwiftData)
 ```
 
 1. **`AnswerSorter`** (in `AttemptMachine.swift`) decides whether an answer can be graded at all: empty, unintelligible, "I don't know" and off-topic answers never reach grading.
 2. **`AttemptMachine`** is a pure state machine: `ready`, `grading`, `awaitingFollowUp`, `correcting`, `finished` and the re-prompt states. The view model feeds events in and reads the state out.
-3. **`GradingCoordinator`** turns an answer into checked results. It runs the code checks, then the model graders in parallel batches, retries omitted IDs once, guards against keyword stuffing, and falls back to keyword matching if a batch fails or times out. Every model call is bounded in time.
-4. **`Graders`**: `CodeGrader` (checks that need no model), `ModelGrader` (the on-device model through a `ModelTransport`; its replies are checked, unknown IDs are dropped and anything that is not clearly true counts as "left out") and `LexicalGrader` (keyword fallback, never says no).
-   The grader prompts are built from the compiled chapter (`GradingContext`): the key-point and cause-link checks are told the class, subject, chapter, topic and the NCERT textbook passage as the source of truth; the misconception, relevance, comparison and quote checks get only the role line (the passage made the model less willing to flag a wrong idea). The model runs with permissive guardrails, which apply to string generation only; its reply is just true/false or copied words. Measured results and how to repeat them are in `Curriculum/official/EXPERIMENT_instructions.md` and `Tools/model_experiments/`.
-5. **`RuleEngine`** is pure: no I/O, no clock, no model. The same checked results always give the same `EvaluationOutcome`. This is what keeps the verdict explainable and testable.
-6. **`ProgressStore`** writes progress to SwiftData, only from the outcome's own properties, so a provisional result can never be saved as confirmed mastery.
+3. **`GradingCoordinator`** turns an answer into checked results. Every layer has a switch in `GradingSettings`, with the measurement that decided it documented next to the switch. In order: the code checks; the model graders in parallel batches (15 s a batch, 30 s in all; omitted IDs are retried once; a failed or timed-out batch falls back to keyword matching); the keyword-stuffing guard; the re-check of a blocking "no"; the proof of every counted "yes" (a verbatim quote of at least four words, confirmed in context); the evidence lift and the phrase-rule lift (below); and `dropUnbackedYeses`.
+4. **`Graders`**: `CodeGrader` (checks that need no model: finite verb, keyword stuffing, term lists), `ModelGrader` (the on-device model through a `ModelTransport`; its replies are checked, unknown IDs are dropped and anything that is not clearly true counts as "left out") and `LexicalGrader` (phrase matching and the fallback, never says no).
+   The grader prompts are built from the compiled chapter (`GradingContext`): the key-point and cause-link checks are told the class, subject, chapter, topic and the NCERT textbook passage as the source of truth; the misconception, relevance, comparison and quote checks get only the role line (the passage made the model less willing to report what a student said).
+5. **`RubricMatrix`** holds the PARAKH level mapping and the code layers that may overrule a model "no" (never to "Mastered"):
+   - `supportWithEvidence`: the student's own sentence contains the textbook evidence phrase, not negated.
+   - `supportWithPhrasing`: one sentence of the answer satisfies a compiled `acceptedPhrasings` rule of that check (see [Phrase rules](#phrase-rules)).
+   - `supportWithMeaning` (NLEmbedding): off, it did not separate right from wrong statements.
+6. **`RuleEngine`** is pure: no I/O, no clock, no model. The same checked results always give the same `EvaluationOutcome`. A pass needs every core key point and no stated misconception; supporting key points left out are listed, not held against the student. This is what keeps the verdict explainable and testable.
+7. **`ProgressStore`** writes progress to SwiftData, only from the outcome's own properties, so a provisional result can never be saved as confirmed mastery.
+
+### Phrase rules
+
+A check can carry `acceptedPhrasings`: groups of phrases that must all appear in one sentence of the answer (a sentence with a verb, no negation within three words before a phrase). Fields of a rule (`PhrasingRule` in `CompiledCurriculum.swift`): `all` (the anchor groups), `exclude`, `note`, `lemma` (match base forms, so "caused" matches "cause"), `generated` (derived by script, not hand written). A phrase ending in `*` matches any word that starts with it.
+
+- **Hand-written rules** exist for Civics Class 10 chapters 1 and 2 (and two older checks). Each has test sentences in a v3 file (`docs/civ10_ch1_base_additional_v3.json`, `docs/civ10_ch2_phrasing_rules.json`): `sayings` that must fire, `negatives` that must not, and misconception `wrongSayings` that must not lift any check. `Tools/validate_chapter_v3.py` checks the file, `Tools/model_experiments/run.sh phrasecheck` checks the compiled rules with the app's own matcher.
+- **Derived rules** (`"generated": true`) cover most other required checks: `python3 -I Tools/derive_phrasings.py candidates OUT.json`, then `GATE_IN=OUT.json GATE_OUT=gate.json Tools/model_experiments/run.sh gate`, then `apply OUT.json gate.json`; `strip` removes every derived rule. A candidate is kept only if it fires on its own key point's sentence and on none of the concept's misconception sentences, its other key points or 60 sampled sentences of other concepts. The derivation uses only the chapter's own text.
+- The compiler (`Tools/compile_curriculum.py`) refuses a hand rule with fewer than 3 groups or fewer than 2 phrases in a group, and requires a reviewer `note` when the key point has a misconception. Single-phrase groups are allowed only for derived rules.
+- Switches: `GradingSettings.phrasingSupport` (all rules) and `GradingSettings.generatedPhrasing` (derived ones only).
+- A rule can lift only a required key-point check whose model result is "no", "not sure" or "left out", never when the student stated a misconception on that key point, never for a keyword-stuffed answer or a list of terms, and never above "Likely mastered".
 
 ### Provisional results and the drift check
 
@@ -163,7 +182,7 @@ Transcripts are stored only on the device.
 
 ## The curriculum
 
-Chapters are authored as JSON in `Litmus/ncert_*.json` and compiled to `Litmus/Compiled/*.compiled.json`, which the app loads from its bundle (`CompiledCurriculumStore`). A file written by an unsupported compiler version is refused as a whole, so no chapter is half-understood.
+Chapters are authored as JSON in `LitmusApp/Resources/Chapters/ncert_*.json` and compiled to `LitmusApp/Compiled/*.compiled.json`, which the app loads from its bundle (`CompiledCurriculumStore`). A file written by an unsupported compiler version is refused as a whole, so no chapter is half-understood. The current content is 63 chapters, 961 concepts, 3,196 key points (2,259 core), 3,073 required checks, 825 misconceptions and 2,004 checks that carry phrase rules.
 
 | Content | Chapters |
 |---|---|
@@ -171,7 +190,11 @@ Chapters are authored as JSON in `Litmus/ncert_*.json` and compiled to `Litmus/C
 | Class 9 Science | 13 |
 | Class 10 Civics, Economics, History | 5 each |
 | Class 10 Geography | 7 |
-| Class 9 Social Science | 15 |
+| Class 9 Social Science (`ncert_ss_9`, `ncert_ss2_9`) | 9 + 6 |
+
+**The card text is the grading passage.** `cardText` of a concept is shown to the model as the source of truth for its key-point and cause-link checks (`GradingContext.passage`), and the in-app class test (`ClassTestRunner`) uses it as the "textbook" answer. It is not shown to students as a study card. A check can only be met if the card states its idea, so write or extend the card until it states every key point and every `requiredEvidence` phrase (`Tools/lint_chapter.py` checks this for new chapters). When a card is extended, add to the end, never in the middle: `ShortCards` builds the flashcard sentences from the start of the card. After any card change, run the card test on the topic (its own card as the answer, expected to pass; see [JSON_IMPROVEMENT_REPORT.md](JSON_IMPROVEMENT_REPORT.md)) and its labelled answers.
+
+New classes (6 to 8): [ADDING_CLASSES_6_TO_8.md](ADDING_CLASSES_6_TO_8.md), with a template and format guide in `docs/templates/`.
 
 To add or change a chapter:
 
@@ -181,7 +204,32 @@ python3 -I Tools/compile_curriculum.py migrate
 python3 -I Tools/compile_curriculum.py      # checks everything; writes nothing if it finds an error
 ```
 
-`Tools/chapters/dsl.py` builds a chapter from a short description and checks every quote against the extracted textbook text. A chapter cannot contain a quote that is not in the book. The compile step uses the same check. [`Curriculum/README.md`](../Curriculum/README.md) describes the folders, the follow-up question files and the release checks.
+`Tools/chapters/dsl.py` builds a chapter from a short description and checks every quote against the extracted textbook text. A chapter cannot contain a quote that is not in the book. The compile step uses the same check. [`Curriculum/README.md`](../Curriculum/README.md) describes the folders, the follow-up question files and the review report (`Curriculum/review_report.html`, rewritten by every compile). After a content change, run the engine tests, the `phrasecheck` mode and the benchmark (next section).
+
+## Improving grading: the workflow
+
+Grading can only be judged on answers, and real students' answers are not available, so the project keeps a **standing held-out benchmark**: `Tools/model_experiments/heldout_set.json` (185 developer-written answers on 44 concepts that no rule was built from). Its baseline, the rules for using it and the label conventions are in section 0 of [MODEL_REPORT.md](MODEL_REPORT.md).
+
+1. Make the change (a rule, a criterion, a setting). Keep the grading architecture as it is unless there is a measured reason.
+2. No-model checks first: `python3 -I Tools/compile_curriculum.py`, `Tools/run_engine_tests.sh`, `Tools/model_experiments/run.sh phrasecheck` (set `PREFIX=""` for every concept; `V3=...` for a v3 file; `STRESS_SET=...` with `FIRE_OUT=...` to see which rules fire on which answers).
+3. Test the rows the change touches with the real model, once with the change off and once on (`GENERATED=0|1`, `PHRASING=0|1`, `STRESS_SET`, `STRESS_OUT`), one model run at a time. A model run takes about 8 seconds an answer (290 answers: about 40 minutes).
+4. Run the benchmark: `Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2026-12-11_current.jsonl`. Accept the change only if correct passes do not drop, misconception and wrong-topic passes stay 0 and core-omission passes do not rise.
+5. If failures were looked at to find the cause, write a fresh held-out set before the next round and record its baseline in the report. Do not write rules from benchmark answers.
+6. Record the numbers and the limits in `docs/MODEL_REPORT.md`.
+
+Card-text test: `STRESS_SET=Tools/model_experiments/cardtext_all_set.json` runs every topic's own card as the answer (about 3 hours for 961 topics; keep the Mac awake, a sleep stretches a row to 12 to 15 minutes and can change its result, so re-run rows slower than 5 minutes). When this set is run on old and new data to judge a card change, use the same experiment binary and compare row by row.
+
+Notes that avoid mistakes: an answer that leaves out a fact of a supporting key point may pass by design; a model result is repeatable for the same input, so only affected rows need re-running; a labelled "must not pass" answer that really states the fact is a label problem, not a grading error.
+
+## Other parts worth knowing
+
+- **Profiles.** `ProfileStore` lets two learners share an iPad. The active profile is copied into the `learner_*` settings; each profile after the first has its own SwiftData store (`LitmusApp.container(for:)`).
+- **First-run tour.** `CoachTour` highlights the part of the screen a step is about while the learner tries it (`CoachTarget`, `CoachEvent`); nothing studied during the tour is saved. TipKit tips are in `LitmusTips`.
+- **iCloud backup.** `CloudBackup` keeps a small progress summary (no transcripts) in the learner's iCloud key-value store, so progress survives deleting the app. It degrades silently without an iCloud account, and also in a build without the iCloud key-value entitlement (a free developer team cannot sign it): `CloudBackup.probe()` writes a test value and treats a refused sync as unavailable.
+- **Flashcards.** `short_cards.json` is made offline by `Tools/short_cards/run.sh` with the same on-device model; each bullet is re-checked by `CardCheck` before it is shown (`ShortCards`, `OnDeviceFlashcardGenerator`).
+- **Timer length.** `TimerAdvisor` recommends a length from the number of core ideas and the length of the topic text.
+- **Class test (development builds only).** `ClassTestRunner`, started with the launch argument `-classTest "Class 10"`, grades every topic of a class on the device with the app's own grading code and writes `Documents/class_test_<class>.jsonl`; nothing is saved to progress.
+- **Push groundwork.** `PushRegistration` stores the APNs token for a later server; nothing is sent today.
 
 ## Data and settings
 
@@ -211,7 +259,7 @@ Reduce Motion is on when either the system's switch or the app's is on. Never us
 
 ## Layout that follows the window
 
-The sidebar changes the width of the content while it animates. Reading that width into state on every frame would rebuild the screen for every frame of the animation. `onSettledWidth` (`Litmus/DesignSystem/WindowLayout.swift`) reports the width once, when it first appears and again after it has stopped changing for 140 milliseconds.
+The sidebar changes the width of the content while it animates. Reading that width into state on every frame would rebuild the screen for every frame of the animation. `onSettledWidth` (`LitmusApp/DesignSystem/WindowLayout.swift`) reports the width once, when it first appears and again after it has stopped changing for 140 milliseconds.
 
 Home measures the width with a spacer that the content cannot widen. The content sits in an overlay of the spacer; measuring the content itself would make a wide layout widen its own container, and the layout would never shrink back.
 
@@ -221,14 +269,14 @@ Sizes on Home come from `d(_:)`, which scales the Figma design's points by the s
 
 The deployment target is iPadOS 18. Liquid Glass, the glass button styles, the scroll edge effect, `SpeechAnalyzer` and Foundation Models arrive in iPadOS 26, so none of them may be called directly.
 
-- **Glass and controls.** Use the helpers in `Shared/Compat.swift`: `glassBackground(in:)` (with `interactive:`, `clear:` and `tint:`), `glassButton()`, `glassProminentButton()` and `softScrollEdge(for:)`. On iPadOS 26 and later they draw the real thing; before that, a system material or bordered style.
+- **Glass and controls.** Use the helpers in `Shared/Compat.swift`: `litmusGlass(interactive:clear:tint:in:)`, `litmusGlassBackdrop(in:)`, `litmusGlassButton()`, `litmusProminentGlassButton()`, `litmusDestructiveGlassButton()` and `litmusSoftScrollEdge(for:)` (the glass helpers also follow Reduce Transparency and Increase Contrast). On iPadOS 26 and later they draw the real thing; before that, a system material or bordered style.
 - **Grading model.** `makeDefaultModelTransport()` returns the on-device model on iPadOS 26 and later and `UnavailableTransport` before that, so grading uses the keyword fallback and the best outcome is **Likely mastered**.
 - **Speech.** `LiveSpeechRecorder` uses `SpeechAnalyzer` on iPadOS 26 and later and the `SFSpeechRecognizer` path before that. The iPadOS 26 types are held type-erased because a stored property cannot be available only from a later system.
 - Any new use of an API newer than iPadOS 18 needs `#available(iOS 26.0, *)` and a fallback. Test on an iPadOS 18 simulator as well as the newest.
 
 ## App blocking (Screen Time)
 
-`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). `Litmus.entitlements` carries `com.apple.developer.family-controls`. It works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.**
+`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). **Check the entitlements before a device or TestFlight build.** The checked-in `Litmus.entitlements` holds only `com.apple.developer.ubiquity-kvstore-identifier` (the iCloud backup), and `LitmusWidgets.entitlements` is empty. They do not list `com.apple.developer.family-controls` or the App Group `group.dev.Mohith.Litmus` that `Shared/LitmusWidgetData.swift` uses to share the timer and streak data with the widgets. Add those capabilities in Xcode (Signing & Capabilities) for both targets when you need them. Family Controls works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.** An older copy of the release entitlements (Family Controls plus the App Group) is in `Litmus.release.entitlements` and `LitmusWidgets.release.entitlements` in the repository root; the Xcode project does not use them.
 
 A shield lives in the system, not in the app. `startBlocking(for:)` records when it must end, and `reconcileShield(coldLaunch:)` lifts a shield the app left behind: at every launch, and when the app becomes active after the lap's time has passed.
 
@@ -243,7 +291,7 @@ A shield lives in the system, not in the app. `startBlocking(for:)` records when
 
 ## Media and assets
 
-- **Asset catalog** (`Litmus/Assets.xcassets`): app colours, the characters, and the NCERT diagrams used by flashcards (`chem_*` and `bio_*`). A diagram is linked to its concept in `ConceptDiagrams.swift`.
+- **Asset catalog** (`LitmusApp/Assets.xcassets`): app colours, the characters, and the NCERT diagrams used by flashcards (`chem_*` and `bio_*`). A diagram is linked to its concept in `ConceptDiagrams.swift`.
 - **The engineer** is not a video. `EngineerAvatarView` animates the stills in the asset catalog live (a slow head sway, breathing, blinking).
 - **App icon.** `Logo_Litmus.icon`, made in Icon Composer.
 
@@ -252,13 +300,20 @@ A shield lives in the system, not in the app. `startBlocking(for:)` records when
 | Script | What it checks |
 |---|---|
 | `Tools/run_engine_tests.sh` | The rule engine's invariants, for every outcome of every concept |
-| `Tools/run_grader_tests.sh` | The graders against the compiled chapters |
+| `Tools/run_grader_tests.sh [--live]` | The graders against the compiled chapters (`--live` also uses the real model) |
 | `Tools/run_maintenance_tests.sh` | Clean-up, re-grading and the drift check |
 | `Tools/run_app_flow_tests.sh` | An attempt from answer to saved progress |
 | `Tools/run_drift_baseline.sh` | Re-measures the drift baseline with the real on-device model |
-| `Tools/release/release_gate.py` | The release gate: a held-out, human-labelled answer set decides whether grading can ship |
+| `Tools/run_regression_gate.sh` | Regression gate for the grading pipeline on the real model (about 15 minutes): the suites pass, no keyword list passes, no "must not pass" answer passes |
+| `Tools/run_benchmark.sh` | The standing held-out benchmark (185 answers plus 64 wrong-topic checks, about 35 minutes on the real model; `Tools/benchmark_summary.py` compares two result files) |
+| `Tools/model_experiments/run.sh <mode>` | Builds the experiment tool; modes `stress` (end to end on an answer set), `phrasecheck` and `gate` (no model, test phrase rules) and older comparison modes |
+| `Tools/topic_report.py [CARD_RESULT.jsonl] [--out PATH]` | No model: one row per topic (961) with rule coverage, evidence in the card, labelled answers, the card-test result and what to do; writes PATH.csv and PATH.md. Last run: `docs/benchmarks/topic_report_2026-12-11.*`, card test 905 of 961 pass (`docs/benchmarks/card_text_run_2026-12-11.jsonl`) |
+| `Tools/lint_chapter.py FILE.json [--strict]` | No model: checks a new chapter file (evidence phrases in the card, long or multi-part criteria, missing follow-ups) before it goes into `LitmusApp/Resources/Chapters/` |
+| `Tools/extract_pdf_text.swift FILE.pdf` | macOS only (PDFKit): writes the textbook text in the format of `Curriculum/pdf_text/*.txt` to standard output, so the compiler can check a new book's quotes |
+| `Tools/validate_chapter_v3.py FILE` | A hand-written rule file: sayings, negatives, wrong sayings, links |
+| `Tools/run_release_eval.sh`, `Tools/release/release_gate.py` | The release gate: a held-out, human-labelled answer set decides whether grading can ship |
 
-The scripts compile the engine's source files directly with `swiftc`, so keep the engine files free of UI imports. After changing the engine or the curriculum, run the engine tests.
+The scripts compile the engine's source files directly with `swiftc`, so keep the engine files free of UI imports. After changing the engine, the curriculum or any rule, run the engine tests. The model scripts need a Mac with Apple Intelligence and must never run two at once.
 
 ## Troubleshooting
 
@@ -268,11 +323,15 @@ The scripts compile the engine's source files directly with `swiftc`, so keep th
 
 **Grading is always "keyword" matching.** The on-device model is not available, for example on a simulator or a device without Apple Intelligence. The keyword grader is the fallback, and results can only be **Likely mastered** at best.
 
+**A phrase rule does not fire.** Check it with `Tools/model_experiments/run.sh phrasecheck`: the sentence needs a finite verb, every anchor group needs a phrase in that one sentence, a negation word within three words before a phrase blocks it, and the check must be a required key-point check whose model result was not "yes".
+
+**The compiler rejects a rule.** A hand rule needs at least 3 groups with at least 2 phrases each (`generated: true` rules may use single-phrase groups), only the keys `all`, `exclude`, `note`, `lemma` and `generated`, and a reviewer `note` on a key point that has a misconception.
+
 **A notification prompt covers the screen on first launch.** That is the system's permission prompt for notifications.
 
 ## Conventions
 
-- Names: a screen is named for what it shows and ends in `View` (`HomeView`, `TimerSetupView`, `ExplainView`); a file is named for the main type it holds. There is no app-wide prefix. Modifiers that add the app's own behaviour have plain verbs: `scaledFont`, `haptic`, `glassButton`, `glassBackground`.
+- Names: a screen is named for what it shows and ends in `View` (`HomeView`, `TimerSetupView`, `ExplainView`); a file is named for the main type it holds. There is no app-wide prefix. Modifiers that add the app's own behaviour have plain verbs: `scaledFont`, `haptic`, `litmusGlassButton`, `litmusGlass`.
 - Comments describe why, in plain sentences. Each file starts with a header that says what it is for.
 - New screens use the accessibility helpers, glass tiles and the back-button rules in [Navigation](#navigation).
 - Keep the engine pure: `RuleEngine` and `AttemptMachine` have no I/O, no clock and no model, so they can be tested exhaustively.

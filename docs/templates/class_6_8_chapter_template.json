@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "SAMPLE: replace with the real book title and part",
+  "chapterNumber": 1,
+  "chapterName": "How Plants Make Food (sample chapter)",
+  "sourceStatus": "SAMPLE. Built from docs/templates/sample_textbook_text.txt, which is text written for this template. For a real chapter name the NCERT PDF and its reprint here.",
+  "pageVerification": {
+    "status": "confirmed",
+    "edition": "SAMPLE edition, chapter pp. 1-2",
+    "note": "Pages are the printed page numbers. Quotes are checked automatically against the extracted PDF text (pageOffset = printed page minus PDF page label)."
+  },
+  "review": {
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "note": "A person sets status to \"approved\" after reading the chapter in Curriculum/review_report.html."
+  },
+  "articulationChecks": [
+    {
+      "id": "chk_sample_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true
+    },
+    {
+      "id": "chk_sample_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example photosynthesis, chlorophyll, stomata, guard cells, glucose, starch.",
+      "isRequired": true
+    }
+  ],
+  "chapterVocabulary": [
+    "photosynthesis",
+    "chlorophyll",
+    "stomata",
+    "guard cells",
+    "glucose",
+    "starch",
+    "carbon dioxide",
+    "oxygen",
+    "water vapour"
+  ],
+  "topics": [
+    {
+      "topicId": "sample_sci7_ch1_t1",
+      "title": "Plants and their food",
+      "concepts": [
+        {
+          "conceptId": "sample_sci7_ch1_t1_c1",
+          "label": "How Plants Make Food",
+          "headingType": "heading",
+          "sourcePages": [
+            1
+          ],
+          "cardText": "Green plants make their own food. They do not take food from the soil. The soil gives plants water and minerals, but the food is made in the leaves. The process by which green plants make food is called photosynthesis. For photosynthesis, a plant needs sunlight, water and carbon dioxide. The leaves have a green substance called chlorophyll. Chlorophyll traps the energy of sunlight. In the leaves, the plant uses the energy of sunlight to change water and carbon dioxide into glucose, a kind of sugar, and oxygen. The oxygen is released into the air. The extra glucose is stored in the plant as starch.",
+          "hint": "What does a green plant need, and what does it make?",
+          "probe": "Explain how a green plant makes its food.",
+          "causeChain": "Sunlight, water and carbon dioxide reach the leaves -> chlorophyll traps the energy of sunlight -> the plant makes glucose and releases oxygen",
+          "causeLinks": [
+            {
+              "id": "lnk_sample_photosynthesis_chain",
+              "linksChecks": [
+                "chk_sample_ingredients",
+                "chk_sample_chlorophyll",
+                "chk_sample_products"
+              ],
+              "criterion": "Connects what the plant takes in (sunlight, water, carbon dioxide) to what it makes (glucose and oxygen).",
+              "isRequired": true
+            }
+          ],
+          "keyPoints": [
+            {
+              "id": "sample_s1_c1_kp1",
+              "weight": 2,
+              "role": "core",
+              "text": "Green plants make their own food. They do not take food from the soil. The soil gives plants water and minerals, but the food is made in the leaves. The process by which green plants make food is called photosynthesis.",
+              "followUp": "A farmer says plants eat the soil, like animals eat grass. What would you tell the farmer?",
+              "assessment": {
+                "requiredEvidence": [
+                  "make their own food",
+                  "do not take food from the soil",
+                  "food is made in the leaves",
+                  "photosynthesis"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_sample_own_food",
+                    "criterion": "States that green plants make their own food in their leaves, and do not take it from the soil.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": [
+                  "misc_sample_food_from_soil"
+                ]
+              }
+            },
+            {
+              "id": "sample_s1_c1_kp2",
+              "weight": 2,
+              "role": "core",
+              "text": "For photosynthesis, a plant needs sunlight, water and carbon dioxide. The leaves have a green substance called chlorophyll. Chlorophyll traps the energy of sunlight.",
+              "followUp": "Why does a plant kept for many days in a dark cupboard turn pale and stop growing?",
+              "assessment": {
+                "requiredEvidence": [
+                  "sunlight, water and carbon dioxide",
+                  "green substance called chlorophyll",
+                  "traps the energy of sunlight"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_sample_ingredients",
+                    "criterion": "Names the three things a plant needs for photosynthesis: sunlight, water and carbon dioxide.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sample_chlorophyll",
+                    "criterion": "States that chlorophyll, the green substance in leaves, traps the energy of sunlight.",
+                    "isRequired": true,
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "chlorophyll*",
+                            "green substance*",
+                            "green pigment*"
+                          ],
+                          [
+                            "trap*",
+                            "absorb*",
+                            "capture*",
+                            "catch*"
+                          ],
+                          [
+                            "sunlight*",
+                            "sun light*",
+                            "light*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "sample_s1_c1_kp3",
+              "weight": 1,
+              "role": "supporting",
+              "text": "In the leaves, the plant uses the energy of sunlight to change water and carbon dioxide into glucose, a kind of sugar, and oxygen. The oxygen is released into the air. The extra glucose is stored in the plant as starch.",
+              "followUp": "What happens to the extra food a plant makes and does not use at once?",
+              "assessment": {
+                "requiredEvidence": [
+                  "change water and carbon dioxide into glucose",
+                  "oxygen is released",
+                  "stored in the plant as starch"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_sample_products",
+                    "criterion": "States that photosynthesis changes water and carbon dioxide into glucose and oxygen.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sample_starch",
+                    "criterion": "States that the extra glucose is stored in the plant as starch.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            }
+          ],
+          "acceptedExamples": [
+            "Activity: a plant kept in a dark cupboard turns pale because it cannot make food without light"
+          ],
+          "extraExamplesOk": [],
+          "misconceptions": [
+            {
+              "id": "misc_sample_food_from_soil",
+              "wrong": "Plants take their food from the soil.",
+              "fix": "Plants make their own food in the leaves; the soil gives them only water and minerals."
+            }
+          ],
+          "verify": [
+            {
+              "page": 1,
+              "quote": "Green plants make their own food.",
+              "supports": [
+                "sample_s1_c1_kp1"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "They do not take food from the soil.",
+              "supports": [
+                "sample_s1_c1_kp1"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "The process by which green plants make food is called photosynthesis.",
+              "supports": [
+                "sample_s1_c1_kp1"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "For photosynthesis, a plant needs sunlight, water and carbon dioxide.",
+              "supports": [
+                "sample_s1_c1_kp2"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "Chlorophyll traps the energy of sunlight.",
+              "supports": [
+                "sample_s1_c1_kp2"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "The oxygen is released into the air.",
+              "supports": [
+                "sample_s1_c1_kp3"
+              ]
+            },
+            {
+              "page": 1,
+              "quote": "The extra glucose is stored in the plant as starch.",
+              "supports": [
+                "sample_s1_c1_kp3"
+              ]
+            }
+          ]
+        },
+        {
+          "conceptId": "sample_sci7_ch1_t1_c2",
+          "label": "Stomata: Tiny Doors in Leaves",
+          "headingType": "heading",
+          "sourcePages": [
+            2
+          ],
+          "cardText": "Leaves have tiny pores called stomata. Carbon dioxide from the air enters the leaf through the stomata. Oxygen and water vapour leave the leaf through the stomata too. Each stoma is surrounded by two guard cells. The guard cells open and close the stoma.",
+          "hint": "How do gases move in and out of a leaf?",
+          "probe": "Explain what stomata are and how they work.",
+          "causeChain": "Guard cells open the stomata -> carbon dioxide enters the leaf and oxygen and water vapour leave -> guard cells close the stomata",
+          "causeLinks": [
+            {
+              "id": "lnk_sample_stomata_chain",
+              "linksChecks": [
+                "chk_sample_stomata_co2",
+                "chk_sample_guard_cells"
+              ],
+              "criterion": "Connects the guard cells opening and closing the stomata to gases moving in and out of the leaf.",
+              "isRequired": true
+            }
+          ],
+          "keyPoints": [
+            {
+              "id": "sample_s1_c2_kp1",
+              "weight": 2,
+              "role": "core",
+              "text": "Leaves have tiny pores called stomata. Carbon dioxide from the air enters the leaf through the stomata.",
+              "followUp": "A leaf is covered with a thin layer of wax paper. Why would the plant struggle to make food?",
+              "assessment": {
+                "requiredEvidence": [
+                  "tiny pores called stomata",
+                  "carbon dioxide from the air enters the leaf"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_sample_stomata_co2",
+                    "criterion": "States that leaves have tiny pores called stomata through which carbon dioxide from the air enters.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "sample_s1_c2_kp2",
+              "weight": 2,
+              "role": "core",
+              "text": "Oxygen and water vapour leave the leaf through the stomata too. Each stoma is surrounded by two guard cells. The guard cells open and close the stoma.",
+              "followUp": "What controls whether a stoma is open or closed?",
+              "assessment": {
+                "requiredEvidence": [
+                  "oxygen and water vapour leave the leaf",
+                  "two guard cells",
+                  "open and close the stoma"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_sample_stomata_out",
+                    "criterion": "States that oxygen and water vapour leave the leaf through the stomata.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sample_guard_cells",
+                    "criterion": "States that two guard cells around each stoma open and close it.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": [
+                  "misc_sample_stomata_only_in"
+                ]
+              }
+            }
+          ],
+          "acceptedExamples": [],
+          "extraExamplesOk": [],
+          "misconceptions": [
+            {
+              "id": "misc_sample_stomata_only_in",
+              "wrong": "Stomata are only for taking in carbon dioxide.",
+              "fix": "Stomata also let oxygen and water vapour leave the leaf."
+            }
+          ],
+          "verify": [
+            {
+              "page": 2,
+              "quote": "Leaves have tiny pores called stomata.",
+              "supports": [
+                "sample_s1_c2_kp1"
+              ]
+            },
+            {
+              "page": 2,
+              "quote": "Carbon dioxide from the air enters the leaf through the stomata.",
+              "supports": [
+                "sample_s1_c2_kp1"
+              ]
+            },
+            {
+              "page": 2,
+              "quote": "Oxygen and water vapour leave the leaf through the stomata too.",
+              "supports": [
+                "sample_s1_c2_kp2"
+              ]
+            },
+            {
+              "page": 2,
+              "quote": "The guard cells open and close the stoma.",
+              "supports": [
+                "sample_s1_c2_kp2"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

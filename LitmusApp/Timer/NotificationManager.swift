@@ -263,7 +263,10 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     private func authorizedOrAsk() async -> Bool {
         switch await center.notificationSettings().authorizationStatus {
         case .authorized, .provisional, .ephemeral: return true
-        case .notDetermined: return (try? await center.requestAuthorization(options: [.alert, .sound])) == true
+        case .notDetermined:
+            // The tour's timer is not saved, so it is not the moment to ask: the first real session asks instead
+            if CoachTourState.shared.isShowing { return false }
+            return (try? await center.requestAuthorization(options: [.alert, .sound])) == true
         default: return false
         }
     }

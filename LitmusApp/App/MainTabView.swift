@@ -580,6 +580,9 @@ struct MainTabView: View {
             .navigationBarTitleDisplayMode(showSettings ? .large : .inline)
             // Hidden under Settings too, so its large title arrives with its own bar instead of growing out of this one
             .toolbarVisibility(showSettings || usesControlsBar ? .hidden : .visible, for: .navigationBar)
+            // Before iOS 26 the empty bar stays (taking it away moves every page up), but its blur is switched off: it drew over
+            // the profile picture and Settings when the page scrolled
+            .toolbarBackground(LitmusTopControlsBar.isSupported ? .automatic : .hidden, for: .navigationBar)
             // The profile picture and Settings, a little way down from the top edge. They are drawn over the tab's content (not
             // in the navigation bar, whose items are rebuilt each time a screen is pushed and popped, which made them flicker).
             // Liquid Glass is around Settings alone.
@@ -597,8 +600,15 @@ struct MainTabView: View {
                     .padding(.trailing, isPhoneLandscape && selectedTab == .home ? 42 : 16)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
+            // Before iOS 26 the controls are the navigation bar's own trailing items (SwiftUI toolbar): the bar is there anyway,
+            // so they are never under it, and they take touches like any bar button
+            .toolbar {
+                if !LitmusTopControlsBar.isSupported {
+                    ToolbarItem(placement: .topBarTrailing) { cornerControls }
+                }
+            }
             .overlay(alignment: .topTrailing) {
-                if !usesControlsBar {
+                if !usesControlsBar && LitmusTopControlsBar.isSupported {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept

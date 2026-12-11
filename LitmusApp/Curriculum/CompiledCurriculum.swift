@@ -136,6 +136,13 @@ nonisolated struct PhrasingRule: Codable, Sendable, Equatable {
     /// Phrases that cancel the rule when they appear in the same sentence (for example the opposite route's name), so a sentence
     /// that attributes the anchor words to the wrong idea cannot lift the check.
     var exclude: [String]? = nil
+    /// True: words are matched by their base form (NaturalLanguage lemmas), so "gave" and "given" both match "give". A phrase
+    /// may also end in "*" to match any word that starts with it ("dominan*" matches "dominance" and "dominate"); this works for
+    /// every rule, lemma or not.
+    var lemma: Bool? = nil
+    /// True for rules derived by `Tools/derive_phrasings.py` from the chapter's own text and checked by tests, not written or
+    /// reviewed by a person. They can be switched off as a group (`GradingSettings.generatedPhrasing`).
+    var generated: Bool? = nil
 }
 
 nonisolated struct CompiledCauseLink: Codable, Sendable, Equatable {

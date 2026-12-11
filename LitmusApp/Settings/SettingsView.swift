@@ -280,7 +280,16 @@ struct SettingsView: View {
     @AppStorage("learner_grade") private var learnerGrade = "Grade 10"
     @AppStorage("learner_curriculum") private var learnerCurriculum = "NCERT"
 
-    private enum Screen: Hashable { case about, accessibility, appBlocking, privacy }
+    @ObservedObject private var backup = CloudBackup.shared
+
+    /// The language Litmus is showing now, written in that language (it has English only until translations are added).
+    private var currentLanguageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return (locale.localizedString(forLanguageCode: code) ?? "English").localizedCapitalized
+    }
+
+    private enum Screen: Hashable { case about, accessibility, appBlocking, privacy, iCloud }
     @State private var selection: Screen = .about
 
     /// Pushed on a navigation stack that already exists (from the gear): the stack's own back button returns. Presented
@@ -349,6 +358,7 @@ struct SettingsView: View {
         case .accessibility: return "Accessibility"
         case .appBlocking: return "App Blocking"
         case .privacy: return "Privacy & Data"
+        case .iCloud: return "iCloud Backup"
         }
     }
 
@@ -358,6 +368,7 @@ struct SettingsView: View {
         case .accessibility: AccessibilitySettingsView()
         case .appBlocking: AppBlockingView()
         case .privacy: PrivacyView()
+        case .iCloud: ICloudBackupView()
         }
     }
 
@@ -424,13 +435,27 @@ struct SettingsView: View {
         SettingsGroup(inset: 58) {
             navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
             navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
-            // English is the only language, so this is a plain value, not something to open
-            LabeledContent {
-                Text("English")
-            } label: {
-                SettingsLabel(title: "Language", symbol: "globe", color: .gray)
+            navRow(.iCloud, split: split) {
+                HStack {
+                    SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
+                    Spacer(minLength: 8)
+                    Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
+                }
             }
-            .settingsRow()
+            // Apple keeps each app's language in the Settings app (Settings > Litmus > Language), so this row opens it
+            // there and shows the language Litmus is using now
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            } label: {
+                HStack {
+                    SettingsLabel(title: "Language", symbol: "globe", color: .gray)
+                    Spacer(minLength: 8)
+                    Text(currentLanguageName).foregroundStyle(.secondary)
+                    Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(SettingsRowButton())
+            .accessibilityHint("Opens Litmus in the Settings app, where its language is chosen")
         }
         SettingsGroup(inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
@@ -809,19 +834,68 @@ struct AboutYouView: View {
     }
 }
 
+// MARK: - iCloud Backup
+
+struct ICloudBackupView: View {
+    @ObservedObject private var backup = CloudBackup.shared
+    @State private var confirmRestore = false
+
+    private var isOn: Bool { backup.availability == .available }
+    private var lastBackup: String {
+        guard isOn, let date = backup.lastBackup else { return "Never" }
+        return date.formatted(.relative(presentation: .named))
+    }
+
+    var body: some View {
+        SettingsScroll {
+            // What is happening now: one fact to a row, the value on the trailing edge (the standard list layout)
+            SettingsGroup(footer: isOn
+                          ? "Your progress is backed up automatically. Only a summary is kept, never your spoken answers."
+                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.", inset: 58) {
+                LabeledContent {
+                    Text(isOn ? "On" : "Off")
+                } label: {
+                    SettingsLabel(title: "Status", symbol: "icloud.fill", color: .blue)
+                }
+                .settingsRow()
+                LabeledContent {
+                    Text(lastBackup)
+                } label: {
+                    SettingsLabel(title: "Last Backup", symbol: "clock.fill", color: .gray)
+                }
+                .settingsRow()
+            }
+            // What can be done: each action reads as an action (an icon, left aligned) and dims when it cannot be used
+            SettingsGroup(footer: backup.message
+                          ?? "Restoring adds anything missing on this \(DeviceKind.name) and never replaces newer progress.", inset: 58) {
+                Button { backup.message = backup.backUpNow() ? "Backed up just now." : "Couldn’t back up right now." } label: {
+                    SettingsLabel(title: "Back Up Now", symbol: "icloud.and.arrow.up.fill", color: .blue)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(!isOn)
+                .opacity(isOn ? 1 : 0.4)
+                Button { confirmRestore = true } label: {
+                    SettingsLabel(title: "Restore from iCloud", symbol: "icloud.and.arrow.down.fill", color: .green)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(!isOn || !backup.hasBackup)
+                .opacity(isOn && backup.hasBackup ? 1 : 0.4)
+                .confirmationDialog("Restore from iCloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
+                    Button("Restore") { backup.restore() }
+                } message: {
+                    Text("Progress from your iCloud backup is added to this \(DeviceKind.name). Newer progress here is kept.")
+                }
+            }
+        }
+        .settingsScreen("iCloud Backup")
+    }
+}
+
 // MARK: - Privacy & Data
 
 struct PrivacyView: View {
     @ObservedObject private var progress = StudyProgressManager.shared
     @State private var confirmDelete = false
-    @ObservedObject private var backup = CloudBackup.shared
-    @State private var confirmRestore = false
-
-    private var backupStatus: String {
-        guard backup.availability == .available else { return "iCloud is off" }
-        guard let date = backup.lastBackup else { return "Not yet" }
-        return date.formatted(.relative(presentation: .named))
-    }
 
     var body: some View {
         SettingsScroll {
@@ -829,31 +903,6 @@ struct PrivacyView: View {
                 note("mic", .red, "Your voice and speech", "Speech is turned into text on this \(DeviceKind.name) when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
                 note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
                 note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name). A summary of your progress (never your spoken answers) is also kept in your private iCloud, so it can come back if Litmus is deleted.")
-            }
-            SettingsGroup(footer: backup.availability == .available
-                          ? (backup.message ?? "Backed up automatically. Restoring adds anything missing here and never replaces newer progress.")
-                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.") {
-                LabeledContent {
-                    Text(backupStatus)
-                } label: {
-                    SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
-                }
-                .settingsRow()
-                Button { backup.message = backup.backUpNow() ? "Backed up just now." : "Couldn’t back up right now." } label: {
-                    Text("Back Up Now").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(SettingsRowButton())
-                .disabled(backup.availability != .available)
-                Button { confirmRestore = true } label: {
-                    Text("Restore from iCloud").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(SettingsRowButton())
-                .disabled(backup.availability != .available || !backup.hasBackup)
-                .confirmationDialog("Restore from iCloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
-                    Button("Restore") { backup.restore() }
-                } message: {
-                    Text("Progress from your iCloud backup is added to this \(DeviceKind.name). Newer progress here is kept.")
-                }
             }
             SettingsGroup(footer: "Streaks, study minutes and sessions are cleared. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {

@@ -38,6 +38,9 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// that opted-in check (capped at Likely mastered). On: measured in docs/MODEL_REPORT.md section 8d; only concepts whose
     /// compiled checks carry `acceptedPhrasings` (two so far) are affected.
     var phrasingSupport = true
+    /// Rules marked `generated` (derived from the chapter's own text by Tools/derive_phrasings.py, not hand written) take part in
+    /// `phrasingSupport`. Off: only the hand-written rules lift a check. Measured in docs/MODEL_REPORT.md section 8z.
+    var generatedPhrasing = true
     /// A model "no" on a key point whose criterion clearly overlaps the answer is asked again about only the best-matching sentence(s). A
     /// yes counts only with a genuine quote that is confirmed in context. Off by default: measured on 2026-11-20 it re-asked 22 of 100 dev
     /// answers and flipped one row (see docs/MODEL_REPORT.md 8j).
@@ -205,7 +208,8 @@ nonisolated struct GradingCoordinator: Sendable {
         }
         if settings.phrasingSupport {
             log.phrasingSupported = RubricMatrix.supportWithPhrasing(&results, concept: concept, catalog: catalog, transcript: answer,
-                                                                     keywordStuffing: log.keywordStuffing)
+                                                                     keywordStuffing: log.keywordStuffing,
+                                                                     includeGenerated: settings.generatedPhrasing)
         }
         dropUnbackedYeses(&results, concept: concept, transcript: answer, log: &log)
         let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)

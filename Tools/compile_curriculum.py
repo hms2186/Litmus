@@ -459,8 +459,8 @@ def validate_phrasings(check, assessment, findings):
     if cid.startswith(("mchk_", "lnk_", "chk_relevance")):
         findings.error(cid, "acceptedPhrasings is only allowed on key-point checks")
     for rule in rules:
-        if not isinstance(rule, dict) or set(rule) - {"all", "note", "exclude"}:
-            findings.error(cid, "each phrasing rule has only 'all', 'note' and 'exclude'")
+        if not isinstance(rule, dict) or set(rule) - {"all", "note", "exclude", "lemma", "generated"}:
+            findings.error(cid, "each phrasing rule has only 'all', 'note', 'exclude', 'lemma' and 'generated'")
             continue
         excl = rule.get("exclude", [])
         if not isinstance(excl, list) or any(not isinstance(x, str) or not norm_words(x) for x in excl):
@@ -470,7 +470,9 @@ def validate_phrasings(check, assessment, findings):
             findings.error(cid, "a phrasing rule needs at least 3 anchor groups")
             continue
         for group in groups:
-            if not isinstance(group, list) or len(group) < 2:
+            # a rule derived by Tools/derive_phrasings.py (generated: true) may use single-phrase groups: it asks for 3 or more
+            # salient words of the criterion to appear in one sentence
+            if not isinstance(group, list) or len(group) < (1 if rule.get("generated") is True else 2):
                 findings.error(cid, "every anchor group needs at least 2 phrases")
                 continue
             for phrase in group:

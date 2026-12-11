@@ -120,32 +120,12 @@ extension View {
 }
 
 
-/// SwiftUI has no modifier for the chevron-only back button short of `toolbarRole(.editor)`, which also moves the title to the
-/// leading edge. UIKit's own `backButtonDisplayMode = .minimal` gives the chevron alone and leaves the title centred.
-private struct MinimalBackButton: UIViewControllerRepresentable {
-    final class Controller: UIViewController {
-        override func didMove(toParent parent: UIViewController?) { super.didMove(toParent: parent); apply() }
-        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); apply() }
-        private func apply() {
-            var controller: UIViewController? = parent
-            while let current = controller {
-                // Only when it differs: touching the navigation item makes the bar lay its title out again
-                if current.navigationItem.backButtonDisplayMode != .minimal { current.navigationItem.backButtonDisplayMode = .minimal }
-                controller = current.parent
-            }
-        }
-    }
-    func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) {}
-}
-
 extension View {
     /// A pushed screen's title, native: the bar's inline title, centred, with the back button showing only its chevron.
     func centeredTitle(_ title: String) -> some View {
         self
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
-            .background { MinimalBackButton().frame(width: 0, height: 0) }
     }
 
     /// A pushed screen whose content scrolls: the large title at the left under the bar, which collapses into the centred
@@ -154,13 +134,10 @@ extension View {
         self
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.large)
-            .background { MinimalBackButton().frame(width: 0, height: 0) }
     }
 
-    /// Chevron-only back button on a pushed screen that sets its own title elsewhere.
-    func minimalBackButton() -> some View {
-        self.background { MinimalBackButton().frame(width: 0, height: 0) }
-    }
+    /// A pushed screen that sets its own title elsewhere: the system's back button, untouched.
+    func minimalBackButton() -> some View { self }
 }
 
 

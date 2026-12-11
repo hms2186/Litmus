@@ -95,13 +95,53 @@
                     "id": "chk_geo7_tr_need",
                     "criterion": "States that goods and services must move from supply locations to demand locations, which necessitates transport.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "locati*"
+                          ],
+                          [
+                            "necess*"
+                          ],
+                          [
+                            "supply*"
+                          ],
+                          [
+                            "servic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_tr_prereq",
                     "criterion": "States that the pace of development depends on production as well as movement of goods and services, so efficient transport is a prerequisite for fast development.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "pace"
+                          ],
+                          [
+                            "servic*"
+                          ],
+                          [
+                            "depend*"
+                          ],
+                          [
+                            "well"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -125,7 +165,24 @@
                     "id": "chk_geo7_tr_classes",
                     "criterion": "States that transport is classified into land, water and air transport.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "classi*"
+                          ],
+                          [
+                            "transp*"
+                          ],
+                          [
+                            "land"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -149,7 +206,24 @@
                     "id": "chk_geo7_tr_comp",
                     "criterion": "States that transport, communication and trade are complementary to each other.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "transp*"
+                          ],
+                          [
+                            "comple*"
+                          ],
+                          [
+                            "trade"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_tr_linked",
@@ -229,7 +303,28 @@
                     "id": "chk_geo7_rd_preceded",
                     "criterion": "States that roadways preceded railways and still have an edge because they are easy to build and maintain.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "edge"
+                          ],
+                          [
+                            "mainta*"
+                          ],
+                          [
+                            "still"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -257,13 +352,53 @@
                     "id": "chk_geo7_rd_cost",
                     "criterion": "States that the construction cost of roads is much lower than that of railway lines.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "constr*"
+                          ],
+                          [
+                            "road"
+                          ],
+                          [
+                            "cost"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_rd_terrain",
                     "criterion": "States that roads can traverse dissected, undulating topography and higher gradients of slopes, such as mountains like the Himalayas.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "traver*"
+                          ],
+                          [
+                            "gradie*"
+                          ],
+                          [
+                            "undula*"
+                          ],
+                          [
+                            "dissec*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -364,7 +499,27 @@
                     "id": "chk_geo7_rd_gq",
                     "criterion": "States that the Golden Quadrilateral Super Highways link Delhi-Kolkata-Chennai-Mumbai and Delhi by six-lane highways.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "quadri*"
+                          ],
+                          [
+                            "lane"
+                          ],
+                          [
+                            "golden*"
+                          ],
+                          [
+                            "super"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_rd_gq_aim",
@@ -427,7 +582,28 @@
                     "id": "chk_geo7_rd_sh",
                     "criterion": "States that State Highways link a state capital with different district headquarters, and District Roads connect district headquarters with other places of the district.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "headqu*"
+                          ],
+                          [
+                            "highwa*"
+                          ],
+                          [
+                            "road"
+                          ],
+                          [
+                            "capita*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -525,7 +701,27 @@
                     "id": "chk_geo7_bro_role",
                     "criterion": "States that the Border Roads Organisation constructs and maintains roads in the bordering areas of the country.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "border*"
+                          ],
+                          [
+                            "border*"
+                          ],
+                          [
+                            "constr*"
+                          ],
+                          [
+                            "road"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_bro_1960",
@@ -555,7 +751,27 @@
                     "id": "chk_geo7_bro_access",
                     "criterion": "States that border roads have improved accessibility in areas of difficult terrain and helped their economic development.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "terrai*"
+                          ],
+                          [
+                            "access*"
+                          ],
+                          [
+                            "road"
+                          ],
+                          [
+                            "diffic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -634,13 +850,56 @@
                     "id": "chk_geo7_met_metalled",
                     "criterion": "States that metalled roads are made of cement, concrete or bitumen and are therefore all weather roads.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bitume*"
+                          ],
+                          [
+                            "weathe*"
+                          ],
+                          [
+                            "concre*"
+                          ],
+                          [
+                            "cement*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_met_unmetalled",
                     "criterion": "States that unmetalled roads go out of use in the rainy season.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unmeta*"
+                          ],
+                          [
+                            "rainy",
+                            "rainie"
+                          ],
+                          [
+                            "season*"
+                          ],
+                          [
+                            "road"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -700,7 +959,27 @@
                     "id": "chk_geo7_rail_principal",
                     "criterion": "States that railways are the principal mode of transportation for freight and passengers in India.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "freigh*"
+                          ],
+                          [
+                            "passen*"
+                          ],
+                          [
+                            "mode"
+                          ],
+                          [
+                            "railwa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_rail_long",
@@ -731,13 +1010,53 @@
                     "id": "chk_geo7_rail_integrate",
                     "criterion": "States that Indian Railways have been a great integrating force for more than 150 years.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "150"
+                          ],
+                          [
+                            "integr*"
+                          ],
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "great"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_rail_economy",
                     "criterion": "States that railways bind the economic life of the country and accelerate the development of industry and agriculture.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bind"
+                          ],
+                          [
+                            "accele*"
+                          ],
+                          [
+                            "agricu*"
+                          ],
+                          [
+                            "railwa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -785,7 +1104,27 @@
                     "id": "chk_geo7_rail_importance",
                     "criterion": "States that railways have become more important in the national economy than all other means of transport put together.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "togeth*"
+                          ],
+                          [
+                            "become*"
+                          ],
+                          [
+                            "transp*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -848,7 +1187,27 @@
                     "id": "chk_geo7_rail_factors",
                     "criterion": "States that the distribution of the railway network has been influenced by physiographic, economic and administrative factors.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "physio*"
+                          ],
+                          [
+                            "admini*"
+                          ],
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "influe*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -874,7 +1233,27 @@
                     "id": "chk_geo7_rail_plains",
                     "criterion": "States that the northern plains, with vast level land, high population density and rich agricultural resources, provided the most favourable conditions for railways.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "northe*"
+                          ],
+                          [
+                            "favour*"
+                          ],
+                          [
+                            "plain"
+                          ],
+                          [
+                            "densit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_rail_rivers",
@@ -913,7 +1292,28 @@
                     "id": "chk_geo7_rail_himalaya",
                     "criterion": "States that the Himalayan regions are unfavourable for railways due to high relief, sparse population and lack of economic opportunities.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unfavo*"
+                          ],
+                          [
+                            "lack"
+                          ],
+                          [
+                            "sparse*"
+                          ],
+                          [
+                            "relief*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1108,7 +1508,27 @@
                     "id": "chk_geo7_pipe_uses",
                     "criterion": "States that pipelines transport crude oil, petroleum products and natural gas from fields to refineries, fertilizer factories and thermal power plants.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "crude"
+                          ],
+                          [
+                            "refine*"
+                          ],
+                          [
+                            "therma*"
+                          ],
+                          [
+                            "petrol*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1164,13 +1584,57 @@
                     "id": "chk_geo7_pipe_cost",
                     "criterion": "States that the initial cost of laying pipelines is high but subsequent running costs are minimal.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "laying*"
+                          ],
+                          [
+                            "minima*"
+                          ],
+                          [
+                            "pipeli*"
+                          ],
+                          [
+                            "subseq*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_pipe_loss",
                     "criterion": "States that pipelines rule out trans-shipment losses or delays.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tran"
+                          ],
+                          [
+                            "shipme*"
+                          ],
+                          [
+                            "delay",
+                            "delaie"
+                          ],
+                          [
+                            "loss",
+                            "losse"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1372,7 +1836,27 @@
                     "id": "chk_geo7_port_sea",
                     "criterion": "States that India's trade with foreign countries is carried from ports on the coast, with 95 per cent of trade volume moved by sea.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coast"
+                          ],
+                          [
+                            "port"
+                          ],
+                          [
+                            "carrie*"
+                          ],
+                          [
+                            "foreig*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1462,7 +1946,28 @@
                     "id": "chk_geo7_wp_kandla",
                     "criterion": "States that Deendayal (Kandla) was the first port developed after Independence to ease trade on Mumbai port after the loss of Karachi to Pakistan.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "kandla*"
+                          ],
+                          [
+                            "karach*"
+                          ],
+                          [
+                            "deenda*"
+                          ],
+                          [
+                            "pakist*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_wp_tidal",
@@ -1497,13 +2002,53 @@
                     "id": "chk_geo7_wp_mumbai",
                     "criterion": "States that Mumbai is the biggest port, with a spacious natural and well-sheltered harbour.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "spacio*"
+                          ],
+                          [
+                            "harbou*"
+                          ],
+                          [
+                            "bigges*"
+                          ],
+                          [
+                            "shelte*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_wp_jnp",
                     "criterion": "States that the Jawaharlal Nehru port was planned to decongest the Mumbai port and serve as a hub port.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "decong*"
+                          ],
+                          [
+                            "serve"
+                          ],
+                          [
+                            "jawaha*"
+                          ],
+                          [
+                            "nehru"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1600,7 +2145,28 @@
                     "id": "chk_geo7_ep_tuticorin",
                     "criterion": "States that V.O. Chidambaranar (Tuticorin) in Tamil Nadu is the extreme south-eastern port with a natural harbour and rich hinterland.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "harbou*"
+                          ],
+                          [
+                            "hinter*"
+                          ],
+                          [
+                            "port"
+                          ],
+                          [
+                            "rich",
+                            "riche"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1627,13 +2193,55 @@
                     "id": "chk_geo7_ep_chennai",
                     "criterion": "States that Chennai is one of the oldest artificial ports, ranked next to Mumbai in volume of trade and cargo.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ranked*"
+                          ],
+                          [
+                            "cargo"
+                          ],
+                          [
+                            "mumbai*"
+                          ],
+                          [
+                            "next"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_ep_vizag",
                     "criterion": "States that Vishakhapatnam is the deepest landlocked and well-protected port, originally conceived as an outlet for iron ore exports.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "vishak*"
+                          ],
+                          [
+                            "port"
+                          ],
+                          [
+                            "deepes*"
+                          ],
+                          [
+                            "landlo*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1658,7 +2266,27 @@
                     "id": "chk_geo7_ep_paradwip",
                     "criterion": "States that Paradwip port in Odisha specialises in the export of iron ore.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "paradw*"
+                          ],
+                          [
+                            "odisha*"
+                          ],
+                          [
+                            "port"
+                          ],
+                          [
+                            "export*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1686,13 +2314,53 @@
                     "id": "chk_geo7_ep_kolkata",
                     "criterion": "States that Kolkata is an inland riverine tidal port serving the rich hinterland of the Ganga-Brahmaputra basin and requiring constant dredging of the Hoogly.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tidal"
+                          ],
+                          [
+                            "dredgi*"
+                          ],
+                          [
+                            "hoogly*"
+                          ],
+                          [
+                            "port"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_ep_haldia",
                     "criterion": "States that Haldia was developed as a subsidiary port to relieve the growing pressure on Kolkata port.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "reliev*"
+                          ],
+                          [
+                            "haldia*"
+                          ],
+                          [
+                            "subsid*"
+                          ],
+                          [
+                            "kolkat*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1771,13 +2439,50 @@
                     "id": "chk_geo7_air_fast",
                     "criterion": "States that air travel is the fastest, most comfortable and prestigious mode of transport.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fastes*"
+                          ],
+                          [
+                            "presti*"
+                          ],
+                          [
+                            "comfor*"
+                          ],
+                          [
+                            "mode"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_air_terrain",
                     "criterion": "States that it can cover very difficult terrains like high mountains, deserts, dense forests and long oceanic stretches with great ease.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "terrai*"
+                          ],
+                          [
+                            "cover"
+                          ],
+                          [
+                            "diffic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1804,7 +2509,27 @@
                     "id": "chk_geo7_air_northeast",
                     "criterion": "States that air travel has made access easier in the north-east, which has big rivers, dissected relief, dense forests, frequent floods and international frontiers.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "north"
+                          ],
+                          [
+                            "dissec*"
+                          ],
+                          [
+                            "fronti*"
+                          ],
+                          [
+                            "relief*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1891,7 +2616,27 @@
                     "id": "chk_geo7_post_largest",
                     "criterion": "States that the Indian postal network is the largest in the world.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "postal*"
+                          ],
+                          [
+                            "larges*"
+                          ],
+                          [
+                            "networ*"
+                          ],
+                          [
+                            "indian*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1918,13 +2663,55 @@
                     "id": "chk_geo7_post_first",
                     "criterion": "States that cards and envelopes are first-class mail and are airlifted between stations.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "card"
+                          ],
+                          [
+                            "envelo*"
+                          ],
+                          [
+                            "airlif*"
+                          ],
+                          [
+                            "mail"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_post_second",
                     "criterion": "States that second-class mail includes book packets, registered newspapers and periodicals, carried by surface mail.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "packet*"
+                          ],
+                          [
+                            "mail"
+                          ],
+                          [
+                            "regist*"
+                          ],
+                          [
+                            "newspa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2048,7 +2835,27 @@
                     "id": "chk_geo7_tel_digital",
                     "criterion": "States that Digital India is an umbrella programme to prepare India for a knowledge based transformation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "umbrel*"
+                          ],
+                          [
+                            "digita*"
+                          ],
+                          [
+                            "knowle*"
+                          ],
+                          [
+                            "prepar*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2181,13 +2988,51 @@
                     "id": "chk_geo7_trade_def",
                     "criterion": "Defines trade as the exchange of goods among people, states and countries.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "exchan*"
+                          ],
+                          [
+                            "among"
+                          ],
+                          [
+                            "trade"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo7_trade_levels",
                     "criterion": "Distinguishes international trade (between two countries) from local trade (in cities, towns and villages) and state level trade (between two or more states).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "town"
+                          ],
+                          [
+                            "villag*"
+                          ],
+                          [
+                            "level"
+                          ],
+                          [
+                            "city",
+                            "citie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2356,7 +3201,27 @@
                     "id": "chk_geo7_tour_growth",
                     "criterion": "States that tourism in India has grown remarkably over the past two decades through government initiatives, infrastructure development and global branding.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "remark*"
+                          ],
+                          [
+                            "brandi*"
+                          ],
+                          [
+                            "infras*"
+                          ],
+                          [
+                            "touris*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

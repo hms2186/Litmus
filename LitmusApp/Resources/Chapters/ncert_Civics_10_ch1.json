@@ -100,7 +100,7 @@
           "label": "Belgium",
           "headingType": "subheading",
           "sourcePages": [2],
-          "cardText": "Belgium has three language communities: 59 per cent speak Dutch (Flemish region), 40 per cent speak French (Wallonia) and one per cent speak German. In Brussels, 80 per cent speak French. The French-speaking minority was relatively rich and powerful, which the Dutch-speaking community resented.",
+          "cardText": "Belgium has three language communities: 59 per cent speak Dutch (Flemish region), 40 per cent speak French (Wallonia) and one per cent speak German. In Brussels, 80 per cent speak French. The French-speaking minority was relatively rich and powerful, which the Dutch-speaking community resented. This led to tensions between the Dutch-speaking and French-speaking communities during the 1950s and 1960s. The tension was more acute in Brussels. Brussels presented a special problem: the Dutch-speaking people constituted a majority in the country, but a minority in the capital.",
           "hint": "Who was the majority in the country, and who was the majority in Brussels?",
           "probe": "Why was the tension between the two communities more acute in Brussels?",
           "causeChain": "French-speaking minority relatively rich and powerful -> resented by the Dutch-speaking community, who got the benefits of development and education later -> tensions in the 1950s and 1960s, more acute in Brussels",
@@ -145,13 +145,80 @@
                     "id": "chk_be_dutch_majority",
                     "criterion": "States that Dutch speakers (Flemish region) are the majority of Belgium's population, about 59 per cent.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "dutch*",
+                            "flemish*",
+                            "flander*"
+                          ],
+                          [
+                            "majorit*",
+                            "most",
+                            "biggest*",
+                            "largest*",
+                            "59*",
+                            "60*",
+                            "fifty*"
+                          ],
+                          [
+                            "speak*",
+                            "spoken*",
+                            "language*",
+                            "population*",
+                            "people*",
+                            "belgian*",
+                            "belgium*",
+                            "live*"
+                          ]
+                        ],
+                        "exclude": [
+                          "everywhere*",
+                          "including brussels*",
+                          "in brussels too*",
+                          "also in brussels*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_be_french_wallonia",
                     "criterion": "States that French speakers (Wallonia) are about 40 per cent of the population.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "french*",
+                            "walloon*"
+                          ],
+                          [
+                            "40*",
+                            "forty*",
+                            "wallonia*",
+                            "walloon*",
+                            "second largest*"
+                          ],
+                          [
+                            "speak*",
+                            "spoken*",
+                            "language*",
+                            "native*",
+                            "population*",
+                            "people*",
+                            "belgian*",
+                            "belgium*",
+                            "live*",
+                            "percent*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_be_german_one",
@@ -179,7 +246,25 @@
                     "id": "chk_brussels_french_majority",
                     "criterion": "States that French speakers are the majority in Brussels, about 80 per cent.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "brusse*"
+                          ],
+                          [
+                            "80"
+                          ],
+                          [
+                            "french*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -205,7 +290,38 @@
                     "id": "chk_french_rich_powerful",
                     "criterion": "States that the minority French-speaking community was relatively rich and powerful.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "french*",
+                            "walloon*"
+                          ],
+                          [
+                            "rich*",
+                            "wealth*",
+                            "powerful*",
+                            "influen*",
+                            "better off*",
+                            "prosper*",
+                            "well off*",
+                            "privileg*",
+                            "money*"
+                          ],
+                          [
+                            "minorit*",
+                            "few*",
+                            "small*",
+                            "communit*",
+                            "speaker*",
+                            "group*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_be_french_weak is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_dutch_resentment",
@@ -235,7 +351,28 @@
                     "id": "chk_be_tension_1950s",
                     "criterion": "States that there were tensions between the Dutch-speaking and French-speaking communities (during the 1950s and 1960s).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tensio*"
+                          ],
+                          [
+                            "1950"
+                          ],
+                          [
+                            "1960"
+                          ],
+                          [
+                            "dutch",
+                            "dutche"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -258,7 +395,39 @@
                     "id": "chk_dutch_minority_capital",
                     "criterion": "States that Dutch speakers were a majority in the country but a minority in Brussels.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "dutch*",
+                            "flemish*"
+                          ],
+                          [
+                            "majorit*",
+                            "most",
+                            "larger*",
+                            "biggest*"
+                          ],
+                          [
+                            "minorit*",
+                            "outnumber*",
+                            "fewer*",
+                            "smaller*"
+                          ],
+                          [
+                            "brussel*",
+                            "capital*"
+                          ]
+                        ],
+                        "exclude": [
+                          "everywhere*",
+                          "including brussels*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_be_dutch_majority_everywhere is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -321,7 +490,34 @@
                     "id": "chk_lk_sinhala_majority",
                     "criterion": "States that Sinhala-speakers are the majority in Sri Lanka, about 74 per cent.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sinhala*",
+                            "sinhalese*"
+                          ],
+                          [
+                            "majorit*",
+                            "74*",
+                            "most",
+                            "largest*",
+                            "biggest*",
+                            "quarters*"
+                          ],
+                          [
+                            "speak*",
+                            "population*",
+                            "people*",
+                            "sri lanka*",
+                            "communit*",
+                            "language*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_lk_tamil_minority",
@@ -352,7 +548,39 @@
                     "id": "chk_lk_two_tamil_groups",
                     "criterion": "Distinguishes Sri Lankan Tamils (natives of the country) from Indian Tamils.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sri lankan tamil*",
+                            "native*",
+                            "indigenous*",
+                            "local*"
+                          ],
+                          [
+                            "indian tamil*",
+                            "plantation*",
+                            "came from india*",
+                            "ancestor*",
+                            "forefather*",
+                            "descendant*",
+                            "from india*"
+                          ],
+                          [
+                            "tamil*",
+                            "tamils*"
+                          ]
+                        ],
+                        "exclude": [
+                          "all tamils*",
+                          "same group*",
+                          "one group*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lk_tamils_one_group is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_lk_indian_tamils_origin",
@@ -381,7 +609,27 @@
                     "id": "chk_lk_tamils_north_east",
                     "criterion": "States that Sri Lankan Tamils are concentrated in the north and east.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "lankan*"
+                          ],
+                          [
+                            "east"
+                          ],
+                          [
+                            "north"
+                          ],
+                          [
+                            "tamil"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -494,7 +742,32 @@
                     "id": "chk_sinhala_dominance",
                     "criterion": "States that the leaders of the Sinhala community sought to secure dominance over government by virtue of their majority.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sinhala*",
+                            "sinhalese*"
+                          ],
+                          [
+                            "dominan*",
+                            "dominat*",
+                            "supremac*",
+                            "control*",
+                            "rule*",
+                            "upper hand*",
+                            "stay on top*",
+                            "secure*"
+                          ],
+                          [
+                            "majorit*",
+                            "number*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_lk_independence_1948",
@@ -522,7 +795,29 @@
                     "id": "chk_majoritarianism_def",
                     "criterion": "Defines majoritarianism as the majority community ruling in whichever way it wants, disregarding the wishes and needs of the minority.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "whiche*"
+                          ],
+                          [
+                            "minori*"
+                          ],
+                          [
+                            "disreg*"
+                          ],
+                          [
+                            "wish",
+                            "wishe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -548,7 +843,38 @@
                     "id": "chk_1956_act_language",
                     "criterion": "States that an Act (of 1956) recognised Sinhala as the only official language, disregarding Tamil.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1956*",
+                            "act",
+                            "law",
+                            "sinhala only*",
+                            "declar*",
+                            "recogni*",
+                            "made*",
+                            "passed*"
+                          ],
+                          [
+                            "official language*",
+                            "only language*",
+                            "sole*",
+                            "only official*"
+                          ],
+                          [
+                            "tamil*",
+                            "ignor*",
+                            "disregard*",
+                            "exclud*",
+                            "left out*",
+                            "neglect*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -572,7 +898,27 @@
                     "id": "chk_preferential_jobs",
                     "criterion": "States that preferential policies favoured Sinhala applicants for university positions or government jobs.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sinhal*"
+                          ],
+                          [
+                            "applic*"
+                          ],
+                          [
+                            "favour*"
+                          ],
+                          [
+                            "univer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -594,7 +940,27 @@
                     "id": "chk_protect_buddhism",
                     "criterion": "States that the new constitution required the state to protect and foster Buddhism.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "consti*"
+                          ],
+                          [
+                            "foster*"
+                          ],
+                          [
+                            "buddhi*"
+                          ],
+                          [
+                            "protec*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -619,7 +985,42 @@
                     "id": "chk_tamil_alienation",
                     "criterion": "States that the government measures increased the feeling of alienation among Sri Lankan Tamils.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tamil*",
+                            "sri lankan*"
+                          ],
+                          [
+                            "alienat*",
+                            "discriminat*",
+                            "ignored*",
+                            "denied*",
+                            "left out*",
+                            "unfair*",
+                            "neglect*",
+                            "excluded*",
+                            "isolat*",
+                            "angry*"
+                          ],
+                          [
+                            "feel*",
+                            "felt*",
+                            "made*",
+                            "measure*",
+                            "policy*",
+                            "policies*",
+                            "law",
+                            "act",
+                            "government*",
+                            "treat*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_tamil_denied_rights",
@@ -684,7 +1085,28 @@
                     "id": "chk_autonomy_denied",
                     "criterion": "States that the Tamil demand for more autonomy was repeatedly denied.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "denied*"
+                          ],
+                          [
+                            "autono*"
+                          ],
+                          [
+                            "repeat*"
+                          ],
+                          [
+                            "tamil"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_tamil_eelam",
@@ -718,7 +1140,48 @@
                     "id": "chk_civil_war",
                     "criterion": "States that the distrust between the communities turned into a civil war.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "civil war*",
+                            "war",
+                            "fight"
+                          ],
+                          [
+                            "distrust*",
+                            "tension*",
+                            "grievance*",
+                            "conflict*",
+                            "hatred*",
+                            "unrest*",
+                            "mistrust*"
+                          ],
+                          [
+                            "turn*",
+                            "led*",
+                            "lead*",
+                            "result*",
+                            "became*",
+                            "ended*",
+                            "caused*",
+                            "escalat*",
+                            "grew*",
+                            "into*"
+                          ],
+                          [
+                            "tamil*",
+                            "sinhala*",
+                            "communit*",
+                            "sri lanka*",
+                            "ethnic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_power_weakens is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_civil_war_setback",
@@ -843,7 +1306,34 @@
                     "id": "chk_amended_constitution",
                     "criterion": "States that Belgium amended its constitution (four times, between 1970 and 1993) to enable everyone to live together.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "constitution*",
+                            "constitutional law*"
+                          ],
+                          [
+                            "amend*",
+                            "chang*",
+                            "revis*",
+                            "reform*",
+                            "modif*"
+                          ],
+                          [
+                            "belgium*",
+                            "belgian*",
+                            "leader*",
+                            "communit*",
+                            "dutch*",
+                            "french*",
+                            "language*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_be_recognised_diversity",
@@ -872,7 +1362,27 @@
                     "id": "chk_equal_ministers_central",
                     "criterion": "States that the number of Dutch and French-speaking ministers is equal in the central government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "equal*",
+                            "same number*",
+                            "equally*"
+                          ],
+                          [
+                            "minister*",
+                            "cabinet*"
+                          ],
+                          [
+                            "dutch*",
+                            "french*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -920,10 +1430,80 @@
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_states_not_subordinate",
-                    "criterion": "States that many powers were given to the state governments and that they are not subordinate to the Central Government.",
+                    "id": "chk_powers_to_states",
+                    "criterion": "States that many powers of the central government were given to the state governments.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "followUp": "What happened to the powers of the central government in Belgium?",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "power*",
+                            "authorit*"
+                          ],
+                          [
+                            "state",
+                            "regional*",
+                            "region*",
+                            "province*"
+                          ],
+                          [
+                            "give*",
+                            "handed*",
+                            "transferred*",
+                            "devolved*",
+                            "shifted*",
+                            "moved*",
+                            "went",
+                            "got",
+                            "shared*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_states_subordinate is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chk_states_not_subordinate",
+                    "criterion": "States that the state governments are not subordinate to the Central Government.",
+                    "isRequired": true,
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "state",
+                            "regional*",
+                            "region*",
+                            "province*"
+                          ],
+                          [
+                            "not subordinate*",
+                            "not under*",
+                            "do not take orders*",
+                            "not take orders*",
+                            "not controlled*",
+                            "not answer*",
+                            "do not answer*",
+                            "independent of*",
+                            "free from*",
+                            "not answerable*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "center*",
+                            "union*",
+                            "federal*",
+                            "government*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_states_subordinate is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -948,7 +1528,28 @@
                     "id": "chk_brussels_equal",
                     "criterion": "States that Brussels has a separate government in which both communities have equal representation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "brusse*"
+                          ],
+                          [
+                            "equal"
+                          ],
+                          [
+                            "separa*"
+                          ],
+                          [
+                            "repres*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_brussels_reciprocity",
@@ -981,7 +1582,41 @@
                     "id": "chk_community_government",
                     "criterion": "Mentions a third kind of government, the community government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "community government*",
+                            "communit*",
+                            "language group*"
+                          ],
+                          [
+                            "elect*",
+                            "chosen*",
+                            "vote*"
+                          ],
+                          [
+                            "language*",
+                            "dutch*",
+                            "french*",
+                            "german*",
+                            "cultural*",
+                            "education*"
+                          ],
+                          [
+                            "government*",
+                            "govt*"
+                          ]
+                        ],
+                        "exclude": [
+                          "one region*",
+                          "that region*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_community_govt_regional is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_community_govt_by_language",
@@ -1019,7 +1654,48 @@
                     "id": "chk_avoid_civic_strife",
                     "criterion": "States that the arrangements helped avoid civic strife between the two communities.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "avoid*",
+                            "prevent*",
+                            "stop*",
+                            "reduc*",
+                            "peace*",
+                            "resolv*",
+                            "solv*"
+                          ],
+                          [
+                            "strife*",
+                            "conflict*",
+                            "division*",
+                            "split*",
+                            "fight",
+                            "tension*",
+                            "clash*",
+                            "divid*"
+                          ],
+                          [
+                            "belgium*",
+                            "belgian*",
+                            "arrangement*",
+                            "communit*",
+                            "dutch*",
+                            "french*",
+                            "country*"
+                          ]
+                        ],
+                        "exclude": [
+                          "split into*",
+                          "divided into*",
+                          "broke up*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_belgium_split is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_avoid_division",
@@ -1121,7 +1797,38 @@
                     "id": "chk_dealt_differently",
                     "criterion": "States that Belgium and Sri Lanka dealt with the question of power sharing differently.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "differ*",
+                            "unlike*",
+                            "whereas*",
+                            "contrast*",
+                            "opposite*",
+                            "did not*",
+                            "but*"
+                          ],
+                          [
+                            "belgium*",
+                            "sri lanka*",
+                            "countr*",
+                            "both*"
+                          ],
+                          [
+                            "power*",
+                            "shar*",
+                            "accommodat*",
+                            "dominan*",
+                            "approach*",
+                            "way*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lk_not_democracy is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_both_democracies",
@@ -1153,7 +1860,44 @@
                     "id": "chk_belgium_respected",
                     "criterion": "States that Belgium's leaders realised unity was possible only by respecting the feelings and interests of different communities and regions.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "respect*",
+                            "accommodat*",
+                            "recogni*",
+                            "consider*",
+                            "listen*",
+                            "accept*",
+                            "understand*"
+                          ],
+                          [
+                            "feeling*",
+                            "interest*",
+                            "communit*",
+                            "group*",
+                            "need*",
+                            "wish*",
+                            "differenc*"
+                          ],
+                          [
+                            "unit*",
+                            "together*",
+                            "peace*",
+                            "one country*",
+                            "stay*"
+                          ]
+                        ],
+                        "exclude": [
+                          "impose*",
+                          "forced*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_belgium_imposed is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_mutually_acceptable",
@@ -1185,7 +1929,35 @@
                     "id": "chk_srilanka_forced",
                     "criterion": "States that when a majority community forces its dominance and refuses to share power, it can undermine the unity of the country, as in Sri Lanka.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "majorit*",
+                            "sinhala*"
+                          ],
+                          [
+                            "forc*",
+                            "impos*",
+                            "dominan*",
+                            "refus*",
+                            "not share*"
+                          ],
+                          [
+                            "undermin*",
+                            "divid*",
+                            "unit*",
+                            "conflict*",
+                            "harm*",
+                            "weaken*",
+                            "suffer*",
+                            "damag*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1274,13 +2046,81 @@
                     "id": "chk_prudential_outcomes",
                     "criterion": "States that prudential reasons stress that power sharing brings better outcomes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "prudential*",
+                            "prudence*",
+                            "practical*"
+                          ],
+                          [
+                            "better outcome*",
+                            "good result*",
+                            "benefit*",
+                            "gain*",
+                            "outcome*",
+                            "result*",
+                            "practical*"
+                          ],
+                          [
+                            "power shar*",
+                            "sharing*",
+                            "reason*",
+                            "share*"
+                          ]
+                        ],
+                        "exclude": [
+                          "valuable in itself*",
+                          "very act*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reasons_swapped is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_moral_act_valuable",
                     "criterion": "States that moral reasons treat the very act of power sharing as valuable.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "moral*",
+                            "ethic*",
+                            "right thing*",
+                            "principle*"
+                          ],
+                          [
+                            "valuable*",
+                            "value*",
+                            "in itself*",
+                            "act itself*",
+                            "very act*",
+                            "spirit*",
+                            "democratic*",
+                            "worth*",
+                            "right thing*",
+                            "whatever*"
+                          ],
+                          [
+                            "power shar*",
+                            "sharing*",
+                            "share*"
+                          ]
+                        ],
+                        "exclude": [
+                          "efficien*",
+                          "violence*",
+                          "stable*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reasons_swapped is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1352,7 +2192,46 @@
                     "id": "chk_prudential_def",
                     "criterion": "Defines prudential as based on prudence or careful calculation of gains and losses.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "prudent*",
+                            "careful*"
+                          ],
+                          [
+                            "gain*",
+                            "loss*",
+                            "calculat*",
+                            "careful*",
+                            "outcome*",
+                            "result*",
+                            "better*",
+                            "benefit*",
+                            "practical*",
+                            "weigh*",
+                            "profit*"
+                          ],
+                          [
+                            "mean*",
+                            "is based*",
+                            "are based*",
+                            "about*",
+                            "idea*",
+                            "reason*",
+                            "refer*",
+                            "stress*"
+                          ]
+                        ],
+                        "exclude": [
+                          "moral*",
+                          "right thing*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_prudential_moral is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1377,7 +2256,48 @@
                     "id": "chk_reduces_conflict",
                     "criterion": "States that power sharing reduces the possibility of conflict between social groups.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "conflict*",
+                            "clash*",
+                            "tension*",
+                            "violen*",
+                            "strife*",
+                            "fight",
+                            "friction*"
+                          ],
+                          [
+                            "social group*",
+                            "communit*",
+                            "group*",
+                            "minorit*",
+                            "majorit*",
+                            "between*",
+                            "society*"
+                          ],
+                          [
+                            "power shar*",
+                            "sharing*",
+                            "share*",
+                            "reduc*",
+                            "less*",
+                            "lower*",
+                            "avoid*",
+                            "prevent*",
+                            "stop*",
+                            "decreas*"
+                          ]
+                        ],
+                        "exclude": [
+                          "moral*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_lebanon_moral is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1401,7 +2321,27 @@
                     "id": "chk_political_stability",
                     "criterion": "States that power sharing ensures the stability of political order.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "stabil*"
+                          ],
+                          [
+                            "sharin*"
+                          ],
+                          [
+                            "order"
+                          ],
+                          [
+                            "ensure*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1425,7 +2365,41 @@
                     "id": "chk_undermines_unity",
                     "criterion": "States that imposing the majority's will undermines the unity of the nation in the long run.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "majorit*",
+                            "dominan*"
+                          ],
+                          [
+                            "undermin*",
+                            "weaken*",
+                            "damag*",
+                            "break*",
+                            "divid*",
+                            "harm*",
+                            "destroy*",
+                            "hurt*",
+                            "split*"
+                          ],
+                          [
+                            "unit*",
+                            "nation*",
+                            "country*",
+                            "long run*",
+                            "later*",
+                            "over time*",
+                            "eventually*"
+                          ]
+                        ],
+                        "exclude": [
+                          "moral*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1448,7 +2422,27 @@
                     "id": "chk_tyranny_hurts_both",
                     "criterion": "States that tyranny of the majority is oppressive for the minority and often affects majority adversely as well.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "majori*"
+                          ],
+                          [
+                            "advers*"
+                          ],
+                          [
+                            "affect*"
+                          ],
+                          [
+                            "often"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1521,7 +2515,38 @@
                     "id": "chk_spirit_democracy",
                     "criterion": "States that power sharing is the very spirit of democracy.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "spirit*",
+                            "essence*",
+                            "heart*",
+                            "core*",
+                            "soul*",
+                            "very idea*",
+                            "foundation*",
+                            "really about*",
+                            "what democracy is*",
+                            "meaning of democracy*"
+                          ],
+                          [
+                            "democra*",
+                            "self rule*",
+                            "rule of the people*"
+                          ],
+                          [
+                            "power shar*",
+                            "sharing*",
+                            "share*",
+                            "power*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_moral_violence is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1546,7 +2571,38 @@
                     "id": "chk_share_with_affected",
                     "criterion": "States that democratic rule involves sharing power with those affected by its exercise.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "affect*",
+                            "live with*",
+                            "impacted*",
+                            "concerned*",
+                            "effect*"
+                          ],
+                          [
+                            "share*",
+                            "consult*",
+                            "say*",
+                            "participat*",
+                            "voice*",
+                            "right*",
+                            "involve*",
+                            "part in*"
+                          ],
+                          [
+                            "power*",
+                            "decision*",
+                            "govern*",
+                            "rule*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_moral_efficiency is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1593,7 +2649,27 @@
                     "id": "chk_acquire_stake",
                     "criterion": "States that in a legitimate government, citizens acquire a stake in the system through participation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "stake"
+                          ],
+                          [
+                            "legiti*"
+                          ],
+                          [
+                            "acquir*"
+                          ],
+                          [
+                            "citize*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1693,7 +2769,32 @@
                     "id": "chk_people_source_power",
                     "criterion": "States that in a democracy people are the source of all political power and rule themselves through institutions of self-government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "people*",
+                            "citizens*"
+                          ],
+                          [
+                            "source*",
+                            "rule themselves*",
+                            "self government*",
+                            "own ruler*",
+                            "power comes*",
+                            "come from*",
+                            "rule*"
+                          ],
+                          [
+                            "power*",
+                            "politic*",
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1715,7 +2816,27 @@
                     "id": "chk_power_distributed_many",
                     "criterion": "States that in a democracy political power should be distributed among as many citizens as possible.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "should*"
+                          ],
+                          [
+                            "possib*"
+                          ],
+                          [
+                            "distri*"
+                          ],
+                          [
+                            "citize*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1824,7 +2945,41 @@
                     "id": "chk_horizontal_same_level",
                     "criterion": "States that horizontal distribution means organs of government placed at the same level exercise different powers.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "horizontal*",
+                            "side by side*",
+                            "same level*"
+                          ],
+                          [
+                            "same level*",
+                            "different organ*",
+                            "legislature*",
+                            "executive*",
+                            "judiciary*",
+                            "organ*",
+                            "side by side*",
+                            "separate*"
+                          ],
+                          [
+                            "power*",
+                            "share*",
+                            "distribut*",
+                            "govern*"
+                          ]
+                        ],
+                        "exclude": [
+                          "centre*",
+                          "center*",
+                          "union*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_horizontal_levels is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1887,7 +3042,38 @@
                     "id": "chk_no_unlimited_power",
                     "criterion": "States that the separation ensures none of the organs can exercise unlimited power.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "no organ*",
+                            "none",
+                            "cannot*",
+                            "no one*",
+                            "no single*",
+                            "not any*"
+                          ],
+                          [
+                            "unlimited*",
+                            "absolute*",
+                            "too much*",
+                            "all the power*",
+                            "too powerful*",
+                            "excessive*",
+                            "cannot exercise unlimited*",
+                            "cannot have unlimited*",
+                            "cannot become too powerful*"
+                          ],
+                          [
+                            "power*",
+                            "organ*",
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_separation_of_powers_term",
@@ -1917,7 +3103,40 @@
                     "id": "chk_checks_balances",
                     "criterion": "Names the arrangement a system of checks and balances.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "checks and balances*",
+                            "check and balance*",
+                            "balance of power*",
+                            "checks & balances*"
+                          ],
+                          [
+                            "organ*",
+                            "legislature*",
+                            "executive*",
+                            "judiciary*",
+                            "government*",
+                            "power*",
+                            "system*",
+                            "arrangement*"
+                          ],
+                          [
+                            "call*",
+                            "known*",
+                            "term*",
+                            "named*",
+                            "balance*",
+                            "each other*",
+                            "others*",
+                            "check*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_checks_example",
@@ -1962,7 +3181,7 @@
           "label": "Federal (vertical) division of power",
           "headingType": "subheading",
           "sourcePages": [8, 9],
-          "cardText": "Power is shared among governments at different levels: a general government for the entire country and governments at the provincial or regional level. In India these are the Central or Union Government and the State Governments. The constitution clearly lays down the powers of each level (federal division of power), and the principle extends to the municipality and panchayat.",
+          "cardText": "Power is shared among governments at different levels: a general government for the entire country and governments at the provincial or regional level. In India these are the Central or Union Government and the State Governments. The constitution clearly lays down the powers of each level (federal division of power), and the principle extends to the municipality and panchayat. Division of powers involving higher and lower levels of government is called vertical division of power.",
           "hint": "Think of higher and lower levels: Union, State, and then municipality or panchayat.",
           "probe": "How is the federal (vertical) division of power different from the horizontal distribution of power?",
           "causeChain": "Constitution clearly lays down the powers of different levels of government -> federal division of power -> extended to municipality and panchayat -> vertical division of power between higher and lower levels",
@@ -1996,7 +3215,34 @@
                     "id": "chk_vertical_levels",
                     "criterion": "States that power is shared among governments at different levels, a government for the whole country and governments at the provincial or regional level.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "level*",
+                            "tier*",
+                            "layer*",
+                            "whole country*",
+                            "entire country*",
+                            "hierarch*"
+                          ],
+                          [
+                            "state",
+                            "provinc*",
+                            "region*",
+                            "central*",
+                            "union*"
+                          ],
+                          [
+                            "government*",
+                            "govt*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_vertical_horizontal_mix is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2045,7 +3291,35 @@
                     "id": "chk_constitution_lays_down",
                     "criterion": "States that the constitution clearly lays down the powers of the different levels of government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "constitution*",
+                            "law",
+                            "written*"
+                          ],
+                          [
+                            "lay down*",
+                            "clearly*",
+                            "specif*",
+                            "defin*",
+                            "list*",
+                            "divid*",
+                            "fix*",
+                            "spell*"
+                          ],
+                          [
+                            "power*",
+                            "level*",
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_all_countries_federal is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_federal_division_term",
@@ -2082,7 +3356,27 @@
                     "id": "chk_local_panchayats",
                     "criterion": "States that the principle extends to levels lower than the State, such as the municipality and panchayat.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "extend*"
+                          ],
+                          [
+                            "princi*"
+                          ],
+                          [
+                            "lower"
+                          ],
+                          [
+                            "level"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2115,6 +3409,44 @@
                         ],
                     "exclude": ["horizontal", "legislature", "executive", "judiciary"],
                         "note": "Reviewer: anchors name a higher AND a lower level plus a sharing verb in one sentence; a horizontal split (legislature/executive/judiciary) has no higher/lower words, so it cannot match misc_vertical_horizontal_mix."
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*",
+                            "upper*",
+                            "top",
+                            "central*",
+                            "union*"
+                          ],
+                          [
+                            "lower*",
+                            "local*",
+                            "state*",
+                            "panchayat*",
+                            "municipal*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "layer*"
+                          ],
+                          [
+                            "divid*",
+                            "shar*",
+                            "split*",
+                            "distribut*",
+                            "vertical*"
+                          ]
+                        ],
+                        "exclude": [
+                          "horizontal*",
+                          "legislature*",
+                          "executive*",
+                          "judiciary*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: names a higher AND a lower level, the word level, and a sharing verb in one sentence; a horizontal split (legislature/executive/judiciary) is excluded, so misc_vertical_horizontal_mix cannot lift it."
                       }
                     ]
                   }
@@ -2190,7 +3522,40 @@
                     "id": "chk_social_groups_def",
                     "criterion": "States that power can be shared among social groups such as religious and linguistic groups.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "social group*",
+                            "religious*",
+                            "linguistic*",
+                            "communit*",
+                            "caste*",
+                            "language*"
+                          ],
+                          [
+                            "share*",
+                            "give*",
+                            "reserv*",
+                            "represent*",
+                            "space*",
+                            "part*"
+                          ],
+                          [
+                            "power*",
+                            "govern*",
+                            "legislature*",
+                            "administration*"
+                          ]
+                        ],
+                        "exclude": [
+                          "unfair*",
+                          "not a form*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2234,7 +3599,28 @@
                     "id": "chk_reserved_constituencies",
                     "criterion": "Mentions reserved constituencies (or similar legal arrangements) that give socially weaker sections and women representation in legislatures.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "weaker*"
+                          ],
+                          [
+                            "legisl*"
+                          ],
+                          [
+                            "legal"
+                          ],
+                          [
+                            "sectio*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2260,7 +3646,47 @@
                     "id": "chk_prevent_alienation",
                     "criterion": "States that the purpose is to give diverse social groups space in government so they do not feel alienated.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "alienat*",
+                            "left out*",
+                            "excluded*",
+                            "neglect*",
+                            "unfair*",
+                            "ignored*",
+                            "feel included*",
+                            "belong*",
+                            "turn against*",
+                            "dont feel alienated*",
+                            "do not feel alienated*",
+                            "not feel alienated*"
+                          ],
+                          [
+                            "social group*",
+                            "minorit*",
+                            "communit*",
+                            "group*",
+                            "weaker*",
+                            "women*",
+                            "diverse*"
+                          ],
+                          [
+                            "share*",
+                            "space*",
+                            "fair*",
+                            "representation*",
+                            "power*",
+                            "government*",
+                            "included*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_reserved_seats_bad is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_minority_fair_share",
@@ -2334,7 +3760,28 @@
                     "id": "chk_parties_groups_influence",
                     "criterion": "States that political parties, pressure groups and movements control or influence those in power.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "pressu*"
+                          ],
+                          [
+                            "influe*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "contro*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2358,7 +3805,39 @@
                     "id": "chk_party_competition",
                     "criterion": "States that competition among parties ensures power does not remain in one hand.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "compet*",
+                            "contest*",
+                            "opposition*",
+                            "rival*"
+                          ],
+                          [
+                            "not remain*",
+                            "not stay*",
+                            "one hand*",
+                            "one party*",
+                            "choose*",
+                            "check*",
+                            "alternat*",
+                            "change*",
+                            "shared*",
+                            "share*"
+                          ],
+                          [
+                            "part*",
+                            "power*",
+                            "govern*",
+                            "elect*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_coalition_only is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_freedom_to_choose",
@@ -2388,7 +3867,28 @@
                     "id": "chk_long_run_sharing",
                     "criterion": "States that in the long run power is shared among parties representing different ideologies and social groups.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ideolo*"
+                          ],
+                          [
+                            "social*"
+                          ],
+                          [
+                            "shared*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2412,7 +3912,38 @@
                     "id": "chk_coalition_govt",
                     "criterion": "States that two or more parties may form an alliance and, if elected, a coalition government that shares power.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coalition*",
+                            "alliance*",
+                            "joint*",
+                            "together*",
+                            "join*"
+                          ],
+                          [
+                            "parties*",
+                            "party*",
+                            "part*"
+                          ],
+                          [
+                            "govern*",
+                            "elect*",
+                            "power*",
+                            "rule*"
+                          ]
+                        ],
+                        "exclude": [
+                          "only*",
+                          "just*",
+                          "solely*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_coalition_only is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2439,7 +3970,43 @@
                     "id": "chk_interest_groups",
                     "criterion": "States that interest groups (such as traders, farmers or industrial workers) share power through governmental committees or by influencing decision making.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "interest group*",
+                            "pressure group*",
+                            "movement*",
+                            "trader*",
+                            "farmer*",
+                            "worker*",
+                            "business*",
+                            "union*"
+                          ],
+                          [
+                            "influenc*",
+                            "committee*",
+                            "decision*",
+                            "policy*",
+                            "participat*",
+                            "stake*",
+                            "representation*",
+                            "affect*",
+                            "decide*",
+                            "share power*"
+                          ],
+                          [
+                            "govern*",
+                            "power*",
+                            "decision*",
+                            "politic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_pressure_groups_bad is worded differently (its wrongSayings in docs/civ10_ch1_base_additional_v3.json were tested and do not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [

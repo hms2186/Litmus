@@ -103,7 +103,50 @@
                     "id": "chk_ch2_fed_def_division",
                     "criterion": "Defines federalism as a system where power is divided between a central authority and its constituent units.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "federal*",
+                            "federation*"
+                          ],
+                          [
+                            "divid*",
+                            "shar*",
+                            "split*",
+                            "distribut*",
+                            "spread*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "union*",
+                            "national*"
+                          ],
+                          [
+                            "state*",
+                            "unit*",
+                            "provinc*",
+                            "region*",
+                            "level*",
+                            "local*"
+                          ],
+                          [
+                            "power*",
+                            "authorit*",
+                            "govern*"
+                          ]
+                        ],
+                        "exclude": [
+                          "legislature*",
+                          "executive*",
+                          "judiciary*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 5 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_federal_is_organs is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -129,13 +172,78 @@
                     "id": "chk_ch2_unitary_def",
                     "criterion": "States that in a unitary system there is only one level of government or the sub-units are subordinate to the central government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unitary*",
+                            "unitary system*"
+                          ],
+                          [
+                            "one level*",
+                            "single level*",
+                            "subordinate*",
+                            "under the central*",
+                            "obey*",
+                            "answer*",
+                            "orders*",
+                            "take orders*",
+                            "sub units*",
+                            "only one*"
+                          ],
+                          [
+                            "government*",
+                            "govt*",
+                            "power*",
+                            "level*"
+                          ]
+                        ],
+                        "exclude": [
+                          "dictator*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_unitary_dictatorship is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_unitary_can_order",
                     "criterion": "Mentions that in a unitary system the central government can pass on orders to the provincial or local government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unitary*",
+                            "unitary system*"
+                          ],
+                          [
+                            "order*",
+                            "command*",
+                            "instruct*",
+                            "direct*",
+                            "pass on",
+                            "dictate*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "national*"
+                          ],
+                          [
+                            "provinc*",
+                            "local*",
+                            "state*",
+                            "region*",
+                            "sub unit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_unitary_dictatorship is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -161,7 +269,44 @@
                     "id": "chk_ch2_fed_cannot_order_state",
                     "criterion": "States that in a federal system the central government cannot order the state government to do something.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "federal*",
+                            "federation*"
+                          ],
+                          [
+                            "cannot order*",
+                            "can not order*",
+                            "cannot command*",
+                            "cannot force*",
+                            "cannot tell*",
+                            "cannot pass orders*",
+                            "not allowed to order*",
+                            "unable to order*",
+                            "not answerable*",
+                            "do not take orders*",
+                            "not take orders*",
+                            "no orders*",
+                            "not obey*",
+                            "not controlled*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "union*",
+                            "national*"
+                          ],
+                          [
+                            "government*",
+                            "govt*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_fed_state_not_answerable",
@@ -284,7 +429,36 @@
                     "id": "chk_ch2_feat_jurisdiction",
                     "criterion": "Mentions that each tier governs the same citizens but has its own jurisdiction in legislation, taxation or administration.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "same citizen*",
+                            "same people*",
+                            "same population*"
+                          ],
+                          [
+                            "own jurisdiction*",
+                            "own power*",
+                            "separate power*",
+                            "own area*",
+                            "different jurisdiction*",
+                            "own legislat*",
+                            "legislation*",
+                            "taxation*",
+                            "administration*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "government*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_states_separate_countries is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -308,7 +482,40 @@
                     "id": "chk_ch2_feat_guaranteed",
                     "criterion": "States that the jurisdiction, existence and authority of each tier are specified in and guaranteed by the constitution.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "constitution*",
+                            "constitutional*"
+                          ],
+                          [
+                            "guarante*",
+                            "specif*",
+                            "lay down*",
+                            "defin*",
+                            "written*",
+                            "protect*",
+                            "secure*"
+                          ],
+                          [
+                            "jurisdiction*",
+                            "power*",
+                            "authorit*",
+                            "existence*",
+                            "right*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "government*",
+                            "state*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -332,7 +539,45 @@
                     "id": "chk_ch2_feat_no_unilateral_change",
                     "criterion": "States that fundamental provisions cannot be changed by one level of government alone and need the consent of both levels.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fundamental*",
+                            "basic*",
+                            "important*",
+                            "key*",
+                            "constitution*",
+                            "provision*",
+                            "arrangement*",
+                            "power sharing*"
+                          ],
+                          [
+                            "cannot be changed*",
+                            "cannot change*",
+                            "can not change*",
+                            "not be changed*",
+                            "need consent*",
+                            "needs consent*",
+                            "need the consent*",
+                            "consent*",
+                            "agree*",
+                            "both level*",
+                            "both tier*",
+                            "alone*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "government*",
+                            "parliament*",
+                            "state*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -355,7 +600,38 @@
                     "id": "chk_ch2_feat_courts_umpire",
                     "criterion": "Mentions that courts interpret the constitution and the highest court acts as an umpire in disputes between levels of government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "court*",
+                            "judiciary*",
+                            "judge*",
+                            "supreme*"
+                          ],
+                          [
+                            "umpire*",
+                            "interpret*",
+                            "referee*",
+                            "settle*",
+                            "resolv*",
+                            "decid*",
+                            "disput*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "government*",
+                            "union*",
+                            "state*",
+                            "power*",
+                            "constitution*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -377,7 +653,40 @@
                     "id": "chk_ch2_feat_financial_autonomy",
                     "criterion": "States that sources of revenue for each level are clearly specified to ensure its financial autonomy.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "revenue*",
+                            "tax*",
+                            "financ*",
+                            "resource*",
+                            "money*",
+                            "fund*",
+                            "income*"
+                          ],
+                          [
+                            "specif*",
+                            "clear*",
+                            "separate*",
+                            "own*",
+                            "autonom*",
+                            "independen*",
+                            "guarantee*"
+                          ],
+                          [
+                            "level*",
+                            "tier*",
+                            "government*",
+                            "state*",
+                            "union*",
+                            "central*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -401,7 +710,39 @@
                     "id": "chk_ch2_feat_dual_objectives",
                     "criterion": "Mentions the dual objectives of federalism: safeguarding and promoting unity, and accommodating regional diversity.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unity*",
+                            "united*",
+                            "integrity*",
+                            "together*"
+                          ],
+                          [
+                            "diversit*",
+                            "regional*",
+                            "differenc*",
+                            "variet*",
+                            "accommodat*"
+                          ],
+                          [
+                            "object*",
+                            "aim*",
+                            "goal*",
+                            "purpose*",
+                            "two*",
+                            "dual*",
+                            "both*",
+                            "safeguard*",
+                            "promot*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_states_separate_countries is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -513,7 +854,36 @@
                     "id": "chk_ch2_route_coming_equal_power",
                     "criterion": "Mentions that in coming together federations the constituent States usually have equal power and are strong.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coming together*",
+                            "come together*",
+                            "usa",
+                            "united states*",
+                            "switzerland*",
+                            "australia*",
+                            "independent state*"
+                          ],
+                          [
+                            "equal*",
+                            "same power*",
+                            "equally*"
+                          ],
+                          [
+                            "strong*",
+                            "power*",
+                            "state*"
+                          ]
+                        ],
+                        "exclude": [
+                          "india*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_route_coming_examples",
@@ -542,7 +912,45 @@
                     "id": "chk_ch2_route_holding_divide",
                     "criterion": "States that in 'holding together' federations a large country decides to divide its power between the constituent States and the national government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "holding together*",
+                            "hold together*",
+                            "large country*",
+                            "big country*",
+                            "india*",
+                            "spain*",
+                            "belgium*"
+                          ],
+                          [
+                            "divid*",
+                            "shar*",
+                            "split*",
+                            "distribut*",
+                            "decid*"
+                          ],
+                          [
+                            "power*",
+                            "authorit*"
+                          ],
+                          [
+                            "state*",
+                            "provinc*",
+                            "unit*",
+                            "national*",
+                            "central*"
+                          ]
+                        ],
+                        "exclude": [
+                          "coming together*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_india_coming_together is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -569,7 +977,38 @@
                     "id": "chk_ch2_route_holding_centre_powerful",
                     "criterion": "Mentions that in holding together federations the central government tends to be more powerful than the States.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "holding together*",
+                            "hold together*",
+                            "india*",
+                            "spain*",
+                            "belgium*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "national*",
+                            "union*"
+                          ],
+                          [
+                            "more powerful*",
+                            "stronger*",
+                            "powerful*",
+                            "strong*",
+                            "tends to be more*",
+                            "dominant*"
+                          ]
+                        ],
+                        "exclude": [
+                          "coming together*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_route_holding_examples",
@@ -613,7 +1052,7 @@
           "label": "Union of States and Three-Fold Distribution",
           "headingType": "heading",
           "sourcePages": [16, 17],
-          "cardText": "The Constitution declared India a Union of States based on the principles of federalism. It provided a three-fold distribution of legislative powers. The Union List has subjects of national importance (defence, foreign affairs, banking) that need a uniform policy. The State List has subjects of State and local importance (police, trade, agriculture). The Concurrent List has subjects of common interest (education, forest, marriage); if laws conflict, Union law prevails. The Union also legislates on 'residuary' subjects such as computer software.",
+          "cardText": "The Constitution declared India a Union of States based on the principles of federalism. It provided a three-fold distribution of legislative powers. The Union List has subjects of national importance (defence, foreign affairs, banking) that need a uniform policy. The State List has subjects of State and local importance (police, trade, agriculture). The Concurrent List has subjects of common interest (education, forest, marriage); if laws conflict, Union law prevails. The Union also legislates on 'residuary' subjects such as computer software. The State Governments alone can make laws relating to the subjects mentioned in the State List.",
           "hint": "Think about the three lists, and what happens if the Centre and a State make conflicting laws on a shared subject.",
           "probe": "How does the Indian Constitution distribute legislative powers between the Union and State governments?",
           "causeChain": "Subjects need a uniform policy throughout the country -> Union List; subjects of State and local importance -> State List; subjects of common interest -> Concurrent List -> if laws conflict -> Union law prevails",
@@ -645,7 +1084,29 @@
                     "id": "chk_ch2_union_of_states",
                     "criterion": "States that the Constitution declared India a Union of States based on the principles of federalism.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "union of state*",
+                            "union*"
+                          ],
+                          [
+                            "india*",
+                            "constitution*"
+                          ],
+                          [
+                            "federal*",
+                            "declare*",
+                            "called*",
+                            "described*",
+                            "principle*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -675,7 +1136,36 @@
                     "id": "chk_ch2_union_list",
                     "criterion": "Mentions the Union List (such as defence or foreign affairs) and that only the Union Government can make laws on it.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "union list*",
+                            "union subjects*"
+                          ],
+                          [
+                            "defence*",
+                            "defense*",
+                            "foreign*",
+                            "bank*",
+                            "currency*",
+                            "national*",
+                            "only union*",
+                            "only the union*",
+                            "uniform*"
+                          ],
+                          [
+                            "law*",
+                            "legislat*",
+                            "subject*",
+                            "make*",
+                            "power*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_uniform_policy",
@@ -709,7 +1199,34 @@
                     "id": "chk_ch2_state_list",
                     "criterion": "Mentions the State List (such as police or agriculture) and that only State Governments can make laws on it.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "state list*",
+                            "state subjects*"
+                          ],
+                          [
+                            "police*",
+                            "trade*",
+                            "agricultur*",
+                            "irrigation*",
+                            "only state*",
+                            "local*"
+                          ],
+                          [
+                            "law*",
+                            "legislat*",
+                            "subject*",
+                            "make*",
+                            "power*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_centre_interferes_state_list is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -740,13 +1257,84 @@
                     "id": "chk_ch2_concurrent_list",
                     "criterion": "Mentions the Concurrent List (such as education or forest) on which both the Union and State governments can make laws.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "concurrent list*",
+                            "concurrent subjects*"
+                          ],
+                          [
+                            "education*",
+                            "forest*",
+                            "trade union*",
+                            "marriage*",
+                            "adoption*",
+                            "succession*",
+                            "both*",
+                            "common interest*"
+                          ],
+                          [
+                            "law*",
+                            "legislat*",
+                            "subject*",
+                            "make*",
+                            "union*",
+                            "state*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_concurrent_state_prevails is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_concurrent_conflict_union_prevails",
                     "criterion": "States that if Union and State laws on a Concurrent subject conflict, the Union law prevails.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "concurrent*",
+                            "conflict*",
+                            "clash*",
+                            "disagree*",
+                            "contradict*"
+                          ],
+                          [
+                            "union law*",
+                            "union government*",
+                            "central law*",
+                            "centre*",
+                            "union*",
+                            "parliament*"
+                          ],
+                          [
+                            "prevail*",
+                            "overrid*",
+                            "supersede*",
+                            "win*",
+                            "valid*",
+                            "take precedence*",
+                            "overrul*",
+                            "more power*",
+                            "supreme*"
+                          ]
+                        ],
+                        "exclude": [
+                          "state law prevail*",
+                          "state laws prevail*",
+                          "state wins*",
+                          "state law win*",
+                          "state law overrid*"
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_concurrent_state_prevails is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -771,7 +1359,36 @@
                     "id": "chk_ch2_residuary_powers",
                     "criterion": "Mentions residuary subjects (such as computer software) and that the Union Government legislates on them.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "residuary*",
+                            "residual*",
+                            "left over*",
+                            "remaining*",
+                            "not in any list*",
+                            "computer software*",
+                            "new subject*"
+                          ],
+                          [
+                            "union*",
+                            "central*",
+                            "centre*"
+                          ],
+                          [
+                            "law*",
+                            "legislat*",
+                            "make*",
+                            "power*",
+                            "subject*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_residuary_local is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -854,7 +1471,37 @@
                     "id": "chk_ch2_two_to_three_tiers",
                     "criterion": "Mentions that the Constitution began with two tiers and a third tier (Panchayats and Municipalities) was added later.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two tier*",
+                            "two level*",
+                            "two*"
+                          ],
+                          [
+                            "third*",
+                            "three tier*",
+                            "three level*",
+                            "panchayat*",
+                            "municipalit*",
+                            "local*"
+                          ],
+                          [
+                            "add*",
+                            "later*",
+                            "new*",
+                            "introduc*",
+                            "began*",
+                            "originally*",
+                            "first*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_devolution_ends_federation is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -879,7 +1526,39 @@
                     "id": "chk_ch2_cannot_change_alone",
                     "criterion": "States that the Parliament cannot change the power-sharing arrangement on its own.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "parliament*",
+                            "centre*",
+                            "union*",
+                            "central*"
+                          ],
+                          [
+                            "cannot change*",
+                            "can not change*",
+                            "cannot alone*",
+                            "cannot on its own*",
+                            "cannot modify*",
+                            "cannot amend*",
+                            "cannot alter*",
+                            "not change*"
+                          ],
+                          [
+                            "power*",
+                            "arrangement*",
+                            "division*",
+                            "constitution*",
+                            "federal*",
+                            "provision*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_parliament_alone is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -905,7 +1584,38 @@
                     "id": "chk_ch2_amendment_procedure",
                     "criterion": "Explains that a change needs at least a two-thirds majority in both Houses of Parliament and ratification by the legislatures of at least half of the States.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two thirds*",
+                            "2 3*",
+                            "majority*"
+                          ],
+                          [
+                            "both house*",
+                            "both the house*",
+                            "lok sabha*",
+                            "rajya sabha*",
+                            "parliament*"
+                          ],
+                          [
+                            "ratif*",
+                            "half*",
+                            "legislature*",
+                            "approv*",
+                            "consent*"
+                          ],
+                          [
+                            "state*",
+                            "state legislature*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_parliament_alone is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -930,7 +1640,37 @@
                     "id": "chk_ch2_judiciary_disputes",
                     "criterion": "States that the High Courts and the Supreme Court decide disputes about the division of powers.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high court*",
+                            "supreme court*",
+                            "court*",
+                            "judiciary*"
+                          ],
+                          [
+                            "disput*",
+                            "decid*",
+                            "settle*",
+                            "resolv*",
+                            "umpire*",
+                            "interpret*"
+                          ],
+                          [
+                            "power*",
+                            "divis*",
+                            "union*",
+                            "state*",
+                            "level*",
+                            "constitution*",
+                            "centre*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -952,7 +1692,36 @@
                     "id": "chk_ch2_both_levy_taxes",
                     "criterion": "Mentions that both the Union and State governments can raise resources by levying taxes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tax*",
+                            "levy*",
+                            "revenue*",
+                            "resource*"
+                          ],
+                          [
+                            "union*",
+                            "central*",
+                            "centre*"
+                          ],
+                          [
+                            "state*",
+                            "state government*"
+                          ],
+                          [
+                            "both*",
+                            "raise*",
+                            "collect*",
+                            "levy*",
+                            "can*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1032,7 +1801,36 @@
                     "id": "chk_ch2_unequal_powers",
                     "criterion": "States that all States in the Indian Union do not have identical powers.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "not have identical*",
+                            "not identical*",
+                            "not equal*",
+                            "not same*",
+                            "different power*",
+                            "unequal*",
+                            "special power*",
+                            "not all*"
+                          ],
+                          [
+                            "state*",
+                            "indian union*"
+                          ],
+                          [
+                            "power*",
+                            "status*",
+                            "right*",
+                            "not have identical power*",
+                            "not identical power*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_all_states_equal is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1061,13 +1859,76 @@
                     "id": "chk_ch2_special_status_article371",
                     "criterion": "Mentions that some States (such as Assam, Nagaland, Arunachal Pradesh or Mizoram) enjoy special powers under Article 371.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "article 371*",
+                            "371*",
+                            "special power*",
+                            "special status*",
+                            "special provision*"
+                          ],
+                          [
+                            "assam*",
+                            "nagaland*",
+                            "arunachal*",
+                            "mizoram*",
+                            "north east*",
+                            "manipur*",
+                            "sikkim*"
+                          ],
+                          [
+                            "state*",
+                            "indian union*"
+                          ],
+                          [
+                            "power*",
+                            "status*",
+                            "provision*",
+                            "right*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_protect_indigenous",
                     "criterion": "Explains that these special powers protect land rights of indigenous peoples, their culture or preferential employment in government service.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "protect*",
+                            "safeguard*",
+                            "preserve*",
+                            "save*"
+                          ],
+                          [
+                            "indigenous*",
+                            "tribal*",
+                            "native*",
+                            "local people*",
+                            "culture*",
+                            "land*",
+                            "employment*",
+                            "job*"
+                          ],
+                          [
+                            "special*",
+                            "article*",
+                            "power*",
+                            "status*",
+                            "state*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1093,7 +1954,31 @@
                     "id": "chk_ch2_union_territories",
                     "criterion": "Describes Union Territories as areas too small to become a State that could not be merged with existing States (such as Chandigarh, Lakshadweep or Delhi).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "union territor*",
+                            "chandigarh*",
+                            "lakshadweep*",
+                            "delhi*"
+                          ],
+                          [
+                            "small*",
+                            "could not be merged*",
+                            "cannot be merged*",
+                            "not merged*",
+                            "cannot become*"
+                          ],
+                          [
+                            "state*",
+                            "merge*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1115,7 +2000,42 @@
                     "id": "chk_ch2_ut_central_admin",
                     "criterion": "States that Union Territories do not have the powers of a State and the Central Government has special powers in running them.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "union territor*",
+                            "chandigarh*",
+                            "lakshadweep*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "union government*"
+                          ],
+                          [
+                            "special power*",
+                            "run*",
+                            "administ*",
+                            "control*",
+                            "rule*",
+                            "govern*"
+                          ],
+                          [
+                            "not have*",
+                            "no power*",
+                            "less power*",
+                            "lack*",
+                            "without*",
+                            "special*",
+                            "more power*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_ut_are_states is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1195,7 +2115,32 @@
                     "id": "chk_ch2_democratic_politics",
                     "criterion": "States that the real success of federalism in India comes from the nature of democratic politics, not constitutional provisions alone.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democratic politic*",
+                            "nature of democratic*",
+                            "democratic nature*",
+                            "politics*"
+                          ],
+                          [
+                            "real success*",
+                            "success*",
+                            "succeed*",
+                            "works*",
+                            "worked*"
+                          ],
+                          [
+                            "federalism*",
+                            "federal*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_constitution_enough is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1220,7 +2165,39 @@
                     "id": "chk_ch2_shared_ideals",
                     "criterion": "Mentions that the spirit of federalism, respect for diversity and the desire for living together became shared ideals.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "spirit of federalism*",
+                            "respect for diversity*",
+                            "respect diversity*",
+                            "living together*",
+                            "live together*",
+                            "shared ideal*"
+                          ],
+                          [
+                            "ideal*",
+                            "value*",
+                            "belief*",
+                            "spirit*",
+                            "desire*"
+                          ],
+                          [
+                            "shared*",
+                            "share*",
+                            "common*",
+                            "became*",
+                            "become*",
+                            "people*",
+                            "country*",
+                            "india*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1280,7 +2257,32 @@
                     "id": "chk_ch2_linguistic_states_created",
                     "criterion": "Mentions that State boundaries were changed to create linguistic States, so that people who spoke the same language lived in the same State.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "linguistic*",
+                            "language*"
+                          ],
+                          [
+                            "state*",
+                            "province*"
+                          ],
+                          [
+                            "boundar*",
+                            "border*",
+                            "reorgani*",
+                            "created*",
+                            "formed*",
+                            "changed*",
+                            "redrawn*",
+                            "same language*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1304,7 +2306,36 @@
                     "id": "chk_ch2_states_culture_geography",
                     "criterion": "Notes that some States were created on the basis of culture, ethnicity or geography (such as Nagaland, Uttarakhand or Jharkhand).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "culture*",
+                            "cultural*",
+                            "ethnic*",
+                            "geograph*",
+                            "nagaland*",
+                            "uttarakhand*",
+                            "jharkhand*"
+                          ],
+                          [
+                            "state*",
+                            "province*"
+                          ],
+                          [
+                            "created*",
+                            "formed*",
+                            "made*",
+                            "basis*",
+                            "based*",
+                            "carved*",
+                            "separate*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1334,7 +2365,38 @@
                     "id": "chk_ch2_ling_states_increased_unity",
                     "criterion": "States that linguistic States actually made the country more united or made administration easier.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "linguistic*",
+                            "language*"
+                          ],
+                          [
+                            "united*",
+                            "unity*",
+                            "unite*",
+                            "strong*",
+                            "stable*",
+                            "easier*",
+                            "easy*",
+                            "better administ*",
+                            "did not divide*",
+                            "not divide*"
+                          ],
+                          [
+                            "country*",
+                            "india*",
+                            "nation*",
+                            "administ*",
+                            "state*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_linguistic_states_divided is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1410,7 +2472,36 @@
                     "id": "chk_ch2_no_national_language",
                     "criterion": "States that the Constitution did not give any one language the status of national language; Hindi was identified as the official language.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "national language*",
+                            "not the national language*",
+                            "not a national language*",
+                            "no national language*"
+                          ],
+                          [
+                            "did not give*",
+                            "not given*",
+                            "no national language*",
+                            "no language*",
+                            "not the national language*",
+                            "not a national language*",
+                            "no single*"
+                          ],
+                          [
+                            "hindi*",
+                            "constitution*",
+                            "official*",
+                            "language*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_hindi_national_language is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1443,7 +2534,31 @@
                     "id": "chk_ch2_scheduled_languages",
                     "criterion": "Mentions that besides Hindi, 21 other languages are recognised as Scheduled Languages.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "scheduled language*",
+                            "21*",
+                            "twenty one*",
+                            "other language*"
+                          ],
+                          [
+                            "recogni*",
+                            "scheduled*",
+                            "besides hindi*",
+                            "apart from hindi*",
+                            "other*"
+                          ],
+                          [
+                            "hindi*",
+                            "language*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1500,13 +2615,70 @@
                     "id": "chk_ch2_english_1965_protest",
                     "criterion": "States that the official use of English was to stop in 1965 and non-Hindi speaking States demanded that it continue (in Tamil Nadu the movement took a violent form).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "english*",
+                            "english language*"
+                          ],
+                          [
+                            "1965*",
+                            "stop*",
+                            "end*",
+                            "discontinu*",
+                            "official*"
+                          ],
+                          [
+                            "demand*",
+                            "protest*",
+                            "non hindi*",
+                            "tamil nadu*",
+                            "south*",
+                            "continue*",
+                            "oppos*",
+                            "against*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_english_continued",
                     "criterion": "Mentions that the Central Government agreed to continue the use of English along with Hindi.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "english*",
+                            "english language*"
+                          ],
+                          [
+                            "continue*",
+                            "retain*",
+                            "kept*",
+                            "keep*",
+                            "along with*",
+                            "alongside*",
+                            "together with*",
+                            "also*"
+                          ],
+                          [
+                            "hindi*",
+                            "central*",
+                            "centre*",
+                            "government*",
+                            "agreed*",
+                            "decided*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_english_elite_critique",
@@ -1535,7 +2707,41 @@
                     "id": "chk_ch2_promotion_not_imposition",
                     "criterion": "States that promoting Hindi does not mean the Central Government can impose it on States where people speak a different language.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "promot*",
+                            "encourag*",
+                            "spread*"
+                          ],
+                          [
+                            "cannot impose*",
+                            "can not impose*",
+                            "not impose*",
+                            "does not mean*",
+                            "not mean*",
+                            "cannot force*",
+                            "not force*",
+                            "no right to impose*",
+                            "cannot make*"
+                          ],
+                          [
+                            "hindi*",
+                            "hindi language*"
+                          ],
+                          [
+                            "state*",
+                            "speak*",
+                            "language*",
+                            "people*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_hindi_imposed is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1559,7 +2765,37 @@
                     "id": "chk_ch2_avoided_srilanka",
                     "criterion": "States that this flexibility helped India avoid the kind of situation Sri Lanka is in.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sri lanka*",
+                            "sri lankan*"
+                          ],
+                          [
+                            "avoid*",
+                            "prevent*",
+                            "escape*",
+                            "unlike*",
+                            "did not*",
+                            "not like*",
+                            "saved*",
+                            "helped*"
+                          ],
+                          [
+                            "india*",
+                            "flexib*",
+                            "language*",
+                            "policy*",
+                            "situation*",
+                            "conflict*",
+                            "compromise*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1633,7 +2869,35 @@
                     "id": "chk_ch2_restructuring_relations",
                     "criterion": "Mentions that restructuring Centre-State relations has strengthened federalism in practice.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "restructur*",
+                            "change*",
+                            "improv*",
+                            "new*",
+                            "reform*"
+                          ],
+                          [
+                            "centre state*",
+                            "center state*",
+                            "union state*",
+                            "relations*",
+                            "relationship*"
+                          ],
+                          [
+                            "strengthen*",
+                            "stronger*",
+                            "better*",
+                            "improv*",
+                            "federalism*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1658,7 +2922,39 @@
                     "id": "chk_ch2_past_misuse_dismissal",
                     "criterion": "States that the Central Government often misused the Constitution to dismiss State governments controlled by rival parties.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "misus*",
+                            "abus*",
+                            "wrongly*",
+                            "arbitrar*",
+                            "unfair*",
+                            "illegal*"
+                          ],
+                          [
+                            "dismiss*",
+                            "remov*",
+                            "dissol*",
+                            "sack*",
+                            "topple*",
+                            "president rule*"
+                          ],
+                          [
+                            "state government*",
+                            "state*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "union*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1683,13 +2979,70 @@
                     "id": "chk_ch2_rise_regional_parties",
                     "criterion": "Mentions the rise of regional political parties in many States after 1990.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "regional part*",
+                            "regional political*",
+                            "regional*"
+                          ],
+                          [
+                            "rise*",
+                            "rose*",
+                            "emerg*",
+                            "grew*",
+                            "growth*",
+                            "came up*",
+                            "increas*"
+                          ],
+                          [
+                            "1990*",
+                            "after 1990*",
+                            "state*",
+                            "many*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_coalition_loses_power is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_era_of_coalitions",
                     "criterion": "Mentions that with no single party getting a clear majority, national parties allied with regional parties, leading to coalition governments at the Centre.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coalition*",
+                            "alliance*",
+                            "allied*",
+                            "ally*",
+                            "allies*",
+                            "form alliances*"
+                          ],
+                          [
+                            "no single party*",
+                            "no party*",
+                            "clear majority*",
+                            "majority*",
+                            "hung*"
+                          ],
+                          [
+                            "regional part*",
+                            "regional*",
+                            "national part*",
+                            "parties*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 3 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_coalition_loses_power is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1716,7 +3069,33 @@
                     "id": "chk_ch2_new_culture_power_sharing",
                     "criterion": "States that this led to a new culture of power sharing and respect for the autonomy of State Governments.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "culture*",
+                            "era*",
+                            "spirit*",
+                            "tradition*",
+                            "practice*"
+                          ],
+                          [
+                            "power shar*",
+                            "sharing power*",
+                            "share power*",
+                            "respect*",
+                            "autonomy*"
+                          ],
+                          [
+                            "state*",
+                            "regional*",
+                            "federal*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_supreme_court_protection",
@@ -1762,7 +3141,7 @@
           "label": "Decentralisation and the 1992 Amendment",
           "headingType": "heading",
           "sourcePages": [24],
-          "cardText": "When power is taken away from Central and State governments and given to local government, it is called decentralisation. Many problems are best settled at the local level: people know local problems and have better ideas on where to spend money. People can also participate directly in decision making, which builds a habit of democratic participation. Local government realises the principle of local self-government. Before 1992, local bodies were under the direct control of State governments, without regular elections or resources of their own. The 1992 amendment made elections regular, reserved seats (one-third for women), created State Election Commissions and required States to share some powers and revenue.",
+          "cardText": "When power is taken away from Central and State governments and given to local government, it is called decentralisation. Many problems are best settled at the local level: people know local problems and have better ideas on where to spend money. People can also participate directly in decision making, which builds a habit of democratic participation. Local government realises the principle of local self-government. Before 1992, local bodies were under the direct control of State governments, without regular elections or resources of their own. The 1992 amendment made elections regular, reserved seats (one-third for women), created State Election Commissions and required States to share some powers and revenue. A major step towards decentralisation was taken in 1992. The Constitution was amended to make the third-tier of democracy more powerful and effective. Now it is constitutionally mandatory to hold regular elections to local government bodies.",
           "hint": "Why settle local problems locally? What did the 1992 amendment change?",
           "probe": "What is decentralisation, why is it needed, and how did the 1992 amendment strengthen local government?",
           "causeChain": "Many problems best settled locally -> power given to local government (decentralisation); direct participation in decisions -> habit of democratic participation; weak local bodies before 1992 -> 1992 amendment -> regular elections, reservations, State Election Commissions, shared powers and revenue",
@@ -1805,7 +3184,42 @@
                     "id": "chk_ch2_decentralisation_def",
                     "criterion": "Defines decentralisation as taking power away from Central and State governments and giving it to local government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "decentralis*",
+                            "decentraliz*"
+                          ],
+                          [
+                            "local*",
+                            "local government*"
+                          ],
+                          [
+                            "power*",
+                            "authorit*"
+                          ],
+                          [
+                            "central*",
+                            "centre*",
+                            "state*",
+                            "union*"
+                          ],
+                          [
+                            "take*",
+                            "give*",
+                            "shift*",
+                            "transfer*",
+                            "hand*",
+                            "devolv*",
+                            "move*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 5 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_decentralisation_officials is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1831,7 +3245,37 @@
                     "id": "chk_ch2_local_ideas_efficiency",
                     "criterion": "States that local people know the problems of their localities better or have better ideas on where to spend money and how to manage things efficiently.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "local*",
+                            "people*",
+                            "villag*",
+                            "community*"
+                          ],
+                          [
+                            "know*",
+                            "understand*",
+                            "aware*",
+                            "better idea*",
+                            "better*"
+                          ],
+                          [
+                            "problem*",
+                            "need*",
+                            "issue*",
+                            "spend*",
+                            "money*",
+                            "manag*",
+                            "solv*",
+                            "settl*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1889,7 +3333,38 @@
                     "id": "chk_ch2_before_1992_weak",
                     "criterion": "Notes that before 1992 local governments were directly under the control of State governments, elections were not held regularly, or they had no powers or resources of their own.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "before 1992*",
+                            "earlier*",
+                            "previously*",
+                            "before the amendment*"
+                          ],
+                          [
+                            "control*",
+                            "under*",
+                            "subordinate*",
+                            "not regular*",
+                            "irregular*",
+                            "no regular*",
+                            "weak*",
+                            "not held*",
+                            "no election*",
+                            "no money*",
+                            "no power*"
+                          ],
+                          [
+                            "local*",
+                            "panchayat*",
+                            "municipal*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1913,13 +3388,65 @@
                     "id": "chk_ch2_1992_amendment",
                     "criterion": "Mentions that the Constitution was amended in 1992 to make the third tier more powerful and effective.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1992*",
+                            "73rd*",
+                            "74th*",
+                            "amend*"
+                          ],
+                          [
+                            "constitution*",
+                            "constitutional*"
+                          ],
+                          [
+                            "third tier*",
+                            "local*",
+                            "panchayat*",
+                            "municipal*",
+                            "powerful*",
+                            "effective*",
+                            "strong*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_regular_elections",
                     "criterion": "States that it is now constitutionally mandatory to hold regular elections to local government bodies.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "regular*",
+                            "every five year*",
+                            "five year*",
+                            "compulsory*",
+                            "mandatory*",
+                            "must*"
+                          ],
+                          [
+                            "election*",
+                            "vote*",
+                            "polls*"
+                          ],
+                          [
+                            "local*",
+                            "panchayat*",
+                            "municipal*",
+                            "constitution*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1951,7 +3478,30 @@
                     "id": "chk_ch2_women_reservation",
                     "criterion": "States that at least one-third of all positions are reserved for women.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "women*",
+                            "woman*"
+                          ],
+                          [
+                            "one third*",
+                            "33*",
+                            "third*",
+                            "1 3*"
+                          ],
+                          [
+                            "reserv*",
+                            "seat*",
+                            "position*",
+                            "quota*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1973,13 +3523,67 @@
                     "id": "chk_ch2_state_election_commission",
                     "criterion": "Mentions the independent State Election Commission created in each State to conduct panchayat and municipal elections.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "state election commission*",
+                            "election commission*"
+                          ],
+                          [
+                            "independent*",
+                            "each state*",
+                            "every state*",
+                            "state*"
+                          ],
+                          [
+                            "conduct*",
+                            "hold*",
+                            "organi*",
+                            "panchayat*",
+                            "municipal*",
+                            "election*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_share_revenue",
                     "criterion": "States that State governments are required to share some powers and revenue with local government bodies.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "state government*",
+                            "state*"
+                          ],
+                          [
+                            "share*",
+                            "transfer*",
+                            "devolv*",
+                            "give*"
+                          ],
+                          [
+                            "revenue*",
+                            "power*",
+                            "resource*",
+                            "fund*",
+                            "money*"
+                          ],
+                          [
+                            "local*",
+                            "panchayat*",
+                            "municipal*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2042,7 +3646,37 @@
                     "id": "chk_ch2_gram_panchayat",
                     "criterion": "Describes the gram panchayat as the village council of ward members (panch) and a president (sarpanch) that makes decisions for the village.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "gram panchayat*",
+                            "village council*"
+                          ],
+                          [
+                            "panch",
+                            "sarpanch*",
+                            "president*",
+                            "ward member*"
+                          ],
+                          [
+                            "decision*",
+                            "council*",
+                            "make*",
+                            "take*",
+                            "run*",
+                            "govern*"
+                          ]
+                        ],
+                        "exclude": [
+                          "gram sabha*",
+                          "samiti*",
+                          "zilla*"
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_panchayat_directly_elected",
@@ -2073,7 +3707,43 @@
                     "id": "chk_ch2_gram_sabha",
                     "criterion": "Explains that the gram sabha is made up of all the voters in the village and supervises the gram panchayat (approving its budget and reviewing its performance).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "gram sabha*",
+                            "village assembly*"
+                          ],
+                          [
+                            "all the voter*",
+                            "all voter*",
+                            "all the people*",
+                            "all adult*",
+                            "every voter*",
+                            "voters*",
+                            "all villagers*",
+                            "everyone*"
+                          ],
+                          [
+                            "supervis*",
+                            "approv*",
+                            "budget*",
+                            "oversee*",
+                            "watch*",
+                            "control*",
+                            "accountab*",
+                            "monitor*"
+                          ],
+                          [
+                            "panchayat*",
+                            "village*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_gram_sabha_panchayat_same is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2100,7 +3770,34 @@
                     "id": "chk_ch2_panchayat_samiti",
                     "criterion": "Mentions that a few gram panchayats are grouped together to form a panchayat samiti (block or mandal).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "panchayat samiti*",
+                            "block*",
+                            "mandal*"
+                          ],
+                          [
+                            "few*",
+                            "group*",
+                            "several*",
+                            "many*",
+                            "together*",
+                            "form*",
+                            "combin*",
+                            "cluster*"
+                          ],
+                          [
+                            "gram panchayat*",
+                            "panchayat*",
+                            "villag*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_samiti_elected_by_panchayat",
@@ -2131,7 +3828,35 @@
                     "id": "chk_ch2_zilla_parishad",
                     "criterion": "Mentions that all the panchayat samitis in a district together constitute the zilla parishad.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "zilla parishad*",
+                            "zila parishad*",
+                            "zilla*",
+                            "district panchayat*"
+                          ],
+                          [
+                            "panchayat samiti*",
+                            "samiti*",
+                            "block*",
+                            "mandal*"
+                          ],
+                          [
+                            "district*",
+                            "together*",
+                            "constitut*",
+                            "form*",
+                            "all*",
+                            "make up*",
+                            "comprise*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_zilla_members_head",
@@ -2162,7 +3887,35 @@
                     "id": "chk_ch2_urban_local_gov",
                     "criterion": "Mentions municipalities in towns and municipal corporations in big cities, controlled by elected bodies (headed by a chairperson or mayor).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "municipalit*",
+                            "municipal corporation*",
+                            "corporation*"
+                          ],
+                          [
+                            "town*",
+                            "city*",
+                            "citie*",
+                            "urban*",
+                            "big city*"
+                          ],
+                          [
+                            "elect*",
+                            "chairperson*",
+                            "mayor*",
+                            "controlled*",
+                            "headed*",
+                            "body*",
+                            "bodies*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2229,7 +3982,33 @@
                     "id": "chk_ch2_largest_experiment",
                     "criterion": "States that local government in India is the largest experiment in democracy conducted anywhere in the world.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "largest*",
+                            "biggest*",
+                            "greatest*"
+                          ],
+                          [
+                            "experiment*",
+                            "trial*"
+                          ],
+                          [
+                            "democra*",
+                            "democratic*"
+                          ],
+                          [
+                            "local*",
+                            "panchayat*",
+                            "world*",
+                            "india*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch2_36_lakh_reps",
@@ -2257,7 +4036,35 @@
                     "id": "chk_ch2_increased_womens_voice",
                     "criterion": "States that constitutional status for local government has deepened democracy or increased women's representation and voice.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "women*",
+                            "woman*",
+                            "deepen*",
+                            "voice*"
+                          ],
+                          [
+                            "represent*",
+                            "voice*",
+                            "increas*",
+                            "deepen*",
+                            "more*",
+                            "rose*",
+                            "improv*"
+                          ],
+                          [
+                            "constitution*",
+                            "status*",
+                            "local*",
+                            "panchayat*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2279,7 +4086,42 @@
                     "id": "chk_ch2_gram_sabhas_irregular",
                     "criterion": "Notes that although elections are held regularly, gram sabhas are not held regularly.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "gram sabha*",
+                            "sabha*"
+                          ],
+                          [
+                            "not held regularly*",
+                            "not regular*",
+                            "irregular*",
+                            "not held*",
+                            "rarely*",
+                            "do not meet*",
+                            "not meet*",
+                            "not conducted*",
+                            "do not hold*",
+                            "not hold*"
+                          ],
+                          [
+                            "not held regularly*",
+                            "not regular*",
+                            "irregular*",
+                            "not held*",
+                            "rarely*",
+                            "regular*",
+                            "often*",
+                            "meet*",
+                            "hold*",
+                            "conduct*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2302,7 +4144,48 @@
                     "id": "chk_ch2_states_no_transfer",
                     "criterion": "States that most State governments have not transferred significant powers or adequate resources to local governments.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "state government*",
+                            "state*",
+                            "most state*"
+                          ],
+                          [
+                            "not transferred*",
+                            "have not transferred*",
+                            "not given*",
+                            "not shared*",
+                            "not devolved*",
+                            "failed to*",
+                            "not handed*",
+                            "not provided*",
+                            "no transfer*",
+                            "not enough*"
+                          ],
+                          [
+                            "not transferred*",
+                            "not given*",
+                            "not devolved*",
+                            "not shared*",
+                            "power*",
+                            "resource*",
+                            "fund*",
+                            "money*",
+                            "revenue*"
+                          ],
+                          [
+                            "local*",
+                            "panchayat*",
+                            "municipal*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "note": "Reviewer: the anchors name 4 separate ideas that must share one finite-verb sentence; the wrong idea in misc_ch2_local_has_full_power is worded differently (its wrong sentence in docs/civ10_ch2_phrasing_rules.json was tested and does not fire this rule)."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2326,7 +4209,35 @@
                     "id": "chk_ch2_long_way_self_gov",
                     "criterion": "Concludes that India is still a long way from realising the ideal of self-government.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "long way*",
+                            "far from*",
+                            "still*",
+                            "not yet*",
+                            "yet to*",
+                            "far away*"
+                          ],
+                          [
+                            "self government*",
+                            "ideal*",
+                            "local self*"
+                          ],
+                          [
+                            "india*",
+                            "we*",
+                            "country*",
+                            "realis*",
+                            "achiev*",
+                            "reach*"
+                          ]
+                        ],
+                        "lemma": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

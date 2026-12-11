@@ -166,17 +166,23 @@ enum CoachScript {
     /// Two focused steps on Explain: Speak via the mic dock, and Sketch (iPad) or Type (iPhone) via the mode control.
     private static var explainSteps: [CoachStep] {
         let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        let speakFocus: [CoachTarget] = [.explainMic, .explainPrompt]
         let speakStep = CoachStep(
             tab: .explain,
             target: .explainMic,
             title: "3. Speak to explain",
-            text: "Tap the microphone and explain the topic out loud in your own words. Prefer typing? Use the keyboard button in the dock.",
+            text: isPhone
+                ? "Tap the microphone and explain the topic out loud in your own words. Prefer typing? Use the keyboard button in the dock."
+                : "Tap the microphone and explain the topic out loud in your own words. You can also sketch or type it from the Explain screen later.",
             action: nil,
             guide: "Tap the microphone to start speaking.",
-            focus: [.explainMic, .explainPrompt],
+            focus: speakFocus,
             follow: [
-                .explainSpeaking: CoachGuide(text: isPhone ? "Speaking active! Next up: Type…" : "Speaking active! Next up: Sketch or Type…", done: true, focus: [.explainMic, .explainPrompt]),
-                .explainExitedMode: CoachGuide(text: "Tap the microphone to start speaking.", focus: [.explainMic, .explainPrompt]),
+                .explainSpeaking: CoachGuide(text: isPhone ? "Speaking active! Next up: Type…" : "Speaking active! Next up: Sketch or Type…", done: true, focus: speakFocus),
+                // Typing (or sketching on iPad) is the other way to explain; the step stays, the whole screen is theirs
+                .explainTyping: CoachGuide(text: "Typing works too. Write a line or two, then tap Next.", done: true),
+                .explainSketching: CoachGuide(text: "Sketching works too. Draw a little, then tap Next.", done: true),
+                .explainExitedMode: CoachGuide(text: "Tap the microphone to start speaking.", focus: speakFocus),
                 .explainChecking: CoachGuide(text: "Checking your explanation…"),
                 .explainChecked: CoachGuide(text: isPhone ? "Done! Next up: Type…" : "Done! Next up: Sketch or Type…", done: true)
             ],
@@ -356,9 +362,12 @@ struct CoachTourView: View {
             }
             // If Sketch or Type opens while still on the Speak step, switch directly into the Sketch/Type step so
             // neither the Speak banner nor the bottom mic spotlight stays orphaned over the Type/Sketch canvas.
+            // Only when the next step really is on Explain: otherwise the next card (Revise, on Flashcards) would be
+            // shown over the typing screen
             if step.tab == .explain, step.target == .explainMic,
                (event == .explainTyping || event == .explainSketching),
-               CoachScript.steps.indices.contains(index + 1) {
+               CoachScript.steps.indices.contains(index + 1),
+               CoachScript.steps[index + 1].tab == .explain {
                 autoNextTask?.cancel()
                 settleTask?.cancel()
                 settling = false
@@ -558,8 +567,10 @@ struct CoachTourView: View {
         let cornerRoom = size.width >= 900 ? Self.cornerRoom : 155
         let sharesTopRow = size.width >= 760
         let barWidth = sharesTopRow ? min(700, size.width - 2 * cornerRoom) : min(700, size.width - 32)
+        // Before iOS 26, on Flashcards the deck's expand and speaker buttons sit right under the bar, so it rides higher (still under
+        // the back button's row). iOS 26 and later have their own top bar there and keep the usual place.
         // On the Timer tab a phone's topic title and coin pill sit under the top row, so the bar drops below them (further once the timer runs, when a long title wraps to two lines)
-        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : (step.tab == .timer ? (guide?.done == true ? 140 : 118) : 68))
+        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : (step.tab == .timer ? (guide?.done == true ? 140 : 118) : (step.tab == .flashcards && !LitmusTopControlsBar.isSupported ? 36 : 68)))
         let barTop: CGFloat = {
             if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive, guide?.done != true,
                let micRect = entries[.explainMic]?.frame {
@@ -897,7 +908,10 @@ struct CoachTourView: View {
         // The chapter shelf is read top-down: the card sits above it, with the greeting and goal, so the shelf stays clear to tap.
         let above = step.target == .chapters ? roomAbove || !roomBelow : !roomBelow
         let y = above ? rect.minY - 20 - half : rect.maxY + 20 + half
-        return min(max(y, top + half + 8), size.height - bottom - half - 16)
+        // The timer's highlight fills the phone, so the card sits at the very top, over the heading. Before iOS 26 a little higher
+        // also clears the "Recommended" badge on the first row of tiles instead of clipping it.
+        let lift: CGFloat = step.target == .timerCard && !roomBelow && !roomAbove && !LitmusTopControlsBar.isSupported ? 12 : 0
+        return min(max(y, top + half + 8 - lift), size.height - bottom - half - 16)
     }
 
     // MARK: Positions
