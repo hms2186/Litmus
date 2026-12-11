@@ -1,0 +1,1768 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_Geography_6_ch1.json",
+  "sourceSha256": "cd2806a2c92b4e65cda3c2d58f7084d4eee1d8ed9fb4f11cbad35f888995a38f",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Geography",
+  "book": "Exploring Society: India and Beyond",
+  "chapterNumber": 1,
+  "chapterName": "Locating Places on the Earth",
+  "articulationChecks": [
+    {
+      "id": "chk_g6c1_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6c1_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example map, scale, latitude, longitude, Equator, Prime Meridian, time zone or International Date Line.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "map",
+    "atlas",
+    "scale",
+    "cardinal directions",
+    "symbols",
+    "globe",
+    "coordinates",
+    "latitude",
+    "longitude",
+    "Equator",
+    "parallel of latitude",
+    "meridian",
+    "Prime Meridian",
+    "Greenwich",
+    "local time",
+    "standard time",
+    "Indian Standard Time",
+    "Greenwich Mean Time",
+    "time zone",
+    "International Date Line"
+  ],
+  "concepts": [
+    {
+      "conceptId": "geo6_ch1_t1_c1",
+      "topicId": "geo6_ch1_t1",
+      "topicTitle": "A Map and Its Components",
+      "label": "What a Map Is",
+      "headingType": "heading",
+      "sourcePages": [
+        9
+      ],
+      "conceptHash": "e4374612cab5136489dcef555978476791ed89e834ba9098753244ad0791923d",
+      "cardText": "A map is a representation, or a drawing, of some area — it may be a small area (a village, a town, etc.), a bigger area (say, your district or state), or a very large area like India or even the whole world. In a map, you look at the surface as if you are viewing it from the top. An atlas is a book or collection of maps.",
+      "hint": "What is a map, and from where do you look at the land in it?",
+      "probe": "Explain what a map is and what an atlas is.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain What a Map Is, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Imagine you are a bird flying straight above your school. How would that view differ from standing in the school yard?",
+          "requiredEvidence": [
+            "a representation, or a drawing, of some area",
+            "viewing it from the top"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c1_map_meaning",
+              "criterion": "States that a map is a drawing, or representation, of some area.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Imagine you are a bird flying straight above your school. How would that view differ from standing in the school yard?"
+            },
+            {
+              "id": "chk_g6c1_map_top_view",
+              "criterion": "States that in a map the surface is seen as if viewed from the top.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Imagine you are a bird flying straight above your school. How would that view differ from standing in the school yard?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c1_map_side_view"
+          ]
+        },
+        {
+          "id": "g6c1_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we call a thick book in the library that holds many maps of different places?",
+          "requiredEvidence": [
+            "a book or collection of maps"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c1_atlas",
+              "criterion": "States that an atlas is a book or collection of maps.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call a thick book in the library that holds many maps of different places?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can the same kind of drawing be made for a village and for the whole world? Explain.",
+          "requiredEvidence": [
+            "a small area (a village, a town, etc.)",
+            "a very large area like India or even the whole world"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c1_map_sizes",
+              "criterion": "States that a map can show a small area or a very large area, even the whole world.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can the same kind of drawing be made for a village and for the whole world? Explain."
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c1_map_side_view",
+          "wrong": "In a map, you see the land from the side, like a photograph taken from the ground.",
+          "fix": "In a map, you look at the surface as if you are viewing it from the top.",
+          "checkId": "mchk_misc_g6c1_map_side_view",
+          "checkCriterion": "The answer states or implies this wrong idea: In a map, you see the land from the side, like a photograph taken from the ground.",
+          "fixCheckId": "mfix_misc_g6c1_map_side_view",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In a map, you look at the surface as if you are viewing it from the top.",
+          "keyPointIds": [
+            "g6c1_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c1_map_side_view"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c1_map_meaning",
+            "chk_g6c1_map_top_view",
+            "chk_g6c1_atlas"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c1_map_sizes"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t1_c2",
+      "topicId": "geo6_ch1_t1",
+      "topicTitle": "A Map and Its Components",
+      "label": "Kinds of Maps",
+      "headingType": "heading",
+      "sourcePages": [
+        9
+      ],
+      "conceptHash": "fdae53420363cd4370cfb334e8134df907f4f26027cfc4fac7b63695b51f3524",
+      "cardText": "There are several kinds of maps. Physical maps mainly show some natural features such as mountains, oceans and rivers. Political maps show details of countries or states, boundaries, cities, etc. Thematic maps show a specific kind of information.",
+      "hint": "What do physical, political and thematic maps show?",
+      "probe": "Explain the three kinds of maps.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Kinds of Maps, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A student wants a map to show where the Himalayas and the Ganga are. Which kind of map would help most?",
+          "requiredEvidence": [
+            "natural features such as mountains, oceans and rivers"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c2_physical",
+              "criterion": "States that physical maps mainly show natural features such as mountains, oceans and rivers.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A student wants a map to show where the Himalayas and the Ganga are. Which kind of map would help most?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which kind of map would you use to find a state capital and the border between two states?",
+          "requiredEvidence": [
+            "details of countries or states, boundaries, cities"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c2_political",
+              "criterion": "States that political maps show countries or states, their boundaries and cities.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which kind of map would you use to find a state capital and the border between two states?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c2_political_natural"
+          ]
+        },
+        {
+          "id": "g6c1_t1c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A map shows only the rainfall of different places. What kind of map is it?",
+          "requiredEvidence": [
+            "a specific kind of information"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c2_thematic",
+              "criterion": "States that thematic maps show one specific kind of information.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A map shows only the rainfall of different places. What kind of map is it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c2_political_natural",
+          "wrong": "A political map mainly shows mountains, oceans and rivers.",
+          "fix": "A political map shows countries or states, boundaries and cities; physical maps show mountains, oceans and rivers.",
+          "checkId": "mchk_misc_g6c2_political_natural",
+          "checkCriterion": "The answer states or implies this wrong idea: A political map mainly shows mountains, oceans and rivers.",
+          "fixCheckId": "mfix_misc_g6c2_political_natural",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A political map shows countries or states, boundaries and cities; physical maps show mountains, oceans and rivers.",
+          "keyPointIds": [
+            "g6c1_t1c2_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c2_political_natural"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c2_physical",
+            "chk_g6c2_political"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c2_thematic"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t1_c3",
+      "topicId": "geo6_ch1_t1",
+      "topicTitle": "A Map and Its Components",
+      "label": "Scale",
+      "headingType": "heading",
+      "sourcePages": [
+        10
+      ],
+      "conceptHash": "b0db4aa90099a87d160d68478ddc78faa33d633655f9060debb4dd0dc9818440",
+      "cardText": "Have you ever wondered how a huge place can fit on a small piece of paper? It is all thanks to the map’s scale. Each centimetre on the map represents a certain distance on the ground — let us suppose it is 500 metres; we say that the scale is 1 cm = 500 m. So, the actual distance between two points represented on the map depends on the scale that the map is using.",
+      "hint": "How can a huge place fit on a small sheet of paper?",
+      "probe": "Explain what the scale of a map is and why it matters.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Scale, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can a whole city be drawn on a sheet that is smaller than your notebook page?",
+          "requiredEvidence": [
+            "a huge place can fit on a small piece of paper"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c3_scale_fit",
+              "criterion": "States that the scale of a map lets a huge place fit on a small piece of paper.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can a whole city be drawn on a sheet that is smaller than your notebook page?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A map says 1 cm = 500 m. What does that tell you?",
+          "requiredEvidence": [
+            "Each centimetre on the map represents a certain distance on the ground"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c3_scale_meaning",
+              "criterion": "States that each centimetre on the map stands for a certain distance on the ground.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A map says 1 cm = 500 m. What does that tell you?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Two maps of different scales show two towns 4 cm apart. Does 4 cm mean the same real distance on both?",
+          "requiredEvidence": [
+            "the actual distance between two points represented on the map depends on the scale"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c3_distance_depends",
+              "criterion": "States that the real distance between two places depends on the scale the map uses.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Two maps of different scales show two towns 4 cm apart. Does 4 cm mean the same real distance on both?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c3_same_scale"
+          ]
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g6c3_scale_distance",
+          "linksChecks": [
+            "chk_g6c3_scale_meaning",
+            "chk_g6c3_distance_depends"
+          ],
+          "criterion": "Connects what the scale says about one centimetre to the real distance between two places.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g6c3_same_scale",
+          "wrong": "Every map has the same scale, so one centimetre always means the same real distance.",
+          "fix": "Each map has its own scale, so the real distance for a centimetre depends on the scale that map uses.",
+          "checkId": "mchk_misc_g6c3_same_scale",
+          "checkCriterion": "The answer states or implies this wrong idea: Every map has the same scale, so one centimetre always means the same real distance.",
+          "fixCheckId": "mfix_misc_g6c3_same_scale",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Each map has its own scale, so the real distance for a centimetre depends on the scale that map uses.",
+          "keyPointIds": [
+            "g6c1_t1c3_kp3"
+          ],
+          "isRequired": false
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c3_same_scale"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c3_scale_fit",
+            "chk_g6c3_scale_meaning"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c3_distance_depends",
+            "lnk_g6c3_scale_distance"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t1_c4",
+      "topicId": "geo6_ch1_t1",
+      "topicTitle": "A Map and Its Components",
+      "label": "Direction",
+      "headingType": "heading",
+      "sourcePages": [
+        10
+      ],
+      "conceptHash": "f372c0f70c4d0a093a7fcabbd9c9152d050bf9ea455f34d93260c901057ebf74",
+      "cardText": "The four arrows on the map point to four directions, which are north, at the top, and, moving clockwise, east, south and west. These are called the cardinal directions, also cardinal points. Other than these, intermediate directions are also used — northeast (NE), southeast (SE), southwest (SW) and northwest (NW). Most maps simply have an arrow marked with the letter ‘N’, which points to the north direction.",
+      "hint": "Which directions does a map show?",
+      "probe": "Explain the cardinal and intermediate directions on a map.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Direction, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t1c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "If you face the top of a map and turn all the way round, which main directions do you pass?",
+          "requiredEvidence": [
+            "north, at the top, and, moving clockwise, east, south and west",
+            "cardinal directions"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c4_cardinal",
+              "criterion": "Names the four cardinal directions: north, east, south and west.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If you face the top of a map and turn all the way round, which main directions do you pass?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the direction halfway between north and east called, and what are the other three like it?",
+          "requiredEvidence": [
+            "intermediate directions are also used",
+            "northeast (NE), southeast (SE), southwest (SW) and northwest (NW)"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c4_intermediate",
+              "criterion": "Names the intermediate directions: northeast, southeast, southwest and northwest.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the direction halfway between north and east called, and what are the other three like it?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c4_only_four"
+          ]
+        },
+        {
+          "id": "g6c1_t1c4_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does a map reader know which way is north on most maps?",
+          "requiredEvidence": [
+            "an arrow marked with the letter ‘N’"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c4_north_arrow",
+              "criterion": "States that most maps have an arrow marked N that points to the north.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does a map reader know which way is north on most maps?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c4_only_four",
+          "wrong": "A map has only four directions: north, east, south and west.",
+          "fix": "Besides the four cardinal directions, maps also use intermediate directions: northeast, southeast, southwest and northwest.",
+          "checkId": "mchk_misc_g6c4_only_four",
+          "checkCriterion": "The answer states or implies this wrong idea: A map has only four directions: north, east, south and west.",
+          "fixCheckId": "mfix_misc_g6c4_only_four",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Besides the four cardinal directions, maps also use intermediate directions: northeast, southeast, southwest and northwest.",
+          "keyPointIds": [
+            "g6c1_t1c4_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c4_only_four"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c4_cardinal",
+            "chk_g6c4_intermediate"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c4_north_arrow"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t1_c5",
+      "topicId": "geo6_ch1_t1",
+      "topicTitle": "A Map and Its Components",
+      "label": "Symbols",
+      "headingType": "heading",
+      "sourcePages": [
+        11
+      ],
+      "conceptHash": "e743a4581a16ce4474a69add5ee8860e0becd578b33fad31074d8c1d7b52605d",
+      "cardText": "Symbols are another important component of maps. There would not be enough space on the map of a large city or a country to draw all the buildings. Instead, a symbol is used to represent these features — symbols for different kinds of buildings, for roads and railway lines, and for natural elements such as a river, a pond or a forest. In that way, numerous details can be shown in the limited space available on a map. Different countries use different sets of symbols. The Survey of India, a government body, has fixed a set of symbols for maps of India.",
+      "hint": "Why do maps use symbols?",
+      "probe": "Explain why maps use symbols and who decides them for India.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Symbols, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t1c5_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can a map of a whole country not show a tiny drawing of every school and house?",
+          "requiredEvidence": [
+            "not be enough space on the map of a large city or a country",
+            "a symbol is used to represent these features"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c5_symbol_use",
+              "criterion": "States that a symbol stands for a feature such as a building, road or river.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can a map of a whole country not show a tiny drawing of every school and house?"
+            },
+            {
+              "id": "chk_g6c5_symbol_space",
+              "criterion": "States that there is not enough space on a map to draw every feature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can a map of a whole country not show a tiny drawing of every school and house?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c5_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do symbols let a map reader see, even though the space on the paper is small?",
+          "requiredEvidence": [
+            "numerous details can be shown in the limited space available on a map"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c5_many_details",
+              "criterion": "States that symbols let many details be shown in the limited space of a map.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do symbols let a map reader see, even though the space on the paper is small?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t1c5_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Who decides which symbols are used on maps of India?",
+          "requiredEvidence": [
+            "Different countries use different sets of symbols",
+            "has fixed a set of symbols for maps of India"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c5_countries",
+              "criterion": "States that different countries use different sets of symbols on their maps.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Who decides which symbols are used on maps of India?"
+            },
+            {
+              "id": "chk_g6c5_survey",
+              "criterion": "States that the Survey of India has fixed the symbols used on maps of India.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who decides which symbols are used on maps of India?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c5_same_symbols"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c5_same_symbols",
+          "wrong": "Every country uses the same symbols on its maps.",
+          "fix": "Different countries use different sets of symbols; in India the Survey of India has fixed a set.",
+          "checkId": "mchk_misc_g6c5_same_symbols",
+          "checkCriterion": "The answer states or implies this wrong idea: Every country uses the same symbols on its maps.",
+          "fixCheckId": "mfix_misc_g6c5_same_symbols",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Different countries use different sets of symbols; in India the Survey of India has fixed a set.",
+          "keyPointIds": [
+            "g6c1_t1c5_kp3"
+          ],
+          "isRequired": false
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c5_same_symbols"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c5_symbol_use",
+            "chk_g6c5_symbol_space",
+            "chk_g6c5_many_details"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c5_countries",
+            "chk_g6c5_survey"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t2_c1",
+      "topicId": "geo6_ch1_t2",
+      "topicTitle": "Mapping the Earth",
+      "label": "The Globe and Flat Maps",
+      "headingType": "heading",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "conceptHash": "dc291cc829cdef12d37d87b26dcea8105b0847110cb5ca33e5f3faef3e7cf8da",
+      "cardText": "Mapping the Earth is a little more difficult because our planet is not a flat surface. It nearly has the shape of a sphere. Representing a sphere accurately on a flat sheet of paper is not possible. To understand why, peel an orange in such a way that you have just three or four large pieces of the skin; then try and flatten them on a table — you will see that you cannot do it without tearing them at the edges. A globe is a sphere on which a map is drawn. Because the globe and the Earth have the same spherical shape, a globe will better represent the geography of the Earth than a flat map.",
+      "hint": "What shape is the Earth, and why does that matter for maps?",
+      "probe": "Explain why a globe represents the Earth better than a flat map.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Globe and Flat Maps, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A traveller says the Earth is like a big flat plate. What would you tell the traveller about its shape?",
+          "requiredEvidence": [
+            "our planet is not a flat surface",
+            "nearly has the shape of a sphere"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c6_sphere",
+              "criterion": "States that the Earth is not flat but nearly has the shape of a sphere.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A traveller says the Earth is like a big flat plate. What would you tell the traveller about its shape?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can a flat sheet of paper never show the whole Earth perfectly? Think of an orange peel.",
+          "requiredEvidence": [
+            "Representing a sphere accurately on a flat sheet of paper is not possible",
+            "cannot do it without tearing them at the edges"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c6_flat_inaccurate",
+              "criterion": "States that a sphere cannot be shown accurately on a flat sheet of paper.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can a flat sheet of paper never show the whole Earth perfectly? Think of an orange peel."
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c6_flat_perfect"
+          ]
+        },
+        {
+          "id": "g6c1_t2c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does a globe show the Earth better than a flat map?",
+          "requiredEvidence": [
+            "the globe and the Earth have the same spherical shape",
+            "a globe will better represent the geography of the Earth"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c6_globe_better",
+              "criterion": "States that a globe represents the Earth better than a flat map because both are spherical.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does a globe show the Earth better than a flat map?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g6c6_sphere_globe",
+          "linksChecks": [
+            "chk_g6c6_sphere",
+            "chk_g6c6_flat_inaccurate",
+            "chk_g6c6_globe_better"
+          ],
+          "criterion": "Connects the Earth being a sphere to a flat map not showing it accurately and a globe showing it better.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g6c6_flat_perfect",
+          "wrong": "A flat map can show the whole Earth perfectly, with nothing out of shape.",
+          "fix": "A sphere cannot be shown accurately on a flat sheet of paper, so a globe represents the Earth better than a flat map.",
+          "checkId": "mchk_misc_g6c6_flat_perfect",
+          "checkCriterion": "The answer states or implies this wrong idea: A flat map can show the whole Earth perfectly, with nothing out of shape.",
+          "fixCheckId": "mfix_misc_g6c6_flat_perfect",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A sphere cannot be shown accurately on a flat sheet of paper, so a globe represents the Earth better than a flat map.",
+          "keyPointIds": [
+            "g6c1_t2c1_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c6_flat_perfect"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c6_sphere",
+            "chk_g6c6_flat_inaccurate",
+            "chk_g6c6_globe_better"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g6c6_sphere_globe"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t2_c2",
+      "topicId": "geo6_ch1_t2",
+      "topicTitle": "Mapping the Earth",
+      "label": "Coordinates",
+      "headingType": "heading",
+      "sourcePages": [
+        13,
+        14
+      ],
+      "conceptHash": "bcc229805520f96aebb6767f3335cda497417b3b0f84f142a3cdb19a3d30c9d6",
+      "cardText": "To meet a friend in a big market with neat rows of shops, you might say, “Meet me at 6 pm at the 7th shop in the 5th row from the entrance.” This will allow your friend to precisely determine your location. On a chessboard, letters and numbers mark each square, so a move is recorded as d2 to d4. The system used in these two examples may be called a system of coordinates. Thanks to their two coordinates, the stationery shop as well as the chess square on the chessboard can be precisely determined. A similar system of coordinates is used in the world of maps to determine the location of any place on a map.",
+      "hint": "How do two numbers or letters fix a place exactly?",
+      "probe": "Explain what a system of coordinates is and how maps use it.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Coordinates, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Your friend is told, “Meet me at the 7th shop.” Why might your friend still be unable to find you?",
+          "requiredEvidence": [
+            "a system of coordinates",
+            "Thanks to their two coordinates",
+            "can be precisely determined"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c7_two_coordinates",
+              "criterion": "States that two coordinates, such as a row and a shop number, fix a place exactly.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Your friend is told, “Meet me at the 7th shop.” Why might your friend still be unable to find you?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c7_one_number"
+          ]
+        },
+        {
+          "id": "g6c1_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can a map tell you exactly where a place is, without drawing a picture of it?",
+          "requiredEvidence": [
+            "A similar system of coordinates is used in the world of maps"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c7_maps_use",
+              "criterion": "States that maps use a similar system of coordinates to find the location of any place.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can a map tell you exactly where a place is, without drawing a picture of it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c7_one_number",
+          "wrong": "One number or one line is enough to fix a place exactly.",
+          "fix": "A place needs two coordinates, like the row and the shop number or the letter and the number of a chess square.",
+          "checkId": "mchk_misc_g6c7_one_number",
+          "checkCriterion": "The answer states or implies this wrong idea: One number or one line is enough to fix a place exactly.",
+          "fixCheckId": "mfix_misc_g6c7_one_number",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A place needs two coordinates, like the row and the shop number or the letter and the number of a chess square.",
+          "keyPointIds": [
+            "g6c1_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c7_one_number"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c7_two_coordinates",
+            "chk_g6c7_maps_use"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t2_c3",
+      "topicId": "geo6_ch1_t2",
+      "topicTitle": "Mapping the Earth",
+      "label": "Latitudes",
+      "headingType": "heading",
+      "sourcePages": [
+        14
+      ],
+      "conceptHash": "e9298319d75a9b57c4f5832394cbb2e7f69056d6eaf54694052587c325b92926",
+      "cardText": "Imagine that you stand on the Equator and travel towards one of the poles; your distance from the Equator increases. Latitude measures this distance from the Equator. An imaginary line that runs east and west, parallel to the Equator, is called a parallel of latitude. Latitudes are expressed in degrees; by convention, the Equator is latitude 0° (zero degree), while the latitudes of the two poles are 90° North and 90° South. Around the Equator, the climate is generally hot. Closer to the North or South Pole, the climate grows colder.",
+      "hint": "What does latitude measure, and what are its values at the Equator and the poles?",
+      "probe": "Explain what latitude is and how it is measured.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Latitudes, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Starting from the middle line of the globe, you walk towards one pole. What is increasing as you walk?",
+          "requiredEvidence": [
+            "Latitude measures this distance from the Equator",
+            "runs east and west, parallel to the Equator"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c8_latitude_meaning",
+              "criterion": "States that latitude measures the distance from the Equator.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Starting from the middle line of the globe, you walk towards one pole. What is increasing as you walk?"
+            },
+            {
+              "id": "chk_g6c8_parallel",
+              "criterion": "States that a parallel of latitude runs east and west, parallel to the Equator.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Starting from the middle line of the globe, you walk towards one pole. What is increasing as you walk?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c8_north_south"
+          ]
+        },
+        {
+          "id": "g6c1_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "On a globe, what is the smallest latitude, and what is the largest?",
+          "requiredEvidence": [
+            "the Equator is latitude 0°",
+            "90° North and 90° South"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c8_equator_zero",
+              "criterion": "States that the Equator is latitude 0°.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "On a globe, what is the smallest latitude, and what is the largest?"
+            },
+            {
+              "id": "chk_g6c8_poles_ninety",
+              "criterion": "States that the two poles are latitude 90° North and 90° South.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "On a globe, what is the smallest latitude, and what is the largest?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t2c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Would you expect a place near the Equator to be hotter or colder than a place near the North Pole?",
+          "requiredEvidence": [
+            "Around the Equator, the climate is generally hot",
+            "the climate grows colder"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c8_climate",
+              "criterion": "States that the climate is hot around the Equator and colder towards the poles.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Would you expect a place near the Equator to be hotter or colder than a place near the North Pole?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c8_north_south",
+          "wrong": "Parallels of latitude run north to south, from one pole to the other.",
+          "fix": "Parallels of latitude run east and west, parallel to the Equator. The lines that run from pole to pole are meridians of longitude.",
+          "checkId": "mchk_misc_g6c8_north_south",
+          "checkCriterion": "The answer states or implies this wrong idea: Parallels of latitude run north to south, from one pole to the other.",
+          "fixCheckId": "mfix_misc_g6c8_north_south",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Parallels of latitude run east and west, parallel to the Equator. The lines that run from pole to pole are meridians of longitude.",
+          "keyPointIds": [
+            "g6c1_t2c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c8_north_south"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c8_latitude_meaning",
+            "chk_g6c8_parallel",
+            "chk_g6c8_equator_zero",
+            "chk_g6c8_poles_ninety"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c8_climate"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t2_c4",
+      "topicId": "geo6_ch1_t2",
+      "topicTitle": "Mapping the Earth",
+      "label": "Longitudes",
+      "headingType": "heading",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "conceptHash": "33b1ec09dd78322f88e21d448a1d427bfa730551ab6703a5a50560eab193a48c",
+      "cardText": "Imagine you travel from the North Pole to the South Pole by the shortest possible line. These lines are called meridians of longitude. They are all half-circles running from one pole to the other. To measure longitudes, we need to define a reference point called the Prime Meridian. It is also called the Greenwich Meridian because the meridian passing through Greenwich, an area of London in England, became the international standard. It is marked as 0° longitude. Longitude is a measure of the distance from the Prime Meridian if you travel along the Equator. Longitude, too, is measured in degrees; westward or eastward, it increases in value from 0° to 180°, with the letter ‘W’ or ‘E’ added. Latitude and longitude together are the two coordinates of a place.",
+      "hint": "What are meridians of longitude, and where does longitude start?",
+      "probe": "Explain what longitude is and how it is measured.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Longitudes, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t2c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Imagine travelling from the North Pole to the South Pole by the shortest path. What kind of line do you follow?",
+          "requiredEvidence": [
+            "meridians of longitude",
+            "half-circles running from one pole to the other"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c9_meridians",
+              "criterion": "States that meridians of longitude are half-circles running from one pole to the other.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Imagine travelling from the North Pole to the South Pole by the shortest path. What kind of line do you follow?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t2c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which line is the starting point for measuring longitude, and why do we need one?",
+          "requiredEvidence": [
+            "a reference point called the Prime Meridian",
+            "meridian passing through Greenwich",
+            "marked as 0° longitude"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c9_prime",
+              "criterion": "States that the Prime Meridian, passing through Greenwich, is marked as 0° longitude.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which line is the starting point for measuring longitude, and why do we need one?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t2c4_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Delhi is at 77°E. What does the letter E tell you about where Delhi lies?",
+          "requiredEvidence": [
+            "a measure of the distance from the Prime Meridian",
+            "increases in value from 0° to 180°"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c9_east_west",
+              "criterion": "States that longitude is the distance from the Prime Meridian, in degrees east or west, up to 180°.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Delhi is at 77°E. What does the letter E tell you about where Delhi lies?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c9_from_equator"
+          ]
+        },
+        {
+          "id": "g6c1_t2c4_kp4",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do you need to know about a place to find it exactly on a globe?",
+          "requiredEvidence": [
+            "Latitude and longitude together are the two coordinates of a place"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c9_two_coords",
+              "criterion": "States that latitude and longitude together are the two coordinates of a place.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do you need to know about a place to find it exactly on a globe?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c9_from_equator",
+          "wrong": "Longitude is measured from the Equator.",
+          "fix": "Longitude is measured from the Prime Meridian; latitude is the distance from the Equator.",
+          "checkId": "mchk_misc_g6c9_from_equator",
+          "checkCriterion": "The answer states or implies this wrong idea: Longitude is measured from the Equator.",
+          "fixCheckId": "mfix_misc_g6c9_from_equator",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Longitude is measured from the Prime Meridian; latitude is the distance from the Equator.",
+          "keyPointIds": [
+            "g6c1_t2c4_kp3"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 7
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c9_from_equator"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c9_meridians",
+            "chk_g6c9_prime",
+            "chk_g6c9_east_west"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c9_two_coords"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t3_c1",
+      "topicId": "geo6_ch1_t3",
+      "topicTitle": "Understanding Time Zones",
+      "label": "Longitude and Local Time",
+      "headingType": "heading",
+      "sourcePages": [
+        16,
+        20
+      ],
+      "conceptHash": "4760f8cc260698cd6cce03ae5cc4bef33d04748e6aaacaef3e6eaa8b8978d5be",
+      "cardText": "The Earth spins around its axis from west to east, making a full turn every 24 hours. A full turn is 360°, so this means 15° per hour. It is the same as adding one hour of local time with each 15° meridian — if it is 12 pm or noon at Greenwich, it is 1 pm local time at 15°E, 2 pm at 30°E, and so on. But going westward, it is the other way round — 11 am local time at 15°W, 10 am at 30°W. By measuring the longitude of a place, we will also be measuring the time at that place.",
+      "hint": "Why is the time different at different longitudes?",
+      "probe": "Explain how longitude is linked to local time.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Longitude and Local Time, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "The Earth takes 24 hours to turn once all the way round. How many degrees of longitude does it turn in one hour?",
+          "requiredEvidence": [
+            "making a full turn every 24 hours",
+            "15° per hour"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c10_rate",
+              "criterion": "States that the Earth turns 360° in 24 hours, which is 15° of longitude each hour.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "The Earth takes 24 hours to turn once all the way round. How many degrees of longitude does it turn in one hour?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c10_same_time"
+          ]
+        },
+        {
+          "id": "g6c1_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "If it is noon at Greenwich, what time is it at 30°E, and what time is it at 30°W?",
+          "requiredEvidence": [
+            "adding one hour of local time with each 15° meridian",
+            "1 pm local time at 15°E",
+            "11 am local time at 15°W"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c10_east",
+              "criterion": "States that going eastward from Greenwich, local time is one hour ahead for each 15° of longitude.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If it is noon at Greenwich, what time is it at 30°E, and what time is it at 30°W?"
+            },
+            {
+              "id": "chk_g6c10_west",
+              "criterion": "States that going westward from Greenwich, local time is one hour behind for each 15° of longitude.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If it is noon at Greenwich, what time is it at 30°E, and what time is it at 30°W?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t3c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can the longitude of a place help us know its time?",
+          "requiredEvidence": [
+            "by measuring the longitude of a place, we will also be measuring the time at that place"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c10_long_time",
+              "criterion": "States that measuring the longitude of a place also tells the time at that place.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can the longitude of a place help us know its time?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g6c10_turn_time",
+          "linksChecks": [
+            "chk_g6c10_rate",
+            "chk_g6c10_east",
+            "chk_g6c10_west"
+          ],
+          "criterion": "Connects the Earth turning 15° each hour to local time changing by one hour for every 15° of longitude.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g6c10_same_time",
+          "wrong": "It is the same time everywhere on the Earth at the same moment.",
+          "fix": "As the Earth turns, it is morning in some places and night in others; local time changes by one hour for every 15° of longitude.",
+          "checkId": "mchk_misc_g6c10_same_time",
+          "checkCriterion": "The answer states or implies this wrong idea: It is the same time everywhere on the Earth at the same moment.",
+          "fixCheckId": "mfix_misc_g6c10_same_time",
+          "fixCheckCriterion": "Answer 2 states the correct idea: As the Earth turns, it is morning in some places and night in others; local time changes by one hour for every 15° of longitude.",
+          "keyPointIds": [
+            "g6c1_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c10_same_time"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c10_rate",
+            "chk_g6c10_east",
+            "chk_g6c10_west"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c10_long_time",
+            "lnk_g6c10_turn_time"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t3_c2",
+      "topicId": "geo6_ch1_t3",
+      "topicTitle": "Understanding Time Zones",
+      "label": "Standard Time and Time Zones",
+      "headingType": "heading",
+      "sourcePages": [
+        21,
+        22
+      ],
+      "conceptHash": "316c09955cbe99d4c4e8d4f1a21f102568d83293b31f5c7a487bdfd772e0b240",
+      "cardText": "It would not be convenient for a country to use many local times! That is why most countries adopt a standard time based on a meridian passing through them. Indian Standard Time (IST) is 5 hours 30 minutes (also noted 5.5 hours) ahead of the local time at Greenwich (called Greenwich Mean Time or GMT). All these standard times are organised in time zones. The lines dividing the time zones are not fully straight, because they have to respect each country’s standard time and, therefore, tend to follow international borders. Some countries, like Russia, Canada or the USA, are too large to have a single time zone.",
+      "hint": "Why do countries use a standard time?",
+      "probe": "Explain standard time, Indian Standard Time and time zones.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Standard Time and Time Zones, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do the cities of one country not simply keep their own local times?",
+          "requiredEvidence": [
+            "it would not be convenient for a country to use many local times",
+            "adopt a standard time based on a meridian passing through them"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c11_why_standard",
+              "criterion": "States that a country adopts one standard time, based on a meridian through it, instead of many local times.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do the cities of one country not simply keep their own local times?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "When it is noon in London, what time is it in India?",
+          "requiredEvidence": [
+            "5 hours 30 minutes",
+            "ahead of the local time at Greenwich"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c11_ist",
+              "criterion": "States that Indian Standard Time is 5 hours 30 minutes ahead of Greenwich Mean Time.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "When it is noon in London, what time is it in India?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t3c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Look at a world map of time zones. Why are the lines between the zones not straight?",
+          "requiredEvidence": [
+            "tend to follow international borders",
+            "not fully straight"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c11_borders",
+              "criterion": "States that the lines dividing time zones are not straight because they tend to follow international borders.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Look at a world map of time zones. Why are the lines between the zones not straight?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t3c2_kp4",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can a very large country keep a single time for the whole country? Give an example.",
+          "requiredEvidence": [
+            "too large to have a single time zone"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c11_large",
+              "criterion": "States that very large countries, like Russia, Canada or the USA, have more than one time zone.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can a very large country keep a single time for the whole country? Give an example."
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c11_one_each"
+          ]
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g6c11_standard_borders",
+          "linksChecks": [
+            "chk_g6c11_why_standard",
+            "chk_g6c11_borders"
+          ],
+          "criterion": "Connects a country using one standard time to the time zone lines following international borders.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g6c11_one_each",
+          "wrong": "Every country has only one standard time.",
+          "fix": "Some countries, like Russia, Canada and the USA, are too large to have a single time zone.",
+          "checkId": "mchk_misc_g6c11_one_each",
+          "checkCriterion": "The answer states or implies this wrong idea: Every country has only one standard time.",
+          "fixCheckId": "mfix_misc_g6c11_one_each",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Some countries, like Russia, Canada and the USA, are too large to have a single time zone.",
+          "keyPointIds": [
+            "g6c1_t3c2_kp4"
+          ],
+          "isRequired": false
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 7
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c11_one_each"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c11_why_standard",
+            "chk_g6c11_ist",
+            "chk_g6c11_borders"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c11_large",
+            "lnk_g6c11_standard_borders"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch1_t3_c3",
+      "topicId": "geo6_ch1_t3",
+      "topicTitle": "Understanding Time Zones",
+      "label": "The International Date Line",
+      "headingType": "heading",
+      "sourcePages": [
+        22,
+        23
+      ],
+      "conceptHash": "cd67cff29da736d333e1e2485e069347b75678589ccef18e8c2a9356721a76a8",
+      "cardText": "While the Prime Meridian was fixed at Greenwich, the opposite line, at approximately 180° longitude, is called the International Date Line. If you cross it by ship or plane, you need to change the date in your watch. If you cross it travelling eastward, you subtract a day (say, from Monday to Sunday); if you cross it travelling westward, you add a day (from Sunday to Monday). The line is only approximately at 180° longitude, as it deviates in places to avoid dividing some countries into two different days.",
+      "hint": "Where does the date change, and what happens when you cross that line?",
+      "probe": "Explain the International Date Line and what crossing it does to the date.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The International Date Line, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6c1_t3c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where on the globe do the date and the day change for travellers?",
+          "requiredEvidence": [
+            "the opposite line",
+            "approximately 180° longitude",
+            "International Date Line"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c12_idl",
+              "criterion": "States that the International Date Line is at approximately 180° longitude, opposite the Prime Meridian.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where on the globe do the date and the day change for travellers?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6c1_t3c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A plane flies across the line heading east on a Monday. Should the passengers move their date forward or back?",
+          "requiredEvidence": [
+            "you subtract a day",
+            "you add a day"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c12_east",
+              "criterion": "States that crossing the line travelling eastward, you subtract a day.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A plane flies across the line heading east on a Monday. Should the passengers move their date forward or back?"
+            },
+            {
+              "id": "chk_g6c12_west",
+              "criterion": "States that crossing the line travelling westward, you add a day.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A plane flies across the line heading east on a Monday. Should the passengers move their date forward or back?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6c12_east_adds"
+          ]
+        },
+        {
+          "id": "g6c1_t3c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the date line bend in places instead of running straight?",
+          "requiredEvidence": [
+            "it deviates in places to avoid dividing some countries into two different days"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6c12_deviates",
+              "criterion": "States that the line bends in places to avoid dividing some countries into two different days.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the date line bend in places instead of running straight?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6c12_east_adds",
+          "wrong": "Crossing the International Date Line eastward adds a day.",
+          "fix": "Crossing it eastward you subtract a day, and crossing it westward you add a day.",
+          "checkId": "mchk_misc_g6c12_east_adds",
+          "checkCriterion": "The answer states or implies this wrong idea: Crossing the International Date Line eastward adds a day.",
+          "fixCheckId": "mfix_misc_g6c12_east_adds",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Crossing it eastward you subtract a day, and crossing it westward you add a day.",
+          "keyPointIds": [
+            "g6c1_t3c3_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6c12_east_adds"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6c12_idl",
+            "chk_g6c12_east",
+            "chk_g6c12_west"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6c12_deviates"
+          ]
+        ]
+      }
+    }
+  ]
+}

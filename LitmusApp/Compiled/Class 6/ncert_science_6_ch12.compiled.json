@@ -1,0 +1,1197 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_6_ch12.json",
+  "sourceSha256": "467e108430d632676155da0f1e26bee4bd6a53c55362b78573e1389c7a7a4885",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 12,
+  "chapterName": "Beyond Earth",
+  "articulationChecks": [
+    {
+      "id": "chk_g6s12_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6s12_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example star, constellation, Pole Star, light pollution, planet, revolution.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "star",
+    "constellation",
+    "Pole Star",
+    "light pollution",
+    "planet",
+    "revolution",
+    "satellite",
+    "asteroid",
+    "comet",
+    "Milky Way Galaxy"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci6_ch12_t1_c1",
+      "topicId": "sci6_ch12_t1",
+      "topicTitle": "Stars and the Night Sky",
+      "label": "Stars and Constellations",
+      "headingType": "heading",
+      "sourcePages": [
+        233,
+        234
+      ],
+      "conceptHash": "5ab04b249053011f4caf8bc688a25a9154f18cb4ac28a36cc3885f326d2c42b9",
+      "cardText": "At night, when we look up at the sky, we see many stars. Some stars are bright and others are dim. Stars shine with their own light. Some groups of stars appear to form patterns which are like shapes of familiar things. Our ancestors identified these star patterns with animals, things or characters in stories. Recognising stars and their patterns was a useful skill for navigation in the olden times. It helped people, particularly sailors and travellers, in finding directions at sea or on land. In earlier times, groups of stars forming patterns were called constellations. Currently, the term constellation refers to defined regions of the sky that often include these patterns of stars. An internationally agreed set of constellation boundaries was defined by the International Astronomical Union (IAU) in the early twentieth century. 88 constellations were officially listed, thus, dividing the entire sky into 88 regions.",
+      "hint": "What are constellations?",
+      "probe": "Explain what constellations are and why people used them.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Stars and Constellations, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do stars use to shine, and how did people long ago make sense of the many stars?",
+          "requiredEvidence": [
+            "Stars shine with their own light",
+            "identified these star patterns with animals, things or characters in stories"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_stars_light",
+              "criterion": "States that stars shine with their own light.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do stars use to shine, and how did people long ago make sense of the many stars?"
+            },
+            {
+              "id": "chk_g6s12_patterns",
+              "criterion": "States that groups of stars appear to form patterns that ancestors identified with animals, things or characters in stories.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do stars use to shine, and how did people long ago make sense of the many stars?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_stars_reflect"
+          ]
+        },
+        {
+          "id": "g6s12_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How did sailors find directions before the magnetic compass?",
+          "requiredEvidence": [
+            "a useful skill for navigation in the olden times",
+            "finding directions at sea or on land"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_navigation",
+              "criterion": "States that recognising stars and their patterns helped sailors and travellers find directions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How did sailors find directions before the magnetic compass?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s12_t1c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Into how many regions did the IAU divide the sky, and what are those regions called?",
+          "requiredEvidence": [
+            "defined regions of the sky",
+            "88 constellations were officially listed"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_constellation_def",
+              "criterion": "States that a constellation now refers to a defined region of the sky that often includes a pattern of stars.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Into how many regions did the IAU divide the sky, and what are those regions called?"
+            },
+            {
+              "id": "chk_g6s12_88",
+              "criterion": "States that the IAU officially listed 88 constellations, dividing the sky into 88 regions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Into how many regions did the IAU divide the sky, and what are those regions called?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_stars_reflect",
+          "wrong": "Stars shine only by reflecting the light of the Sun.",
+          "fix": "Stars shine with their own light.",
+          "checkId": "mchk_misc_g6s12_stars_reflect",
+          "checkCriterion": "The answer states or implies this wrong idea: Stars shine only by reflecting the light of the Sun.",
+          "fixCheckId": "mfix_misc_g6s12_stars_reflect",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Stars shine with their own light.",
+          "keyPointIds": [
+            "g6s12_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_stars_reflect"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_stars_light",
+            "chk_g6s12_patterns",
+            "chk_g6s12_navigation",
+            "chk_g6s12_constellation_def",
+            "chk_g6s12_88"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t1_c2",
+      "topicId": "sci6_ch12_t1",
+      "topicTitle": "Stars and the Night Sky",
+      "label": "The Pole Star and the Big Dipper",
+      "headingType": "heading",
+      "sourcePages": [
+        235
+      ],
+      "conceptHash": "65ddb2b45887cde16d7fb82420516b2bbc8d1e564d8cbaa93df2c94063814885",
+      "cardText": "The Big Dipper and the Little Dipper are two distinct patterns of stars. The Pole Star or Polaris is part of the Little Dipper. The Pole Star appears nearly stationary in the North direction. This helps to locate the North direction in the Northern hemisphere. The Big Dipper lies in the constellation Ursa Major while the Little Dipper lies in the constellation Ursa Minor. In India, the Big Dipper is known as Saptaṛiṣhi, and the Pole Star is known as Dhruva tārā.",
+      "hint": "How does the Pole Star help us find direction?",
+      "probe": "Explain the Pole Star and its connection with the Big Dipper and Little Dipper.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Pole Star and the Big Dipper, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which star can help you find north in the Northern hemisphere, and why is it useful?",
+          "requiredEvidence": [
+            "The Pole Star appears nearly stationary in the North",
+            "locate the North direction in the Northern hemisphere"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_pole_star",
+              "criterion": "States that the Pole Star appears nearly stationary in the North direction, helping to locate North in the Northern hemisphere.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which star can help you find north in the Northern hemisphere, and why is it useful?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_pole_moves"
+          ]
+        },
+        {
+          "id": "g6s12_t1c2_kp2",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which pattern of stars contains the Pole Star?",
+          "requiredEvidence": [
+            "Pole Star or Polaris is part of the Little Dipper",
+            "The Big Dipper lies in the constellation Ursa Major"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_dippers",
+              "criterion": "States that the Pole Star is part of the Little Dipper, and the Big Dipper lies in Ursa Major.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which pattern of stars contains the Pole Star?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_pole_moves",
+          "wrong": "The Pole Star moves across the sky all night and cannot be used to find direction.",
+          "fix": "The Pole Star appears nearly stationary in the North direction, which helps to locate North in the Northern hemisphere.",
+          "checkId": "mchk_misc_g6s12_pole_moves",
+          "checkCriterion": "The answer states or implies this wrong idea: The Pole Star moves across the sky all night and cannot be used to find direction.",
+          "fixCheckId": "mfix_misc_g6s12_pole_moves",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Pole Star appears nearly stationary in the North direction, which helps to locate North in the Northern hemisphere.",
+          "keyPointIds": [
+            "g6s12_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 2,
+        "scored": 3
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_pole_moves"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_pole_star"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s12_dippers"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t1_c3",
+      "topicId": "sci6_ch12_t1",
+      "topicTitle": "Stars and the Night Sky",
+      "label": "Night Sky Watching and Light Pollution",
+      "headingType": "heading",
+      "sourcePages": [
+        236,
+        237
+      ],
+      "conceptHash": "326d48e27519451606f278baa3b6e0ad7ff014fc1c520ec2218dc36198c4db4b",
+      "cardText": "If it is a clear cloudless night, a large number of stars may be visible in the sky. In a big city, the sky is rarely clear and only a few stars are seen in the night sky. This is due to light pollution, smoke and dust. The presence of excessive artificial light at night time is referred to as light pollution. In villages or areas where there is less light pollution, a larger number of stars can be seen. The night sky is best viewed from open dark areas. Not all stars and constellations are visible from all places on Earth and on all nights in a year. For example, the Pole Star is not visible from the southern hemisphere of Earth. Do not go to a dark open place at night time without adults accompanying you. After reaching there, wait for about half an hour for your eyes to get adjusted to the darkness.",
+      "hint": "Why can we see more stars from a village than from a big city?",
+      "probe": "Explain light pollution and how to watch the night sky safely.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Night Sky Watching and Light Pollution, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can fewer stars be seen from a big city than from a village?",
+          "requiredEvidence": [
+            "excessive artificial light at night time is referred to as light pollution",
+            "a larger number of stars can be seen"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_light_pollution",
+              "criterion": "States that excessive artificial light at night is called light pollution, which, with smoke and dust, reduces the number of stars seen.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can fewer stars be seen from a big city than from a village?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_city_more"
+          ]
+        },
+        {
+          "id": "g6s12_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where should you go to watch the night sky, who should be with you and what should you do on arriving?",
+          "requiredEvidence": [
+            "The night sky is best viewed from open dark areas",
+            "accompanying you",
+            "wait for about half an hour for your eyes to get adjusted"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_dark_areas",
+              "criterion": "States that the night sky is best viewed from open dark areas.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should you go to watch the night sky, who should be with you and what should you do on arriving?"
+            },
+            {
+              "id": "chk_g6s12_adults_wait",
+              "criterion": "States that you should go with adults and wait about half an hour for your eyes to adjust to the darkness.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should you go to watch the night sky, who should be with you and what should you do on arriving?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_city_more",
+          "wrong": "More stars can be seen from a brightly lit big city than from a village.",
+          "fix": "In villages or areas with less light pollution a larger number of stars can be seen; big cities have light pollution, smoke and dust.",
+          "checkId": "mchk_misc_g6s12_city_more",
+          "checkCriterion": "The answer states or implies this wrong idea: More stars can be seen from a brightly lit big city than from a village.",
+          "fixCheckId": "mfix_misc_g6s12_city_more",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In villages or areas with less light pollution a larger number of stars can be seen; big cities have light pollution, smoke and dust.",
+          "keyPointIds": [
+            "g6s12_t1c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_city_more"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_light_pollution",
+            "chk_g6s12_dark_areas",
+            "chk_g6s12_adults_wait"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t2_c1",
+      "topicId": "sci6_ch12_t2",
+      "topicTitle": "Our Solar System",
+      "label": "The Sun",
+      "headingType": "heading",
+      "sourcePages": [
+        238,
+        239,
+        240
+      ],
+      "conceptHash": "4789ee5cde43c7b7d6a08169885a9ad6f1a73efcb3f7c813ed3b4382e4596753",
+      "cardText": "The Sun is a star. It is the star closest to us. It is an extremely hot spherical ball of gases. The Sun gives out a huge amount of energy, and that is why it glows so brightly. The Sun produces heat and light, and is the main source of energy on the Earth. It is about 100 times bigger than the Earth in diameter. And still, it looks so small because it is very far from the Earth. The distance of the Sun from the Earth is about 150 million km. The Sun is much closer to us than the other stars hence it appears much bigger than the stars. As the stars other than the Sun are much farther away, they appear like points, even though some of those stars are much bigger than our Sun. The star nearest to us after the Sun is Proxima Centauri.",
+      "hint": "What is the Sun, and why does it look bigger than other stars?",
+      "probe": "Explain what the Sun is and why it appears bigger than the other stars.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Sun, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Is the Sun a planet, a star or a moon? What is it made of?",
+          "requiredEvidence": [
+            "The Sun is a star",
+            "an extremely hot spherical ball of gases"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_sun_star",
+              "criterion": "States that the Sun is a star, the closest one to us.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is the Sun a planet, a star or a moon? What is it made of?"
+            },
+            {
+              "id": "chk_g6s12_sun_gases",
+              "criterion": "States that the Sun is an extremely hot spherical ball of gases that gives out heat and light.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is the Sun a planet, a star or a moon? What is it made of?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_sun_planet"
+          ]
+        },
+        {
+          "id": "g6s12_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the Sun look so big but other stars look like tiny dots?",
+          "requiredEvidence": [
+            "the Sun is much closer to us than the other stars",
+            "they appear like points"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_closer",
+              "criterion": "States that the Sun appears bigger than other stars because it is much closer to us.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the Sun look so big but other stars look like tiny dots?"
+            },
+            {
+              "id": "chk_g6s12_points",
+              "criterion": "States that other stars are much farther away and appear like points, even though some are bigger than the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the Sun look so big but other stars look like tiny dots?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s12_t2c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Roughly how far is the Sun from the Earth?",
+          "requiredEvidence": [
+            "about 100 times bigger than the Earth in diameter",
+            "about 150 million km"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_sun_size",
+              "criterion": "States that the Sun is about 100 times bigger than the Earth in diameter and about 150 million km away.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Roughly how far is the Sun from the Earth?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_sun_planet",
+          "wrong": "The Sun is the biggest planet in the sky and is solid like the Earth.",
+          "fix": "The Sun is a star, an extremely hot spherical ball of gases.",
+          "checkId": "mchk_misc_g6s12_sun_planet",
+          "checkCriterion": "The answer states or implies this wrong idea: The Sun is the biggest planet in the sky and is solid like the Earth.",
+          "fixCheckId": "mfix_misc_g6s12_sun_planet",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Sun is a star, an extremely hot spherical ball of gases.",
+          "keyPointIds": [
+            "g6s12_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_sun_planet"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_sun_star",
+            "chk_g6s12_sun_gases",
+            "chk_g6s12_closer",
+            "chk_g6s12_points"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s12_sun_size"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t2_c2",
+      "topicId": "sci6_ch12_t2",
+      "topicTitle": "Our Solar System",
+      "label": "The Planets",
+      "headingType": "heading",
+      "sourcePages": [
+        240,
+        241,
+        242
+      ],
+      "conceptHash": "70136252fe08e7dc086fd70961f074b6a9eeb68d866054c8685ffdb40b75c467",
+      "cardText": "There are many objects in the sky. Our Earth, along with some of these objects, and the Sun together form our Solar System. Most of these objects move around the Sun. The movement of an object around the Sun is called revolution. A planet is a large, nearly spherical object that revolves around the Sun. The Earth takes nearly one year to complete one revolution. The eight planets, in order of their increasing distance from the Sun, are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. The inner four planets nearest to the Sun are smaller in size and have solid surfaces with rocks on them. The four outermost planets are much larger compared to the Earth, and are mostly made of gas and ice. Venus is usually seen shining brightly at dawn and dusk, and is commonly called the Morning Star or the Evening Star, even though it is not a star. Mars is called the Red Planet because it appears red. The Earth is also called the Blue Planet.",
+      "hint": "What is a planet, and what are the eight planets?",
+      "probe": "Explain what a planet is, the eight planets in order and how inner and outer planets differ.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Planets, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we call the movement of the Earth around the Sun, and how long does it take?",
+          "requiredEvidence": [
+            "A planet is a large, nearly spherical object that revolves around the Sun",
+            "nearly one year to complete one revolution"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_planet_def",
+              "criterion": "States that a planet is a large, nearly spherical object that revolves around the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call the movement of the Earth around the Sun, and how long does it take?"
+            },
+            {
+              "id": "chk_g6s12_earth_year",
+              "criterion": "States that the Earth takes nearly one year to complete one revolution around the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call the movement of the Earth around the Sun, and how long does it take?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_planets_stars"
+          ]
+        },
+        {
+          "id": "g6s12_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which planet is nearest to the Sun and which is the farthest of the eight?",
+          "requiredEvidence": [
+            "The eight planets, in order of their increasing distance from the Sun, are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_eight_planets",
+              "criterion": "Names the eight planets in order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which planet is nearest to the Sun and which is the farthest of the eight?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s12_t2c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do Jupiter and Saturn differ from Mercury and Mars?",
+          "requiredEvidence": [
+            "inner four planets nearest to the Sun are smaller in size",
+            "mostly made of gas and ice"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_inner",
+              "criterion": "States that the inner four planets are smaller and have solid rocky surfaces.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do Jupiter and Saturn differ from Mercury and Mars?"
+            },
+            {
+              "id": "chk_g6s12_outer",
+              "criterion": "States that the four outermost planets are much larger and mostly made of gas and ice.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do Jupiter and Saturn differ from Mercury and Mars?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_planets_stars",
+          "wrong": "Planets shine with their own light like stars, and Venus is a star.",
+          "fix": "Planets revolve around the Sun; Venus is commonly called the Morning Star or Evening Star even though it is not a star.",
+          "checkId": "mchk_misc_g6s12_planets_stars",
+          "checkCriterion": "The answer states or implies this wrong idea: Planets shine with their own light like stars, and Venus is a star.",
+          "fixCheckId": "mfix_misc_g6s12_planets_stars",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Planets revolve around the Sun; Venus is commonly called the Morning Star or Evening Star even though it is not a star.",
+          "keyPointIds": [
+            "g6s12_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_planets_stars"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_planet_def",
+            "chk_g6s12_earth_year",
+            "chk_g6s12_eight_planets",
+            "chk_g6s12_inner",
+            "chk_g6s12_outer"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t2_c3",
+      "topicId": "sci6_ch12_t2",
+      "topicTitle": "Our Solar System",
+      "label": "The Moon and Natural Satellites",
+      "headingType": "heading",
+      "sourcePages": [
+        244,
+        245
+      ],
+      "conceptHash": "118a7f03483ac9ab6bac61b5cc265dd653d9e79fd2a9a7a2daa1df44a8fcbf5e",
+      "cardText": "Objects that move around planets are commonly called satellites. They are smaller in size than planets. Moons are natural satellites of planets. The Earth has one Moon, while Mars has two moons. Earth’s natural satellite, the Moon, takes about 27 days to complete one revolution around the Earth. It is our nearest neighbour in the space. Unlike on the Earth, there is hardly any atmosphere on the Moon. The Moon is about a quarter the size of the Earth in diameter. The Moon’s surface shows circular bowl-like structures called craters. Most of these craters have been formed due to the impact of asteroids or rocks from the space hitting the Moon’s surface. India has launched three Chandrayaan missions to study the Moon. Chandrayaan-3’s Vikram lander carrying the Pragyan rover successfully soft-landed on the Moon on 23 August 2023, and India became the first country in the world to achieve a landing near the Moon’s south pole.",
+      "hint": "What is a satellite, and what do we know about the Moon?",
+      "probe": "Explain natural satellites and describe the Moon and India’s Chandrayaan missions.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Moon and Natural Satellites, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the Moon to the Earth, and how long does it take to go around once?",
+          "requiredEvidence": [
+            "Objects that move around planets are commonly called satellites",
+            "about 27 days to complete one revolution around the Earth"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_satellite",
+              "criterion": "States that objects that move around planets are called satellites, and moons are natural satellites.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the Moon to the Earth, and how long does it take to go around once?"
+            },
+            {
+              "id": "chk_g6s12_moon_27",
+              "criterion": "States that the Moon takes about 27 days to complete one revolution around the Earth.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the Moon to the Earth, and how long does it take to go around once?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_moon_star"
+          ]
+        },
+        {
+          "id": "g6s12_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are the circular bowl-like structures on the Moon, and how were most of them made?",
+          "requiredEvidence": [
+            "hardly any atmosphere",
+            "circular bowl-like structures called craters",
+            "impact of asteroids or rocks from the space"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_craters",
+              "criterion": "States that the Moon’s surface shows circular bowl-like craters, mostly formed by the impact of asteroids or rocks from space.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are the circular bowl-like structures on the Moon, and how were most of them made?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s12_t2c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which Indian lunar mission landed near the Moon’s south pole in 2023, and what was special about it?",
+          "requiredEvidence": [
+            "Chandrayaan-3",
+            "23 August 2023",
+            "first country in the world to"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_chandrayaan",
+              "criterion": "States that Chandrayaan-3 soft-landed on the Moon on 23 August 2023, near the Moon’s south pole.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which Indian lunar mission landed near the Moon’s south pole in 2023, and what was special about it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_moon_star",
+          "wrong": "The Moon is a star that shines with its own light.",
+          "fix": "The Moon is Earth’s natural satellite; all other objects in the Solar System shine due to the sunlight that they reflect.",
+          "checkId": "mchk_misc_g6s12_moon_star",
+          "checkCriterion": "The answer states or implies this wrong idea: The Moon is a star that shines with its own light.",
+          "fixCheckId": "mfix_misc_g6s12_moon_star",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Moon is Earth’s natural satellite; all other objects in the Solar System shine due to the sunlight that they reflect.",
+          "keyPointIds": [
+            "g6s12_t2c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_moon_star"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_satellite",
+            "chk_g6s12_moon_27",
+            "chk_g6s12_craters"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s12_chandrayaan"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t2_c4",
+      "topicId": "sci6_ch12_t2",
+      "topicTitle": "Our Solar System",
+      "label": "Asteroids and Comets",
+      "headingType": "heading",
+      "sourcePages": [
+        245,
+        246
+      ],
+      "conceptHash": "10bf7c8dbdab7327e776bb16cb39eaa481611e9191a4fa67dfe425894c0a1f7f",
+      "cardText": "There are many small objects in the Solar System which are rocky and irregular in shape. These are called asteroids. Many of these asteroids revolve around the Sun in paths that lie between those of Mars and Jupiter. This region is called the asteroid belt. Objects with long tails are called comets. They are made up of dust, gases, rocks and ice. As a comet approaches close to the Sun, the frozen material in it starts evaporating. This evaporating material forms the tail of the comet. One famous comet is the Halley’s Comet which appears every 76 years. In many cultures, comets have been feared and it was earlier believed that comets bring bad luck. However, we now know that these are just icy-rocky visitors making a trip close to the Sun.",
+      "hint": "What are asteroids and comets?",
+      "probe": "Explain asteroids, the asteroid belt and comets.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Asteroids and Comets, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t2c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where is the asteroid belt?",
+          "requiredEvidence": [
+            "rocky and irregular in shape",
+            "between those of Mars and Jupiter"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_asteroids",
+              "criterion": "States that asteroids are small rocky objects of irregular shape, many revolving between Mars and Jupiter in the asteroid belt.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where is the asteroid belt?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_asteroids_round"
+          ]
+        },
+        {
+          "id": "g6s12_t2c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What makes the tail of a comet when it comes close to the Sun?",
+          "requiredEvidence": [
+            "Objects with long tails are called comets",
+            "frozen material in it starts evaporating"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_comet_def",
+              "criterion": "States that comets are objects with long tails, made up of dust, gases, rocks and ice.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What makes the tail of a comet when it comes close to the Sun?"
+            },
+            {
+              "id": "chk_g6s12_comet_tail",
+              "criterion": "States that when a comet approaches the Sun its frozen material evaporates and forms the tail.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What makes the tail of a comet when it comes close to the Sun?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_asteroids_round",
+          "wrong": "Asteroids are large, perfectly spherical planets that revolve around the Sun beyond Neptune.",
+          "fix": "Asteroids are small rocky objects of irregular shape, and many revolve around the Sun between Mars and Jupiter.",
+          "checkId": "mchk_misc_g6s12_asteroids_round",
+          "checkCriterion": "The answer states or implies this wrong idea: Asteroids are large, perfectly spherical planets that revolve around the Sun beyond Neptune.",
+          "fixCheckId": "mfix_misc_g6s12_asteroids_round",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Asteroids are small rocky objects of irregular shape, and many revolve around the Sun between Mars and Jupiter.",
+          "keyPointIds": [
+            "g6s12_t2c4_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_asteroids_round"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_asteroids",
+            "chk_g6s12_comet_def",
+            "chk_g6s12_comet_tail"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t2_c5",
+      "topicId": "sci6_ch12_t2",
+      "topicTitle": "Our Solar System",
+      "label": "The Solar System",
+      "headingType": "heading",
+      "sourcePages": [
+        246
+      ],
+      "conceptHash": "19096753e016ff8f5d66b5a4f5aaeec12b34f0aaf4710c902adb1ee659adbcfb",
+      "cardText": "The Sun, eight planets, their moons, and many smaller objects including asteroids, and comets, together form the Solar System. The Sun — our star — is the largest and the heaviest object in the Solar System. The Sun produces almost all the energy in the Solar System. All other objects in our Solar System shine due to the sunlight that they reflect from their surfaces.",
+      "hint": "What makes up the Solar System?",
+      "probe": "Explain what the Solar System contains and how its objects shine.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Solar System, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t2c5_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are the members of the Solar System?",
+          "requiredEvidence": [
+            "The Sun, eight planets, their moons, and many smaller",
+            "together form the Solar System"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_solar_system",
+              "criterion": "States that the Sun, eight planets, their moons and smaller objects such as asteroids and comets together form the Solar System.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are the members of the Solar System?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_solar_planets_only"
+          ]
+        },
+        {
+          "id": "g6s12_t2c5_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do the planets and the Moon shine?",
+          "requiredEvidence": [
+            "largest and the heaviest object in the Solar System",
+            "shine due to the sunlight that they reflect"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_sun_largest",
+              "criterion": "States that the Sun is the largest and heaviest object in the Solar System and produces almost all the energy.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do the planets and the Moon shine?"
+            },
+            {
+              "id": "chk_g6s12_reflect",
+              "criterion": "States that all other objects in the Solar System shine due to the sunlight they reflect.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do the planets and the Moon shine?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_solar_planets_only",
+          "wrong": "The Solar System is made of only the Sun and the eight planets.",
+          "fix": "The Solar System also includes the moons of planets and many smaller objects such as asteroids and comets.",
+          "checkId": "mchk_misc_g6s12_solar_planets_only",
+          "checkCriterion": "The answer states or implies this wrong idea: The Solar System is made of only the Sun and the eight planets.",
+          "fixCheckId": "mfix_misc_g6s12_solar_planets_only",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Solar System also includes the moons of planets and many smaller objects such as asteroids and comets.",
+          "keyPointIds": [
+            "g6s12_t2c5_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_solar_planets_only"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_solar_system",
+            "chk_g6s12_sun_largest",
+            "chk_g6s12_reflect"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch12_t3_c1",
+      "topicId": "sci6_ch12_t3",
+      "topicTitle": "Galaxies and the Universe",
+      "label": "The Milky Way Galaxy and the Universe",
+      "headingType": "heading",
+      "sourcePages": [
+        247
+      ],
+      "conceptHash": "e618b104899d4cdb8938f7d4d1f71e4fa1781fc89c01c569fb091cdf530dabdf",
+      "cardText": "In the moonless night sky, viewed from dark locations away from city lights, one can see an extended faint band of light from near north to south across the sky. This is our home galaxy called the Milky Way Galaxy or Ākāśha Gangā. A galaxy has millions to billions of stars. Our Solar System is part of the Milky Way Galaxy. There are many galaxies in the outer space beyond the Milky Way Galaxy. Scientists study them to understand the stars, galaxies and the Universe. We do not know yet if life exists elsewhere in the Universe. The search for life has been directed mostly towards exoplanets — the planets discovered revolving around other stars in our galaxy.",
+      "hint": "What is our home galaxy, and what lies beyond it?",
+      "probe": "Explain the Milky Way Galaxy and what lies beyond it.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Milky Way Galaxy and the Universe, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s12_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which galaxy does the Solar System belong to, and how many stars does a galaxy have?",
+          "requiredEvidence": [
+            "our home galaxy called the Milky Way Galaxy",
+            "A galaxy has millions to billions of stars"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_milky_way",
+              "criterion": "States that our home galaxy is the Milky Way Galaxy and our Solar System is part of it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which galaxy does the Solar System belong to, and how many stars does a galaxy have?"
+            },
+            {
+              "id": "chk_g6s12_galaxy",
+              "criterion": "States that a galaxy has millions to billions of stars.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which galaxy does the Solar System belong to, and how many stars does a galaxy have?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s12_one_galaxy"
+          ]
+        },
+        {
+          "id": "g6s12_t3c1_kp2",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Do scientists know whether there is life anywhere else in the Universe?",
+          "requiredEvidence": [
+            "many galaxies in the outer space beyond the Milky Way Galaxy",
+            "do not know yet if life exists elsewhere in the Universe"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s12_beyond",
+              "criterion": "States that there are many galaxies beyond the Milky Way and we do not yet know whether life exists elsewhere in the Universe.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Do scientists know whether there is life anywhere else in the Universe?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s12_one_galaxy",
+          "wrong": "The Milky Way is the only galaxy and there is nothing beyond it.",
+          "fix": "There are many galaxies in the outer space beyond the Milky Way Galaxy.",
+          "checkId": "mchk_misc_g6s12_one_galaxy",
+          "checkCriterion": "The answer states or implies this wrong idea: The Milky Way is the only galaxy and there is nothing beyond it.",
+          "fixCheckId": "mfix_misc_g6s12_one_galaxy",
+          "fixCheckCriterion": "Answer 2 states the correct idea: There are many galaxies in the outer space beyond the Milky Way Galaxy.",
+          "keyPointIds": [
+            "g6s12_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 2,
+        "scored": 3
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s12_one_galaxy"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s12_milky_way",
+            "chk_g6s12_galaxy"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s12_beyond"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1304 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_Geography_6_ch2.json",
+  "sourceSha256": "9218c32e0663c97a555f5b4f6916b71d77d500ac72d9b21ecce085c0f48c7f18",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Geography",
+  "book": "Exploring Society: India and Beyond",
+  "chapterNumber": 2,
+  "chapterName": "Oceans and Continents",
+  "articulationChecks": [
+    {
+      "id": "chk_g6ch2_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6ch2_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example ocean, continent, landmass, island, freshwater, Pacific Ocean.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "ocean",
+    "continent",
+    "landmass",
+    "island",
+    "freshwater",
+    "Pacific Ocean",
+    "Indian Ocean",
+    "tsunami",
+    "cyclone",
+    "Eurasia"
+  ],
+  "concepts": [
+    {
+      "conceptId": "geo6_ch2_t1_c1",
+      "topicId": "geo6_ch2_t1",
+      "topicTitle": "Water and the Oceans",
+      "label": "Water and Land on the Earth",
+      "headingType": "heading",
+      "sourcePages": [
+        28
+      ],
+      "conceptHash": "2a9f761ebc73379390ab927bbf3507002e696885276da5fc37643cdd7621bc61",
+      "cardText": "Most of the Earth’s surface is actually covered with water — almost three-fourths of the surface, in fact. That is why, when seen from outer space, the Earth appears mostly blue. The largest water bodies we see on the globe are called ‘oceans’. Land covers a little over one-fourth of the globe. A large body of land is called a ‘landmass’, and a large continuous expanse of land is called a ‘continent’.",
+      "hint": "How much of the Earth is covered with water, and what are the large water bodies called?",
+      "probe": "Explain how water and land are spread over the Earth and what oceans and continents are.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Water and Land on the Earth, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Astronauts called the Earth the ‘blue planet’. What does that tell you about the surface?",
+          "requiredEvidence": [
+            "almost three-fourths of the surface",
+            "the Earth appears mostly blue"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_water_share",
+              "criterion": "States that water covers almost three-fourths of the Earth’s surface.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Astronauts called the Earth the ‘blue planet’. What does that tell you about the surface?"
+            },
+            {
+              "id": "chk_g6ch2_blue_planet",
+              "criterion": "States that this is why the Earth appears mostly blue from outer space.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Astronauts called the Earth the ‘blue planet’. What does that tell you about the surface?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_land_most"
+          ]
+        },
+        {
+          "id": "g6ch2_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we call a very large continuous stretch of land, and what do we call the largest water bodies?",
+          "requiredEvidence": [
+            "The largest water bodies we see on the globe are called ‘oceans’",
+            "a large continuous expanse of land is called a ‘continent’"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_ocean_def",
+              "criterion": "States that the largest water bodies on the globe are called oceans.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call a very large continuous stretch of land, and what do we call the largest water bodies?"
+            },
+            {
+              "id": "chk_g6ch2_continent_def",
+              "criterion": "States that a large continuous expanse of land is called a continent.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call a very large continuous stretch of land, and what do we call the largest water bodies?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t1c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "If three-fourths is water, about how much of the globe is land?",
+          "requiredEvidence": [
+            "a little over one-fourth of the globe"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_land_share",
+              "criterion": "States that land covers a little over one-fourth of the globe.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If three-fourths is water, about how much of the globe is land?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_land_most",
+          "wrong": "Most of the Earth’s surface is land and only a small part is water.",
+          "fix": "Almost three-fourths of the Earth’s surface is covered with water; land covers a little over one-fourth.",
+          "checkId": "mchk_misc_g6ch2_land_most",
+          "checkCriterion": "The answer states or implies this wrong idea: Most of the Earth’s surface is land and only a small part is water.",
+          "fixCheckId": "mfix_misc_g6ch2_land_most",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Almost three-fourths of the Earth’s surface is covered with water; land covers a little over one-fourth.",
+          "keyPointIds": [
+            "g6ch2_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_land_most"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_water_share",
+            "chk_g6ch2_blue_planet",
+            "chk_g6ch2_ocean_def",
+            "chk_g6ch2_continent_def"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6ch2_land_share"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t1_c2",
+      "topicId": "geo6_ch2_t1",
+      "topicTitle": "Water and the Oceans",
+      "label": "Salt Water and Freshwater",
+      "headingType": "heading",
+      "sourcePages": [
+        31
+      ],
+      "conceptHash": "cd7f0066fe4fb1356d971d5eba6a94c3500c4ad3206527e2b0a773581f8330b2",
+      "cardText": "The oceans together hold most of the water available on the planet. But this seawater is salty and unfit for consumption by most land animals, including humans. On the other hand, freshwater makes up a very small proportion of the planet’s water resources; it is found in glaciers, rivers, lakes, in the atmosphere and also underground (the last is called ‘groundwater’).",
+      "hint": "Where is most of the Earth’s water, and can we drink it?",
+      "probe": "Explain where most water is found and why it is hard for people to use.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Salt Water and Freshwater, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "There is so much water in the oceans. Why can people not simply drink it?",
+          "requiredEvidence": [
+            "hold most of the water available on the planet",
+            "salty and unfit for consumption"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_oceans_most",
+              "criterion": "States that the oceans hold most of the water on the planet.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "There is so much water in the oceans. Why can people not simply drink it?"
+            },
+            {
+              "id": "chk_g6ch2_salty",
+              "criterion": "States that seawater is salty and unfit for most land animals, including humans, to drink.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "There is so much water in the oceans. Why can people not simply drink it?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_sea_drink"
+          ]
+        },
+        {
+          "id": "g6ch2_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name some places where freshwater is found.",
+          "requiredEvidence": [
+            "a very small proportion of the planet’s water resources",
+            "glaciers, rivers, lakes"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_fresh_small",
+              "criterion": "States that freshwater is a very small proportion of the planet’s water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name some places where freshwater is found."
+            },
+            {
+              "id": "chk_g6ch2_fresh_places",
+              "criterion": "Names places where freshwater is found, such as glaciers, rivers, lakes or underground.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name some places where freshwater is found."
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_sea_drink",
+          "wrong": "Seawater is the main source of drinking water for people and animals on land.",
+          "fix": "Seawater is salty and unfit for consumption by most land animals, including humans; freshwater is a very small share of the planet’s water.",
+          "checkId": "mchk_misc_g6ch2_sea_drink",
+          "checkCriterion": "The answer states or implies this wrong idea: Seawater is the main source of drinking water for people and animals on land.",
+          "fixCheckId": "mfix_misc_g6ch2_sea_drink",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Seawater is salty and unfit for consumption by most land animals, including humans; freshwater is a very small share of the planet’s water.",
+          "keyPointIds": [
+            "g6ch2_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_sea_drink"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_oceans_most",
+            "chk_g6ch2_salty",
+            "chk_g6ch2_fresh_small",
+            "chk_g6ch2_fresh_places"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t1_c3",
+      "topicId": "geo6_ch2_t1",
+      "topicTitle": "Water and the Oceans",
+      "label": "The Five Oceans",
+      "headingType": "heading",
+      "sourcePages": [
+        31
+      ],
+      "conceptHash": "c287f6fa8eecca0224077dfe62cdac73e6046e171a4c3fc5e4904b0cbc052f9a",
+      "cardText": "On the world map we can observe five oceans — the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Arctic Ocean and the Southern (or Antarctic) Ocean. Although we have listed five oceans, it is clear from the map that they are not really separate. The lines that divide them on the map are no more than conventions — the natural world does not follow such boundaries. Seawater, for example, constantly flows across different oceans, sustaining a rich diversity of marine life.",
+      "hint": "How many oceans does the map show, and are they really separate?",
+      "probe": "Name the five oceans and explain whether they are separate.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Five Oceans, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can you list all the oceans shown on a world map?",
+          "requiredEvidence": [
+            "the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Arctic Ocean and the Southern (or Antarctic) Ocean"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_five_names",
+              "criterion": "Names the five oceans: Pacific, Atlantic, Indian, Arctic and Southern.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can you list all the oceans shown on a world map?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do the lines between oceans on a map not stop the water from flowing from one to another?",
+          "requiredEvidence": [
+            "they are not really separate",
+            "no more than conventions",
+            "constantly flows across different oceans"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_connected",
+              "criterion": "States that the oceans are not really separate but connected.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do the lines between oceans on a map not stop the water from flowing from one to another?"
+            },
+            {
+              "id": "chk_g6ch2_conventions",
+              "criterion": "States that the dividing lines on the map are only conventions, and seawater flows across oceans.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do the lines between oceans on a map not stop the water from flowing from one to another?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_separate"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_separate",
+          "wrong": "The five oceans are completely separate water bodies, divided by real boundaries.",
+          "fix": "The lines that divide the oceans on the map are no more than conventions; seawater constantly flows across different oceans.",
+          "checkId": "mchk_misc_g6ch2_separate",
+          "checkCriterion": "The answer states or implies this wrong idea: The five oceans are completely separate water bodies, divided by real boundaries.",
+          "fixCheckId": "mfix_misc_g6ch2_separate",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The lines that divide the oceans on the map are no more than conventions; seawater constantly flows across different oceans.",
+          "keyPointIds": [
+            "g6ch2_t1c3_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_separate"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_five_names",
+            "chk_g6ch2_connected",
+            "chk_g6ch2_conventions"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t1_c4",
+      "topicId": "geo6_ch2_t1",
+      "topicTitle": "Water and the Oceans",
+      "label": "Sizes of the Oceans and the Indian Ocean",
+      "headingType": "heading",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "conceptHash": "da5be2a2359017212faf27d374bbcedad4099f380b18d81f63ca4690872cf558",
+      "cardText": "The Pacific Ocean is the largest of all, followed by the Atlantic Ocean. The Indian Ocean is the third largest, while the Southern Ocean is the fourth. The smallest one is the Arctic Ocean. The main limits of the Indian Ocean are Asia to the north, Africa to the west and Australia to the east, apart from the Southern Ocean in the south. On either side of India, we find two parts of the Indian Ocean — the Arabian Sea to the west and the Bay of Bengal to the east.",
+      "hint": "Which ocean is the largest, and which two seas lie on either side of India?",
+      "probe": "Explain the order of the oceans by size and the parts of the Indian Ocean beside India.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Sizes of the Oceans and the Indian Ocean, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t1c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which ocean is the biggest and which is the smallest?",
+          "requiredEvidence": [
+            "The Pacific Ocean is the largest of all",
+            "The smallest one is the Arctic Ocean"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_largest",
+              "criterion": "States that the Pacific Ocean is the largest ocean.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which ocean is the biggest and which is the smallest?"
+            },
+            {
+              "id": "chk_g6ch2_smallest",
+              "criterion": "States that the Arctic Ocean is the smallest ocean.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which ocean is the biggest and which is the smallest?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t1c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which sea is on India’s western side and which on its eastern side?",
+          "requiredEvidence": [
+            "the Arabian Sea to the west and the Bay of Bengal to the east"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_arabian",
+              "criterion": "States that the Arabian Sea lies to the west of India.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which sea is on India’s western side and which on its eastern side?"
+            },
+            {
+              "id": "chk_g6ch2_bengal",
+              "criterion": "States that the Bay of Bengal lies to the east of India.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which sea is on India’s western side and which on its eastern side?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_sea_sides"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_sea_sides",
+          "wrong": "The Bay of Bengal is on the west of India and the Arabian Sea on the east.",
+          "fix": "The Arabian Sea is to the west of India and the Bay of Bengal to the east.",
+          "checkId": "mchk_misc_g6ch2_sea_sides",
+          "checkCriterion": "The answer states or implies this wrong idea: The Bay of Bengal is on the west of India and the Arabian Sea on the east.",
+          "fixCheckId": "mfix_misc_g6ch2_sea_sides",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Arabian Sea is to the west of India and the Bay of Bengal to the east.",
+          "keyPointIds": [
+            "g6ch2_t1c4_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_sea_sides"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_largest",
+            "chk_g6ch2_smallest",
+            "chk_g6ch2_arabian",
+            "chk_g6ch2_bengal"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t1_c5",
+      "topicId": "geo6_ch2_t1",
+      "topicTitle": "Water and the Oceans",
+      "label": "Oceans and Disasters",
+      "headingType": "heading",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "conceptHash": "43c3d5a176c8f0ca1bbf6ffef6303c4de97ae7133b0e266c2ee70daf5c529e8f",
+      "cardText": "Large masses of clouds bring rain to the continents; for instance, the monsoon rains we in India expect every summer originate in the ocean. But oceans often also give rise to storms — violent events with extreme rainfall or very strong winds, such as cyclones, which can cause widespread damage to coastal regions. A tsunami is a huge and powerful wave generally caused by a strong earthquake or a volcanic eruption at the bottom of the ocean. Tsunamis can travel thousands of kilometres and submerge coastal areas.",
+      "hint": "What kinds of natural disasters start in the ocean?",
+      "probe": "Explain how oceans bring rain and how they can also cause disasters.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Oceans and Disasters, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t1c5_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where do India’s monsoon rains begin?",
+          "requiredEvidence": [
+            "the monsoon rains we in India expect every summer originate in the ocean"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_monsoon",
+              "criterion": "States that the monsoon rains originate in the ocean.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where do India’s monsoon rains begin?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t1c5_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name a violent ocean event with extreme rainfall or very strong winds.",
+          "requiredEvidence": [
+            "oceans often also give rise to storms",
+            "cyclones"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_storm",
+              "criterion": "States that oceans give rise to storms such as cyclones that damage coastal regions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name a violent ocean event with extreme rainfall or very strong winds."
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t1c5_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What usually sets off a tsunami?",
+          "requiredEvidence": [
+            "a huge and powerful wave",
+            "a strong earthquake or a volcanic eruption at the bottom of the ocean"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_tsunami",
+              "criterion": "States that a tsunami is a huge wave generally caused by a strong earthquake or volcanic eruption at the bottom of the ocean.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What usually sets off a tsunami?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_tsunami_wind"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_tsunami_wind",
+          "wrong": "A tsunami is caused by strong winds blowing over the sea.",
+          "fix": "A tsunami is a huge wave generally caused by a strong earthquake or a volcanic eruption at the bottom of the ocean.",
+          "checkId": "mchk_misc_g6ch2_tsunami_wind",
+          "checkCriterion": "The answer states or implies this wrong idea: A tsunami is caused by strong winds blowing over the sea.",
+          "fixCheckId": "mfix_misc_g6ch2_tsunami_wind",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A tsunami is a huge wave generally caused by a strong earthquake or a volcanic eruption at the bottom of the ocean.",
+          "keyPointIds": [
+            "g6ch2_t1c5_kp3"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_tsunami_wind"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_monsoon",
+            "chk_g6ch2_storm",
+            "chk_g6ch2_tsunami"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t2_c1",
+      "topicId": "geo6_ch2_t2",
+      "topicTitle": "Continents and Islands",
+      "label": "Counting the Continents",
+      "headingType": "heading",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "conceptHash": "a4d4166e725752026d4c71e6b76a88d3305eb80230874642452a81cb3690745d",
+      "cardText": "Continents can be counted in several ways. Depending on our choice, we may list any number of continents between four and seven. North America and South America are generally considered to be two continents; but if seen as a single landmass, they can also be considered as one. Europe and Asia are generally considered as two continents, although they form a single landmass. Geologists, however, often regard them as a single continent called ‘Eurasia’. In practice, the last list of seven continents is the one most widely adopted and used.",
+      "hint": "How many continents are there?",
+      "probe": "Explain why the number of continents can be counted in different ways, and which count is most common.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Counting the Continents, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A friend says there are five continents and another says seven. Can both be right?",
+          "requiredEvidence": [
+            "counted in several ways",
+            "any number of continents between four and seven"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_count_range",
+              "criterion": "States that continents can be counted in several ways, giving anything from four to seven.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A friend says there are five continents and another says seven. Can both be right?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_fixed_count"
+          ]
+        },
+        {
+          "id": "g6ch2_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which count of continents do most people use in practice?",
+          "requiredEvidence": [
+            "the last list of seven continents is the one most widely adopted and used"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_seven",
+              "criterion": "States that the seven-continent count is the one most widely used.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which count of continents do most people use in practice?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t2c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which two continents do geologists often join into one, and what do they call it?",
+          "requiredEvidence": [
+            "form a single landmass",
+            "a single continent called ‘Eurasia’"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_eurasia",
+              "criterion": "States that Europe and Asia form a single landmass that geologists often call Eurasia.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which two continents do geologists often join into one, and what do they call it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_fixed_count",
+          "wrong": "There is exactly one correct number of continents and no other count is possible.",
+          "fix": "Continents can be counted in several ways, from four to seven; the seven-continent list is the most widely used.",
+          "checkId": "mchk_misc_g6ch2_fixed_count",
+          "checkCriterion": "The answer states or implies this wrong idea: There is exactly one correct number of continents and no other count is possible.",
+          "fixCheckId": "mfix_misc_g6ch2_fixed_count",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Continents can be counted in several ways, from four to seven; the seven-continent list is the most widely used.",
+          "keyPointIds": [
+            "g6ch2_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_fixed_count"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_count_range",
+            "chk_g6ch2_seven"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6ch2_eurasia"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t2_c2",
+      "topicId": "geo6_ch2_t2",
+      "topicTitle": "Continents and Islands",
+      "label": "Islands",
+      "headingType": "heading",
+      "sourcePages": [
+        36,
+        37
+      ],
+      "conceptHash": "9c43c7b8ba051e11050eb9c35c77c3058b20afcbf1f97b1ce809bd615aeed97f",
+      "cardText": "The continents do not include all landmass. Some smaller pieces of land are left out; surrounded by water on all sides, they are called islands. Continents are also surrounded by water, but because they are so large, they are not considered islands. There are lakhs of islands on the planet, of very different sizes. India has more than 1,300 small islands, including two major groups — Andaman and Nicobar Islands in the Bay of Bengal and Lakshadweep Islands in the Arabian Sea.",
+      "hint": "What is an island, and which island groups belong to India?",
+      "probe": "Explain what islands are and name the major island groups of India.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Islands, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is a continent, though surrounded by water, not called an island?",
+          "requiredEvidence": [
+            "surrounded by water on all sides",
+            "because they are so large, they are not considered islands"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_island_def",
+              "criterion": "States that islands are smaller pieces of land surrounded by water on all sides.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is a continent, though surrounded by water, not called an island?"
+            },
+            {
+              "id": "chk_g6ch2_continent_not_island",
+              "criterion": "States that continents are not considered islands because they are so large.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is a continent, though surrounded by water, not called an island?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_island_any"
+          ]
+        },
+        {
+          "id": "g6ch2_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which two island groups of India lie in the Bay of Bengal and the Arabian Sea?",
+          "requiredEvidence": [
+            "Andaman and Nicobar Islands in the Bay of Bengal",
+            "Lakshadweep Islands in the Arabian Sea"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_andaman",
+              "criterion": "States that the Andaman and Nicobar Islands are in the Bay of Bengal.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which two island groups of India lie in the Bay of Bengal and the Arabian Sea?"
+            },
+            {
+              "id": "chk_g6ch2_lakshadweep",
+              "criterion": "States that the Lakshadweep Islands are in the Arabian Sea.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which two island groups of India lie in the Bay of Bengal and the Arabian Sea?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_island_any",
+          "wrong": "Any piece of land surrounded by water, including a continent, is called an island.",
+          "fix": "Continents are also surrounded by water, but because they are so large they are not considered islands.",
+          "checkId": "mchk_misc_g6ch2_island_any",
+          "checkCriterion": "The answer states or implies this wrong idea: Any piece of land surrounded by water, including a continent, is called an island.",
+          "fixCheckId": "mfix_misc_g6ch2_island_any",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Continents are also surrounded by water, but because they are so large they are not considered islands.",
+          "keyPointIds": [
+            "g6ch2_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_island_any"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_island_def",
+            "chk_g6ch2_continent_not_island",
+            "chk_g6ch2_andaman",
+            "chk_g6ch2_lakshadweep"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t3_c1",
+      "topicId": "geo6_ch2_t3",
+      "topicTitle": "Oceans and Life",
+      "label": "How Oceans Support Life",
+      "headingType": "heading",
+      "sourcePages": [
+        37,
+        38
+      ],
+      "conceptHash": "c1a2d847a408e33df42cabfdde57d281ed9c75bdba7645565967673b06f468ba",
+      "cardText": "Oceans send rain to the continents; this is part of the Earth’s water cycle. Without oceans, for instance, there would be no rainfall! The Earth would be a desert. Moreover, more than half of the world’s oxygen is produced by the oceans’ flora, which is why they are called ‘the planet’s lungs’. The oceans, therefore, play a crucial role in regulating the climate and sustaining life on Earth.",
+      "hint": "Why are the oceans called ‘the planet’s lungs’?",
+      "probe": "Explain how oceans affect rainfall, oxygen and climate.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain How Oceans Support Life, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What would happen to rainfall on land if there were no oceans?",
+          "requiredEvidence": [
+            "Oceans send rain to the continents",
+            "there would be no rainfall"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_ocean_rain",
+              "criterion": "States that oceans send rain to the continents, and without them there would be no rainfall.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What would happen to rainfall on land if there were no oceans?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why are the oceans compared to the lungs of the planet?",
+          "requiredEvidence": [
+            "more than half of the world’s oxygen is produced by the oceans’ flora",
+            "the planet’s lungs"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_oxygen",
+              "criterion": "States that more than half of the world’s oxygen is produced by the oceans’ plant life.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are the oceans compared to the lungs of the planet?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_oxygen_forests"
+          ]
+        },
+        {
+          "id": "g6ch2_t3c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Besides rain and oxygen, what larger role do oceans play for the Earth?",
+          "requiredEvidence": [
+            "regulating the climate and sustaining life on Earth"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_climate",
+              "criterion": "States that oceans play a crucial role in regulating the climate and sustaining life on Earth.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Besides rain and oxygen, what larger role do oceans play for the Earth?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_oxygen_forests",
+          "wrong": "Almost all the world’s oxygen comes from forests on land; the oceans add very little.",
+          "fix": "More than half of the world’s oxygen is produced by the oceans’ flora, which is why they are called the planet’s lungs.",
+          "checkId": "mchk_misc_g6ch2_oxygen_forests",
+          "checkCriterion": "The answer states or implies this wrong idea: Almost all the world’s oxygen comes from forests on land; the oceans add very little.",
+          "fixCheckId": "mfix_misc_g6ch2_oxygen_forests",
+          "fixCheckCriterion": "Answer 2 states the correct idea: More than half of the world’s oxygen is produced by the oceans’ flora, which is why they are called the planet’s lungs.",
+          "keyPointIds": [
+            "g6ch2_t3c1_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_oxygen_forests"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_ocean_rain",
+            "chk_g6ch2_oxygen"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6ch2_climate"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t3_c2",
+      "topicId": "geo6_ch2_t3",
+      "topicTitle": "Oceans and Life",
+      "label": "Oceans and People",
+      "headingType": "heading",
+      "sourcePages": [
+        38
+      ],
+      "conceptHash": "dbf2c120e5b1748d37c6a425dcdae19c95de3048d32a88124bed815ea41cbac3",
+      "cardText": "From early times, people have used oceans and seas to migrate to other regions, to trade in all kinds of goods, to conduct military campaigns, and as a source of food through fishing. Oceans have also nourished the cultures of coastal people all over the world. Almost all of them have tales and legends about the sea, sea gods and goddesses, sea monsters and treasures from the sea.",
+      "hint": "In what ways have people used the oceans since early times?",
+      "probe": "Explain how oceans have affected human life and culture.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Oceans and People, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Give two ways in which people have used the sea since early times.",
+          "requiredEvidence": [
+            "to migrate to other regions",
+            "to trade in all kinds of goods",
+            "as a source of food through fishing"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_uses",
+              "criterion": "Names at least two ways people have used oceans, such as migration, trade, military campaigns or fishing.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Give two ways in which people have used the sea since early times."
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_oceans_barrier"
+          ]
+        },
+        {
+          "id": "g6ch2_t3c2_kp2",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do coastal peoples’ stories show the importance of the sea?",
+          "requiredEvidence": [
+            "nourished the cultures of coastal people",
+            "tales and legends about the sea"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_culture",
+              "criterion": "States that oceans have nourished the cultures of coastal people, who have tales and legends about the sea.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do coastal peoples’ stories show the importance of the sea?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_oceans_barrier",
+          "wrong": "Oceans have only been barriers that kept people apart and have not been used for travel or trade.",
+          "fix": "From early times, people have used oceans and seas to migrate, to trade, to conduct military campaigns and for fishing.",
+          "checkId": "mchk_misc_g6ch2_oceans_barrier",
+          "checkCriterion": "The answer states or implies this wrong idea: Oceans have only been barriers that kept people apart and have not been used for travel or trade.",
+          "fixCheckId": "mfix_misc_g6ch2_oceans_barrier",
+          "fixCheckCriterion": "Answer 2 states the correct idea: From early times, people have used oceans and seas to migrate, to trade, to conduct military campaigns and for fishing.",
+          "keyPointIds": [
+            "g6ch2_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 2,
+        "scored": 3
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_oceans_barrier"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_uses"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6ch2_culture"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "geo6_ch2_t3_c3",
+      "topicId": "geo6_ch2_t3",
+      "topicTitle": "Oceans and Life",
+      "label": "Protecting the Oceans",
+      "headingType": "heading",
+      "sourcePages": [
+        38
+      ],
+      "conceptHash": "e52569d42a7c893a88cdd0892e01c3106cbe45b32cdb73f1db5011af98e5ac5e",
+      "cardText": "Scientific studies have shown how the oceans are polluted by human activity — we throw several million tonnes of plastic waste into the oceans every year, choking marine life. There are several other forms of pollution. As a result, the marine environment is under threat. Overfishing (excessive fishing) is another cause for the decline of marine life. It is our collective responsibility to protect oceans for the future of the planet and of humanity.",
+      "hint": "What is harming the oceans, and who should protect them?",
+      "probe": "Explain how human activity harms the oceans and why they must be protected.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Protecting the Oceans, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6ch2_t3c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does plastic waste harm life in the sea?",
+          "requiredEvidence": [
+            "polluted by human activity",
+            "several million tonnes of plastic waste"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_pollution",
+              "criterion": "States that human activity pollutes the oceans, for example with plastic waste that chokes marine life.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does plastic waste harm life in the sea?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t3c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does overfishing mean, and what does it do to marine life?",
+          "requiredEvidence": [
+            "Overfishing (excessive fishing)",
+            "decline of marine life"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_overfishing",
+              "criterion": "States that overfishing, or excessive fishing, causes a decline of marine life.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does overfishing mean, and what does it do to marine life?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch2_t3c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Whose responsibility is it to protect the oceans?",
+          "requiredEvidence": [
+            "our collective responsibility to protect oceans"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch2_responsibility",
+              "criterion": "States that protecting the oceans is our collective responsibility.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Whose responsibility is it to protect the oceans?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6ch2_only_govts"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6ch2_only_govts",
+          "wrong": "Protecting the oceans is only the job of governments and has nothing to do with ordinary people.",
+          "fix": "It is our collective responsibility to protect oceans for the future of the planet and of humanity.",
+          "checkId": "mchk_misc_g6ch2_only_govts",
+          "checkCriterion": "The answer states or implies this wrong idea: Protecting the oceans is only the job of governments and has nothing to do with ordinary people.",
+          "fixCheckId": "mfix_misc_g6ch2_only_govts",
+          "fixCheckCriterion": "Answer 2 states the correct idea: It is our collective responsibility to protect oceans for the future of the planet and of humanity.",
+          "keyPointIds": [
+            "g6ch2_t3c3_kp3"
+          ],
+          "isRequired": false
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6ch2_only_govts"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6ch2_pollution",
+            "chk_g6ch2_overfishing"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6ch2_responsibility"
+          ]
+        ]
+      }
+    }
+  ]
+}

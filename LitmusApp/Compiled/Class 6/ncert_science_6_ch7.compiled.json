@@ -1,0 +1,997 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_6_ch7.json",
+  "sourceSha256": "b7b5f4b581c60e09921969ffd9ea55f75c8af345757a2d72fbfecb6514edfd6d",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 7,
+  "chapterName": "Temperature and its Measurement",
+  "articulationChecks": [
+    {
+      "id": "chk_g6s7_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6s7_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example temperature, thermometer, clinical thermometer, laboratory thermometer, Celsius scale, Kelvin scale.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "temperature",
+    "thermometer",
+    "clinical thermometer",
+    "laboratory thermometer",
+    "Celsius scale",
+    "Kelvin scale",
+    "range",
+    "air temperature"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci6_ch7_t1_c1",
+      "topicId": "sci6_ch7_t1",
+      "topicTitle": "Hot and Cold",
+      "label": "Why Touch Is Not Reliable",
+      "headingType": "heading",
+      "sourcePages": [
+        124,
+        125
+      ],
+      "conceptHash": "390be8c53685216b175ea13759af4c72ebe09cb5f5382bb2d2184cf29dac58da",
+      "cardText": "We know from experience that some bodies are hotter than others. But can we always rely upon our sense of touch? In an activity, the right hand is dipped in warm water and the left hand in ice-cold water, and then both hands are placed in tap water. The right hand feels that the tap water is cool, while the left hand feels that the same water is warm. We cannot always rely upon our sense of touch to decide correctly whether a body is hot or cold.",
+      "hint": "Can we always trust our sense of touch to tell hot from cold?",
+      "probe": "Explain why the sense of touch cannot always tell correctly whether a body is hot or cold.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Why Touch Is Not Reliable, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Hand A was in warm water and hand B in ice-cold water. Both are now dipped in tap water. What do they feel?",
+          "requiredEvidence": [
+            "the right hand feels that the tap water is cool",
+            "the left hand feels that the same water is warm"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_two_hands",
+              "criterion": "Describes that the same water feels cool to the hand from warm water and warm to the hand from ice-cold water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Hand A was in warm water and hand B in ice-cold water. Both are now dipped in tap water. What do they feel?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_touch_reliable"
+          ]
+        },
+        {
+          "id": "g6s7_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can a person not always judge correctly by touch alone whether someone has a fever?",
+          "requiredEvidence": [
+            "We cannot always rely upon our sense of touch"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_touch_unreliable",
+              "criterion": "States that we cannot always rely upon our sense of touch to decide correctly whether a body is hot or cold.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can a person not always judge correctly by touch alone whether someone has a fever?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_touch_reliable",
+          "wrong": "Our sense of touch is always a reliable way to tell how hot or cold something is.",
+          "fix": "We cannot always rely upon our sense of touch; the same water can feel cool to one hand and warm to the other.",
+          "checkId": "mchk_misc_g6s7_touch_reliable",
+          "checkCriterion": "The answer states or implies this wrong idea: Our sense of touch is always a reliable way to tell how hot or cold something is.",
+          "fixCheckId": "mfix_misc_g6s7_touch_reliable",
+          "fixCheckCriterion": "Answer 2 states the correct idea: We cannot always rely upon our sense of touch; the same water can feel cool to one hand and warm to the other.",
+          "keyPointIds": [
+            "g6s7_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_touch_reliable"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_two_hands",
+            "chk_g6s7_touch_unreliable"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t1_c2",
+      "topicId": "sci6_ch7_t1",
+      "topicTitle": "Hot and Cold",
+      "label": "Temperature and the Thermometer",
+      "headingType": "heading",
+      "sourcePages": [
+        125
+      ],
+      "conceptHash": "0a56f58534c18ccb909957e2bd28ef6f475b71b4355839f59e0159aa7d3ecba3",
+      "cardText": "A reliable measure of hotness (or coldness) of a body is its temperature. A hotter body has a higher temperature than a colder body. The difference in temperature between the two bodies tells us how hot a body is in comparison to another body. A device that measures temperature is called a thermometer. There are two kinds of thermometers that you are likely to come across — clinical thermometers and laboratory thermometers. Clinical thermometers are used to measure human body temperatures whereas laboratory thermometers are used for many other purposes.",
+      "hint": "What is temperature, and what measures it?",
+      "probe": "Explain temperature and the two kinds of thermometers.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Temperature and the Thermometer, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What quantity is a reliable measure of how hot a body is?",
+          "requiredEvidence": [
+            "A reliable measure of hotness (or coldness) of a body is its temperature",
+            "A hotter body has a higher temperature"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_temperature",
+              "criterion": "States that temperature is a reliable measure of the hotness or coldness of a body, and a hotter body has a higher temperature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What quantity is a reliable measure of how hot a body is?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_temp_heat"
+          ]
+        },
+        {
+          "id": "g6s7_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which thermometer would a doctor use on a patient, and which would a student use to measure the warm water in a beaker?",
+          "requiredEvidence": [
+            "A device that measures temperature is called",
+            "clinical thermometers and laboratory thermometers"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_thermometer",
+              "criterion": "States that a thermometer is a device that measures temperature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which thermometer would a doctor use on a patient, and which would a student use to measure the warm water in a beaker?"
+            },
+            {
+              "id": "chk_g6s7_two_kinds",
+              "criterion": "Names the two kinds: clinical thermometers for human body temperature and laboratory thermometers for other uses.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which thermometer would a doctor use on a patient, and which would a student use to measure the warm water in a beaker?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_temp_heat",
+          "wrong": "Temperature is just whatever we feel with our hands.",
+          "fix": "Temperature is a reliable measure of hotness or coldness, measured with a thermometer; touch cannot always be relied upon.",
+          "checkId": "mchk_misc_g6s7_temp_heat",
+          "checkCriterion": "The answer states or implies this wrong idea: Temperature is just whatever we feel with our hands.",
+          "fixCheckId": "mfix_misc_g6s7_temp_heat",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Temperature is a reliable measure of hotness or coldness, measured with a thermometer; touch cannot always be relied upon.",
+          "keyPointIds": [
+            "g6s7_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_temp_heat"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_temperature",
+            "chk_g6s7_thermometer",
+            "chk_g6s7_two_kinds"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c1",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "The Clinical Thermometer",
+      "headingType": "heading",
+      "sourcePages": [
+        125,
+        126
+      ],
+      "conceptHash": "19d072198ef63bbe4c1958af076e39b6c9fe99f2ce0c650de70b8a5e80d20655",
+      "cardText": "A clinical thermometer is used for measuring our body temperature. Such thermometers show temperatures digitally and are also known as digital clinical thermometers; they run on batteries. These measure temperature when the thermometer is placed in contact with a person’s body. For measuring temperature, the clinical thermometers generally use a scale called the Celsius scale. On this scale, the unit of temperature is degree Celsius and is denoted by °C. Earlier, mercury thermometers were used for measuring the body temperature. But mercury is an extremely toxic substance and is difficult to dispose of if the thermometer breaks accidently. Digital thermometers pose no such risk, so mercury thermometers are being replaced by digital thermometers. Non-contact thermometers, also called infrared thermometers, can measure temperature without touching a person’s body and thus reduce the risk of spreading disease.",
+      "hint": "How does a clinical thermometer work and why are digital ones used now?",
+      "probe": "Explain the clinical thermometer, the Celsius scale and why mercury thermometers are being replaced.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Clinical Thermometer, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "On which scale and in which unit do clinical thermometers generally show body temperature?",
+          "requiredEvidence": [
+            "generally use a scale called the Celsius scale",
+            "degree Celsius and is denoted by °C"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_celsius",
+              "criterion": "States that clinical thermometers generally use the Celsius scale, with unit degree Celsius, denoted by °C.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "On which scale and in which unit do clinical thermometers generally show body temperature?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_fahrenheit"
+          ]
+        },
+        {
+          "id": "g6s7_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why are mercury thermometers being replaced by digital ones?",
+          "requiredEvidence": [
+            "mercury is an extremely toxic substance",
+            "replaced by digital thermometers"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_mercury_toxic",
+              "criterion": "States that mercury is an extremely toxic substance and difficult to dispose of if a thermometer breaks.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are mercury thermometers being replaced by digital ones?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s7_t2c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How could a person’s temperature be measured from a distance during an infection?",
+          "requiredEvidence": [
+            "Non-contact thermometers",
+            "reduce the risk of spreading disease"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_noncontact",
+              "criterion": "States that non-contact, or infrared, thermometers measure temperature without touching the body and reduce the risk of spreading disease.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How could a person’s temperature be measured from a distance during an infection?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_fahrenheit",
+          "wrong": "Clinical thermometers in science always use the Fahrenheit scale with unit °F.",
+          "fix": "Clinical thermometers generally use the Celsius scale; the unit is degree Celsius, denoted by °C.",
+          "checkId": "mchk_misc_g6s7_fahrenheit",
+          "checkCriterion": "The answer states or implies this wrong idea: Clinical thermometers in science always use the Fahrenheit scale with unit °F.",
+          "fixCheckId": "mfix_misc_g6s7_fahrenheit",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Clinical thermometers generally use the Celsius scale; the unit is degree Celsius, denoted by °C.",
+          "keyPointIds": [
+            "g6s7_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_fahrenheit"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_celsius",
+            "chk_g6s7_mercury_toxic"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s7_noncontact"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c2",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "Normal Body Temperature",
+      "headingType": "heading",
+      "sourcePages": [
+        128
+      ],
+      "conceptHash": "28d9841477cf167f0f58ee013dff9cb08a3fcbe259d5ba410d3fff109044c50a",
+      "cardText": "The normal temperature of a healthy human body is taken to be 37.0 °C. But the temperature of every person may not be 37.0 °C. What we call normal temperature is the average body temperature of a large number of healthy people. A perfectly healthy person may, therefore, have a normal temperature slightly different from 37.0 °C. The body temperature is influenced by several factors, such as age, time of the day and activity level. The temperature of human beings does not normally go below 35 °C or above 42 °C. For measuring the body temperature of small children or old people, the digital thermometer can also be placed in the armpit. The temperature measured this way is about 0.5 °C to 1 °C lower than the actual body temperature.",
+      "hint": "What is the normal body temperature, and why can it differ?",
+      "probe": "Explain normal body temperature and what affects it.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Normal Body Temperature, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Is every healthy person’s temperature exactly the normal value? What does ‘normal’ mean here?",
+          "requiredEvidence": [
+            "The normal temperature of a healthy human body is taken",
+            "the average body temperature of a large number of healthy people"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_normal_37",
+              "criterion": "States that the normal temperature of a healthy human body is taken to be 37.0 °C.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is every healthy person’s temperature exactly the normal value? What does ‘normal’ mean here?"
+            },
+            {
+              "id": "chk_g6s7_average",
+              "criterion": "States that normal temperature is the average body temperature of a large number of healthy people.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is every healthy person’s temperature exactly the normal value? What does ‘normal’ mean here?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_everyone_37"
+          ]
+        },
+        {
+          "id": "g6s7_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name a factor that can change a healthy person’s body temperature a little.",
+          "requiredEvidence": [
+            "influenced by several factors, such as age, time of the day and activity level"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_factors",
+              "criterion": "States that body temperature is influenced by factors such as age, time of the day and activity level.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name a factor that can change a healthy person’s body temperature a little."
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s7_t2c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does the armpit reading compare with the actual body temperature?",
+          "requiredEvidence": [
+            "about 0.5 °C to 1 °C lower than the actual"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_armpit",
+              "criterion": "States that a temperature measured in the armpit is about 0.5 °C to 1 °C lower than the actual body temperature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does the armpit reading compare with the actual body temperature?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_everyone_37",
+          "wrong": "Every healthy person’s body temperature is exactly 37.0 °C at all times.",
+          "fix": "A perfectly healthy person may have a normal temperature slightly different from 37.0 °C; it depends on age, time of the day and activity level.",
+          "checkId": "mchk_misc_g6s7_everyone_37",
+          "checkCriterion": "The answer states or implies this wrong idea: Every healthy person’s body temperature is exactly 37.0 °C at all times.",
+          "fixCheckId": "mfix_misc_g6s7_everyone_37",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A perfectly healthy person may have a normal temperature slightly different from 37.0 °C; it depends on age, time of the day and activity level.",
+          "keyPointIds": [
+            "g6s7_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_everyone_37"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_normal_37",
+            "chk_g6s7_average",
+            "chk_g6s7_factors"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s7_armpit"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c3",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "Temperature Scales",
+      "headingType": "heading",
+      "sourcePages": [
+        128,
+        129
+      ],
+      "conceptHash": "b6d29e13f92487bbb6f0bcc5d0175086838347209cfcf843306e8ddc0cc12630",
+      "cardText": "There is another scale of temperature known as Fahrenheit scale. On this scale, the unit of temperature is degree Fahrenheit and is denoted by °F. A temperature measured as 37.0 °C on Celsius scale is equivalent to 98.6 °F on Fahrenheit scale. The Fahrenheit scale is not used in most scientific studies anymore. In scientific work, there is another scale of temperature known as Kelvin scale. On this scale, the unit for temperature is kelvin and is denoted by K. The SI unit of temperature is kelvin. We can easily convert the temperature from Celsius scale to Kelvin scale by using: Temperature in Kelvin scale = Temperature in Celsius scale + 273.15.",
+      "hint": "What temperature scales are there?",
+      "probe": "Explain the Celsius, Fahrenheit and Kelvin scales and the SI unit of temperature.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Temperature Scales, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A digital thermometer shows 98.6 on a different scale for a healthy body. Which scale is it?",
+          "requiredEvidence": [
+            "known as Fahrenheit scale",
+            "37.0 °C on Celsius scale is equivalent to 98.6 °F"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_fahrenheit_scale",
+              "criterion": "States that the Fahrenheit scale has the unit degree Fahrenheit, °F, and 37.0 °C equals 98.6 °F.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A digital thermometer shows 98.6 on a different scale for a healthy body. Which scale is it?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s7_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the SI unit of temperature, and how do you change a Celsius reading to it?",
+          "requiredEvidence": [
+            "The SI unit of temperature is kelvin",
+            "Temperature in Celsius scale + 273.15"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_kelvin",
+              "criterion": "States that the SI unit of temperature is kelvin, denoted by K.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the SI unit of temperature, and how do you change a Celsius reading to it?"
+            },
+            {
+              "id": "chk_g6s7_convert",
+              "criterion": "States that Kelvin temperature is Celsius temperature plus 273.15.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the SI unit of temperature, and how do you change a Celsius reading to it?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_si_celsius"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_si_celsius",
+          "wrong": "The SI unit of temperature is degree Celsius.",
+          "fix": "The SI unit of temperature is kelvin, denoted by K; the Celsius scale is used in clinical thermometers.",
+          "checkId": "mchk_misc_g6s7_si_celsius",
+          "checkCriterion": "The answer states or implies this wrong idea: The SI unit of temperature is degree Celsius.",
+          "fixCheckId": "mfix_misc_g6s7_si_celsius",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The SI unit of temperature is kelvin, denoted by K; the Celsius scale is used in clinical thermometers.",
+          "keyPointIds": [
+            "g6s7_t2c3_kp2"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_si_celsius"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_fahrenheit_scale",
+            "chk_g6s7_kelvin",
+            "chk_g6s7_convert"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c4",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "The Laboratory Thermometer",
+      "headingType": "heading",
+      "sourcePages": [
+        130,
+        131
+      ],
+      "conceptHash": "d4c15f7fdfe82f0da5cf56594c8f71ae7df609a00cd8e3abaab29a479c6b469b",
+      "cardText": "A laboratory thermometer consists of a long, narrow, uniform glass tube which is sealed. At one end of the tube is a bulb which contains a liquid. Outside the bulb, in the tube, a narrow column of liquid can be seen. There is a Celsius scale marked along the tube. The liquid column rises or falls with change in temperature. The mark of the Celsius scale with which the top level of the liquid column coincides is the temperature reading. The liquid used in the laboratory thermometer is generally alcohol (coloured red to make it easily seen) or mercury. The range of the thermometer is from its lowest to its highest measurable temperature. To find the smallest value it can read, divide the temperature difference between two bigger marks by the number of small divisions between them. It is always necessary to look carefully at the thermometer you are about to use.",
+      "hint": "How does a laboratory thermometer work and how do we read its range and smallest value?",
+      "probe": "Explain the parts of a laboratory thermometer and how to find its range and smallest reading.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Laboratory Thermometer, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What part of a laboratory thermometer holds the liquid, and how do we read the temperature?",
+          "requiredEvidence": [
+            "a bulb which contains a liquid",
+            "The liquid column rises or falls with change in temperature"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_lab_parts",
+              "criterion": "States that a laboratory thermometer has a sealed glass tube with a bulb containing a liquid at one end.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What part of a laboratory thermometer holds the liquid, and how do we read the temperature?"
+            },
+            {
+              "id": "chk_g6s7_lab_reading",
+              "criterion": "States that the liquid column rises or falls with temperature and the Celsius mark at its top level is the reading.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What part of a laboratory thermometer holds the liquid, and how do we read the temperature?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_lab_air"
+          ]
+        },
+        {
+          "id": "g6s7_t2c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Two big marks differ by 10 °C and have 10 small divisions between them. What is the smallest value that can be read?",
+          "requiredEvidence": [
+            "The range of the thermometer is from its lowest to its highest measurable temperature",
+            "divide the temperature difference between two bigger marks by the number of small divisions between them"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_range",
+              "criterion": "States that the range is from the lowest to the highest temperature the thermometer can measure.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Two big marks differ by 10 °C and have 10 small divisions between them. What is the smallest value that can be read?"
+            },
+            {
+              "id": "chk_g6s7_smallest",
+              "criterion": "States that the smallest value is found by dividing the temperature difference between two big marks by the number of small divisions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Two big marks differ by 10 °C and have 10 small divisions between them. What is the smallest value that can be read?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_lab_air",
+          "wrong": "The thermometer works because the glass tube is filled with plain water.",
+          "fix": "The liquid in a laboratory thermometer is generally alcohol, coloured red to make it easily seen, or mercury.",
+          "checkId": "mchk_misc_g6s7_lab_air",
+          "checkCriterion": "The answer states or implies this wrong idea: The thermometer works because the glass tube is filled with plain water.",
+          "fixCheckId": "mfix_misc_g6s7_lab_air",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The liquid in a laboratory thermometer is generally alcohol, coloured red to make it easily seen, or mercury.",
+          "keyPointIds": [
+            "g6s7_t2c4_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_lab_air"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_lab_parts",
+            "chk_g6s7_lab_reading",
+            "chk_g6s7_range",
+            "chk_g6s7_smallest"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c5",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "Using a Laboratory Thermometer Correctly",
+      "headingType": "heading",
+      "sourcePages": [
+        132
+      ],
+      "conceptHash": "859a8888a3876a52ed8da60637dcb3a079ab9d9ee4be2fd98101d9612029b2d4",
+      "cardText": "When the thermometer is immersed in water, its bulb should not touch the bottom or the sides of the beaker. The thermometer should be held vertically. It should not be tilted. The temperature must be read while the thermometer is immersed in water. While reading the thermometer, the eye should be directly in line with the level of the liquid column to be read. As soon as you take the thermometer out of the water, the level of liquid column begins to fall.",
+      "hint": "How do we correctly measure temperature with a laboratory thermometer?",
+      "probe": "Explain the correct way of using a laboratory thermometer.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Using a Laboratory Thermometer Correctly, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c5_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where should the bulb of the thermometer be while measuring the temperature of water in a beaker?",
+          "requiredEvidence": [
+            "its bulb should not touch",
+            "held vertically"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_bulb",
+              "criterion": "States that the bulb should not touch the bottom or the sides of the beaker.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should the bulb of the thermometer be while measuring the temperature of water in a beaker?"
+            },
+            {
+              "id": "chk_g6s7_vertical",
+              "criterion": "States that the thermometer should be held vertically and not tilted.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should the bulb of the thermometer be while measuring the temperature of water in a beaker?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_read_outside"
+          ]
+        },
+        {
+          "id": "g6s7_t2c5_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why must we read the thermometer while the bulb is still in the water, and where should the eye be?",
+          "requiredEvidence": [
+            "The temperature must be read while the thermometer is immersed in water",
+            "the eye should be directly in line with the level of the liquid column"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_read_immersed",
+              "criterion": "States that the temperature must be read while the thermometer is immersed in the water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why must we read the thermometer while the bulb is still in the water, and where should the eye be?"
+            },
+            {
+              "id": "chk_g6s7_eye_line",
+              "criterion": "States that the eye should be directly in line with the level of the liquid column.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why must we read the thermometer while the bulb is still in the water, and where should the eye be?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_read_outside",
+          "wrong": "We should take the thermometer out of the water before reading it, because the reading stays the same.",
+          "fix": "The temperature must be read while the thermometer is immersed in the water, because the liquid level begins to fall as soon as it is taken out.",
+          "checkId": "mchk_misc_g6s7_read_outside",
+          "checkCriterion": "The answer states or implies this wrong idea: We should take the thermometer out of the water before reading it, because the reading stays the same.",
+          "fixCheckId": "mfix_misc_g6s7_read_outside",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The temperature must be read while the thermometer is immersed in the water, because the liquid level begins to fall as soon as it is taken out.",
+          "keyPointIds": [
+            "g6s7_t2c5_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_read_outside"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_bulb",
+            "chk_g6s7_vertical",
+            "chk_g6s7_read_immersed",
+            "chk_g6s7_eye_line"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch7_t2_c6",
+      "topicId": "sci6_ch7_t2",
+      "topicTitle": "Measuring Temperature",
+      "label": "Air Temperature",
+      "headingType": "heading",
+      "sourcePages": [
+        134,
+        135
+      ],
+      "conceptHash": "29ae751b7d9e232239c38e19e63201b9dd0dbee7c9837c33802dfa17e0888a13",
+      "cardText": "Room thermometers hung on walls of a school laboratory, doctor’s clinic, and hospitals give an approximate idea of the room temperature. Weather reports in newspapers, TV news or the internet also mention the maximum and minimum air temperature of the day. Because weather depends on several factors, these temperatures usually vary every day. Generally, as we approach the summer season, the temperature rises and during the winter season it falls. Air temperature is an important weather parameter and is monitored at weather stations all over the world. The data gathered on air temperature along with various other parameters are used for making weather forecasts.",
+      "hint": "How do we know the temperature of the air?",
+      "probe": "Explain air temperature and what it is used for.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Air Temperature, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s7_t2c6_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Do the maximum and minimum air temperatures stay the same from day to day?",
+          "requiredEvidence": [
+            "maximum and minimum air temperature of the day",
+            "usually vary every day"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_max_min",
+              "criterion": "States that weather reports give the maximum and minimum air temperature of the day, which usually vary every day.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Do the maximum and minimum air temperatures stay the same from day to day?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s7_air_constant"
+          ]
+        },
+        {
+          "id": "g6s7_t2c6_kp2",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is air temperature data from weather stations used for?",
+          "requiredEvidence": [
+            "monitored at weather stations all over",
+            "making weather forecasts"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s7_forecast",
+              "criterion": "States that air temperature is monitored at weather stations and used for weather forecasts.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is air temperature data from weather stations used for?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s7_air_constant",
+          "wrong": "The air temperature of a place stays the same every day of the year.",
+          "fix": "Because weather depends on several factors, air temperatures usually vary every day; generally they rise towards summer and fall in winter.",
+          "checkId": "mchk_misc_g6s7_air_constant",
+          "checkCriterion": "The answer states or implies this wrong idea: The air temperature of a place stays the same every day of the year.",
+          "fixCheckId": "mfix_misc_g6s7_air_constant",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Because weather depends on several factors, air temperatures usually vary every day; generally they rise towards summer and fall in winter.",
+          "keyPointIds": [
+            "g6s7_t2c6_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 2,
+        "scored": 3
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s7_air_constant"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s7_max_min"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s7_forecast"
+          ]
+        ]
+      }
+    }
+  ]
+}

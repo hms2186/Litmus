@@ -1,0 +1,894 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_6_ch5.json",
+  "sourceSha256": "075374e9d631c33e0a151ca27a2771bb186a4fde03dafe19d08cbc30d66abcbd",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 5,
+  "chapterName": "Measurement of Length and Motion",
+  "articulationChecks": [
+    {
+      "id": "chk_g6s5_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6s5_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example length, unit, SI unit, metre, reference point, motion.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "length",
+    "unit",
+    "SI unit",
+    "metre",
+    "reference point",
+    "motion",
+    "rest",
+    "linear motion",
+    "circular motion",
+    "oscillatory motion"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci6_ch5_t1_c1",
+      "topicId": "sci6_ch5_t1",
+      "topicTitle": "Measuring Length",
+      "label": "Why We Need Standard Units",
+      "headingType": "heading",
+      "sourcePages": [
+        81
+      ],
+      "conceptHash": "3087c0b39375f8a2fbf14d29c7e4ff7f50f07cf82bd0f8c06910382dd36eecb2",
+      "cardText": "The number of handspans is different for each of the friends measuring the table, because their handspans are of different sizes. The length of the table is expressed in terms of their handspans. Here, the handspan used for measurement is an example of a unit. And the length is expressed in two parts, a number and a unit. For example, if the length of the table is found to be 13 handspans, then 13 is the number and ‘handspan’ is the unit selected for the measurement. However, handspans and other similar units, such as length of hand, foot, fist or fingers, differ from person to person. Thus, there is a need for such a unit for which measurements of the same length made by different people do not differ.",
+      "hint": "Why do different people get different numbers when they measure with their handspans?",
+      "probe": "Explain what a unit is and why we need standard units.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Why We Need Standard Units, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What two parts must every measurement of length have?",
+          "requiredEvidence": [
+            "the length is expressed in two parts, a number and a unit"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_number_unit",
+              "criterion": "States that a measurement is expressed in two parts, a number and a unit.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What two parts must every measurement of length have?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_number_only"
+          ]
+        },
+        {
+          "id": "g6s5_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is it a problem to use a handspan to measure a table when several people measure it?",
+          "requiredEvidence": [
+            "differ from person to person",
+            "measurements of the same length made by different people do not differ"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_differ",
+              "criterion": "States that units such as handspan, foot or fist differ from person to person.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is it a problem to use a handspan to measure a table when several people measure it?"
+            },
+            {
+              "id": "chk_g6s5_need_standard",
+              "criterion": "States that we need a unit for which measurements by different people do not differ.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is it a problem to use a handspan to measure a table when several people measure it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_number_only",
+          "wrong": "A length can be written as just a number, with no unit.",
+          "fix": "The length is expressed in two parts: a number and a unit.",
+          "checkId": "mchk_misc_g6s5_number_only",
+          "checkCriterion": "The answer states or implies this wrong idea: A length can be written as just a number, with no unit.",
+          "fixCheckId": "mfix_misc_g6s5_number_only",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The length is expressed in two parts: a number and a unit.",
+          "keyPointIds": [
+            "g6s5_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_number_only"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_number_unit",
+            "chk_g6s5_differ",
+            "chk_g6s5_need_standard"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t1_c2",
+      "topicId": "sci6_ch5_t1",
+      "topicTitle": "Measuring Length",
+      "label": "Standard Units and SI Units of Length",
+      "headingType": "heading",
+      "sourcePages": [
+        82,
+        83
+      ],
+      "conceptHash": "bf8883cbd63e39842cfc37911cf2befb19be98e9102395c080e4fd7e534299dc",
+      "cardText": "Several systems of units evolved with time in different parts of the world. However, when people started travelling from one place to another, it created a lot of confusion. This led to the different countries coming together and adopting a set of standard units of measurement. The system of units now used is known as the ‘International System of Units’ or SI units. The SI unit of length is metre. Its symbol is m. One metre (m) is divided into 100 equal divisions. Each division is called a centimetre (cm). The smallest part on a 15-cm scale is a millimetre (mm), which is equal to one-tenth of a centimetre. For measuring larger lengths, we use a larger unit called a kilometre (km) which is equal to 1000 metres. 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm.",
+      "hint": "What is the standard unit of length and its parts?",
+      "probe": "Explain SI units and the relation between kilometre, metre, centimetre and millimetre.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Standard Units and SI Units of Length, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why did countries agree on one system of units?",
+          "requiredEvidence": [
+            "a lot of confusion",
+            "International System of Units"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_si_adopted",
+              "criterion": "States that countries came together and adopted standard units known as the International System of Units or SI units.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why did countries agree on one system of units?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_si_cm"
+          ]
+        },
+        {
+          "id": "g6s5_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the SI unit of length, and what is its symbol?",
+          "requiredEvidence": [
+            "The SI unit of length is metre",
+            "Its symbol is m"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_si_metre",
+              "criterion": "States that the SI unit of length is the metre, with symbol m.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the SI unit of length, and what is its symbol?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s5_t1c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How many centimetres make a metre, and how many millimetres make a centimetre?",
+          "requiredEvidence": [
+            "1 km = 1000 m",
+            "1 m = 100 cm",
+            "1 cm = 10 mm"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_conversions",
+              "criterion": "States the relations 1 km = 1000 m, 1 m = 100 cm and 1 cm = 10 mm.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How many centimetres make a metre, and how many millimetres make a centimetre?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_si_cm",
+          "wrong": "The SI unit of length is the centimetre.",
+          "fix": "The SI unit of length is the metre (m); a centimetre is one hundredth of a metre.",
+          "checkId": "mchk_misc_g6s5_si_cm",
+          "checkCriterion": "The answer states or implies this wrong idea: The SI unit of length is the centimetre.",
+          "fixCheckId": "mfix_misc_g6s5_si_cm",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The SI unit of length is the metre (m); a centimetre is one hundredth of a metre.",
+          "keyPointIds": [
+            "g6s5_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_si_cm"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_si_adopted",
+            "chk_g6s5_si_metre",
+            "chk_g6s5_conversions"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t1_c3",
+      "topicId": "sci6_ch5_t1",
+      "topicTitle": "Measuring Length",
+      "label": "The Correct Way of Measuring Length",
+      "headingType": "heading",
+      "sourcePages": [
+        84,
+        85
+      ],
+      "conceptHash": "3ba92d60825bb347b2e9b2bd7dbad12b9208fb77ff9060fb12b124840a31bab3",
+      "cardText": "For measuring any length, we need an appropriate scale. For example, to measure the length of your pencil, you may use a 15-cm scale. To measure the height of a room, you may need a metre scale or a measuring tape. You cannot directly measure the girth of a tree or the size of your chest using a metre scale. For such measurements, a flexible measuring tape, such as a tailor’s tape, is more suitable. Place the scale in contact with the object along its length. The position of your eye should be directly above the point you are reading, so that the reading is correct. If the ends of the scale are broken or the zero marking is not clear, it can still be used for measurement. Use any other full mark of the scale, say, 1.0 cm, and subtract the reading of this mark from the reading at the other end.",
+      "hint": "How do we measure length correctly?",
+      "probe": "Explain how to choose a scale and use it correctly, including a scale with a broken end.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Correct Way of Measuring Length, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which instrument would you use to measure the girth of a tree?",
+          "requiredEvidence": [
+            "we need an appropriate scale",
+            "flexible measuring tape, such as a tailor’s"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_right_scale",
+              "criterion": "States that we need an appropriate scale, and a flexible measuring tape suits measuring the girth of a tree or the size of the chest.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which instrument would you use to measure the girth of a tree?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_one_scale"
+          ]
+        },
+        {
+          "id": "g6s5_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How should you place a scale and where should your eye be when you read it?",
+          "requiredEvidence": [
+            "Place the scale in contact with the object along its length",
+            "directly above the point you are reading"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_place_scale",
+              "criterion": "States that the scale should be placed in contact with the object along its length.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How should you place a scale and where should your eye be when you read it?"
+            },
+            {
+              "id": "chk_g6s5_eye",
+              "criterion": "States that the eye should be directly above the point being read.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How should you place a scale and where should your eye be when you read it?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s5_t1c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A scale’s zero end is broken. An object starts at the 1.0 cm mark and ends at 10.4 cm. What is its length?",
+          "requiredEvidence": [
+            "it can still be used for measurement",
+            "subtract the reading of this"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_broken_scale",
+              "criterion": "States that with a broken scale we use another full mark and subtract its reading from the reading at the other end.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A scale’s zero end is broken. An object starts at the 1.0 cm mark and ends at 10.4 cm. What is its length?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_one_scale",
+          "wrong": "A metre scale can be used to measure any length directly, even the girth of a tree.",
+          "fix": "We need an appropriate scale; for the girth of a tree or the size of the chest a flexible measuring tape is more suitable.",
+          "checkId": "mchk_misc_g6s5_one_scale",
+          "checkCriterion": "The answer states or implies this wrong idea: A metre scale can be used to measure any length directly, even the girth of a tree.",
+          "fixCheckId": "mfix_misc_g6s5_one_scale",
+          "fixCheckCriterion": "Answer 2 states the correct idea: We need an appropriate scale; for the girth of a tree or the size of the chest a flexible measuring tape is more suitable.",
+          "keyPointIds": [
+            "g6s5_t1c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_one_scale"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_right_scale",
+            "chk_g6s5_place_scale",
+            "chk_g6s5_eye"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s5_broken_scale"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t1_c4",
+      "topicId": "sci6_ch5_t1",
+      "topicTitle": "Measuring Length",
+      "label": "Measuring a Curved Line",
+      "headingType": "heading",
+      "sourcePages": [
+        87
+      ],
+      "conceptHash": "160799e139e66ba1a9334cd384153d59660ee73b719f1f32848b873584c1bf2e",
+      "cardText": "Anish and his parents fixed electric string lights on the arches of the verandah of their house. How would they have measured the required length of string lights? In the case of a curved line, measurements can be made with the help of a flexible measuring tape or by using a thread. The thread can then be straightened and its length can be measured using a metre scale.",
+      "hint": "How can the length of a curved line be measured?",
+      "probe": "Explain how to measure a curved line.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Measuring a Curved Line, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t1c4_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How would you find the length of a curved arch with just a thread and a scale?",
+          "requiredEvidence": [
+            "flexible measuring tape or by using a thread",
+            "The thread can then be straightened"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_curved",
+              "criterion": "States that a curved line can be measured with a flexible measuring tape or by placing a thread along it and then measuring the straightened thread with a scale.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How would you find the length of a curved arch with just a thread and a scale?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_curved_scale"
+          ]
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_curved_scale",
+          "wrong": "A curved line cannot be measured at all; only straight lines can be measured.",
+          "fix": "A curved line can be measured with a flexible measuring tape or with a thread that is then straightened and measured with a metre scale.",
+          "checkId": "mchk_misc_g6s5_curved_scale",
+          "checkCriterion": "The answer states or implies this wrong idea: A curved line cannot be measured at all; only straight lines can be measured.",
+          "fixCheckId": "mfix_misc_g6s5_curved_scale",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A curved line can be measured with a flexible measuring tape or with a thread that is then straightened and measured with a metre scale.",
+          "keyPointIds": [
+            "g6s5_t1c4_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 2,
+        "scored": 2
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_curved_scale"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_curved"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t2_c1",
+      "topicId": "sci6_ch5_t2",
+      "topicTitle": "Reference Point and Motion",
+      "label": "Reference Point and Position",
+      "headingType": "heading",
+      "sourcePages": [
+        88,
+        89
+      ],
+      "conceptHash": "c747d9ba0022a73eae11447456b04ead66a2dbbdae47d55b2305405b6af5dad0",
+      "cardText": "Deepa and her friends disagree about whether the garden is closer than their school because they are locating the distances of the school and garden from their own houses. If each of them had thought of distances from a same object or point, say, the bus stand, then their observations would have been the same. When distance is stated with respect to a fixed object or point, then this point is called a reference point. When Padma travels to Delhi and the kilometre stones read ‘Delhi 70 km’ and then ‘Delhi 60 km’, the kilometre stones indicate her distance from Delhi. So, Delhi is the reference point in this situation.",
+      "hint": "What is a reference point and why do we need one?",
+      "probe": "Explain what a reference point is and why it is needed to describe position.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Reference Point and Position, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A kilometre stone says ‘Delhi 70 km’. What fixed point is the distance being measured from?",
+          "requiredEvidence": [
+            "distance is stated with respect to a fixed object or point",
+            "reference point"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_reference_point",
+              "criterion": "States that when distance is stated with respect to a fixed object or point, that point is called a reference point.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A kilometre stone says ‘Delhi 70 km’. What fixed point is the distance being measured from?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_reference_moves"
+          ]
+        },
+        {
+          "id": "g6s5_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why did the friends disagree about whether the garden was closer than the school?",
+          "requiredEvidence": [
+            "locating the distances of the school and garden from their",
+            "distances from a same object or point"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_different_points",
+              "criterion": "States that the friends disagreed because they measured distances from different points, and from a same point their observations would agree.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why did the friends disagree about whether the garden was closer than the school?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_reference_moves",
+          "wrong": "The reference point must be a moving object, such as the traveller.",
+          "fix": "A reference point is a fixed object or point with respect to which distance is stated, such as Delhi on the kilometre stones.",
+          "checkId": "mchk_misc_g6s5_reference_moves",
+          "checkCriterion": "The answer states or implies this wrong idea: The reference point must be a moving object, such as the traveller.",
+          "fixCheckId": "mfix_misc_g6s5_reference_moves",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A reference point is a fixed object or point with respect to which distance is stated, such as Delhi on the kilometre stones.",
+          "keyPointIds": [
+            "g6s5_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_reference_moves"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_reference_point",
+            "chk_g6s5_different_points"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t2_c2",
+      "topicId": "sci6_ch5_t2",
+      "topicTitle": "Reference Point and Motion",
+      "label": "Motion and Rest",
+      "headingType": "heading",
+      "sourcePages": [
+        90,
+        91
+      ],
+      "conceptHash": "8325c01a452d0322d3dca361a8d6d9432b8402ad07ec81ac1824df9c156d2717",
+      "cardText": "An object is said to be in motion if its position changes with respect to the reference point with time. If an object is not changing its position with respect to the reference point with time, it is said to be at rest. Deepa looked around her in the bus and noticed that all the passengers were seated and their position was not changing with time, so they were at rest. However, when she looked outside, she felt they were in motion as their positions were changing with respect to things outside. The reference point is important in deciding whether an object is at rest or in motion. If Deepa considered herself or the bus as the reference point, then the passengers were at rest. However, if she considered any object outside the bus as the reference point, then the passengers and the bus were in motion.",
+      "hint": "How do we decide whether something is moving or at rest?",
+      "probe": "Explain motion and rest with the passengers in a bus.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Motion and Rest, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "When do we say an object is at rest?",
+          "requiredEvidence": [
+            "in motion if its position changes with respect to the reference point with time",
+            "not changing its position with respect to the reference point with time"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_motion_def",
+              "criterion": "States that an object is in motion if its position changes with respect to the reference point with time.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "When do we say an object is at rest?"
+            },
+            {
+              "id": "chk_g6s5_rest_def",
+              "criterion": "States that an object is at rest if its position does not change with respect to the reference point with time.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "When do we say an object is at rest?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_absolute_rest"
+          ]
+        },
+        {
+          "id": "g6s5_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Are the seated passengers of a moving bus at rest or in motion? Does your answer depend on what you compare with?",
+          "requiredEvidence": [
+            "The reference point is important in deciding whether an object",
+            "considered any object outside the bus as the reference point"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_reference_matters",
+              "criterion": "States that whether an object is at rest or in motion depends on the reference point.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Are the seated passengers of a moving bus at rest or in motion? Does your answer depend on what you compare with?"
+            },
+            {
+              "id": "chk_g6s5_bus_example",
+              "criterion": "Explains that passengers are at rest with respect to the bus but in motion with respect to an object outside.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Are the seated passengers of a moving bus at rest or in motion? Does your answer depend on what you compare with?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_absolute_rest",
+          "wrong": "An object is either at rest or in motion in an absolute sense, whatever the reference point.",
+          "fix": "Whether an object is at rest or in motion depends on the reference point, such as the bus or a building outside.",
+          "checkId": "mchk_misc_g6s5_absolute_rest",
+          "checkCriterion": "The answer states or implies this wrong idea: An object is either at rest or in motion in an absolute sense, whatever the reference point.",
+          "fixCheckId": "mfix_misc_g6s5_absolute_rest",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Whether an object is at rest or in motion depends on the reference point, such as the bus or a building outside.",
+          "keyPointIds": [
+            "g6s5_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_absolute_rest"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_motion_def",
+            "chk_g6s5_rest_def",
+            "chk_g6s5_reference_matters",
+            "chk_g6s5_bus_example"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch5_t2_c3",
+      "topicId": "sci6_ch5_t2",
+      "topicTitle": "Reference Point and Motion",
+      "label": "Linear, Circular and Oscillatory Motion",
+      "headingType": "heading",
+      "sourcePages": [
+        91,
+        92,
+        93
+      ],
+      "conceptHash": "3b2f3569c6ffc28ae7b0801a77ef210a07b3bff42ae1894e85e901fc6e90df9a",
+      "cardText": "When an object moves along a straight line, its motion is called linear motion. A heavy box that is pushed, or an orange dropping from a tree, may move along a straight line. When an object moves along a circular path, its motion is called circular motion. An eraser tied to a thread and whirled, or a merry-go-round, shows circular motion. When an object moves to and fro about some fixed position, its motion is called oscillatory motion. An eraser hung from a thread and released from one side, or a swing, shows oscillatory motion. If an object repeats its path after a fixed interval of time, its motion is said to be periodic. Both circular and oscillatory motion are periodic in nature.",
+      "hint": "What are the types of motion?",
+      "probe": "Explain linear, circular, oscillatory and periodic motion.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Linear, Circular and Oscillatory Motion, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s5_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What kind of motion is a heavy box pushed along a straight path?",
+          "requiredEvidence": [
+            "moves along a straight line, its motion is called linear motion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_linear",
+              "criterion": "States that motion along a straight line is called linear motion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What kind of motion is a heavy box pushed along a straight path?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s5_swing_linear"
+          ]
+        },
+        {
+          "id": "g6s5_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "A merry-go-round turns in a circle. What kind of motion is that?",
+          "requiredEvidence": [
+            "moves along a circular path, its motion is called circular motion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_circular",
+              "criterion": "States that motion along a circular path is called circular motion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "A merry-go-round turns in a circle. What kind of motion is that?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s5_t2c3_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What kind of motion does a swing show as it goes forward and back about a fixed position?",
+          "requiredEvidence": [
+            "moves to and fro about some fixed position",
+            "oscillatory motion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_oscillatory",
+              "criterion": "States that motion to and fro about a fixed position is called oscillatory motion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What kind of motion does a swing show as it goes forward and back about a fixed position?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s5_t2c3_kp4",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we call a motion that repeats after a fixed interval of time?",
+          "requiredEvidence": [
+            "repeats its path after a fixed interval of time",
+            "periodic"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_periodic",
+              "criterion": "States that motion repeating after a fixed interval of time is periodic, as in circular and oscillatory motion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call a motion that repeats after a fixed interval of time?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s5_swing_linear",
+          "wrong": "The motion of a swing and of a merry-go-round are also linear motion.",
+          "fix": "Only motion along a straight line is linear; a merry-go-round shows circular motion and a swing shows oscillatory motion.",
+          "checkId": "mchk_misc_g6s5_swing_linear",
+          "checkCriterion": "The answer states or implies this wrong idea: The motion of a swing and of a merry-go-round are also linear motion.",
+          "fixCheckId": "mfix_misc_g6s5_swing_linear",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Only motion along a straight line is linear; a merry-go-round shows circular motion and a swing shows oscillatory motion.",
+          "keyPointIds": [
+            "g6s5_t2c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 7
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s5_swing_linear"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s5_linear",
+            "chk_g6s5_circular",
+            "chk_g6s5_oscillatory"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s5_periodic"
+          ]
+        ]
+      }
+    }
+  ]
+}

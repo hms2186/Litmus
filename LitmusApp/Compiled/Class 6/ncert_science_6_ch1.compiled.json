@@ -1,0 +1,462 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_6_ch1.json",
+  "sourceSha256": "a7b024222e5b269c6911f9a425c011fb24e22e7f59d58804bb46633ba40b8e31",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 6",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 1,
+  "chapterName": "The Wonderful World of Science",
+  "articulationChecks": [
+    {
+      "id": "chk_g6s1_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g6s1_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example science, curiosity, scientific method, observe, guess, experiment.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "science",
+    "curiosity",
+    "scientific method",
+    "observe",
+    "guess",
+    "experiment",
+    "scientist"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci6_ch1_t1_c1",
+      "topicId": "sci6_ch1_t1",
+      "topicTitle": "Science and Curiosity",
+      "label": "What Science Is",
+      "headingType": "heading",
+      "sourcePages": [
+        1,
+        2
+      ],
+      "conceptHash": "c8376fd5f7c8bc8fd025ed66b07426587304b2707e2442b07efe3708f082a9e4",
+      "cardText": "Science is a way of thinking, observing and doing things to understand the world we live in and to uncover the secrets of the universe. Think of it as a big adventure — we ask questions, explore the world and try to understand how things work. For this, the most important thing is to have ‘Curiosity’. Science is like a giant and unending jigsaw puzzle. Every new discovery we make adds another piece to that puzzle. There is no limit to what we can discover, since every new piece of knowledge leads to more questions and more things to find out. New discoveries often change our understanding of the world.",
+      "hint": "What is science, and what is the most important thing in it?",
+      "probe": "Explain what science is and why curiosity matters.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain What Science Is, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s1_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "If someone says science is only a list of facts to memorise, what would you tell them it really is?",
+          "requiredEvidence": [
+            "a way of thinking, observing and doing things",
+            "to understand the world we live in"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_science_def",
+              "criterion": "States that science is a way of thinking, observing and doing things to understand the world we live in.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If someone says science is only a list of facts to memorise, what would you tell them it really is?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s1_facts_only"
+          ]
+        },
+        {
+          "id": "g6s1_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What quality is the most important one for someone who wants to learn science?",
+          "requiredEvidence": [
+            "the most important thing is to have ‘Curiosity’"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_curiosity",
+              "criterion": "States that curiosity is the most important thing in science.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What quality is the most important one for someone who wants to learn science?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s1_t1c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is science compared to a jigsaw puzzle that never ends?",
+          "requiredEvidence": [
+            "giant and unending jigsaw puzzle",
+            "every new piece of knowledge leads to more questions"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_puzzle",
+              "criterion": "States that science is like an unending jigsaw puzzle in which every discovery adds a piece and leads to more questions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is science compared to a jigsaw puzzle that never ends?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s1_facts_only",
+          "wrong": "Science is just memorising facts and figures, and there is nothing new left to discover.",
+          "fix": "Science is a way of thinking, observing and doing things to understand the world, and every new discovery leads to more questions.",
+          "checkId": "mchk_misc_g6s1_facts_only",
+          "checkCriterion": "The answer states or implies this wrong idea: Science is just memorising facts and figures, and there is nothing new left to discover.",
+          "fixCheckId": "mfix_misc_g6s1_facts_only",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Science is a way of thinking, observing and doing things to understand the world, and every new discovery leads to more questions.",
+          "keyPointIds": [
+            "g6s1_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s1_facts_only"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s1_science_def",
+            "chk_g6s1_curiosity"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s1_puzzle"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci6_ch1_t1_c2",
+      "topicId": "sci6_ch1_t1",
+      "topicTitle": "Science and Curiosity",
+      "label": "The Scientific Method",
+      "headingType": "heading",
+      "sourcePages": [
+        5,
+        6
+      ],
+      "conceptHash": "7ec60757cbf6ffbff3ae4bb04f4252b6f583147b9734f2e614b9c54a74b72130",
+      "cardText": "Suppose your pen stops writing. You would ask yourself the question, “Why did my pen stop writing?” You might guess that the ink finished. You would then test this guess by opening the pen and checking the ink refill. If it is empty, you would know that your guess was correct. But suppose you found that the ink was not finished. You would make another guess — perhaps the ink might have dried up — and try something else to test it. This is exactly how Science works! The way you tried to find out why your pen stopped writing is an example of the scientific method. First, we observe something that we find interesting or we do not understand. This makes us wonder and perhaps think of a question about it. Then, we guess a possible answer to that question. We test this guess through experiments or more observations. We then try to analyse the results to see if it actually answers our question.",
+      "hint": "What steps do we follow to find answers to our questions?",
+      "probe": "Explain the steps of the scientific method using the pen example.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Scientific Method, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s1_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we do before asking a question in the scientific method?",
+          "requiredEvidence": [
+            "we observe something that we find interesting or we do not understand",
+            "think of a question about it"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_observe",
+              "criterion": "States that the first step is to observe something we find interesting or do not understand.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we do before asking a question in the scientific method?"
+            },
+            {
+              "id": "chk_g6s1_question",
+              "criterion": "States that this makes us wonder and think of a question.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we do before asking a question in the scientific method?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s1_experiment_first"
+          ]
+        },
+        {
+          "id": "g6s1_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do we find out whether our guess about the pen is correct?",
+          "requiredEvidence": [
+            "we guess a possible answer to that question",
+            "test this guess through experiments or more observations"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_guess",
+              "criterion": "States that we guess a possible answer to the question.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do we find out whether our guess about the pen is correct?"
+            },
+            {
+              "id": "chk_g6s1_test",
+              "criterion": "States that we test the guess through experiments or more observations.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do we find out whether our guess about the pen is correct?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s1_t1c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we do if the test shows that our first guess was wrong?",
+          "requiredEvidence": [
+            "analyse the results to see if it actually answers our question",
+            "make another guess"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_analyse",
+              "criterion": "States that we analyse the results to see whether they answer the question.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we do if the test shows that our first guess was wrong?"
+            },
+            {
+              "id": "chk_g6s1_another_guess",
+              "criterion": "States that if the guess is wrong we make another guess and test it.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What do we do if the test shows that our first guess was wrong?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s1_experiment_first",
+          "wrong": "In the scientific method we begin by doing an experiment without any observation or question.",
+          "fix": "We first observe something interesting, wonder and think of a question, then guess an answer and test it.",
+          "checkId": "mchk_misc_g6s1_experiment_first",
+          "checkCriterion": "The answer states or implies this wrong idea: In the scientific method we begin by doing an experiment without any observation or question.",
+          "fixCheckId": "mfix_misc_g6s1_experiment_first",
+          "fixCheckCriterion": "Answer 2 states the correct idea: We first observe something interesting, wonder and think of a question, then guess an answer and test it.",
+          "keyPointIds": [
+            "g6s1_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s1_experiment_first"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s1_observe",
+            "chk_g6s1_question",
+            "chk_g6s1_guess",
+            "chk_g6s1_test",
+            "chk_g6s1_analyse",
+            "chk_g6s1_another_guess"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci6_ch1_t1_c3",
+      "topicId": "sci6_ch1_t1",
+      "topicTitle": "Science and Curiosity",
+      "label": "Everyone Can Think Like a Scientist",
+      "headingType": "heading",
+      "sourcePages": [
+        6,
+        7
+      ],
+      "conceptHash": "d42b0ef4ee89424a9df87e0f9603208169b2a9010bd7bb6e6efe5f8bf767817e",
+      "cardText": "Scientists are people who follow the scientific method to solve problems or to discover new things. But anyone who follows the scientific method is working like a scientist. Someone cooking food may be wondering why the dal has spilled out of the cooker. Think of a bicycle repair person trying to find out why a tyre is flat — from where did the air leak out? Or an electrician trying to find why a light bulb is not working — is there some problem with the bulb or the switch? Science is rarely done alone. Scientists across the world work together, often in large teams. If you cannot find an answer yourself, ask your friends to help you out.",
+      "hint": "Who can work like a scientist?",
+      "probe": "Explain who can be a scientist and why scientists work together.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Everyone Can Think Like a Scientist, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g6s1_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can a bicycle repair person trying to find why a tyre is flat be said to work like a scientist?",
+          "requiredEvidence": [
+            "follow the scientific method to solve problems or to discover new things",
+            "anyone who follows the scientific method is working like a scientist"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_anyone",
+              "criterion": "States that anyone who follows the scientific method is working like a scientist.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can a bicycle repair person trying to find why a tyre is flat be said to work like a scientist?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g6s1_only_labs"
+          ]
+        },
+        {
+          "id": "g6s1_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Give a daily-life example of someone using the scientific method.",
+          "requiredEvidence": [
+            "why the dal has spilled out of the cooker",
+            "from where did the air leak out",
+            "problem with the bulb or the switch"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_examples",
+              "criterion": "Gives a daily-life example of the scientific method, such as a cook, a bicycle repairer or an electrician.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Give a daily-life example of someone using the scientific method."
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6s1_t1c3_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Do scientists usually work alone or together?",
+          "requiredEvidence": [
+            "Science is rarely done alone",
+            "work together, often in large teams"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s1_together",
+              "criterion": "States that science is rarely done alone and scientists work together, often in large teams.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Do scientists usually work alone or together?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g6s1_only_labs",
+          "wrong": "Only people in laboratories with special equipment can work like scientists.",
+          "fix": "Anyone who follows the scientific method is working like a scientist, such as a cook, a cycle repairer or an electrician.",
+          "checkId": "mchk_misc_g6s1_only_labs",
+          "checkCriterion": "The answer states or implies this wrong idea: Only people in laboratories with special equipment can work like scientists.",
+          "fixCheckId": "mfix_misc_g6s1_only_labs",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Anyone who follows the scientific method is working like a scientist, such as a cook, a cycle repairer or an electrician.",
+          "keyPointIds": [
+            "g6s1_t1c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g6s1_only_labs"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g6s1_anyone",
+            "chk_g6s1_examples"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g6s1_together"
+          ]
+        ]
+      }
+    }
+  ]
+}
