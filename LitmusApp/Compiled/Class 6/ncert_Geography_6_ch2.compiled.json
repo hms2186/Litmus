@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_6_ch2.json",
-  "sourceSha256": "9218c32e0663c97a555f5b4f6916b71d77d500ac72d9b21ecce085c0f48c7f18",
+  "sourceSha256": "4c4ecae81f3d7f7cbb11305ee8125d66ae747fad7e0c194c2b2c8608ca190d7a",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -195,7 +195,7 @@
       "sourcePages": [
         31
       ],
-      "conceptHash": "cd7f0066fe4fb1356d971d5eba6a94c3500c4ad3206527e2b0a773581f8330b2",
+      "conceptHash": "4bbf88c05e1bc4c02824f07d8ab4474bcfc4ea27a8eb304f31e778e2ef8cd28e",
       "cardText": "The oceans together hold most of the water available on the planet. But this seawater is salty and unfit for consumption by most land animals, including humans. On the other hand, freshwater makes up a very small proportion of the planet’s water resources; it is found in glaciers, rivers, lakes, in the atmosphere and also underground (the last is called ‘groundwater’).",
       "hint": "Where is most of the Earth’s water, and can we drink it?",
       "probe": "Explain where most water is found and why it is hard for people to use.",
@@ -260,7 +260,7 @@
             },
             {
               "id": "chk_g6ch2_fresh_places",
-              "criterion": "Names places where freshwater is found, such as glaciers, rivers, lakes or underground.",
+              "criterion": "Names places where freshwater is found.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Name some places where freshwater is found."
@@ -551,7 +551,7 @@
         33,
         34
       ],
-      "conceptHash": "43c3d5a176c8f0ca1bbf6ffef6303c4de97ae7133b0e266c2ee70daf5c529e8f",
+      "conceptHash": "d4981c0e281b5acf0c08161bf617ff9f519e59a2ac69605fb3a1c9ddcf8a38de",
       "cardText": "Large masses of clouds bring rain to the continents; for instance, the monsoon rains we in India expect every summer originate in the ocean. But oceans often also give rise to storms — violent events with extreme rainfall or very strong winds, such as cyclones, which can cause widespread damage to coastal regions. A tsunami is a huge and powerful wave generally caused by a strong earthquake or a volcanic eruption at the bottom of the ocean. Tsunamis can travel thousands of kilometres and submerge coastal areas.",
       "hint": "What kinds of natural disasters start in the ocean?",
       "probe": "Explain how oceans bring rain and how they can also cause disasters.",
@@ -599,7 +599,7 @@
           "checks": [
             {
               "id": "chk_g6ch2_storm",
-              "criterion": "States that oceans give rise to storms such as cyclones that damage coastal regions.",
+              "criterion": "States that oceans give rise to violent storms that damage coastal regions.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name a violent ocean event with extreme rainfall or very strong winds."
@@ -634,7 +634,18 @@
           ]
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch2_t1c5",
+          "linksChecks": [
+            "chk_g6ch2_monsoon",
+            "chk_g6ch2_storm",
+            "chk_g6ch2_tsunami"
+          ],
+          "criterion": "Connects clouds and events starting in the ocean to rain, storms and tsunamis.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch2_tsunami_wind",
@@ -668,7 +679,11 @@
             "chk_g6ch2_tsunami"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch2_t1c5"
+          ]
+        ]
       }
     },
     {
@@ -936,7 +951,7 @@
         37,
         38
       ],
-      "conceptHash": "c1a2d847a408e33df42cabfdde57d281ed9c75bdba7645565967673b06f468ba",
+      "conceptHash": "13cf097e15ae954af9fecc31cfe1f381d63c60876a842e5ad4db0436894a8ac4",
       "cardText": "Oceans send rain to the continents; this is part of the Earth’s water cycle. Without oceans, for instance, there would be no rainfall! The Earth would be a desert. Moreover, more than half of the world’s oxygen is produced by the oceans’ flora, which is why they are called ‘the planet’s lungs’. The oceans, therefore, play a crucial role in regulating the climate and sustaining life on Earth.",
       "hint": "Why are the oceans called ‘the planet’s lungs’?",
       "probe": "Explain how oceans affect rainfall, oxygen and climate.",
@@ -1019,7 +1034,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch2_t3c1",
+          "linksChecks": [
+            "chk_g6ch2_ocean_rain",
+            "chk_g6ch2_oxygen"
+          ],
+          "criterion": "Connects water from the oceans to rainfall and so to life on land.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch2_oxygen_forests",
@@ -1054,7 +1079,8 @@
         ],
         "b": [
           [
-            "chk_g6ch2_climate"
+            "chk_g6ch2_climate",
+            "lnk_g6ch2_t3c1"
           ]
         ]
       }
@@ -1068,7 +1094,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "dbf2c120e5b1748d37c6a425dcdae19c95de3048d32a88124bed815ea41cbac3",
+      "conceptHash": "141ea81210626db2ea8acaa3ec4ea89271d8dca1894e04c2a3fea9776fe05bfe",
       "cardText": "From early times, people have used oceans and seas to migrate to other regions, to trade in all kinds of goods, to conduct military campaigns, and as a source of food through fishing. Oceans have also nourished the cultures of coastal people all over the world. Almost all of them have tales and legends about the sea, sea gods and goddesses, sea monsters and treasures from the sea.",
       "hint": "In what ways have people used the oceans since early times?",
       "probe": "Explain how oceans have affected human life and culture.",
@@ -1094,7 +1120,7 @@
           "checks": [
             {
               "id": "chk_g6ch2_uses",
-              "criterion": "Names at least two ways people have used oceans, such as migration, trade, military campaigns or fishing.",
+              "criterion": "Names at least two ways people have used oceans.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Give two ways in which people have used the sea since early times."
@@ -1106,8 +1132,8 @@
         },
         {
           "id": "g6ch2_t3c2_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -1146,8 +1172,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -1158,14 +1184,11 @@
         ],
         "a": [
           [
-            "chk_g6ch2_uses"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6ch2_uses",
             "chk_g6ch2_culture"
           ]
-        ]
+        ],
+        "b": []
       }
     },
     {
@@ -1177,7 +1200,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "e52569d42a7c893a88cdd0892e01c3106cbe45b32cdb73f1db5011af98e5ac5e",
+      "conceptHash": "f59251fe368fd05e01661fd40b7b3590d4d25e33d5831290f3b7da89488e5c18",
       "cardText": "Scientific studies have shown how the oceans are polluted by human activity — we throw several million tonnes of plastic waste into the oceans every year, choking marine life. There are several other forms of pollution. As a result, the marine environment is under threat. Overfishing (excessive fishing) is another cause for the decline of marine life. It is our collective responsibility to protect oceans for the future of the planet and of humanity.",
       "hint": "What is harming the oceans, and who should protect them?",
       "probe": "Explain how human activity harms the oceans and why they must be protected.",
@@ -1202,7 +1225,7 @@
           "checks": [
             {
               "id": "chk_g6ch2_pollution",
-              "criterion": "States that human activity pollutes the oceans, for example with plastic waste that chokes marine life.",
+              "criterion": "States that human pollution harms the oceans and the life in them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does plastic waste harm life in the sea?"
@@ -1260,7 +1283,17 @@
           ]
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch2_t3c3",
+          "linksChecks": [
+            "chk_g6ch2_pollution",
+            "chk_g6ch2_overfishing"
+          ],
+          "criterion": "Connects pollution and overfishing to harm to life in the oceans.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch2_only_govts",
@@ -1295,7 +1328,8 @@
         ],
         "b": [
           [
-            "chk_g6ch2_responsibility"
+            "chk_g6ch2_responsibility",
+            "lnk_g6ch2_t3c3"
           ]
         ]
       }

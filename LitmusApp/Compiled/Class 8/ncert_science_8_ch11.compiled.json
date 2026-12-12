@@ -1,0 +1,683 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_8_ch11.json",
+  "sourceSha256": "b0c59da0731034031a41c6062c99457495d023b4a0c70c543455d4788399f2ec",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 8",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 11,
+  "chapterName": "Keeping Time with the Skies",
+  "articulationChecks": [
+    {
+      "id": "chk_g8s11_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g8s11_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example phase, waxing, waning, solar day, lunar calendar, solar calendar.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "phase",
+    "waxing",
+    "waning",
+    "solar day",
+    "lunar calendar",
+    "solar calendar",
+    "leap year",
+    "intercalary month",
+    "satellite"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci8_ch11_t1_c1",
+      "topicId": "sci8_ch11_t1",
+      "topicTitle": "Phases of the Moon",
+      "label": "Phases of the Moon",
+      "headingType": "heading",
+      "sourcePages": [
+        172,
+        173,
+        177
+      ],
+      "conceptHash": "11d4b0f7f87d97e5f92789c2d1cf66366ea48f918b05658a6aaec922f17ada3d",
+      "cardText": "The day when the Moon appears as a full bright circle is called the full Moon day (or Purnima), and the day when it is not visible is called the new Moon day (or Amavasya). The changing shapes of the bright portion of the Moon from one day to another as seen from the Earth are called the phases of the Moon. A waxing Moon is easiest to spot at sunset, and a waning Moon at sunrise. Check these times for several days in a row and you will see that the Moon rises about 50 minutes later each day. The Moon phases do not happen due to Earth’s shadow. It is an incorrect explanation for the Moon’s phases that Earth’s shadow falls on it.",
+      "hint": "Why does the Moon seem to change shape?",
+      "probe": "Explain the phases of the Moon and why they happen.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Phases of the Moon, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s11_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are the growing and shrinking periods of the Moon called?",
+          "requiredEvidence": [
+            "changing shapes of the bright portion of the Moon",
+            "not visible is called the new Moon"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t1c1_1_1",
+              "criterion": "Says that the changing lit shapes of the Moon are called its phases.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are the growing and shrinking periods of the Moon called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s11_t1c1"
+          ]
+        },
+        {
+          "id": "g8s11_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is only part of the lit Moon visible on most days?",
+          "requiredEvidence": [
+            "incorrect explanation for the Moon’s phases",
+            "do not happen due to Earth’s shadow"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t1c1_2_1",
+              "criterion": "Says that the Moon's phases are not caused by the shadow of the Earth.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is only part of the lit Moon visible on most days?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g8s11_t1c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How much later does the Moon rise from one day to the next?",
+          "requiredEvidence": [
+            "Moon rises about 50 minutes later each day",
+            "waxing Moon is easiest to spot at sunset"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t1c1_3_1",
+              "criterion": "Says that the Moon rises later each day, and its growing phase is easy to spot at sunset.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How much later does the Moon rise from one day to the next?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s11_t1c1",
+          "wrong": "The Moon's phases are caused by the Earth's shadow falling on it.",
+          "fix": "Phases happen because we see different parts of the illuminated half as the Moon orbits.",
+          "checkId": "mchk_misc_g8s11_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: The Moon's phases are caused by the Earth's shadow falling on it.",
+          "fixCheckId": "mfix_misc_g8s11_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Phases happen because we see different parts of the illuminated half as the Moon orbits.",
+          "keyPointIds": [
+            "g8s11_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s11_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s11_t1c1_1_1",
+            "chk_g8s11_t1c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g8s11_t1c1_3_1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch11_t2_c1",
+      "topicId": "sci8_ch11_t2",
+      "topicTitle": "Natural Units of Time",
+      "label": "Day, Month and Year",
+      "headingType": "heading",
+      "sourcePages": [
+        178,
+        179
+      ],
+      "conceptHash": "98027978c63d1b311966377a39363fb440697943711057b9fbf38bcaf4f22862",
+      "cardText": "The average time that the Sun takes to go from its highest position in the sky on one day to the highest position in the sky the next day, is 24 hours, and is called the mean solar day. The shadow is shortest when the Sun is at the highest point in the sky. The Moon takes about 29.5 days (nearly a month) to cycle through all its phases. Do you remember learning earlier that the Earth revolves around the Sun and takes nearly 365 and a quarter days to complete one revolution around the Sun?",
+      "hint": "Where do our units of time come from?",
+      "probe": "Explain how natural cycles give the day, month and year.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Day, Month and Year, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s11_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What natural event is used to find a solar day?",
+          "requiredEvidence": [
+            "is called the mean solar day",
+            "shortest when the Sun is at the highest point"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t2c1_1_1",
+              "criterion": "Says that a day is measured from one highest position of the Sun to the next.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What natural event is used to find a solar day?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s11_t2c1"
+          ]
+        },
+        {
+          "id": "g8s11_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How long is one cycle of the Moon's phases?",
+          "requiredEvidence": [
+            "Moon takes about 29.5 days",
+            "takes nearly 365 and a quarter days"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t2c1_2_1",
+              "criterion": "Says that months follow the Moon's phases and years follow Earth's trip round the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How long is one cycle of the Moon's phases?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s11_t2_c1",
+          "linksChecks": [
+            "chk_g8s11_t2c1_1_1",
+            "chk_g8s11_t2c1_2_1"
+          ],
+          "criterion": "Connects the motions of the Moon and Earth to how we count months and years.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s11_t2c1",
+          "wrong": "A month is based on the Earth's rotation.",
+          "fix": "A month is based on the Moon's cycle of phases; a day is based on rotation.",
+          "checkId": "mchk_misc_g8s11_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A month is based on the Earth's rotation.",
+          "fixCheckId": "mfix_misc_g8s11_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A month is based on the Moon's cycle of phases; a day is based on rotation.",
+          "keyPointIds": [
+            "g8s11_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s11_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s11_t2c1_1_1",
+            "chk_g8s11_t2c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s11_t2_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch11_t3_c1",
+      "topicId": "sci8_ch11_t3",
+      "topicTitle": "Calendars and Festivals",
+      "label": "Lunar, Solar and Luni-solar Calendars",
+      "headingType": "heading",
+      "sourcePages": [
+        180,
+        181,
+        182,
+        183
+      ],
+      "conceptHash": "2a2dcd3756a0d621cc1f277f401aa0805a48de8e97600379e7237165d9db9713",
+      "cardText": "To adjust for this, solar calendars add an extra day every four years using the concept of a leap year. So in a leap year, February has 29 days, which keeps the calendar well synchronised with the seasons. The 12 lunar months add up to 354 days and thus fall short by nearly 11 days compared to the solar year. Therefore, every few years, an extra month (called Adhika Maasa or intercalary month) is added to the year in some calendars. The year begins on 22 March, which is the day after the spring equinox. The CRC recommended ‘Unified National Calendar’ was adopted for use with effect from 21 March 1956 CE, that is, 1 Chaitra 1878 Saka.",
+      "hint": "How do different calendars keep time?",
+      "probe": "Compare lunar, solar and luni-solar calendars and the Indian National Calendar.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Lunar, Solar and Luni-solar Calendars, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s11_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What extra month do some Indian calendars add, and why?",
+          "requiredEvidence": [
+            "fall short by nearly 11 days",
+            "an extra month (called Adhika Maasa"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t3c1_1_1",
+              "criterion": "Says that a lunar year is shorter than a solar year, so some calendars add an extra month.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What extra month do some Indian calendars add, and why?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s11_t3c1"
+          ]
+        },
+        {
+          "id": "g8s11_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does February sometimes have 29 days?",
+          "requiredEvidence": [
+            "add an extra day every four years",
+            "keeps the calendar well synchronised with the seasons"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t3c1_2_1",
+              "criterion": "Says that solar calendars add a leap day to stay in step with the seasons.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does February sometimes have 29 days?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g8s11_t3c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "On which date does the Indian National Calendar's year begin?",
+          "requiredEvidence": [
+            "the day after the spring equinox",
+            "was adopted for use with effect from"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t3c1_3_1",
+              "criterion": "Says that India's national calendar follows the Sun and starts just after the spring equinox.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "On which date does the Indian National Calendar's year begin?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s11_t3_c1",
+          "linksChecks": [
+            "chk_g8s11_t3c1_1_1",
+            "chk_g8s11_t3c1_2_1",
+            "chk_g8s11_t3c1_3_1"
+          ],
+          "criterion": "Connects the shortfall of the lunar year to adding an extra month.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s11_t3c1",
+          "wrong": "A lunar calendar stays perfectly in step with the seasons.",
+          "fix": "A lunar year is 354 days, shorter than the 365-day solar year, so it drifts.",
+          "checkId": "mchk_misc_g8s11_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A lunar calendar stays perfectly in step with the seasons.",
+          "fixCheckId": "mfix_misc_g8s11_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A lunar year is 354 days, shorter than the 365-day solar year, so it drifts.",
+          "keyPointIds": [
+            "g8s11_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s11_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s11_t3c1_1_1",
+            "chk_g8s11_t3c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g8s11_t3c1_3_1",
+            "lnk_g8s11_t3_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch11_t3_c2",
+      "topicId": "sci8_ch11_t3",
+      "topicTitle": "Calendars and Festivals",
+      "label": "Festivals and Astronomy",
+      "headingType": "heading",
+      "sourcePages": [
+        183,
+        184
+      ],
+      "conceptHash": "97ae024f661e413681e38ede1e4bcd2ebef2557acda0defd651c2dd486ace3f5",
+      "cardText": "For instance, Diwali falls on the new Moon of the month of Kartika, Holi on the full Moon of Phalguna, Buddha Purnima on the full Moon of Vaisakha, Eid-ul-Fitr is celebrated after sighting the crescent Moon at the end of the month of Ramazan, while Dussehra is celebrated on the tenth day in the month of Ashwina. Hence, they occur on different dates in the Gregorian calendar in successive years. A few festivals in India, like Makar Sankranti, Pongal, Bihu, Vaisakhi, Poila Baisakh, and Puthandu, follow a solar sidereal calendar. These festivals happen on almost the same date every year in the Gregorian calendar which is based on the tropical year.",
+      "hint": "Why do some festivals change dates every year?",
+      "probe": "Explain lunar and solar festivals.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Festivals and Astronomy, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s11_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the date of a festival like Diwali change from year to year?",
+          "requiredEvidence": [
+            "they occur on different dates in the Gregorian calendar"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t3c2_1_1",
+              "criterion": "Says that festivals tied to Moon phases fall on changing dates in the common calendar.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the date of a festival like Diwali change from year to year?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s11_t3c2"
+          ]
+        },
+        {
+          "id": "g8s11_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which festivals keep almost the same date yearly, and why?",
+          "requiredEvidence": [
+            "follow a solar sidereal calendar",
+            "happen on almost the same date every year"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t3c2_2_1",
+              "criterion": "Says that some festivals follow the stars and Sun, so their date hardly changes.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which festivals keep almost the same date yearly, and why?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s11_t3_c2",
+          "linksChecks": [
+            "chk_g8s11_t3c2_1_1",
+            "chk_g8s11_t3c2_2_1"
+          ],
+          "criterion": "Connects a festival following Moon phases to it moving to different dates each year.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s11_t3c2",
+          "wrong": "All Indian festivals fall on the same Gregorian date every year.",
+          "fix": "Moon-based festivals shift; solar sidereal ones stay nearly fixed.",
+          "checkId": "mchk_misc_g8s11_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: All Indian festivals fall on the same Gregorian date every year.",
+          "fixCheckId": "mfix_misc_g8s11_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Moon-based festivals shift; solar sidereal ones stay nearly fixed.",
+          "keyPointIds": [
+            "g8s11_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s11_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s11_t3c2_1_1",
+            "chk_g8s11_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s11_t3_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch11_t4_c1",
+      "topicId": "sci8_ch11_t4",
+      "topicTitle": "Satellites",
+      "label": "Artificial Satellites",
+      "headingType": "heading",
+      "sourcePages": [
+        185,
+        186
+      ],
+      "conceptHash": "683c15de00256629fcd17b7e66506d6832d436a12f143c64d30e3035981bf9e3",
+      "cardText": "The Moon is Earth’s natural satellite, orbiting our planet. Besides the Moon, man-made satellites sent by various countries also orbit the Earth. These artificial satellites appear as tiny specks moving in the night sky. Most orbit about 800 km above Earth’s surface and take roughly 100 minutes to complete one orbit. These satellites help us in many ways like communication, navigation, weather monitoring, disaster management, and scientific research. After their useful life, many of them and their rocket parts become space junk or space debris. This debris crowds space, and could collide with working satellites.",
+      "hint": "What do artificial satellites do for us?",
+      "probe": "Explain artificial satellites, their uses and space debris.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Artificial Satellites, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s11_t4c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name uses of the man-made objects circling our planet.",
+          "requiredEvidence": [
+            "take roughly 100 minutes to complete one orbit",
+            "help us in many ways like communication"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t4c1_1_1",
+              "criterion": "Says that satellites circle Earth and help us with messages, maps, weather and safety.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name uses of the man-made objects circling our planet."
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s11_t4c1"
+          ]
+        },
+        {
+          "id": "g8s11_t4c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What happens to satellites after their useful life?",
+          "requiredEvidence": [
+            "become space junk or space debris",
+            "could collide with working satellites"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s11_t4c1_2_1",
+              "criterion": "Says that dead satellites and rocket parts become junk that may hit working satellites.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What happens to satellites after their useful life?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s11_t4_c1",
+          "linksChecks": [
+            "chk_g8s11_t4c1_1_1",
+            "chk_g8s11_t4c1_2_1"
+          ],
+          "criterion": "Connects old satellites becoming debris to the danger of collisions.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s11_t4c1",
+          "wrong": "The Moon is an artificial satellite.",
+          "fix": "The Moon is Earth's natural satellite; artificial ones are launched by people.",
+          "checkId": "mchk_misc_g8s11_t4c1",
+          "checkCriterion": "The answer states or implies this wrong idea: The Moon is an artificial satellite.",
+          "fixCheckId": "mfix_misc_g8s11_t4c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Moon is Earth's natural satellite; artificial ones are launched by people.",
+          "keyPointIds": [
+            "g8s11_t4c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s11_t4c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s11_t4c1_1_1",
+            "chk_g8s11_t4c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s11_t4_c1"
+          ]
+        ]
+      }
+    }
+  ]
+}

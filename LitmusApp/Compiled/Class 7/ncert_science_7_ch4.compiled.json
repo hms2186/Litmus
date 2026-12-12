@@ -1,0 +1,845 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch4.json",
+  "sourceSha256": "eb1bde7f27277a79e244d466d93802eed364d6aae230551b3529bd28f2a5e026",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 4,
+  "chapterName": "The World of Metals and Non-metals",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s4_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s4_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example metal, non-metal, lustre, malleability, ductility, sonority.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "metal",
+    "non-metal",
+    "lustre",
+    "malleability",
+    "ductility",
+    "sonority",
+    "rusting",
+    "corrosion",
+    "element",
+    "oxide"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch4_t1_c1",
+      "topicId": "sci7_ch4_t1",
+      "topicTitle": "Properties of Metals",
+      "label": "Lustre, Hardness and Malleability",
+      "headingType": "heading",
+      "sourcePages": [
+        43,
+        44
+      ],
+      "conceptHash": "b0ca7270486b8ca00420e2cad1ff38d0f6128722f5e3983d4a5df578b5617993",
+      "cardText": "Objects made from copper, aluminium, and iron are lustrous in appearance and are hard. Lustre shown by metals is known as metallic lustre. Materials like copper, aluminium, and iron are known as metals, whereas coal, sulfur, and wood are non-lustrous and not as hard as metals. Some metals like sodium and potassium are so soft that they can be cut with a knife, and mercury is a liquid at room temperature. The property by which materials can be beaten into thin sheets is called malleability. Most metals possess this property; gold and silver are the most malleable metals. A piece of coal or a lump of sulfur breaks into pieces on hammering and is said to be brittle.",
+      "hint": "What happens when you hammer a metal and a piece of coal?",
+      "probe": "Explain metallic lustre, hardness and malleability, with exceptions.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Lustre, Hardness and Malleability, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name a metal that is liquid at room temperature.",
+          "requiredEvidence": [
+            "metallic lustre",
+            "mercury is a liquid"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c1_1_1",
+              "criterion": "States that metals are generally lustrous and hard.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name a metal that is liquid at room temperature."
+            },
+            {
+              "id": "chk_g7s4_t1c1_1_2",
+              "criterion": "States that some metals are exceptions to the usual properties.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name a metal that is liquid at room temperature."
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t1c1"
+          ]
+        },
+        {
+          "id": "g7s4_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the property that lets silver be beaten into foil?",
+          "requiredEvidence": [
+            "beaten into thin sheets is called malleability",
+            "brittle"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c1_2_1",
+              "criterion": "States that malleability is the ability to be beaten into thin sheets and that gold and silver are the most malleable.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the property that lets silver be beaten into foil?"
+            },
+            {
+              "id": "chk_g7s4_t1c1_2_2",
+              "criterion": "States that coal and sulfur break into pieces and are brittle.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the property that lets silver be beaten into foil?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t1c1",
+          "wrong": "All metals are hard solids.",
+          "fix": "Sodium and potassium are soft enough to cut with a knife, and mercury is a liquid at room temperature.",
+          "checkId": "mchk_misc_g7s4_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: All metals are hard solids.",
+          "fixCheckId": "mfix_misc_g7s4_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Sodium and potassium are soft enough to cut with a knife, and mercury is a liquid at room temperature.",
+          "keyPointIds": [
+            "g7s4_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t1c1_1_1",
+            "chk_g7s4_t1c1_1_2",
+            "chk_g7s4_t1c1_2_1",
+            "chk_g7s4_t1c1_2_2"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch4_t1_c2",
+      "topicId": "sci7_ch4_t1",
+      "topicTitle": "Properties of Metals",
+      "label": "Ductility and Sonority",
+      "headingType": "heading",
+      "sourcePages": [
+        44,
+        46
+      ],
+      "conceptHash": "dbd284950cb47974dc3fb2d8e493f10adad75beef3a1b24f25f6b4878e3abdd4",
+      "cardText": "The property of materials by which they can be drawn into wires is called ductility. It is mainly possessed by metals. Wires of metals like copper or aluminium are used in electrical fittings, and metal wires are used in stringed musical instruments such as veena, sitar, violin and guitar. Gold is so ductile that one gram of it can be drawn into a 2 kilometre-long wire. A metal spoon or coin dropped on the floor produces a ringing sound, while coal and wood produce dull sounds. The property of metals that enables them to produce a ringing sound is called sonority, and metals are said to be sonorous.",
+      "hint": "Why can metals make wires and bells?",
+      "probe": "Explain ductility and sonority with examples.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Ductility and Sonority, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is drawing a metal into a wire an example of?",
+          "requiredEvidence": [
+            "drawn into wires is called ductility"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c2_1_1",
+              "criterion": "States that ductility is the property of being drawn into wires, mainly shown by metals.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is drawing a metal into a wire an example of?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t1c2"
+          ]
+        },
+        {
+          "id": "g7s4_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is a school bell made of metal?",
+          "requiredEvidence": [
+            "produce a ringing sound",
+            "sonority"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c2_2_1",
+              "criterion": "States that sonority is the property of producing a ringing sound.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is a school bell made of metal?"
+            },
+            {
+              "id": "chk_g7s4_t1c2_2_2",
+              "criterion": "States that metals ring while coal and wood sound dull.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is a school bell made of metal?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t1c2",
+          "wrong": "Coal and sulfur can be drawn into wires.",
+          "fix": "Coal and sulfur are not ductile; ductility is mainly a property of metals.",
+          "checkId": "mchk_misc_g7s4_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Coal and sulfur can be drawn into wires.",
+          "fixCheckId": "mfix_misc_g7s4_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Coal and sulfur are not ductile; ductility is mainly a property of metals.",
+          "keyPointIds": [
+            "g7s4_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t1c2_1_1",
+            "chk_g7s4_t1c2_2_1",
+            "chk_g7s4_t1c2_2_2"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch4_t1_c3",
+      "topicId": "sci7_ch4_t1",
+      "topicTitle": "Properties of Metals",
+      "label": "Conduction of Heat and Electricity",
+      "headingType": "heading",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "conceptHash": "d487cec675e02ebe29f23b334570a6ce53420b531d465d4507d001888009e17b",
+      "cardText": "A metal spoon put in hot water gets hotter to touch than a wooden spoon, showing that heat transfers through the metal spoon. The transfer of heat from one point to another of a material is called conduction, and materials that transfer heat are called conductors. Metals are good conductors of heat, whereas wood is a poor conductor of heat. So cooking vessels are made of metals and their handles of wood or other materials that do not conduct heat. Objects made of aluminium, iron, and copper make the bulb of a tester glow, whereas sulfur, coal, wood, stone, eraser and nylon rope could not. Materials that allow electricity to flow through them easily are called good conductors of electricity.",
+      "hint": "How do metals carry heat and electricity?",
+      "probe": "Explain conduction of heat and electricity by metals.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Conduction of Heat and Electricity, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do cooking pans have wooden handles?",
+          "requiredEvidence": [
+            "is called conduction",
+            "wood is a poor conductor of heat"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c3_1_1",
+              "criterion": "States that conduction is the transfer of heat from one point of a material to another.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do cooking pans have wooden handles?"
+            },
+            {
+              "id": "chk_g7s4_t1c3_1_2",
+              "criterion": "States that metals conduct heat well and wood poorly.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do cooking pans have wooden handles?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t1c3"
+          ]
+        },
+        {
+          "id": "g7s4_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which materials made the tester bulb glow?",
+          "requiredEvidence": [
+            "aluminium, iron, and copper make the bulb",
+            "good conductors of electricity"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t1c3_2_1",
+              "criterion": "States that common metals conduct electricity.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which materials made the tester bulb glow?"
+            },
+            {
+              "id": "chk_g7s4_t1c3_2_2",
+              "criterion": "States that sulfur, coal, wood and nylon do not.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which materials made the tester bulb glow?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t1c3",
+          "wrong": "Wood conducts heat as well as metal does.",
+          "fix": "Metals are good conductors of heat whereas wood is a poor conductor.",
+          "checkId": "mchk_misc_g7s4_t1c3",
+          "checkCriterion": "The answer states or implies this wrong idea: Wood conducts heat as well as metal does.",
+          "fixCheckId": "mfix_misc_g7s4_t1c3",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Metals are good conductors of heat whereas wood is a poor conductor.",
+          "keyPointIds": [
+            "g7s4_t1c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t1c3"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t1c3_1_1",
+            "chk_g7s4_t1c3_1_2",
+            "chk_g7s4_t1c3_2_1",
+            "chk_g7s4_t1c3_2_2"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch4_t2_c1",
+      "topicId": "sci7_ch4_t2",
+      "topicTitle": "Metals, Non-metals, Air and Water",
+      "label": "Rusting and Corrosion",
+      "headingType": "heading",
+      "sourcePages": [
+        50
+      ],
+      "conceptHash": "071af95748d31cdb160b74c1fa2603a1eed7da28787125555f608647ce58b7c7",
+      "cardText": "Iron nails in dry air alone or in water alone do not show brown deposits, but a nail touching both water and air develops them. The presence of both water and air is essential for these deposits; moist air is responsible. This brown deposit is called rust, and the process of formation of rust on objects made of iron is called rusting. Copper surfaces form a green coating and silver surfaces a black coating. Gradual deterioration of metal surfaces caused by air, water, or other substances is known as corrosion. Rusting of iron can be prevented by painting, oiling, greasing, and applying a protective layer of zinc metal on iron (galvanisation). The Iron Pillar of Delhi, made more than 1600 years ago, has barely any rust.",
+      "hint": "Why does iron rust and how can it be stopped?",
+      "probe": "Explain rusting, corrosion and how rust is prevented.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Rusting and Corrosion, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What two things must iron be in contact with to rust?",
+          "requiredEvidence": [
+            "presence of both water and air is essential",
+            "rusting"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c1_1_1",
+              "criterion": "States that rust needs both water and air.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What two things must iron be in contact with to rust?"
+            },
+            {
+              "id": "chk_g7s4_t2c1_1_2",
+              "criterion": "States that the brown deposit is rust and its formation is rusting.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What two things must iron be in contact with to rust?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t2c1"
+          ]
+        },
+        {
+          "id": "g7s4_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the gradual damage of a metal surface by air and water called?",
+          "requiredEvidence": [
+            "Gradual deterioration of metal surfaces",
+            "corrosion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c1_2_1",
+              "criterion": "States that corrosion is the gradual deterioration of metal surfaces by air, water or other substances.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the gradual damage of a metal surface by air and water called?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s4_t2c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name a way to stop iron from rusting.",
+          "requiredEvidence": [
+            "painting, oiling, greasing",
+            "galvanisation"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c1_3_1",
+              "criterion": "States methods of protecting metals from corrosion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name a way to stop iron from rusting."
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s4_t2c1",
+          "linksChecks": [
+            "chk_g7s4_t2c1_1_1",
+            "chk_g7s4_t2c1_2_1",
+            "chk_g7s4_t2c1_3_1"
+          ],
+          "criterion": "Connects iron meeting water and air to rust that damages it.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t2c1",
+          "wrong": "Iron rusts in dry air alone.",
+          "fix": "Rust forms only when both water and air are present.",
+          "checkId": "mchk_misc_g7s4_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Iron rusts in dry air alone.",
+          "fixCheckId": "mfix_misc_g7s4_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Rust forms only when both water and air are present.",
+          "keyPointIds": [
+            "g7s4_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t2c1_1_1",
+            "chk_g7s4_t2c1_1_2",
+            "chk_g7s4_t2c1_2_1",
+            "chk_g7s4_t2c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s4_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch4_t2_c2",
+      "topicId": "sci7_ch4_t2",
+      "topicTitle": "Metals, Non-metals, Air and Water",
+      "label": "Oxides of Metals and Non-metals",
+      "headingType": "heading",
+      "sourcePages": [
+        51,
+        52,
+        53
+      ],
+      "conceptHash": "5c121ed797b13447181dc2115c13c634841561794c793c46a0dcba30815780e4",
+      "cardText": "A magnesium ribbon burns with a dazzling white flame and changes into a white powder, magnesium oxide, formed by the reaction between magnesium and oxygen. Its solution turns red litmus paper blue, so it is basic in nature. Generally, oxides of metals are basic. On burning sulfur in air, sulfur dioxide gas is formed; dissolving it in water gives sulfurous acid. Substances like sulfur and phosphorus behave differently with air and water than metals. Phosphorus is stored in water as it catches fire when exposed to air. Sodium is stored in kerosene because it reacts vigorously with oxygen and water. Oxides of non-metals are acidic in nature.",
+      "hint": "Are the oxides of metals and non-metals acidic or basic?",
+      "probe": "Compare what magnesium and sulfur form when they burn.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Oxides of Metals and Non-metals, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What kind of oxide does burning magnesium give?",
+          "requiredEvidence": [
+            "magnesium oxide",
+            "oxides of metals are basic"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c2_1_1",
+              "criterion": "States that magnesium reacts with oxygen to form magnesium oxide.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What kind of oxide does burning magnesium give?"
+            },
+            {
+              "id": "chk_g7s4_t2c2_1_2",
+              "criterion": "States that metal oxides are generally basic.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What kind of oxide does burning magnesium give?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t2c2"
+          ]
+        },
+        {
+          "id": "g7s4_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What forms when sulfur dioxide dissolves in water?",
+          "requiredEvidence": [
+            "sulfurous acid",
+            "Oxides of non-metals are acidic"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c2_2_1",
+              "criterion": "States that sulfur burns to sulfur dioxide, giving sulfurous acid in water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What forms when sulfur dioxide dissolves in water?"
+            },
+            {
+              "id": "chk_g7s4_t2c2_2_2",
+              "criterion": "States that non-metal oxides are acidic.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What forms when sulfur dioxide dissolves in water?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s4_t2c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is sodium kept under kerosene?",
+          "requiredEvidence": [
+            "stored in kerosene",
+            "Phosphorus is stored in water"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t2c2_3_1",
+              "criterion": "States that sodium is stored in kerosene and phosphorus in water to keep them from reacting.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is sodium kept under kerosene?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s4_t2c2",
+          "linksChecks": [
+            "chk_g7s4_t2c2_1_1",
+            "chk_g7s4_t2c2_2_1"
+          ],
+          "criterion": "Connects burning a metal or non-metal in air to a basic or acidic oxide.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t2c2",
+          "wrong": "Oxides of metals are acidic.",
+          "fix": "Oxides of metals are generally basic, while oxides of non-metals are acidic.",
+          "checkId": "mchk_misc_g7s4_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Oxides of metals are acidic.",
+          "fixCheckId": "mfix_misc_g7s4_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Oxides of metals are generally basic, while oxides of non-metals are acidic.",
+          "keyPointIds": [
+            "g7s4_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t2c2_1_1",
+            "chk_g7s4_t2c2_1_2",
+            "chk_g7s4_t2c2_2_1",
+            "chk_g7s4_t2c2_2_2"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g7s4_t2c2_3_1",
+            "lnk_g7s4_t2c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch4_t3_c1",
+      "topicId": "sci7_ch4_t3",
+      "topicTitle": "Non-metals and Elements",
+      "label": "Non-metals, Elements and Their Uses",
+      "headingType": "heading",
+      "sourcePages": [
+        53,
+        54
+      ],
+      "conceptHash": "53d704f8bf17d4a674928a6ed389da22c547a29de4f884c758d109c9decaaadc",
+      "cardText": "Non-metals are usually soft and dull, neither malleable nor ductile, not sonorous, and poor conductors of heat and electricity. An element is a substance that cannot be broken down into simpler substances; presently 118 elements are known, and metals and non-metals are sub-categories of elements. Plastic, glass, wood, rubber and paper are not classified as metals or non-metals because they are not elements. We breathe oxygen, a non-metal. Carbon is the building block of all life forms. Nitrogen is used in the manufacturing of fertilisers and is essential for plants. Chlorine is used in water purification, and a solution of iodine is applied on wounds.",
+      "hint": "What are non-metals and elements, and why do non-metals matter?",
+      "probe": "Describe non-metals, what an element is and some uses of non-metals.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Non-metals, Elements and Their Uses, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s4_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do non-metals differ from metals in sound and conduction?",
+          "requiredEvidence": [
+            "not sonorous",
+            "poor conductors of heat and electricity"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t3c1_1_1",
+              "criterion": "States that non-metals are dull, not malleable or ductile, not sonorous and poor conductors.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do non-metals differ from metals in sound and conduction?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s4_t3c1"
+          ]
+        },
+        {
+          "id": "g7s4_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is a substance that cannot be broken into simpler ones called?",
+          "requiredEvidence": [
+            "cannot be broken down into simpler substances",
+            "118 elements"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t3c1_2_1",
+              "criterion": "States that an element cannot be broken down into simpler substances.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is a substance that cannot be broken into simpler ones called?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s4_t3c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which non-metal is used to purify water?",
+          "requiredEvidence": [
+            "building block of all life forms",
+            "water purification"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s4_t3c1_3_1",
+              "criterion": "Names uses of non-metals.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which non-metal is used to purify water?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s4_t3c1",
+          "wrong": "Wood and plastic are non-metals.",
+          "fix": "Wood, plastic, glass and paper are not classed as metals or non-metals because they are not elements.",
+          "checkId": "mchk_misc_g7s4_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Wood and plastic are non-metals.",
+          "fixCheckId": "mfix_misc_g7s4_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Wood, plastic, glass and paper are not classed as metals or non-metals because they are not elements.",
+          "keyPointIds": [
+            "g7s4_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s4_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s4_t3c1_1_1",
+            "chk_g7s4_t3c1_2_1",
+            "chk_g7s4_t3c1_3_1"
+          ]
+        ],
+        "b": []
+      }
+    }
+  ]
+}

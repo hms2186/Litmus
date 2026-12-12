@@ -1,0 +1,731 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_8_ch3.json",
+  "sourceSha256": "8f2c621f4ca35058c89ba592b2668f80831c5249b8e9f411bd65b7957a631b8c",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 8",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 3,
+  "chapterName": "Health: The Ultimate Treasure",
+  "articulationChecks": [
+    {
+      "id": "chk_g8s3_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g8s3_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example health, symptom, sign, pathogen, communicable disease, non-communicable disease.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "health",
+    "symptom",
+    "sign",
+    "pathogen",
+    "communicable disease",
+    "non-communicable disease",
+    "immunity",
+    "vaccine",
+    "antibiotic"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci8_ch3_t1_c1",
+      "topicId": "sci8_ch3_t1",
+      "topicTitle": "Health and Disease",
+      "label": "What Health Means",
+      "headingType": "heading",
+      "sourcePages": [
+        29,
+        30
+      ],
+      "conceptHash": "6af465bbcecee70942bce933224868388243321a5354d8e6d350bd708351e1bb",
+      "cardText": "Health also includes feeling good physically, staying positive, and having strong relationships. A healthy person takes care of their body, maintains a positive mindset, and enjoys social life. Let us now explore what it truly means to be healthy. Healthy habits support a healthy body as well as a healthy mind. Discuss your findings with your friends and teacher. From the activity you participated in and the discussions, you may have realised that our health depends on many factors. These factors include our lifestyle (how we live) and our environment (our surroundings).",
+      "hint": "What is health?",
+      "probe": "Explain health and the factors it depends on.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain What Health Means, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does a healthy person do for body and mind?",
+          "requiredEvidence": [
+            "takes care of their body, maintains a positive mindset"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t1c1_1_1",
+              "criterion": "Says that being healthy means caring for the body, staying positive and enjoying life with others.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does a healthy person do for body and mind?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t1c1"
+          ]
+        },
+        {
+          "id": "g8s3_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which two broad factors affect our health?",
+          "requiredEvidence": [
+            "our lifestyle (how we live) and our environment"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t1c1_2_1",
+              "criterion": "Says that both the way we live and our surroundings affect our health.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which two broad factors affect our health?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t1c1",
+          "wrong": "A person without any disease is automatically healthy.",
+          "fix": "Health is complete physical, mental and social well-being, not merely the absence of disease.",
+          "checkId": "mchk_misc_g8s3_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A person without any disease is automatically healthy.",
+          "fixCheckId": "mfix_misc_g8s3_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Health is complete physical, mental and social well-being, not merely the absence of disease.",
+          "keyPointIds": [
+            "g8s3_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t1c1_1_1",
+            "chk_g8s3_t1c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch3_t1_c2",
+      "topicId": "sci8_ch3_t1",
+      "topicTitle": "Health and Disease",
+      "label": "Signs, Symptoms and Disease",
+      "headingType": "heading",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "conceptHash": "db0ab36fcf40a17617434c57619ece247163bc20ce7daa4bf78c90bf7042cf0b",
+      "cardText": "When we feel unwell, it means something inside us may not be working as it should. We may have symptoms, such as pain, tiredness, or dizziness, and signs like fever, rash, high blood pressure, or swelling that indicate we are unwell. A symptom is what we feel (like pain), while a sign is something that can be seen or measured (like high body temperature when we have fever). These help doctors understand what might be making us unwell. A disease is a condition that affects the normal working of the body or mind. These disease-causing organisms are called pathogens.",
+      "hint": "How do we recognise a disease?",
+      "probe": "Explain symptoms, signs, disease and pathogens.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Signs, Symptoms and Disease, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Is a rash a symptom or a sign, and why?",
+          "requiredEvidence": [
+            "something that can be seen or measured"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t1c2_1_1",
+              "criterion": "Says that a symptom is something we feel, while a sign can be seen or measured.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is a rash a symptom or a sign, and why?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t1c2"
+          ]
+        },
+        {
+          "id": "g8s3_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are germs that cause illness called?",
+          "requiredEvidence": [
+            "affects the normal working of the body or mind",
+            "disease-causing organisms are called pathogens"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t1c2_2_1",
+              "criterion": "Says that disease disturbs how body or mind works, and germs that cause it are pathogens.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are germs that cause illness called?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t1c2",
+          "wrong": "A fever temperature is a symptom you only feel, never a sign.",
+          "fix": "High temperature is a sign because it can be measured; pain is a symptom because it is felt.",
+          "checkId": "mchk_misc_g8s3_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: A fever temperature is a symptom you only feel, never a sign.",
+          "fixCheckId": "mfix_misc_g8s3_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: High temperature is a sign because it can be measured; pain is a symptom because it is felt.",
+          "keyPointIds": [
+            "g8s3_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t1c2_1_1",
+            "chk_g8s3_t1c2_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch3_t2_c1",
+      "topicId": "sci8_ch3_t2",
+      "topicTitle": "Spread and Prevention",
+      "label": "Communicable and Non-communicable Diseases",
+      "headingType": "heading",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "conceptHash": "a234cfacca9befbf2a4b94acc3017b50498369865000d02ce9914f287b82d40e",
+      "cardText": "In recent years, non-communicable diseases (NCDs) like diabetes, heart disease, and cancer have become more common in India. This is happening because of changes in how people live—such as eating more processed food, getting less exercise, and living longer lives. Today, most deaths in India are caused by NCDs. All communicable diseases are caused by pathogens. These pathogens can enter our body through the air we breathe or by consuming contaminated food or water and more. Some pathogens are also spread by insects like mosquitos and houseflies—these insects are called vectors (Fig. 3.4).",
+      "hint": "How do diseases differ in how they spread?",
+      "probe": "Compare communicable and non-communicable diseases.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Communicable and Non-communicable Diseases, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do insects help some diseases spread?",
+          "requiredEvidence": [
+            "communicable diseases are caused by pathogens",
+            "insects are called vectors"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t2c1_1_1",
+              "criterion": "Says that catching diseases come from germs that reach us through air, food, water or insects.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do insects help some diseases spread?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t2c1"
+          ]
+        },
+        {
+          "id": "g8s3_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which kind of disease causes most deaths in India today?",
+          "requiredEvidence": [
+            "have become more common in India",
+            "most deaths in India are caused by NCDs"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t2c1_2_1",
+              "criterion": "Says that diseases which do not spread between people are now common and cause most deaths.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which kind of disease causes most deaths in India today?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s3_t2_c1",
+          "linksChecks": [
+            "chk_g8s3_t2c1_1_1",
+            "chk_g8s3_t2c1_2_1"
+          ],
+          "criterion": "Connects germs entering the body through air, water, food or insects to diseases that spread.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t2c1",
+          "wrong": "Diabetes can spread to others by touching.",
+          "fix": "Diabetes is non-communicable; it is not caused by a pathogen and does not spread.",
+          "checkId": "mchk_misc_g8s3_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Diabetes can spread to others by touching.",
+          "fixCheckId": "mfix_misc_g8s3_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Diabetes is non-communicable; it is not caused by a pathogen and does not spread.",
+          "keyPointIds": [
+            "g8s3_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t2c1_1_1",
+            "chk_g8s3_t2c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s3_t2_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch3_t2_c2",
+      "topicId": "sci8_ch3_t2",
+      "topicTitle": "Spread and Prevention",
+      "label": "Preventing Disease",
+      "headingType": "heading",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "conceptHash": "d57ff25357b36809c64d7301026a297c739332c58b51b6905dfc7fe688c54ddf",
+      "cardText": "Washing hands with soap and water to remove pathogens. Covering our mouth and nose while coughing or sneezing. You learnt that non-communicable diseases like cancer, diabetes, and asthma are linked to lifestyle, diet, and/or environment. They are the most common cause of death in India. These are called deficiency diseases and are also non-communicable. Diseases such as cancer, diabetes, and asthma may often persist for a long time (more than 3 months) and are referred to as chronic diseases. Diabetes is a common disease which is becoming more prevalent in adults as well as children.",
+      "hint": "How can we protect ourselves from disease?",
+      "probe": "Explain ways to prevent disease.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Preventing Disease, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does a mask or covering your cough help others?",
+          "requiredEvidence": [
+            "Washing hands with soap and water to remove pathogens",
+            "mouth and nose while coughing or sneezing"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t2c2_1_1",
+              "criterion": "Says that clean habits like washing hands and covering coughs help stop germs spreading.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does a mask or covering your cough help others?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t2c2"
+          ]
+        },
+        {
+          "id": "g8s3_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are two other kinds of illness that do not come from germs spreading?",
+          "requiredEvidence": [
+            "are called deficiency diseases and are also non-communicable",
+            "referred to as chronic diseases"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t2c2_2_1",
+              "criterion": "Says that some diseases come from missing nutrients and some last for a long time.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are two other kinds of illness that do not come from germs spreading?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s3_t2_c2",
+          "linksChecks": [
+            "chk_g8s3_t2c2_1_1",
+            "chk_g8s3_t2c2_2_1"
+          ],
+          "criterion": "Connects everyday hygiene to removing germs and so preventing disease.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t2c2",
+          "wrong": "Washing hands has no effect on the spread of disease.",
+          "fix": "Washing hands with soap removes pathogens and helps stop disease spreading.",
+          "checkId": "mchk_misc_g8s3_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Washing hands has no effect on the spread of disease.",
+          "fixCheckId": "mfix_misc_g8s3_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Washing hands with soap removes pathogens and helps stop disease spreading.",
+          "keyPointIds": [
+            "g8s3_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t2c2_1_1",
+            "chk_g8s3_t2c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s3_t2_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch3_t3_c1",
+      "topicId": "sci8_ch3_t3",
+      "topicTitle": "Fighting Disease",
+      "label": "Immunity and Vaccines",
+      "headingType": "heading",
+      "sourcePages": [
+        37,
+        38,
+        39
+      ],
+      "conceptHash": "435cf26621be63f6aee9058627be9f6bdb7e2c971dd7f7df8fa0d61a6b7c680b",
+      "cardText": "A vaccine helps our body fight certain diseases by training the immune system to recognise and attack harmful germs, providing what is known as acquired immunity—protection developed after exposure to a pathogen or a vaccine. Vaccines can be made in different ways—from weakened or dead pathogens (like viruses or bacteria), or from inactive or harmless parts of the pathogen. In the late 1700s, English doctor Edward Jenner discovered that people who had cowpox did not get smallpox. It is important to remember that vaccines are preventive, not curative—they can help minimise serious diseases before they happen, but do not treat them once someone is already sick.",
+      "hint": "How do vaccines protect us?",
+      "probe": "Explain immunity and how vaccines work.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Immunity and Vaccines, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does a vaccine teach the body to do?",
+          "requiredEvidence": [
+            "training the immune system to recognise and attack"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t3c1_1_1",
+              "criterion": "Says that a vaccine teaches the body's defence system to spot and fight harmful germs.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does a vaccine teach the body to do?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t3c1"
+          ]
+        },
+        {
+          "id": "g8s3_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can a vaccine treat someone who is already ill?",
+          "requiredEvidence": [
+            "people who had cowpox did not get smallpox",
+            "vaccines are preventive, not curative"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t3c1_2_1",
+              "criterion": "Says that vaccines stop disease before it starts but do not treat someone already sick.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can a vaccine treat someone who is already ill?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s3_t3_c1",
+          "linksChecks": [
+            "chk_g8s3_t3c1_1_1",
+            "chk_g8s3_t3c1_2_1"
+          ],
+          "criterion": "Connects a vaccine training the immune system to protection before a person falls ill.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t3c1",
+          "wrong": "Vaccines cure a person who is already sick.",
+          "fix": "Vaccines are preventive, not curative.",
+          "checkId": "mchk_misc_g8s3_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Vaccines cure a person who is already sick.",
+          "fixCheckId": "mfix_misc_g8s3_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Vaccines are preventive, not curative.",
+          "keyPointIds": [
+            "g8s3_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t3c1_1_1",
+            "chk_g8s3_t3c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s3_t3_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch3_t3_c2",
+      "topicId": "sci8_ch3_t3",
+      "topicTitle": "Fighting Disease",
+      "label": "Antibiotics and Antibiotic Resistance",
+      "headingType": "heading",
+      "sourcePages": [
+        39,
+        40,
+        41
+      ],
+      "conceptHash": "ca8667319c5bf90da20cddd79dc77eff88e0861dff69c937a96156d12a99ff7a",
+      "cardText": "Antibiotics work only against bacterial infections because they target parts of bacterial cells that are different from human or other animal cells. They do not work against viruses or diseases caused by protozoa. Nowadays, there are news headlines about antibiotic resistance, a phenomenon where bacteria that were earlier killed by a given antibiotic are found to survive and multiply despite treatment with that antibiotic. To tackle the problem of antibiotic resistance, we must use antibiotics wisely—only when prescribed by a doctor, in the correct dose, and for the right duration.",
+      "hint": "Why must antibiotics be used carefully?",
+      "probe": "Explain what antibiotics do and antibiotic resistance.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Antibiotics and Antibiotic Resistance, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s3_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does an antibiotic not work for flu?",
+          "requiredEvidence": [
+            "Antibiotics work only against bacterial infections",
+            "do not work against viruses or diseases"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t3c2_1_1",
+              "criterion": "Says that antibiotics fight bacteria but do not work against viruses.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does an antibiotic not work for flu?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s3_t3c2"
+          ]
+        },
+        {
+          "id": "g8s3_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What happens if antibiotics are taken carelessly?",
+          "requiredEvidence": [
+            "found to survive and multiply despite treatment",
+            "only when prescribed by a doctor"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s3_t3c2_2_1",
+              "criterion": "Says that misusing antibiotics lets bacteria resist them, so take them only as a doctor says.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What happens if antibiotics are taken carelessly?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s3_t3_c2",
+          "linksChecks": [
+            "chk_g8s3_t3c2_1_1",
+            "chk_g8s3_t3c2_2_1"
+          ],
+          "criterion": "Connects careless use of antibiotics to bacteria that survive the medicine.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s3_t3c2",
+          "wrong": "Antibiotics can cure a cold caused by a virus.",
+          "fix": "Antibiotics work only against bacteria, not viruses.",
+          "checkId": "mchk_misc_g8s3_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Antibiotics can cure a cold caused by a virus.",
+          "fixCheckId": "mfix_misc_g8s3_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Antibiotics work only against bacteria, not viruses.",
+          "keyPointIds": [
+            "g8s3_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s3_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s3_t3c2_1_1",
+            "chk_g8s3_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s3_t3_c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

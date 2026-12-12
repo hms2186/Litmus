@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch1.json",
-  "sourceSha256": "a7b024222e5b269c6911f9a425c011fb24e22e7f59d58804bb46633ba40b8e31",
+  "sourceSha256": "4d47a0bbdf170b76f3b99c8a75dadf22d7d1717d4125a66bad88b0e710c3547f",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -178,7 +178,7 @@
         5,
         6
       ],
-      "conceptHash": "7ec60757cbf6ffbff3ae4bb04f4252b6f583147b9734f2e614b9c54a74b72130",
+      "conceptHash": "f8278cebf4c20c510ba383d79d64916e5ae9a18e56eea8e45e3413daa2efbef9",
       "cardText": "Suppose your pen stops writing. You would ask yourself the question, “Why did my pen stop writing?” You might guess that the ink finished. You would then test this guess by opening the pen and checking the ink refill. If it is empty, you would know that your guess was correct. But suppose you found that the ink was not finished. You would make another guess — perhaps the ink might have dried up — and try something else to test it. This is exactly how Science works! The way you tried to find out why your pen stopped writing is an example of the scientific method. First, we observe something that we find interesting or we do not understand. This makes us wonder and perhaps think of a question about it. Then, we guess a possible answer to that question. We test this guess through experiments or more observations. We then try to analyse the results to see if it actually answers our question.",
       "hint": "What steps do we follow to find answers to our questions?",
       "probe": "Explain the steps of the scientific method using the pen example.",
@@ -283,7 +283,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s1_t1c2",
+          "linksChecks": [
+            "chk_g6s1_observe",
+            "chk_g6s1_guess",
+            "chk_g6s1_analyse"
+          ],
+          "criterion": "Connects observing and questioning to guessing, testing and drawing a conclusion.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s1_experiment_first",
@@ -320,7 +331,11 @@
             "chk_g6s1_another_guess"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s1_t1c2"
+          ]
+        ]
       }
     },
     {
@@ -333,7 +348,7 @@
         6,
         7
       ],
-      "conceptHash": "d42b0ef4ee89424a9df87e0f9603208169b2a9010bd7bb6e6efe5f8bf767817e",
+      "conceptHash": "042e1d18ad873d6cd6b660e7ff735c8d46e7c33584e8abd78ffea4de3823a31a",
       "cardText": "Scientists are people who follow the scientific method to solve problems or to discover new things. But anyone who follows the scientific method is working like a scientist. Someone cooking food may be wondering why the dal has spilled out of the cooker. Think of a bicycle repair person trying to find out why a tyre is flat — from where did the air leak out? Or an electrician trying to find why a light bulb is not working — is there some problem with the bulb or the switch? Science is rarely done alone. Scientists across the world work together, often in large teams. If you cannot find an answer yourself, ask your friends to help you out.",
       "hint": "Who can work like a scientist?",
       "probe": "Explain who can be a scientist and why scientists work together.",
@@ -385,7 +400,7 @@
           "checks": [
             {
               "id": "chk_g6s1_examples",
-              "criterion": "Gives a daily-life example of the scientific method, such as a cook, a bicycle repairer or an electrician.",
+              "criterion": "Gives a daily life example of using the scientific method.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Give a daily-life example of someone using the scientific method."

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch7.json",
-  "sourceSha256": "b7b5f4b581c60e09921969ffd9ea55f75c8af345757a2d72fbfecb6514edfd6d",
+  "sourceSha256": "9757b71d28b6ecc9ee2b58ffdde72cb36b8d9da44b3c20e1317230ea30aa1045",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -46,7 +46,7 @@
         124,
         125
       ],
-      "conceptHash": "390be8c53685216b175ea13759af4c72ebe09cb5f5382bb2d2184cf29dac58da",
+      "conceptHash": "1dafda74091ceb80fe9d6228256c20eed14e6f359b1a02f95c75875f5e7f7d3e",
       "cardText": "We know from experience that some bodies are hotter than others. But can we always rely upon our sense of touch? In an activity, the right hand is dipped in warm water and the left hand in ice-cold water, and then both hands are placed in tap water. The right hand feels that the tap water is cool, while the left hand feels that the same water is warm. We cannot always rely upon our sense of touch to decide correctly whether a body is hot or cold.",
       "hint": "Can we always trust our sense of touch to tell hot from cold?",
       "probe": "Explain why the sense of touch cannot always tell correctly whether a body is hot or cold.",
@@ -105,7 +105,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s7_t1c1",
+          "linksChecks": [
+            "chk_g6s7_two_hands",
+            "chk_g6s7_touch_unreliable"
+          ],
+          "criterion": "Connects hands kept in warm and cold water to touch giving a wrong idea of hotness.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s7_touch_reliable",
@@ -138,7 +148,11 @@
             "chk_g6s7_touch_unreliable"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s7_t1c1"
+          ]
+        ]
       }
     },
     {
@@ -397,7 +411,7 @@
       "sourcePages": [
         128
       ],
-      "conceptHash": "28d9841477cf167f0f58ee013dff9cb08a3fcbe259d5ba410d3fff109044c50a",
+      "conceptHash": "85faef9270f5196e89f841ba816fba70abacbb31fc96b7bf1b1f13c08eac46c9",
       "cardText": "The normal temperature of a healthy human body is taken to be 37.0 °C. But the temperature of every person may not be 37.0 °C. What we call normal temperature is the average body temperature of a large number of healthy people. A perfectly healthy person may, therefore, have a normal temperature slightly different from 37.0 °C. The body temperature is influenced by several factors, such as age, time of the day and activity level. The temperature of human beings does not normally go below 35 °C or above 42 °C. For measuring the body temperature of small children or old people, the digital thermometer can also be placed in the armpit. The temperature measured this way is about 0.5 °C to 1 °C lower than the actual body temperature.",
       "hint": "What is the normal body temperature, and why can it differ?",
       "probe": "Explain normal body temperature and what affects it.",
@@ -422,7 +436,7 @@
           "checks": [
             {
               "id": "chk_g6s7_normal_37",
-              "criterion": "States that the normal temperature of a healthy human body is taken to be 37.0 °C.",
+              "criterion": "States that a healthy human body has a normal temperature of about thirty seven degrees Celsius.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Is every healthy person’s temperature exactly the normal value? What does ‘normal’ mean here?"
@@ -454,7 +468,7 @@
           "checks": [
             {
               "id": "chk_g6s7_factors",
-              "criterion": "States that body temperature is influenced by factors such as age, time of the day and activity level.",
+              "criterion": "States that body temperature is affected by several factors.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name a factor that can change a healthy person’s body temperature a little."
@@ -477,7 +491,7 @@
           "checks": [
             {
               "id": "chk_g6s7_armpit",
-              "criterion": "States that a temperature measured in the armpit is about 0.5 °C to 1 °C lower than the actual body temperature.",
+              "criterion": "States that a temperature taken in the armpit reads a little lower than the actual body temperature.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does the armpit reading compare with the actual body temperature?"
@@ -537,7 +551,7 @@
         128,
         129
       ],
-      "conceptHash": "b6d29e13f92487bbb6f0bcc5d0175086838347209cfcf843306e8ddc0cc12630",
+      "conceptHash": "2b1d16405f213a08858b245c6e92569337eba1681c1c50100e2b92add5b0f7d5",
       "cardText": "There is another scale of temperature known as Fahrenheit scale. On this scale, the unit of temperature is degree Fahrenheit and is denoted by °F. A temperature measured as 37.0 °C on Celsius scale is equivalent to 98.6 °F on Fahrenheit scale. The Fahrenheit scale is not used in most scientific studies anymore. In scientific work, there is another scale of temperature known as Kelvin scale. On this scale, the unit for temperature is kelvin and is denoted by K. The SI unit of temperature is kelvin. We can easily convert the temperature from Celsius scale to Kelvin scale by using: Temperature in Kelvin scale = Temperature in Celsius scale + 273.15.",
       "hint": "What temperature scales are there?",
       "probe": "Explain the Celsius, Fahrenheit and Kelvin scales and the SI unit of temperature.",
@@ -562,7 +576,7 @@
           "checks": [
             {
               "id": "chk_g6s7_fahrenheit_scale",
-              "criterion": "States that the Fahrenheit scale has the unit degree Fahrenheit, °F, and 37.0 °C equals 98.6 °F.",
+              "criterion": "States that the Fahrenheit scale uses its own unit, so normal body temperature reads as a different number on it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A digital thermometer shows 98.6 on a different scale for a healthy body. Which scale is it?"
@@ -593,7 +607,7 @@
             },
             {
               "id": "chk_g6s7_convert",
-              "criterion": "States that Kelvin temperature is Celsius temperature plus 273.15.",
+              "criterion": "States that a Kelvin temperature is found by adding a fixed number to the Celsius temperature.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the SI unit of temperature, and how do you change a Celsius reading to it?"
@@ -651,7 +665,7 @@
         130,
         131
       ],
-      "conceptHash": "d4c15f7fdfe82f0da5cf56594c8f71ae7df609a00cd8e3abaab29a479c6b469b",
+      "conceptHash": "bd01372fac8c04ae1a904dea088a53a634188c19bd8bee3f883bb13915fd7673",
       "cardText": "A laboratory thermometer consists of a long, narrow, uniform glass tube which is sealed. At one end of the tube is a bulb which contains a liquid. Outside the bulb, in the tube, a narrow column of liquid can be seen. There is a Celsius scale marked along the tube. The liquid column rises or falls with change in temperature. The mark of the Celsius scale with which the top level of the liquid column coincides is the temperature reading. The liquid used in the laboratory thermometer is generally alcohol (coloured red to make it easily seen) or mercury. The range of the thermometer is from its lowest to its highest measurable temperature. To find the smallest value it can read, divide the temperature difference between two bigger marks by the number of small divisions between them. It is always necessary to look carefully at the thermometer you are about to use.",
       "hint": "How does a laboratory thermometer work and how do we read its range and smallest value?",
       "probe": "Explain the parts of a laboratory thermometer and how to find its range and smallest reading.",
@@ -725,7 +739,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s7_t2c4",
+          "linksChecks": [
+            "chk_g6s7_lab_parts",
+            "chk_g6s7_range"
+          ],
+          "criterion": "Connects heating the liquid in the bulb to the column rising in the tube.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s7_lab_air",
@@ -760,7 +784,11 @@
             "chk_g6s7_smallest"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s7_t2c4"
+          ]
+        ]
       }
     },
     {
@@ -772,7 +800,7 @@
       "sourcePages": [
         132
       ],
-      "conceptHash": "859a8888a3876a52ed8da60637dcb3a079ab9d9ee4be2fd98101d9612029b2d4",
+      "conceptHash": "10c9f8daf8cc4bfd5a122d59a956873a8b14f9261cbb906a32e6585ab98faa5d",
       "cardText": "When the thermometer is immersed in water, its bulb should not touch the bottom or the sides of the beaker. The thermometer should be held vertically. It should not be tilted. The temperature must be read while the thermometer is immersed in water. While reading the thermometer, the eye should be directly in line with the level of the liquid column to be read. As soon as you take the thermometer out of the water, the level of liquid column begins to fall.",
       "hint": "How do we correctly measure temperature with a laboratory thermometer?",
       "probe": "Explain the correct way of using a laboratory thermometer.",
@@ -846,7 +874,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s7_t2c5",
+          "linksChecks": [
+            "chk_g6s7_bulb",
+            "chk_g6s7_read_immersed"
+          ],
+          "criterion": "Connects reading the thermometer in the correct position to an accurate temperature.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s7_read_outside",
@@ -881,7 +919,11 @@
             "chk_g6s7_eye_line"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s7_t2c5"
+          ]
+        ]
       }
     },
     {
@@ -894,7 +936,7 @@
         134,
         135
       ],
-      "conceptHash": "29ae751b7d9e232239c38e19e63201b9dd0dbee7c9837c33802dfa17e0888a13",
+      "conceptHash": "7d3d462ce85c097a3e3c3c4f3b1f7102856af1e1745f52882b2f7763aa424753",
       "cardText": "Room thermometers hung on walls of a school laboratory, doctor’s clinic, and hospitals give an approximate idea of the room temperature. Weather reports in newspapers, TV news or the internet also mention the maximum and minimum air temperature of the day. Because weather depends on several factors, these temperatures usually vary every day. Generally, as we approach the summer season, the temperature rises and during the winter season it falls. Air temperature is an important weather parameter and is monitored at weather stations all over the world. The data gathered on air temperature along with various other parameters are used for making weather forecasts.",
       "hint": "How do we know the temperature of the air?",
       "probe": "Explain air temperature and what it is used for.",
@@ -931,8 +973,8 @@
         },
         {
           "id": "g6s7_t2c6_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -971,8 +1013,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -983,14 +1025,11 @@
         ],
         "a": [
           [
-            "chk_g6s7_max_min"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s7_max_min",
             "chk_g6s7_forecast"
           ]
-        ]
+        ],
+        "b": []
       }
     }
   ]

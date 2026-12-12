@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch3.json",
-  "sourceSha256": "1ab43d1a793f11855841ea9c536a33d0023e76002a6575856adee938ee3a8a48",
+  "sourceSha256": "a58f0a81a6796371bf56daa9cf14a1aa7c0d74931b6a328b992d13da56b39109",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         37
       ],
-      "conceptHash": "6d73248b99c07a6a13879fa59ba811563cd0c747b2f529e26476eef84ee70dd5",
+      "conceptHash": "a9e5f71d395936db63db405cf268e6fbdf0c701a6d7dd5f96bce508f36bc8099",
       "cardText": "Why do we see diversity in traditional food consumed in various states of our country? You must have observed that the traditional food of any state is usually based on the crops grown in that state. India is an agricultural country with diverse soil and climate types. Various crops are grown in its different regions depending on the soil types and climatic conditions. In various regions of India, the choice of food may vary according to the cultivation of food crops in that particular region, taste preferences, culture, and traditions.",
       "hint": "Why does traditional food differ from state to state?",
       "probe": "Explain why traditional food differs across the states of India.",
@@ -113,7 +113,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s3_t1c1",
+          "linksChecks": [
+            "chk_g6s3_crops_food",
+            "chk_g6s3_soil_climate"
+          ],
+          "criterion": "Connects the crops grown in a region to its traditional food.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s3_same_food",
@@ -147,7 +157,11 @@
             "chk_g6s3_culture"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s3_t1c1"
+          ]
+        ]
       }
     },
     {
@@ -159,7 +173,7 @@
       "sourcePages": [
         39
       ],
-      "conceptHash": "1a8d7e636c8b1f1a3a8e234f43f46e8841d4c83e012c05a705c74d6c6ba7ca38",
+      "conceptHash": "906379ee8a20200642682e19b8d154a2484b5cae8c9d68cdd5779e1f00daffc8",
       "cardText": "Cooking practices, also called culinary practices, have changed over time. There is a significant difference between traditional and modern culinary practices. Earlier, most cooking was done using a chulha. Nowadays, most of us cook using a modern gas stove. Earlier, most grinding was done manually using a sil-batta. These days, we use an electrical grinder for ease of grinding. These changes may be due to factors such as technological development, improved transportation and better communication.",
       "hint": "How have cooking practices changed over time and why?",
       "probe": "Explain how cooking practices have changed and why.",
@@ -185,7 +199,7 @@
           "checks": [
             {
               "id": "chk_g6s3_culinary_change",
-              "criterion": "States that cooking practices have changed over time, from tools such as the chulha and sil-batta to the gas stove and electrical grinder.",
+              "criterion": "States that cooking practices and kitchen tools have changed over time.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did people use to cook and grind earlier, and what do most people use today?"
@@ -197,8 +211,8 @@
         },
         {
           "id": "g6s3_t1c2_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -211,7 +225,7 @@
           "checks": [
             {
               "id": "chk_g6s3_change_factors",
-              "criterion": "States that culinary practices changed due to factors such as technological development, improved transportation and better communication.",
+              "criterion": "States that cooking practices changed because of new technology, transport and communication.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name a factor behind the change in cooking practices."
@@ -237,8 +251,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -249,14 +263,11 @@
         ],
         "a": [
           [
-            "chk_g6s3_culinary_change"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s3_culinary_change",
             "chk_g6s3_change_factors"
           ]
-        ]
+        ],
+        "b": []
       }
     },
     {
@@ -269,7 +280,7 @@
         40,
         41
       ],
-      "conceptHash": "92916afa13574c4ef28c9605ecf3c7b5309301a72e9f9c85901ecce7fb5cfc18",
+      "conceptHash": "58505eb657b023ea112d7edee64a186f0acd515225c34ccae474e7b006f6bfe9",
       "cardText": "We feel tired and less energetic when we do not eat for some time. Glucose provides instant energy. Glucose is an example of a carbohydrate. Carbohydrates are one of the primary sources of energy in our diet. Cereals like wheat, rice, and maize, vegetables like potato and sweet potato, and fruits like banana, pineapple, and mango are some sources of carbohydrates. Common sugar is also a type of carbohydrate. Ghee and various kinds of oils are grouped under another kind of food component, which is called fat. Fat is a source of stored energy. Carbohydrates and fats provide us energy for performing various activities. Therefore, they are called energy-giving foods.",
       "hint": "Which foods give us energy?",
       "probe": "Explain carbohydrates and fats and why they are called energy-giving foods.",
@@ -301,7 +312,7 @@
             },
             {
               "id": "chk_g6s3_carb_sources",
-              "criterion": "Names sources of carbohydrates such as cereals, potato, banana or sugar.",
+              "criterion": "Names food sources of carbohydrates.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Why does a marathon runner drink glucose water during a race?"
@@ -408,7 +419,7 @@
         41,
         42
       ],
-      "conceptHash": "bffef6eec584c0f8bf20e17450cd191b3d49ee4fcb7a5b28a0c7ccf6cb390204",
+      "conceptHash": "7da1ee371b79291e647f8309d7adaf05a273d41fa48d3d4b0e24576ccc00b780",
       "cardText": "Proteins are also an important part of our food. Milk products and pulses are good sources of protein. People get proteins from plants as well as animals. Some excellent plant sources of protein are pulses, beans, peas and nuts. Animal sources of protein are milk, paneer, egg, fish and meat. Protein-rich foods help in growth and repair of our body. These are, therefore, called body-building foods. The right amount of protein must be included in the diet of growing children for their proper growth and development.",
       "hint": "What do proteins do for our body?",
       "probe": "Explain what proteins do and where we get them.",
@@ -459,7 +470,7 @@
           "checks": [
             {
               "id": "chk_g6s3_protein_sources",
-              "criterion": "Names plant sources such as pulses, beans, peas or nuts and animal sources such as milk, paneer, egg, fish or meat.",
+              "criterion": "Names plant sources and animal sources of protein.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name one plant source and one animal source of protein."
@@ -515,7 +526,7 @@
         44,
         45
       ],
-      "conceptHash": "0cb720cb08101eb693bfea6c8fac2c9b8e50ce58056dd5e3407886108dfd9496",
+      "conceptHash": "d6d68f5f3fe8927f23d141403f5e31612f966683076eed55cc42d606a3bdec89",
       "cardText": "Sailors who consumed lemons and oranges recovered from bleeding and swollen gums, symptoms of a disease called scurvy. Scurvy is caused due to deficiency of Vitamin C. Swelling at the front of the neck is a symptom of a disease called goitre. It is due to a deficiency of iodine. Consumption of iodised salt visibly reduced the symptoms. Vitamin D helps the body absorb calcium for bone and teeth health, and its deficiency causes rickets, with soft and bent bones. Vitamins and minerals are also called protective nutrients. These nutrients protect our body from diseases and keep us healthy. Although vitamins and minerals are required in small amounts, they are essential to keep our body healthy.",
       "hint": "How do vitamins and minerals protect us, and what happens if they are missing?",
       "probe": "Explain vitamins and minerals as protective nutrients and give examples of deficiency diseases.",
@@ -614,7 +625,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s3_t2c3",
+          "linksChecks": [
+            "chk_g6s3_protective",
+            "chk_g6s3_scurvy"
+          ],
+          "criterion": "Connects lack of a vitamin or mineral in food to a deficiency disease and its cure.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s3_vitamins_energy",
@@ -651,7 +672,8 @@
         ],
         "b": [
           [
-            "chk_g6s3_rickets"
+            "chk_g6s3_rickets",
+            "lnk_g6s3_t2c3"
           ]
         ]
       }
@@ -801,7 +823,7 @@
         49,
         50
       ],
-      "conceptHash": "990440dae688fa00959bca33d0b5b00d3f88bfccf7d5d4056e8ac1ef7fda2591",
+      "conceptHash": "f2eb7d5d6341a61a1f393da0af4aba439fc5460dc6a76e985267c7477d3647f0",
       "cardText": "Some nutrients like starch, fat and protein can be detected using fairly simple tests. To test for starch, put 2–3 drops of diluted iodine solution on the food item. A blue-black colour indicates the presence of starch. To test for fats, wrap the food in paper and press it. An oily patch on the paper shows that the food item contains fat. To test for proteins, make a paste or powder of the food item, add water, copper sulfate solution and caustic soda solution, and shake. A violet colour indicates the presence of proteins in the food item. Peanuts show the presence of both proteins and fats. This indicates that any food which we eat may contain multiple nutrients.",
       "hint": "How can we test whether a food has starch, fat or protein?",
       "probe": "Explain the simple tests for starch, fat and protein.",
@@ -882,7 +904,7 @@
             },
             {
               "id": "chk_g6s3_multiple",
-              "criterion": "States that a food, such as peanuts, may contain more than one nutrient.",
+              "criterion": "States that one food may contain more than one nutrient.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "What colour do the test tubes turn in the protein test, and what does peanut show?"
@@ -891,7 +913,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s3_t3c1",
+          "linksChecks": [
+            "chk_g6s3_starch_test",
+            "chk_g6s3_fat_test",
+            "chk_g6s3_protein_test"
+          ],
+          "criterion": "Connects adding iodine or pressing food on paper to what the result shows about its nutrients.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s3_starch_violet",
@@ -926,7 +959,11 @@
             "chk_g6s3_multiple"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s3_t3c1"
+          ]
+        ]
       }
     },
     {
@@ -1043,7 +1080,7 @@
         52,
         53
       ],
-      "conceptHash": "f23ae2a17c4f8fdb69656bb219a05e78d58ee8d9d5029f0a9fa2feb8c064b99b",
+      "conceptHash": "0b307592afcb4bb7daced34e3a6c8619148e288cda95cd1c788e266bdef8a619",
       "cardText": "Some foods have high calories due to high sugar and fat content. Moreover, they contain very low amounts of proteins, minerals, vitamins, and dietary fibres. These foods are called junk foods. These foods include potato wafers, candy bars and carbonated drinks. Consuming these foods frequently is not good as these are not healthy for our body. They make a person obese. Eating a balanced diet and avoiding junk food contribute towards a healthy body. Packaged food items must have information about the nutrients on their cover. Sometimes, more nutrients are added to the food during processing (fortification) to improve its nutritional quality. Iodised salt and some baby foods are examples of fortified foods.",
       "hint": "What are junk foods and why should we avoid them?",
       "probe": "Explain junk foods, fortified foods and the information on food packets.",
@@ -1127,7 +1164,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s3_t4c2",
+          "linksChecks": [
+            "chk_g6s3_junk_def",
+            "chk_g6s3_junk_effect"
+          ],
+          "criterion": "Connects eating junk food high in sugar and fat to poor health.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s3_junk_healthy",
@@ -1162,7 +1209,8 @@
         ],
         "b": [
           [
-            "chk_g6s3_fortified"
+            "chk_g6s3_fortified",
+            "lnk_g6s3_t4c2"
           ]
         ]
       }
@@ -1282,7 +1330,7 @@
         54,
         55
       ],
-      "conceptHash": "947abc49fd080e1a04220dfbc30e02f28711ef280d841dd05fc1214b3ee98209",
+      "conceptHash": "9c9e44163a339a584273b4596b5367aa4ff6c3f63e7548a89b3c25e0040a9011",
       "cardText": "The entire distance travelled by a bag of wheat or any other food item, from the producer to the consumer, is known as its food miles. Reducing food miles is important because it helps to cut down the cost and pollution during its transport; it helps support local farmers; and it also keeps our food fresh and healthy. Many people waste food, leaving it unconsumed on their plates. One must remember the time and effort put by our farmers and other community members in getting the food from the farm to our plate. We must take only as much food as we can consume. It would reduce food wastage.",
       "hint": "What are food miles, and why should we reduce them?",
       "probe": "Explain food miles and why we should eat local food and not waste food.",
@@ -1365,7 +1413,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s3_t4c4",
+          "linksChecks": [
+            "chk_g6s3_food_miles",
+            "chk_g6s3_reduce_miles"
+          ],
+          "criterion": "Connects food travelling long distances to cost and pollution, and to why we should not waste it.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s3_miles_more",
@@ -1400,7 +1458,8 @@
         ],
         "b": [
           [
-            "chk_g6s3_no_waste"
+            "chk_g6s3_no_waste",
+            "lnk_g6s3_t4c4"
           ]
         ]
       }

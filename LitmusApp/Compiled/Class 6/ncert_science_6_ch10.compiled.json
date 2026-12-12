@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch10.json",
-  "sourceSha256": "0f003d7c426fd4400eb61c4a764fd3ad707b641a71232ced3b3fb9950b4c677b",
+  "sourceSha256": "c4547d1c38f7d255eb7d652d662ff8f178ffbc5b1b9c58cf0371856f838e1c0c",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -48,7 +48,7 @@
         185,
         186
       ],
-      "conceptHash": "0e7488e10eb8fcebd785eba5d9af13b4c7c5ffaae7aab5d1bc588309e1156b03",
+      "conceptHash": "8791fea17d1d216a46afd477fc1457c570ff739aa08be840e97a334100d6984b",
       "cardText": "Even though plants do not move from one place to another, they do show certain types of movements. Opening of flowers is one of the examples of movement in plants. Insectivorous plants such as Drosera trap insects, and climbers wind themselves around any object placed close to them. You have become larger in size because of growth in your body. Plants and other living beings also grow. Living beings need food (nutrition) for their growth and development.",
       "hint": "How do plants show movement and growth, and what do living beings need to grow?",
       "probe": "Explain movement, growth and nutrition as characteristics of living beings.",
@@ -74,7 +74,7 @@
           "checks": [
             {
               "id": "chk_g6s10_plant_movement",
-              "criterion": "States that plants show movements, such as opening of flowers, trapping of insects or climbers winding around objects, even though they do not move from place to place.",
+              "criterion": "States that plants show movements even though they do not move from place to place.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A plant does not walk around. In what ways does it still show movement?"
@@ -162,7 +162,7 @@
       "sourcePages": [
         186
       ],
-      "conceptHash": "8e643f16adab57a4175a29d4a191a38597e04c7e7b947cabf1c4f477b6fb1955",
+      "conceptHash": "b255ef84c487451f3328df47c0f130a56604573490d74d48eefca38b58e8031a",
       "cardText": "In the process of breathing, when we inhale, the air moves from outside to inside our body. When we breathe out, the air moves from inside our body to outside. Breathing is part of a process called respiration. There are tiny pores called stomata on the surface of leaves. These pores help plants in taking air in and out. All living beings respire. The sweat consists of water and salts removed by the body as waste products. Removal of waste products from the body is called excretion. Urine is also formed as a product of excretion in animals. Plants also excrete: they excrete excess water and minerals in the form of small droplets on leaves. All living beings excrete.",
       "hint": "What are respiration and excretion?",
       "probe": "Explain respiration and excretion in living beings, including plants.",
@@ -227,7 +227,7 @@
             },
             {
               "id": "chk_g6s10_plant_excrete",
-              "criterion": "States that plants also excrete, for example excess water and minerals as droplets on leaves.",
+              "criterion": "States that plants also remove waste.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "What do we call the removal of waste products such as sweat from the body?"
@@ -284,7 +284,7 @@
         187,
         188
       ],
-      "conceptHash": "dc16e8225ccaacd756feece3ec1660d1d02424ba1df26de566f740e2471e84fd",
+      "conceptHash": "5dc4703134d121bb3920d00eae828dfde64ba664012d89dfd3c0651648a8e884",
       "cardText": "Any thing or any event that prompts living beings to respond is called a stimulus. Stepping on a thorn and touching a hot object are stimuli. Plants also respond to stimuli. For example, touch-me-not plants fold their leaves when we touch them. All living beings respond to stimuli. All living beings reproduce. Reproduction is the process of producing new ones of one’s own kind. It is necessary for the continuity of life. When a living being is not able to exhibit all of the above mentioned characteristics, despite the availability of all resources (like food, air and water) needed for being alive, it is said to be dead. All living beings show movement, need food, and grow. They also respire, reproduce, excrete, respond to stimuli, and eventually, die. Absence of any of these features indicates that they are non-living things.",
       "hint": "What else do living beings do, and how do we tell living from non-living?",
       "probe": "Explain stimulus, reproduction and death, and the characteristics that identify living beings.",
@@ -316,7 +316,7 @@
             },
             {
               "id": "chk_g6s10_plant_response",
-              "criterion": "States that plants also respond to stimuli, such as touch-me-not folding its leaves.",
+              "criterion": "States that plants also respond to stimuli.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "What happens when you touch a touch-me-not plant, and what do we call what you did to it?"
@@ -367,7 +367,7 @@
           "checks": [
             {
               "id": "chk_g6s10_characteristics",
-              "criterion": "Names characteristics of living beings, such as movement, food, growth, respiration, excretion, response to stimuli, reproduction and death.",
+              "criterion": "Names characteristics of living beings.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do we decide whether something, like a car, is living or non-living?"
@@ -383,7 +383,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t1c3",
+          "linksChecks": [
+            "chk_g6s10_stimulus",
+            "chk_g6s10_reproduction",
+            "chk_g6s10_characteristics"
+          ],
+          "criterion": "Connects a stimulus to a response by a living thing.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_plants_no_stimulus",
@@ -419,7 +430,11 @@
             "chk_g6s10_absence"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s10_t1c3"
+          ]
+        ]
       }
     },
     {
@@ -432,7 +447,7 @@
         190,
         191
       ],
-      "conceptHash": "3e7442d607a23c9e14f6e6e7d8d145d7ba29c01f9a238052807746933a185096",
+      "conceptHash": "2cc71b18b41c1b6b43303526ab66e2c1d18c67a66029aaa35ec23c20b71534e6",
       "cardText": "When a seed turns into a sprout, it is said to have germinated. Germination of bean seeds requires the right amount of water and air. Seeds require water for germination. Water enables the seeds to carry out the processes necessary for their growth. The outer covering of the seed is called seed coat. Water softens the seed coat and helps the tiny embryo inside it to develop into a plant. Seeds need air for germination. They use the air available in the spaces between soil particles. For the bean seeds, presence of light is not essential for their germination. In general, most seeds do not require light for germination. But after germination, sunlight is required for further growth of the seedling.",
       "hint": "What do seeds need to germinate?",
       "probe": "Explain the conditions needed for seed germination.",
@@ -516,7 +531,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t2c1",
+          "linksChecks": [
+            "chk_g6s10_water_germ",
+            "chk_g6s10_air_germ"
+          ],
+          "criterion": "Connects water, air and warmth to a seed germinating.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_excess_water",
@@ -551,7 +576,8 @@
         ],
         "b": [
           [
-            "chk_g6s10_light"
+            "chk_g6s10_light",
+            "lnk_g6s10_t2c1"
           ]
         ]
       }
@@ -566,7 +592,7 @@
         193,
         194
       ],
-      "conceptHash": "ccbb6acc6f158d86d05a66342853d115ab2a2119ba385a187fb61636283c4689",
+      "conceptHash": "7c5a9cd3313e9a20ae58f9df43ca62d99d3dd852bc96fbf96cb103c5750d6c53",
       "cardText": "When the plant is kept upright, the root grows downwards and the shoot grows upwards. When the plant is kept inverted, the root bends and grows downwards. Also, the shoot bends and grows upwards. When the plant gets sunlight only from one direction, the shoot grows in the direction of light while the root continues to grow downwards. After conducting the activity, we can conclude that shoots of plants grow upward and exhibit movement towards sunlight but roots of plants grow downwards. Jagadish Chandra Bose built a machine called a crescograph to record how plants respond to stimuli like light, heat, electricity and gravity.",
       "hint": "In which direction do the root and shoot of a plant grow?",
       "probe": "Explain how roots and shoots grow and respond to light.",
@@ -626,7 +652,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t2c2",
+          "linksChecks": [
+            "chk_g6s10_root_shoot",
+            "chk_g6s10_light_direction"
+          ],
+          "criterion": "Connects light and gravity to the direction roots and shoots grow.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_root_up",
@@ -659,7 +695,11 @@
             "chk_g6s10_light_direction"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s10_t2c2"
+          ]
+        ]
       }
     },
     {
@@ -671,7 +711,7 @@
       "sourcePages": [
         195
       ],
-      "conceptHash": "1c5cc76f471940fb46a85eed29c8ff8ddbb62244b13bcf83d2c5d3bc83f83153",
+      "conceptHash": "b471c3c310aadf98b903ba93fbd266f5241af9b4f9a265f4c5980f07d10c5734",
       "cardText": "A seed grows into a young plant and matures to produce flowers and fruit. The fruit, in this case a pod, contains seeds which give rise to a new generation of bean plants. The entire process from a seed to a plant, and then, to the next generation of seeds is called the life cycle of a plant. When a plant stops growing and all activities of life gradually come to an end, even after the availability of all the necessary conditions, the plant is considered dead.",
       "hint": "What is the life cycle of a plant?",
       "probe": "Explain the life cycle of a plant using the bean plant.",
@@ -730,7 +770,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t2c3",
+          "linksChecks": [
+            "chk_g6s10_seed_to_seed",
+            "chk_g6s10_life_cycle"
+          ],
+          "criterion": "Connects a seed growing into a plant that flowers, fruits and makes new seeds.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_plant_ends",
@@ -763,7 +813,11 @@
             "chk_g6s10_life_cycle"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s10_t2c3"
+          ]
+        ]
       }
     },
     {
@@ -776,7 +830,7 @@
         197,
         199
       ],
-      "conceptHash": "4a0e2c71a4d313da24a7d0fef6814c8c7555679615958c404f9cd05cce838ce4",
+      "conceptHash": "36bbb6ccbaa2072470b58a3a3ac8e3d38cb65fd3fca81aebc1fc1f72ad0169ef",
       "cardText": "Mosquitoes pass through four stages in their life cycle — egg, larva, pupa and adult. A mosquito begins its life as an egg, the egg develops into a larva, the larva grows into pupa, and the pupa transforms into an adult mosquito. The adult female mosquito lays eggs directly on or near water, and the cycle continues. Mosquito larvae and pupae live in water and require air to respire. They move to the surface of the water for air. Kerosene oil forms a thin layer over the water surface. This layer separates water from air, and does not allow larvae and pupae to inhale air. As a result, they die. Significant changes occur in the appearance, body shape and structure during the various stages.",
       "hint": "What are the stages of a mosquito’s life and how can its life cycle be disrupted?",
       "probe": "Explain the life cycle of a mosquito and how to prevent mosquito breeding.",
@@ -873,7 +927,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t3c1",
+          "linksChecks": [
+            "chk_g6s10_mosquito_stages",
+            "chk_g6s10_larvae_air"
+          ],
+          "criterion": "Connects eggs laid in water to larva, pupa and adult mosquito.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_mosquito_land",
@@ -910,7 +974,8 @@
         ],
         "b": [
           [
-            "chk_g6s10_changes"
+            "chk_g6s10_changes",
+            "lnk_g6s10_t3c1"
           ]
         ]
       }
@@ -925,7 +990,7 @@
         200,
         201
       ],
-      "conceptHash": "5ce5d79702035cd720db41c4b9c17532f392aab5a343b4a8f37c7f3ecbc984d1",
+      "conceptHash": "9b79bcc7e53cc0450a5bea3f891692439a2bd1ea3b2168c1b94f6ca42ec358d7",
       "cardText": "A white jelly-like substance on the surface of water towards the edge of a pond is actually a cluster of eggs of a frog and is known as spawn. You will find four stages in the life cycle of a frog — the egg stage, which progresses to the embryo stage; the tadpole stage, consisting of an early stage with a tail and no legs, and a late stage with hind legs; the froglet stage, and the adult frog stage. Tails help tadpoles swim in water. Tadpoles grow gradually and start looking like little frogs called froglets. They still live in water but begin to spend some time on land. They continue to grow and lose their tails completely. They become fully developed adult frogs who live both in water and on land.",
       "hint": "What are the stages of a frog’s life?",
       "probe": "Explain the life cycle of a frog.",
@@ -1001,7 +1066,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s10_t3c2",
+          "linksChecks": [
+            "chk_g6s10_spawn",
+            "chk_g6s10_tadpole"
+          ],
+          "criterion": "Connects frog eggs to tadpole and then to adult frog.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s10_frog_direct",
@@ -1036,7 +1111,11 @@
             "chk_g6s10_adult_frog"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s10_t3c2"
+          ]
+        ]
       }
     }
   ]

@@ -1,0 +1,715 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_8_ch9.json",
+  "sourceSha256": "ca3c5adcf61741765ae98306a280189f5c0e239a155f3e64868939868ed9c152",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 8",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 9,
+  "chapterName": "The Amazing World of Solutes, Solvents, and Solutions",
+  "articulationChecks": [
+    {
+      "id": "chk_g8s9_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g8s9_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example solution, solute, solvent, saturated solution, solubility, concentration.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "solution",
+    "solute",
+    "solvent",
+    "saturated solution",
+    "solubility",
+    "concentration",
+    "density",
+    "relative density",
+    "meniscus"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci8_ch9_t1_c1",
+      "topicId": "sci8_ch9_t1",
+      "topicTitle": "Solutions",
+      "label": "Solutions, Solute and Solvent",
+      "headingType": "heading",
+      "sourcePages": [
+        135
+      ],
+      "conceptHash": "9c00c7b5a2a11f5bc0717f39702ea2006c0731b5e43ecad7ddc276e556ac5a9c",
+      "cardText": "A uniform mixture, such as that of salt or sugar, and water, is called a solution. Whenever a solid is mixed with a liquid to form a solution, the solid component is called the solute, and the liquid component is called the solvent. The solute dissolves in the solvent to form a solution (Fig. 9.3). Solute + Solvent Solution When a solution is formed by mixing two liquids, it is not always clear which substance is dissolving the other. In such cases, the substance present in smaller amount is called the solute, while the one in larger amount is called the solvent.",
+      "hint": "What makes a mixture a solution?",
+      "probe": "Explain solution, solute and solvent.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Solutions, Solute and Solvent, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In salt water, which is the solute and which the solvent?",
+          "requiredEvidence": [
+            "solid component is called the solute",
+            "solute dissolves in the solvent"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t1c1_1_1",
+              "criterion": "Says that in a solution the solid that dissolves is the solute and the liquid is the solvent.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In salt water, which is the solute and which the solvent?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t1c1"
+          ]
+        },
+        {
+          "id": "g8s9_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "If a little alcohol is mixed in much water, which is the solute?",
+          "requiredEvidence": [
+            "substance present in smaller amount is called the solute"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t1c1_2_1",
+              "criterion": "Says that when two liquids mix, the smaller amount is the solute and the larger the solvent.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "If a little alcohol is mixed in much water, which is the solute?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t1c1",
+          "wrong": "In sugar syrup, sugar is the solvent because there is more of it.",
+          "fix": "Water is considered the solvent even when sugar is in larger amount.",
+          "checkId": "mchk_misc_g8s9_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: In sugar syrup, sugar is the solvent because there is more of it.",
+          "fixCheckId": "mfix_misc_g8s9_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Water is considered the solvent even when sugar is in larger amount.",
+          "keyPointIds": [
+            "g8s9_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t1c1_1_1",
+            "chk_g8s9_t1c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch9_t1_c2",
+      "topicId": "sci8_ch9_t1",
+      "topicTitle": "Solutions",
+      "label": "Saturation, Concentration and Solubility",
+      "headingType": "heading",
+      "sourcePages": [
+        137,
+        138,
+        139
+      ],
+      "conceptHash": "b7eae5b46b81db25098772429ae64d475c45f0b8c99249a71d111c007d96f94e",
+      "cardText": "However, when the solute stops dissolving and begins to settle at the bottom, the solution is called a saturated solution at that particular temperature (Fig. 9.6). The amount of solute present in a fixed quantity of solution (or solvent) is termed as its concentration. We can say that the maximum amount of solute that dissolves in a fixed quantity of the solvent is called its solubility. It has been found that for most of the substances, the solubility increases with an increase in temperature. It has been observed that the solubility of gases generally decreases as temperature increases.",
+      "hint": "How much can dissolve, and what changes it?",
+      "probe": "Explain saturation, concentration and solubility with temperature.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Saturation, Concentration and Solubility, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What name is given to the most solute a fixed amount of liquid can take?",
+          "requiredEvidence": [
+            "solute stops dissolving and begins to settle",
+            "maximum amount of solute that dissolves"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t1c2_1_1",
+              "criterion": "Says that a solution that can take no more is saturated, and solubility is the most that dissolves.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What name is given to the most solute a fixed amount of liquid can take?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t1c2"
+          ]
+        },
+        {
+          "id": "g8s9_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do fish find more oxygen in cold water?",
+          "requiredEvidence": [
+            "the solubility increases with an increase in temperature",
+            "solubility of gases generally decreases"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t1c2_2_1",
+              "criterion": "Says that warming usually helps solids dissolve more but lets liquids hold less gas.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do fish find more oxygen in cold water?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s9_t1_c2",
+          "linksChecks": [
+            "chk_g8s9_t1c2_1_1",
+            "chk_g8s9_t1c2_2_1"
+          ],
+          "criterion": "Connects cold water holding more oxygen to enough oxygen for life in water.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t1c2",
+          "wrong": "Warm water dissolves more oxygen than cold water.",
+          "fix": "Gases become less soluble as temperature rises.",
+          "checkId": "mchk_misc_g8s9_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Warm water dissolves more oxygen than cold water.",
+          "fixCheckId": "mfix_misc_g8s9_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Gases become less soluble as temperature rises.",
+          "keyPointIds": [
+            "g8s9_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t1c2_1_1",
+            "chk_g8s9_t1c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s9_t1_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch9_t2_c1",
+      "topicId": "sci8_ch9_t2",
+      "topicTitle": "Density and Measurement",
+      "label": "Density and Relative Density",
+      "headingType": "heading",
+      "sourcePages": [
+        140,
+        141
+      ],
+      "conceptHash": "52f8fac8a1fd8711d491ce0afdc036c0fdaab4b24e774cb3a6dde8059d1d7db9",
+      "cardText": "We have learnt that matter is anything that possesses mass and occupies space (volume). Density is defined as the mass present in a unit volume of that substance. The density of a substance may be expressed mathematically using the formula: Mass Density = Volume The density of a substance is independent of its shape or size. However, it is dependent on temperature and pressure. Pressure primarily affects the density of gases, while its effect on solids and liquids is negligible. We express this fact by saying that the relative density of aluminium with respect to water is 2.7. It is a number without any units.",
+      "hint": "Why does an iron rod feel heavier than a wooden stick of the same size?",
+      "probe": "Explain density, its unit and relative density.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Density and Relative Density, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How is density calculated?",
+          "requiredEvidence": [
+            "mass present in a unit volume",
+            "independent of its shape or size"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c1_1_1",
+              "criterion": "Says that density is how much mass is packed into a volume, whatever the shape or size.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How is density calculated?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t2c1"
+          ]
+        },
+        {
+          "id": "g8s9_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is special about the number that compares a substance with water?",
+          "requiredEvidence": [
+            "relative density of aluminium with respect to water",
+            "a number without any units"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c1_2_1",
+              "criterion": "Says that relative density compares a material with water and is a plain number without units.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is special about the number that compares a substance with water?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t2c1",
+          "wrong": "Cutting a block in half halves its density.",
+          "fix": "Density does not depend on shape or size.",
+          "checkId": "mchk_misc_g8s9_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Cutting a block in half halves its density.",
+          "fixCheckId": "mfix_misc_g8s9_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Density does not depend on shape or size.",
+          "keyPointIds": [
+            "g8s9_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t2c1_1_1",
+            "chk_g8s9_t2c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch9_t2_c2",
+      "topicId": "sci8_ch9_t2",
+      "topicTitle": "Density and Measurement",
+      "label": "Measuring Mass and Volume",
+      "headingType": "heading",
+      "sourcePages": [
+        144,
+        146
+      ],
+      "conceptHash": "484df4f1c6697947908fb2838f7bc5e2b90d0506ceba1cbddc10a26d17896873",
+      "cardText": "On careful observation, you will notice that the water inside the measuring cylinder forms a curved surface. This curved surface is called the meniscus (Fig. 9.18). Read the mark on the measuring cylinder that coincides with the bottom of the meniscus for water or other colourless liquids. Subtract the initial volume from the final volume after the object is put into the measuring cylinder. This is the volume of the object.",
+      "hint": "How do we measure mass and volume?",
+      "probe": "Explain measuring cylinders, meniscus and finding the volume of irregular objects.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Measuring Mass and Volume, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where should your eyes be when reading water in a cylinder?",
+          "requiredEvidence": [
+            "curved surface is called the meniscus",
+            "coincides with the bottom of the meniscus"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c2_1_1",
+              "criterion": "Says that water in a measuring cylinder curves, and we read the mark at its lowest point.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should your eyes be when reading water in a cylinder?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t2c2"
+          ]
+        },
+        {
+          "id": "g8s9_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can you find the volume of a stone?",
+          "requiredEvidence": [
+            "Subtract the initial volume from the final volume"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c2_2_1",
+              "criterion": "Says that an odd shaped object's volume is the rise in water level when it goes in.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can you find the volume of a stone?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s9_t2_c2",
+          "linksChecks": [
+            "chk_g8s9_t2c2_1_1",
+            "chk_g8s9_t2c2_2_1"
+          ],
+          "criterion": "Connects putting an object into water to the rise in level that gives its volume.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t2c2",
+          "wrong": "The top of the meniscus is read for colourless water.",
+          "fix": "For colourless liquids the bottom of the meniscus is read.",
+          "checkId": "mchk_misc_g8s9_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: The top of the meniscus is read for colourless water.",
+          "fixCheckId": "mfix_misc_g8s9_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: For colourless liquids the bottom of the meniscus is read.",
+          "keyPointIds": [
+            "g8s9_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t2c2_1_1",
+            "chk_g8s9_t2c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s9_t2_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch9_t2_c3",
+      "topicId": "sci8_ch9_t2",
+      "topicTitle": "Density and Measurement",
+      "label": "Why Objects Float or Sink",
+      "headingType": "heading",
+      "sourcePages": [
+        140
+      ],
+      "conceptHash": "2062dc2504a007149e6fa264c42a074b25577ca88d376208236997983f1e2f4b",
+      "cardText": "Generally, it is believed that objects that float in a liquid are lighter and others that sink are heavier than the liquid. A wooden stick and an iron rod may be of the same size, yet the iron rod feels much heavier. When we say that iron is heavier than wood, we are referring to a special property known as density, which describes the heaviness of an object. However, the density of a substance is not the only factor that decides whether it will float or sink in a particular liquid.",
+      "hint": "Why does oil stay on top of water?",
+      "probe": "Explain floating and sinking using density.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Why Objects Float or Sink, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Two sticks of equal size feel very different in the hand. Which property explains this?",
+          "requiredEvidence": [
+            "known as density, which describes the heaviness",
+            "iron rod feels much heavier"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c3_1_1",
+              "criterion": "Says that density tells how heavy something is for its size.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Two sticks of equal size feel very different in the hand. Which property explains this?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t2_c3"
+          ]
+        },
+        {
+          "id": "g8s9_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Is heaviness for size the single reason something stays on top of a liquid?",
+          "requiredEvidence": [
+            "the only factor that decides whether it will"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t2c3_2_1",
+              "criterion": "Says that density matters for floating but is not the only thing that decides it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Is heaviness for size the single reason something stays on top of a liquid?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t2_c3",
+          "wrong": "Only the weight of an object decides whether it floats.",
+          "fix": "Density matters, and it is not the only factor either.",
+          "checkId": "mchk_misc_g8s9_t2_c3",
+          "checkCriterion": "The answer states or implies this wrong idea: Only the weight of an object decides whether it floats.",
+          "fixCheckId": "mfix_misc_g8s9_t2_c3",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Density matters, and it is not the only factor either.",
+          "keyPointIds": [
+            "g8s9_t2c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t2_c3"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t2c3_1_1",
+            "chk_g8s9_t2c3_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch9_t3_c1",
+      "topicId": "sci8_ch9_t3",
+      "topicTitle": "Temperature and Density",
+      "label": "How Temperature and Pressure Change Density",
+      "headingType": "heading",
+      "sourcePages": [
+        147,
+        148
+      ],
+      "conceptHash": "f15b0e3a2552ce9c7cd3788b4b8c79eecc85e33cdc99a84a045332cff245eb36",
+      "cardText": "This results in an increase in volume but there is no change in mass. Since the Density = Mass/Volume, upon heating, the volume increases and the density decreases. This explains why hot air moves up as it is less dense than the cool air around it. As a result, ice becomes lighter than liquid water and floats on its surface. This is important for animals living in lakes and oceans because ice floats, it forms a layer on top, keeping the water underneath warm enough for fish and other creatures to survive, even in extremely cold weather.",
+      "hint": "Why does ice float on water?",
+      "probe": "Explain the effect of temperature and pressure on density, and why ice floats.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain How Temperature and Pressure Change Density, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s9_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does warm air move upward?",
+          "requiredEvidence": [
+            "volume increases and the density decreases",
+            "hot air moves up as it is less dense"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t3c1_1_1",
+              "criterion": "Says that heating spreads a substance out so it gets less dense, which makes hot air rise.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does warm air move upward?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s9_t3c1"
+          ]
+        },
+        {
+          "id": "g8s9_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do fish survive under a frozen lake?",
+          "requiredEvidence": [
+            "ice becomes lighter than liquid water and floats",
+            "keeping the water underneath warm enough"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s9_t3c1_2_1",
+              "criterion": "Says that ice floats and covers the water, keeping creatures below alive in cold weather.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do fish survive under a frozen lake?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s9_t3_c1",
+          "linksChecks": [
+            "chk_g8s9_t3c1_1_1",
+            "chk_g8s9_t3c1_2_1"
+          ],
+          "criterion": "Connects ice floating on top to the water below staying warm enough for animals.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s9_t3c1",
+          "wrong": "Ice sinks in water because solids are always denser.",
+          "fix": "Ice expands and is less dense than liquid water, so it floats.",
+          "checkId": "mchk_misc_g8s9_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Ice sinks in water because solids are always denser.",
+          "fixCheckId": "mfix_misc_g8s9_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Ice expands and is less dense than liquid water, so it floats.",
+          "keyPointIds": [
+            "g8s9_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s9_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s9_t3c1_1_1",
+            "chk_g8s9_t3c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s9_t3_c1"
+          ]
+        ]
+      }
+    }
+  ]
+}

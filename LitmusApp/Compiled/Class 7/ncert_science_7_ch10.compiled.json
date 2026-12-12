@@ -1,0 +1,780 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch10.json",
+  "sourceSha256": "ca3ec0d774ee8e61edc80a9a43acea1868b9c299350f648a73f8a9e0b2cef171",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 10,
+  "chapterName": "Life Processes in Plants",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s10_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s10_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example chlorophyll, starch, photosynthesis, glucose, stomata, xylem.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "chlorophyll",
+    "starch",
+    "photosynthesis",
+    "glucose",
+    "stomata",
+    "xylem",
+    "phloem",
+    "respiration",
+    "carbon dioxide"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch10_t1_c1",
+      "topicId": "sci7_ch10_t1",
+      "topicTitle": "Growth and Food Making",
+      "label": "What Plants Need to Grow",
+      "headingType": "heading",
+      "sourcePages": [
+        139
+      ],
+      "conceptHash": "48126ee9206a08221ec706f35b52e966571a364cfdea1a7f6eccb5730acc973a",
+      "cardText": "As a plant grows, new leaves and branches emerge, its height increases and its stem thickens. In an experiment, three pots of chilli or tomato saplings were kept: one in sunlight with water, one in sunlight without water, and one in the dark with water. The plant in direct sunlight with adequate water grows better than the one kept in the dark; the plant without water may die even though it received sunlight. The results indicate that plants require both sunlight and water. An ancient Indian text named Vrikshayurveda records useful observations about plant growth, soil and agricultural practices.",
+      "hint": "What do plants need for growth?",
+      "probe": "Explain the pot experiment on sunlight and water.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain What Plants Need to Grow, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which two conditions did the three-pot experiment show to be necessary?",
+          "requiredEvidence": [
+            "require both sunlight and water"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t1c1_1_1",
+              "criterion": "States that plants need both sunlight and water, shown by comparing pots in sunlight, dark and without water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which two conditions did the three-pot experiment show to be necessary?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t1c1"
+          ]
+        },
+        {
+          "id": "g7s10_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What difference would you see between a plant kept in light and one kept in a cupboard?",
+          "requiredEvidence": [
+            "grows better than the one kept in the dark"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t1c1_1_1_b",
+              "criterion": "Says that a plant with light and water grows better than one kept in the dark.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What difference would you see between a plant kept in light and one kept in a cupboard?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s10_t1c1",
+          "linksChecks": [
+            "chk_g7s10_t1c1_1_1",
+            "chk_g7s10_t1c1_1_1_b"
+          ],
+          "criterion": "Connects sunlight and water to healthy plant growth.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t1c1",
+          "wrong": "Plants grow equally well in the dark if they are watered.",
+          "fix": "Plants require both sunlight and water; the plant kept in the dark does not grow as well.",
+          "checkId": "mchk_misc_g7s10_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Plants grow equally well in the dark if they are watered.",
+          "fixCheckId": "mfix_misc_g7s10_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Plants require both sunlight and water; the plant kept in the dark does not grow as well.",
+          "keyPointIds": [
+            "g7s10_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t1c1_1_1",
+            "chk_g7s10_t1c1_1_1_b"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s10_t1c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch10_t1_c2",
+      "topicId": "sci7_ch10_t1",
+      "topicTitle": "Growth and Food Making",
+      "label": "Leaves as Food Factories and the Starch Test",
+      "headingType": "heading",
+      "sourcePages": [
+        140,
+        141,
+        143
+      ],
+      "conceptHash": "94ecf965bb1472f61807beff7955cca3828835851db1346254ec51812e0e19c2",
+      "cardText": "Plants store food in the form of starch, a type of carbohydrate, produced in the leaves, which are generally broad and flat and mostly green because of the green pigment chlorophyll, which helps in capturing sunlight efficiently. A leaf is decolourised and tested with iodine solution: a blue-black colour indicates starch. Green patches of a leaf kept in sunlight turn blue-black, but non-green patches do not, and a leaf kept in the dark shows no blue-black colour even on green patches. So chlorophyll helps in preparing starch in the presence of sunlight, and leaves are called ‘food factories’ of plants.",
+      "hint": "Why are leaves called food factories?",
+      "probe": "Explain chlorophyll and the iodine test for starch.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Leaves as Food Factories and the Starch Test, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which green pigment captures the sunlight in a leaf?",
+          "requiredEvidence": [
+            "green pigment chlorophyll",
+            "food factories"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t1c2_1_1",
+              "criterion": "States that chlorophyll captures sunlight and helps leaves make starch.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which green pigment captures the sunlight in a leaf?"
+            },
+            {
+              "id": "chk_g7s10_t1c2_1_2",
+              "criterion": "States that leaves are called food factories.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which green pigment captures the sunlight in a leaf?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t1c2"
+          ]
+        },
+        {
+          "id": "g7s10_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What colour does iodine give with starch?",
+          "requiredEvidence": [
+            "blue-black colour indicates starch"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t1c2_2_1",
+              "criterion": "States that a blue-black colour with iodine indicates starch.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What colour does iodine give with starch?"
+            },
+            {
+              "id": "chk_g7s10_t1c2_2_2",
+              "criterion": "States that green patches in sunlight test positive for starch.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What colour does iodine give with starch?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s10_t1c2",
+          "linksChecks": [
+            "chk_g7s10_t1c2_1_1",
+            "chk_g7s10_t1c2_2_1"
+          ],
+          "criterion": "Connects chlorophyll catching sunlight to starch being made in leaves.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t1c2",
+          "wrong": "Non-green patches of a leaf make as much starch as green ones.",
+          "fix": "Non-green patches do not turn blue-black; chlorophyll in green parts is needed to make starch.",
+          "checkId": "mchk_misc_g7s10_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Non-green patches of a leaf make as much starch as green ones.",
+          "fixCheckId": "mfix_misc_g7s10_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Non-green patches do not turn blue-black; chlorophyll in green parts is needed to make starch.",
+          "keyPointIds": [
+            "g7s10_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t1c2_1_1",
+            "chk_g7s10_t1c2_1_2",
+            "chk_g7s10_t1c2_2_1",
+            "chk_g7s10_t1c2_2_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s10_t1c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch10_t2_c1",
+      "topicId": "sci7_ch10_t2",
+      "topicTitle": "Photosynthesis",
+      "label": "Photosynthesis",
+      "headingType": "heading",
+      "sourcePages": [
+        144,
+        145,
+        146
+      ],
+      "conceptHash": "1f01f59f685208b627a3845baff24c2bbaf71ce5376340de9e2877a9bd60fcc6",
+      "cardText": "Sunlight, water, chlorophyll and carbon dioxide are essential for the synthesis of food in plants. The process by which plants prepare food in the presence of sunlight and chlorophyll is called photosynthesis. Caustic soda absorbs carbon dioxide, and the part of a destarched leaf inside a bottle with caustic soda does not turn blue-black, showing that carbon dioxide is essential. During photosynthesis food is produced in the form of glucose, a simple carbohydrate, which serves as an instant source of energy and is later converted into starch for storage. Word equation: Carbon dioxide + Water, with sunlight and chlorophyll, gives Glucose + Oxygen. Oxygen is released: the gas collected from a water plant in sunlight makes a lit matchstick burn with an intense flame.",
+      "hint": "How do plants make food, and what do they release?",
+      "probe": "Explain photosynthesis, its requirements and products.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Photosynthesis, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the process by which green leaves make food called?",
+          "requiredEvidence": [
+            "carbon dioxide are essential",
+            "called photosynthesis"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t2c1_1_1",
+              "criterion": "States that photosynthesis makes food from carbon dioxide and water with sunlight and chlorophyll.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the process by which green leaves make food called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t2c1"
+          ]
+        },
+        {
+          "id": "g7s10_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In what form is food first produced in photosynthesis?",
+          "requiredEvidence": [
+            "glucose",
+            "starch for storage"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t2c1_2_1",
+              "criterion": "States that photosynthesis produces glucose, later stored as starch.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In what form is food first produced in photosynthesis?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s10_t2c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which gas do leaves give off while making food?",
+          "requiredEvidence": [
+            "Oxygen is released"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t2c1_3_1",
+              "criterion": "States that oxygen is released during photosynthesis, shown by the matchstick test.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which gas do leaves give off while making food?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s10_t2c1",
+          "linksChecks": [
+            "chk_g7s10_t2c1_1_1",
+            "chk_g7s10_t2c1_2_1",
+            "chk_g7s10_t2c1_3_1"
+          ],
+          "criterion": "Connects sunlight, water and carbon dioxide to glucose, starch and oxygen.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t2c1",
+          "wrong": "Plants take in oxygen and release carbon dioxide to make food.",
+          "fix": "In photosynthesis plants take in carbon dioxide and release oxygen.",
+          "checkId": "mchk_misc_g7s10_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Plants take in oxygen and release carbon dioxide to make food.",
+          "fixCheckId": "mfix_misc_g7s10_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In photosynthesis plants take in carbon dioxide and release oxygen.",
+          "keyPointIds": [
+            "g7s10_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t2c1_1_1",
+            "chk_g7s10_t2c1_2_1",
+            "chk_g7s10_t2c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s10_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch10_t2_c2",
+      "topicId": "sci7_ch10_t2",
+      "topicTitle": "Photosynthesis",
+      "label": "Stomata and Gas Exchange",
+      "headingType": "heading",
+      "sourcePages": [
+        146,
+        147
+      ],
+      "conceptHash": "27f2053a8fca66d86e1030946f5d17a2fd3eb77e3a2d8cf28cfc0692a337d6d6",
+      "cardText": "Photosynthesis requires carbon dioxide and releases oxygen. A thin peel from the lower side of a leaf, put on a slide with a drop of ink and observed under a microscope, shows tiny pores. These pores are called stomata. Stomata, present on the surface of leaves, help in the exchange of gases, both during photosynthesis and respiration.",
+      "hint": "How do gases enter and leave a leaf?",
+      "probe": "Explain what stomata are and what they do.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Stomata and Gas Exchange, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are the tiny pores on a leaf’s surface called, and what do they do?",
+          "requiredEvidence": [
+            "called stomata",
+            "exchange of gases"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t2c2_1_1",
+              "criterion": "States that stomata are pores on leaf surfaces that help exchange gases.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are the tiny pores on a leaf’s surface called, and what do they do?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t2c2"
+          ]
+        },
+        {
+          "id": "g7s10_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which gases move in and out of a leaf while it makes food?",
+          "requiredEvidence": [
+            "requires carbon dioxide and releases oxygen"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t2c2_1_1_b",
+              "criterion": "Says that making food takes in carbon dioxide and gives out oxygen.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which gases move in and out of a leaf while it makes food?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t2c2",
+          "wrong": "Gases enter leaves through the roots.",
+          "fix": "Gases are exchanged through tiny pores called stomata on the leaf surface.",
+          "checkId": "mchk_misc_g7s10_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Gases enter leaves through the roots.",
+          "fixCheckId": "mfix_misc_g7s10_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Gases are exchanged through tiny pores called stomata on the leaf surface.",
+          "keyPointIds": [
+            "g7s10_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t2c2_1_1",
+            "chk_g7s10_t2c2_1_1_b"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch10_t3_c1",
+      "topicId": "sci7_ch10_t3",
+      "topicTitle": "Transport and Respiration",
+      "label": "Transport in Plants: Xylem and Phloem",
+      "headingType": "heading",
+      "sourcePages": [
+        148
+      ],
+      "conceptHash": "2555cc4eb3d19c0d93fcb169f01465751660962cb4665ebb86839b7012147464",
+      "cardText": "Water, along with minerals present in the soil, is taken up by the roots of a plant. When a twig is kept in water with red ink, the stem, leaves and flowers turn red, because thin tube-like structures called xylem carry water and dissolved minerals up the stem to the leaves and other parts. The food prepared by plants in the leaves is transported to all parts of the plant through another set of thin tube-like structures called the phloem. The transported food may be stored in other parts, such as seeds and roots.",
+      "hint": "How do water and food move through a plant?",
+      "probe": "Explain the roles of xylem and phloem.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Transport in Plants: Xylem and Phloem, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which tubes carry water upwards in a plant?",
+          "requiredEvidence": [
+            "called xylem"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t3c1_1_1",
+              "criterion": "States that the xylem transports water and minerals from roots to leaves and other parts.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which tubes carry water upwards in a plant?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t3c1"
+          ]
+        },
+        {
+          "id": "g7s10_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which tissue carries food from the leaves to the roots?",
+          "requiredEvidence": [
+            "called the phloem"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t3c1_2_1",
+              "criterion": "States that phloem transports food from leaves to all parts, and food may be stored.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which tissue carries food from the leaves to the roots?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s10_t3c1",
+          "linksChecks": [
+            "chk_g7s10_t3c1_1_1",
+            "chk_g7s10_t3c1_2_1"
+          ],
+          "criterion": "Connects roots taking in water to xylem and phloem carrying materials through the plant.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t3c1",
+          "wrong": "Phloem carries water and minerals up from the roots.",
+          "fix": "Xylem carries water and minerals; phloem carries food.",
+          "checkId": "mchk_misc_g7s10_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Phloem carries water and minerals up from the roots.",
+          "fixCheckId": "mfix_misc_g7s10_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Xylem carries water and minerals; phloem carries food.",
+          "keyPointIds": [
+            "g7s10_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t3c1_1_1",
+            "chk_g7s10_t3c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s10_t3c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch10_t3_c2",
+      "topicId": "sci7_ch10_t3",
+      "topicTitle": "Transport and Respiration",
+      "label": "Respiration in Plants",
+      "headingType": "heading",
+      "sourcePages": [
+        149
+      ],
+      "conceptHash": "5f631be1e7c57021a4d74b0f312394b5bcb3b58c5f287de4ac0d1c8c8b233169",
+      "cardText": "Soaked moong bean seeds in a flask produce extra carbon dioxide as they respire, which turns lime water milky. During respiration, glucose is broken down in the presence of oxygen, releasing carbon dioxide, water and energy: Glucose + Oxygen gives Carbon dioxide + Water + Energy. The energy produced is used by plants for their growth and development. All parts of a plant, green or non-green, carry out respiration.",
+      "hint": "Do plants respire?",
+      "probe": "Explain respiration in plants and its products.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Respiration in Plants, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s10_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do germinating seeds give off that turns lime water milky?",
+          "requiredEvidence": [
+            "glucose is broken down",
+            "releasing carbon dioxide, water and energy"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t3c2_1_1",
+              "criterion": "States that respiration breaks down glucose with oxygen to release carbon dioxide, water and energy.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do germinating seeds give off that turns lime water milky?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s10_t3c2"
+          ]
+        },
+        {
+          "id": "g7s10_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Do only the green parts of a plant respire?",
+          "requiredEvidence": [
+            "green or non-green"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s10_t3c2_2_1",
+              "criterion": "States that all parts of a plant respire.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Do only the green parts of a plant respire?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s10_t3c2",
+          "linksChecks": [
+            "chk_g7s10_t3c2_1_1",
+            "chk_g7s10_t3c2_2_1"
+          ],
+          "criterion": "Connects breaking down glucose with oxygen to energy for the plant.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s10_t3c2",
+          "wrong": "Plants only photosynthesise and never respire.",
+          "fix": "All parts of a plant respire, using oxygen and releasing carbon dioxide.",
+          "checkId": "mchk_misc_g7s10_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Plants only photosynthesise and never respire.",
+          "fixCheckId": "mfix_misc_g7s10_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: All parts of a plant respire, using oxygen and releasing carbon dioxide.",
+          "keyPointIds": [
+            "g7s10_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s10_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s10_t3c2_1_1",
+            "chk_g7s10_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s10_t3c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

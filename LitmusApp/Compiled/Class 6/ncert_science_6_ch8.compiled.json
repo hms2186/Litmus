@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch8.json",
-  "sourceSha256": "277a064db773e7ccdb47c6a783398cedf97d13bc8f6cdc77a37236f4e57b0bdb",
+  "sourceSha256": "30758e6ead91a3cec940d55c2a4e45aeeb5a1bf9e2372cfcffa66b4ccf140c6a",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -193,7 +193,7 @@
       "sourcePages": [
         145
       ],
-      "conceptHash": "bb6e0232b9d60b69ab3f693d22506837e5c5e33315881ffe13d4d29a6249fff2",
+      "conceptHash": "de70315e64c0135d9d31fdd45f232f4fc558396cd0d17cba2e7bbb162bd949aa",
       "cardText": "Water that is left on a steel plate does not seep through it; it gets converted into a gaseous state called water vapour. The process of conversion of water into its vapour state is called evaporation. The process of evaporation takes place continuously, even at room temperature. Drying of wet clothes, mopped floor, and sweat on our body are some examples of it. The water sprinkled on a hot pan gets converted into steam. Steam is actually water vapour, some part of which converts into water droplets. Water vapour is actually invisible but the presence of tiny droplets of water in the steam makes it visible.",
       "hint": "Where does water go when it disappears from a plate or a puddle?",
       "probe": "Explain what evaporation is and give examples.",
@@ -251,7 +251,7 @@
             },
             {
               "id": "chk_g6s8_evap_examples",
-              "criterion": "Gives examples of evaporation such as drying clothes, a mopped floor or sweat.",
+              "criterion": "Gives examples of evaporation from daily life.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Give an example of evaporation that you see at home."
@@ -284,7 +284,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t2c1",
+          "linksChecks": [
+            "chk_g6s8_evaporation",
+            "chk_g6s8_continuous"
+          ],
+          "criterion": "Connects water left in the open to turning into vapour and disappearing.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_seeps",
@@ -320,7 +330,8 @@
         ],
         "b": [
           [
-            "chk_g6s8_steam_visible"
+            "chk_g6s8_steam_visible",
+            "lnk_g6s8_t2c1"
           ]
         ]
       }
@@ -336,7 +347,7 @@
         149,
         150
       ],
-      "conceptHash": "cbbe5957a4e09b048590988e935f131c6dd5788831c422aaace64446351e1575",
+      "conceptHash": "e27dfdb57319b3842d9d0a51f66fc70141dc9ffe9b28eb41a981329be46dc451",
       "cardText": "When the water vapour present in the air comes in contact with a cold surface, it forms water droplets. The process of conversion of water vapour into its liquid state is called condensation. Dew drops on plants are formed this way. When we boil water in a half-filled utensil and cover it with a steel plate, some water drops accumulate on the inner side of the steel plate. In the activity with a glass tumbler of cold water and ice cubes, water vapour from the air comes in contact with the cold surface of the glass tumbler and gets converted into water droplets. The amount of water vapour in the air is also known as humidity. The water level in the glass tumbler does not go down, so water is not seeping from the glass tumbler and the extra water is getting collected because of condensation.",
       "hint": "Why do water droplets appear on the outside of a glass of cold water?",
       "probe": "Explain condensation and why droplets form on a cold glass.",
@@ -433,7 +444,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t2c2",
+          "linksChecks": [
+            "chk_g6s8_condensation",
+            "chk_g6s8_tumbler_condensation"
+          ],
+          "criterion": "Connects water vapour meeting a cold surface to forming droplets.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_ice_melted_out",
@@ -470,7 +491,8 @@
         ],
         "b": [
           [
-            "chk_g6s8_humidity"
+            "chk_g6s8_humidity",
+            "lnk_g6s8_t2c2"
           ]
         ]
       }
@@ -484,7 +506,7 @@
       "sourcePages": [
         152
       ],
-      "conceptHash": "523f84b69cf658dfb6eeda2de8d52d93bd2f4b905d414d1cb27b4ef58b699cc4",
+      "conceptHash": "d15c7d094d788c8f7e090b31b604e37d2daf25231d0a422b69f74314ea9194af",
       "cardText": "If we have to change ice into water, and water into water vapour, we have to supply heat to it. If we want to change water into ice, we place water in a cold environment, such as a freezer. Water freezes and is converted into ice. If we take the ice out of the freezer, it melts and is converted into water. A candle, which is made of wax, can also change from solid to liquid. Hence, we can see that water and other substances change their states on heating or cooling. The process of conversion of a solid into liquid state is called melting. The process of conversion of liquid into solid state is called freezing.",
       "hint": "How do substances change between solid and liquid?",
       "probe": "Explain melting and freezing and what causes them.",
@@ -551,7 +573,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t2c3",
+          "linksChecks": [
+            "chk_g6s8_melting",
+            "chk_g6s8_heating_cooling"
+          ],
+          "criterion": "Connects adding or removing heat to water melting or freezing.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_melt_cool",
@@ -585,7 +617,11 @@
             "chk_g6s8_heating_cooling"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s8_t2c3"
+          ]
+        ]
       }
     },
     {
@@ -599,7 +635,7 @@
         155,
         156
       ],
-      "conceptHash": "d5cf33a2ec6b0a05aece50bcda781f5c8ee14fc970a3830883cd1788061a28c1",
+      "conceptHash": "ccc802c9739db446fbc52a12f9ee2ea2d2b9e42927ef040b01d7304d7a7acc33",
       "cardText": "If you spread out water on a plate, its area exposed to air is larger. Therefore, evaporation is faster. Water evaporates faster from a cap kept in sunlight compared to a cap kept in shade. Clothes dry faster on a windy day. With the increase in the movement of air, water evaporates faster. On a rainy day, water evaporates slowly. If the amount of water in the air is already high (more humidity), water evaporates slowly. Water seeps through the surface of an earthen pot and evaporates, which imparts a cooling effect on the water. Sprinkling water on the floor or the roof during summer to cool it is another example of the cooling effect. We feel cooler sitting under a fan because the wind helps the sweat to evaporate and cools us.",
       "hint": "What makes water evaporate faster or slower, and what does evaporation do?",
       "probe": "Explain the conditions that affect evaporation and the cooling effect of evaporation.",
@@ -692,7 +728,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t2c4",
+          "linksChecks": [
+            "chk_g6s8_area",
+            "chk_g6s8_humidity_slow",
+            "chk_g6s8_cooling"
+          ],
+          "criterion": "Connects more area, sunlight and wind to faster evaporation and cooling.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_rain_faster",
@@ -727,7 +774,11 @@
             "chk_g6s8_cooling"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s8_t2c4"
+          ]
+        ]
       }
     },
     {
@@ -740,7 +791,7 @@
         157,
         158
       ],
-      "conceptHash": "768c9213359d727d933779f2515c0c326c59f60f4252002fdd2f7074efd8c1c1",
+      "conceptHash": "69765f2af1d0c306976772b861cbe1320aac06ae3d179b7e093bb007c0a6b8de",
       "cardText": "When air moves higher above the Earth’s surface, it becomes cooler and cooler. At certain heights, the air gets so cool that the water vapour in it turns into droplets which are generally formed around dust particles. These small droplets float in the air and form clouds. Many droplets join together to form bigger drops of water. Some drops get so heavy that they start falling. These falling water drops are what we call rain. Under special conditions, it might also fall as hail or snow. Water vapour is lighter than air, causing it to rise. In an activity with a bottle, the burnt newspaper provides very small invisible dust particles, around which water vapour condenses and forms clouds.",
       "hint": "How are clouds and rain formed?",
       "probe": "Explain how clouds form and how rain falls.",
@@ -815,7 +866,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t3c1",
+          "linksChecks": [
+            "chk_g6s8_rises",
+            "chk_g6s8_clouds"
+          ],
+          "criterion": "Connects rising vapour cooling high up to forming clouds and then rain.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_clouds_smoke",
@@ -850,7 +911,11 @@
             "chk_g6s8_rain"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s8_t3c1"
+          ]
+        ]
       }
     },
     {
@@ -862,7 +927,7 @@
       "sourcePages": [
         159
       ],
-      "conceptHash": "bc8b443742e181573f4a22125dd020e76105f85b532bf21e800295e894d861ee",
+      "conceptHash": "c038d1107c53ff9b750b30faa20a44b712719fabe92e808a1277dff7cdcac7f8",
       "cardText": "The water from the ocean and the Earth’s surface evaporates into the atmosphere as vapour and returns as rain, hail or snow, ultimately flowing back to the oceans. This circulation of water is known as the water cycle. Only a small portion of water available on the Earth is fit for use by plants, animals and humans. Most of the water is in the oceans and it cannot be used directly. The increasing demand for water causes its shortage in many parts of the world. Hence, it is very important to use water wisely and avoid wasting it. Let us keep our water bodies free from pollution.",
       "hint": "What is the water cycle, and why must we use water wisely?",
       "probe": "Explain the water cycle and why water should be used wisely.",
@@ -929,7 +994,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s8_t3c2",
+          "linksChecks": [
+            "chk_g6s8_water_cycle",
+            "chk_g6s8_small_portion"
+          ],
+          "criterion": "Connects evaporation, rain and flow back to the sea as one repeating cycle.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s8_water_used_up",
@@ -963,7 +1038,11 @@
             "chk_g6s8_use_wisely"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s8_t3c2"
+          ]
+        ]
       }
     }
   ]

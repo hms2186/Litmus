@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_6_ch7.json",
-  "sourceSha256": "4ac01d2899569290fbf2cbdfb4e8e843f00f33681a33a8df704df6bef3fad067",
+  "sourceSha256": "c1dc064b83b5bccfccafb88be99e7bd0096ab459d0cf2a0a4abefd8c0389b4a6",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -470,7 +470,7 @@
         108,
         109
       ],
-      "conceptHash": "718f2e3d1c40265002b922f56b8581404b60ff5aaafeb7d0149e50b30df82b87",
+      "conceptHash": "4d28c2174fbc5bdcb902b536b0bf4e73ccb00af15e2cb8ecf3ebac3182564e1a",
       "cardText": "Early Vedic society was organised in different janas or ‘clans’, that is, larger groups of people. The Ṛig Veda alone lists over 30 such janas — for instance, the Bharatas, the Purus, the Kurus, the Yadus and the Turvaśhas. Each clan was associated with a particular region of the northwest part of the Subcontinent. Not much is known of how these janas governed their society. The Vedas only give us a few clues through words like rājā (a king or ruler), sabhā and samiti, both of which refer to a collective gathering or assembly. Many professions are mentioned in the Vedic texts, such as agriculturist, weaver, potter, builder, carpenter, healer, dancer, barber, priest, etc.",
       "hint": "How was early Vedic society organised?",
       "probe": "Describe how early Vedic society was organised and what professions it had.",
@@ -495,7 +495,7 @@
           "checks": [
             {
               "id": "chk_g6ch7_janas",
-              "criterion": "States that early Vedic society was organised in janas, or clans, and the Ṛig Veda lists over 30 of them.",
+              "criterion": "States that early Vedic society was organised into many clans called janas.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What were the larger groups of people called in early Vedic society?"
@@ -552,7 +552,7 @@
           "checks": [
             {
               "id": "chk_g6ch7_professions",
-              "criterion": "Names some professions mentioned in the Vedic texts, such as weaver, potter, carpenter or healer.",
+              "criterion": "Names professions mentioned in the Vedic texts.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name some professions mentioned in the Vedic texts."
@@ -762,7 +762,7 @@
         113,
         114
       ],
-      "conceptHash": "bc61af9445bd5033d63e098494769f17549d7a60c1e5e41fb656fce3296eda92",
+      "conceptHash": "6e6dcea6c7bf2706729660d606d95f9c272b354012328f91e18e19adf87b28e0",
       "cardText": "Other schools of thought also emerged, which did not accept the authority of the Vedas and developed their own systems. One of them is Buddhism. About two-and-a-half millenniums ago, a young prince named Siddhārtha Gautama was born in Lumbini. He grew up living a protected life in the palace. One day he came across an old man, a sick man, and a dead body, and also saw an ascetic who appeared to be happy and at peace. Siddhārtha decided to give up his palace life and searched for the root cause of suffering in human life. After meditating under a pipal tree at Bodh Gaya, he attained enlightenment; he realised that avidyā (ignorance) and attachment are the source of human suffering. He became known as the ‘Buddha’, which means the ‘enlightened’ or ‘awakened’ one. The Buddha taught ahimsa, which originally means ‘non-hurting’. He founded the Sangha, a community of monks and, later, nuns.",
       "hint": "Who was the Buddha and what did he realise?",
       "probe": "Explain how Siddhārtha became the Buddha and what he taught.",
@@ -868,7 +868,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch7_t2c1",
+          "linksChecks": [
+            "chk_g6ch7_buddhism_not_vedic",
+            "chk_g6ch7_cause_suffering",
+            "chk_g6ch7_ahimsa"
+          ],
+          "criterion": "Connects seeing suffering to the search for its cause and the Buddha's teaching.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch7_buddhism_vedas",
@@ -905,7 +916,11 @@
             "chk_g6ch7_sangha"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch7_t2c1"
+          ]
+        ]
       }
     },
     {
@@ -918,7 +933,7 @@
         115,
         116
       ],
-      "conceptHash": "551d9010a708268c5eca246b85aafa8f5ff658d4db0aae87054f1a699e77bd37",
+      "conceptHash": "1e92bbedda654e439c9067168445b4c9898e0df4e07a3d6e4299e1624702f682",
       "cardText": "Jainism is another important school of thought that became widespread at the same time, although its roots are said to be much more ancient. Prince Vardhamāna was born into a royal family in the early 6th century BCE, near the city of Vaiśhālī, in modern-day Bihar. At the age of 30, he decided to leave his home and go in search of spiritual knowledge. After 12 years of ascetic discipline, he achieved ‘infinite knowledge’ or supreme wisdom and became known as ‘Mahāvīra’, or ‘great hero’. The word ‘Jain’ comes from jina, meaning ‘conqueror’, which refers to the conquest of ignorance and attachments. Jain teachings include ahimsa, anekāntavāda and aparigraha. Anekāntavāda means ‘not just one’ aspect or perspective: the truth has many aspects. Aparigraha means ‘non-possession’ and advises detachment from material possessions.",
       "hint": "Who was Mahāvīra and what are the main Jain teachings?",
       "probe": "Explain who Mahāvīra was and the main Jain teachings.",
@@ -943,14 +958,14 @@
           "checks": [
             {
               "id": "chk_g6ch7_vardhamana",
-              "criterion": "States that Mahāvīra was born Prince Vardhamāna and left home at the age of 30 in search of spiritual knowledge.",
+              "criterion": "States that Mahāvīra was born Prince Vardhamāna and left home as a young man to seek spiritual knowledge.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was Mahāvīra’s name before he became Mahāvīra, and what does Mahāvīra mean?"
             },
             {
               "id": "chk_g6ch7_mahavira_name",
-              "criterion": "States that after 12 years of ascetic discipline he achieved supreme wisdom and became known as Mahāvīra, or great hero.",
+              "criterion": "States that after long years of strict discipline he reached supreme wisdom and was called Mahāvīra, the great hero.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "What was Mahāvīra’s name before he became Mahāvīra, and what does Mahāvīra mean?"
@@ -1016,7 +1031,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch7_t2c2",
+          "linksChecks": [
+            "chk_g6ch7_vardhamana",
+            "chk_g6ch7_jina",
+            "chk_g6ch7_anekanta"
+          ],
+          "criterion": "Connects leaving home and long discipline to gaining wisdom and teaching it.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch7_jina_territory",
@@ -1052,7 +1078,11 @@
             "chk_g6ch7_aparigraha"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch7_t2c2"
+          ]
+        ]
       }
     },
     {
@@ -1066,7 +1096,7 @@
         119,
         120
       ],
-      "conceptHash": "a239a60348a467e2c8f3665e7d0e8c480b53c12ed19900c1d2f5d7039df36734",
+      "conceptHash": "367c60c8d2a56cc367abc1910398d6add6cbaf8a080faee0dce9f0ae21e9e5fe",
       "cardText": "In both Buddhism and Jainism, ahimsa means much more than refraining from physical violence against a person or an animal. It also means refraining from violence in thought, such as having ill feelings towards anyone. There were yet other schools of thought at the time. For example, the ‘Chārvāka’ school believed that this material world is the only thing that exists, and therefore there can be no life after death. This school does not seem to have gained much popularity and it disappeared with time. We mention it to show that there was a wide diversity of intellectual or spiritual belief systems; people were free to choose what suited them. Although the Vedic, Buddhist and Jain schools had important differences, they also shared some common concepts, such as dharma, karma, rebirth, the search for an end to suffering and ignorance, and many important values.",
       "hint": "What did the Vedic, Buddhist and Jain schools share?",
       "probe": "Explain what the Vedic, Buddhist and Jain schools had in common and how diverse the schools of thought were.",
@@ -1140,7 +1170,7 @@
           "checks": [
             {
               "id": "chk_g6ch7_common",
-              "criterion": "Names shared concepts such as dharma, karma, rebirth or the search for an end to suffering and ignorance.",
+              "criterion": "Names ideas shared by these schools of thought.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name some concepts shared by the Vedic, Buddhist and Jain schools."
@@ -1338,7 +1368,7 @@
         121,
         122
       ],
-      "conceptHash": "bba1a0dc05180e794c7d0497f4737f577921128c0aa03477251fe3edf1657ed3",
+      "conceptHash": "4081ba49a574a2a8ed0abca3dfcedf48f22de8d07c5c785c1300907b93a114e3",
       "cardText": "There has been a constant interaction between folk and tribal traditions, and the leading schools of thought. Deities, concepts, legends and rituals have been freely exchanged in both directions. For instance, according to tradition, Jagannath, worshipped at Puri, was originally a tribal deity. Some tribes adopted Hindu deities long ago. Folk, tribal and Hindu belief systems have many similar concepts. In all three, elements of nature such as mountains, rivers, trees, plants and animals, and some stones too, are regarded as sacred, because there is consciousness behind all of them. But despite this multiplicity of deities, many tribal groups have a concept of a higher divinity or supreme being. Clearly, the result of this long interaction has been mutual enrichment.",
       "hint": "How have tribal and Hindu traditions influenced each other?",
       "probe": "Explain how folk, tribal and Hindu traditions have interacted over time.",
@@ -1370,7 +1400,7 @@
             },
             {
               "id": "chk_g6ch7_jagannath",
-              "criterion": "Gives an example, such as Jagannath at Puri, originally a tribal deity.",
+              "criterion": "Gives an example of a tribal deity taken into wider worship.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Did ideas flow only from Hinduism to tribal traditions, or both ways?"

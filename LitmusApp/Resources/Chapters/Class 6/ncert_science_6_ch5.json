@@ -59,7 +59,17 @@
           "hint": "Why do different people get different numbers when they measure with their handspans?",
           "probe": "Explain what a unit is and why we need standard units.",
           "causeChain": "Each friend gets a different number of handspans -> their handspans are different sizes -> a measurement has a number and a unit -> units like hand, foot or fist differ from person to person -> so we need a unit that is the same for everyone",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6s5_t1c1",
+              "linksChecks": [
+                "chk_g6s5_number_unit",
+                "chk_g6s5_differ"
+              ],
+              "criterion": "Connects different handspan sizes to different results and the need for standard units.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6s5_t1c1_kp1",
@@ -100,7 +110,7 @@
                 "checks": [
                   {
                     "id": "chk_g6s5_differ",
-                    "criterion": "States that units such as handspan, foot or fist differ from person to person.",
+                    "criterion": "States that body based units of length differ from person to person.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -115,7 +125,11 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.1: Use of handspan",
+            "Table 5.1: Measuring the length of the table",
+            "handspan, foot, fist"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -240,7 +254,7 @@
                 "checks": [
                   {
                     "id": "chk_g6s5_conversions",
-                    "criterion": "States the relations 1 km = 1000 m, 1 m = 100 cm and 1 cm = 10 mm.",
+                    "criterion": "States how the kilometre, metre, centimetre and millimetre are related as bigger and smaller units.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -249,7 +263,11 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.3: Look carefully at the 15-cm scale",
+            "Fig. 5.2: A metre scale",
+            "1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -308,7 +326,17 @@
           "hint": "How do we measure length correctly?",
           "probe": "Explain how to choose a scale and use it correctly, including a scale with a broken end.",
           "causeChain": "Use an appropriate scale for the length -> place the scale in contact with the object along its length -> keep your eye directly above the mark you read -> if the end is broken, start from another full mark and subtract that reading",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6s5_t1c3",
+              "linksChecks": [
+                "chk_g6s5_right_scale",
+                "chk_g6s5_place_scale"
+              ],
+              "criterion": "Connects placing the scale and eye correctly to an accurate measurement.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6s5_t1c3_kp1",
@@ -388,7 +416,13 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.4: Method of placing the scale",
+            "Fig. 5.5: Correct position of the eye is ‘B’",
+            "Fig. 5.6: Correct method of placing the scale with broken end",
+            "Activity 5.1: Let us measure",
+            "Table 5.2: Measuring lengths"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -460,7 +494,17 @@
           "hint": "How can the length of a curved line be measured?",
           "probe": "Explain how to measure a curved line.",
           "causeChain": "A curved line cannot be laid straight along a scale -> use a flexible measuring tape or a thread along the curve -> straighten the thread and measure it with a metre scale",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6s5_t1c4",
+              "linksChecks": [
+                "chk_g6s5_curved",
+                "chk_g6s5_curved_b"
+              ],
+              "criterion": "Connects laying a thread on a curve to finding its length with a scale.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6s5_t1c4_kp1",
@@ -486,9 +530,35 @@
                   "misc_g6s5_curved_scale"
                 ]
               }
+            },
+            {
+              "id": "g6s5_t1c4_kp2",
+              "weight": 2,
+              "role": "core",
+              "text": "The thread can then be straightened and its length can be measured using a metre scale.",
+              "followUp": "After the thread has followed the bend, how do you find out how long it was?",
+              "assessment": {
+                "requiredEvidence": [
+                  "its length can be measured using a metre scale"
+                ],
+                "passRule": "allRequired",
+                "checks": [
+                  {
+                    "id": "chk_g6s5_curved_b",
+                    "criterion": "Says that a thread laid on a curve is straightened and then measured with a scale.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.7: House decorated with string lights",
+            "Fig. 5.8: Measuring the length of a curved line",
+            "Fig. 5.9: Location of bus stand, school, garden and houses of Deepa and her friends"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -539,6 +609,13 @@
               "supports": [
                 "g6s5_t1c4_kp1"
               ]
+            },
+            {
+              "page": 87,
+              "quote": "In the case of a curved line, measurements can be made with the help of a flexible measuring tape or by using a thread as shown in Fig. 5.8.",
+              "supports": [
+                "g6s5_t1c4_kp2"
+              ]
             }
           ]
         }
@@ -560,7 +637,17 @@
           "hint": "What is a reference point and why do we need one?",
           "probe": "Explain what a reference point is and why it is needed to describe position.",
           "causeChain": "Friends measured distance from different houses and disagreed -> distances from the same point would agree -> a fixed object or point used for stating distance is a reference point -> kilometre stones give distance from Delhi, the reference point",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6s5_t2c1",
+              "linksChecks": [
+                "chk_g6s5_reference_point",
+                "chk_g6s5_different_points"
+              ],
+              "criterion": "Connects choosing a reference point to describing position and agreeing on distance.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6s5_t2c1_kp1",
@@ -611,7 +698,11 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.10: A measuring tape Reference Point",
+            "Fig. 5.11: Drawing lines for Kabaddi court",
+            "Fig. 5.13: Positions of kilometre stones with respect to Delhi as a reference point"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -684,7 +775,17 @@
           "hint": "How do we decide whether something is moving or at rest?",
           "probe": "Explain motion and rest with the passengers in a bus.",
           "causeChain": "An object is in motion if its position changes with respect to the reference point with time -> otherwise it is at rest -> passengers are at rest with respect to the bus -> they are in motion with respect to a building outside",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6s5_t2c2",
+              "linksChecks": [
+                "chk_g6s5_motion_def",
+                "chk_g6s5_reference_matters"
+              ],
+              "criterion": "Connects a change of position from the reference point with time to motion.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6s5_t2c2_kp1",
@@ -747,7 +848,11 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Activity 5.2: Let us explore",
+            "Table 5.3: Observing things around you",
+            "Activity 5.3: Let us explore"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -909,7 +1014,14 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 5.14: Linear motion",
+            "Activity 5.4: Let us investigate",
+            "Fig. 5.15: Circular motion",
+            "Activity 5.5: Let us investigate",
+            "Fig. 5.16: Oscillatory motion",
+            "Activity 5.6: Let us investigate"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {

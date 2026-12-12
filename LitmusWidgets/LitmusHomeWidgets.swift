@@ -4,7 +4,8 @@
 //
 //  - Revise: a flashcard from what was studied lately, a new one every half hour; tapping it opens the flashcards in the app.
 //  - Streak: the week at a glance, with the streak and the coins.
-//  Both draw on carbon and red, like the app, with Liquid Glass chips; the app writes what they show into an App Group.
+//  - Daily Goal: a ring of today's minutes against the daily goal, on the Home Screen and the Lock Screen.
+//  All draw on carbon and red, like the app, with Liquid Glass chips; the app writes what they show into an App Group.
 //
 
 import WidgetKit
@@ -165,9 +166,10 @@ struct StreakProvider: TimelineProvider {
         completion(StreakEntry(date: .now, snapshot: LitmusWidgetStore.load()))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
-        // Refreshed at the start of the next day, so today's circle moves on
-        let next = Calendar.current.startOfDay(for: .now).addingTimeInterval(86400)
-        completion(Timeline(entries: [StreakEntry(date: .now, snapshot: LitmusWidgetStore.load())], policy: .after(next)))
+        // A second entry at the start of the next day, so today's circle and the streak move on exactly then
+        let snapshot = LitmusWidgetStore.load()
+        let midnight = Calendar.current.startOfDay(for: .now).addingTimeInterval(86400)
+        completion(Timeline(entries: [StreakEntry(date: .now, snapshot: snapshot), StreakEntry(date: midnight, snapshot: snapshot)], policy: .atEnd))
     }
 }
 
@@ -198,7 +200,7 @@ struct StreakWidgetView: View {
             Spacer(minLength: 0)
             HStack(spacing: 6) {
                 Image(systemName: "flame.fill").font(.system(size: 40, weight: .bold)).foregroundStyle(Palette.yellow)
-                Text("\(entry.snapshot.streakDays)")
+                Text("\(entry.snapshot.streak(on: entry.date))")
                     .font(.system(size: 56, weight: .heavy, design: .rounded))
                     .foregroundStyle(Palette.yellow)
                     .minimumScaleFactor(0.6)
@@ -270,5 +272,157 @@ struct LitmusActiveDaysWidget: Widget {
         .configurationDisplayName("Active Days")
         .description("How many days in a row you have studied.")
         .supportedFamilies([.systemSmall])
+    }
+}
+
+// MARK: - Daily Goal
+
+struct GoalEntry: TimelineEntry {
+    let date: Date
+    let snapshot: LitmusWidgetSnapshot
+
+    var goal: Int { max(1, snapshot.goalMinutes) }
+    /// Whole minutes studied on the entry's day (a snapshot from another day counts as none)
+    var minutes: Int { Int(snapshot.minutesStudied(on: date).rounded(.down)) }
+    var fraction: Double { min(1, Double(minutes) / Double(goal)) }
+    var met: Bool { minutes >= goal }
+}
+
+struct GoalProvider: TimelineProvider {
+    func placeholder(in context: Context) -> GoalEntry {
+        GoalEntry(date: .now, snapshot: LitmusWidgetSnapshot(goalMinutes: 120, studiedMinutes: 10, goalDay: LitmusShared.dayKey(.now)))
+    }
+    func getSnapshot(in context: Context, completion: @escaping (GoalEntry) -> Void) {
+        if context.isPreview { completion(placeholder(in: context)); return }
+        completion(GoalEntry(date: .now, snapshot: LitmusWidgetStore.load()))
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<GoalEntry>) -> Void) {
+        // At midnight the ring starts empty for the new day
+        let snapshot = LitmusWidgetStore.load()
+        let midnight = Calendar.current.startOfDay(for: .now).addingTimeInterval(86400)
+        completion(Timeline(entries: [GoalEntry(date: .now, snapshot: snapshot), GoalEntry(date: midnight, snapshot: snapshot)], policy: .atEnd))
+    }
+}
+
+/// Concentric rings in light pink and black, the target in the middle of the goal ring.
+private struct TargetGlyph: View {
+    var body: some View {
+        GeometryReader { proxy in
+            let d = min(proxy.size.width, proxy.size.height)
+            ZStack {
+                ForEach(Array([(1.0, true), (0.78, false), (0.58, true), (0.38, false), (0.24, true)].enumerated()), id: \.offset) { _, ring in
+                    Circle()
+                        .fill(ring.1 ? Color(red: 255/255, green: 224/255, blue: 224/255) : .black)
+                        .frame(width: d * ring.0, height: d * ring.0)
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+    }
+}
+
+/// The ring: a dark red track with the progress over it in a pink-to-red sweep, rounded at both ends, from 12 o'clock.
+private struct GoalRing: View {
+    let fraction: Double
+    var line: CGFloat
+
+    private var sweep: AngularGradient {
+        AngularGradient(colors: [Color(red: 1, green: 20/255, blue: 110/255), Color(red: 0.9, green: 0, blue: 50/255), Color(red: 217/255, green: 0, blue: 25/255)],
+                        center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(0.05, fraction)))
+    }
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color(red: 0.26, green: 0, blue: 0.03), lineWidth: line)
+            if fraction > 0 {
+                Circle()
+                    .trim(from: 0, to: fraction)
+                    .stroke(sweep, style: StrokeStyle(lineWidth: line, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+            // The black disc the target sits on
+            Circle().fill(.black).padding(line)
+            TargetGlyph().padding(line * 2.1)
+        }
+    }
+}
+
+struct GoalWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: GoalEntry
+
+    private var value: Color { Color(red: 214/255, green: 0, blue: 70/255) }
+    private var minutesText: String { "\(entry.minutes)/\(entry.goal) MINS" }
+
+    var body: some View {
+        Group {
+            switch family {
+            case .accessoryCircular: circular
+            case .accessoryRectangular: rectangular
+            case .accessoryInline: Text("Daily goal \(entry.minutes)/\(entry.goal) min")
+            default: card
+            }
+        }
+        .widgetURL(LitmusShared.timerURL)
+        .containerBackground(for: .widget) {
+            if family == .systemSmall || family == .systemMedium { Color(red: 20/255, green: 20/255, blue: 20/255) } else { Color.clear }
+        }
+    }
+
+    /// Home Screen: the ring over "DAILY GOAL" and the minutes, as on the design
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            GoalRing(fraction: entry.fraction, line: 10)
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("DAILY GOAL")
+                    .font(.system(size: 11, weight: .regular))
+                    .tracking(0.6)
+                    .foregroundStyle(.white)
+                Text(minutesText)
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(value)
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                    .contentTransition(.numericText())
+            }
+            .padding(.horizontal, 4)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Daily goal")
+        .accessibilityValue("\(entry.minutes) of \(entry.goal) minutes")
+    }
+
+    /// Lock Screen ring, like an Activity ring: the progress around a target
+    private var circular: some View {
+        Gauge(value: entry.fraction) {
+            Text("Goal")
+        } currentValueLabel: {
+            Image(systemName: entry.met ? "checkmark" : "target").widgetAccentable()
+        }
+        .gaugeStyle(.accessoryCircularCapacity)
+        .accessibilityLabel("Daily goal")
+        .accessibilityValue("\(entry.minutes) of \(entry.goal) minutes")
+    }
+
+    private var rectangular: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Label("Daily Goal", systemImage: "target").font(.headline).widgetAccentable()
+            Text("\(entry.minutes) of \(entry.goal) min").font(.body)
+            Gauge(value: entry.fraction) { EmptyView() }.gaugeStyle(.accessoryLinearCapacity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct LitmusDailyGoalWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LitmusDailyGoalV1", provider: GoalProvider()) { entry in
+            GoalWidgetView(entry: entry)
+        }
+        .configurationDisplayName("Daily Goal")
+        .description("Today's study time against your daily goal.")
+        .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

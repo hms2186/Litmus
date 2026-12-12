@@ -1,0 +1,893 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch12.json",
+  "sourceSha256": "18eecc330c947bec636fc53e266d91fa13fd7fdd3f58524d6d6fdc9bf412cb85",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 12,
+  "chapterName": "Earth, Moon, and the Sun",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s12_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s12_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example rotation, axis, revolution, orbit, season, solstice.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "rotation",
+    "axis",
+    "revolution",
+    "orbit",
+    "season",
+    "solstice",
+    "equinox",
+    "solar eclipse",
+    "lunar eclipse",
+    "Pole Star"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch12_t1_c1",
+      "topicId": "sci7_ch12_t1",
+      "topicTitle": "Rotation",
+      "label": "Rotation of the Earth and the Day-Night Cycle",
+      "headingType": "heading",
+      "sourcePages": [
+        170,
+        171,
+        172
+      ],
+      "conceptHash": "abc5267b306445e9c41004973101e96bcec456c801aa2c20d4dc0524a64a0f40",
+      "cardText": "The Sun appears to be moving because we view it from the Earth, which is turning around itself. The Earth spins (rotates) on its own axis, which passes through its geographic North Pole and South Pole, and completes one rotation in about 24 hours. Viewed from above the North Pole, it rotates anti-clockwise, that is, from West to East. The side facing the Sun experiences daytime, while the other side is dark and has night. The Earth’s rotation from West to East causes the day-night cycle, and the Sun appears to rise in the East, move across the sky and set in the West.",
+      "hint": "Why do we have day and night?",
+      "probe": "Explain rotation and how it causes day and night.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Rotation of the Earth and the Day-Night Cycle, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In which direction does the Earth spin, and how long does one spin take?",
+          "requiredEvidence": [
+            "from West to East",
+            "about 24 hours"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c1_1_1",
+              "criterion": "States that the Earth rotates on its axis from West to East about once a day.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In which direction does the Earth spin, and how long does one spin take?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t1c1"
+          ]
+        },
+        {
+          "id": "g7s12_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is it night on one side of the globe while it is day on the other?",
+          "requiredEvidence": [
+            "causes the day-night cycle",
+            "side facing the Sun"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c1_2_1",
+              "criterion": "States that the Earth's rotation causes the day-night cycle.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is it night on one side of the globe while it is day on the other?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s12_t1c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the Sun seem to cross our sky?",
+          "requiredEvidence": [
+            "appears to be moving because we view"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c1_3_1",
+              "criterion": "States that the Sun only appears to move because the Earth rotates.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the Sun seem to cross our sky?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t1c1",
+          "linksChecks": [
+            "chk_g7s12_t1c1_1_1",
+            "chk_g7s12_t1c1_2_1",
+            "chk_g7s12_t1c1_3_1"
+          ],
+          "criterion": "Connects the turning of the Earth to day and night.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t1c1",
+          "wrong": "The Sun moves around the Earth to make day and night.",
+          "fix": "Day and night happen because the Earth rotates on its axis.",
+          "checkId": "mchk_misc_g7s12_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: The Sun moves around the Earth to make day and night.",
+          "fixCheckId": "mfix_misc_g7s12_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Day and night happen because the Earth rotates on its axis.",
+          "keyPointIds": [
+            "g7s12_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t1c1_1_1",
+            "chk_g7s12_t1c1_2_1",
+            "chk_g7s12_t1c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s12_t1c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch12_t1_c2",
+      "topicId": "sci7_ch12_t1",
+      "topicTitle": "Rotation",
+      "label": "Seeing the Earth's Rotation in the Sky",
+      "headingType": "heading",
+      "sourcePages": [
+        173,
+        174,
+        175
+      ],
+      "conceptHash": "c5427267672f676ac78b12f0a5dc267698082a38585e03d839337fe4ee1b4e4d",
+      "cardText": "Leon Foucault used a long pendulum to give the first simple demonstration of the Earth’s rotation; a Foucault pendulum 22 metres long hangs in the Constitution Hall of the new Parliament building. The Earth’s axis of rotation points very close to the Pole Star in the Northern Hemisphere, so the Pole Star appears nearly stationary and all the stars appear to move around it. The Moon also appears to rise in the East and set in the West because the Earth rotates from West to East. Aryabhata, around the fifth century CE, explained the apparent motion of the stars and gave a value for one rotation of about 23 hours 56 minutes 4.1 seconds.",
+      "hint": "What shows that the Earth rotates?",
+      "probe": "Explain the apparent motion of stars and evidence of rotation.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Seeing the Earth's Rotation in the Sky, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which star appears to stay almost still while others circle it?",
+          "requiredEvidence": [
+            "Pole Star appears nearly stationary"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c2_1_1",
+              "criterion": "States that the Pole Star appears nearly stationary as the axis points near it, and stars seem to move around it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which star appears to stay almost still while others circle it?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t1c2"
+          ]
+        },
+        {
+          "id": "g7s12_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Who first demonstrated the Earth’s rotation with a simple pendulum?",
+          "requiredEvidence": [
+            "Leon Foucault",
+            "demonstration of the Earth’s rotation"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c2_2_1",
+              "criterion": "States that Foucault demonstrated the Earth's rotation with a long pendulum.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Who first demonstrated the Earth’s rotation with a simple pendulum?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s12_t1c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which ancient Indian astronomer estimated the time of one rotation?",
+          "requiredEvidence": [
+            "Aryabhata",
+            "23 hours 56 minutes 4.1 seconds"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t1c2_3_1",
+              "criterion": "States that Aryabhata explained star motion and estimated the rotation period.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which ancient Indian astronomer estimated the time of one rotation?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t1c2",
+          "linksChecks": [
+            "chk_g7s12_t1c2_1_1",
+            "chk_g7s12_t1c2_2_1"
+          ],
+          "criterion": "Connects the Earth's rotation to the stars appearing to move around the Pole Star.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t1c2",
+          "wrong": "The Pole Star circles around the other stars.",
+          "fix": "The Pole Star appears nearly stationary and the stars appear to move around it.",
+          "checkId": "mchk_misc_g7s12_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: The Pole Star circles around the other stars.",
+          "fixCheckId": "mfix_misc_g7s12_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Pole Star appears nearly stationary and the stars appear to move around it.",
+          "keyPointIds": [
+            "g7s12_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t1c2_1_1",
+            "chk_g7s12_t1c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g7s12_t1c2_3_1",
+            "lnk_g7s12_t1c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch12_t2_c1",
+      "topicId": "sci7_ch12_t2",
+      "topicTitle": "Revolution and Seasons",
+      "label": "Revolution and the Changing Night Sky",
+      "headingType": "heading",
+      "sourcePages": [
+        176
+      ],
+      "conceptHash": "cded182552885b91be52290e229b7819f86980df27dc397a06f5fc69d323cddb",
+      "cardText": "While rotating on its own axis, the Earth also revolves around the Sun. Revolution is the motion of an object around another object, and the path it takes is called its orbit. Viewed from the top, the orbit of the Earth is nearly circular. The Earth completes one revolution around the Sun in about 365 days and 6 hours. Because the Earth revolves continuously, the stars seen in the night sky after sunset gradually change over a year. The Bhil and Pawara communities used the appearance of certain patterns of stars as markers for the arrival of monsoon rain.",
+      "hint": "What is revolution and what does it change in the sky?",
+      "probe": "Explain revolution, orbit and why different stars appear through the year.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Revolution and the Changing Night Sky, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How long does the Earth take to go once around the Sun?",
+          "requiredEvidence": [
+            "called its orbit",
+            "about 365 days and 6 hours"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t2c1_1_1",
+              "criterion": "States that revolution is motion around another object along an orbit.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How long does the Earth take to go once around the Sun?"
+            },
+            {
+              "id": "chk_g7s12_t2c1_1_2",
+              "criterion": "States that the Earth takes a year, about a quarter day longer than the calendar year, to go round the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How long does the Earth take to go once around the Sun?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t2c1"
+          ]
+        },
+        {
+          "id": "g7s12_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do different constellations appear in different months?",
+          "requiredEvidence": [
+            "stars seen in the night sky after sunset gradually change"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t2c1_2_1",
+              "criterion": "States that the night sky changes over a year because the Earth revolves around the Sun.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do different constellations appear in different months?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t2c1",
+          "linksChecks": [
+            "chk_g7s12_t2c1_1_1",
+            "chk_g7s12_t2c1_2_1"
+          ],
+          "criterion": "Connects the Earth moving around the Sun to different stars being seen through the year.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t2c1",
+          "wrong": "Rotation is what makes the Earth go around the Sun.",
+          "fix": "Revolution is the motion around the Sun; rotation is the spin on its own axis.",
+          "checkId": "mchk_misc_g7s12_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Rotation is what makes the Earth go around the Sun.",
+          "fixCheckId": "mfix_misc_g7s12_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Revolution is the motion around the Sun; rotation is the spin on its own axis.",
+          "keyPointIds": [
+            "g7s12_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t2c1_1_1",
+            "chk_g7s12_t2c1_1_2",
+            "chk_g7s12_t2c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s12_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch12_t2_c2",
+      "topicId": "sci7_ch12_t2",
+      "topicTitle": "Revolution and Seasons",
+      "label": "Seasons on the Earth",
+      "headingType": "heading",
+      "sourcePages": [
+        177,
+        178,
+        179
+      ],
+      "conceptHash": "31981a3716b36d13aef9e1371149c9037cb058946a59c484a2165fc2efb534f1",
+      "cardText": "The Earth’s axis of rotation is not upright with respect to the orbit but tilted, and the Earth keeps this tilt as it orbits the Sun. The tilt of the Earth’s axis and the spherical shape of the Earth gives rise to seasons. In June the Northern Hemisphere is tilted towards the Sun, sunrays spread over a smaller area and the sun shines for more than 12 hours, causing summer; in December it experiences winter. The seasons are reversed in the Southern Hemisphere. The distance from the Sun is not the reason: the Earth is closest to the Sun in January. The longest day in the Northern Hemisphere is around 21 June (summer solstice) and the shortest around 22 December (winter solstice); around 21 March and 23 September daytime lasts 12 hours (equinoxes).",
+      "hint": "Why do we have seasons?",
+      "probe": "Explain how the tilt causes seasons, and solstices and equinoxes.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Seasons on the Earth, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What two features of the Earth give rise to seasons?",
+          "requiredEvidence": [
+            "tilt of the Earth’s axis and the spherical shape"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t2c2_1_1",
+              "criterion": "States that the tilt of the axis and the spherical shape of the Earth cause seasons.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What two features of the Earth give rise to seasons?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t2c2"
+          ]
+        },
+        {
+          "id": "g7s12_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What season does Australia have when India has summer in June?",
+          "requiredEvidence": [
+            "tilted towards the Sun",
+            "reversed in the Southern Hemisphere"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t2c2_2_1",
+              "criterion": "States that the hemisphere tilted towards the Sun has summer while the other has winter.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What season does Australia have when India has summer in June?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s12_t2c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "On which dates are daytime and night-time equal?",
+          "requiredEvidence": [
+            "summer solstice",
+            "daytime lasts 12 hours (equinoxes)"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t2c2_3_1",
+              "criterion": "States the dates of the solstices or equinoxes.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "On which dates are daytime and night-time equal?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t2c2",
+          "linksChecks": [
+            "chk_g7s12_t2c2_1_1",
+            "chk_g7s12_t2c2_2_1"
+          ],
+          "criterion": "Connects the tilt of the axis to stronger longer sunlight and the seasons.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t2c2",
+          "wrong": "Summer happens because the Earth is closest to the Sun then.",
+          "fix": "Seasons are due to the tilt and shape of the Earth; it is closest to the Sun in January.",
+          "checkId": "mchk_misc_g7s12_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Summer happens because the Earth is closest to the Sun then.",
+          "fixCheckId": "mfix_misc_g7s12_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Seasons are due to the tilt and shape of the Earth; it is closest to the Sun in January.",
+          "keyPointIds": [
+            "g7s12_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t2c2_1_1",
+            "chk_g7s12_t2c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g7s12_t2c2_3_1",
+            "lnk_g7s12_t2c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch12_t3_c1",
+      "topicId": "sci7_ch12_t3",
+      "topicTitle": "Eclipses",
+      "label": "Solar Eclipse",
+      "headingType": "heading",
+      "sourcePages": [
+        180,
+        181
+      ],
+      "conceptHash": "5b95acddbc983fc75d2fe6c34e626d13ab4b18d7c4446df15a0aa70a537432fa",
+      "cardText": "A solar eclipse occurs when the Moon comes between the Sun and the Earth and obstructs the light from the Sun. Though the Moon is much smaller than the Sun, it is much closer to us, so their apparent sizes are similar and the Moon can appear to cover the entire Sun. The area in the Moon’s shadow that sees no part of the Sun witnesses a total solar eclipse, and areas where only part is blocked see a partial solar eclipse. Even during an eclipse the Sun is intense enough to damage the eyes and cause blindness, so directly viewing a solar eclipse must be strictly avoided; sunglasses, binoculars or telescopes must not be used.",
+      "hint": "What is a solar eclipse?",
+      "probe": "Explain how a solar eclipse occurs and how to view it safely.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Solar Eclipse, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is between the Sun and the Earth during a solar eclipse?",
+          "requiredEvidence": [
+            "Moon comes between the Sun and the Earth"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c1_1_1",
+              "criterion": "States that a solar eclipse occurs when the Moon is between the Sun and Earth, blocking sunlight.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is between the Sun and the Earth during a solar eclipse?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t3c1"
+          ]
+        },
+        {
+          "id": "g7s12_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can the small Moon hide the huge Sun?",
+          "requiredEvidence": [
+            "apparent sizes are similar",
+            "much closer to us"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c1_2_1",
+              "criterion": "States that the Moon appears as big as the Sun because it is much closer.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can the small Moon hide the huge Sun?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s12_t3c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is it dangerous to look at a solar eclipse?",
+          "requiredEvidence": [
+            "damage the eyes and cause blindness"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c1_3_1",
+              "criterion": "States that viewing a solar eclipse directly can cause eye damage and must be avoided.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is it dangerous to look at a solar eclipse?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t3c1",
+          "linksChecks": [
+            "chk_g7s12_t3c1_1_1",
+            "chk_g7s12_t3c1_2_1",
+            "chk_g7s12_t3c1_3_1"
+          ],
+          "criterion": "Connects the Moon coming between Sun and Earth to a solar eclipse.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t3c1",
+          "wrong": "It is safe to look at the Sun during an eclipse.",
+          "fix": "The Sun is intense enough to damage the eyes even during an eclipse.",
+          "checkId": "mchk_misc_g7s12_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: It is safe to look at the Sun during an eclipse.",
+          "fixCheckId": "mfix_misc_g7s12_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Sun is intense enough to damage the eyes even during an eclipse.",
+          "keyPointIds": [
+            "g7s12_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t3c1_1_1",
+            "chk_g7s12_t3c1_2_1",
+            "chk_g7s12_t3c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s12_t3c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch12_t3_c2",
+      "topicId": "sci7_ch12_t3",
+      "topicTitle": "Eclipses",
+      "label": "Lunar Eclipse",
+      "headingType": "heading",
+      "sourcePages": [
+        182,
+        183
+      ],
+      "conceptHash": "96f18e605420e3c3f1c6e3a5dae70b9954386ad57a27bf3cfe29061078a33914",
+      "cardText": "As the Moon revolves around the Earth, sometimes the Earth blocks sunlight from reaching the Moon; this is a lunar eclipse, and we see the Earth’s shadow on the disc of the full Moon. When the Moon is completely in the Earth’s shadow it is a total lunar eclipse, and it appears dark red; when only part of it is in the shadow it is a partial lunar eclipse. Unlike the Sun, we can safely watch the eclipsed full Moon with the naked eye. In the past people feared eclipses and attached superstitions to them, but now that we know why they occur we need not fear them. An eclipse is known as grahan in Sanskrit and many Indian languages.",
+      "hint": "What is a lunar eclipse?",
+      "probe": "Explain a lunar eclipse, its kinds and safety.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Lunar Eclipse, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s12_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which body gets in the way of sunlight in a lunar eclipse?",
+          "requiredEvidence": [
+            "Earth blocks",
+            "shadow"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c2_1_1",
+              "criterion": "States that in a lunar eclipse the Earth's shadow falls on the Moon.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which body gets in the way of sunlight in a lunar eclipse?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s12_t3c2"
+          ]
+        },
+        {
+          "id": "g7s12_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What colour does the Moon turn in a total eclipse?",
+          "requiredEvidence": [
+            "total lunar eclipse",
+            "partial lunar eclipse"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c2_2_1",
+              "criterion": "States the difference between total and partial lunar eclipses.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What colour does the Moon turn in a total eclipse?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s12_t3c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which eclipse is safe to watch without protection?",
+          "requiredEvidence": [
+            "safely watch the eclipsed full Moon"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s12_t3c2_3_1",
+              "criterion": "States that a lunar eclipse is safe to watch with the naked eye.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which eclipse is safe to watch without protection?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s12_t3c2",
+          "linksChecks": [
+            "chk_g7s12_t3c2_1_1",
+            "chk_g7s12_t3c2_2_1",
+            "chk_g7s12_t3c2_3_1"
+          ],
+          "criterion": "Connects the Earth coming between Sun and Moon to a lunar eclipse.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s12_t3c2",
+          "wrong": "A lunar eclipse happens when the Moon comes between the Sun and the Earth.",
+          "fix": "In a lunar eclipse the Earth is between, and its shadow falls on the Moon.",
+          "checkId": "mchk_misc_g7s12_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: A lunar eclipse happens when the Moon comes between the Sun and the Earth.",
+          "fixCheckId": "mfix_misc_g7s12_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In a lunar eclipse the Earth is between, and its shadow falls on the Moon.",
+          "keyPointIds": [
+            "g7s12_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s12_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s12_t3c2_1_1",
+            "chk_g7s12_t3c2_2_1",
+            "chk_g7s12_t3c2_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s12_t3c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_8_ch4.json",
+  "sourceSha256": "a7508539fe5caadd34c862e2e3f5ceacd2ea8f11cc6b30916332050016db62ed",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 8",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 4,
+  "chapterName": "Electricity: Magnetic and Heating Effects",
+  "articulationChecks": [
+    {
+      "id": "chk_g8s4_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g8s4_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example magnetic field, electromagnet, resistance, heating element, Voltaic cell, electrolyte.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "magnetic field",
+    "electromagnet",
+    "resistance",
+    "heating element",
+    "Voltaic cell",
+    "electrolyte",
+    "electrode",
+    "dry cell",
+    "rechargeable battery"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci8_ch4_t1_c1",
+      "topicId": "sci8_ch4_t1",
+      "topicTitle": "Magnetic Effect",
+      "label": "Magnetic Effect of Electric Current",
+      "headingType": "heading",
+      "sourcePages": [
+        48,
+        52
+      ],
+      "conceptHash": "6eaa4fd15f2fb1ed00a26c2a34c41503ac610e15d86272456e9a6dadb6589c41",
+      "cardText": "But now we found that electricity and magnetic effect are linked! through a conductor (like a wire), it produces a magnetic field around it. This phenomenon is known as the magnetic effect of electric current. The magnetic field disappears when the current stops flowing. You have just now made the same discovery which was made by the scientist Hans Christian Oersted (1777–1851) in 1820, that is, the discovery that electricity and magnetism are linked. We have learnt that when electric current flows through a conductor (like a wire), it produces a magnetic field around it.",
+      "hint": "What happens to a compass near a wire carrying current?",
+      "probe": "Explain the magnetic effect of current and Oersted's discovery.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Magnetic Effect of Electric Current, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s4_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does a compass show near a live wire, and why?",
+          "requiredEvidence": [
+            "it produces a magnetic field around it",
+            "disappears when the current stops flowing"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t1c1_1_1",
+              "criterion": "Says that current flowing in a wire makes a magnetic field that vanishes when the current stops.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does a compass show near a live wire, and why?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s4_t1c1"
+          ]
+        },
+        {
+          "id": "g8s4_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What important link between two forces of nature was first noticed with a compass near a wire?",
+          "requiredEvidence": [
+            "discovery that electricity and magnetism are linked"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t1c1_2_1",
+              "criterion": "Says that a scientist named Oersted found that electricity and magnetism are connected.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What important link between two forces of nature was first noticed with a compass near a wire?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s4_t1_c1",
+          "linksChecks": [
+            "chk_g8s4_t1c1_1_1",
+            "chk_g8s4_t1c1_2_1"
+          ],
+          "criterion": "Connects current flowing in a wire to a magnetic field appearing and then disappearing when it stops.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s4_t1c1",
+          "wrong": "A wire carrying current has no effect on a magnet nearby.",
+          "fix": "A current carrying wire produces a magnetic field that deflects a compass needle.",
+          "checkId": "mchk_misc_g8s4_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A wire carrying current has no effect on a magnet nearby.",
+          "fixCheckId": "mfix_misc_g8s4_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A current carrying wire produces a magnetic field that deflects a compass needle.",
+          "keyPointIds": [
+            "g8s4_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s4_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s4_t1c1_1_1",
+            "chk_g8s4_t1c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s4_t1_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch4_t1_c2",
+      "topicId": "sci8_ch4_t1",
+      "topicTitle": "Magnetic Effect",
+      "label": "Electromagnets",
+      "headingType": "heading",
+      "sourcePages": [
+        50,
+        51,
+        52
+      ],
+      "conceptHash": "6f215222b397282b0b21104ad0ab349a6c2f7c9a5c7e57a69ff634742469fcfd",
+      "cardText": "A current carrying coil that behaves as a magnet is called an electromagnet. For practical applications, most electromagnets have an iron core to make them stronger. So, the strength of an electromagnet can be changed by changing the amount of electric current flowing through the coil or the number of turns of the coil, or both. Also, its poles can be reversed by changing the direction of the current. When the current is turned ON, the electromagnet lifts the iron/steel objects; when the current is switched OFF, magnetic field disappears, and the objects are released.",
+      "hint": "How can we make a magnet that switches off?",
+      "probe": "Explain electromagnets, how to make them stronger and their use.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Electromagnets, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s4_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do we call a coil that acts as a magnet only while current flows?",
+          "requiredEvidence": [
+            "coil that behaves as a magnet",
+            "have an iron core to make them stronger"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t1c2_1_1",
+              "criterion": "Says that a coil carrying current acts as a magnet, and an iron core strengthens it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do we call a coil that acts as a magnet only while current flows?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s4_t1c2"
+          ]
+        },
+        {
+          "id": "g8s4_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How could you make your lifting coil pick up more clips?",
+          "requiredEvidence": [
+            "strength of an electromagnet can be changed",
+            "poles can be reversed by changing the direction"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t1c2_2_1",
+              "criterion": "Says that we can change an electromagnet's strength, and can swap its poles by reversing current.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How could you make your lifting coil pick up more clips?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g8s4_t1c2_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does a scrap yard crane drop its load?",
+          "requiredEvidence": [
+            "the electromagnet lifts the iron/steel objects",
+            "magnetic field disappears, and the objects are released"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t1c2_3_1",
+              "criterion": "Says that a crane magnet picks things up when switched on and drops them when switched off.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does a scrap yard crane drop its load?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s4_t1_c2",
+          "linksChecks": [
+            "chk_g8s4_t1c2_1_1",
+            "chk_g8s4_t1c2_2_1",
+            "chk_g8s4_t1c2_3_1"
+          ],
+          "criterion": "Connects switching the current on and off to a crane magnet lifting and releasing objects.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s4_t1c2",
+          "wrong": "An electromagnet stays magnetic after the current is switched off.",
+          "fix": "When the current stops, the coil loses its magnetic effect.",
+          "checkId": "mchk_misc_g8s4_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: An electromagnet stays magnetic after the current is switched off.",
+          "fixCheckId": "mfix_misc_g8s4_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: When the current stops, the coil loses its magnetic effect.",
+          "keyPointIds": [
+            "g8s4_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s4_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s4_t1c2_1_1",
+            "chk_g8s4_t1c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g8s4_t1c2_3_1",
+            "lnk_g8s4_t1_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch4_t2_c1",
+      "topicId": "sci8_ch4_t2",
+      "topicTitle": "Heating Effect",
+      "label": "Heating Effect of Electric Current",
+      "headingType": "heading",
+      "sourcePages": [
+        53,
+        54
+      ],
+      "conceptHash": "dfaed2eda851e4e16762db88455e847bd2f9ce2bde7a7424dfab8140037b9e29",
+      "cardText": "This happens because, when electric current flows through any conductor, it faces some opposition or resistance to its flow. This resistance causes some of the electrical energy to be converted into heat energy. The heat generated in a wire depends on the material, thickness, length of the wire, and the duration for which the current flows. All these devices contain a rod or a coil of wire, called a heating element. Overheating in appliances may cause damage to plugs and sockets where plastic parts may melt, or even lead to fires.",
+      "hint": "Why does a wire carrying current get warm?",
+      "probe": "Explain the heating effect, what it depends on and its uses and risks.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Heating Effect of Electric Current, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s4_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does a nichrome wire feel warm when connected to a cell?",
+          "requiredEvidence": [
+            "faces some opposition or resistance to its flow",
+            "electrical energy to be converted into heat energy"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t2c1_1_1",
+              "criterion": "Says that a wire resists current, and this turns some electrical energy into heat.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does a nichrome wire feel warm when connected to a cell?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s4_t2c1"
+          ]
+        },
+        {
+          "id": "g8s4_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What factors decide how hot a wire becomes?",
+          "requiredEvidence": [
+            "depends on the material, thickness, length of the wire"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t2c1_2_1",
+              "criterion": "Says that how much a wire heats depends on the wire itself and how long current flows.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What factors decide how hot a wire becomes?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g8s4_t2c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which part of a room heater produces the warmth?",
+          "requiredEvidence": [
+            "rod or a coil of wire",
+            "may cause damage to plugs and sockets"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t2c1_3_1",
+              "criterion": "Says that heating gadgets use a special element, but too much heat can damage plugs or start fires.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which part of a room heater produces the warmth?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s4_t2_c1",
+          "linksChecks": [
+            "chk_g8s4_t2c1_1_1",
+            "chk_g8s4_t2c1_2_1",
+            "chk_g8s4_t2c1_3_1"
+          ],
+          "criterion": "Connects resistance in a wire to electrical energy turning into heat.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s4_t2c1",
+          "wrong": "Current heats a copper wire more than a nichrome wire of the same size.",
+          "fix": "Nichrome offers higher resistance, so it heats more.",
+          "checkId": "mchk_misc_g8s4_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Current heats a copper wire more than a nichrome wire of the same size.",
+          "fixCheckId": "mfix_misc_g8s4_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Nichrome offers higher resistance, so it heats more.",
+          "keyPointIds": [
+            "g8s4_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s4_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s4_t2c1_1_1",
+            "chk_g8s4_t2c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g8s4_t2c1_3_1",
+            "lnk_g8s4_t2_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch4_t3_c1",
+      "topicId": "sci8_ch4_t3",
+      "topicTitle": "Cells and Batteries",
+      "label": "Voltaic Cells and Dry Cells",
+      "headingType": "heading",
+      "sourcePages": [
+        55,
+        57
+      ],
+      "conceptHash": "0679f54fb154e5e479bb6e265b5a5b01e64a5f1a72f9e2c545a297d63281bea5",
+      "cardText": "It contains two metal rods made of different materials and a liquid called an electrolyte, placed in a glass or plastic container. The rods, called electrodes, are partly dipped in the electrolyte, which is usually a weak acid or salt solution. When the circuit is connected, electric current flows from the positive terminal through the circuit to the negative terminal. They are called ‘dry’ because the electrolyte is not a liquid but a thick moist paste. It consists of a zinc container which acts as a negative terminal and a carbon rod at the centre covered with metal cap that acts as the positive terminal.",
+      "hint": "Where does a cell's electricity come from?",
+      "probe": "Explain how a Voltaic cell works and the parts of a dry cell.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Voltaic Cells and Dry Cells, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s4_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What goes into a simple cell so that it can give current?",
+          "requiredEvidence": [
+            "two metal rods made of different materials"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t3c1_1_1",
+              "criterion": "Says that a simple cell has two different metals placed in a liquid that conducts.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What goes into a simple cell so that it can give current?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s4_t3c1"
+          ]
+        },
+        {
+          "id": "g8s4_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which part of a dry cell is positive?",
+          "requiredEvidence": [
+            "not a liquid but a thick moist paste",
+            "zinc container which acts as a negative terminal"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t3c1_2_1",
+              "criterion": "Says that a dry cell uses a paste, with its outer case negative and middle rod positive.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which part of a dry cell is positive?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s4_t3c1",
+          "wrong": "A cell stores ready-made electricity that never gets used up.",
+          "fix": "A cell makes electricity by a chemical reaction and stops when the chemicals are used up.",
+          "checkId": "mchk_misc_g8s4_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A cell stores ready-made electricity that never gets used up.",
+          "fixCheckId": "mfix_misc_g8s4_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A cell makes electricity by a chemical reaction and stops when the chemicals are used up.",
+          "keyPointIds": [
+            "g8s4_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s4_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s4_t3c1_1_1",
+            "chk_g8s4_t3c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch4_t3_c2",
+      "topicId": "sci8_ch4_t3",
+      "topicTitle": "Cells and Batteries",
+      "label": "Rechargeable Batteries",
+      "headingType": "heading",
+      "sourcePages": [
+        57,
+        61
+      ],
+      "conceptHash": "80720821b90c814a11a3abaaed13f261dae01fac33b9178c6a805780932f0379",
+      "cardText": "Rechargeable batteries can be recharged and reused multiple times. After being charged (Fig. 4.11) and used many times, they slowly wear out. It could still contain materials like acids, and metals like lead, cadmium, nickel, or lithium, which may cause fires, or be harmful for the environment if the battery is thrown in regular garbage. These days, there are many places with special ‘e-waste’ recycling facilities, where used batteries can be disposed of.",
+      "hint": "What makes a battery rechargeable and how should old ones be discarded?",
+      "probe": "Explain rechargeable batteries and safe disposal.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Rechargeable Batteries, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s4_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How is a rechargeable battery different from one you throw away after use?",
+          "requiredEvidence": [
+            "can be recharged and reused multiple times",
+            "used many times, they slowly wear out"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t3c2_1_1",
+              "criterion": "Says that rechargeable batteries can be used again and again but slowly wear out.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How is a rechargeable battery different from one you throw away after use?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s4_t3c2"
+          ]
+        },
+        {
+          "id": "g8s4_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where should a dead phone battery be taken?",
+          "requiredEvidence": [
+            "be harmful for the environment",
+            "places with special ‘e-waste’ recycling facilities"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s4_t3c2_2_1",
+              "criterion": "Says that old batteries can harm nature, so take them to a special recycling place.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where should a dead phone battery be taken?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s4_t3_c2",
+          "linksChecks": [
+            "chk_g8s4_t3c2_1_1",
+            "chk_g8s4_t3c2_2_1"
+          ],
+          "criterion": "Connects throwing batteries into normal rubbish to harm, and recycling them to keeping the planet safe.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s4_t3c2",
+          "wrong": "Rechargeable batteries last forever.",
+          "fix": "They wear out slowly after many charges.",
+          "checkId": "mchk_misc_g8s4_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Rechargeable batteries last forever.",
+          "fixCheckId": "mfix_misc_g8s4_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: They wear out slowly after many charges.",
+          "keyPointIds": [
+            "g8s4_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s4_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s4_t3c2_1_1",
+            "chk_g8s4_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s4_t3_c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

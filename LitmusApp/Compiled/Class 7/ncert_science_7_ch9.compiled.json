@@ -1,0 +1,873 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch9.json",
+  "sourceSha256": "03ac7af745a8d37b24eac334eb7c13d9d7d3b16c0ab2766919f15db450738b7c",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 9,
+  "chapterName": "Life Processes in Animals",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s9_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s9_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example digestion, alimentary canal, saliva, stomach, small intestine, absorption.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "digestion",
+    "alimentary canal",
+    "saliva",
+    "stomach",
+    "small intestine",
+    "absorption",
+    "rumination",
+    "respiration",
+    "alveoli",
+    "circulatory system"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch9_t1_c1",
+      "topicId": "sci7_ch9_t1",
+      "topicTitle": "Human Digestion",
+      "label": "Digestion Begins in the Mouth",
+      "headingType": "heading",
+      "sourcePages": [
+        122,
+        123,
+        124
+      ],
+      "conceptHash": "70c188325802e8af5e02fa4b9d9dea7cafbebe4d98e86a9ddafa7d9b8b26512c",
+      "cardText": "Complex food components such as carbohydrate, protein and fat have to be broken down into simpler forms before the body can use them. This happens in a long tube called the alimentary canal, which starts in the mouth and ends at the anus. The teeth crush and chew food into fine pieces, called mechanical digestion. Saliva contains a digestive juice that helps break down starch into sugar, which is why chapati tastes sweet when chewed for long. Iodine gives a blue-black colour with starch; chewed rice shows little or no colour because saliva has broken the starch down. This process of breaking down complex food components into simpler forms in the body is called digestion.",
+      "hint": "What happens to food in the mouth?",
+      "probe": "Explain digestion and what teeth and saliva do.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Digestion Begins in the Mouth, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the long tube running from the mouth to the anus called?",
+          "requiredEvidence": [
+            "into simpler forms",
+            "alimentary canal"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c1_1_1",
+              "criterion": "States that digestion breaks complex food into simpler forms in the alimentary canal.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the long tube running from the mouth to the anus called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t1c1"
+          ]
+        },
+        {
+          "id": "g7s9_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the initial breaking of food into fine pieces by the teeth called?",
+          "requiredEvidence": [
+            "called mechanical digestion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c1_2_1",
+              "criterion": "States that chewing and crushing by teeth is mechanical digestion.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the initial breaking of food into fine pieces by the teeth called?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s9_t1c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does chapati taste sweet if chewed for long?",
+          "requiredEvidence": [
+            "break down starch into sugar",
+            "blue-black"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c1_3_1",
+              "criterion": "States that saliva breaks starch into sugar.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does chapati taste sweet if chewed for long?"
+            },
+            {
+              "id": "chk_g7s9_t1c1_3_2",
+              "criterion": "States that the iodine test shows starch with a blue-black colour.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does chapati taste sweet if chewed for long?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s9_t1c1",
+          "linksChecks": [
+            "chk_g7s9_t1c1_1_1",
+            "chk_g7s9_t1c1_2_1",
+            "chk_g7s9_t1c1_3_1"
+          ],
+          "criterion": "Connects chewing and saliva to food breaking down and starch turning sugary.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t1c1",
+          "wrong": "Saliva breaks down proteins into starch.",
+          "fix": "Saliva helps break down starch into sugar.",
+          "checkId": "mchk_misc_g7s9_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Saliva breaks down proteins into starch.",
+          "fixCheckId": "mfix_misc_g7s9_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Saliva helps break down starch into sugar.",
+          "keyPointIds": [
+            "g7s9_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t1c1_1_1",
+            "chk_g7s9_t1c1_2_1",
+            "chk_g7s9_t1c1_3_1",
+            "chk_g7s9_t1c1_3_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s9_t1c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch9_t1_c2",
+      "topicId": "sci7_ch9_t1",
+      "topicTitle": "Human Digestion",
+      "label": "Food Pipe and Stomach",
+      "headingType": "heading",
+      "sourcePages": [
+        124,
+        125
+      ],
+      "conceptHash": "a3cdc86fc1a17fbcf8bd283a5022a9f83cb8bcc01a4268a4733ce16bd86ecb9a",
+      "cardText": "The tongue mixes chewed food with saliva and pushes it into the food pipe or oesophagus. The walls of the food pipe contract and relax in a wave-like motion to push food down into the stomach, a movement that takes place throughout the alimentary canal. The walls of the stomach contract and relax to churn the food, which is mixed with a secretion containing digestive juice, acid and mucus. The digestive juice breaks down proteins into simpler forms. The acid helps break down proteins and kills many harmful bacteria. The mucus protects the stomach lining from the acid. In the stomach, food is partially digested and becomes a semi-liquid mass.",
+      "hint": "What do the food pipe and stomach do?",
+      "probe": "Describe how food moves down and what the stomach secretes.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Food Pipe and Stomach, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does food travel down the oesophagus?",
+          "requiredEvidence": [
+            "wave-like motion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c2_1_1",
+              "criterion": "States that wave-like contraction and relaxation of the food pipe pushes food down.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does food travel down the oesophagus?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t1c2"
+          ]
+        },
+        {
+          "id": "g7s9_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the stomach’s own acid not damage its wall?",
+          "requiredEvidence": [
+            "kills many harmful bacteria",
+            "mucus protects the stomach lining"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c2_2_1",
+              "criterion": "States that acid breaks down proteins and kills bacteria.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the stomach’s own acid not damage its wall?"
+            },
+            {
+              "id": "chk_g7s9_t1c2_2_2",
+              "criterion": "States that mucus protects the stomach lining from the acid.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the stomach’s own acid not damage its wall?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s9_t1c2",
+          "linksChecks": [
+            "chk_g7s9_t1c2_1_1",
+            "chk_g7s9_t1c2_2_1"
+          ],
+          "criterion": "Connects food moving down the pipe to churning and digestion in the stomach.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t1c2",
+          "wrong": "The stomach acid digests starch.",
+          "fix": "The stomach's digestive juice and acid break down proteins, and mucus protects the lining.",
+          "checkId": "mchk_misc_g7s9_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: The stomach acid digests starch.",
+          "fixCheckId": "mfix_misc_g7s9_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The stomach's digestive juice and acid break down proteins, and mucus protects the lining.",
+          "keyPointIds": [
+            "g7s9_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t1c2_1_1",
+            "chk_g7s9_t1c2_2_1",
+            "chk_g7s9_t1c2_2_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s9_t1c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch9_t1_c3",
+      "topicId": "sci7_ch9_t1",
+      "topicTitle": "Human Digestion",
+      "label": "Small Intestine and Large Intestine",
+      "headingType": "heading",
+      "sourcePages": [
+        125,
+        126,
+        127
+      ],
+      "conceptHash": "be89690ce0cf896cae56a1e48344c92c97875f0bb4344d9aa6769c26f89d57e6",
+      "cardText": "The small intestine is almost 6 metres long and is the longest part of the alimentary canal. It receives secretions from its own lining, the liver and the pancreas. The liver secretes bile, which is mildly basic, neutralises acids and breaks down fats into tiny droplets. Pancreatic juice is basic and breaks down carbohydrates, proteins and fats. Digested nutrients pass into the blood in the walls of the small intestine; this is absorption of nutrients. The inner lining has thousands of finger-like projections that increase the surface area. The large intestine, about 1.5 metres long, absorbs water and some salts from undigested food, making the waste semi-solid; this stool is stored in the rectum and expelled through the anus, a process known as egestion.",
+      "hint": "What happens in the intestines?",
+      "probe": "Explain digestion, absorption and egestion in the intestines.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Small Intestine and Large Intestine, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t1c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which organ secretes the juice that breaks fats into droplets?",
+          "requiredEvidence": [
+            "bile",
+            "Pancreatic juice"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c3_1_1",
+              "criterion": "States that bile from the liver is basic and breaks fats into droplets.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which organ secretes the juice that breaks fats into droplets?"
+            },
+            {
+              "id": "chk_g7s9_t1c3_1_2",
+              "criterion": "States that pancreatic juice breaks down carbohydrates, proteins and fats.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which organ secretes the juice that breaks fats into droplets?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t1c3"
+          ]
+        },
+        {
+          "id": "g7s9_t1c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What makes the small intestine so good at absorbing nutrients?",
+          "requiredEvidence": [
+            "finger-like projections",
+            "increase the surface area"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c3_2_1",
+              "criterion": "States that finger-like projections increase the surface area for nutrient absorption into blood.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What makes the small intestine so good at absorbing nutrients?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s9_t1c3_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does the large intestine take back from undigested food?",
+          "requiredEvidence": [
+            "absorbs water and some salts",
+            "egestion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t1c3_3_1",
+              "criterion": "States that the large intestine absorbs water and salts.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does the large intestine take back from undigested food?"
+            },
+            {
+              "id": "chk_g7s9_t1c3_3_2",
+              "criterion": "States that egestion removes stool through the anus.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does the large intestine take back from undigested food?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s9_t1c3",
+          "linksChecks": [
+            "chk_g7s9_t1c3_1_1",
+            "chk_g7s9_t1c3_2_1",
+            "chk_g7s9_t1c3_3_1"
+          ],
+          "criterion": "Connects digestive juices to digested food and absorption in the intestines.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t1c3",
+          "wrong": "The large intestine is longer than the small intestine.",
+          "fix": "The small intestine is the longest part; the large intestine is shorter but wider.",
+          "checkId": "mchk_misc_g7s9_t1c3",
+          "checkCriterion": "The answer states or implies this wrong idea: The large intestine is longer than the small intestine.",
+          "fixCheckId": "mfix_misc_g7s9_t1c3",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The small intestine is the longest part; the large intestine is shorter but wider.",
+          "keyPointIds": [
+            "g7s9_t1c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t1c3"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t1c3_1_1",
+            "chk_g7s9_t1c3_1_2",
+            "chk_g7s9_t1c3_2_1",
+            "chk_g7s9_t1c3_3_1",
+            "chk_g7s9_t1c3_3_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s9_t1c3"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch9_t2_c1",
+      "topicId": "sci7_ch9_t2",
+      "topicTitle": "Digestion in Animals",
+      "label": "Digestion in Other Animals",
+      "headingType": "heading",
+      "sourcePages": [
+        128
+      ],
+      "conceptHash": "dab62bf6d9bb2a318970e1dc848fa6dc5cb636d2990b4d9bfdbca617bc071b4a",
+      "cardText": "Grass-eating animals such as cows and buffaloes swallow food into their stomachs, where it is partially digested. The partially digested food is brought back and chewed again; this is called rumination, and these animals are ruminants. Birds have a gizzard, where food is broken down by contraction and relaxation of its walls, often with the help of grit (small stones) that the birds swallow. Animals show variations in the structure and function of the alimentary canal to adapt to different ways of digesting different kinds of food.",
+      "hint": "How do other animals digest food?",
+      "probe": "Explain rumination and the gizzard.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Digestion in Other Animals, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do cows keep chewing when not grazing?",
+          "requiredEvidence": [
+            "brought back",
+            "ruminants"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t2c1_1_1",
+              "criterion": "States that rumination is bringing back and chewing partially digested food, done by ruminants.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do cows keep chewing when not grazing?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t2c1"
+          ]
+        },
+        {
+          "id": "g7s9_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do birds swallow small stones?",
+          "requiredEvidence": [
+            "gizzard",
+            "grit"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t2c1_2_1",
+              "criterion": "States that the bird's gizzard breaks down food with its walls and grit.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do birds swallow small stones?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t2c1",
+          "wrong": "Cows digest food completely the first time they swallow it.",
+          "fix": "Cows bring the partially digested food back and chew it again, which is rumination.",
+          "checkId": "mchk_misc_g7s9_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Cows digest food completely the first time they swallow it.",
+          "fixCheckId": "mfix_misc_g7s9_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Cows bring the partially digested food back and chew it again, which is rumination.",
+          "keyPointIds": [
+            "g7s9_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t2c1_1_1",
+            "chk_g7s9_t2c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch9_t3_c1",
+      "topicId": "sci7_ch9_t3",
+      "topicTitle": "Respiration and Circulation",
+      "label": "Breathing and Respiration",
+      "headingType": "heading",
+      "sourcePages": [
+        129,
+        131,
+        132
+      ],
+      "conceptHash": "d8681836ebe9c6012ce31e2ad833c389645b2b6d612a62944474d300c3a4935d",
+      "cardText": "Inhaled air passes through the nostrils, nasal passages and windpipe to the lungs, whose branches end in small balloon-like sacs called alveoli. The hair and mucus in the nose trap dust. The alveoli have thin walls surrounded by fine tubes containing blood; carbon dioxide passes from blood to the alveoli and oxygen from the alveoli passes into the blood. Oxygen helps break down glucose to release energy; this is called respiration: Glucose + Oxygen gives Carbon dioxide + Water + Energy. Exhaled air turns lime water milky, showing the exhaled air contains more carbon dioxide than inhaled air. Breathing is a physical process, while respiration is a chemical process inside the body.",
+      "hint": "What is the difference between breathing and respiration?",
+      "probe": "Explain how gases are exchanged and how respiration releases energy.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Breathing and Respiration, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Where exactly do oxygen and carbon dioxide cross between air and blood?",
+          "requiredEvidence": [
+            "called alveoli",
+            "passes into the blood"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t3c1_1_1",
+              "criterion": "States that the pathway goes through nostrils, nasal passages and windpipe to the alveoli.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where exactly do oxygen and carbon dioxide cross between air and blood?"
+            },
+            {
+              "id": "chk_g7s9_t3c1_1_2",
+              "criterion": "States that in the alveoli oxygen enters the blood and carbon dioxide leaves it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where exactly do oxygen and carbon dioxide cross between air and blood?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t3c1"
+          ]
+        },
+        {
+          "id": "g7s9_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does oxygen help to break down to release energy?",
+          "requiredEvidence": [
+            "break down glucose",
+            "called respiration"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t3c1_2_1",
+              "criterion": "States the word equation: glucose + oxygen gives carbon dioxide + water + energy.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does oxygen help to break down to release energy?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s9_t3c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?",
+          "requiredEvidence": [
+            "Breathing is a physical process",
+            "respiration is a chemical"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t3c1_3_1",
+              "criterion": "States that breathing is physical and respiration chemical.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?"
+            },
+            {
+              "id": "chk_g7s9_t3c1_3_2",
+              "criterion": "States that exhaled air contains more carbon dioxide.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s9_t3c1",
+          "linksChecks": [
+            "chk_g7s9_t3c1_1_1",
+            "chk_g7s9_t3c1_2_1",
+            "chk_g7s9_t3c1_3_1"
+          ],
+          "criterion": "Connects breathing in air to oxygen reaching the blood and carbon dioxide leaving.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t3c1",
+          "wrong": "Breathing and respiration are exactly the same thing.",
+          "fix": "Breathing is a physical process; respiration is a chemical process that releases energy.",
+          "checkId": "mchk_misc_g7s9_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Breathing and respiration are exactly the same thing.",
+          "fixCheckId": "mfix_misc_g7s9_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Breathing is a physical process; respiration is a chemical process that releases energy.",
+          "keyPointIds": [
+            "g7s9_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t3c1_1_1",
+            "chk_g7s9_t3c1_1_2",
+            "chk_g7s9_t3c1_2_1",
+            "chk_g7s9_t3c1_3_1",
+            "chk_g7s9_t3c1_3_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s9_t3c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch9_t3_c2",
+      "topicId": "sci7_ch9_t3",
+      "topicTitle": "Respiration and Circulation",
+      "label": "Circulation and Breathing in Other Animals",
+      "headingType": "heading",
+      "sourcePages": [
+        133
+      ],
+      "conceptHash": "950d62e08a9bee002d6b17860e70260bf4748e4868716e79af0d6c9e3ab8a1b2",
+      "cardText": "The circulatory system includes the heart, blood, and blood vessels. The heart pumps blood through blood vessels, carrying nutrients, oxygen and other substances to all parts of the body, while waste products are carried away. Smoking damages the lungs and increases the risk of serious diseases including lung cancer. Birds, elephants, lions, cows, goats, lizards and snakes breathe through lungs. Most aquatic animals like fish have gills, richly supplied with blood vessels, where oxygen dissolved in water is exchanged. Tadpoles breathe through gills, while adult frogs use lungs on land and skin in water. Earthworms use their moist skin for exchange of oxygen and carbon dioxide.",
+      "hint": "How do substances travel in the body, and how do other animals breathe?",
+      "probe": "Describe the circulatory system and the breathing organs of different animals.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Circulation and Breathing in Other Animals, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s9_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which system carries oxygen and nutrients to every part of the body?",
+          "requiredEvidence": [
+            "heart, blood, and blood vessels",
+            "waste products are carried away"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t3c2_1_1",
+              "criterion": "States that the heart, blood and blood vessels form the circulatory system that transports nutrients and oxygen and removes waste.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which system carries oxygen and nutrients to every part of the body?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s9_t3c2"
+          ]
+        },
+        {
+          "id": "g7s9_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which body part does an earthworm use to exchange gases?",
+          "requiredEvidence": [
+            "gills",
+            "moist skin"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s9_t3c2_2_1",
+              "criterion": "States that fish use gills, frogs use gills as tadpoles and lungs and skin as adults, and earthworms use moist skin.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which body part does an earthworm use to exchange gases?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s9_t3c2",
+          "linksChecks": [
+            "chk_g7s9_t3c2_1_1",
+            "chk_g7s9_t3c2_2_1"
+          ],
+          "criterion": "Connects the heart pumping blood to nutrients and oxygen reaching the body.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s9_t3c2",
+          "wrong": "All animals breathe with lungs.",
+          "fix": "Fish use gills, frogs use different organs at different stages, and earthworms use moist skin.",
+          "checkId": "mchk_misc_g7s9_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: All animals breathe with lungs.",
+          "fixCheckId": "mfix_misc_g7s9_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Fish use gills, frogs use different organs at different stages, and earthworms use moist skin.",
+          "keyPointIds": [
+            "g7s9_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s9_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s9_t3c2_1_1",
+            "chk_g7s9_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s9_t3c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

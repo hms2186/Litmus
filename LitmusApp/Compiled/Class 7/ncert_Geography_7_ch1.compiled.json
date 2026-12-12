@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_7_ch1.json",
-  "sourceSha256": "baacc3cd004392cdde3e51436fef38e8eb3631332e94ab64d01c30428f400c04",
+  "sourceSha256": "f9bb4498a694a15c4cb1c54346294d0f6c700d0eece18d06d7429ae2a7a164a2",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -170,7 +170,7 @@
         5,
         6
       ],
-      "conceptHash": "405101cfcc252858095d973776066b4e63e695f1d5ca003a47d9c464cf27ff28",
+      "conceptHash": "04c438b048c38dc03ae0745848be9ac28ef4bb5e6422f08dc1e47e006a76db49",
       "cardText": "Many peaks of the Himalayas are over 8000 metres in height and are together called the ‘Eight Thousanders’. This mountain range stretches across six countries in Asia. In the summer, the snow on the mountains melts and feeds major rivers, such as the Ganga, Indus, and Brahmaputra. Hence, the Himalayas are sometimes called the ‘Water Tower of Asia’. A long time ago, India was part of a much bigger landmass called ‘Gondwana’. At some point, it broke away and slowly started moving north. About 50 million years ago, it reached the landmass of Eurasia and collided with it. The land between them crumpled and rose up, and that is how the Himalayan mountains were formed. The Himalayas are broadly categorised into three main ranges: the Himadri (the Greater Himalayas), the Himachal (the Lower Himalayas) and the Shivalik Hills (the Outer Himalayas).",
       "hint": "Why are the Himalayas called the Water Tower of Asia, and how were they formed?",
       "probe": "Explain the importance, formation and three ranges of the Himalayas.",
@@ -195,7 +195,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_water_tower",
-              "criterion": "States that melting snow of the Himalayas feeds major rivers such as the Ganga, Indus and Brahmaputra, so they are called the Water Tower of Asia.",
+              "criterion": "States that melting Himalayan snow feeds major rivers, so the mountains are called the Water Tower of Asia.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What name is given to the Himalayas because rivers that serve millions begin from their snow?"
@@ -222,7 +222,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_collision",
-              "criterion": "States that the Indian landmass moved north and collided with Eurasia about 50 million years ago.",
+              "criterion": "States that the Indian landmass moved north and collided with Eurasia long ago.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did the collision of the Indian landmass with Eurasia lead to the Himalayas?"
@@ -263,7 +263,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch1_t1c2",
+          "linksChecks": [
+            "chk_g7ch1_water_tower",
+            "chk_g7ch1_collision",
+            "chk_g7ch1_three_ranges"
+          ],
+          "criterion": "Connects melting snow to feeding the great rivers.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch1_himalaya_old",
@@ -298,7 +309,11 @@
             "chk_g7ch1_three_ranges"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch1_t1c2"
+          ]
+        ]
       }
     },
     {
@@ -311,7 +326,7 @@
         8,
         9
       ],
-      "conceptHash": "5e08b3bd8ccebaed95b22b95b8353930ede319457142ecb4c5e9c0775d74eb63",
+      "conceptHash": "2e022a1427a1a46991271fe3af85ad03204cca6025824c2203d05b2da11d9fa8",
       "cardText": "The word ‘desert’ immediately evokes an image of a hot place. However, there are also cold deserts, and we have one in India. Ladakh is a cold desert where winter temperatures drop below –30°C. There is very little rainfall, and the landscape is rugged, with rocky terrain, deep valleys, and lakes such as Pangong Tso. The terrain here resembles that of the moon; hence, it is called ‘moonland’. This folded portion was part of an ocean, and so the rocks in this area are made largely of sand and clay. Despite the harsh conditions, Ladakh is home to unique wildlife like snow leopards, ibex, and Tibetan antelopes. Yaks are very important for the lives of people in the Himalayas.",
       "hint": "What kind of desert is Ladakh?",
       "probe": "Describe Ladakh as a cold desert.",
@@ -336,7 +351,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_cold_desert",
-              "criterion": "States that Ladakh is a cold desert with winter temperatures below –30°C and very little rainfall.",
+              "criterion": "States that Ladakh is a cold desert with freezing winters and very little rain.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Is every desert hot? Give an example from India."
@@ -425,7 +440,7 @@
         9,
         10
       ],
-      "conceptHash": "893983595fc210970619fa61b4f6662d2aa71c153412717d00a616fcb63973d9",
+      "conceptHash": "92ac359ab7f0195b807642b82feda9d950297e26ac230f56883272e4b212b87e",
       "cardText": "As we move southwards from the Himalayas, we reach the vast and fertile Gangetic Plains. These plains are nourished by mighty rivers originating from the Himalayas. The Ganga, Indus, and Brahmaputra river systems, along with their extensive network of tributaries, enrich the soil with minerals, making the region highly fertile and ideal for agriculture. The rivers are also a source for generating electricity. A large proportion of India’s population lives in these plains. The flat land of the Northern Plains has allowed for the development of an elaborate transportation network. Road and railway networks facilitate the movement of people and goods over long distances.",
       "hint": "Why are the Gangetic Plains so important?",
       "probe": "Explain why the Gangetic Plains are fertile and densely populated.",
@@ -462,8 +477,8 @@
         },
         {
           "id": "g7ch1_t1c4_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -485,7 +500,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch1_t1c4",
+          "linksChecks": [
+            "chk_g7ch1_plains_fertile",
+            "chk_g7ch1_plains_people"
+          ],
+          "criterion": "Connects Himalayan rivers bringing minerals to fertile soil and farming.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch1_plains_empty",
@@ -502,8 +527,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -514,12 +539,13 @@
         ],
         "a": [
           [
-            "chk_g7ch1_plains_fertile"
+            "chk_g7ch1_plains_fertile",
+            "chk_g7ch1_plains_people"
           ]
         ],
         "b": [
           [
-            "chk_g7ch1_plains_people"
+            "lnk_g7ch1_t1c4"
           ]
         ]
       }
@@ -535,7 +561,7 @@
         13,
         14
       ],
-      "conceptHash": "726a2c75631a102524fb02b95d5f03fd4bf70e473f12c481ee4bf7bf2be8e369",
+      "conceptHash": "3551ffeda42277a7df720ded03320e1122384e13cf5dd6f5352120c30a6a16f0",
       "cardText": "The Thar Desert is a vast stretch of golden dunes, rugged terrain, and a wide-open sky. Sand dunes are formed when the wind shifts and shapes the sand into hill-like formations. Sometimes these rise as high as 150 metres. The Thar is a vast arid region. Most of it lies within India, spanning the states of Rajasthan, Gujarat, Punjab, and Haryana. The desert acts as a natural barrier due to the harsh conditions that deter human and animal movement. People living in the Thar have adapted their way of life to the place and what it offers. Water is scarce in the desert, so the traditional method for cleaning utensils is to scour them with sand. Rajasthan is also famous for its ingenious water conservation methods, including taanka or kunds. These are special water collection systems that store rainwater, often for drinking purposes.",
       "hint": "How do people live in the Thar Desert?",
       "probe": "Describe the Thar Desert and how people adapt to it.",
@@ -593,7 +619,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_thar_adapt",
-              "criterion": "States that people of the Thar adapt to scarce water, for example by cleaning utensils with sand.",
+              "criterion": "States that people of the Thar have ways of coping with scarce water.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do people of the Thar manage with so little water?"
@@ -609,7 +635,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch1_t2c1",
+          "linksChecks": [
+            "chk_g7ch1_dunes",
+            "chk_g7ch1_thar_adapt"
+          ],
+          "criterion": "Connects wind blowing sand to the shaping of dunes.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch1_dunes_rock",
@@ -644,7 +680,11 @@
             "chk_g7ch1_kunds"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch1_t2c1"
+          ]
+        ]
       }
     },
     {
@@ -657,7 +697,7 @@
         14,
         15
       ],
-      "conceptHash": "435d77ad03d738f3e4647ac288dc670edaa380031f22360cbe73ba78530ad6c5",
+      "conceptHash": "efb6c45a8ece93579e5f836dc1c51106a891398b301d8e85da278bf61fac379b",
       "cardText": "The Aravallis are among the oldest mountains in the world, some 2.5 billion years old! The range has many peaks and ridges. Although its highest peak, Mount Abu, towers at over 1700 m, most of its hills are between 300 and 900 metres high. The Aravallis play a vital role in shaping the geography and climate of northwestern India. One of its most important functions is acting as a natural barrier, preventing the Thar Desert from expanding further eastward. The Aravallis, rich in minerals like marble, granite, zinc, and copper, have supported mining and construction activities for centuries. Historic forts, such as Chittorgarh, Kumbhalgarh, and Ranthambore, are located here.",
       "hint": "Why are the Aravalli Hills important?",
       "probe": "Explain the age and importance of the Aravalli Hills.",
@@ -682,7 +722,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_aravalli_old",
-              "criterion": "States that the Aravallis are among the oldest mountains in the world, some 2.5 billion years old.",
+              "criterion": "States that the Aravallis are among the oldest mountains in the world.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How old are the Aravallis, and which is their highest peak?"
@@ -724,7 +764,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch1_t2c2",
+          "linksChecks": [
+            "chk_g7ch1_aravalli_old",
+            "chk_g7ch1_aravalli_barrier"
+          ],
+          "criterion": "Connects the hill barrier to stopping the desert from spreading.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch1_aravalli_young",
@@ -758,7 +808,11 @@
             "chk_g7ch1_aravalli_minerals"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch1_t2c2"
+          ]
+        ]
       }
     },
     {
@@ -1034,7 +1088,7 @@
         21,
         22
       ],
-      "conceptHash": "91ac5d406fda2cd7121a0c1a6af8016da88a23d9d66f1e4dd73d6b2d0ec12bf9",
+      "conceptHash": "72ac1de898495c24d87822d478649e1c00583e2f1a84047c17f0a2f333fab66b",
       "cardText": "India has two major island groups — Lakshadweep in the Arabian Sea and the Andaman and Nicobar Islands in the Bay of Bengal. These islands have unique wildlife, beautiful beaches, coral reefs, and volcanoes. Lakshadweep is an archipelago (a group of islands) located in the Arabian Sea, close to the Malabar coast of Kerala. It is made up of 36 islands made of coral. The Andaman and Nicobar archipelago comprises more than 500 large and small volcanic islands, divided into two distinct groups. Their location is very important. They are like the outposts of India, keeping an eye on the ocean. The Andaman Islands are also significant from a historical point of view — many of our freedom fighters were jailed there in a prison complex called ‘Cellular Jail’. Barren Island in the Andaman and Nicobar Islands is the only active volcano in India.",
       "hint": "What are India’s two island groups?",
       "probe": "Describe Lakshadweep and the Andaman and Nicobar Islands.",
@@ -1059,7 +1113,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_lakshadweep",
-              "criterion": "States that Lakshadweep is an archipelago of 36 coral islands in the Arabian Sea, close to Kerala.",
+              "criterion": "States that Lakshadweep is a group of coral islands in the Arabian Sea close to Kerala.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In which sea is Lakshadweep, and what are its islands made of?"
@@ -1085,7 +1139,7 @@
           "checks": [
             {
               "id": "chk_g7ch1_andaman",
-              "criterion": "States that the Andaman and Nicobar Islands have more than 500 volcanic islands in the Bay of Bengal.",
+              "criterion": "States that the Andaman and Nicobar group has many volcanic islands in the Bay of Bengal.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which island group of India lies in the Bay of Bengal, and why is its location important?"

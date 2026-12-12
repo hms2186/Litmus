@@ -1,7 +1,11 @@
 //
 //  WidgetSync.swift
-//  Keeps the Home Screen widgets up to date: the flashcards of what was studied lately, and the week's streak.
-//  Called when the app opens or goes to the background and when a session or an explanation ends.
+//  Keeps what is outside the app up to date: the Home Screen and Lock Screen widgets (the flashcards of what was finished
+//  lately, the week's streak, today's daily goal) and the reminders that depend on the same progress.
+//
+//  The widgets show exactly what the app shows: the Revise widget takes its topics from the same finished sessions as the
+//  Revise tile on Home, and the goal ring from the same day log as the weekly streak. Called when the app opens or goes to
+//  the background, and, through `progressChanged()`, every time study progress is saved.
 //
 
 import Foundation
@@ -11,29 +15,51 @@ import WidgetKit
 
 @MainActor
 enum WidgetSync {
-    /// - Parameter fallback: the topic to take flashcards from before anything has been studied
+    private static var pending = false
+
+    /// Study progress was saved (a session ended, an explanation finished, the goal changed, a week turned over). The several
+    /// saves one event makes are folded into one update, made a moment later so every one of them is in.
+    nonisolated static func progressChanged() {
+        Task { @MainActor in
+            guard !pending else { return }
+            pending = true
+            try? await Task.sleep(for: .milliseconds(250))
+            pending = false
+            refresh(fallback: nil)
+            await NotificationManager.shared.syncProgressReminders()
+        }
+    }
+
+    /// - Parameter fallback: unused now that the widget follows the app's Revise tile, which stays empty until a session is
+    ///   finished; kept so the callers did not have to change.
     static func refresh(fallback: NCERTTopic?) {
         let progress = StudyProgressManager.shared
         var topics: [LitmusRevisionTopic] = []
         var seen = Set<String>()
 
-        func add(_ topic: NCERTTopic) {
-            guard seen.insert(topic.title).inserted else { return }
+        // The same finished sessions as the Revise tile on Home, one per chapter
+        for record in progress.finishedSessions(limit: 12) {
+            guard seen.insert("\(record.subject)|\(record.chapter)").inserted,
+                  let topic = CurriculumCatalog.shared.topic(withTitle: record.topic) else { continue }
             let cards = FlashcardLibrary.cards(for: topic)
             let cover = cards.first(where: { $0.imageName != nil })?.imageName.flatMap(saveCover)
             topics.append(LitmusRevisionTopic(id: topic.title, topic: topic.title, chapter: topic.chapter, subject: topic.subject, cover: cover, cardCount: cards.count))
+            if topics.count == 6 { break }
         }
 
-        for record in progress.recentTopics(days: 14, limit: 6) {
-            if let topic = CurriculumCatalog.shared.topic(withTitle: record.topic) { add(topic) }
-        }
-        if topics.isEmpty, let fallback { add(fallback) }
+        let today = progress.goalProgress(on: Date())
+        let streak = progress.streakDays
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
 
         LitmusWidgetStore.save(LitmusWidgetSnapshot(
             topics: topics,
             weeklyStreaks: progress.weeklyStreaks,
-            streakDays: progress.streakDays,
+            streakDays: streak,
+            streakEnds: streak > 0 ? LitmusShared.dayKey(today.met ? Date() : yesterday) : nil,
             coins: progress.coins,
+            goalMinutes: today.goal,
+            studiedMinutes: today.minutes,
+            goalDay: LitmusShared.dayKey(Date()),
             updated: Date()
         ))
         WidgetCenter.shared.reloadAllTimelines()

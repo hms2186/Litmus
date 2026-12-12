@@ -15,6 +15,13 @@ import UIKit
 import UserNotifications
 
 final class LitmusAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // The delegate and the categories must exist before launch ends, or a notification tapped (or an action pressed) while
+        // the app was closed is never delivered
+        MainActor.assumeIsolated { NotificationManager.start() }
+        return true
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02x", $0) }.joined()
         UserDefaults.standard.set(token, forKey: PushRegistration.tokenKey)
@@ -34,7 +41,7 @@ enum PushRegistration {
     @MainActor
     static func registerIfAuthorized() async {
         // Only when the student has the Notifications switch on in Settings
-        guard NotificationManager.isEnabled else { return }
+        guard NotificationPrefs.Kind.allCases.contains(where: NotificationPrefs.isOn) else { return }
         switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
         case .authorized, .provisional, .ephemeral:
             UIApplication.shared.registerForRemoteNotifications()

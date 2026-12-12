@@ -369,15 +369,11 @@ struct MainTabView: View {
             StudyProgressManager.shared.refreshWeek()
             WidgetSync.refresh(fallback: sessionTopic)
             if phase == .background {
-                // Leaving the app: a few revise nudges for what was studied lately
-                let topics = LitmusWidgetStore.load().topics
-                Task {
-                    await NotificationManager.shared.scheduleReviseReminders(topics: topics)
-                    await NotificationManager.shared.refreshPersonalReminders(name: ProfileStore.shared.active.name, topic: topics.first?.topic)
-                }
+                // Leaving the app: the reminders are written again for what the student has done
+                Task { await NotificationManager.shared.syncProgressReminders() }
             } else {
-                NotificationManager.shared.cancelReviseReminders()
-                NotificationManager.shared.clearStreakRisk()
+                // Back in front: what was delivered is old, and the icon carries no badge
+                NotificationManager.shared.appBecameActive()
             }
         }
         .onOpenURL { url in
@@ -468,10 +464,7 @@ struct MainTabView: View {
                             guard !showTour else { return }
                             if !passed { progress.leaveSessionOpen(topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject, focusDone: true) }
                             progress.noteExplanationResult(topic: sessionTopic.title, reviewNote: passed ? nil : (note ?? "revisit this topic"))
-                            // A gap in the explanation earns one gentle reminder; explaining it well withdraws it
-                            let topic = sessionTopic.title
-                            if passed { NotificationManager.shared.cancelRevisit(topic: topic) }
-                            else { Task { await NotificationManager.shared.scheduleRevisit(topic: topic) } }
+                            // A gap in the explanation can earn a quiet concept review; the progress save updates it
                         },
                         onSessionSummary: { seconds in
                             guard !showTour else { return }
@@ -580,9 +573,6 @@ struct MainTabView: View {
             .navigationBarTitleDisplayMode(showSettings ? .large : .inline)
             // Hidden under Settings too, so its large title arrives with its own bar instead of growing out of this one
             .toolbarVisibility(showSettings || usesControlsBar ? .hidden : .visible, for: .navigationBar)
-            // Before iOS 26 the empty bar stays (taking it away moves every page up), but its blur is switched off: it drew over
-            // the profile picture and Settings when the page scrolled
-            .toolbarBackground(LitmusTopControlsBar.isSupported ? .automatic : .hidden, for: .navigationBar)
             // The profile picture and Settings, a little way down from the top edge. They are drawn over the tab's content (not
             // in the navigation bar, whose items are rebuilt each time a screen is pushed and popped, which made them flicker).
             // Liquid Glass is around Settings alone.
@@ -600,15 +590,8 @@ struct MainTabView: View {
                     .padding(.trailing, isPhoneLandscape && selectedTab == .home ? 42 : 16)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            // Before iOS 26 the controls are the navigation bar's own trailing items (SwiftUI toolbar): the bar is there anyway,
-            // so they are never under it, and they take touches like any bar button
-            .toolbar {
-                if !LitmusTopControlsBar.isSupported {
-                    ToolbarItem(placement: .topBarTrailing) { cornerControls }
-                }
-            }
             .overlay(alignment: .topTrailing) {
-                if !usesControlsBar && LitmusTopControlsBar.isSupported {
+                if !usesControlsBar {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept

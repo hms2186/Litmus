@@ -341,7 +341,7 @@
                 "checks": [
                   {
                     "id": "chk_g7ch2_range",
-                    "criterion": "States that the range of temperature is the maximum temperature minus the minimum temperature during a period of time, usually 24 hours.",
+                    "criterion": "States that the range of temperature is the gap between the highest and lowest temperature in a period.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -396,7 +396,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "usually 24 hours"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -504,7 +506,7 @@
                 "checks": [
                   {
                     "id": "chk_g7ch2_rain_mm",
-                    "criterion": "States that the height of the water collected gives the rainfall, such as 5 mm.",
+                    "criterion": "States that the height of the water collected gives the amount of rainfall.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -519,7 +521,10 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 2.6: Rain gauge measuring scale measuring tube collecting funnel",
+            "5 mm"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -578,7 +583,18 @@
           "hint": "What is atmospheric pressure and how is it measured?",
           "probe": "Explain atmospheric pressure, how it changes with height and how it is measured.",
           "causeChain": "Atmospheric pressure is caused by the weight of the air above us -> it is higher near the sea coast and lower in the mountains where the air is thinner -> a sudden drop makes a low-pressure system that can become a storm -> a barometer measures it in millibars",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g7ch2_t2c3",
+              "linksChecks": [
+                "chk_g7ch2_pressure",
+                "chk_g7ch2_depression",
+                "chk_g7ch2_barometer"
+              ],
+              "criterion": "Connects the weight of air to higher pressure near the sea and lower pressure higher up.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g7ch2_t2c3_kp1",
@@ -745,7 +761,18 @@
           "hint": "How do we measure the direction and speed of wind?",
           "probe": "Explain what wind is and how a wind vane and an anemometer work.",
           "causeChain": "Wind is air moving from high pressure to low pressure -> a wind vane’s pointer turns to show direction -> an anemometer’s cups rotate faster in stronger wind -> the meter counts spins and gives the speed in km/h",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g7ch2_t2c4",
+              "linksChecks": [
+                "chk_g7ch2_wind",
+                "chk_g7ch2_wind_vane",
+                "chk_g7ch2_anemometer"
+              ],
+              "criterion": "Connects differences in air pressure to the movement of wind.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g7ch2_t2c4_kp1",
@@ -818,7 +845,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 2.10: Left: Wind vane on the tarmac"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -907,7 +936,7 @@
                   },
                   {
                     "id": "chk_g7ch2_relative",
-                    "criterion": "States that relative humidity is 0% for air with no water vapour and 100% for air saturated with water vapour.",
+                    "criterion": "States that relative humidity shows how full of water vapour the air is, from none to saturated.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -932,7 +961,7 @@
                 "checks": [
                   {
                     "id": "chk_g7ch2_humid_range",
-                    "criterion": "States that dry weather has relative humidity between 20% and 40% while humid weather usually has 60% to 80%.",
+                    "criterion": "States that humid weather has a higher relative humidity than dry weather.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -947,7 +976,10 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "0% to 100%",
+            "dry 20% to 40%, humid 60% to 80%"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -1075,7 +1107,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 2.12: AWS at a glacial lake of Sikkim"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -1149,7 +1183,17 @@
           "hint": "Why is predicting the weather important?",
           "probe": "Explain how weather is predicted and why predictions matter.",
           "causeChain": "Meteorologists collect data over long periods and use scientific methods to predict weather -> climate change makes extreme weather more frequent -> accurate predictions help people and governments prepare -> fishermen are warned and coastal areas evacuated before cyclones",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g7ch2_t3c2",
+              "linksChecks": [
+                "chk_g7ch2_predict",
+                "chk_g7ch2_why_predict"
+              ],
+              "criterion": "Connects collecting data over long periods to predicting the weather.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g7ch2_t3c2_kp1",
@@ -1197,7 +1241,7 @@
                   },
                   {
                     "id": "chk_g7ch2_examples",
-                    "criterion": "Gives an example such as warning fishermen or evacuating a coastal area when a cyclone is expected.",
+                    "criterion": "Gives an example of using a weather forecast to stay safe.",
                     "isRequired": false,
                     "lexical": "never"
                   }
@@ -1206,7 +1250,10 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "Fig. 2.13: India: weather warning for India on 19 May 2024",
+            "warning fishermen; evacuating a coast before a cyclone"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {

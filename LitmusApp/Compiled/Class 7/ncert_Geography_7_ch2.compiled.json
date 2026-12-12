@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_7_ch2.json",
-  "sourceSha256": "a0c67065c7b4d0a8b3ef3818cf17b023d4fe5f6cf047102b0eb4f5b238ac223c",
+  "sourceSha256": "53b9e6b2ee98ef2046372e96e0ed6bc2cef009806601717e072640a3102b23c8",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -307,7 +307,7 @@
         31,
         32
       ],
-      "conceptHash": "4dcc1ae4c624e6a351037aaba558bf5b3dfdc67e1df0cb26763ea9ca65682453",
+      "conceptHash": "bf8270f6a15ccdc7e962c9f09dfef067543f6a97a3703dab24ee9d55fb9cb802",
       "cardText": "Thermometers measure the temperature. Some simply measure the ambient temperature; others record the maximum and minimum temperatures during a day. More and more, digital thermometers are preferred as they are more precise and can record more data. Temperature recordings can be used to collect useful statistics. The range of temperature is the maximum temperature minus the minimum temperature during a particular period of time, usually 24 hours. The mean daily temperature is the maximum temperature plus the minimum temperature of the day divided by two. The India Meteorological Department was set up in 1875.",
       "hint": "How are temperature records used to get useful numbers?",
       "probe": "Explain how temperature is measured and what the range and mean daily temperature are.",
@@ -331,7 +331,7 @@
           "checks": [
             {
               "id": "chk_g7ch2_range",
-              "criterion": "States that the range of temperature is the maximum temperature minus the minimum temperature during a period of time, usually 24 hours.",
+              "criterion": "States that the range of temperature is the gap between the highest and lowest temperature in a period.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How would you find the range of temperature of a day if the maximum is 30°C and the minimum is 15°C?"
@@ -438,7 +438,7 @@
         33,
         34
       ],
-      "conceptHash": "f2cddfac42abc27b930f26e736f53d5bd8702de11d8df0d400dae14bdf4ef8c3",
+      "conceptHash": "144bb25b25a023b2b548c02b52ec193368e15d7370696931b6e25a37de04e4c1",
       "cardText": "The amount of rainfall is measured with the help of an instrument called a rain gauge. When it rains, the water falls into a funnel and is collected in a cylinder. A scale is attached to the cylinder to measure the depth of rainwater collected. For example, when the height of the water collected is 5 mm, we say that the area received 5 mm of rainfall. A rain gauge should be placed in an open area, away from objects that might obstruct rain, on a flat surface where it will not tilt or topple with the wind.",
       "hint": "How is rainfall measured?",
       "probe": "Explain how a rain gauge works and where it should be placed.",
@@ -489,7 +489,7 @@
           "checks": [
             {
               "id": "chk_g7ch2_rain_mm",
-              "criterion": "States that the height of the water collected gives the rainfall, such as 5 mm.",
+              "criterion": "States that the height of the water collected gives the amount of rainfall.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where would you place a rain gauge to get a correct reading?"
@@ -552,7 +552,7 @@
         34,
         35
       ],
-      "conceptHash": "1c446bb9049017166898b2f782cadbba2d724c2c1e72a3c726242833270fccfa",
+      "conceptHash": "337615758944119e2c6905b756574500719209e05c065ce838b4d2777f08beed",
       "cardText": "Atmospheric pressure is the pressure exerted by the weight of the air above and around us. The atmospheric pressure is higher near the sea coast and lower as we go higher up into the mountains. When you climb a mountain, the air gets thinner than in the plain below. As a result, the air pressure is lower, and there is less oxygen available for your lungs to take in. That is why people sometimes feel breathless, dizzy or tired at high altitudes. Atmospheric pressure sometimes drops dramatically, resulting in what meteorologists call a ‘depression’ or ‘low-pressure system’, which can sometimes develop into a storm or even a cyclone. The instrument used to measure atmospheric pressure is called a barometer. The unit they display is generally the millibar. The normal atmospheric pressure at the sea coast is around 1013 mb; a pressure below 1000 mb indicates a depression.",
       "hint": "What is atmospheric pressure and how is it measured?",
       "probe": "Explain atmospheric pressure, how it changes with height and how it is measured.",
@@ -643,7 +643,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch2_t2c3",
+          "linksChecks": [
+            "chk_g7ch2_pressure",
+            "chk_g7ch2_depression",
+            "chk_g7ch2_barometer"
+          ],
+          "criterion": "Connects the weight of air to higher pressure near the sea and lower pressure higher up.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch2_pressure_up",
@@ -678,7 +689,11 @@
             "chk_g7ch2_barometer"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch2_t2c3"
+          ]
+        ]
       }
     },
     {
@@ -691,7 +706,7 @@
         36,
         37
       ],
-      "conceptHash": "388b5c1a90af0d32698a6b045e8f3d02d2397eb2114ee6e25e6823850526ebbd",
+      "conceptHash": "65a67e9705cd13f6a53ab55d26f61e7a597020069947a66fa6804081f2a68f71",
       "cardText": "Wind is the movement of air from areas of high pressure to areas of low pressure. Speed and direction are two important factors when we describe the wind. A wind vane has a rotating arm with a pointer at one end and a tail at the other. When the wind blows, the tail is pushed, and the pointer turns in the direction of the wind. A wind sock gives pilots an indication of the direction of the wind during take-off and landing. The simplest instrument to measure the wind speed is the anemometer. It has three or four metal cups that rotate on a vertical shaft when the wind blows — the stronger the wind, the faster the rotation. A meter attached at the bottom counts how many times the anemometer spins in a certain period of time and calculates the wind speed in kilometres per hour.",
       "hint": "How do we measure the direction and speed of wind?",
       "probe": "Explain what wind is and how a wind vane and an anemometer work.",
@@ -774,7 +789,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch2_t2c4",
+          "linksChecks": [
+            "chk_g7ch2_wind",
+            "chk_g7ch2_wind_vane",
+            "chk_g7ch2_anemometer"
+          ],
+          "criterion": "Connects differences in air pressure to the movement of wind.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch2_wind_low_high",
@@ -808,7 +834,11 @@
             "chk_g7ch2_anemometer"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch2_t2c4"
+          ]
+        ]
       }
     },
     {
@@ -821,7 +851,7 @@
         37,
         38
       ],
-      "conceptHash": "d83aeaf05226ce0dab820488192a26c484609937d70cdac85c2d17e3b13d0e78",
+      "conceptHash": "21f0cf875b566569f15f0523ddcf6812ab73c6f7d62240fd6fe536aefb3c2d19",
       "cardText": "Humidity refers to the amount of water vapour present in the air. Humidity of the air is measured as relative humidity: air that would contain absolutely no water vapour is rated at 0%, while air saturated with water vapour will have a humidity of 100%. In practice, dry weather has a relative humidity range between 20% and 40%, while humid weather usually falls between 60% and 80% relative humidity. The instrument used to measure humidity is called a hygrometer. The measurement of humidity is of great importance in many industrial processes, such as food processing. Museums also monitor humidity as they need to maintain a dry environment to preserve their exhibits.",
       "hint": "What is humidity and how is it measured?",
       "probe": "Explain humidity, relative humidity and the hygrometer.",
@@ -853,7 +883,7 @@
             },
             {
               "id": "chk_g7ch2_relative",
-              "criterion": "States that relative humidity is 0% for air with no water vapour and 100% for air saturated with water vapour.",
+              "criterion": "States that relative humidity shows how full of water vapour the air is, from none to saturated.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does a relative humidity of 100% tell you about the air?"
@@ -879,7 +909,7 @@
           "checks": [
             {
               "id": "chk_g7ch2_humid_range",
-              "criterion": "States that dry weather has relative humidity between 20% and 40% while humid weather usually has 60% to 80%.",
+              "criterion": "States that humid weather has a higher relative humidity than dry weather.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which instrument measures humidity, and is 80% relative humidity dry or humid weather?"
@@ -1057,7 +1087,7 @@
         40,
         41
       ],
-      "conceptHash": "6b4b2d5ed015e6bd788cd9b5f60d9a2c32f81e07e2bce17ef864a4ad502a4d33",
+      "conceptHash": "722d126992b8e018804a949c4d90d4f342bb625bd1490c4bd465f724b5ba4875",
       "cardText": "Meteorologists collect data using these instruments over long periods of time. They study the data and use scientific methods to try and predict the weather. Such predictions are very important nowadays, as climate change makes extreme weather, such as droughts, floods, cyclones, etc., more frequent. Accurate predictions help us to be ready for such events. They also enable local governments to mobilise resources and prepare for any disasters. For example, if stormy weather is expected at sea, fishermen are warned about venturing out in their boats, or an entire coastal area might have to be evacuated if a cyclone is expected. The India Meteorological Department issues colour-coded weather warnings for different areas.",
       "hint": "Why is predicting the weather important?",
       "probe": "Explain how weather is predicted and why predictions matter.",
@@ -1115,7 +1145,7 @@
             },
             {
               "id": "chk_g7ch2_examples",
-              "criterion": "Gives an example such as warning fishermen or evacuating a coastal area when a cyclone is expected.",
+              "criterion": "Gives an example of using a weather forecast to stay safe.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How can a weather forecast protect people living on a coast?"
@@ -1124,7 +1154,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g7ch2_t3c2",
+          "linksChecks": [
+            "chk_g7ch2_predict",
+            "chk_g7ch2_why_predict"
+          ],
+          "criterion": "Connects collecting data over long periods to predicting the weather.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g7ch2_guess",
@@ -1158,7 +1198,11 @@
             "chk_g7ch2_examples"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g7ch2_t3c2"
+          ]
+        ]
       }
     }
   ]

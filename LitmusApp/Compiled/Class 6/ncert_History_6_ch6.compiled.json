@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_6_ch6.json",
-  "sourceSha256": "91dcdc52d5a2ba4f7e624bd845bf4d866a455aec1f1b22b083ba66a1bc671701",
+  "sourceSha256": "c7f028a88a13b08becc239a1b3a5a5a60439b3704e4064e3c8b8f099498bdf51",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -223,7 +223,7 @@
       "sourcePages": [
         87
       ],
-      "conceptHash": "57d02af88b455fd83a145276dc349393fb25c548a051c99cfaa0dcd09512f57d",
+      "conceptHash": "780d83e219dc9761b42d196a8260794450822a08d0bda37fbdcde4a570e253de",
       "cardText": "Civilisation began at different times in different parts of the world. In the region known as Mesopotamia (modern Iraq and Syria), that happened about 6,000 years ago, and the civilisation in ancient Egypt followed a few centuries later. In many ways, humanity would not have reached its present stage without the enormous contributions and advances of those ancient civilisations. For now, however, we will only look at the Indian Subcontinent, and its northwest region is where our story begins.",
       "hint": "Did civilisation begin everywhere at the same time?",
       "probe": "Explain when and where the first civilisations began.",
@@ -256,7 +256,7 @@
             },
             {
               "id": "chk_g6ch6_meso_egypt",
-              "criterion": "States that Mesopotamia’s civilisation began about 6,000 years ago and Egypt’s followed a few centuries later.",
+              "criterion": "States that civilisation began in Mesopotamia first and in Egypt a few centuries later.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where did one of the earliest civilisations begin, and was ancient Egypt’s before or after it?"
@@ -268,8 +268,8 @@
         },
         {
           "id": "g6ch6_t1c2_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -307,8 +307,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -320,14 +320,11 @@
         "a": [
           [
             "chk_g6ch6_different_times",
-            "chk_g6ch6_meso_egypt"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6ch6_meso_egypt",
             "chk_g6ch6_northwest"
           ]
-        ]
+        ],
+        "b": []
       }
     },
     {
@@ -339,7 +336,7 @@
       "sourcePages": [
         88
       ],
-      "conceptHash": "def117c2fc403b1ed85c2f8169a8c5dbb6a6d3b37860a6ae3005ef8d6d441feb",
+      "conceptHash": "0de3ac1bcd89fa17da3ccc8b4f10e870a451cc0ef4b30c0fda5c58581e0e4112",
       "cardText": "The vast plains of the Punjab and Sindh are watered by the Indus River and its tributaries. This made those plains fertile and, therefore, favourable to agriculture. A little further east, a few millenniums ago, another river, the Sarasvatī, used to flow from the foothills of the Himalayas through Haryana, Punjab, parts of Rajasthan and Gujarat. In this whole region, from about 3500 BCE, villages grew into towns, and with increasing trade and other exchanges, those towns further grew into cities. This transition happened around 2600 BCE. Its inhabitants are called Harappans. It is one of the oldest civilisations in the world.",
       "hint": "How did the Indus-Sarasvatī civilisation begin?",
       "probe": "Explain how villages grew into cities in the Indus and Sarasvatī region.",
@@ -388,14 +385,14 @@
           "checks": [
             {
               "id": "chk_g6ch6_villages_towns",
-              "criterion": "States that from about 3500 BCE villages grew into towns.",
+              "criterion": "States that over time some villages grew into towns.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which came first in this region, villages or cities, and what helped towns grow into cities?"
             },
             {
               "id": "chk_g6ch6_towns_cities",
-              "criterion": "States that with increasing trade and exchanges the towns grew into cities, around 2600 BCE.",
+              "criterion": "States that as trade and exchange increased, towns grew into cities.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which came first in this region, villages or cities, and what helped towns grow into cities?"
@@ -430,7 +427,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t2c1",
+          "linksChecks": [
+            "chk_g6ch6_indus_fertile",
+            "chk_g6ch6_villages_towns"
+          ],
+          "criterion": "Connects fertile river plains to villages growing into cities.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_cities_first",
@@ -466,7 +473,8 @@
         ],
         "b": [
           [
-            "chk_g6ch6_oldest"
+            "chk_g6ch6_oldest",
+            "lnk_g6ch6_t2c1"
           ]
         ]
       }
@@ -860,7 +868,7 @@
         91,
         93
       ],
-      "conceptHash": "05f4bc4a9719b5d88897ed52b58ef62a4048c58a12ac0ed96833cdfa8d1d303b",
+      "conceptHash": "8edf1f768642c1fdfe4c42e7df758949b720d0a5ef6a9832f9f5e597171de6ac",
       "cardText": "The purpose of some of the structures remains a matter of debate. This is the case of the famous ‘Great Bath’ in Mohenjo-daro, a small but elaborate tank which had waterproofing materials, such as natural bitumen, a form of tar, applied on top of carefully laid-out bricks. The tank was surrounded by small rooms, one of which contained a well; there was a drain in one corner of the tank to empty it from time to time and refill it with freshwater. Archaeologists have proposed several possible interpretations — a public bath for people; a bath for the royal family only; or a tank used for religious rituals. The first interpretation is now ruled out because it turns out that in this city, most houses had individual bathrooms.",
       "hint": "What do we know about the Great Bath, and what do we not know?",
       "probe": "Explain what the Great Bath was like and why its purpose is debated.",
@@ -893,7 +901,7 @@
             },
             {
               "id": "chk_g6ch6_bath_waterproof",
-              "criterion": "States that it had waterproofing, such as natural bitumen, and a drain to empty it and refill it.",
+              "criterion": "States that the tank was waterproofed and had a drain for emptying and refilling.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How was the Great Bath made watertight, and how could it be emptied?"
@@ -935,7 +943,17 @@
           ]
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t2c5",
+          "linksChecks": [
+            "chk_g6ch6_bath_tank",
+            "chk_g6ch6_interpretations"
+          ],
+          "criterion": "Connects the waterproofed tank to its well and drain for filling and emptying.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_bath_known",
@@ -970,7 +988,11 @@
             "chk_g6ch6_not_public"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch6_t2c5"
+          ]
+        ]
       }
     },
     {
@@ -983,7 +1005,7 @@
         94,
         95
       ],
-      "conceptHash": "4b12a04284fdec4bc44e947c1efa2291ba64c0d869cc217fa92bd98db3c7668e",
+      "conceptHash": "d6b0a8d080ecd5e42dd89148f586f0471cc00b92c5ee238deb39ced8db8326c5",
       "cardText": "The Harappans gave much importance to water management and cleanliness. They often had separate areas for bathing in their homes; these were connected to a larger network of drains, which generally ran below the streets and took the waste water away. In Mohenjo-daro, people drew water from hundreds of wells made of bricks. But in other regions, it may have been from ponds, nearby streams or human-made reservoirs. At Dholavira, at least six large reservoirs were built with stones or even cut into the rock. Most of them were connected through underground drains for efficient water harvesting and distribution.",
       "hint": "How did the Harappans manage water?",
       "probe": "Explain how the Harappans supplied water and removed waste water.",
@@ -1057,7 +1079,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t2c6",
+          "linksChecks": [
+            "chk_g6ch6_cleanliness",
+            "chk_g6ch6_wells"
+          ],
+          "criterion": "Connects care for cleanliness to bathing areas joined to drains.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_no_drains",
@@ -1092,7 +1124,11 @@
             "chk_g6ch6_reservoirs"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch6_t2c6"
+          ]
+        ]
       }
     },
     {
@@ -1105,7 +1141,7 @@
         96,
         97
       ],
-      "conceptHash": "661cff99359d66ecfe17b5521fbcd948bdcbdb3739b6fc056ce8b6ba56e56726",
+      "conceptHash": "179efb795b473be08e3b75590ed3c2171f0b2e89306002e9c4e4b1a05f4f952c",
       "cardText": "The Harappans created many of their settlements along the banks of large or small rivers. This is a logical choice, not just for easy access to water, but also for agriculture, since rivers enrich the soil around them. Archaeological findings have shown that the Harappans grew cereals like barley, wheat, some millets, and sometimes rice, in addition to pulses and a variety of vegetables. They were also the first in Eurasia to grow cotton, which they used to weave into clothes. They made farming tools, including the plough. The Harappans also domesticated a number of animals for meat consumption and fished both in rivers and in the sea.",
       "hint": "What did the Harappans grow and eat?",
       "probe": "Explain how the Harappans farmed and what they ate.",
@@ -1154,7 +1190,7 @@
           "checks": [
             {
               "id": "chk_g6ch6_crops",
-              "criterion": "Names crops the Harappans grew, such as barley, wheat, millets, pulses or vegetables.",
+              "criterion": "Names crops the Harappans grew.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name a few crops the Harappans grew and the fibre crop they were first to grow in Eurasia."
@@ -1197,7 +1233,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t3c1",
+          "linksChecks": [
+            "chk_g6ch6_river_banks",
+            "chk_g6ch6_crops"
+          ],
+          "criterion": "Connects living near rivers with fertile soil to farming many crops.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_no_farming",
@@ -1233,7 +1279,8 @@
         ],
         "b": [
           [
-            "chk_g6ch6_animals"
+            "chk_g6ch6_animals",
+            "lnk_g6ch6_t3c1"
           ]
         ]
       }
@@ -1248,7 +1295,7 @@
         97,
         98
       ],
-      "conceptHash": "fb1b3798cbd0bc5ba1fceed1935b5bb0ed72fb53dea9e084904214e9c663ab7f",
+      "conceptHash": "c8bf1ed3f9cbc84e8926225b127e25905799d60fdc9832a6064f7762ca0a0d4c",
       "cardText": "The Harappans were engaged in active trade, not only within their own civilisation but with other civilisations and cultures within and outside India. They exported ornaments, timber, some objects of daily use, probably also gold and cotton. The most favoured ornaments were beads of carnelian, a reddish semi-precious stone found mostly in Gujarat. They also worked conch shells into beautiful shell bangles. What the Harappans imported in exchange is not so clear. It probably included copper, since this metal was not so common back home. To conduct such a trade, they used land routes and rivers, and the sea for more distant destinations — this is the first intensive maritime activity in India. The Harappans mastered the art of working copper, a soft metal. If tin is added to copper, the resulting metal is bronze, which is harder than copper.",
       "hint": "What did the Harappans trade, and how did the goods travel?",
       "probe": "Explain what the Harappans traded and how they carried on their trade.",
@@ -1298,7 +1345,7 @@
           "checks": [
             {
               "id": "chk_g6ch6_exports",
-              "criterion": "Names things the Harappans exported, such as ornaments, timber or carnelian beads.",
+              "criterion": "Names things the Harappans exported.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which reddish stone were the favoured Harappan ornaments made of, and which metal did they probably import?"
@@ -1417,7 +1464,7 @@
         98,
         99
       ],
-      "conceptHash": "03c3c4934a7fc79cb026c73058225303fb861d4eae0313b54a77d76f87149fa6",
+      "conceptHash": "929530211c439828ae56751d684e1285ac5450e2fb8b06bac9ef12c08d5cb056",
       "cardText": "Lothal, a small settlement in Gujarat, has a surprisingly huge basin. This basin must have been a dockyard, that is, a structure used to receive and send boats for further transportation of goods. Such elaborate trade requires traders to be able to identify their goods — and also each other. This seems to have been the chief purpose of thousands of small seals, which have been excavated from many settlements. These seals were generally made of steatite, a soft stone that would be hardened through heating. They generally depict animal figures with, above them, a few signs that are part of a writing system. But that system is yet to be understood. What is certain is that they somehow relate to trade activities.",
       "hint": "What were Harappan seals used for, and what was the Lothal basin?",
       "probe": "Explain the Lothal dockyard and the Harappan seals.",
@@ -1502,7 +1549,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t3c3",
+          "linksChecks": [
+            "chk_g6ch6_dockyard",
+            "chk_g6ch6_seals_purpose",
+            "chk_g6ch6_seal_writing"
+          ],
+          "criterion": "Connects trade and the dockyard to traders needing seals to identify goods.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_lothal_pond",
@@ -1536,7 +1594,11 @@
             "chk_g6ch6_seal_writing"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch6_t3c3"
+          ]
+        ]
       }
     },
     {
@@ -1549,7 +1611,7 @@
         102,
         103
       ],
-      "conceptHash": "7609531c8457e5971016b65d41c54a8c00bbb2d3285841c2f182da41f02d209c",
+      "conceptHash": "a5e43568cfc8dd7e51d058251443c91da7c5c334bb143653db90472584edf62b",
       "cardText": "Around 1900 BCE, this Sindhu-Sarasvatī civilisation, despite all its achievements, began to fall apart. The cities were abandoned one by one. If any inhabitants remained, they adopted a rural lifestyle in the changed environment. Long back, it was thought that warfare or invasions may have destroyed the cities, but there is no trace of warfare or invasion. Indeed, the Harappans do not seem to have kept any army or weapons of war. Two factors are currently agreed upon. First, a climatic change which affected much of the world from 2200 BCE onward, causing reduced rainfall and a drier phase. Second, the Sarasvatī River dried up in its central basin. Although the cities disappeared, much of the Harappan culture and technology survived.",
       "hint": "Why did the Harappan cities decline?",
       "probe": "Explain how and why the Harappan civilisation declined.",
@@ -1575,7 +1637,7 @@
           "checks": [
             {
               "id": "chk_g6ch6_abandoned",
-              "criterion": "States that around 1900 BCE the cities began to be abandoned one by one.",
+              "criterion": "States that the cities began to be abandoned one by one.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to the Harappan cities near the end of the civilisation, and where did the people go?"
@@ -1649,7 +1711,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch6_t4c1",
+          "linksChecks": [
+            "chk_g6ch6_abandoned",
+            "chk_g6ch6_no_war",
+            "chk_g6ch6_climate"
+          ],
+          "criterion": "Connects changes around the cities to people leaving them and returning to village life.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch6_invasion",
@@ -1685,7 +1758,11 @@
             "chk_g6ch6_river_dried"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch6_t4c1"
+          ]
+        ]
       }
     }
   ]

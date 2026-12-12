@@ -1,0 +1,775 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch11.json",
+  "sourceSha256": "dc1a7f5104f518d0c6fc75b5974766c6439cb2b297bb5af60305c9dd993707a2",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 11,
+  "chapterName": "Light: Shadows and Reflections",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s11_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s11_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example luminous, non-luminous, transparent, translucent, opaque, shadow.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "luminous",
+    "non-luminous",
+    "transparent",
+    "translucent",
+    "opaque",
+    "shadow",
+    "reflection",
+    "lateral inversion",
+    "pinhole camera",
+    "periscope"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch11_t1_c1",
+      "topicId": "sci7_ch11_t1",
+      "topicTitle": "Sources and Movement of Light",
+      "label": "Sources of Light",
+      "headingType": "heading",
+      "sourcePages": [
+        154
+      ],
+      "conceptHash": "dfd7e441db01a2b94cec87f9a7defd71dda8b15032ba1a4565d695ec99a1c148",
+      "cardText": "The Sun emits its own light and is the main source of natural light on the Earth. Stars, lightning, natural fire and certain animals also emit their own light. Objects that emit their own light are called luminous objects. Objects that do not emit their own light are called non-luminous objects. The Moon is a non-luminous object; it does not emit its own light but reflects the light of the Sun that falls on it. Humans learnt to create fire, the earliest form of artificial lighting, and later used fuels, wax, gas and electricity. LED lamps consume much less power, are brighter and last longer than traditional lamps, and at the end of their life must be disposed of or recycled properly.",
+      "hint": "Which objects give out their own light?",
+      "probe": "Explain luminous and non-luminous objects and natural and artificial light.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Sources of Light, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is an object called if it gives out its own light?",
+          "requiredEvidence": [
+            "emit their own light are called luminous",
+            "non-luminous objects"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t1c1_1_1",
+              "criterion": "States that luminous objects emit their own light and non-luminous ones do not.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is an object called if it gives out its own light?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t1c1"
+          ]
+        },
+        {
+          "id": "g7s11_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does the Moon shine at night?",
+          "requiredEvidence": [
+            "reflects the light of the Sun"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t1c1_2_1",
+              "criterion": "States that the Moon reflects sunlight and does not emit its own light.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does the Moon shine at night?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s11_t1c1_kp3",
+          "role": "supporting",
+          "weight": 1,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Name an advantage of LED lamps.",
+          "requiredEvidence": [
+            "consume much less power",
+            "last longer"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t1c1_3_1",
+              "criterion": "States that LED lamps use less power and last longer.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Name an advantage of LED lamps."
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t1c1",
+          "wrong": "The Moon produces its own light.",
+          "fix": "The Moon is non-luminous; it reflects the light of the Sun.",
+          "checkId": "mchk_misc_g7s11_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: The Moon produces its own light.",
+          "fixCheckId": "mfix_misc_g7s11_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The Moon is non-luminous; it reflects the light of the Sun.",
+          "keyPointIds": [
+            "g7s11_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 5
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t1c1_1_1",
+            "chk_g7s11_t1c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "chk_g7s11_t1c1_3_1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch11_t1_c2",
+      "topicId": "sci7_ch11_t1",
+      "topicTitle": "Sources and Movement of Light",
+      "label": "Light Travels in a Straight Line and Passes Through Materials",
+      "headingType": "heading",
+      "sourcePages": [
+        155,
+        157
+      ],
+      "conceptHash": "d0d527681c89710ffcc27ab8f5e352f8601ae46ac4aac942273640e6c9c8436c",
+      "cardText": "When three matchboxes with holes are in a straight line, a torch gives a bright spot on a screen; when one box is moved, no spot appears, which suggests that light travels in a straight line. You can see a candle flame through a straight pipe but not through a bent pipe. Light passes almost completely through transparent materials, partially through translucent materials, and does not pass through opaque materials.",
+      "hint": "How does light travel, and what lets it through?",
+      "probe": "Explain how we know light travels straight and classify materials.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Light Travels in a Straight Line and Passes Through Materials, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why can you not see a flame through a bent pipe?",
+          "requiredEvidence": [
+            "travels in a straight line"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t1c2_1_1",
+              "criterion": "States that light travels in a straight line, which a simple activity can show.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why can you not see a flame through a bent pipe?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t1c2"
+          ]
+        },
+        {
+          "id": "g7s11_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which kind of material lets only some light through?",
+          "requiredEvidence": [
+            "partially through",
+            "opaque materials"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t1c2_2_1",
+              "criterion": "States how transparent, translucent and opaque materials differ in letting light pass.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which kind of material lets only some light through?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s11_t1c2",
+          "linksChecks": [
+            "chk_g7s11_t1c2_1_1",
+            "chk_g7s11_t1c2_2_1"
+          ],
+          "criterion": "Connects light travelling straight to whether a spot appears through the holes.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t1c2",
+          "wrong": "Light can bend around the corners of a pipe in everyday life.",
+          "fix": "Light travels in a straight line, so you cannot see a flame through a bent pipe.",
+          "checkId": "mchk_misc_g7s11_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Light can bend around the corners of a pipe in everyday life.",
+          "fixCheckId": "mfix_misc_g7s11_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Light travels in a straight line, so you cannot see a flame through a bent pipe.",
+          "keyPointIds": [
+            "g7s11_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t1c2_1_1",
+            "chk_g7s11_t1c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s11_t1c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch11_t2_c1",
+      "topicId": "sci7_ch11_t2",
+      "topicTitle": "Shadows",
+      "label": "Shadows",
+      "headingType": "heading",
+      "sourcePages": [
+        158,
+        159
+      ],
+      "conceptHash": "0d8dccfe2d167b5a53f91469f9299171388174598904fe4591591d5fb21a7a32",
+      "cardText": "Shadows are formed when an object blocks light from falling on a screen. We need a source of light, an opaque object and a screen to observe a shadow; walls, floors or the ground can act as screens. Translucent objects make lighter shadows, and even some transparent objects create faint shadows. The shape, size, and sharpness of a shadow depend on the position of the object relative to the light source and the screen. Changing the colour of opaque objects does not change the colour of the shadows. Shadow puppetry has been part of our cultural heritage for centuries, with styles such as Tholu Bommalata in Andhra Pradesh and Ravana Chhaya in Odisha.",
+      "hint": "How is a shadow formed?",
+      "probe": "Explain how shadows form and what affects them.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Shadows, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What three things are needed to see a shadow?",
+          "requiredEvidence": [
+            "blocks light",
+            "source of light, an opaque object"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t2c1_1_1",
+              "criterion": "States that a shadow forms when light is blocked, needing a source, an opaque object and a screen.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What three things are needed to see a shadow?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t2c1"
+          ]
+        },
+        {
+          "id": "g7s11_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can the size of your shadow change?",
+          "requiredEvidence": [
+            "shape, size, and sharpness",
+            "does not change the colour of the shadows"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t2c1_2_1",
+              "criterion": "States that position affects the shape, size and sharpness of a shadow.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can the size of your shadow change?"
+            },
+            {
+              "id": "chk_g7s11_t2c1_2_2",
+              "criterion": "States that the colour of the object does not change the shadow colour.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can the size of your shadow change?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s11_t2c1",
+          "linksChecks": [
+            "chk_g7s11_t2c1_1_1",
+            "chk_g7s11_t2c1_2_1"
+          ],
+          "criterion": "Connects an object blocking light to a shadow on a screen.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t2c1",
+          "wrong": "A red object casts a red shadow.",
+          "fix": "Changing the colour of an opaque object does not change the colour of the shadow.",
+          "checkId": "mchk_misc_g7s11_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A red object casts a red shadow.",
+          "fixCheckId": "mfix_misc_g7s11_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Changing the colour of an opaque object does not change the colour of the shadow.",
+          "keyPointIds": [
+            "g7s11_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t2c1_1_1",
+            "chk_g7s11_t2c1_2_1",
+            "chk_g7s11_t2c1_2_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s11_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch11_t3_c1",
+      "topicId": "sci7_ch11_t3",
+      "topicTitle": "Reflection and Mirrors",
+      "label": "Reflection of Light",
+      "headingType": "heading",
+      "sourcePages": [
+        157,
+        160
+      ],
+      "conceptHash": "ceb11fe235de48b4b0c7d4cffad99a03a81de17874c94560c64c64018031766b",
+      "cardText": "A shiny surface or a mirror changes the direction of light that falls upon it. This change in direction of light by a mirror is called the reflection of light. A thin beam of light from a torch through a slit in a comb changes its path after falling on a plane mirror. Light always travels in straight lines and changes direction when it falls on a shiny plate or mirror.",
+      "hint": "What happens when light strikes a mirror?",
+      "probe": "Explain reflection of light.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Reflection of Light, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the change in direction of light by a mirror called?",
+          "requiredEvidence": [
+            "changes the direction of light",
+            "reflection of light"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t3c1_1_1",
+              "criterion": "States that a mirror or shiny surface changes the direction of light, called reflection.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the change in direction of light by a mirror called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t3c1"
+          ]
+        },
+        {
+          "id": "g7s11_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How does light move before and after it meets something shiny?",
+          "requiredEvidence": [
+            "travels in straight lines and changes direction"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t3c1_1_1_b",
+              "criterion": "Says that light goes straight until a shiny surface turns it.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How does light move before and after it meets something shiny?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s11_t3c1",
+          "linksChecks": [
+            "chk_g7s11_t3c1_1_1",
+            "chk_g7s11_t3c1_1_1_b"
+          ],
+          "criterion": "Connects light falling on a mirror to its change of direction.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t3c1",
+          "wrong": "A mirror makes its own light.",
+          "fix": "A mirror does not produce light; it changes the direction of the light falling on it.",
+          "checkId": "mchk_misc_g7s11_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A mirror makes its own light.",
+          "fixCheckId": "mfix_misc_g7s11_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A mirror does not produce light; it changes the direction of the light falling on it.",
+          "keyPointIds": [
+            "g7s11_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t3c1_1_1",
+            "chk_g7s11_t3c1_1_1_b"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s11_t3c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch11_t3_c2",
+      "topicId": "sci7_ch11_t3",
+      "topicTitle": "Reflection and Mirrors",
+      "label": "Images in a Plane Mirror",
+      "headingType": "heading",
+      "sourcePages": [
+        161,
+        162
+      ],
+      "conceptHash": "385fb67c077e4954f04bc7381e7e850f041d782a4362c0d1cf54d3c1a6245daa",
+      "cardText": "The image of an object formed by a plane mirror is of the same size as the object. An upright image is called erect, and an image formed by a plane mirror is erect. The image formed by a plane mirror cannot be obtained on a screen. When you stand close to the mirror, the image appears close to it, and when you stand far, the image appears far. You find that your left appears right and your right appears left in the image; this perceived left-right reversal is called lateral inversion. The word AMBULANCE is written reversed on the vehicle so that it reads correctly in rear-view mirrors.",
+      "hint": "What are images in a plane mirror like?",
+      "probe": "Describe the image formed by a plane mirror and lateral inversion.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Images in a Plane Mirror, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Can the image in a plane mirror be caught on paper?",
+          "requiredEvidence": [
+            "same size as the object",
+            "cannot be obtained on a screen"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t3c2_1_1",
+              "criterion": "States that the image is erect, the same size and cannot be obtained on a screen.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Can the image in a plane mirror be caught on paper?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t3c2"
+          ]
+        },
+        {
+          "id": "g7s11_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is AMBULANCE painted backwards?",
+          "requiredEvidence": [
+            "lateral inversion"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t3c2_2_1",
+              "criterion": "States that lateral inversion is the left–right reversal in a plane mirror.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is AMBULANCE painted backwards?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t3c2",
+          "wrong": "A plane mirror gives an upside-down image.",
+          "fix": "It gives an erect image with left and right reversed.",
+          "checkId": "mchk_misc_g7s11_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: A plane mirror gives an upside-down image.",
+          "fixCheckId": "mfix_misc_g7s11_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: It gives an erect image with left and right reversed.",
+          "keyPointIds": [
+            "g7s11_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t3c2_1_1",
+            "chk_g7s11_t3c2_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch11_t4_c1",
+      "topicId": "sci7_ch11_t4",
+      "topicTitle": "Useful Devices",
+      "label": "Pinhole Camera, Periscope and Kaleidoscope",
+      "headingType": "heading",
+      "sourcePages": [
+        164,
+        165
+      ],
+      "conceptHash": "178b23ed93ae0a83d7bf4620d26adf412ee996e0094f5e74353e3d6ac956fe3d",
+      "cardText": "A pinhole camera is a device in which light rays from an object pass through a tiny hole and form an image on a screen. A candle flame seen through a hole in cardboard appears upside down, that is, inverted. A pinhole camera gives an upside down image, while the image in a mirror has lateral inversion but is not upside down. A periscope uses two plane mirrors in a Z-shaped box to see objects not visible directly, and is used in submarines, tanks or by soldiers. A kaleidoscope uses three mirror strips joined in a triangle; multiple images from reflections of reflections give many patterns that change every time it is turned.",
+      "hint": "What useful things use straight-line light and reflection?",
+      "probe": "Describe the pinhole camera, periscope and kaleidoscope.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Pinhole Camera, Periscope and Kaleidoscope, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s11_t4c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which way up is the image in a pinhole camera?",
+          "requiredEvidence": [
+            "upside down image"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t4c1_1_1",
+              "criterion": "States that a pinhole camera forms an upside down image through a tiny hole.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which way up is the image in a pinhole camera?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s11_t4c1"
+          ]
+        },
+        {
+          "id": "g7s11_t4c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can a soldier see outside a bunker?",
+          "requiredEvidence": [
+            "two plane mirrors",
+            "not visible directly"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t4c1_2_1",
+              "criterion": "States that a periscope has two plane mirrors and lets us see hidden objects.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can a soldier see outside a bunker?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s11_t4c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do patterns in a kaleidoscope change?",
+          "requiredEvidence": [
+            "multiple images",
+            "many patterns"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s11_t4c1_3_1",
+              "criterion": "States that three mirrors form multiple images and patterns that change on turning.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do patterns in a kaleidoscope change?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s11_t4c1",
+          "wrong": "A pinhole camera gives an erect image.",
+          "fix": "A pinhole camera gives an upside down (inverted) image.",
+          "checkId": "mchk_misc_g7s11_t4c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A pinhole camera gives an erect image.",
+          "fixCheckId": "mfix_misc_g7s11_t4c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A pinhole camera gives an upside down (inverted) image.",
+          "keyPointIds": [
+            "g7s11_t4c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s11_t4c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s11_t4c1_1_1",
+            "chk_g7s11_t4c1_2_1",
+            "chk_g7s11_t4c1_3_1"
+          ]
+        ],
+        "b": []
+      }
+    }
+  ]
+}

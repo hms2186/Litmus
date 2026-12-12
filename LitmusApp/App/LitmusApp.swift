@@ -92,6 +92,7 @@ struct LitmusApp: App {
             let active = Self.container(for: profiles.activeStorageKey)
             switch phase {
             case .active:
+                NotificationManager.shared.appBecameActive()
                 ScreenTimeManager.shared.reconcileShield(coldLaunch: false)
                 Task { await PushRegistration.registerIfAuthorized() }
                 if LaunchContainer.splashShown || ProcessInfo.processInfo.arguments.contains("-skipSplash") {

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch4.json",
-  "sourceSha256": "e8e83ba15470f7a5172901297216454f5516a92bdef9639e3400b84a4e95b448",
+  "sourceSha256": "d065322321aa24fec8bdeb7e42d14d27806cde73e1d40af92d97bd8f10efc5ee",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         62
       ],
-      "conceptHash": "98b9c95d4997184053b2d9e602d38be14fb9a2a16a6b5eaf0aa28117180c8d92",
+      "conceptHash": "7d851ca9f6a494e55452c2d4be26ba68ca155979233f6abbc90f5158b5abde03",
       "cardText": "The magnets used by sailors in the olden days were based on naturally occurring magnets, known as lodestones which were discovered in ancient times. Later on, people found out that magnets could also be made from pieces of iron. Nowadays, we have magnets made of different materials. The magnets that you find in your school laboratory and those used in pencil boxes, stickers, toys are all artificial magnets. The magnets can be of various shapes, such as a bar magnet, a U-shaped magnet and a ring magnet.",
       "hint": "What kinds of magnets are there?",
       "probe": "Explain natural and artificial magnets and the shapes magnets come in.",
@@ -91,8 +91,8 @@
         },
         {
           "id": "g6s4_t1c1_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -104,7 +104,7 @@
           "checks": [
             {
               "id": "chk_g6s4_shapes",
-              "criterion": "Names shapes of magnets such as bar, U-shaped or ring.",
+              "criterion": "Names shapes of magnets.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name two shapes of magnets."
@@ -130,8 +130,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -143,14 +143,11 @@
         "a": [
           [
             "chk_g6s4_lodestone",
-            "chk_g6s4_artificial"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s4_artificial",
             "chk_g6s4_shapes"
           ]
-        ]
+        ],
+        "b": []
       }
     },
     {
@@ -390,7 +387,7 @@
       "sourcePages": [
         66
       ],
-      "conceptHash": "e72471452574668d8dd47d3ce905d723f009acab0a42261753a7b6ad07354f32",
+      "conceptHash": "d5b9d0c8049c5cc444a8a85a67e39cbdb92f3b4faa9b4f6b0d918624842bfdb8",
       "cardText": "A freely suspended magnet comes to rest along the north-south direction. The end of the magnet that points towards north direction is called the North-seeking pole or the North pole of the magnet. The other end that points towards the South direction is called the South-seeking pole or the South pole of the magnet. A freely suspended magnet rests along the north-south direction because our Earth itself behaves like a giant magnet. An iron bar can rest along any direction. This implies that only magnets rest along north-south direction. This activity provides us with a way to test whether a piece of metal is a magnet or not.",
       "hint": "Why does a freely suspended magnet always point north-south?",
       "probe": "Explain how a freely suspended magnet behaves and why.",
@@ -480,7 +477,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s4_t2c1",
+          "linksChecks": [
+            "chk_g6s4_ns_direction",
+            "chk_g6s4_earth_magnet"
+          ],
+          "criterion": "Connects the magnetism of the Earth to a hanging magnet resting north to south.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s4_random_rest",
@@ -516,7 +523,8 @@
         ],
         "b": [
           [
-            "chk_g6s4_test_magnet"
+            "chk_g6s4_test_magnet",
+            "lnk_g6s4_t2c1"
           ]
         ]
       }
@@ -531,7 +539,7 @@
         66,
         67
       ],
-      "conceptHash": "e14a2fc973e2b8e1e07bb4dfe65e91876e343e1b5862ae32483efa3b3cf4b658",
+      "conceptHash": "b00b0b3b80e39478c7bb3a17a45b5a73af27b438b9d0adba5bed8bfb50f1c9fb",
       "cardText": "The property of a freely suspended magnet to always rest along the north-south direction is used to find directions. Based on this, a small device called a magnetic compass was developed in olden days for finding directions. It has a magnet in the shape of a needle which can rotate freely. The needle of a magnetic compass indicates the north-south direction. The compass is kept at the place where we wish to know the directions. After some time, the needle comes to rest in the north-south direction. The compass box is then gently rotated until the north and south marked on the dial are aligned with the needle. Now all directions at that place are as indicated on the dial. Much before the modern compass, Indians used a magnetised fish-shaped iron piece kept in a vessel of oil, called matsya-yantra, for navigation at sea.",
       "hint": "How does a magnetic compass help us find directions?",
       "probe": "Explain how a magnetic compass works and how it is used.",
@@ -614,7 +622,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s4_t2c2",
+          "linksChecks": [
+            "chk_g6s4_compass_needle",
+            "chk_g6s4_compass_use"
+          ],
+          "criterion": "Connects a freely turning magnet to a compass showing directions.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s4_compass_fixed",
@@ -649,7 +667,8 @@
         ],
         "b": [
           [
-            "chk_g6s4_matsya"
+            "chk_g6s4_matsya",
+            "lnk_g6s4_t2c2"
           ]
         ]
       }
@@ -808,7 +827,7 @@
         71,
         73
       ],
-      "conceptHash": "300ca06cc54dfb5dcd72517b06e0d486b35b301ae5a0d7ae2bbf351fa35741c6",
+      "conceptHash": "db6aa31fe70ac6a88f5b76186456baedcbd4c537ff175f67fb843685c31849f0",
       "cardText": "There is no appreciable change in the deflection of the needle when a sheet of wood, cardboard, plastic or glass is placed between the magnet and the compass needle. Therefore, we can conclude that the magnetic effect can act through non-magnetic materials. Magnets should be stored properly, in pairs with unlike poles on the same side, with a piece of wood in between and two pieces of soft iron across the ends. We should not heat a magnet, drop it or hammer it, and should not keep it near mobile phones or remote controls.",
       "hint": "Can a magnet act through other materials, and how should magnets be kept safe?",
       "probe": "Explain that the magnetic effect acts through non-magnetic materials and how to keep magnets safe.",
@@ -832,7 +851,7 @@
           "checks": [
             {
               "id": "chk_g6s4_through",
-              "criterion": "States that the magnetic effect can act through non-magnetic materials such as wood, cardboard, plastic or glass.",
+              "criterion": "States that magnetic effect can act through materials that are not magnetic.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A sheet of wood is placed between a magnet and a compass. Will the needle still move?"
@@ -844,8 +863,8 @@
         },
         {
           "id": "g6s4_t2c4_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -884,8 +903,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -896,14 +915,11 @@
         ],
         "a": [
           [
-            "chk_g6s4_through"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s4_through",
             "chk_g6s4_care"
           ]
-        ]
+        ],
+        "b": []
       }
     }
   ]

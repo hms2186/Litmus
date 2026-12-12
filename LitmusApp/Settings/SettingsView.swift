@@ -11,66 +11,29 @@ import UserNotifications
 
 private let settingsRed = Color(red: 255/255, green: 24/255, blue: 48/255)
 
-/// A daily study reminder at 5 pm, added or removed from Settings.
+/// Permission and the Notifications switches in Settings (the notifications themselves are in NotificationManager).
 enum StudyReminder {
-    static let identifier = "study_reminder_daily"
-
-    /// When the first session starts (Begin or Skip timer): the system prompt appears here, in context. Allowed turns the Notifications
-    /// switch on; not allowed leaves it off. A learner who has already answered, or set the switch, is not asked again.
+    /// When the first session starts (Begin or Skip timer): the system prompt appears here, in context. A learner who has
+    /// already answered is not asked again.
     static func askOnFirstSession() async {
-        let key = "settings_study_reminders"
-        switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
-        case .notDetermined:
-            UserDefaults.standard.set(true, forKey: key)
-            if await !setEnabled(true) { UserDefaults.standard.set(false, forKey: key) }
-        case .authorized, .provisional, .ephemeral:
-            // Allowed already (an earlier install, or from the system's Settings) but the switch was never set: turn it on,
-            // so "timer finished" is not silently dropped
-            if UserDefaults.standard.object(forKey: key) == nil {
-                UserDefaults.standard.set(true, forKey: key)
-                _ = await setEnabled(true)
-            }
-        default:
-            break
-        }
+        if await NotificationManager.shared.authorizedOrAsk() { await NotificationManager.shared.syncProgressReminders() }
     }
 
-    static func setEnabled(_ enabled: Bool) async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        guard enabled else {
-            // Off means off: every scheduled notification (timer, revisit, revise, streak) goes, and no push either
+    /// A switch was changed. Returns false when it was turned on but the system does not allow notifications, so the switch
+    /// can go back off and the learner can be told how to allow them.
+    static func changed(_ kind: NotificationPrefs.Kind, on: Bool) async -> Bool {
+        if on {
+            guard await NotificationManager.shared.authorizedOrAsk() else { return false }
+            await PushRegistration.registerIfAuthorized()
+        }
+        if kind == .focusTimer && !on { NotificationManager.shared.cancelTimerFinished() }
+        await NotificationManager.shared.syncProgressReminders()
+        if !NotificationPrefs.Kind.allCases.contains(where: NotificationPrefs.isOn) {
+            // Off means off: nothing scheduled may still arrive, and no push either
             NotificationManager.shared.cancelAll()
             UIApplication.shared.unregisterForRemoteNotifications()
-            return true
         }
-        guard (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) == true else { return false }
-        await PushRegistration.registerIfAuthorized()
-        return await schedule(name: ProfileStore.shared.active.name, topic: LitmusWidgetStore.load().topics.first?.topic)
-    }
-
-    /// The daily reminder, named for the student and pointing at what they studied last. Rewritten whenever the app
-    /// leaves the screen, so its words stay current.
-    static func schedule(name: String, topic: String?) async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        let content = UNMutableNotificationContent()
-        let first = name.trimmingCharacters(in: .whitespaces)
-        content.title = "Time to study"
-        let who = first.isEmpty ? "" : "\(first), "
-        if let topic, !topic.isEmpty {
-            content.body = "\(who)pick up where you left off: \(topic)."
-        } else {
-            content.body = "\(who)fill your daily goal to keep your streak going."
-        }
-        content.threadIdentifier = "litmus.daily"
-        content.sound = .default
-        content.userInfo = ["url": "litmus://timer"]
-        var time = DateComponents()
-        time.hour = 17
-        let request = UNNotificationRequest(identifier: identifier, content: content,
-                                            trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: true))
-        return (try? await center.add(request)) != nil
+        return true
     }
 }
 
@@ -273,30 +236,21 @@ struct SettingsView: View {
     @ObservedObject private var profileStore = ProfileStore.shared
     @State private var showResetApp = false
     @AppStorage("settings_widget_timer") private var widgetTimer = true
-    @AppStorage("settings_study_reminders") private var reminders = false
+    // Read here only for the value shown on the Notifications row; the switches are on its own screen
+    @AppStorage(NotificationPrefs.Kind.focusTimer.rawValue) private var focusAlerts = true
+    @AppStorage(NotificationPrefs.Kind.dailyReminder.rawValue) private var dailyReminder = true
     @AppStorage(EngineerVoice.soundSettingKey) private var soundEffects = true
     @AppStorage("learner_name") private var learnerName = ""
     @AppStorage("learner_avatar") private var learnerAvatar = 0
     @AppStorage("learner_grade") private var learnerGrade = "Grade 10"
     @AppStorage("learner_curriculum") private var learnerCurriculum = "NCERT"
 
-    @ObservedObject private var backup = CloudBackup.shared
-
-    /// The language Litmus is showing now, written in that language (it has English only until translations are added).
-    private var currentLanguageName: String {
-        let code = Bundle.main.preferredLocalizations.first ?? "en"
-        let locale = Locale(identifier: code)
-        return (locale.localizedString(forLanguageCode: code) ?? "English").localizedCapitalized
-    }
-
-    private enum Screen: Hashable { case about, accessibility, appBlocking, privacy, iCloud }
+    private enum Screen: Hashable { case about, notifications, accessibility, appBlocking, privacy }
     @State private var selection: Screen = .about
 
     /// Pushed on a navigation stack that already exists (from the gear): the stack's own back button returns. Presented
     /// on its own (from Revise): it brings a stack, with a Close button.
     var embedded = false
-    @Environment(\.openURL) private var openURL
-    @State private var showReminderDenied = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
@@ -321,22 +275,6 @@ struct SettingsView: View {
             if sizeClass == .regular { splitLayout } else { stackLayout }
         }
         .preferredColorScheme(.dark)
-        .onChange(of: reminders) { _, enabled in
-            Task {
-                let ok = await StudyReminder.setEnabled(enabled)
-                if enabled && !ok { reminders = false; showReminderDenied = true }
-            }
-        }
-        // Actionable, so an alert fits: it offers the one thing that fixes it
-        .alert("Notifications Are Off", isPresented: $showReminderDenied) {
-            Button("Cancel", role: .cancel) {}
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-            }
-            .keyboardShortcut(.defaultAction)
-        } message: {
-            Text("Allow notifications for Litmus in Settings to get study reminders.")
-        }
         // An alert: it says what will be lost, the destructive choice is named for what it does, and Cancel sits beside it
         .alert("Reset Litmus?", isPresented: $showResetApp) {
             Button("Cancel", role: .cancel) {}
@@ -355,20 +293,20 @@ struct SettingsView: View {
     private func title(for screen: Screen) -> String {
         switch screen {
         case .about: return "About You"
+        case .notifications: return "Notifications"
         case .accessibility: return "Accessibility"
         case .appBlocking: return "App Blocking"
         case .privacy: return "Privacy & Data"
-        case .iCloud: return "iCloud Backup"
         }
     }
 
     @ViewBuilder private func destination(_ screen: Screen) -> some View {
         switch screen {
         case .about: AboutYouView()
+        case .notifications: NotificationsSettingsView()
         case .accessibility: AccessibilitySettingsView()
         case .appBlocking: AppBlockingView()
         case .privacy: PrivacyView()
-        case .iCloud: ICloudBackupView()
         }
     }
 
@@ -419,7 +357,15 @@ struct SettingsView: View {
             navRow(.about, split: split) { profileRow }
         }
         SettingsGroup(inset: 58) {
-            toggleRow("Notifications", "bell.badge.fill", .red, $reminders)
+            navRow(.notifications, split: split) {
+                HStack {
+                    SettingsLabel(title: "Notifications", symbol: "bell.badge.fill", color: .red)
+                    Spacer(minLength: 8)
+                    Text(focusAlerts || dailyReminder ? "On" : "Off").foregroundStyle(.secondary)
+                }
+            }
+        }
+        SettingsGroup(inset: 58) {
             toggleRow("Sound Effects", "speaker.wave.3.fill", .pink, $soundEffects)
             toggleRow("Widget Timer", "timer", .orange, $widgetTimer)
             navRow(.appBlocking, split: split) {
@@ -435,27 +381,13 @@ struct SettingsView: View {
         SettingsGroup(inset: 58) {
             navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
             navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
-            navRow(.iCloud, split: split) {
-                HStack {
-                    SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
-                    Spacer(minLength: 8)
-                    Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
-                }
-            }
-            // Apple keeps each app's language in the Settings app (Settings > Litmus > Language), so this row opens it
-            // there and shows the language Litmus is using now
-            Button {
-                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            // English is the only language, so this is a plain value, not something to open
+            LabeledContent {
+                Text("English")
             } label: {
-                HStack {
-                    SettingsLabel(title: "Language", symbol: "globe", color: .gray)
-                    Spacer(minLength: 8)
-                    Text(currentLanguageName).foregroundStyle(.secondary)
-                    Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                }
+                SettingsLabel(title: "Language", symbol: "globe", color: .gray)
             }
-            .buttonStyle(SettingsRowButton())
-            .accessibilityHint("Opens Litmus in the Settings app, where its language is chosen")
+            .settingsRow()
         }
         SettingsGroup(inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
@@ -503,6 +435,84 @@ struct SettingsView: View {
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("About You, \(learnerName.isEmpty ? "Driver" : learnerName), \(learnerCurriculum), \(learnerGrade)")
+    }
+
+    private func toggleRow(_ title: String, _ symbol: String, _ color: Color, _ binding: Binding<Bool>) -> some View {
+        Toggle(isOn: binding) { SettingsLabel(title: title, symbol: symbol, color: color) }
+            .tint(.green)
+            .settingsRow()
+    }
+}
+
+// MARK: - Notifications
+
+/// Settings > Notifications: two switches. Study Reminders covers the daily reminder, streak protection and concept review
+/// nudges together, so a learner decides about one thing, not four.
+struct NotificationsSettingsView: View {
+    @AppStorage(NotificationPrefs.Kind.focusTimer.rawValue) private var focusAlerts = true
+    @AppStorage(NotificationPrefs.Kind.dailyReminder.rawValue) private var studyReminders = true
+    @State private var reminderTime = NotificationPrefs.dailyTime
+    @State private var blocked = false
+    @State private var showDenied = false
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        SettingsScroll {
+            SettingsGroup(footer: "Tells you when a focus session has finished.") {
+                toggleRow("Focus Timer Alerts", "timer.circle.fill", .red, $focusAlerts)
+            }
+            SettingsGroup(footer: blocked
+                          ? "Notifications are off for Litmus. Turn a switch on to open Settings and allow them."
+                          : "Includes your daily reminder, streak protection, and occasional concept review nudges. Litmus never sends offers or shows your marks.",
+                          inset: 58) {
+                toggleRow("Study Reminders", "bell.fill", .orange, $studyReminders)
+                if studyReminders {
+                    DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
+                        SettingsLabel(title: "Reminder Time", symbol: "clock.fill", color: .teal)
+                    }
+                    .settingsRow()
+                }
+            }
+        }
+        .settingsScreen("Notifications")
+        .onChange(of: focusAlerts) { _, on in
+            Task {
+                let ok = await StudyReminder.changed(.focusTimer, on: on)
+                if on && !ok { focusAlerts = false; showDenied = true }
+                await refresh()
+            }
+        }
+        .onChange(of: studyReminders) { _, on in
+            Task {
+                let ok = await StudyReminder.changed(.dailyReminder, on: on)
+                if on && !ok { studyReminders = false; showDenied = true; await refresh(); return }
+                // The three study notifications follow the one switch
+                for kind in [NotificationPrefs.Kind.streakProtection, .conceptReview] {
+                    UserDefaults.standard.set(on, forKey: kind.rawValue)
+                }
+                _ = await StudyReminder.changed(.streakProtection, on: on)
+                await refresh()
+            }
+        }
+        .onChange(of: reminderTime) { _, time in
+            NotificationPrefs.dailyTime = time
+            Task { await NotificationManager.shared.syncProgressReminders() }
+        }
+        .task { await refresh() }
+        // Actionable, so an alert fits: it offers the one thing that fixes it
+        .alert("Notifications Are Off", isPresented: $showDenied) {
+            Button("Cancel", role: .cancel) {}
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+            .keyboardShortcut(.defaultAction)
+        } message: {
+            Text("Allow notifications for Litmus in Settings to get these alerts.")
+        }
+    }
+
+    private func refresh() async {
+        blocked = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
     }
 
     private func toggleRow(_ title: String, _ symbol: String, _ color: Color, _ binding: Binding<Bool>) -> some View {
@@ -834,68 +844,19 @@ struct AboutYouView: View {
     }
 }
 
-// MARK: - iCloud Backup
-
-struct ICloudBackupView: View {
-    @ObservedObject private var backup = CloudBackup.shared
-    @State private var confirmRestore = false
-
-    private var isOn: Bool { backup.availability == .available }
-    private var lastBackup: String {
-        guard isOn, let date = backup.lastBackup else { return "Never" }
-        return date.formatted(.relative(presentation: .named))
-    }
-
-    var body: some View {
-        SettingsScroll {
-            // What is happening now: one fact to a row, the value on the trailing edge (the standard list layout)
-            SettingsGroup(footer: isOn
-                          ? "Your progress is backed up automatically. Only a summary is kept, never your spoken answers."
-                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.", inset: 58) {
-                LabeledContent {
-                    Text(isOn ? "On" : "Off")
-                } label: {
-                    SettingsLabel(title: "Status", symbol: "icloud.fill", color: .blue)
-                }
-                .settingsRow()
-                LabeledContent {
-                    Text(lastBackup)
-                } label: {
-                    SettingsLabel(title: "Last Backup", symbol: "clock.fill", color: .gray)
-                }
-                .settingsRow()
-            }
-            // What can be done: each action reads as an action (an icon, left aligned) and dims when it cannot be used
-            SettingsGroup(footer: backup.message
-                          ?? "Restoring adds anything missing on this \(DeviceKind.name) and never replaces newer progress.", inset: 58) {
-                Button { backup.message = backup.backUpNow() ? "Backed up just now." : "Couldn’t back up right now." } label: {
-                    SettingsLabel(title: "Back Up Now", symbol: "icloud.and.arrow.up.fill", color: .blue)
-                }
-                .buttonStyle(SettingsRowButton())
-                .disabled(!isOn)
-                .opacity(isOn ? 1 : 0.4)
-                Button { confirmRestore = true } label: {
-                    SettingsLabel(title: "Restore from iCloud", symbol: "icloud.and.arrow.down.fill", color: .green)
-                }
-                .buttonStyle(SettingsRowButton())
-                .disabled(!isOn || !backup.hasBackup)
-                .opacity(isOn && backup.hasBackup ? 1 : 0.4)
-                .confirmationDialog("Restore from iCloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
-                    Button("Restore") { backup.restore() }
-                } message: {
-                    Text("Progress from your iCloud backup is added to this \(DeviceKind.name). Newer progress here is kept.")
-                }
-            }
-        }
-        .settingsScreen("iCloud Backup")
-    }
-}
-
 // MARK: - Privacy & Data
 
 struct PrivacyView: View {
     @ObservedObject private var progress = StudyProgressManager.shared
     @State private var confirmDelete = false
+    @ObservedObject private var backup = CloudBackup.shared
+    @State private var confirmRestore = false
+
+    private var backupStatus: String {
+        guard backup.availability == .available else { return "iCloud is off" }
+        guard let date = backup.lastBackup else { return "Not yet" }
+        return date.formatted(.relative(presentation: .named))
+    }
 
     var body: some View {
         SettingsScroll {
@@ -903,6 +864,31 @@ struct PrivacyView: View {
                 note("mic", .red, "Your voice and speech", "Speech is turned into text on this \(DeviceKind.name) when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
                 note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
                 note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name). A summary of your progress (never your spoken answers) is also kept in your private iCloud, so it can come back if Litmus is deleted.")
+            }
+            SettingsGroup(footer: backup.availability == .available
+                          ? (backup.message ?? "Backed up automatically. Restoring adds anything missing here and never replaces newer progress.")
+                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.") {
+                LabeledContent {
+                    Text(backupStatus)
+                } label: {
+                    SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
+                }
+                .settingsRow()
+                Button { backup.message = backup.backUpNow() ? "Backed up just now." : "Couldn’t back up right now." } label: {
+                    Text("Back Up Now").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(backup.availability != .available)
+                Button { confirmRestore = true } label: {
+                    Text("Restore from iCloud").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SettingsRowButton())
+                .disabled(backup.availability != .available || !backup.hasBackup)
+                .confirmationDialog("Restore from iCloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
+                    Button("Restore") { backup.restore() }
+                } message: {
+                    Text("Progress from your iCloud backup is added to this \(DeviceKind.name). Newer progress here is kept.")
+                }
             }
             SettingsGroup(footer: "Streaks, study minutes and sessions are cleared. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {

@@ -1,0 +1,887 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch7.json",
+  "sourceSha256": "09e352b23b32d056c82930362ac005c3f933506640b49382399a762c9e40202a",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 7,
+  "chapterName": "Heat Transfer in Nature",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s7_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s7_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example conduction, convection, radiation, conductor, insulator, sea breeze.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "conduction",
+    "convection",
+    "radiation",
+    "conductor",
+    "insulator",
+    "sea breeze",
+    "land breeze",
+    "water cycle",
+    "infiltration",
+    "aquifer"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch7_t1_c1",
+      "topicId": "sci7_ch7_t1",
+      "topicTitle": "Conduction",
+      "label": "Conduction and Conductors of Heat",
+      "headingType": "heading",
+      "sourcePages": [
+        91,
+        92
+      ],
+      "conceptHash": "b49fbd0a937b21af83152b80a96cad318ff1f204e32c0b091486e9085013c937",
+      "cardText": "The process of heat transfer from the hotter part of an object to the colder part is called conduction. In this process, the particle that gets heated passes the heat on to its neighbour, and so on, but the particles themselves do not move from their positions. Materials like metals that allow heat to pass through them easily are called good conductors of heat, so we use metal utensils for cooking. Materials such as glass and wood are poor conductors (insulators) of heat, as are clay and porcelain. Woollen fabric traps air in its pores, and as air is a poor conductor of heat, it reduces heat flow from our bodies, so we feel warm. Two thin blankets are warmer than one thick one because of the air between them.",
+      "hint": "How does heat travel through a solid?",
+      "probe": "Explain conduction and good and poor conductors of heat.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Conduction and Conductors of Heat, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is heat transfer through a metal strip called?",
+          "requiredEvidence": [
+            "hotter part of an object to the colder part",
+            "called conduction"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t1c1_1_1",
+              "criterion": "States that conduction moves heat from the hotter to the colder part.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is heat transfer through a metal strip called?"
+            },
+            {
+              "id": "chk_g7s7_t1c1_1_2",
+              "criterion": "States that particles pass heat on without moving from their positions.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is heat transfer through a metal strip called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t1c1"
+          ]
+        },
+        {
+          "id": "g7s7_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why are cooking vessels made of metal and not glass?",
+          "requiredEvidence": [
+            "good conductors of heat",
+            "poor conductors (insulators)"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t1c1_2_1",
+              "criterion": "States that metals are good conductors of heat.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are cooking vessels made of metal and not glass?"
+            },
+            {
+              "id": "chk_g7s7_t1c1_2_2",
+              "criterion": "States that glass, wood or clay are poor conductors.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are cooking vessels made of metal and not glass?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s7_t1c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do two thin blankets keep us warmer than one thick blanket?",
+          "requiredEvidence": [
+            "air is a poor conductor of heat"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t1c1_3_1",
+              "criterion": "States that trapped air, a poor conductor, reduces heat flow from our bodies.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do two thin blankets keep us warmer than one thick blanket?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s7_t1c1",
+          "linksChecks": [
+            "chk_g7s7_t1c1_1_1",
+            "chk_g7s7_t1c1_2_1",
+            "chk_g7s7_t1c1_3_1"
+          ],
+          "criterion": "Connects heating one end to particles passing heat from hot to cold.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t1c1",
+          "wrong": "Particles of a metal travel from the hot end to the cold end during conduction.",
+          "fix": "The particles do not move from their positions; they pass the heat to neighbours.",
+          "checkId": "mchk_misc_g7s7_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Particles of a metal travel from the hot end to the cold end during conduction.",
+          "fixCheckId": "mfix_misc_g7s7_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The particles do not move from their positions; they pass the heat to neighbours.",
+          "keyPointIds": [
+            "g7s7_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t1c1_1_1",
+            "chk_g7s7_t1c1_1_2",
+            "chk_g7s7_t1c1_2_1",
+            "chk_g7s7_t1c1_2_2",
+            "chk_g7s7_t1c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s7_t1c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch7_t2_c1",
+      "topicId": "sci7_ch7_t2",
+      "topicTitle": "Convection",
+      "label": "Convection in Air and Water",
+      "headingType": "heading",
+      "sourcePages": [
+        93,
+        94
+      ],
+      "conceptHash": "512369ac429b5b267dad0e94dd467372844c98ca9305e7347600cb5872b8f99d",
+      "cardText": "Air around a candle flame heats up, expands and occupies more space; it becomes lighter and rises up, which is why an inverted paper cup above a candle rises and smoke goes up. In a beaker heated from below, water at the bottom gets hot, expands, becomes lighter and rises, while cooler and heavier water at the sides comes down to take its place. The cycle continues until the whole volume is heated. This process of heat transfer by the actual movement of particles of liquids and gases is called convection.",
+      "hint": "How do liquids and gases get heated?",
+      "probe": "Explain convection with water and air.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Convection in Air and Water, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does smoke from an incense stick rise?",
+          "requiredEvidence": [
+            "expands",
+            "becomes lighter"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t2c1_1_1",
+              "criterion": "States that heated air or water expands, becomes lighter and rises while cooler fluid sinks.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does smoke from an incense stick rise?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t2c1"
+          ]
+        },
+        {
+          "id": "g7s7_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is heat transfer by moving particles of a fluid called?",
+          "requiredEvidence": [
+            "actual movement of particles of liquids",
+            "convection"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t2c1_2_1",
+              "criterion": "States that convection transfers heat by the actual movement of particles of liquids and gases.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is heat transfer by moving particles of a fluid called?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s7_t2c1",
+          "linksChecks": [
+            "chk_g7s7_t2c1_1_1",
+            "chk_g7s7_t2c1_2_1"
+          ],
+          "criterion": "Connects heating a fluid to it rising and cooler fluid sinking.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t2c1",
+          "wrong": "Heated water sinks to the bottom of the beaker.",
+          "fix": "Heated water expands, becomes lighter and rises.",
+          "checkId": "mchk_misc_g7s7_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Heated water sinks to the bottom of the beaker.",
+          "fixCheckId": "mfix_misc_g7s7_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Heated water expands, becomes lighter and rises.",
+          "keyPointIds": [
+            "g7s7_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t2c1_1_1",
+            "chk_g7s7_t2c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s7_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch7_t2_c2",
+      "topicId": "sci7_ch7_t2",
+      "topicTitle": "Convection",
+      "label": "Land and Sea Breeze",
+      "headingType": "heading",
+      "sourcePages": [
+        95,
+        96
+      ],
+      "conceptHash": "fbdd40c55236b72df0f84a96cdf920b659457d5d04fd492324cc5fcec42400eb",
+      "cardText": "Soil heats up faster than water and also cools faster than water. In coastal areas, the land heats faster during the day, so warm air above the land rises and cooler air moves from the sea towards the land; this movement of cooler air from the sea to the land is called sea breeze. At night, in the absence of sunlight, land cools down faster than the sea. The air above the sea is warmer and rises, and cooler air from the land moves towards the sea, creating a land breeze. So people near the seashore find that the wind reverses between day and night.",
+      "hint": "Why does the wind change direction at the seashore?",
+      "probe": "Explain sea breeze and land breeze.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Land and Sea Breeze, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which warms faster in sunlight, sand or sea water?",
+          "requiredEvidence": [
+            "heats up faster than water",
+            "cools faster than water"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t2c2_1_1",
+              "criterion": "States that soil heats and cools faster than water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which warms faster in sunlight, sand or sea water?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t2c2"
+          ]
+        },
+        {
+          "id": "g7s7_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In hot coastal places, what relieves people from the daytime heat, and where does that air come from?",
+          "requiredEvidence": [
+            "from the sea",
+            "sea breeze"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t2c2_2_1",
+              "criterion": "States that during the day cooler air moves from the sea to the land, called sea breeze.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In hot coastal places, what relieves people from the daytime heat, and where does that air come from?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s7_t2c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What breeze blows at night near the coast?",
+          "requiredEvidence": [
+            "land cools down faster",
+            "land breeze"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t2c2_3_1",
+              "criterion": "States that at night cooler air from the land moves to the sea, called land breeze.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What breeze blows at night near the coast?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s7_t2c2",
+          "linksChecks": [
+            "chk_g7s7_t2c2_1_1",
+            "chk_g7s7_t2c2_2_1",
+            "chk_g7s7_t2c2_3_1"
+          ],
+          "criterion": "Connects land and sea heating unequally to breezes blowing in turn by day and night.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t2c2",
+          "wrong": "A sea breeze blows from the land to the sea at night.",
+          "fix": "A sea breeze blows from the sea to the land by day; a land breeze blows from the land to the sea at night.",
+          "checkId": "mchk_misc_g7s7_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: A sea breeze blows from the land to the sea at night.",
+          "fixCheckId": "mfix_misc_g7s7_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A sea breeze blows from the sea to the land by day; a land breeze blows from the land to the sea at night.",
+          "keyPointIds": [
+            "g7s7_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t2c2_1_1",
+            "chk_g7s7_t2c2_2_1",
+            "chk_g7s7_t2c2_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s7_t2c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch7_t3_c1",
+      "topicId": "sci7_ch7_t3",
+      "topicTitle": "Radiation",
+      "label": "Radiation",
+      "headingType": "heading",
+      "sourcePages": [
+        96,
+        97
+      ],
+      "conceptHash": "2645bfdab8db9085299eb435d6190fac97dd86606fb916bc705dc50b6c816665",
+      "cardText": "Heat transfer can take place directly from a fire or hot object to us by a process known as radiation. The heat of the Sun reaches us through this process. Heat transfer by radiation does not require any medium. All objects radiate heat; a hot utensil kept away from the flame cools down by radiating heat to its surroundings. Light-coloured clothes reflect most of the heat that falls on them, so we feel more comfortable in them in summer. Dark surfaces absorb more heat, so dark clothes are comfortable in winter. There are three processes of heat transfer: conduction, convection and radiation. Conduction and convection need a medium, but radiation does not.",
+      "hint": "How does heat reach us from the Sun?",
+      "probe": "Explain radiation and how it differs from conduction and convection.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Radiation, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "By which process does heat from the Sun travel to the Earth?",
+          "requiredEvidence": [
+            "does not require any medium",
+            "All objects radiate heat"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t3c1_1_1",
+              "criterion": "States that radiation needs no medium.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "By which process does heat from the Sun travel to the Earth?"
+            },
+            {
+              "id": "chk_g7s7_t3c1_1_2",
+              "criterion": "States that the Sun’s heat reaches us by radiation.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "By which process does heat from the Sun travel to the Earth?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t3c1"
+          ]
+        },
+        {
+          "id": "g7s7_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why do we prefer white clothes in summer?",
+          "requiredEvidence": [
+            "reflect most of the heat",
+            "absorb more heat"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t3c1_2_1",
+              "criterion": "States that light colours reflect heat and dark colours absorb more.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why do we prefer white clothes in summer?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s7_t3c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which kind of heat transfer needs no material to carry it?",
+          "requiredEvidence": [
+            "Conduction and convection need a medium"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t3c1_3_1",
+              "criterion": "States that conduction and convection need a medium but radiation does not.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which kind of heat transfer needs no material to carry it?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t3c1",
+          "wrong": "Radiation needs air or water to carry heat.",
+          "fix": "Radiation does not require any medium.",
+          "checkId": "mchk_misc_g7s7_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Radiation needs air or water to carry heat.",
+          "fixCheckId": "mfix_misc_g7s7_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Radiation does not require any medium.",
+          "keyPointIds": [
+            "g7s7_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t3c1_1_1",
+            "chk_g7s7_t3c1_1_2",
+            "chk_g7s7_t3c1_2_1",
+            "chk_g7s7_t3c1_3_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch7_t4_c1",
+      "topicId": "sci7_ch7_t4",
+      "topicTitle": "Water Cycle and Groundwater",
+      "label": "Water Cycle",
+      "headingType": "heading",
+      "sourcePages": [
+        98
+      ],
+      "conceptHash": "1375949750a4046c46828264acda343191961d5b8a03252b3a2cd5daefebd73f",
+      "cardText": "The Sun is the main source of heat for the Earth, and its heat plays an important role in the evaporation of water from clothes drying on a line or from water bodies. Water exists as a liquid in oceans, rivers and lakes, as a solid in snow, ice sheets and glaciers, and as water vapour in the atmosphere. The continuous movement of water, upward as water vapour and downward through precipitation, passing through soil, rocks and plants and finally returning to water bodies, is called the water cycle. It helps in redistributing and replenishing water in rivers, lakes and oceans and serves to conserve the total amount of water on the Earth.",
+      "hint": "How does water keep moving on the Earth?",
+      "probe": "Explain the water cycle.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Water Cycle, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t4c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the continuous journey of water from ocean to cloud and back called?",
+          "requiredEvidence": [
+            "upward as water vapour",
+            "downward through precipitation"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t4c1_1_1",
+              "criterion": "States that the water cycle is the continuous movement of water up as vapour and down as precipitation and back to water bodies.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the continuous journey of water from ocean to cloud and back called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t4c1"
+          ]
+        },
+        {
+          "id": "g7s7_t4c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What does the water cycle do for the total water on Earth?",
+          "requiredEvidence": [
+            "redistributing and replenishing water",
+            "conserve the total amount of water"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t4c1_2_1",
+              "criterion": "States that the water cycle redistributes, replenishes and conserves water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What does the water cycle do for the total water on Earth?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s7_t4c1",
+          "linksChecks": [
+            "chk_g7s7_t4c1_1_1",
+            "chk_g7s7_t4c1_2_1"
+          ],
+          "criterion": "Connects the Sun's heat to evaporation, rain and water returning again.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t4c1",
+          "wrong": "The water cycle creates new water on the Earth.",
+          "fix": "The water cycle conserves the total amount of water on the Earth.",
+          "checkId": "mchk_misc_g7s7_t4c1",
+          "checkCriterion": "The answer states or implies this wrong idea: The water cycle creates new water on the Earth.",
+          "fixCheckId": "mfix_misc_g7s7_t4c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The water cycle conserves the total amount of water on the Earth.",
+          "keyPointIds": [
+            "g7s7_t4c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t4c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t4c1_1_1",
+            "chk_g7s7_t4c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s7_t4c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch7_t4_c2",
+      "topicId": "sci7_ch7_t4",
+      "topicTitle": "Water Cycle and Groundwater",
+      "label": "Infiltration and Groundwater",
+      "headingType": "heading",
+      "sourcePages": [
+        100
+      ],
+      "conceptHash": "e222daa9bec8610cfd47a87075ed1fc4f7b0a2b26643afb30cace380cb7bb16c",
+      "cardText": "Water seeps fastest through gravel, slower through sand and slowest through clay, because the spaces between gravel particles are wider. The process of surface water seeping through soil and rocks is called infiltration. The water that seeps through gets stored in the pore spaces of sediments and openings in rocks beneath the surface as groundwater. The underground layers of sediments and rocks that store water are called aquifers, from which we extract water by wells. Groundwater is not unlimited: excessive extraction and more concrete surfaces are depleting it, so rainwater harvesting and recharge pits are used to replenish it. In Ladakh, people make ice stupas in winter that melt slowly in spring.",
+      "hint": "Where does water go when it soaks into the ground?",
+      "probe": "Explain infiltration, groundwater and ways to conserve water.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Infiltration and Groundwater, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s7_t4c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Through which material does water drain most quickly: clay, sand or gravel?",
+          "requiredEvidence": [
+            "called infiltration",
+            "fastest through gravel"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t4c2_1_1",
+              "criterion": "States that infiltration is water seeping through soil and rocks.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Through which material does water drain most quickly: clay, sand or gravel?"
+            },
+            {
+              "id": "chk_g7s7_t4c2_1_2",
+              "criterion": "States that water seeps fastest through gravel and slowest through clay.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Through which material does water drain most quickly: clay, sand or gravel?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s7_t4c2"
+          ]
+        },
+        {
+          "id": "g7s7_t4c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What name is given to underground layers that hold water?",
+          "requiredEvidence": [
+            "pore spaces of sediments",
+            "called aquifers"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t4c2_2_1",
+              "criterion": "States that groundwater is stored in aquifers.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What name is given to underground layers that hold water?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s7_t4c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can depleted groundwater be restored?",
+          "requiredEvidence": [
+            "not unlimited",
+            "rainwater harvesting and recharge pits"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s7_t4c2_3_1",
+              "criterion": "States that groundwater is limited and being depleted.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can depleted groundwater be restored?"
+            },
+            {
+              "id": "chk_g7s7_t4c2_3_2",
+              "criterion": "Names rainwater harvesting or recharge pits.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can depleted groundwater be restored?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s7_t4c2",
+          "linksChecks": [
+            "chk_g7s7_t4c2_1_1",
+            "chk_g7s7_t4c2_2_1",
+            "chk_g7s7_t4c2_3_1"
+          ],
+          "criterion": "Connects water seeping through soil and rock to stored groundwater.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s7_t4c2",
+          "wrong": "Water seeps fastest through clay.",
+          "fix": "Water seeps fastest through gravel and slowest through clay.",
+          "checkId": "mchk_misc_g7s7_t4c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Water seeps fastest through clay.",
+          "fixCheckId": "mfix_misc_g7s7_t4c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Water seeps fastest through gravel and slowest through clay.",
+          "keyPointIds": [
+            "g7s7_t4c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s7_t4c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s7_t4c2_1_1",
+            "chk_g7s7_t4c2_1_2",
+            "chk_g7s7_t4c2_2_1",
+            "chk_g7s7_t4c2_3_1",
+            "chk_g7s7_t4c2_3_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s7_t4c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

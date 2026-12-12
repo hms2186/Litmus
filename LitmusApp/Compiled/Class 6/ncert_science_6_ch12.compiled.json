@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch12.json",
-  "sourceSha256": "467e108430d632676155da0f1e26bee4bd6a53c55362b78573e1389c7a7a4885",
+  "sourceSha256": "b4b9dfdcd4756ecc8d962b79ef972cd82005b5de9bc2b258420f1e9ee7c55790",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -48,7 +48,7 @@
         233,
         234
       ],
-      "conceptHash": "5ab04b249053011f4caf8bc688a25a9154f18cb4ac28a36cc3885f326d2c42b9",
+      "conceptHash": "975bb1eef882c1cd03138c123835c73e7e331a479014eaf2bf059b403d1e84bd",
       "cardText": "At night, when we look up at the sky, we see many stars. Some stars are bright and others are dim. Stars shine with their own light. Some groups of stars appear to form patterns which are like shapes of familiar things. Our ancestors identified these star patterns with animals, things or characters in stories. Recognising stars and their patterns was a useful skill for navigation in the olden times. It helped people, particularly sailors and travellers, in finding directions at sea or on land. In earlier times, groups of stars forming patterns were called constellations. Currently, the term constellation refers to defined regions of the sky that often include these patterns of stars. An internationally agreed set of constellation boundaries was defined by the International Astronomical Union (IAU) in the early twentieth century. 88 constellations were officially listed, thus, dividing the entire sky into 88 regions.",
       "hint": "What are constellations?",
       "probe": "Explain what constellations are and why people used them.",
@@ -137,7 +137,7 @@
             },
             {
               "id": "chk_g6s12_88",
-              "criterion": "States that the IAU officially listed 88 constellations, dividing the sky into 88 regions.",
+              "criterion": "States that astronomers officially divided the whole sky into a fixed set of constellations.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Into how many regions did the IAU divide the sky, and what are those regions called?"
@@ -194,7 +194,7 @@
       "sourcePages": [
         235
       ],
-      "conceptHash": "65ddb2b45887cde16d7fb82420516b2bbc8d1e564d8cbaa93df2c94063814885",
+      "conceptHash": "9ca288b863c30cc778d2033656fc37fb53b83c2c874833acbb1f8dddc737d0da",
       "cardText": "The Big Dipper and the Little Dipper are two distinct patterns of stars. The Pole Star or Polaris is part of the Little Dipper. The Pole Star appears nearly stationary in the North direction. This helps to locate the North direction in the Northern hemisphere. The Big Dipper lies in the constellation Ursa Major while the Little Dipper lies in the constellation Ursa Minor. In India, the Big Dipper is known as Saptaṛiṣhi, and the Pole Star is known as Dhruva tārā.",
       "hint": "How does the Pole Star help us find direction?",
       "probe": "Explain the Pole Star and its connection with the Big Dipper and Little Dipper.",
@@ -231,8 +231,8 @@
         },
         {
           "id": "g6s12_t1c2_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -271,8 +271,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -283,14 +283,11 @@
         ],
         "a": [
           [
-            "chk_g6s12_pole_star"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s12_pole_star",
             "chk_g6s12_dippers"
           ]
-        ]
+        ],
+        "b": []
       }
     },
     {
@@ -303,7 +300,7 @@
         236,
         237
       ],
-      "conceptHash": "326d48e27519451606f278baa3b6e0ad7ff014fc1c520ec2218dc36198c4db4b",
+      "conceptHash": "78113bbdb3659c9b372acd55e1ff3ffbf60ecc4734a813f86a882ef1edec6c8b",
       "cardText": "If it is a clear cloudless night, a large number of stars may be visible in the sky. In a big city, the sky is rarely clear and only a few stars are seen in the night sky. This is due to light pollution, smoke and dust. The presence of excessive artificial light at night time is referred to as light pollution. In villages or areas where there is less light pollution, a larger number of stars can be seen. The night sky is best viewed from open dark areas. Not all stars and constellations are visible from all places on Earth and on all nights in a year. For example, the Pole Star is not visible from the southern hemisphere of Earth. Do not go to a dark open place at night time without adults accompanying you. After reaching there, wait for about half an hour for your eyes to get adjusted to the darkness.",
       "hint": "Why can we see more stars from a village than from a big city?",
       "probe": "Explain light pollution and how to watch the night sky safely.",
@@ -371,7 +368,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s12_t1c3",
+          "linksChecks": [
+            "chk_g6s12_light_pollution",
+            "chk_g6s12_dark_areas"
+          ],
+          "criterion": "Connects too much artificial light to fewer stars being visible.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s12_city_more",
@@ -405,7 +412,11 @@
             "chk_g6s12_adults_wait"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s12_t1c3"
+          ]
+        ]
       }
     },
     {
@@ -419,7 +430,7 @@
         239,
         240
       ],
-      "conceptHash": "4789ee5cde43c7b7d6a08169885a9ad6f1a73efcb3f7c813ed3b4382e4596753",
+      "conceptHash": "2e8c3b9bf73e6821101f748b4f82d2022b1999643af83f7641681f8896032d61",
       "cardText": "The Sun is a star. It is the star closest to us. It is an extremely hot spherical ball of gases. The Sun gives out a huge amount of energy, and that is why it glows so brightly. The Sun produces heat and light, and is the main source of energy on the Earth. It is about 100 times bigger than the Earth in diameter. And still, it looks so small because it is very far from the Earth. The distance of the Sun from the Earth is about 150 million km. The Sun is much closer to us than the other stars hence it appears much bigger than the stars. As the stars other than the Sun are much farther away, they appear like points, even though some of those stars are much bigger than our Sun. The star nearest to us after the Sun is Proxima Centauri.",
       "hint": "What is the Sun, and why does it look bigger than other stars?",
       "probe": "Explain what the Sun is and why it appears bigger than the other stars.",
@@ -508,7 +519,7 @@
           "checks": [
             {
               "id": "chk_g6s12_sun_size",
-              "criterion": "States that the Sun is about 100 times bigger than the Earth in diameter and about 150 million km away.",
+              "criterion": "States that the Sun is about a hundred times wider than the Earth and very far away.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Roughly how far is the Sun from the Earth?"
@@ -716,7 +727,7 @@
         244,
         245
       ],
-      "conceptHash": "118a7f03483ac9ab6bac61b5cc265dd653d9e79fd2a9a7a2daa1df44a8fcbf5e",
+      "conceptHash": "f11867c77c1484b0546712a972bb0686c1f74db349d0b7a99d7a6295d6771b66",
       "cardText": "Objects that move around planets are commonly called satellites. They are smaller in size than planets. Moons are natural satellites of planets. The Earth has one Moon, while Mars has two moons. Earth’s natural satellite, the Moon, takes about 27 days to complete one revolution around the Earth. It is our nearest neighbour in the space. Unlike on the Earth, there is hardly any atmosphere on the Moon. The Moon is about a quarter the size of the Earth in diameter. The Moon’s surface shows circular bowl-like structures called craters. Most of these craters have been formed due to the impact of asteroids or rocks from the space hitting the Moon’s surface. India has launched three Chandrayaan missions to study the Moon. Chandrayaan-3’s Vikram lander carrying the Pragyan rover successfully soft-landed on the Moon on 23 August 2023, and India became the first country in the world to achieve a landing near the Moon’s south pole.",
       "hint": "What is a satellite, and what do we know about the Moon?",
       "probe": "Explain natural satellites and describe the Moon and India’s Chandrayaan missions.",
@@ -748,7 +759,7 @@
             },
             {
               "id": "chk_g6s12_moon_27",
-              "criterion": "States that the Moon takes about 27 days to complete one revolution around the Earth.",
+              "criterion": "States that the Moon takes a little under a month to go once around the Earth.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the Moon to the Earth, and how long does it take to go around once?"
@@ -793,14 +804,14 @@
           },
           "followUp": "Which Indian lunar mission landed near the Moon’s south pole in 2023, and what was special about it?",
           "requiredEvidence": [
-            "Chandrayaan-3",
+            "Chandrayaan-3’s Vikram lander",
             "23 August 2023",
             "first country in the world to"
           ],
           "checks": [
             {
               "id": "chk_g6s12_chandrayaan",
-              "criterion": "States that Chandrayaan-3 soft-landed on the Moon on 23 August 2023, near the Moon’s south pole.",
+              "criterion": "States that India's lunar mission landed softly near the south pole of the Moon.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which Indian lunar mission landed near the Moon’s south pole in 2023, and what was special about it?"
@@ -973,7 +984,7 @@
       "sourcePages": [
         246
       ],
-      "conceptHash": "19096753e016ff8f5d66b5a4f5aaeec12b34f0aaf4710c902adb1ee659adbcfb",
+      "conceptHash": "fe50f196d772cec38d238dc0a1463183db42c2994972c7ffeaec8a50f04e6349",
       "cardText": "The Sun, eight planets, their moons, and many smaller objects including asteroids, and comets, together form the Solar System. The Sun — our star — is the largest and the heaviest object in the Solar System. The Sun produces almost all the energy in the Solar System. All other objects in our Solar System shine due to the sunlight that they reflect from their surfaces.",
       "hint": "What makes up the Solar System?",
       "probe": "Explain what the Solar System contains and how its objects shine.",
@@ -998,7 +1009,7 @@
           "checks": [
             {
               "id": "chk_g6s12_solar_system",
-              "criterion": "States that the Sun, eight planets, their moons and smaller objects such as asteroids and comets together form the Solar System.",
+              "criterion": "States that the Sun, planets, moons and smaller bodies together form the Solar System.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the members of the Solar System?"
@@ -1086,7 +1097,7 @@
       "sourcePages": [
         247
       ],
-      "conceptHash": "e618b104899d4cdb8938f7d4d1f71e4fa1781fc89c01c569fb091cdf530dabdf",
+      "conceptHash": "949fe844be29b2f9829f4e6e598a8cf2cc5017af01e871fd138f1ab0469ed9ab",
       "cardText": "In the moonless night sky, viewed from dark locations away from city lights, one can see an extended faint band of light from near north to south across the sky. This is our home galaxy called the Milky Way Galaxy or Ākāśha Gangā. A galaxy has millions to billions of stars. Our Solar System is part of the Milky Way Galaxy. There are many galaxies in the outer space beyond the Milky Way Galaxy. Scientists study them to understand the stars, galaxies and the Universe. We do not know yet if life exists elsewhere in the Universe. The search for life has been directed mostly towards exoplanets — the planets discovered revolving around other stars in our galaxy.",
       "hint": "What is our home galaxy, and what lies beyond it?",
       "probe": "Explain the Milky Way Galaxy and what lies beyond it.",
@@ -1130,8 +1141,8 @@
         },
         {
           "id": "g6s12_t3c1_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -1170,8 +1181,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -1183,14 +1194,11 @@
         "a": [
           [
             "chk_g6s12_milky_way",
-            "chk_g6s12_galaxy"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6s12_galaxy",
             "chk_g6s12_beyond"
           ]
-        ]
+        ],
+        "b": []
       }
     }
   ]

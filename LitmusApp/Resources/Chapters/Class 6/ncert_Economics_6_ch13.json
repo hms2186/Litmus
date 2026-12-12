@@ -122,7 +122,7 @@
                 "checks": [
                   {
                     "id": "chk_g6ch13_economic_examples",
-                    "criterion": "Gives examples of economic activities such as a farmer selling produce, a lawyer earning a fee or a truck driver transporting goods.",
+                    "criterion": "Gives examples of activities that earn money or money's worth.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -131,7 +131,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "a farmer selling produce, a lawyer earning a fee, a driver transporting goods"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -239,7 +241,7 @@
                 "checks": [
                   {
                     "id": "chk_g6ch13_noneconomic_examples",
-                    "criterion": "Gives examples of non-economic activities such as parents cooking for the family or youth caring for grandparents.",
+                    "criterion": "Gives examples of activities done without earning money.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -251,7 +253,7 @@
               "id": "g6ch13_t1c2_kp3",
               "weight": 1,
               "role": "supporting",
-              "text": "The same person can do both: Rohan earns a salary at a software company, which is economic, and volunteers on weekends to teach computer skills, which is non-economic.",
+              "text": "Anu’s brother, Rohan, works for a software company and is given a salary for it. Over the weekend, he also volunteers at the youth development programme of the nearby college, where he teaches computer skills to young adults. This is a non-economic activity.",
               "followUp": "How can Rohan’s job and his weekend volunteering be of two different kinds?",
               "assessment": {
                 "requiredEvidence": [
@@ -271,7 +273,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "parents cooking for the family, youth caring for grandparents"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -343,7 +347,7 @@
               "id": "g6ch13_t1c3_kp1",
               "weight": 2,
               "role": "core",
-              "text": "A salary is a regular payment, generally monthly, from an employer; a fee is a payment for professional advice or services.",
+              "text": "Kavya’s uncle, a technician in a construction company who operates a bulldozer, receives a monthly salary for his services. Her aunt, employed at the village post office, is paid a monthly salary; in the evening she conducts online classes and charges a weekly fee.",
               "followUp": "How is a monthly salary different from a fee charged for classes?",
               "assessment": {
                 "requiredEvidence": [
@@ -360,7 +364,7 @@
                   },
                   {
                     "id": "chk_g6ch13_fee",
-                    "criterion": "States that a fee is charged for services, such as the aunt’s weekly fee for online classes.",
+                    "criterion": "States that a fee is a payment charged for a service.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -374,7 +378,7 @@
               "id": "g6ch13_t1c3_kp2",
               "weight": 2,
               "role": "core",
-              "text": "A wage is a payment by the employer to the worker for a specific period, such as the daily wage of a farm labourer.",
+              "text": "Sahil, a farm labourer who uses a tractor to till a farmer’s land, earns a daily wage for his efforts.",
               "followUp": "What kind of payment does a farm labourer like Sahil earn each day?",
               "assessment": {
                 "requiredEvidence": [
@@ -407,7 +411,7 @@
                 "checks": [
                   {
                     "id": "chk_g6ch13_in_kind",
-                    "criterion": "States that payment in kind is a non-cash payment, such as mangoes of equal value, received for work.",
+                    "criterion": "States that payment in kind is a payment in goods instead of cash.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -416,7 +420,10 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "the aunt's weekly fee for online classes",
+            "mangoes of equal value given for work"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -482,7 +489,17 @@
           "hint": "What is value addition?",
           "probe": "Explain value addition using the carpenter’s chair.",
           "causeChain": "Economic activities add value at each stage of turning something into another form -> this is value addition -> Rajesh buys wood for ₹600 -> he sells the chair for ₹1,000 -> the extra ₹400 is the value of his skill, time and effort",
-          "causeLinks": [],
+          "causeLinks": [
+            {
+              "id": "lnk_g6ch13_t1c4",
+              "linksChecks": [
+                "chk_g6ch13_value_addition",
+                "chk_g6ch13_carpenter_numbers"
+              ],
+              "criterion": "Connects each stage of changing a thing to its rise in value.",
+              "isRequired": true
+            }
+          ],
           "keyPoints": [
             {
               "id": "g6ch13_t1c4_kp1",
@@ -524,13 +541,13 @@
                 "checks": [
                   {
                     "id": "chk_g6ch13_carpenter_numbers",
-                    "criterion": "States that the chair sells for ₹1,000 while the wood costs ₹600, leaving ₹400.",
+                    "criterion": "States that the finished chair sells for more than the wood costs, so work has added value.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_g6ch13_skill_value",
-                    "criterion": "States that the ₹400 is the monetary value of the carpenter’s skill, time and effort.",
+                    "criterion": "States that the added amount is the money value of the carpenter's skill, time and effort.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -539,7 +556,10 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "chair ₹1,000, wood ₹600, difference ₹400",
+            "₹400"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {
@@ -623,7 +643,7 @@
                 "checks": [
                   {
                     "id": "chk_g6ch13_seva",
-                    "criterion": "States that sevā is selfless service, such as free langars, contributing to society without expecting anything in return.",
+                    "criterion": "States that sevā is selfless service given without expecting anything in return.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -686,7 +706,9 @@
               }
             }
           ],
-          "acceptedExamples": [],
+          "acceptedExamples": [
+            "free langars"
+          ],
           "extraExamplesOk": [],
           "misconceptions": [
             {

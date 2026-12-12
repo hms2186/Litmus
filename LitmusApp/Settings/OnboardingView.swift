@@ -64,12 +64,8 @@ public struct OnboardingView: View {
     /// A new monogram colour each time this screen appears.
     @State private var monogramSeed = Int.random(in: 0..<1000)
     
-    // Available choices matching Figma & adolescent learning curriculum (Grade 9 and 10)
-    private let availableGrades: [String] = [
-        "Grade 9", "Grade 10"
-    ]
-    
-    private let availableCurriculums: [String] = ["NCERT", "ICSE", "NGSS", "International Baccalaureate"]
+    /// The classes that have lessons
+    private let availableGrades = 6...10
     
     public init(
         initialName: String = "Aarushi",
@@ -96,7 +92,8 @@ public struct OnboardingView: View {
         self._name = State(initialValue: initialName)
         // Nothing is chosen until the learner chooses it
         self._academicYear = State(initialValue: "")
-        self._curriculum = State(initialValue: "")
+        // NCERT is the only curriculum with lessons, so it is set from the start
+        self._curriculum = State(initialValue: "NCERT")
         self._avatar = State(initialValue: ProfileAvatar.monogram)
         
         self._currentStep = State(initialValue: .welcome)
@@ -479,33 +476,22 @@ public struct OnboardingView: View {
                     .padding(.top, 88)
                     .padding(.bottom, 24)
 
-                Text("Which curriculum do you follow?")
+                Text("Your curriculum")
                     .scaledFont(size: 19).foregroundStyle(.white)
                     .padding(.bottom, 14)
                 HStack(spacing: 12) {
-                    ForEach(availableCurriculums, id: \.self) { item in
-                        // Only NCERT has content: the others show, see-through and labelled, but cannot be chosen
-                        let offered = item == "NCERT"
-                        chip(item == "International Baccalaureate" ? "International\nBaccalaureate" : item, selected: curriculum == item, width: item == "International Baccalaureate" ? 170 : (item == "NCERT" ? 122 : 100)) {
-                            if offered { curriculum = item }
-                        }
-                        .opacity(offered ? 1 : 0.45)
-                        .disabled(!offered)
-                        .overlay(alignment: .top) {
-                            if !offered { comingSoonTag.offset(y: -10) }
-                        }
-                        .accessibilityLabel(offered ? item : "\(item), coming soon")
-                    }
+                    defaultCurriculum(width: 122)
+                    unavailableCurriculum("ICSE", width: 100)
                 }
-                .padding(.top, 10)          // room for the tags that sit on the chips' top edge
+                .padding(.top, 10)          // room for the tag that sits on the chip's top edge
                 .padding(.bottom, 16)
 
                 Text("Which grade are you in?")
                     .scaledFont(size: 19).foregroundStyle(.white)
                     .padding(.bottom, 14)
                 HStack(spacing: 12) {
-                    ForEach(9...10, id: \.self) { grade in
-                        chip(ordinal(grade), selected: academicYear == "Grade \(grade)", width: 86) {
+                    ForEach(availableGrades, id: \.self) { grade in
+                        chip(ordinal(grade), selected: academicYear == "Grade \(grade)", width: 72) {
                             academicYear = "Grade \(grade)"
                         }
                     }
@@ -632,7 +618,7 @@ public struct OnboardingView: View {
     }
 
     private func finish() {
-        let nationality = curriculum == "NGSS" ? "USA" : (curriculum == "International Baccalaureate" ? "International" : "India")
+        let nationality = "India"
         onMonogramSeedChosen(monogramSeed)
         onAvatarChosen(avatar)
         onSave(name.trimmingCharacters(in: .whitespacesAndNewlines), academicYear, nationality, curriculum)
@@ -728,7 +714,7 @@ public struct OnboardingView: View {
         .scrollDismissesKeyboard(.interactively)
     }
 
-    /// The tablet picture, then the curriculum chips two to a row and the grade chips.
+    /// The curriculum row and the grade chips.
     private func compactEducation(cardWidth: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 0) {
@@ -737,30 +723,21 @@ public struct OnboardingView: View {
                     .scaledFont(size: 28, weight: .regular)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 18)
-                Text("Which curriculum do you follow?")
+                Text("Your curriculum")
                     .scaledFont(size: 17).foregroundStyle(.white)
                     .padding(.bottom, 12)
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
-                    ForEach(availableCurriculums, id: \.self) { item in
-                        let offered = item == "NCERT"
-                        chip(item == "International Baccalaureate" ? "International\nBaccalaureate" : item, selected: curriculum == item, width: nil) {
-                            if offered { curriculum = item }
-                        }
-                        .opacity(offered ? 1 : 0.45)
-                        .disabled(!offered)
-                        .overlay(alignment: .top) {
-                            if !offered { comingSoonTag.offset(y: -10) }
-                        }
-                        .accessibilityLabel(offered ? item : "\(item), coming soon")
-                    }
+                HStack(spacing: 12) {
+                    defaultCurriculum(width: nil)
+                    unavailableCurriculum("ICSE", width: nil)
                 }
                 .padding(.top, 10)
                 .padding(.bottom, 26)
                 Text("Which grade are you in?")
                     .scaledFont(size: 17).foregroundStyle(.white)
                     .padding(.bottom, 12)
-                HStack(spacing: 12) {
-                    ForEach(9...10, id: \.self) { grade in
+                // Three to a row: five side by side are too narrow to read on a phone
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                    ForEach(availableGrades, id: \.self) { grade in
                         chip(ordinal(grade), selected: academicYear == "Grade \(grade)", width: nil) {
                             academicYear = "Grade \(grade)"
                         }
@@ -806,6 +783,26 @@ public struct OnboardingView: View {
     private var onboardingYellow: Color { AppTheme.focusGold }
 
     private func ordinal(_ n: Int) -> String { "\(n)th" }
+
+    /// NCERT is already chosen, so it is shown as a selected label and not as a button.
+    private func defaultCurriculum(width: CGFloat?) -> some View {
+        Text("NCERT")
+            .scaledFont(size: 16)
+            .foregroundStyle(.white)
+            .frame(width: width, height: 50)
+            .frame(maxWidth: width == nil ? .infinity : nil)
+            .background(AppTheme.accent, in: Capsule())
+            .accessibilityLabel("Curriculum: NCERT")
+    }
+
+    /// A curriculum with no lessons yet: see-through, labelled, and it cannot be chosen.
+    private func unavailableCurriculum(_ title: String, width: CGFloat?) -> some View {
+        chip(title, selected: false, width: width) {}
+            .opacity(0.45)
+            .disabled(true)
+            .overlay(alignment: .top) { comingSoonTag.offset(y: -10) }
+            .accessibilityLabel("\(title), coming soon")
+    }
 
     /// The small "Coming Soon" tag laid across the top edge of a curriculum chip that has no content yet.
     private var comingSoonTag: some View {

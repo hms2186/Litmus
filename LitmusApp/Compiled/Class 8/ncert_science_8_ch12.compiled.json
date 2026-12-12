@@ -1,0 +1,656 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_8_ch12.json",
+  "sourceSha256": "9a791a62f582bba378ea9455882c9420e83f9065cdb8b630fc370dec2769c76d",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 8",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 12,
+  "chapterName": "How Nature Works in Harmony",
+  "articulationChecks": [
+    {
+      "id": "chk_g8s12_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g8s12_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example habitat, biotic, abiotic, population, community, ecosystem.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "habitat",
+    "biotic",
+    "abiotic",
+    "population",
+    "community",
+    "ecosystem",
+    "food chain",
+    "food web",
+    "decomposer",
+    "mutualism"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci8_ch12_t1_c1",
+      "topicId": "sci8_ch12_t1",
+      "topicTitle": "Habitats and Ecosystems",
+      "label": "Habitats, Biotic and Abiotic Components",
+      "headingType": "heading",
+      "sourcePages": [
+        192,
+        193,
+        194
+      ],
+      "conceptHash": "948489ae730ee47241ac8ae91201568a831a54b8d32f3b6b840bc78cfe7f76de",
+      "cardText": "Other living beings also inhabit the pond, such as frogs, turtles, snakes, dragonflies, mosquitos, snails, and ducks, along with plants like algae, diatoms, duckweeds, and lotus. They all interact with the other living beings and non-living things present in the places where they grow and thrive. Each habitat has its own biotic components and physical conditions—air, sunlight, water, temperature, and soil. Different organisms living in the same habitat may use the resources in different ways. From Activity 12.2, we can explain that the population is a group of the same type of organisms in a habitat at a given time. A community comprises different populations sharing the same habitat.",
+      "hint": "What makes up a habitat?",
+      "probe": "Explain habitat, biotic and abiotic components, population and community.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Habitats, Biotic and Abiotic Components, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s12_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are the living and non-living parts of a pond called?",
+          "requiredEvidence": [
+            "its own biotic components and physical conditions"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t1c1_1_1",
+              "criterion": "Says that every habitat has living things and physical conditions like air, water and soil.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are the living and non-living parts of a pond called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s12_t1c1"
+          ]
+        },
+        {
+          "id": "g8s12_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What do all the fish of one kind in a pond form?",
+          "requiredEvidence": [
+            "group of the same type of organisms",
+            "different populations sharing the same habitat"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t1c1_2_1",
+              "criterion": "Says that one kind of living thing together is a population, and several form a community.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What do all the fish of one kind in a pond form?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g8s12_t1c1",
+          "wrong": "A community is made of only one kind of organism.",
+          "fix": "A community has different populations sharing a habitat; a population is one kind.",
+          "checkId": "mchk_misc_g8s12_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A community is made of only one kind of organism.",
+          "fixCheckId": "mfix_misc_g8s12_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A community has different populations sharing a habitat; a population is one kind.",
+          "keyPointIds": [
+            "g8s12_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s12_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s12_t1c1_1_1",
+            "chk_g8s12_t1c1_2_1"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci8_ch12_t1_c2",
+      "topicId": "sci8_ch12_t1",
+      "topicTitle": "Habitats and Ecosystems",
+      "label": "Ecosystems and Interactions",
+      "headingType": "heading",
+      "sourcePages": [
+        195,
+        197
+      ],
+      "conceptHash": "f5120ebf2c32e0581e81fdce7fe42e7ccd7ce3912fcae13a2ed5c28cc578adec",
+      "cardText": "Fish eat dragonfly larvae, so ponds with fish had fewer dragonflies. Dragonflies usually eat flies, bees and butterflies. So, flowers near ponds with fish may produce more seeds than those near ponds without fish. From this, you can infer that the biotic components (plants, animals, and microorganisms) and the abiotic components (air, water, soil, sunlight, and temperature) in a habitat interact with each other to form an ecosystem. Aquatic ecosystems include ponds, rivers, and lakes while terrestrial ecosystems include forests, farms or even large trees like banyan, mango, or pilkhan.",
+      "hint": "How do living and non-living things interact?",
+      "probe": "Explain ecosystems, their types and an example of interaction.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Ecosystems and Interactions, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s12_t1c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Into what two broad groups do ponds and forests fall?",
+          "requiredEvidence": [
+            "interact with each other to form an ecosystem",
+            "Aquatic ecosystems include ponds, rivers, and lakes"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t1c2_1_1",
+              "criterion": "Says that living and non-living parts act together as an ecosystem, on land or in water.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Into what two broad groups do ponds and forests fall?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s12_t1c2"
+          ]
+        },
+        {
+          "id": "g8s12_t1c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How can creatures in water change what happens to flowers on land?",
+          "requiredEvidence": [
+            "ponds with fish had fewer dragonflies",
+            "flowers near ponds with fish may produce more seeds"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t1c2_2_1",
+              "criterion": "Says that fish can indirectly help nearby plants by leaving fewer insects that eat pollinators.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How can creatures in water change what happens to flowers on land?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s12_t1_c2",
+          "linksChecks": [
+            "chk_g8s12_t1c2_1_1",
+            "chk_g8s12_t1c2_2_1"
+          ],
+          "criterion": "Connects fish eating young dragonflies to more pollinators and more seeds.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s12_t1c2",
+          "wrong": "Non-living things never get affected by living things.",
+          "fix": "Plants and other organisms also change abiotic components, such as holding soil.",
+          "checkId": "mchk_misc_g8s12_t1c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Non-living things never get affected by living things.",
+          "fixCheckId": "mfix_misc_g8s12_t1c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Plants and other organisms also change abiotic components, such as holding soil.",
+          "keyPointIds": [
+            "g8s12_t1c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s12_t1c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s12_t1c2_1_1",
+            "chk_g8s12_t1c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s12_t1_c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch12_t2_c1",
+      "topicId": "sci8_ch12_t2",
+      "topicTitle": "Feeding Relationships",
+      "label": "Producers, Consumers and Food Chains",
+      "headingType": "heading",
+      "sourcePages": [
+        198,
+        199,
+        200,
+        201
+      ],
+      "conceptHash": "03e2b1c3e574d81441b3a6d5d012fbbbea074605fab9e6e9e7ce03baf6451437",
+      "cardText": "Thus, they are called producers or autotrophs (auto=self + troph=food). Organisms that eat only plants are called herbivores, such as deer and hare. Organisms that eat both plants and animals are omnivores, such as crows, foxes, and mice. A food chain is a simple sequence showing ‘who eats whom’ in an ecosystem. Thus, in an ecosystem, the food chains are interlinked with each other to form a network, called a food web. This process is called decomposition and the organisms carrying out the process are called decomposers or saprotrophs (sapro= rotten + trophs = food).",
+      "hint": "Who eats whom in nature?",
+      "probe": "Explain producers, consumers, food chains, webs and decomposers.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Producers, Consumers and Food Chains, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s12_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What are animals that eat only plants called?",
+          "requiredEvidence": [
+            "they are called producers or autotrophs",
+            "Organisms that eat only plants are called herbivores"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t2c1_1_1",
+              "criterion": "Says that plants make food, while animals eat plants, other animals or both.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What are animals that eat only plants called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s12_t2c1"
+          ]
+        },
+        {
+          "id": "g8s12_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the network of linked feeding paths called?",
+          "requiredEvidence": [
+            "simple sequence showing ‘who eats whom’",
+            "food chains are interlinked with each other"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t2c1_2_1",
+              "criterion": "Says that food chains show who eats whom and join up into a food web.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the network of linked feeding paths called?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g8s12_t2c1_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which organisms recycle the nutrients of dead bodies?",
+          "requiredEvidence": [
+            "organisms carrying out the process are called decomposers"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t2c1_3_1",
+              "criterion": "Says that decomposers break down dead things and return nutrients to nature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which organisms recycle the nutrients of dead bodies?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s12_t2_c1",
+          "linksChecks": [
+            "chk_g8s12_t2c1_1_1",
+            "chk_g8s12_t2c1_2_1",
+            "chk_g8s12_t2c1_3_1"
+          ],
+          "criterion": "Connects plants making food to animals eating them and decomposers returning nutrients to soil.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s12_t2c1",
+          "wrong": "Fungi are producers because they grow on plants.",
+          "fix": "Fungi are decomposers that break down dead matter.",
+          "checkId": "mchk_misc_g8s12_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: Fungi are producers because they grow on plants.",
+          "fixCheckId": "mfix_misc_g8s12_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Fungi are decomposers that break down dead matter.",
+          "keyPointIds": [
+            "g8s12_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s12_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s12_t2c1_1_1",
+            "chk_g8s12_t2c1_2_1",
+            "chk_g8s12_t2c1_3_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s12_t2_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch12_t3_c1",
+      "topicId": "sci8_ch12_t3",
+      "topicTitle": "Balance and Conservation",
+      "label": "Balance, Relationships and Threats",
+      "headingType": "heading",
+      "sourcePages": [
+        202,
+        203
+      ],
+      "conceptHash": "446ed3c4a0c8b025fcf205f46118a792c8391c77a5d58e02fb03212736698904",
+      "cardText": "This large-scale harvesting led to a decline in frog populations. Since frogs eat insects, their reduced numbers resulted in a rise in agricultural pests. This forced farmers to use more synthetic pesticides, which harmed the environment, soil and water quality, and affected the overall environmental and human health. The Government of India banned the export of frog legs to prevent further ecological damage. An ecosystem stays in balance when interactions among organisms and their environment keep populations and resources stable. Commensalism: One organism benefits while the other is not affected. Parasitism: One organism benefits while the other is harmed.",
+      "hint": "How is nature kept in balance?",
+      "probe": "Explain balance, types of relationships and how it can be upset.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Balance, Relationships and Threats, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s12_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "When two kinds of living things live closely, can one gain while the other loses?",
+          "requiredEvidence": [
+            "benefits while the other is not affected",
+            "benefits while the other is harmed"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t3c1_1_1",
+              "criterion": "Says that in some partnerships one gains without effect, and in others one is harmed.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "When two kinds of living things live closely, can one gain while the other loses?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s12_t3c1"
+          ]
+        },
+        {
+          "id": "g8s12_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What happened when too many frogs were collected for export?",
+          "requiredEvidence": [
+            "led to a decline in frog populations",
+            "resulted in a rise in agricultural pests"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t3c1_2_1",
+              "criterion": "Says that removing too many frogs upsets nature and lets crop pests increase.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What happened when too many frogs were collected for export?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s12_t3_c1",
+          "linksChecks": [
+            "chk_g8s12_t3c1_1_1",
+            "chk_g8s12_t3c1_2_1"
+          ],
+          "criterion": "Connects catching too many frogs to more insect pests and more pesticide use.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s12_t3c1",
+          "wrong": "In parasitism both organisms benefit.",
+          "fix": "In parasitism one benefits while the other is harmed.",
+          "checkId": "mchk_misc_g8s12_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: In parasitism both organisms benefit.",
+          "fixCheckId": "mfix_misc_g8s12_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In parasitism one benefits while the other is harmed.",
+          "keyPointIds": [
+            "g8s12_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s12_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s12_t3c1_1_1",
+            "chk_g8s12_t3c1_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s12_t3_c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci8_ch12_t3_c2",
+      "topicId": "sci8_ch12_t3",
+      "topicTitle": "Balance and Conservation",
+      "label": "Protecting Ecosystems and Sustainable Farming",
+      "headingType": "heading",
+      "sourcePages": [
+        204,
+        206,
+        207
+      ],
+      "conceptHash": "476f22fbaa99ee063265d69106d5eca7a37266e6af65ec288b6d7ce7590f441c",
+      "cardText": "Located where the Ganges and Brahmaputra Rivers meet between India and Bangladesh, the Sundarbans’ forests and rivers are home to various flora and fauna, many of which are endangered. The Sundarbans protect us by slowing down strong winds and waves during storms and floods. The trees also absorb carbon dioxide from the air and release oxygen. Growing the same crop repeatedly, known as monoculture, can reduce biodiversity and affect pollinators, which are crucial for food production. To make farming more sustainable, some farmers are exploring organic and natural farming methods. Protecting them through efforts, such as conservation like national parks and sanctuaries is vital.",
+      "hint": "How can we protect ecosystems and farm wisely?",
+      "probe": "Explain threats, conservation and sustainable farming.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Protecting Ecosystems and Sustainable Farming, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g8s12_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What natural barrier at the Ganges-Brahmaputra delta slows storm waves?",
+          "requiredEvidence": [
+            "slowing down strong winds and waves during storms",
+            "conservation like national parks and sanctuaries"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t3c2_1_1",
+              "criterion": "Says that coastal forests shield us from storms, and parks and sanctuaries help protect nature.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What natural barrier at the Ganges-Brahmaputra delta slows storm waves?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g8s12_t3c2"
+          ]
+        },
+        {
+          "id": "g8s12_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What farming practices reduce harm to soil and biodiversity?",
+          "requiredEvidence": [
+            "known as monoculture, can reduce biodiversity",
+            "exploring organic and natural farming methods"
+          ],
+          "checks": [
+            {
+              "id": "chk_g8s12_t3c2_2_1",
+              "criterion": "Says that growing one crop again and again harms nature, so farmers try gentler methods.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What farming practices reduce harm to soil and biodiversity?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g8s12_t3_c2",
+          "linksChecks": [
+            "chk_g8s12_t3c2_1_1",
+            "chk_g8s12_t3c2_2_1"
+          ],
+          "criterion": "Connects growing the same crop repeatedly to fewer kinds of life and trouble for pollinators.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g8s12_t3c2",
+          "wrong": "Growing the same crop year after year improves biodiversity.",
+          "fix": "Monoculture can reduce biodiversity and harm pollinators.",
+          "checkId": "mchk_misc_g8s12_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Growing the same crop year after year improves biodiversity.",
+          "fixCheckId": "mfix_misc_g8s12_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Monoculture can reduce biodiversity and harm pollinators.",
+          "keyPointIds": [
+            "g8s12_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g8s12_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g8s12_t3c2_1_1",
+            "chk_g8s12_t3c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g8s12_t3_c2"
+          ]
+        ]
+      }
+    }
+  ]
+}

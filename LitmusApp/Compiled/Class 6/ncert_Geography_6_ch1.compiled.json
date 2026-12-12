@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_6_ch1.json",
-  "sourceSha256": "cd2806a2c92b4e65cda3c2d58f7084d4eee1d8ed9fb4f11cbad35f888995a38f",
+  "sourceSha256": "9f0b6fcad14e704d3420a76172ac57b3d53a686b47054d1dc2bec5c18f072d68",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -197,7 +197,7 @@
       "sourcePages": [
         9
       ],
-      "conceptHash": "fdae53420363cd4370cfb334e8134df907f4f26027cfc4fac7b63695b51f3524",
+      "conceptHash": "0105faf9be260d3e5aff31b7754467ca264b89ce108df6a6f5a87c86478aca12",
       "cardText": "There are several kinds of maps. Physical maps mainly show some natural features such as mountains, oceans and rivers. Political maps show details of countries or states, boundaries, cities, etc. Thematic maps show a specific kind of information.",
       "hint": "What do physical, political and thematic maps show?",
       "probe": "Explain the three kinds of maps.",
@@ -221,7 +221,7 @@
           "checks": [
             {
               "id": "chk_g6c2_physical",
-              "criterion": "States that physical maps mainly show natural features such as mountains, oceans and rivers.",
+              "criterion": "States that physical maps mainly show natural features.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A student wants a map to show where the Himalayas and the Ganga are. Which kind of map would help most?"
@@ -600,7 +600,7 @@
       "sourcePages": [
         11
       ],
-      "conceptHash": "e743a4581a16ce4474a69add5ee8860e0becd578b33fad31074d8c1d7b52605d",
+      "conceptHash": "6919c143574856df8691674b2449e26d3f045a4b55b86d3043b0e8cc675a970b",
       "cardText": "Symbols are another important component of maps. There would not be enough space on the map of a large city or a country to draw all the buildings. Instead, a symbol is used to represent these features — symbols for different kinds of buildings, for roads and railway lines, and for natural elements such as a river, a pond or a forest. In that way, numerous details can be shown in the limited space available on a map. Different countries use different sets of symbols. The Survey of India, a government body, has fixed a set of symbols for maps of India.",
       "hint": "Why do maps use symbols?",
       "probe": "Explain why maps use symbols and who decides them for India.",
@@ -625,7 +625,7 @@
           "checks": [
             {
               "id": "chk_g6c5_symbol_use",
-              "criterion": "States that a symbol stands for a feature such as a building, road or river.",
+              "criterion": "States that a symbol on a map stands for a real feature.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can a map of a whole country not show a tiny drawing of every school and house?"
@@ -697,7 +697,17 @@
           ]
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6c1_t1c5",
+          "linksChecks": [
+            "chk_g6c5_symbol_use",
+            "chk_g6c5_many_details"
+          ],
+          "criterion": "Connects the lack of space on maps to using symbols that show many details.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6c5_same_symbols",
@@ -734,7 +744,8 @@
         "b": [
           [
             "chk_g6c5_countries",
-            "chk_g6c5_survey"
+            "chk_g6c5_survey",
+            "lnk_g6c1_t1c5"
           ]
         ]
       }
@@ -749,7 +760,7 @@
         12,
         13
       ],
-      "conceptHash": "dc291cc829cdef12d37d87b26dcea8105b0847110cb5ca33e5f3faef3e7cf8da",
+      "conceptHash": "b5b9df43835de5f00671d2fcaa51b04a4dcfe821effbfa12baa13c0f17a1aace",
       "cardText": "Mapping the Earth is a little more difficult because our planet is not a flat surface. It nearly has the shape of a sphere. Representing a sphere accurately on a flat sheet of paper is not possible. To understand why, peel an orange in such a way that you have just three or four large pieces of the skin; then try and flatten them on a table — you will see that you cannot do it without tearing them at the edges. A globe is a sphere on which a map is drawn. Because the globe and the Earth have the same spherical shape, a globe will better represent the geography of the Earth than a flat map.",
       "hint": "What shape is the Earth, and why does that matter for maps?",
       "probe": "Explain why a globe represents the Earth better than a flat map.",
@@ -835,13 +846,13 @@
       ],
       "causeLinks": [
         {
-          "id": "lnk_g6c6_sphere_globe",
+          "id": "lnk_g6c1_t2c1",
           "linksChecks": [
             "chk_g6c6_sphere",
             "chk_g6c6_flat_inaccurate",
             "chk_g6c6_globe_better"
           ],
-          "criterion": "Connects the Earth being a sphere to a flat map not showing it accurately and a globe showing it better.",
+          "criterion": "Connects the round shape of the Earth to the difficulty of showing it accurately on flat paper.",
           "isRequired": true
         }
       ],
@@ -880,7 +891,7 @@
         ],
         "b": [
           [
-            "lnk_g6c6_sphere_globe"
+            "lnk_g6c1_t2c1"
           ]
         ]
       }
@@ -895,7 +906,7 @@
         13,
         14
       ],
-      "conceptHash": "bcc229805520f96aebb6767f3335cda497417b3b0f84f142a3cdb19a3d30c9d6",
+      "conceptHash": "2dfda7a7b3bb920381f0bc47cf2a931321dea03d9d9b12d24e72fb11dd1d8187",
       "cardText": "To meet a friend in a big market with neat rows of shops, you might say, “Meet me at 6 pm at the 7th shop in the 5th row from the entrance.” This will allow your friend to precisely determine your location. On a chessboard, letters and numbers mark each square, so a move is recorded as d2 to d4. The system used in these two examples may be called a system of coordinates. Thanks to their two coordinates, the stationery shop as well as the chess square on the chessboard can be precisely determined. A similar system of coordinates is used in the world of maps to determine the location of any place on a map.",
       "hint": "How do two numbers or letters fix a place exactly?",
       "probe": "Explain what a system of coordinates is and how maps use it.",
@@ -921,7 +932,7 @@
           "checks": [
             {
               "id": "chk_g6c7_two_coordinates",
-              "criterion": "States that two coordinates, such as a row and a shop number, fix a place exactly.",
+              "criterion": "States that two coordinates together fix a place exactly.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Your friend is told, “Meet me at the 7th shop.” Why might your friend still be unable to find you?"
@@ -1000,7 +1011,7 @@
       "sourcePages": [
         14
       ],
-      "conceptHash": "e9298319d75a9b57c4f5832394cbb2e7f69056d6eaf54694052587c325b92926",
+      "conceptHash": "10e140fd3962a5b89b275761528a2aa74c68ceebafe9b202ade60bbd1b184dff",
       "cardText": "Imagine that you stand on the Equator and travel towards one of the poles; your distance from the Equator increases. Latitude measures this distance from the Equator. An imaginary line that runs east and west, parallel to the Equator, is called a parallel of latitude. Latitudes are expressed in degrees; by convention, the Equator is latitude 0° (zero degree), while the latitudes of the two poles are 90° North and 90° South. Around the Equator, the climate is generally hot. Closer to the North or South Pole, the climate grows colder.",
       "hint": "What does latitude measure, and what are its values at the Equator and the poles?",
       "probe": "Explain what latitude is and how it is measured.",
@@ -1058,14 +1069,14 @@
           "checks": [
             {
               "id": "chk_g6c8_equator_zero",
-              "criterion": "States that the Equator is latitude 0°.",
+              "criterion": "States that the Equator is the zero line of latitude.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "On a globe, what is the smallest latitude, and what is the largest?"
             },
             {
               "id": "chk_g6c8_poles_ninety",
-              "criterion": "States that the two poles are latitude 90° North and 90° South.",
+              "criterion": "States that the two poles have the highest latitude, ninety degrees north and south.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "On a globe, what is the smallest latitude, and what is the largest?"
@@ -1150,7 +1161,7 @@
         15,
         16
       ],
-      "conceptHash": "33b1ec09dd78322f88e21d448a1d427bfa730551ab6703a5a50560eab193a48c",
+      "conceptHash": "65de3ce50e2bbdd0ceacf1900af48067ae94556cff8a680d7645788f37fe11a2",
       "cardText": "Imagine you travel from the North Pole to the South Pole by the shortest possible line. These lines are called meridians of longitude. They are all half-circles running from one pole to the other. To measure longitudes, we need to define a reference point called the Prime Meridian. It is also called the Greenwich Meridian because the meridian passing through Greenwich, an area of London in England, became the international standard. It is marked as 0° longitude. Longitude is a measure of the distance from the Prime Meridian if you travel along the Equator. Longitude, too, is measured in degrees; westward or eastward, it increases in value from 0° to 180°, with the letter ‘W’ or ‘E’ added. Latitude and longitude together are the two coordinates of a place.",
       "hint": "What are meridians of longitude, and where does longitude start?",
       "probe": "Explain what longitude is and how it is measured.",
@@ -1200,7 +1211,7 @@
           "checks": [
             {
               "id": "chk_g6c9_prime",
-              "criterion": "States that the Prime Meridian, passing through Greenwich, is marked as 0° longitude.",
+              "criterion": "States that the Prime Meridian through Greenwich is the zero line of longitude.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which line is the starting point for measuring longitude, and why do we need one?"
@@ -1224,7 +1235,7 @@
           "checks": [
             {
               "id": "chk_g6c9_east_west",
-              "criterion": "States that longitude is the distance from the Prime Meridian, in degrees east or west, up to 180°.",
+              "criterion": "States that longitude measures how far east or west a place is from the Prime Meridian.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Delhi is at 77°E. What does the letter E tell you about where Delhi lies?"
@@ -1309,7 +1320,7 @@
         16,
         20
       ],
-      "conceptHash": "4760f8cc260698cd6cce03ae5cc4bef33d04748e6aaacaef3e6eaa8b8978d5be",
+      "conceptHash": "3230d3d5162f9d3356f5775ff61a14fa09bacc43887c5d139b7b3226822fd673",
       "cardText": "The Earth spins around its axis from west to east, making a full turn every 24 hours. A full turn is 360°, so this means 15° per hour. It is the same as adding one hour of local time with each 15° meridian — if it is 12 pm or noon at Greenwich, it is 1 pm local time at 15°E, 2 pm at 30°E, and so on. But going westward, it is the other way round — 11 am local time at 15°W, 10 am at 30°W. By measuring the longitude of a place, we will also be measuring the time at that place.",
       "hint": "Why is the time different at different longitudes?",
       "probe": "Explain how longitude is linked to local time.",
@@ -1334,7 +1345,7 @@
           "checks": [
             {
               "id": "chk_g6c10_rate",
-              "criterion": "States that the Earth turns 360° in 24 hours, which is 15° of longitude each hour.",
+              "criterion": "States that the Earth turns a full circle in a day, about fifteen degrees of longitude each hour.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "The Earth takes 24 hours to turn once all the way round. How many degrees of longitude does it turn in one hour?"
@@ -1361,14 +1372,14 @@
           "checks": [
             {
               "id": "chk_g6c10_east",
-              "criterion": "States that going eastward from Greenwich, local time is one hour ahead for each 15° of longitude.",
+              "criterion": "States that going east from Greenwich, local time moves ahead by an hour for every fifteen degrees.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "If it is noon at Greenwich, what time is it at 30°E, and what time is it at 30°W?"
             },
             {
               "id": "chk_g6c10_west",
-              "criterion": "States that going westward from Greenwich, local time is one hour behind for each 15° of longitude.",
+              "criterion": "States that going west from Greenwich, local time falls behind by an hour for every fifteen degrees.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "If it is noon at Greenwich, what time is it at 30°E, and what time is it at 30°W?"
@@ -1402,13 +1413,12 @@
       ],
       "causeLinks": [
         {
-          "id": "lnk_g6c10_turn_time",
+          "id": "lnk_g6c1_t3c1",
           "linksChecks": [
             "chk_g6c10_rate",
-            "chk_g6c10_east",
-            "chk_g6c10_west"
+            "chk_g6c10_east"
           ],
-          "criterion": "Connects the Earth turning 15° each hour to local time changing by one hour for every 15° of longitude.",
+          "criterion": "Connects the turning of the Earth to places at different longitudes having different times.",
           "isRequired": true
         }
       ],
@@ -1448,7 +1458,7 @@
         "b": [
           [
             "chk_g6c10_long_time",
-            "lnk_g6c10_turn_time"
+            "lnk_g6c1_t3c1"
           ]
         ]
       }
@@ -1463,7 +1473,7 @@
         21,
         22
       ],
-      "conceptHash": "316c09955cbe99d4c4e8d4f1a21f102568d83293b31f5c7a487bdfd772e0b240",
+      "conceptHash": "59f300e8581b8463651c44e01ceb7ad997b0d3d8b1153992f29ed08afe037aa4",
       "cardText": "It would not be convenient for a country to use many local times! That is why most countries adopt a standard time based on a meridian passing through them. Indian Standard Time (IST) is 5 hours 30 minutes (also noted 5.5 hours) ahead of the local time at Greenwich (called Greenwich Mean Time or GMT). All these standard times are organised in time zones. The lines dividing the time zones are not fully straight, because they have to respect each country’s standard time and, therefore, tend to follow international borders. Some countries, like Russia, Canada or the USA, are too large to have a single time zone.",
       "hint": "Why do countries use a standard time?",
       "probe": "Explain standard time, Indian Standard Time and time zones.",
@@ -1512,7 +1522,7 @@
           "checks": [
             {
               "id": "chk_g6c11_ist",
-              "criterion": "States that Indian Standard Time is 5 hours 30 minutes ahead of Greenwich Mean Time.",
+              "criterion": "States that Indian Standard Time is five and a half hours ahead of Greenwich Mean Time.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "When it is noon in London, what time is it in India?"
@@ -1572,12 +1582,13 @@
       ],
       "causeLinks": [
         {
-          "id": "lnk_g6c11_standard_borders",
+          "id": "lnk_g6c1_t3c2",
           "linksChecks": [
             "chk_g6c11_why_standard",
+            "chk_g6c11_ist",
             "chk_g6c11_borders"
           ],
-          "criterion": "Connects a country using one standard time to the time zone lines following international borders.",
+          "criterion": "Connects many confusing local times to a country choosing one standard time.",
           "isRequired": true
         }
       ],
@@ -1617,7 +1628,7 @@
         "b": [
           [
             "chk_g6c11_large",
-            "lnk_g6c11_standard_borders"
+            "lnk_g6c1_t3c2"
           ]
         ]
       }
@@ -1632,7 +1643,7 @@
         22,
         23
       ],
-      "conceptHash": "cd67cff29da736d333e1e2485e069347b75678589ccef18e8c2a9356721a76a8",
+      "conceptHash": "a044aa2422f8f75d2bd26608c6891f026bd21080eaa29035693c6c6e698b6e04",
       "cardText": "While the Prime Meridian was fixed at Greenwich, the opposite line, at approximately 180° longitude, is called the International Date Line. If you cross it by ship or plane, you need to change the date in your watch. If you cross it travelling eastward, you subtract a day (say, from Monday to Sunday); if you cross it travelling westward, you add a day (from Sunday to Monday). The line is only approximately at 180° longitude, as it deviates in places to avoid dividing some countries into two different days.",
       "hint": "Where does the date change, and what happens when you cross that line?",
       "probe": "Explain the International Date Line and what crossing it does to the date.",
@@ -1658,7 +1669,7 @@
           "checks": [
             {
               "id": "chk_g6c12_idl",
-              "criterion": "States that the International Date Line is at approximately 180° longitude, opposite the Prime Meridian.",
+              "criterion": "States that the International Date Line lies roughly opposite the Prime Meridian.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where on the globe do the date and the day change for travellers?"

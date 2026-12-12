@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch5.json",
-  "sourceSha256": "075374e9d631c33e0a151ca27a2771bb186a4fde03dafe19d08cbc30d66abcbd",
+  "sourceSha256": "76fd6bdc10ba8def4991b3fda5b2577ad6007780ecbd4110547ceece6e9318c8",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         81
       ],
-      "conceptHash": "3087c0b39375f8a2fbf14d29c7e4ff7f50f07cf82bd0f8c06910382dd36eecb2",
+      "conceptHash": "9780af81b7e675404e820630400a7f4570da14a76a86d69a93fc460041b4d636",
       "cardText": "The number of handspans is different for each of the friends measuring the table, because their handspans are of different sizes. The length of the table is expressed in terms of their handspans. Here, the handspan used for measurement is an example of a unit. And the length is expressed in two parts, a number and a unit. For example, if the length of the table is found to be 13 handspans, then 13 is the number and ‘handspan’ is the unit selected for the measurement. However, handspans and other similar units, such as length of hand, foot, fist or fingers, differ from person to person. Thus, there is a need for such a unit for which measurements of the same length made by different people do not differ.",
       "hint": "Why do different people get different numbers when they measure with their handspans?",
       "probe": "Explain what a unit is and why we need standard units.",
@@ -97,7 +97,7 @@
           "checks": [
             {
               "id": "chk_g6s5_differ",
-              "criterion": "States that units such as handspan, foot or fist differ from person to person.",
+              "criterion": "States that body based units of length differ from person to person.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is it a problem to use a handspan to measure a table when several people measure it?"
@@ -113,7 +113,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s5_t1c1",
+          "linksChecks": [
+            "chk_g6s5_number_unit",
+            "chk_g6s5_differ"
+          ],
+          "criterion": "Connects different handspan sizes to different results and the need for standard units.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s5_number_only",
@@ -147,7 +157,11 @@
             "chk_g6s5_need_standard"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s5_t1c1"
+          ]
+        ]
       }
     },
     {
@@ -160,7 +174,7 @@
         82,
         83
       ],
-      "conceptHash": "bf8883cbd63e39842cfc37911cf2befb19be98e9102395c080e4fd7e534299dc",
+      "conceptHash": "244280611b7012683141a59d39f5d925372be76deaaa96bdd998a914484de7a3",
       "cardText": "Several systems of units evolved with time in different parts of the world. However, when people started travelling from one place to another, it created a lot of confusion. This led to the different countries coming together and adopting a set of standard units of measurement. The system of units now used is known as the ‘International System of Units’ or SI units. The SI unit of length is metre. Its symbol is m. One metre (m) is divided into 100 equal divisions. Each division is called a centimetre (cm). The smallest part on a 15-cm scale is a millimetre (mm), which is equal to one-tenth of a centimetre. For measuring larger lengths, we use a larger unit called a kilometre (km) which is equal to 1000 metres. 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm.",
       "hint": "What is the standard unit of length and its parts?",
       "probe": "Explain SI units and the relation between kilometre, metre, centimetre and millimetre.",
@@ -236,7 +250,7 @@
           "checks": [
             {
               "id": "chk_g6s5_conversions",
-              "criterion": "States the relations 1 km = 1000 m, 1 m = 100 cm and 1 cm = 10 mm.",
+              "criterion": "States how the kilometre, metre, centimetre and millimetre are related as bigger and smaller units.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How many centimetres make a metre, and how many millimetres make a centimetre?"
@@ -292,7 +306,7 @@
         84,
         85
       ],
-      "conceptHash": "3ba92d60825bb347b2e9b2bd7dbad12b9208fb77ff9060fb12b124840a31bab3",
+      "conceptHash": "f12f381a6db14ac11b18a610a1a3538f182eab6890c925e695b07b8f9e4f95b1",
       "cardText": "For measuring any length, we need an appropriate scale. For example, to measure the length of your pencil, you may use a 15-cm scale. To measure the height of a room, you may need a metre scale or a measuring tape. You cannot directly measure the girth of a tree or the size of your chest using a metre scale. For such measurements, a flexible measuring tape, such as a tailor’s tape, is more suitable. Place the scale in contact with the object along its length. The position of your eye should be directly above the point you are reading, so that the reading is correct. If the ends of the scale are broken or the zero marking is not clear, it can still be used for measurement. Use any other full mark of the scale, say, 1.0 cm, and subtract the reading of this mark from the reading at the other end.",
       "hint": "How do we measure length correctly?",
       "probe": "Explain how to choose a scale and use it correctly, including a scale with a broken end.",
@@ -383,7 +397,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s5_t1c3",
+          "linksChecks": [
+            "chk_g6s5_right_scale",
+            "chk_g6s5_place_scale"
+          ],
+          "criterion": "Connects placing the scale and eye correctly to an accurate measurement.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s5_one_scale",
@@ -419,7 +443,8 @@
         ],
         "b": [
           [
-            "chk_g6s5_broken_scale"
+            "chk_g6s5_broken_scale",
+            "lnk_g6s5_t1c3"
           ]
         ]
       }
@@ -433,7 +458,7 @@
       "sourcePages": [
         87
       ],
-      "conceptHash": "160799e139e66ba1a9334cd384153d59660ee73b719f1f32848b873584c1bf2e",
+      "conceptHash": "6e0d30a25baca587ef5ebba4b85848a99b3f03db9412c31f781b9e83ea15427a",
       "cardText": "Anish and his parents fixed electric string lights on the arches of the verandah of their house. How would they have measured the required length of string lights? In the case of a curved line, measurements can be made with the help of a flexible measuring tape or by using a thread. The thread can then be straightened and its length can be measured using a metre scale.",
       "hint": "How can the length of a curved line be measured?",
       "probe": "Explain how to measure a curved line.",
@@ -467,9 +492,42 @@
           "misconceptionIds": [
             "misc_g6s5_curved_scale"
           ]
+        },
+        {
+          "id": "g6s5_t1c4_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "After the thread has followed the bend, how do you find out how long it was?",
+          "requiredEvidence": [
+            "its length can be measured using a metre scale"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s5_curved_b",
+              "criterion": "Says that a thread laid on a curve is straightened and then measured with a scale.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "After the thread has followed the bend, how do you find out how long it was?"
+            }
+          ],
+          "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s5_t1c4",
+          "linksChecks": [
+            "chk_g6s5_curved",
+            "chk_g6s5_curved_b"
+          ],
+          "criterion": "Connects laying a thread on a curve to finding its length with a scale.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s5_curved_scale",
@@ -486,8 +544,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 2
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -498,10 +556,15 @@
         ],
         "a": [
           [
-            "chk_g6s5_curved"
+            "chk_g6s5_curved",
+            "chk_g6s5_curved_b"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s5_t1c4"
+          ]
+        ]
       }
     },
     {
@@ -514,7 +577,7 @@
         88,
         89
       ],
-      "conceptHash": "c747d9ba0022a73eae11447456b04ead66a2dbbdae47d55b2305405b6af5dad0",
+      "conceptHash": "991221789e197753f7f895516799cc071e41e1b559ca634f3b43decc2fee32f9",
       "cardText": "Deepa and her friends disagree about whether the garden is closer than their school because they are locating the distances of the school and garden from their own houses. If each of them had thought of distances from a same object or point, say, the bus stand, then their observations would have been the same. When distance is stated with respect to a fixed object or point, then this point is called a reference point. When Padma travels to Delhi and the kilometre stones read ‘Delhi 70 km’ and then ‘Delhi 60 km’, the kilometre stones indicate her distance from Delhi. So, Delhi is the reference point in this situation.",
       "hint": "What is a reference point and why do we need one?",
       "probe": "Explain what a reference point is and why it is needed to describe position.",
@@ -574,7 +637,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s5_t2c1",
+          "linksChecks": [
+            "chk_g6s5_reference_point",
+            "chk_g6s5_different_points"
+          ],
+          "criterion": "Connects choosing a reference point to describing position and agreeing on distance.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s5_reference_moves",
@@ -607,7 +680,11 @@
             "chk_g6s5_different_points"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s5_t2c1"
+          ]
+        ]
       }
     },
     {
@@ -620,7 +697,7 @@
         90,
         91
       ],
-      "conceptHash": "8325c01a452d0322d3dca361a8d6d9432b8402ad07ec81ac1824df9c156d2717",
+      "conceptHash": "fb349abc7ceff7598e21e0094814cdba2f490ae17858dd0fdc3d9bcdbbac1d57",
       "cardText": "An object is said to be in motion if its position changes with respect to the reference point with time. If an object is not changing its position with respect to the reference point with time, it is said to be at rest. Deepa looked around her in the bus and noticed that all the passengers were seated and their position was not changing with time, so they were at rest. However, when she looked outside, she felt they were in motion as their positions were changing with respect to things outside. The reference point is important in deciding whether an object is at rest or in motion. If Deepa considered herself or the bus as the reference point, then the passengers were at rest. However, if she considered any object outside the bus as the reference point, then the passengers and the bus were in motion.",
       "hint": "How do we decide whether something is moving or at rest?",
       "probe": "Explain motion and rest with the passengers in a bus.",
@@ -694,7 +771,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6s5_t2c2",
+          "linksChecks": [
+            "chk_g6s5_motion_def",
+            "chk_g6s5_reference_matters"
+          ],
+          "criterion": "Connects a change of position from the reference point with time to motion.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6s5_absolute_rest",
@@ -729,7 +816,11 @@
             "chk_g6s5_bus_example"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6s5_t2c2"
+          ]
+        ]
       }
     },
     {

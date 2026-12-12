@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_6_ch3.json",
-  "sourceSha256": "3606e82f8cd168f2886c66e8c16f9589496b67ad34834d2c519e119224412c90",
+  "sourceSha256": "58cac3f30b49c0cf9da8561d20deadf99d70978c0595e17aaf101891f32aa901",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -327,7 +327,7 @@
         45,
         46
       ],
-      "conceptHash": "82734dc50453e01f5e351e05b732ca9c0858119ff366e119cabb1fcfad597ae9",
+      "conceptHash": "be13ddcedf24fe24f5a451d9c6a07b109d7d35e11c3a726e6d0088681801ea45",
       "cardText": "Most of the world’s mountains are grouped in mountain ranges, such as the Himalayas in Asia, the Alps in Europe and the Andes in South America. Mountains with tall and sharp peaks, like the Himalayas, are relatively ‘young’, which means that they were formed recently in the Earth’s history. Shorter and more rounded mountains and hills, like the Aravalli Range, are much older and have been rounded by erosion. Some mountains of the world, like the Himalayas, are still growing in height.",
       "hint": "Why are the Himalayas tall and sharp while the Aravallis are rounded?",
       "probe": "Explain the difference between young and old mountains.",
@@ -352,7 +352,7 @@
           "checks": [
             {
               "id": "chk_g6ch3_ranges",
-              "criterion": "States that most mountains are grouped in ranges, such as the Himalayas, the Alps and the Andes.",
+              "criterion": "States that most mountains are grouped together in ranges.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name a mountain range in Asia, one in Europe and one in South America."
@@ -441,7 +441,7 @@
         48,
         49
       ],
-      "conceptHash": "30f988a5891eb75909b4bb18610ca647acd16ca6e238610af021a2f16d75da79",
+      "conceptHash": "1d954ac406fc1b693d556f0e9d4232b9e5c220ea6c90c25a5eb5e410be1e3b8d",
       "cardText": "The mountain terrain is usually rugged or rough, and has steep slopes. This means that regular farming can only be practised in some valleys. Cultivation is practised on the slopes by cutting steps into the slope. This is called terrace farming. In many mountainous regions of the world, herding is the preferred occupation over agriculture. Tourism is often an important source of income for the people living in the mountains. But an excessive inflow of visitors can also put the fragile mountain environment under pressure.",
       "hint": "How do people in the mountains farm and earn a living?",
       "probe": "Explain how people live and earn a living in the mountains.",
@@ -540,7 +540,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch3_t1c4",
+          "linksChecks": [
+            "chk_g6ch3_terrace",
+            "chk_g6ch3_herding",
+            "chk_g6ch3_tourism_income"
+          ],
+          "criterion": "Connects steep rugged land to limited farming and the making of step fields.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch3_farm_everywhere",
@@ -576,7 +587,11 @@
             "chk_g6ch3_tourism_pressure"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "lnk_g6ch3_t1c4"
+          ]
+        ]
       }
     },
     {
@@ -588,7 +603,7 @@
       "sourcePages": [
         51
       ],
-      "conceptHash": "3b5b047a484b823d42a49332a02123a9652d0b6c67550b804aa5afa9fccb6b2e",
+      "conceptHash": "6ae8382e0128692aff4a94c136e70a044c89223a00cb08756f46b35b68fbcbc8",
       "cardText": "A plateau is a landform that rises up from the surrounding land and has a more or less flat surface; some of its sides are often steep slopes. Like mountains, plateaus can be young or old in terms of the Earth’s history. Two examples of plateaus are the Tibetan Plateau, the largest and highest plateau in the world, and the Deccan Plateau. The height of plateaus can vary from a few hundred metres to several thousand metres.",
       "hint": "What is a plateau, and which are two famous plateaus?",
       "probe": "Explain what a plateau is and give examples.",
@@ -639,7 +654,7 @@
           "checks": [
             {
               "id": "chk_g6ch3_plateau_examples",
-              "criterion": "Names examples of plateaus such as the Tibetan Plateau and the Deccan Plateau.",
+              "criterion": "Names examples of plateaus.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name the world’s largest and highest plateau and one plateau of India."
@@ -694,7 +709,7 @@
         51,
         52
       ],
-      "conceptHash": "59f583696729c8db2e84e5f2eb113967da3546f66c0980a3475a57b71463c8b3",
+      "conceptHash": "bd5eae7c4bc810662c256cccc72f2cb2fe924ea1e7b07c137f44e1c602917a72",
       "cardText": "Like mountains, plateaus are rich in mineral deposits; they have been called ‘storehouses of minerals’. As a result, mining is a major activity on plateaus, where many of the world’s largest mines are found. In India, huge reserves of iron, coal and manganese are found in the Chhota Nagpur Plateau. Many plateaus have a rocky soil, which makes them less fertile than plains and therefore less favourable to farming. An exception is that of lava plateaus, as they often have a rich black soil.",
       "hint": "Why is mining a major activity on plateaus?",
       "probe": "Explain why plateaus are good for mining but not always for farming.",
@@ -778,7 +793,17 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch3_t2c2",
+          "linksChecks": [
+            "chk_g6ch3_minerals",
+            "chk_g6ch3_rocky_soil"
+          ],
+          "criterion": "Connects minerals in plateaus to mining being a major activity.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch3_plateau_fertile",
@@ -813,7 +838,8 @@
         ],
         "b": [
           [
-            "chk_g6ch3_lava"
+            "chk_g6ch3_lava",
+            "lnk_g6ch3_t2c2"
           ]
         ]
       }
@@ -827,7 +853,7 @@
       "sourcePages": [
         53
       ],
-      "conceptHash": "6433d4825690230addb5c4a7e8c029fe4ca285cc4ca0901001eb98d323a02ee7",
+      "conceptHash": "6694a97e1bb4bfd3eaddd44f5e95a39b4e0edaffc4d1d11381d2c5d26082d958",
       "cardText": "Plains are landforms that have an extensive flat or gently undulating surface. They do not have any large hills or deep valleys. They are generally not more than 300 metres above sea level. Floodplains are one type of plains formed by rivers originating in mountain ranges, where they collect particles of rock, sand and silt called ‘sediments’. These sediments are carried all the way to the plains, where the rivers deposit them, making the soil very fertile. As a result, these plains are ideal for growing crops of all kinds.",
       "hint": "Why is the soil of river plains so fertile?",
       "probe": "Explain what plains are and why floodplains are fertile.",
@@ -859,7 +885,7 @@
             },
             {
               "id": "chk_g6ch3_plain_height",
-              "criterion": "States that plains are generally not more than 300 metres above sea level.",
+              "criterion": "States that plains are low lands, generally not more than three hundred metres above sea level.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How would you describe the surface and height of a plain?"
@@ -903,12 +929,12 @@
       ],
       "causeLinks": [
         {
-          "id": "lnk_g6ch3_sediments_fertile",
+          "id": "lnk_g6ch3_t3c1",
           "linksChecks": [
-            "chk_g6ch3_sediments",
-            "chk_g6ch3_fertile"
+            "chk_g6ch3_plain_def",
+            "chk_g6ch3_sediments"
           ],
-          "criterion": "Connects rivers depositing sediments on the plains to the soil becoming very fertile.",
+          "criterion": "Connects rivers carrying soil from mountains to the formation of fertile plains.",
           "isRequired": true
         }
       ],
@@ -948,7 +974,7 @@
         ],
         "b": [
           [
-            "lnk_g6ch3_sediments_fertile"
+            "lnk_g6ch3_t3c1"
           ]
         ]
       }
@@ -963,7 +989,7 @@
         54,
         55
       ],
-      "conceptHash": "d0f9450bfabfe76ddc59e119beba33a931f01c22ac28a2da9c7bcef4a368df53",
+      "conceptHash": "6439d7fe925bc54910c34a14b3f8d8e81bd408398b1467868033ce8c5578171e",
       "cardText": "Thousands of years ago, the first civilisations developed around rivers in fertile plains. In our times too, a large part of the world’s population lives in plains. About 40 crore people, more than one-fourth of the total Indian population, live in India’s Ganga plain. The major occupations of people in this region include river fishing and agriculture. Irrigation has increased agricultural production, but it has also contributed to the depletion (or decrease) of groundwater. Because plains have a gentle slope, river navigation is easy and supports a lot of economic activities.",
       "hint": "Why have people settled in river plains since early times?",
       "probe": "Explain how people live in plains and what challenges they face.",
@@ -1083,7 +1109,18 @@
           "misconceptionIds": []
         }
       ],
-      "causeLinks": [],
+      "causeLinks": [
+        {
+          "id": "lnk_g6ch3_t3c2",
+          "linksChecks": [
+            "chk_g6ch3_civilisations",
+            "chk_g6ch3_occupations",
+            "chk_g6ch3_irrigation_gain"
+          ],
+          "criterion": "Connects fertile river plains to early civilisations and large populations.",
+          "isRequired": true
+        }
+      ],
       "misconceptions": [
         {
           "id": "misc_g6ch3_plain_empty",
@@ -1121,7 +1158,8 @@
         ],
         "b": [
           [
-            "chk_g6ch3_navigation"
+            "chk_g6ch3_navigation",
+            "lnk_g6ch3_t3c2"
           ]
         ]
       }
@@ -1135,7 +1173,7 @@
       "sourcePages": [
         56
       ],
-      "conceptHash": "d1d405edad83c25135a8e26ea59ef9de7f25fbd256905e78cdd01de88e63b0e6",
+      "conceptHash": "9cc21a696503ebbc018f1d1ff31b0b2a6f554599f1a02751c09fcf77670c87ec",
       "cardText": "Experts often define a few more landforms. One such landform is the desert. Deserts are considered to be large and dry expanses with very little precipitation. Some deserts are hot, like the Sahara Desert in Africa or the Thar Desert in the northwest of the Indian Subcontinent. Others are cold, like the Gobi Desert in Asia. Despite harsh living conditions, humans have adapted to most of the deserts. The diverse ways in which humans have made all landforms their home is a testimony to our adaptability and resilience.",
       "hint": "What is a desert, and are all deserts hot?",
       "probe": "Explain what deserts are and how humans have adapted to them.",
@@ -1180,8 +1218,8 @@
         },
         {
           "id": "g6ch3_t4c1_kp2",
-          "role": "supporting",
-          "weight": 1,
+          "role": "core",
+          "weight": 2,
           "scored": true,
           "passRule": {
             "kind": "allRequired"
@@ -1220,8 +1258,8 @@
         }
       ],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 4
       },
       "batches": {
         "topic": [
@@ -1233,14 +1271,11 @@
         "a": [
           [
             "chk_g6ch3_desert_def",
-            "chk_g6ch3_desert_cold"
-          ]
-        ],
-        "b": [
-          [
+            "chk_g6ch3_desert_cold",
             "chk_g6ch3_adaptability"
           ]
-        ]
+        ],
+        "b": []
       }
     }
   ]

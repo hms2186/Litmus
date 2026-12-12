@@ -1,0 +1,812 @@
+{
+  "compilerVersion": "1.0.0",
+  "schemaVersion": 4,
+  "schemaRevision": 1,
+  "sourceFile": "ncert_science_7_ch3.json",
+  "sourceSha256": "c67dfd6c651f9dc0ae5e085f4c0ecff7172f217a02134854a92c637d11645689",
+  "reviewStatus": "pending",
+  "framework": "NCERT",
+  "gradeLevel": "Class 7",
+  "subject": "Science",
+  "book": "Curiosity: Textbook of Science",
+  "chapterNumber": 3,
+  "chapterName": "Electricity: Circuits and their Components",
+  "articulationChecks": [
+    {
+      "id": "chk_g7s3_art_complete_sentences",
+      "criterion": "The answer is written in complete sentences, not a list of fragments.",
+      "isRequired": true,
+      "gradedBy": "code"
+    },
+    {
+      "id": "chk_g7s3_art_chapter_terms",
+      "criterion": "The answer correctly uses at least one term from this chapter, for example cell, battery, terminal, filament, LED, circuit.",
+      "isRequired": true,
+      "gradedBy": "code"
+    }
+  ],
+  "chapterVocabulary": [
+    "cell",
+    "battery",
+    "terminal",
+    "filament",
+    "LED",
+    "circuit",
+    "switch",
+    "circuit diagram",
+    "conductor",
+    "insulator"
+  ],
+  "concepts": [
+    {
+      "conceptId": "sci7_ch3_t1_c1",
+      "topicId": "sci7_ch3_t1",
+      "topicTitle": "Cells and Batteries",
+      "label": "Electric Cells and Batteries",
+      "headingType": "heading",
+      "sourcePages": [
+        25
+      ],
+      "conceptHash": "9e250d49c7b34ae02902dc1d0831928c947f5e35a122230182ac6cdd9a6a5b53",
+      "cardText": "All electric cells have two terminals; one is called positive (+ve) while the other is negative (–ve). The metal cap is the positive terminal of the electric cell and the metal disc is the negative terminal. The electric cell is a portable source of electrical energy. In a torch with two cells, the positive terminal of one cell is connected to the negative terminal of the next cell. Such a combination of two or more cells is called a battery. Connecting more than one cell provides energy to the circuit for a longer time and/or more energy. The term battery is also used for a single cell.",
+      "hint": "What is an electric cell and what is a battery?",
+      "probe": "Describe the terminals of a cell and how cells are joined into a battery.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Electric Cells and Batteries, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t1c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which part of a cell is its positive terminal?",
+          "requiredEvidence": [
+            "portable source of electrical energy",
+            "The metal cap is the positive terminal"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t1c1_1_1",
+              "criterion": "States that a cell is a portable source of electrical energy with a positive and a negative terminal.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which part of a cell is its positive terminal?"
+            },
+            {
+              "id": "chk_g7s3_t1c1_1_2",
+              "criterion": "States that the metal cap is positive and the metal disc is negative.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which part of a cell is its positive terminal?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t1c1"
+          ]
+        },
+        {
+          "id": "g7s3_t1c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "How should two cells be joined to make a battery?",
+          "requiredEvidence": [
+            "positive terminal of one cell is connected to the negative terminal of the next cell",
+            "called a battery"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t1c1_2_1",
+              "criterion": "States that in a battery the positive terminal of one cell connects to the negative terminal of the next.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How should two cells be joined to make a battery?"
+            },
+            {
+              "id": "chk_g7s3_t1c1_2_2",
+              "criterion": "States that two or more cells combined are called a battery.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How should two cells be joined to make a battery?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t1c1",
+          "wrong": "A battery is made by joining the positive terminal of one cell to the positive terminal of the next.",
+          "fix": "The positive terminal of one cell is connected to the negative terminal of the next.",
+          "checkId": "mchk_misc_g7s3_t1c1",
+          "checkCriterion": "The answer states or implies this wrong idea: A battery is made by joining the positive terminal of one cell to the positive terminal of the next.",
+          "fixCheckId": "mfix_misc_g7s3_t1c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The positive terminal of one cell is connected to the negative terminal of the next.",
+          "keyPointIds": [
+            "g7s3_t1c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t1c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t1c1_1_1",
+            "chk_g7s3_t1c1_1_2",
+            "chk_g7s3_t1c1_2_1",
+            "chk_g7s3_t1c1_2_2"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch3_t2_c1",
+      "topicId": "sci7_ch3_t2",
+      "topicTitle": "Lamps, Circuits and Switches",
+      "label": "The Electric Lamp: Incandescent and LED",
+      "headingType": "heading",
+      "sourcePages": [
+        26,
+        27,
+        30,
+        31
+      ],
+      "conceptHash": "83180984e1d68f40710b684299a1ca54d5d0ee97a61fa2641b16def2c152ae03",
+      "cardText": "The thin wire inside the glass bulb of an incandescent lamp glows; the glowing thin wire is called the filament. The filament gets hot and glows to produce light when current passes through it. Sometimes a lamp does not glow even when connected to a cell; we say the lamp has ‘fused’, usually due to a broken filament, which stops the flow of current. LEDs do not have filaments. They have two terminals, one positive (attached to a longer wire) and the other negative (the shorter wire). Current can pass through an LED in one direction only.",
+      "hint": "How do torch lamps make light?",
+      "probe": "Compare an incandescent lamp with an LED.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Electric Lamp: Incandescent and LED, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t2c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why does a fused torch bulb not glow?",
+          "requiredEvidence": [
+            "called the filament",
+            "broken filament"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c1_1_1",
+              "criterion": "States that the filament gets hot and glows to produce light.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does a fused torch bulb not glow?"
+            },
+            {
+              "id": "chk_g7s3_t2c1_1_2",
+              "criterion": "States that a broken filament stops the current, so the lamp has fused.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why does a fused torch bulb not glow?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t2c1"
+          ]
+        },
+        {
+          "id": "g7s3_t2c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Which of an LED’s two wires is positive?",
+          "requiredEvidence": [
+            "longer wire",
+            "one direction only"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c1_2_1",
+              "criterion": "States that the longer wire of an LED is positive and the shorter negative.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which of an LED’s two wires is positive?"
+            },
+            {
+              "id": "chk_g7s3_t2c1_2_2",
+              "criterion": "States that current passes through an LED in one direction only.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which of an LED’s two wires is positive?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s3_t2c1",
+          "linksChecks": [
+            "chk_g7s3_t2c1_1_1",
+            "chk_g7s3_t2c1_2_1"
+          ],
+          "criterion": "Connects current passing through a filament to it glowing, and a break to no light.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t2c1",
+          "wrong": "An LED glows whichever way it is connected to a battery.",
+          "fix": "An LED lights only when its longer (positive) wire is joined to the battery’s positive terminal.",
+          "checkId": "mchk_misc_g7s3_t2c1",
+          "checkCriterion": "The answer states or implies this wrong idea: An LED glows whichever way it is connected to a battery.",
+          "fixCheckId": "mfix_misc_g7s3_t2c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: An LED lights only when its longer (positive) wire is joined to the battery’s positive terminal.",
+          "keyPointIds": [
+            "g7s3_t2c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t2c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t2c1_1_1",
+            "chk_g7s3_t2c1_1_2",
+            "chk_g7s3_t2c1_2_1",
+            "chk_g7s3_t2c1_2_2"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s3_t2c1"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch3_t2_c2",
+      "topicId": "sci7_ch3_t2",
+      "topicTitle": "Lamps, Circuits and Switches",
+      "label": "A Complete Electrical Circuit",
+      "headingType": "heading",
+      "sourcePages": [
+        30
+      ],
+      "conceptHash": "5e36f72681b296ebc424ebea7bdb7adb1eb50725df4781decad567756f1b5174",
+      "cardText": "The lamp glows when one terminal of the lamp is connected to one terminal of the electric cell and the other terminal of the lamp to the other terminal of the cell. This setup forms an electrical circuit, which provides a complete path for electric current to flow through the lamp. The lamp glows only when current passes through the circuit. The direction of electric current in an electrical circuit is taken to be from the positive to the negative terminal of the electric cell. With an incandescent lamp, it does not matter which of its terminals connects to the positive or negative terminal of the cell.",
+      "hint": "What must a circuit have for a lamp to glow?",
+      "probe": "Explain what an electrical circuit is and the direction of current.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain A Complete Electrical Circuit, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t2c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why must both terminals of a lamp be connected to the cell?",
+          "requiredEvidence": [
+            "complete path for electric current",
+            "only when current passes through the circuit"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c2_1_1",
+              "criterion": "States that a circuit provides a complete path for current.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why must both terminals of a lamp be connected to the cell?"
+            },
+            {
+              "id": "chk_g7s3_t2c2_1_2",
+              "criterion": "States that the lamp glows only when current passes.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why must both terminals of a lamp be connected to the cell?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t2c2"
+          ]
+        },
+        {
+          "id": "g7s3_t2c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In which direction is electric current taken to flow?",
+          "requiredEvidence": [
+            "from the positive to the negative terminal"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c2_2_1",
+              "criterion": "States that current is taken to flow from the positive to the negative terminal of the cell.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In which direction is electric current taken to flow?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s3_t2c2",
+          "linksChecks": [
+            "chk_g7s3_t2c2_1_1",
+            "chk_g7s3_t2c2_2_1"
+          ],
+          "criterion": "Connects a complete path from cell to lamp to the lamp glowing.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t2c2",
+          "wrong": "A lamp glows even if only one terminal of the cell is connected.",
+          "fix": "A lamp needs both terminals connected to both terminals of the cell, forming a complete path.",
+          "checkId": "mchk_misc_g7s3_t2c2",
+          "checkCriterion": "The answer states or implies this wrong idea: A lamp glows even if only one terminal of the cell is connected.",
+          "fixCheckId": "mfix_misc_g7s3_t2c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: A lamp needs both terminals connected to both terminals of the cell, forming a complete path.",
+          "keyPointIds": [
+            "g7s3_t2c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t2c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t2c2_1_1",
+            "chk_g7s3_t2c2_1_2",
+            "chk_g7s3_t2c2_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s3_t2c2"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch3_t2_c3",
+      "topicId": "sci7_ch3_t2",
+      "topicTitle": "Lamps, Circuits and Switches",
+      "label": "The Electric Switch",
+      "headingType": "heading",
+      "sourcePages": [
+        32
+      ],
+      "conceptHash": "9de2c5ca2ee2d9cce779a1c8116d32a49cc0cda0592c7c386c534ead0a58840f",
+      "cardText": "A switch is a simple device that either completes or breaks a circuit. When the safety pin touches both drawing pins, it closes the gap and completes the path, and allows the current to flow. We call this the ON position, where the circuit is closed and current flows from the cell’s positive to negative terminal, making the lamp glow. When the safety pin does not touch the second drawing pin, the gap in the circuit prevents current flow, and the lamp does not glow. In this OFF position, we say that the circuit is open. A switch can be placed anywhere in a circuit.",
+      "hint": "What does a switch do in a circuit?",
+      "probe": "Explain the ON and OFF positions of a switch.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain The Electric Switch, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t2c3_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is the state of a circuit when the switch is OFF?",
+          "requiredEvidence": [
+            "either completes or breaks a circuit",
+            "circuit is open"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c3_1_1",
+              "criterion": "States that a switch completes or breaks a circuit.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the state of a circuit when the switch is OFF?"
+            },
+            {
+              "id": "chk_g7s3_t2c3_1_2",
+              "criterion": "States that ON means a closed circuit with current and OFF means an open circuit with no current.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is the state of a circuit when the switch is OFF?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t2c3"
+          ]
+        },
+        {
+          "id": "g7s3_t2c3_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Does the position of a switch within a circuit matter?",
+          "requiredEvidence": [
+            "anywhere in a circuit"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t2c3_2_1",
+              "criterion": "States that a switch can be placed anywhere in a circuit.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Does the position of a switch within a circuit matter?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [
+        {
+          "id": "lnk_g7s3_t2c3",
+          "linksChecks": [
+            "chk_g7s3_t2c3_1_1",
+            "chk_g7s3_t2c3_2_1"
+          ],
+          "criterion": "Connects closing or opening the switch to current flowing or stopping.",
+          "isRequired": true
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t2c3",
+          "wrong": "The circuit is closed when the switch is OFF.",
+          "fix": "In the OFF position the circuit is open; the ON position closes it.",
+          "checkId": "mchk_misc_g7s3_t2c3",
+          "checkCriterion": "The answer states or implies this wrong idea: The circuit is closed when the switch is OFF.",
+          "fixCheckId": "mfix_misc_g7s3_t2c3",
+          "fixCheckCriterion": "Answer 2 states the correct idea: In the OFF position the circuit is open; the ON position closes it.",
+          "keyPointIds": [
+            "g7s3_t2c3_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t2c3"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t2c3_1_1",
+            "chk_g7s3_t2c3_1_2",
+            "chk_g7s3_t2c3_2_1"
+          ]
+        ],
+        "b": [
+          [
+            "lnk_g7s3_t2c3"
+          ]
+        ]
+      }
+    },
+    {
+      "conceptId": "sci7_ch3_t3_c1",
+      "topicId": "sci7_ch3_t3",
+      "topicTitle": "Diagrams and Materials",
+      "label": "Circuit Diagrams",
+      "headingType": "heading",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "conceptHash": "9d6d65be07707ab21de6d7b36bd264542a7a6f0edabdd7085d4604338b76a3a0",
+      "cardText": "The various components of an electrical circuit can be represented by symbols. In the symbol for an electric cell, the long line represents the positive terminal, while the short line represents the negative terminal. In the symbol for an LED, the triangle points to the direction in which the current can flow, and the two arrows indicate that an LED emits light. A representation of an electrical circuit using symbols is called its circuit diagram. Using the same symbols across the world helps people from different countries and industries understand each other easily.",
+      "hint": "How can a circuit be drawn?",
+      "probe": "Explain circuit diagrams and the symbols of a cell and an LED.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Circuit Diagrams, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t3c1_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "What is a drawing of a circuit with symbols called?",
+          "requiredEvidence": [
+            "circuit diagram"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t3c1_1_1",
+              "criterion": "States that a circuit diagram represents a circuit using symbols.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What is a drawing of a circuit with symbols called?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t3c1"
+          ]
+        },
+        {
+          "id": "g7s3_t3c1_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "In the symbol of a cell, which line stands for the positive terminal?",
+          "requiredEvidence": [
+            "long line represents the positive terminal",
+            "direction in which the current can flow"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t3c1_2_1",
+              "criterion": "States that the long line is the positive terminal and the short line the negative terminal of a cell.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In the symbol of a cell, which line stands for the positive terminal?"
+            },
+            {
+              "id": "chk_g7s3_t3c1_2_2",
+              "criterion": "States that the LED triangle points in the direction current can flow.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "In the symbol of a cell, which line stands for the positive terminal?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t3c1",
+          "wrong": "In the cell symbol the short line is the positive terminal.",
+          "fix": "The long line represents the positive terminal and the short line the negative terminal.",
+          "checkId": "mchk_misc_g7s3_t3c1",
+          "checkCriterion": "The answer states or implies this wrong idea: In the cell symbol the short line is the positive terminal.",
+          "fixCheckId": "mfix_misc_g7s3_t3c1",
+          "fixCheckCriterion": "Answer 2 states the correct idea: The long line represents the positive terminal and the short line the negative terminal.",
+          "keyPointIds": [
+            "g7s3_t3c1_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 4,
+        "scored": 4
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t3c1"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t3c1_1_1",
+            "chk_g7s3_t3c1_2_1",
+            "chk_g7s3_t3c1_2_2"
+          ]
+        ],
+        "b": []
+      }
+    },
+    {
+      "conceptId": "sci7_ch3_t3_c2",
+      "topicId": "sci7_ch3_t3",
+      "topicTitle": "Diagrams and Materials",
+      "label": "Electrical Conductors and Insulators",
+      "headingType": "heading",
+      "sourcePages": [
+        36
+      ],
+      "conceptHash": "93b7cde193a2769aa703ec4cd14493ae85712466d74a24d85f200053cbd00390",
+      "cardText": "The materials through which electric current can flow easily are called good conductors, or conductors of electricity. The materials through which current cannot pass through are called insulators, or poor conductors of electricity. Metals are conductors of electricity. Silver, copper, and gold are the best electrical conductors, but mainly copper is used for wires due to its comparatively lower cost and abundant supply. Plastic, rubber, and ceramics are electrical insulators, used to cover wires, plug tops and switches to protect people from electric shocks. Our body is a conductor of electricity, so never touch switches or plugs with wet hands.",
+      "hint": "Which materials let current pass?",
+      "probe": "Explain conductors and insulators with examples and uses.",
+      "relevanceCheck": {
+        "id": "chk_relevance",
+        "criterion": "The answer attempts to explain Electrical Conductors and Insulators, even if it uses everyday words instead of textbook terms."
+      },
+      "keyPoints": [
+        {
+          "id": "g7s3_t3c2_kp1",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why are wires made of metal but covered with plastic?",
+          "requiredEvidence": [
+            "are called good conductors",
+            "are called insulators"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t3c2_1_1",
+              "criterion": "States that conductors let electric current flow easily.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are wires made of metal but covered with plastic?"
+            },
+            {
+              "id": "chk_g7s3_t3c2_1_2",
+              "criterion": "States that insulators do not let electric current pass.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why are wires made of metal but covered with plastic?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7s3_t3c2"
+          ]
+        },
+        {
+          "id": "g7s3_t3c2_kp2",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why is copper preferred over gold for electric wires?",
+          "requiredEvidence": [
+            "Silver, copper, and gold are the best electrical conductors",
+            "lower cost and abundant supply"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t3c2_2_1",
+              "criterion": "States that copper is used for wires because of its lower cost and abundant supply.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why is copper preferred over gold for electric wires?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7s3_t3c2_kp3",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "allRequired"
+          },
+          "followUp": "Why should you never touch a plug with wet hands?",
+          "requiredEvidence": [
+            "body is a conductor of electricity",
+            "protect people from electric shocks"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7s3_t3c2_3_1",
+              "criterion": "States that the human body conducts electricity.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why should you never touch a plug with wet hands?"
+            },
+            {
+              "id": "chk_g7s3_t3c2_3_2",
+              "criterion": "States that insulators protect people from electric shocks.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Why should you never touch a plug with wet hands?"
+            }
+          ],
+          "misconceptionIds": []
+        }
+      ],
+      "causeLinks": [],
+      "misconceptions": [
+        {
+          "id": "misc_g7s3_t3c2",
+          "wrong": "Plastic and rubber are good conductors of electricity.",
+          "fix": "Plastic, rubber and ceramics are insulators that do not let current pass.",
+          "checkId": "mchk_misc_g7s3_t3c2",
+          "checkCriterion": "The answer states or implies this wrong idea: Plastic and rubber are good conductors of electricity.",
+          "fixCheckId": "mfix_misc_g7s3_t3c2",
+          "fixCheckCriterion": "Answer 2 states the correct idea: Plastic, rubber and ceramics are insulators that do not let current pass.",
+          "keyPointIds": [
+            "g7s3_t3c2_kp1"
+          ],
+          "isRequired": true
+        }
+      ],
+      "weights": {
+        "core": 6,
+        "scored": 6
+      },
+      "batches": {
+        "topic": [
+          [
+            "chk_relevance",
+            "mchk_misc_g7s3_t3c2"
+          ]
+        ],
+        "a": [
+          [
+            "chk_g7s3_t3c2_1_1",
+            "chk_g7s3_t3c2_1_2",
+            "chk_g7s3_t3c2_2_1",
+            "chk_g7s3_t3c2_3_1",
+            "chk_g7s3_t3c2_3_2"
+          ]
+        ],
+        "b": []
+      }
+    }
+  ]
+}
