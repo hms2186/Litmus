@@ -151,7 +151,7 @@ struct HomeView: View {
                 .enumerated()
                 .sorted { (a, b) in
                     let x = DeckChapter.bookOrder(a.element.chapterName), y = DeckChapter.bookOrder(b.element.chapterName)
-                    return x == y ? a.offset < b.offset : x < y
+                    return x == y ? catalog.textbookIndex(a.element) < catalog.textbookIndex(b.element) : x < y
                 }
                 .map(\.element)
                 .filter { !showsPartPicker || FlashcardLibrary.isInPart($0.chapterName, part: socialPart) }
@@ -817,7 +817,8 @@ struct HomeView: View {
                 if abs(shelfWidth - width) >= 1 { shelfWidth = width }
             }
             .clipShape(RoundedRectangle(cornerRadius: innerRadius, style: .continuous))
-            .id("\(subject.rawValue)-\(showsPartPicker ? socialPart.rawValue : "")-\(showsBranchPicker ? socialBranch.rawValue : "")")
+            // Rebuilt once the chapters have loaded: a row first drawn empty stayed empty
+            .id("\(subject.rawValue)-\(showsPartPicker ? socialPart.rawValue : "")-\(showsBranchPicker ? socialBranch.rawValue : "")-\(catalog.isLoaded)")
             .scrollTargetBehavior(.viewAligned)
             .padding(glassPadding)
             .frame(maxWidth: .infinity, alignment: .leading)

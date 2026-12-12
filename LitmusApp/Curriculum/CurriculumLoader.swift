@@ -92,6 +92,107 @@ nonisolated class CurriculumLoader {
     static let chapterFiles = [
         
         // ==========================================
+        // MARK: - CLASS 6 CURRICULUM
+        // ==========================================
+
+        "ncert_science_6_ch1",
+        "ncert_science_6_ch2",
+        "ncert_science_6_ch3",
+        "ncert_science_6_ch4",
+        "ncert_science_6_ch5",
+        "ncert_science_6_ch6",
+        "ncert_science_6_ch7",
+        "ncert_science_6_ch8",
+        "ncert_science_6_ch9",
+        "ncert_science_6_ch10",
+        "ncert_science_6_ch11",
+        "ncert_science_6_ch12",
+        "ncert_Geography_6_ch1",
+        "ncert_Geography_6_ch2",
+        "ncert_Geography_6_ch3",
+        "ncert_History_6_ch4",
+        "ncert_History_6_ch5",
+        "ncert_History_6_ch6",
+        "ncert_History_6_ch7",
+        "ncert_History_6_ch8",
+        "ncert_Civics_6_ch9",
+        "ncert_Civics_6_ch10",
+        "ncert_Civics_6_ch11",
+        "ncert_Civics_6_ch12",
+        "ncert_Economics_6_ch13",
+        "ncert_Economics_6_ch14",
+
+        // ==========================================
+        // MARK: - CLASS 7 CURRICULUM
+        // ==========================================
+
+        "ncert_science_7_ch1",
+        "ncert_science_7_ch2",
+        "ncert_science_7_ch3",
+        "ncert_science_7_ch4",
+        "ncert_science_7_ch5",
+        "ncert_science_7_ch6",
+        "ncert_science_7_ch7",
+        "ncert_science_7_ch8",
+        "ncert_science_7_ch9",
+        "ncert_science_7_ch10",
+        "ncert_science_7_ch11",
+        "ncert_science_7_ch12",
+        "ncert_Geography_7_ch1",
+        "ncert_Geography_7_ch2",
+        "ncert_Geography_7_ch3",
+        "ncert_History_7_ch4",
+        "ncert_History_7_ch5",
+        "ncert_History_7_ch6",
+        "ncert_History_7_ch7",
+        "ncert_History_7_ch8",
+        "ncert_Civics_7_ch9",
+        "ncert_Civics_7_ch10",
+        "ncert_Economics_7_ch11",
+        "ncert_Economics_7_ch12",
+        "ncert_Geography_7_ch13",
+        "ncert_Geography_7_ch14",
+        "ncert_History_7_ch15",
+        "ncert_History_7_ch16",
+        "ncert_History_7_ch17",
+        "ncert_Civics_7_ch18",
+        "ncert_Economics_7_ch19",
+        "ncert_Economics_7_ch20",
+
+        // ==========================================
+        // MARK: - CLASS 8 CURRICULUM
+        // ==========================================
+
+        "ncert_science_8_ch1",
+        "ncert_science_8_ch2",
+        "ncert_science_8_ch3",
+        "ncert_science_8_ch4",
+        "ncert_science_8_ch5",
+        "ncert_science_8_ch6",
+        "ncert_science_8_ch7",
+        "ncert_science_8_ch8",
+        "ncert_science_8_ch9",
+        "ncert_science_8_ch10",
+        "ncert_science_8_ch11",
+        "ncert_science_8_ch12",
+        "ncert_science_8_ch13",
+        "ncert_Geography_8_ch1",
+        "ncert_History_8_ch2",
+        "ncert_History_8_ch3",
+        "ncert_History_8_ch4",
+        "ncert_Civics_8_ch5",
+        "ncert_Civics_8_ch6",
+        "ncert_Economics_8_ch7",
+        "ncert_Geography_8_ch8",
+        "ncert_History_8_ch9",
+        "ncert_History_8_ch10",
+        "ncert_Civics_8_ch11",
+        "ncert_Civics_8_ch12",
+        "ncert_Economics_8_ch13",
+        "ncert_Economics_8_ch14",
+        "ncert_History_8_ch15",
+
+        // ==========================================
         // MARK: - CLASS 9 CURRICULUM
         // ==========================================
         
@@ -306,6 +407,11 @@ class CurriculumCatalog: ObservableObject {
         startLoading()
     }
     
+    /// Where a chapter comes in `CurriculumLoader.chapterFiles`, which lists each class in textbook order.
+    func textbookIndex(_ chapter: ChapterData) -> Int {
+        allChapters.firstIndex { $0.chapterName == chapter.chapterName } ?? allChapters.count
+    }
+
     /// Returns chapters filtered by Grade, Main Subject (Science / Social Science), and Social Science Branch
     func chapters(forGrade grade: String, subject: String, branch: String = "History") -> [ChapterData] {
         return allChapters.filter { ch in

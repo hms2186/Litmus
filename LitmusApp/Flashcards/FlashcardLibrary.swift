@@ -235,7 +235,7 @@ enum FlashcardLibrary {
             .enumerated()
             .sorted { (a, b) in
                 let x = DeckChapter.bookOrder(a.element.chapterName), y = DeckChapter.bookOrder(b.element.chapterName)
-                return x == y ? a.offset < b.offset : x < y
+                return x == y ? catalog.textbookIndex(a.element) < catalog.textbookIndex(b.element) : x < y
             }
             .map(\.element)
             .map { chapter in
