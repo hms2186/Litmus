@@ -63,9 +63,9 @@ def expand_rule(rule):
 
 def load():
     out = []
-    for f in sorted(glob.glob(os.path.join(SRC, "*.json"))):
+    for f in sorted(glob.glob(os.path.join(SRC, "**", "*.json"), recursive=True)):  # class folders too
         d = json.load(open(f))
-        out.append((os.path.basename(f), d, open(f).read()))
+        out.append((os.path.relpath(f, SRC), d, open(f).read()))
     return out
 
 def concepts_of(d):
@@ -230,7 +230,7 @@ def apply(cand_path, gate_path):
 def strip_generated():
     """Remove every rule marked generated from the chapter sources (hand-written rules stay)."""
     removed = 0
-    for fn in sorted(os.listdir(SRC)):
+    for fn in sorted(os.path.relpath(f, SRC) for f in glob.glob(os.path.join(SRC, "**", "*.json"), recursive=True)):
         path = os.path.join(SRC, fn); text = open(path).read(); out = []; pos = 0
         for m in re.finditer(r'(,)?\n( *)"acceptedPhrasings": \[', text):
             st = m.end() - 1; depth = 0

@@ -63,7 +63,7 @@ nonisolated struct FixtureTransport: ModelTransport {
 /// The check ID of the misconception whose wrong idea is option B of a two-sided prompt.
 nonisolated func misconceptionId(in prompt: String) -> String {
     let folder = URL(fileURLWithPath: CommandLine.arguments[1])
-    let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+    let files = ((FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     for file in files where file.lastPathComponent.hasSuffix(".compiled.json") {
         guard let chapter = try? JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: file)) else { continue }
         for misconception in chapter.concepts.flatMap(\.misconceptions) where prompt.hasSuffix("\nB. " + misconception.wrong) {
@@ -651,7 +651,7 @@ let vertical = "chk_vertical_higher_lower"
 let verticalMisc = "mchk_misc_vertical_horizontal_mix"
 let verticalCatalog = GradingCoordinator.catalog(federal)
 expect(!verticalCatalog[vertical]!.phrasings.isEmpty, "P0 opted-in check carries its phrasings")
-expect(GradingCoordinator.catalog(money)[dcw]!.phrasings.isEmpty, "P0b other checks carry none")
+expect(GradingCoordinator.catalog(money)[dcw]!.phrasings.allSatisfy { $0.generated == true }, "P0b checks outside the hand-reviewed rules carry only derived ones")
 expect(GradingSettings().phrasingSupport, "P0c phrasing support is on, and it affects only opted-in checks (P0b)")
 
 func phrasingResults(misconception: CheckState = .no, corrected: Bool = false) -> ResultSet {
@@ -828,6 +828,9 @@ do {
     expect(state("union list, state list, concurrent list, residuary subjects, panchayat") == .no, "N2 a list of fragments still fails the sentence check")
     expect(state("In a chemical reaction a substance changes into something new and different.") == .yes, "N7 a sentence whose verb the tagger reads as a noun is still a sentence")
     expect(state("union list state list concurrent list residuary subjects panchayat municipality.") == .no, "N8 a run of terms with a full stop is still not a sentence")
+    expect(state("Shah Jahan built the Taj Mahal in the 17th century. It has arches, flower designs, lattice work and verses from the Quran written in calligraphy.") == .yes,
+           "N9 two full sentences holding many names are not told to write in full sentences")
+    expect(state("Union list, state list and concurrent list. Residuary subjects and the panchayat. Municipality and ward.") == .no, "N10 fragments ending in full stops are still not sentences")
 
     let geography2 = try! loadChapter("ncert_Geography_10_ch2.compiled.json")
     let biodiversity = geography2.concepts.first { $0.conceptId == "geo10_ch2_t2_c4" }!
@@ -862,6 +865,15 @@ do {
     expect(verdict("chk_sci10c1_cb_def", "mchk_sci10c1_cb_def: " + words) == .unparsed, "L4 a wrong-idea label is not taken for the check")
     expect(verdict("mchk_misc_sci10c1_cb_two_products", "misc_sci10c1_cb_two_products: " + words) == .unparsed, "L5 a wrong-idea label must be written in full")
     expect(verdict("chk_sci10c1_cb_def", "sci10c1_cb_def: a single product is always a gas") == .invented, "L6 words not in the answer are still rejected")
+}
+
+// The stand-in used when the system's word tagger has no word classes: statements pass, bare lists do not.
+expect(CodeGrader.readsAsStatement("atoms are conserved")
+       && CodeGrader.readsAsStatement("smoke from local industries burning coal made the marble yellow, so the court banned pollution")
+       && CodeGrader.readsAsStatement("arches, flower designs, lattice work and Quran verses are on it"), "T1 a statement is read as one without the tagger")
+for list in ["atom counting, rearrangement of atoms", "arches, floral motifs, latticework and calligraphy", "marble, coal, smoke, pollution ban",
+             "tombs, forts and palaces of the Mughals", "the legislature, the executive and the judiciary", "evaporation condensation precipitation collection"] {
+    expect(!CodeGrader.readsAsStatement(list), "T2 a list of terms is not a statement: " + list)
 }
 
 // MARK: - Result

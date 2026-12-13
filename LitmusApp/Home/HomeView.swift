@@ -1122,9 +1122,11 @@ struct HomeView: View {
                 VStack(spacing: 6) {
                     Text(title)
                         .scaledFont(size: 30, weight: .bold)
-                        .foregroundStyle(Color.black.opacity(0.85))
+                        .foregroundStyle(Color.white.opacity(0.92))
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 14)
                         .padding(.top, 22)
                     Image(systemName: "rectangle.stack.fill")
                         .font(.system(size: 90))

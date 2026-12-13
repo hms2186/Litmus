@@ -75,7 +75,7 @@
                 "checks": [
                   {
                     "id": "chk_g8c8_t1c1_1_1",
-                    "criterion": "Says that flat maps of the round Earth always stretch or squash something.",
+                    "criterion": "Says that all flat maps of the Earth have some distortion (they stretch or squash something).",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -102,7 +102,24 @@
                     "id": "chk_g8c8_t1c1_2_1",
                     "criterion": "Says that oceans cover most of Earth and give us much of the oxygen we breathe.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ocean"
+                          ],
+                          [
+                            "breath*"
+                          ],
+                          [
+                            "oxygen*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -285,7 +302,7 @@
             17,
             18
           ],
-          "cardText": "The plateau stretches about 2,500 km from east to west and 1,000 km from north to south, with an average height of over 4,500 metres above sea level. The region plays an important role in influencing the climate of Asia, and is the source of many major rivers, including the Indus, Brahmaputra, and Yangtze. Scientists call the Tibetan Plateau and its mountains the ‘Third Pole’; it contains the largest reserves of freshwater outside the polar regions. We now fly west across the Urals to Europe, where we come to the vast European Plain (Fig. 1.19). The fertile soils here make it one of the most productive agricultural regions in the world.",
+          "cardText": "The Tibetan Plateau, located north of the Himalayas, is the highest and largest plateau on Earth. It stretches about 2,500 km from east to west and 1,000 km from north to south, with an average height of over 4,500 metres above sea level. The region plays an important role in influencing the climate of Asia, and is the source of many major rivers, including the Indus, Brahmaputra, and Yangtze. Scientists call the Tibetan Plateau and its mountains the ‘Third Pole’; it contains the largest reserves of freshwater outside the polar regions. We now fly west across the Urals to Europe, where we come to the vast European Plain (Fig. 1.19). The fertile soils here make it one of the most productive agricultural regions in the world.",
           "hint": "Which landforms shape Asia and Europe?",
           "probe": "Describe key landforms of Asia and Europe.",
           "causeChain": "Tibetan Plateau as Third Pole -> Gobi and Steppes -> Urals divide Europe and Asia -> European Plain fertile -> Alps feed rivers",
@@ -333,7 +350,24 @@
                     "id": "chk_g8c8_t2c1_2_1",
                     "criterion": "Says that the Ural mountains lie before Europe, whose big plain has very fertile soil.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ural"
+                          ],
+                          [
+                            "plain"
+                          ],
+                          [
+                            "europe*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -395,7 +429,7 @@
             20,
             22
           ],
-          "cardText": "After this whirlwind tour of the key landforms of Europe, we fly south to the African Continent. As on every other part of the Earth, Africa too has varied landforms. The first large one we traverse is the Sahara Desert, the largest hot desert in the world. The savannah is a tropical grassland ecosystem that has wide open spaces, scattered trees, and seasonal rainfall. The Nile and its basin have been the cradle of the ancient Egyptian civilisation. For thousands of years, the river has provided irrigation, transforming dry lands into fertile agricultural areas that support crops such as wheat, barley, flax, fruits, and vegetables.",
+          "cardText": "As on every other part of the Earth, the African Continent too has varied landforms. The first large one we traverse is the Sahara Desert, the largest hot desert in the world. The savannah is a tropical grassland ecosystem that has wide open spaces, scattered trees, and seasonal rainfall. The Nile and its basin have been the cradle of the ancient Egyptian civilisation. For thousands of years, the river has provided irrigation, transforming dry lands into fertile agricultural areas that support crops such as wheat, barley, flax, fruits, and vegetables.",
           "hint": "What are Africa's great features?",
           "probe": "Describe the Sahara, savannah and Nile.",
           "causeChain": "Sahara is a huge hot desert -> savannah grasslands host wildlife -> the Nile irrigates and sustained Egypt",
@@ -614,7 +648,7 @@
             24,
             25
           ],
-          "cardText": "The Andes are a vital source of freshwater for millions of people, feeding major rivers incuding the Amazon, world’s largest river by volume. Rich in biodiversity, the mountains are also home to thousands of species of mammals, birds, amphibians, reptiles, and fish, many of which are unique to the region. Today, the Amazon is threatened by deforestation and climate change. From the Amazon Forests we travel to the Atacama Desert in Chile (see Fig. 1.25), one of the driest places on Earth, stretching about 1,000 km. However, it has also become one of the world’s fastest-growing dumps for discarded clothes, caused by the rise of cheap fast fashion.",
+          "cardText": "The Andes are a vital source of freshwater for millions of people, feeding major rivers including the Amazon, world’s largest river by volume. Rich in biodiversity, the mountains are also home to thousands of species of mammals, birds, amphibians, reptiles, and fish, many of which are unique to the region. Today, the Amazon is threatened by deforestation and climate change. From the Amazon Forests we travel to the Atacama Desert in Chile (see Fig. 1.25), one of the driest places on Earth, stretching about 1,000 km. The Atacama Desert is famous for stargazing, offering some of the clearest night skies. However, it has also become one of the world’s fastest-growing dumps for discarded clothes, caused by the rise of cheap fast fashion.",
           "hint": "What is special about South America's geography?",
           "probe": "Describe the Andes, Amazon and Atacama.",
           "causeChain": "Andes hold water and minerals -> Amazon sustains rainforest and people -> Atacama is very dry and now a clothes dump",
@@ -634,7 +668,7 @@
               "id": "g8c8_t3c1_kp1",
               "weight": 2,
               "role": "core",
-              "text": "The Andes are a vital source of freshwater for millions of people, feeding major rivers incuding the Amazon, world’s largest river by volume. Today, the Amazon is threatened by deforestation and climate change.",
+              "text": "The Andes are a vital source of freshwater for millions of people, feeding major rivers including the Amazon, world’s largest river by volume. Today, the Amazon is threatened by deforestation and climate change.",
               "followUp": "Which South American forest is threatened by cutting?",
               "assessment": {
                 "requiredEvidence": [
@@ -659,7 +693,7 @@
               "id": "g8c8_t3c1_kp2",
               "weight": 2,
               "role": "core",
-              "text": "From the Amazon Forests we travel to the Atacama Desert in Chile (see Fig. 1.25), one of the driest places on Earth, stretching about 1,000 km. However, it has also become one of the world’s fastest-growing dumps for discarded clothes, caused by the rise of cheap fast fashion.",
+              "text": "From the Amazon Forests we travel to the Atacama Desert in Chile (see Fig. 1.25), one of the driest places on Earth, stretching about 1,000 km. The Atacama Desert is famous for stargazing, offering some of the clearest night skies. However, it has also become one of the world’s fastest-growing dumps for discarded clothes, caused by the rise of cheap fast fashion.",
               "followUp": "What waste problem has reached a very dry Chilean desert?",
               "assessment": {
                 "requiredEvidence": [
@@ -672,7 +706,27 @@
                     "id": "chk_g8c8_t3c1_2_1",
                     "criterion": "Says that a very dry desert has become a dump for cheap thrown away clothes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "dump"
+                          ],
+                          [
+                            "clothe*"
+                          ],
+                          [
+                            "cheap"
+                          ],
+                          [
+                            "become*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -786,7 +840,7 @@
                 "checks": [
                   {
                     "id": "chk_g8c8_t3c2_2_1",
-                    "criterion": "Says that the biggest desert is a very cold one, so deserts need not be hot.",
+                    "criterion": "Says that the largest desert on Earth, Antarctica, is also the coldest desert.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -848,7 +902,7 @@
             33,
             34
           ],
-          "cardText": "The Paika Sangram was one of the earliest uprisings against colonial rule. It took place at Khorda, in present-day Odisha and its roots lay in decades of British betrayal and exploitation. After assisting the East India Company in 1803, the Raja of Khorda found his territories annexed by the Company and his religious authority over the Jagannath Temple stripped away. The Paikas—Odisha’s traditional peasant militia—lost their hereditary, rent-free lands because of these high tax demands imposed by the British. Today, the Paika Sangram is remembered as a broad-based and influential ‘people’s movement’ which equally involved peasants, tribal communities, religious institutions, and local elites.",
+          "cardText": "The Paika Sangram was one of the earliest uprisings against colonial rule. It took place at Khorda, in present-day Odisha and its roots lay in decades of British betrayal and exploitation. After assisting the East India Company in 1803, the Raja of Khorda found his territories annexed by the Company and his religious authority over the Jagannath Temple stripped away. The British began collecting tax even from revenue-free lands earlier granted to local officers and soldiers in return for service. The Paikas—Odisha’s traditional peasant militia—lost their hereditary, rent-free lands because of these high tax demands imposed by the British. Today, the Paika Sangram is remembered as a broad-based and influential ‘people’s movement’ which equally involved peasants, tribal communities, religious institutions, and local elites.",
           "hint": "Why did the Paikas rise against the Company?",
           "probe": "Explain the causes of the Paika uprising in Odisha and how it is remembered.",
           "causeChain": "Land taken and taxes raised -> anger among Paikas and tribals -> uprising -> remembered as a people's movement",
@@ -868,7 +922,7 @@
               "id": "g8c8_t3c3_kp1",
               "weight": 2,
               "role": "core",
-              "text": "The Paika Sangram was one of the earliest uprisings against colonial rule. The Paikas—Odisha’s traditional peasant militia—lost their hereditary, rent-free lands because of these high tax demands imposed by the British.",
+              "text": "The Paika Sangram was one of the earliest uprisings against colonial rule. The British began collecting tax even from revenue-free lands earlier granted to local officers and soldiers in return for service. The Paikas—Odisha’s traditional peasant militia—lost their hereditary, rent-free lands because of these high tax demands imposed by the British.",
               "followUp": "Why did the traditional militia of Odisha turn against the Company?",
               "assessment": {
                 "requiredEvidence": [
@@ -881,7 +935,28 @@
                     "id": "chk_g8c8_t3c3_1_1",
                     "criterion": "Says that Odisha's peasant soldiers rose early against British rule after losing their free lands.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "odisha*"
+                          ],
+                          [
+                            "peasan*"
+                          ],
+                          [
+                            "free"
+                          ],
+                          [
+                            "britis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -985,7 +1060,28 @@
                     "id": "chk_g8c8_t3c4_1_1",
                     "criterion": "Says that the uprising began when the British refused the rightful heir and took over the state.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "rightf*"
+                          ],
+                          [
+                            "refuse*"
+                          ],
+                          [
+                            "britis*"
+                          ],
+                          [
+                            "began"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1009,7 +1105,27 @@
                     "id": "chk_g8c8_t3c4_2_1",
                     "criterion": "Says that the fighters used forests and hills to surprise British forces.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "forest*"
+                          ],
+                          [
+                            "surpri*"
+                          ],
+                          [
+                            "hill"
+                          ],
+                          [
+                            "britis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

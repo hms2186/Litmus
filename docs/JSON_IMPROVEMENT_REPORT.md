@@ -3,8 +3,8 @@
 Measured on 2026-12-11 with the shipped grading settings (phrase rules on, generated rules on) and the real on-device model.
 Nothing was committed or pushed. The grading code was not touched; only chapter data (card text), this report, and offline tools changed.
 
-The per-topic table (961 rows, one per concept) is in [topic_report_2026-12-11.md](benchmarks/topic_report_2026-12-11.md) (grouped by
-chapter) and [topic_report_2026-12-11.csv](benchmarks/topic_report_2026-12-11.csv) (sortable). It is made by `Tools/topic_report.py`.
+The per-topic table (961 rows, one per concept) is made by `Tools/topic_report.py`; the 11 December copy is no longer kept in the
+repository.
 
 ## 1. What was measured
 
@@ -128,7 +128,7 @@ All 82 failures of the first complete run, by cause (the report derives the caus
 | The model is unsure although the card has it | 32 | 9 are false misconception hits (`needsCorrection`); 19 have at least one check answered "uncertain" (22 checks in all, 17 of them without a phrase rule); 4 have no single failing check (the outcome comes from a cause link or the weighted bar) |
 | Both | 2 | |
 
-The final state (905 pass, 56 fail) is 22 "card lacks", 32 "model unsure", 2 "both". The 56 are listed with the exact checks in the topic report ([md](benchmarks/topic_report_2026-12-11.md), [csv](benchmarks/topic_report_2026-12-11.csv); columns `cardChecksNotYes`, `cardCause`, `actions`).
+The final state (905 pass, 56 fail) is 22 "card lacks", 32 "model unsure", 2 "both". `Tools/topic_report.py` lists the 56 with their exact checks (columns `cardChecksNotYes`, `cardCause`, `actions`).
 
 What did not matter: the length of a required criterion. On about 650 correct answers, the share of required checks the model answered "no" or "uncertain" was 6.5% for criteria up to 15 words, 7.1% for 16 to 25, 6.6% for 26 to 40. Splitting criteria for length alone is not supported. What did matter: checks with no rule missed 14.0% against 3.9% for derived rules (confounded, because the hard checks are the ones without rules), and criteria that name an example missed 12.5% against 6.4% for plain ones.
 
@@ -181,7 +181,6 @@ Everything above works for Class 6 to 8 with no change: `Tools/topic_report.py`,
 
 | File | What it is |
 |---|---|
-| `docs/benchmarks/topic_report_2026-12-11.md` / `.csv` | one row per topic (961): rules, evidence in card, card-test result and cause, labelled answers, what to do |
 | `Tools/topic_report.py` | builds that report; `python3 -I Tools/topic_report.py CARD_RESULT.jsonl --out docs/benchmarks/topic_report_DATE` (no model used) |
 | `Tools/model_experiments/cardtext_all_set.json` | the 961 card-text answers for the card test; the `text` of each answer is the topic's current card, so refresh it after any card change |
 | `docs/benchmarks/card_text_run_2026-12-11.jsonl` | the card-test result per topic (one row each): the baseline to compare the next run with |

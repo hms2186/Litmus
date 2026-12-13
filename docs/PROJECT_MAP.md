@@ -7,7 +7,7 @@ Written 11 Dec 2026 from the files on disk and from which file refers to which. 
 | Group | Folders | Needed to build and run the app? |
 |---|---|---|
 | 1. The app | `LitmusApp/`, `LitmusWidgets/`, `Shared/`, `Litmus.xcodeproj/`, `Litmus.entitlements`, `LitmusWidgets.entitlements` | **Yes. Everything the app is made of.** |
-| 2. Curriculum tools | `Tools/compile_curriculum.py`, `Curriculum/` (except drafts), `Tools/chapters/`, a few small tools | Only to change the lessons. The app does not read them. |
+| 2. Curriculum tools | `Tools/compile_curriculum.py`, `Curriculum/`, `Tools/chapters/dsl.py`, a few small tools | Only to change the lessons. The app does not read them. |
 | 3. Tests and benchmarks | `Tools/run_*.sh`, `Tools/*Tests/`, `Tools/model_experiments/`, `Tools/release/`, `Curriculum/release/` | No. They check the grading. Most need a Mac with Apple Intelligence. |
 | 4. Documents | `docs/` | No. |
 | 5. Leftovers | see the last section | No. |
@@ -23,18 +23,17 @@ Xcode builds a folder into the app **as a whole** (the folders `LitmusApp/`, `Li
 | `LitmusApp/App, Home, Timer, Explain, Flashcards, Settings, Tutorial, DesignSystem` | The screens (Swift). One folder per tab; see the table in the developer guide | Yes |
 | `LitmusApp/Grading/` | Rule engine, graders, coordinator, guardrails. Includes `DriftCheck.swift` and `AppMaintenance.swift` | Yes. The drift check is a safety feature: after an iOS update that changes the on-device model, grading stays provisional until 30 labelled answers (`Resources/Evaluation/drift_set.json`) agree with the saved baseline. It is not a test, so do not remove it. |
 | `LitmusApp/Curriculum/` | Loads the chapters, stores progress, and the iCloud progress backup (`CloudBackup.swift`, `ProgressSnapshot.swift`; checked by `Tools/CloudBackupCheck`) | Yes. The iCloud backup is kept on purpose |
-| `LitmusApp/Compiled/` | 63 compiled chapters (`*.compiled.json`), the grading data. Written by the compiler, never edited by hand | Yes |
-| `LitmusApp/Resources/Chapters/` | 63 authored chapters (`ncert_*.json`). The app reads them for topics and cards, and the compiler builds `Compiled/` from them. **This is where lessons are edited.** | Yes |
+| `LitmusApp/Compiled/` | 149 compiled chapters (`*.compiled.json`; Class 6 to 8 in `Class 6/` to `Class 8/`), the grading data. Written by the compiler, never edited by hand | Yes |
+| `LitmusApp/Resources/Chapters/` | 149 authored chapters (`ncert_*.json`; Class 6 to 8 in `Class 6/` to `Class 8/`). The app reads them for topics and cards, and the compiler builds `Compiled/` from them. **This is where lessons are edited.** | Yes |
 | `LitmusApp/Resources/Evaluation/drift_set.json` | The 30 answers of the drift check | Yes |
-| `LitmusApp/Resources/Evaluation/m0_answers.json` | Not read by any Swift file. Read by `Tools/release/release_gate.py` | No (tool data that sits in the app folder) |
-| `LitmusApp/Assets.xcassets`, `Logo_Litmus.icon` | Images, colours and the app icon (106 MB, the bulk of the app) | Yes |
+| `LitmusApp/Assets.xcassets`, `Logo_Litmus.icon` | Images, colours and the app icon (the bulk of the app) | Yes |
 | `LitmusApp/short_cards.json` | The short flashcard sentences. Built by `Tools/short_cards` | Yes |
 | `LitmusApp/LightsOut.mp3`, `f1_radio_notification.mp3` | Timer sounds | Yes |
 | `LitmusApp/redox_electrolysis.png` | Named in `short_cards.json` and `ncert_science_10_ch1.json`. No Swift file loads it by name | Check before touching |
 | `LitmusApp/Info.plist`, `PrivacyInfo.xcprivacy` | App settings and privacy declaration | Yes |
 | `LitmusWidgets/`, `Shared/` | Home-screen widgets and the timer Live Activity; code shared with the app | Yes |
 | `Litmus.xcodeproj/`, `*.entitlements` | The Xcode project and its permissions | Yes |
-| `Litmus.release.entitlements`, `LitmusWidgets.release.entitlements` | Release signing settings (Family Controls, iCloud key-value store, app group) from an earlier session. **Not used by the Xcode project yet**: Debug and Release both still sign with the two plain `.entitlements` files | No. Not used by the project; a copy from an earlier session, kept so it is not lost |
+| `Litmus.release.entitlements`, `LitmusWidgets.release.entitlements` | Release signing settings (Family Controls, iCloud key-value store, app group) from an earlier session. **Not used by the Xcode project yet**: Debug and Release both still sign with the two plain `.entitlements` files, which now carry the app group too (not Family Controls) | No. Not used by the project; a copy from an earlier session, kept so it is not lost |
 
 ## Group 2: tools for changing the curriculum
 
@@ -47,11 +46,10 @@ The flow: the chapters in `LitmusApp/Resources/Chapters/` are checked against th
 | `Curriculum/pdf_sources.json` | Which text file and page offset each chapter uses |
 | `Curriculum/followups/` | The follow-up questions, one `.tsv` file per chapter |
 | `Curriculum/official/` and `Tools/official_framework/` | The official framework and concept tags, and the scripts that build them |
-| `Tools/chapters/` | The Python files that generate the Class 9 and 10 chapter JSON (`dsl.py`, then one file per chapter group such as `geo4.py`, `hist1.py`, `sci10_1.py`) |
+| `Tools/chapters/dsl.py` | Builds a new chapter from a short description and checks its quotes |
 | `Tools/lint_chapter.py`, `extract_pdf_text.swift`, `derive_phrasings.py`, `topic_report.py` | Check a new chapter, extract a book's text, derive phrase rules, report on every topic. See [ADDING_CLASSES_6_TO_8.md](ADDING_CLASSES_6_TO_8.md) |
 | `Tools/short_cards/` | Builds `LitmusApp/short_cards.json` with the on-device model (needs Apple Intelligence on the Mac) |
-| `Curriculum/review_report.html` | Written by the compiler on every run. It is listed in `.gitignore` but git already tracks it, so it shows as modified after each compile |
-| `Curriculum/drafts/` | Chapters being written for Class 6 to 8. Not in the app until moved to `LitmusApp/Resources/Chapters/` |
+| `Curriculum/review_report.html` | Written by the compiler on every run. Not kept in the repository; every compile writes it again |
 
 ## Group 3: tests and benchmarks
 
@@ -67,8 +65,9 @@ None of this is part of the app. The scripts compile the app's grading files wit
 | `Tools/run_drift_baseline.sh`, `Tools/DriftBaseline/` | Re-measures the drift baseline with the real model |
 | `Tools/run_regression_gate.sh`, `Tools/run_benchmark.sh`, `Tools/benchmark_summary.py` | The grading regression gate and the standing held-out benchmark (real model) |
 | `Tools/run_release_eval.sh`, `Tools/ReleaseRun/`, `Tools/release/`, `Curriculum/release/` | The release gate: a human-labelled answer set decides whether grading can ship |
+| `Tools/release/fixtures/` | Answers used while building the engine (`m0_answers.json`); the release gate keeps them out of its own set |
 | `Tools/teacher_set/` | Builds a worksheet for teachers to label answers |
-| `Tools/model_experiments/` | The experiment tool (`Experiment.swift`, `run.sh`) and **57 files** of answer sets and the scripts that build them. Every `*_set.json` here is read as labelled answers by `Tools/topic_report.py` (and by `pool_sample.py`, `stitch_check.py`), so **do not delete a set without checking**: the per-topic report counts its answers, and many are not saved anywhere else. The sets used by the standing tools are `heldout_set.json` (the benchmark), `cardtext_all_set.json` (card test), `adversarial_set.json`, `dev_set.json`, `holdout_set.json` and `stress_set.json` |
+| `Tools/model_experiments/` | The experiment tool (`Experiment.swift`, `run.sh`) and the standing answer sets: `heldout_set.json` (the benchmark), `cardtext_all_set.json` (card test), `adversarial_set.json`, `dev_set.json`, `holdout_set.json` and `stress_set.json` |
 | `Tools/validate_chapter_v3.py` | Checks a hand-written phrase-rule file (used with `docs/civ10_ch1_base_additional_v3.json`) |
 
 ## Group 4: documents
@@ -78,12 +77,28 @@ None of this is part of the app. The scripts compile the app's grading files wit
 | `DEVELOPER_GUIDE.md` | How the app is built; start here |
 | `HOW_THE_AI_WORKS.md`, `LLM_EXPLAINER_PROMPT.md` | How grading works, in plain words and as a prompt to give another AI |
 | `MODEL_REPORT.md` | Every grading experiment and its result (long) |
-| `JSON_IMPROVEMENT_REPORT.md`, `benchmarks/` | The all-topics report, its per-topic table and the card-test baseline |
+| `JSON_IMPROVEMENT_REPORT.md`, `benchmarks/` | The all-topics report and the two result files to compare the next run with (held-out benchmark, card test) |
 | `ADDING_CLASSES_6_TO_8.md`, `templates/` | How to add Class 6 to 8, with a template, sample text and format guide |
-| `REJECTION_REVIEW.md`, `DEMO_ANSWERS.md`, `CONTENT_REVIEW_geo10_ch1_split.md` | Older reviews that `MODEL_REPORT.md` points to |
+| `DEMO_ANSWERS.md` | Answers for showing the app |
 | `civ10_ch2_phrasing_rules.json`, `civ10_ch1_base_additional_v3.json` | Rule data that chapter files and `validate_chapter_v3.py` point to |
 
-## Group 5: leftovers, removed on 11 Dec 2026
+## Group 5: leftovers
+
+### Removed on 12 Dec 2026
+
+Moved to `~/Documents/Litmus_removed_2026-12-12/` (same paths inside it). Delete that folder once the TestFlight build is checked.
+
+| Was | Why |
+|---|---|
+| 134 `sci9_*` image sets in `Assets.xcassets` (about 170 MB) | Class 9 science pictures added on 11 Dec that no screen ever referred to. Move them back when they are linked to cards |
+| 49 old files in `Tools/model_experiments/` | One-off answer sets and their builders. `MODEL_REPORT.md` still names some of them |
+| `Tools/chapters/*.py` except `dsl.py` | Generators last changed on 30 Nov. The chapter files have been edited by hand since, so running one would undo those edits |
+| `REJECTION_REVIEW.md`, `CONTENT_REVIEW_geo10_ch1_split.md`, `benchmarks/topic_report_*`, the older held-out run | One-off reviews and outputs |
+| `Curriculum/drafts/`, `Curriculum/release/results/`, `Curriculum/review_report.html` | A superseded draft and generated output |
+
+`m0_answers.json` moved from `LitmusApp/Resources/Evaluation/` to `Tools/release/fixtures/`, so it no longer ships in the app.
+
+### Removed on 11 Dec 2026
 
 Nothing in the app, the tools or the other documents referred to these, so they were moved out of the repository (a copy is in `~/Documents/Litmus_removed_2026-12-11/`; delete that folder when you are sure).
 
@@ -96,4 +111,4 @@ Nothing in the app, the tools or the other documents referred to these, so they 
 
 Still in the repository and **not** part of the app: `.mcp.json` (local Xcode bridge setting, in `.gitignore`).
 
-None of this was in the app, so the app's size did not change. The app is large because of its pictures: `LitmusApp/Assets.xcassets` is 106 MB of the 131 MB in `LitmusApp/`. Every image set is referenced by the code or the data (the profile pictures by a built name), so none can be deleted; making them smaller is the way to shrink the app.
+None of that was in the app, so it did not change the app's size.

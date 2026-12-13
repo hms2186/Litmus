@@ -1,6 +1,19 @@
 # Adding Class 6, 7 and 8: what carries over and what must change
 
-Written 11 December 2026 from the current code and tools. Everything marked "checked" was read in the code; nothing here has been tried with Class 6 to 8 content, because that content is not in the project yet.
+Written 11 December 2026 as a plan, before the content existed. The Class 6 to 8 content is now in the project (86 chapters, 608 topics). The status below is from 12 December 2026; the tables after it are the original plan.
+
+## Status on 12 December 2026
+
+| Item | State |
+|---|---|
+| Chapters, loader, grade pickers | Done: chapter files are in `Resources/Chapters/Class 6` to `Class 8` (compiled into the same folders), and onboarding and Settings offer 6th to 10th |
+| Textbook quote check | Done: every evidence quote of all 149 chapters was found in the textbook text listed in `Curriculum/pdf_sources.json` |
+| Phrase rules (step 4) | Done: 1,209 derived rules passed the gate and were added |
+| Engine, grader, app-flow and maintenance tests (step 7) | Passed |
+| Study cards | No hand-made short cards yet: a card shows the textbook's own sentences, including every one needed to pass |
+| Grading prompt role line | Not changed: it still says "Class 9 and 10"; each topic's own instructions name its class |
+| Chapter covers and diagrams | Missing for Class 6 to 8: chapters show a plain book picture |
+| Held-out set per class (step 6) | Not written. Answers made for testing and answers from study sites were tried on 2026-12-12 (`MODEL_REPORT.md` 8zd); nothing yet measures real Class 6 to 8 student speech |
 
 ## What carries over without any change (checked)
 
@@ -25,7 +38,7 @@ Written 11 December 2026 from the current code and tools. Everything marked "che
 
 ## How to bring a class in, in this order
 
-1. Put the textbook text in `Curriculum/pdf_text` and author the chapters as for Class 9 and 10 (`Tools/chapters/*.py`, `dsl.py`), one key point per idea, evidence phrases taken from the book. Start from the sample in `docs/templates/` (`class_6_8_chapter_template.json`, explained in `CLASS_6_8_CHAPTER_FORMAT.md`) and run `python3 -I Tools/lint_chapter.py` on each chapter before compiling.
+1. Put the textbook text in `Curriculum/pdf_text` and write the chapter file, from the template or with `Tools/chapters/dsl.py`, one key point per idea, evidence phrases taken from the book. Start from the sample in `docs/templates/` (`class_6_8_chapter_template.json`, explained in `CLASS_6_8_CHAPTER_FORMAT.md`) and run `python3 -I Tools/lint_chapter.py` on each chapter before compiling.
 2. **Write each `cardText` so it states every evidence phrase of its key points.** The model is given `cardText` as "the source of truth" (`GradingContext.passage`), and in Class 9 and 10 about 16% of the evidence phrases are not in it. Run `python3 -I Tools/topic_report.py` and keep "evidence in card" at 100% for the new chapters.
 3. `python3 -I Tools/compile_curriculum.py`.
 4. Derive rules for the new chapters only: `python3 -I Tools/derive_phrasings.py candidates OUT.json`, then the gate (`GATE_IN=OUT.json GATE_OUT=GATE.json Tools/model_experiments/run.sh gate`), then `apply`. The rule words are chosen by how rare they are across all chapters, so Class 6 to 8 text changes which words count as rare; this affects new candidates only.

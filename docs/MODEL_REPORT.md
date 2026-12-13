@@ -1185,3 +1185,52 @@ Rescued passes are all Likely mastered, never Mastered (the lexical cap). In the
 **Limits.** 12 of the 27 kept topics have no labelled answer, so the card test (answer and passage the same text) is their only evidence. The 185-answer benchmark was not re-run in full: only affected topics changed, all their labelled answers were re-run, and grading is repeatable. Engine tests: ALL PASSED (4,820,581 result combinations); `xcodebuild` iOS Simulator: exit 0. Five rows of the first run took 12 to 15 minutes because the Mac slept; rows slower than 5 minutes must be re-run before reading the result.
 
 **Next (data only, in order):** extend the cards of the remaining 208 topics that do not state a key point, with the same keep-or-revert test; split or rule the checks of the 14 reverted and 9 unchanged failing topics; hand-written rules for the single-idea checks without a rule; labelled answers for the 592 topics that have none. Decisions that touch code (not made): a negation guard for misconception checks, a quote-relevance guard for core-omission leaks, a grading-only passage field.
+
+## 8zd. Class 6 to 8: reworded key ideas, and a correct answer failing at random (2026-12-12)
+
+**Why.** Class 6 to 8 content arrived with no labelled answers of its own. Wrong answers were already safe (608 misconception answers: 0 passed, 522 flagged; 152 wrong-topic answers: 0 passed), but reading a topic's own card back passed only 452 of 608 (74%). On the iPad a correct answer also passed on one try and failed on the next.
+
+**Data change.** 50 concepts reworded or given a longer card (49 criteria, 4 card extensions, 4 evidence lists; 5 in Class 6, 6 in Class 7, 39 in Class 8), then one more after the screen check (`sci6_ch6_t2_c5`, volume). Kept only where results improved.
+
+| Set (Mac model, typed) | Before | After |
+|---|---|---|
+| Card read-back, all 608 topics | 452 (74%) | 493 (81%) |
+| 104 correct answers in other words, written for this test | 36 | 49 |
+| 52 answers missing a key idea, same set | 0 passed | 0 passed |
+| 21 complete answers from public study sites | 4 | 5 |
+| 37 one-side-only answers, same sites | 0 passed | 0 passed |
+| 10 answers that could go either way, same sites | 2 | 2 |
+| Volume topic: 5 correct answers | 2 | 4 |
+| Volume topic: 8 incomplete or wrong answers | 0 passed | 0 passed |
+
+**The random failure.** Some app processes on the iPad simulator had no word classes in `NLTagger`: every word came back as `OtherWord`. `hasFiniteVerb` then said no sentence had a verb, every proof quote was rejected and a correct answer could not pass for as long as that process ran. One process was seen printing `OtherWord`; six repeat gradings in another all failed the same way while the Mac harness passed the same answer every time. 54 later launches all had a working tagger, so how often it happens, and whether it happens on a real iPad, is not known.
+
+**Code change.** (1) When every word comes back without a class, `hasFiniteVerb` falls back to `readsAsStatement` (not a comma list, and a helping verb, an "-ed" form or two joining words). It is stricter than the tagger: on 1,104 sentences from test answers it rejects 75 the tagger accepts and accepts 10 the tagger rejects. (2) `LitmusApp.init` calls `NLTagger.requestAssets`; whether that repairs a broken process is not proven. (3) Separate fault found on the analysis screen: two full sentences holding many names were told to "say a little more, in full sentences". Two or more sentences that each have a verb now count. This changes that advice line only, never a pass.
+
+**Fallback measured** by forcing the Mac harness to behave as if there were no word classes: incomplete answers passed 0 of 89, as with the tagger; correct answers passed 53 of 125 against 54; either-way 2 of 10 both ways. Seven individual correct answers differ (4 pass only with the tagger, 3 only without).
+
+**Screen check** (iPad Pro 13-inch simulator, iPadOS 27.2, typed): one topic each in Class 6, 7 and 8. A half answer showed "Not passed yet" with the right idea and the missing one; a full answer showed the session summary with every key idea ticked (Class 6 only after the volume rewording).
+
+**Final pass before the card repair** (Mac model, typed, 1,179 gradings). No answer that should fail passed: a half answer for all 608 topics, another subject's card for 469 topics (with the earlier 152 wrong-topic answers this covers all 608), and the wrong belief for the 51 changed topics. Of those 51 topics, 42 now accept their own card against 1 before, which confirms 493 of 608; none got worse, and the other 9 failed before too. Five half answers were not only refused but shown a "needs correction" note, and at least three of the notes are about something the answer did not say (for example a rose plant, when the answer described trees).
+
+**Card repair (2026-12-13).** Every Class 6 to 8 card was read. Many were broken: they opened mid-thought ("It means that..."), pointed at something the card never named, had lost a sentence or a heading, or still held textbook questions and figure references. The earlier count of "at least 15" was far too low, because that check looked only for a few opening words. 147 cards in 44 files are now different (Class 6: 9, Class 7: 9, Class 8: 129). One more, `sci8_ch9_t1_c2`, was edited and then put back: it opens with "However,", and the model graded the same answers worse without that word. Fixes use the textbook's sentences where possible; some joining words are new. Class 9 and 10 data did not change.
+
+The 148 edited topics were then graded again (Mac model, typed):
+
+| 148 edited topics | Before the repair | Repair, first wording | Final wording |
+|---|---|---|---|
+| The card's new text as the answer (should pass) | 101 of 148 | 94 | 105 |
+| The card's old text as the answer (should pass) | 101 of 148 | 96 | 101 |
+| Correct answers in other words (should pass) | 16 of 97 | 13 | 17 |
+
+"Before the repair" in the first row is the card's text at that time. No answer that should fail passed with the final wording: none of 546 half, missing-idea and wrong-belief answers, and none of the wrong-topic answers. Over all 608 topics, card read-back went from 493 to 497.
+
+**Read the last column with care.** The final wording of 16 topics was chosen by trying alternatives against these same answers, so it is tuned to them and is not independent evidence. The middle column is the repair before any tuning: correct answers passed slightly less often with the repaired cards. A small change of wording can flip a result even when the meaning is the same.
+
+Five topics whose card read back before do not now: `sci8_ch6_t3_c3`, `sci8_ch7_t1_c2`, `eco8_ch13_t2_c2`, `eco8_ch7_t2_c2` and `his8_ch2_t1_c3` (nine others read back now and did not before). Other wordings were tried for each; none passed it without dropping a fact, breaking the card again or failing another answer.
+
+**Limits.** No student speech: the answers were written for the test or copied from study sites. Correct answers written in other words still pass less than half the time (49 of 104), and far less often on the repaired topics (17 of 97). The standing benchmark was not re-run: it holds Class 9 and 10 answers, whose data did not change, and the grading code path is the same when the tagger works. Engine, grader, maintenance and app-flow tests pass. The repaired cards were checked by script and model, not looked at on screen.
+
+**Next.** Labelled answers from real Class 6 to 8 students; then the cards and criteria that still fail read-back.
+
+**Files.** Some files named in earlier sections (old answer sets, one-off reviews and run outputs) were moved out of the repository on 2026-12-12; `PROJECT_MAP.md` lists them.

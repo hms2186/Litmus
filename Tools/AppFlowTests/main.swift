@@ -22,7 +22,7 @@ func expect(_ condition: Bool, _ name: String, _ detail: @autoclosure () -> Stri
 }
 
 let compiledDir = URL(fileURLWithPath: CommandLine.arguments[1])
-let compiledURLs = try FileManager.default.contentsOfDirectory(at: compiledDir, includingPropertiesForKeys: nil)
+let compiledURLs = ((FileManager.default.enumerator(at: compiledDir, includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 
 // MARK: - 1. Store
@@ -366,6 +366,8 @@ do {
     let review = DebriefComposer.rows(report: report, outcome: .needsClarification(targetCheckId: divide), concept: routes,
                                       answers: ["Some states join together."], points: open)
     expect(review.missing == "To pass, say these clearly:\n• \(idea(divide)).", "P4 the review writes out what could have been said", review.missing)
+    let again = DebriefComposer.rows(report: EvaluationReport(), outcome: .partial(almostThere: true), concept: routes, answers: ["Some states join together."], points: open)
+    expect(again.missing == "To pass, explain it all again and add:\n• \(idea(divide)).", "P4b a finished attempt says the next answer starts over", again.missing)
     let done = DebriefComposer.rows(report: EvaluationReport(), outcome: .mastered, concept: routes, answers: ["Some states join together."], points: passed)
     expect(done.missing.hasPrefix("Nothing missing"), "P5 a passed answer is told nothing is missing", done.missing)
     var wrong = EvaluationReport(); wrong.corrections = [routes.misconceptions[0].fix]

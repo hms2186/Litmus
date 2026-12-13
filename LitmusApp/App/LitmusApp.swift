@@ -8,6 +8,7 @@
 import SwiftUI
 import TipKit
 import SwiftData
+import NaturalLanguage
 
 @main
 struct LitmusApp: App {
@@ -65,6 +66,10 @@ struct LitmusApp: App {
         // Tips are loaded once, before any screen that shows one
         try? Tips.configure()
         AppMaintenance.registerBackgroundTask(container: Self.container, transport: Self.transport)
+        // Grading reads word classes and names from the system's language data; ask for it before the first answer is graded
+        for scheme in [NLTagScheme.lexicalClass, .nameType, .lemma] {
+            NLTagger.requestAssets(for: .english, tagScheme: scheme) { _, _ in }
+        }
         // A lap does not survive the app being closed, so a shield left behind by one is lifted at launch
         ScreenTimeManager.shared.reconcileShield(coldLaunch: true)
         // Likewise a timer's Live Activity: with the lap gone, one still counting on the Lock Screen is a leftover

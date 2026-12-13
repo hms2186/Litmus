@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_8_ch5.json",
-  "sourceSha256": "3cd72366b7c89f1cb14f1eb6b6bb3eba7a553450f6f2ece94da335508632aecb",
+  "sourceSha256": "53dd8a79718c961f0c664c07545961bc064206b6081cbe0dd7d2fae1db2728a9",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 8",
@@ -47,8 +47,8 @@
         64,
         65
       ],
-      "conceptHash": "358bf628ef1cf011a732ad5fe1963b8164cf187b2d10770e629a6eef8384139a",
-      "cardText": "Can it change speed, or direction of motion, or change the shape of an object? From these examples, we can infer that at least two objects must interact for a force to come into play. A force is a push or pull on an object resulting from the object’s interaction with another object. The SI unit of force is newton (written with a small ‘n’) and its symbol is N.",
+      "conceptHash": "6527b78b83e305efcf42f14fe98c242d07d1434467d9a8b8a1520d5490b1c15d",
+      "cardText": "Generally, the push or pull applied on an object is called force in science. At least two objects must interact for a force to come into play. A force is a push or pull on an object resulting from the object’s interaction with another object. Force can change an object’s speed, direction of its motion, or both. Force can also change the shape of an object. The SI unit of force is newton (written with a small ‘n’) and its symbol is N.",
       "hint": "What is a force and what can it do?",
       "probe": "Explain force, its effects and its unit.",
       "relevanceCheck": {
@@ -91,12 +91,13 @@
           },
           "followUp": "What different effects can pushing or pulling something have on it?",
           "requiredEvidence": [
-            "change the shape of an object"
+            "change the shape of an object",
+            "Force can also change the shape of an object"
           ],
           "checks": [
             {
               "id": "chk_g8s5_t1c1_2_1",
-              "criterion": "Says that a force can change how something moves or change its shape.",
+              "criterion": "Says that a force can change an object's speed or direction of motion, or change its shape.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What different effects can pushing or pulling something have on it?"
@@ -151,8 +152,8 @@
         66,
         68
       ],
-      "conceptHash": "a0b68b1cd6ebe87e3f04816d2162eefe1b1bde2fe4b772008f21ec155354c9a2",
-      "cardText": "This contact can be direct, such as using our hands or other body parts, or indirect, such as using a stick or rope. Forces of this type which act only when there is physical contact between the objects are called contact forces. An example of contact force is muscular force. The force resulting due to the action of muscles is known as muscular force. Friction always acts in a direction opposite to the direction in which the object is moving or trying to move. Friction arises due to the irregularities in the two surfaces in contact. Friction is greater on rough surfaces.",
+      "conceptHash": "b0f4c460faf280838041a00bdda192c0117c983103c0843b287c422e5af1efba",
+      "cardText": "To apply a force on an object, physical contact is often necessary between our body and the object. This contact can be direct, such as using our hands or other body parts, or indirect, such as using a stick or rope. Forces of this type which act only when there is physical contact between the objects are called contact forces. An example of contact force is muscular force. The force resulting due to the action of muscles is known as muscular force. Friction always acts in a direction opposite to the direction in which the object is moving or trying to move. Friction arises due to the irregularities in the two surfaces in contact. Friction is greater on rough surfaces.",
       "hint": "Which forces need touch, and what is friction?",
       "probe": "Explain contact forces and friction.",
       "relevanceCheck": {
@@ -176,7 +177,7 @@
           "checks": [
             {
               "id": "chk_g8s5_t1c2_1_1",
-              "criterion": "Says that contact forces need touching, and the force from our muscles is one of them.",
+              "criterion": "Says that contact forces act only when there is physical contact between objects, and muscular force is one of them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name the force your muscles give when you lift a bag."
@@ -205,7 +206,24 @@
               "criterion": "Says that friction pushes against motion because surfaces are uneven, and is bigger on rough ones.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a sliding box stop sooner on sand than on glass?"
+              "followUp": "Why does a sliding box stop sooner on sand than on glass?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fricti*"
+                    ],
+                    [
+                      "rough"
+                    ],
+                    [
+                      "surfac*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -272,8 +290,8 @@
         71,
         72
       ],
-      "conceptHash": "3549705ff213f4780693c466488d4ec85b5bed2b7c478d10804065cd8e72860f",
-      "cardText": "The force exerted by a magnet on another magnet or a magnetic material is called magnetic force. Since a magnet can exert a force from a distance without being in contact it is called a non-contact force. As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. Their attraction shows that opposite kind (unlike) of charges attract each other. The force with which the Earth attracts objects towards itself is called the gravitational force. Gravitational force is always an attractive force, unlike magnetic force or electrostatic force, which can either be attractive or repulsive.",
+      "conceptHash": "22f02b5eeed4a58f47e5e8bc38dee2452200953bbe61f21a798604c65970d469",
+      "cardText": "The force exerted by a magnet on another magnet or a magnetic material is called magnetic force. Since a magnet can exert a force from a distance without being in contact it is called a non-contact force. As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. A charged balloon and the woollen cloth it was rubbed with attract each other, as they acquire opposite kinds of charges. Their attraction shows that opposite kind (unlike) of charges attract each other. The force with which the Earth attracts objects towards itself is called the gravitational force. Gravitational force is always an attractive force, unlike magnetic force or electrostatic force, which can either be attractive or repulsive.",
       "hint": "Which forces act without touching?",
       "probe": "Describe magnetic, electrostatic and gravitational forces.",
       "relevanceCheck": {
@@ -349,7 +367,27 @@
               "criterion": "Says that Earth's gravity pulls things towards itself and only ever attracts.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a dropped ball fall down?"
+              "followUp": "Why does a dropped ball fall down?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "gravit*"
+                    ],
+                    [
+                      "attrac*"
+                    ],
+                    [
+                      "itself*"
+                    ],
+                    [
+                      "toward*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -403,7 +441,7 @@
         73,
         75
       ],
-      "conceptHash": "b7f9e112657df207767bb82e4e938a2a592792035adff6d9c1b7c3f0050dac7a",
+      "conceptHash": "6821da24c175c04e85cf989c366374fb94a2240e3a591f006b0eb44d59e2f133",
       "cardText": "The force with which the Earth pulls an object towards itself is called the weight of the object. The weight measures how strongly an object is pulled by the Earth. Since the weight is a force, it is measured in the same unit as that of force. Therefore, SI unit of weight is also newton (N). A spring balance is a simple device used to measure weight (force). Since gravitational force can vary very slightly from place to place on the Earth (and can be very different on different planets), weight can change, but mass does not.",
       "hint": "How is weight different from mass?",
       "probe": "Explain weight, mass and how weight is measured.",
@@ -431,7 +469,28 @@
               "criterion": "Says that weight is Earth's pull on an object, measured with a spring balance.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What tool measures how strongly the Earth pulls a bag?"
+              "followUp": "What tool measures how strongly the Earth pulls a bag?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "spring*"
+                    ],
+                    [
+                      "weight*"
+                    ],
+                    [
+                      "balanc*"
+                    ],
+                    [
+                      "measur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -456,7 +515,25 @@
               "criterion": "Says that an object's weight can differ from place to place but its mass stays the same.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which stays the same if you travel to the Moon: weight or mass?"
+              "followUp": "Which stays the same if you travel to the Moon: weight or mass?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "weight*"
+                    ],
+                    [
+                      "mass",
+                      "masse"
+                    ],
+                    [
+                      "place"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -521,7 +598,7 @@
       "sourcePages": [
         76
       ],
-      "conceptHash": "8dbecb51e7f0b22be09a4eeefa03c70ab142f64d81a3361d32e5b04b46e2d354",
+      "conceptHash": "fda22807bf98affd2666e28abf5d051393eb2c5817abb8c85a5b3b0f54be30ce",
       "cardText": "The force applied by a liquid on an object in the upward direction is known as upthrust or buoyant force. When an object is placed in a liquid, the gravitational force due to the Earth acts on it downwards. If the gravitational force is more than the buoyant force, the object sinks, but if the two forces are equal, the object floats. Archimedes, a famous Greek scientist, discovered that when an object is fully or partially immersed in a liquid, it experiences an upward force which is equal to the weight of the liquid it displaces.",
       "hint": "Why do some things float and others sink?",
       "probe": "Explain buoyant force, floating, sinking and Archimedes' principle.",
@@ -574,7 +651,24 @@
               "criterion": "Says that the upward push on an object matches the weight of liquid it pushes aside.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How big is the upward push on a submerged stone, according to the Greek scientist?"
+              "followUp": "How big is the upward push on a submerged stone, according to the Greek scientist?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "upward*"
+                    ],
+                    [
+                      "weight*"
+                    ],
+                    [
+                      "liquid*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

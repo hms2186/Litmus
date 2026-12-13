@@ -171,7 +171,7 @@ def save_json(path, data):
 
 def compiled_concepts():
     concepts = {}
-    for path in sorted(glob.glob(os.path.join(APP, "Compiled", "*.compiled.json"))):
+    for path in sorted(glob.glob(os.path.join(APP, "Compiled", "**", "*.compiled.json"), recursive=True), key=os.path.basename):
         chapter = load_json(path)
         for c in chapter["concepts"]:
             concepts[c["conceptId"]] = {"chapter": chapter["chapterName"], "subject": chapter["subject"],
@@ -188,12 +188,13 @@ def norm_words(text):
 def tuning_texts():
     """Every answer used while building the engine: the release set may not contain any of them."""
     texts = []
-    for name in ("m0_answers.json", "drift_set.json"):
-        data = load_json(os.path.join(APP, "Resources", "Evaluation", name), default={})
+    m0 = os.path.join(ROOT, "Tools", "release", "fixtures", "m0_answers.json")
+    for path in (m0, os.path.join(APP, "Resources", "Evaluation", "drift_set.json")):
+        data = load_json(path, default={})
         for c in data.get("concepts", []):
             texts += [a["text"] for a in c["answers"]]
         texts += [a["text"] for a in data.get("answers", [])]
-    return texts, {c["conceptId"] for c in load_json(os.path.join(APP, "Resources", "Evaluation", "m0_answers.json"), default={}).get("concepts", [])}
+    return texts, {c["conceptId"] for c in load_json(m0, default={}).get("concepts", [])}
 
 
 def jaccard(a, b):
@@ -463,7 +464,7 @@ def sha(path):
 
 def current_hashes():
     hashes = {name: sha(os.path.join(APP, FROZEN_FOLDER[name], name)) for name in FROZEN_FILES}
-    for path in sorted(glob.glob(os.path.join(APP, "Compiled", "*.compiled.json"))):
+    for path in sorted(glob.glob(os.path.join(APP, "Compiled", "**", "*.compiled.json"), recursive=True), key=os.path.basename):
         hashes["Compiled/" + os.path.basename(path)] = sha(path)
     hashes["release_set.json"] = sha(SET) if os.path.exists(SET) else None
     return hashes

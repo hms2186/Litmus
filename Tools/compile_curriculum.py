@@ -58,9 +58,9 @@ KEYPOINT_FIELDS = {"id", "weight", "role", "text", "followUp", "followUpAllows",
 # ---------------------------------------------------------------- loading
 
 def chapter_files():
-    """Every schema-4 chapter in the source folder, in a stable order."""
+    """Every schema-4 chapter in the source folder and its class folders (Class 6, 7, 8), in a stable order."""
     files = []
-    for path in sorted(glob.glob(os.path.join(SOURCE_DIR, "ncert_*.json"))):
+    for path in sorted(glob.glob(os.path.join(SOURCE_DIR, "**", "ncert_*.json"), recursive=True)):
         try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
@@ -188,7 +188,8 @@ def ordered(mapping, order):
 def write_with_backup(folder, name, text):
     target = os.path.join(folder, name)
     backup = os.path.join(BACKUP_DIRS[folder], name[:-5] + ".before-v41.json")
-    os.makedirs(BACKUP_DIRS[folder], exist_ok=True)
+    os.makedirs(os.path.dirname(backup), exist_ok=True)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
     if os.path.exists(target) and not os.path.exists(backup):
         shutil.copy2(target, backup)
     with open(target, "w", encoding="utf-8") as f:
@@ -232,7 +233,7 @@ def migrate(mirror):
             concept["keyPoints"] = new_kps
         chapter = ordered(chapter, ["schemaVersion", "schemaRevision", "framework", "gradeLevel", "subject", "book",
                                     "chapterNumber", "chapterName", "sourceStatus", "pageVerification", "review"])
-        name = os.path.basename(path)
+        name = os.path.relpath(path, SOURCE_DIR)  # keeps the class folder
         text = dump_chapter(chapter)
         if json.dumps(chapter, sort_keys=True) != before:
             write_with_backup(SOURCE_DIR, name, text)
@@ -637,7 +638,9 @@ def compile_all(release):
             (findings.error if release else findings.warn)(name, f"v4.1 review is {status!r}, not 'approved'")
         summaries.append((name, chapter, stats))
         if chapter.get("schemaRevision") == SCHEMA_REVISION:
-            compiled.append((name, chapter, compile_chapter(path, chapter)))
+            # the compiled file goes in the same class folder as its source
+            folder = os.path.relpath(os.path.dirname(path), SOURCE_DIR)
+            compiled.append((os.path.normpath(os.path.join(folder, name)), chapter, compile_chapter(path, chapter)))
     for item, count in all_ids.items():
         if count > 1:
             findings.error("all chapters", f"id {item} is used in more than one chapter")
@@ -649,6 +652,7 @@ def compile_all(release):
         os.makedirs(COMPILED_DIR, exist_ok=True)
         for name, _, output in compiled:
             target = os.path.join(COMPILED_DIR, name[:-5] + ".compiled.json")
+            os.makedirs(os.path.dirname(target), exist_ok=True)
             with open(target, "w", encoding="utf-8") as f:
                 json.dump(output, f, ensure_ascii=False, indent=2)
                 f.write("\n")

@@ -62,7 +62,7 @@ These are not compiler rules; `python3 -I Tools/lint_chapter.py FILE.json` check
 ## Make the file, step by step
 
 1. Put the book's extracted text in `Curriculum/pdf_text/<name>.txt` (format: `===== PDF_PAGE n LABEL x =====` lines). On a Mac, `Tools/extract_pdf_text.swift` makes it from the NCERT PDF (`xcrun swiftc -O Tools/extract_pdf_text.swift -o /tmp/extract_pdf_text`, then `/tmp/extract_pdf_text fees101.pdf > Curriculum/pdf_text/fees101.txt`); open the result and check that the pages have text. Register it with `python3 -I Tools/compile_curriculum.py detect-sources` once the chapter file exists.
-2. Fill in the chapter from the template. A compact way to write many concepts is `Tools/chapters/dsl.py` (see `Tools/chapters/geo4.py`), which checks every quote as it builds the file.
+2. Fill in the chapter from the template. A compact way to write many concepts is `Tools/chapters/dsl.py`, which checks every quote as it builds the file.
 3. `python3 -I Tools/lint_chapter.py LitmusApp/Resources/Chapters/<file>.json` until there are no errors.
 4. `python3 -I Tools/compile_curriculum.py` (writes nothing if it finds an error).
 5. Rules: `python3 -I Tools/derive_phrasings.py candidates OUT.json`, the gate (`GATE_IN=OUT.json GATE_OUT=GATE.json Tools/model_experiments/run.sh gate`), `apply`.

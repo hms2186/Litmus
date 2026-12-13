@@ -55,7 +55,7 @@
             64,
             65
           ],
-          "cardText": "Can it change speed, or direction of motion, or change the shape of an object? From these examples, we can infer that at least two objects must interact for a force to come into play. A force is a push or pull on an object resulting from the object’s interaction with another object. The SI unit of force is newton (written with a small ‘n’) and its symbol is N.",
+          "cardText": "Generally, the push or pull applied on an object is called force in science. At least two objects must interact for a force to come into play. A force is a push or pull on an object resulting from the object’s interaction with another object. Force can change an object’s speed, direction of its motion, or both. Force can also change the shape of an object. The SI unit of force is newton (written with a small ‘n’) and its symbol is N.",
           "hint": "What is a force and what can it do?",
           "probe": "Explain force, its effects and its unit.",
           "causeChain": "A force is a push or pull -> from interaction of two objects -> can change motion, direction or shape -> measured in newton",
@@ -93,13 +93,14 @@
               "followUp": "What different effects can pushing or pulling something have on it?",
               "assessment": {
                 "requiredEvidence": [
-                  "change the shape of an object"
+                  "change the shape of an object",
+                  "Force can also change the shape of an object"
                 ],
                 "passRule": "allRequired",
                 "checks": [
                   {
                     "id": "chk_g8s5_t1c1_2_1",
-                    "criterion": "Says that a force can change how something moves or change its shape.",
+                    "criterion": "Says that a force can change an object's speed or direction of motion, or change its shape.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -148,7 +149,7 @@
             66,
             68
           ],
-          "cardText": "This contact can be direct, such as using our hands or other body parts, or indirect, such as using a stick or rope. Forces of this type which act only when there is physical contact between the objects are called contact forces. An example of contact force is muscular force. The force resulting due to the action of muscles is known as muscular force. Friction always acts in a direction opposite to the direction in which the object is moving or trying to move. Friction arises due to the irregularities in the two surfaces in contact. Friction is greater on rough surfaces.",
+          "cardText": "To apply a force on an object, physical contact is often necessary between our body and the object. This contact can be direct, such as using our hands or other body parts, or indirect, such as using a stick or rope. Forces of this type which act only when there is physical contact between the objects are called contact forces. An example of contact force is muscular force. The force resulting due to the action of muscles is known as muscular force. Friction always acts in a direction opposite to the direction in which the object is moving or trying to move. Friction arises due to the irregularities in the two surfaces in contact. Friction is greater on rough surfaces.",
           "hint": "Which forces need touch, and what is friction?",
           "probe": "Explain contact forces and friction.",
           "causeChain": "Contact forces need touch -> muscular force is one -> friction opposes motion due to surface irregularities -> greater on rough surfaces, also in fluids",
@@ -179,7 +180,7 @@
                 "checks": [
                   {
                     "id": "chk_g8s5_t1c2_1_1",
-                    "criterion": "Says that contact forces need touching, and the force from our muscles is one of them.",
+                    "criterion": "Says that contact forces act only when there is physical contact between objects, and muscular force is one of them.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -206,7 +207,24 @@
                     "id": "chk_g8s5_t1c2_2_1",
                     "criterion": "Says that friction pushes against motion because surfaces are uneven, and is bigger on rough ones.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fricti*"
+                          ],
+                          [
+                            "rough"
+                          ],
+                          [
+                            "surfac*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -282,7 +300,7 @@
             71,
             72
           ],
-          "cardText": "The force exerted by a magnet on another magnet or a magnetic material is called magnetic force. Since a magnet can exert a force from a distance without being in contact it is called a non-contact force. As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. Their attraction shows that opposite kind (unlike) of charges attract each other. The force with which the Earth attracts objects towards itself is called the gravitational force. Gravitational force is always an attractive force, unlike magnetic force or electrostatic force, which can either be attractive or repulsive.",
+          "cardText": "The force exerted by a magnet on another magnet or a magnetic material is called magnetic force. Since a magnet can exert a force from a distance without being in contact it is called a non-contact force. As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. A charged balloon and the woollen cloth it was rubbed with attract each other, as they acquire opposite kinds of charges. Their attraction shows that opposite kind (unlike) of charges attract each other. The force with which the Earth attracts objects towards itself is called the gravitational force. Gravitational force is always an attractive force, unlike magnetic force or electrostatic force, which can either be attractive or repulsive.",
           "hint": "Which forces act without touching?",
           "probe": "Describe magnetic, electrostatic and gravitational forces.",
           "causeChain": "Magnetic, electrostatic and gravitational forces act at a distance -> like poles and charges repel, unlike attract -> gravity only attracts",
@@ -316,7 +334,7 @@
               "id": "g8s5_t2c1_kp2",
               "weight": 2,
               "role": "core",
-              "text": "As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. Their attraction shows that opposite kind (unlike) of charges attract each other.",
+              "text": "As the similarly charged balloons repelled each other, we can infer that similar (like) charges repel each other. A charged balloon and the woollen cloth it was rubbed with attract each other, as they acquire opposite kinds of charges. Their attraction shows that opposite kind (unlike) of charges attract each other.",
               "followUp": "Why do two balloons rubbed with wool move apart?",
               "assessment": {
                 "requiredEvidence": [
@@ -352,7 +370,27 @@
                     "id": "chk_g8s5_t2c1_3_1",
                     "criterion": "Says that Earth's gravity pulls things towards itself and only ever attracts.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "gravit*"
+                          ],
+                          [
+                            "attrac*"
+                          ],
+                          [
+                            "itself*"
+                          ],
+                          [
+                            "toward*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -455,7 +493,28 @@
                     "id": "chk_g8s5_t2c2_1_1",
                     "criterion": "Says that weight is Earth's pull on an object, measured with a spring balance.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "spring*"
+                          ],
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "balanc*"
+                          ],
+                          [
+                            "measur*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -479,7 +538,25 @@
                     "id": "chk_g8s5_t2c2_2_1",
                     "criterion": "Says that an object's weight can differ from place to place but its mass stays the same.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "mass",
+                            "masse"
+                          ],
+                          [
+                            "place"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -596,7 +673,24 @@
                     "id": "chk_g8s5_t3c1_2_1",
                     "criterion": "Says that the upward push on an object matches the weight of liquid it pushes aside.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "upward*"
+                          ],
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "liquid*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

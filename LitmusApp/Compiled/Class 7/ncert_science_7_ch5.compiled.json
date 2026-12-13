@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_7_ch5.json",
-  "sourceSha256": "0fd2da010ba1dbc84134a4fa91f60d22c453a5dc7e853bdf11ccd6d4dd75ecaf",
+  "sourceSha256": "8d2ed3613277c4da7f99abbe27ad862ee93c71ce21f58536f4d71dcc41eac0d7",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -160,7 +160,7 @@
         61,
         62
       ],
-      "conceptHash": "512d0ee70e135eb4606c7465556a205a2db1320010f6caf58ce1588d055aee5e",
+      "conceptHash": "542ec073c985f57b9857f0c9cd076327021db31cc35b476e33fc77680a99871f",
       "cardText": "Changes in which one or more new substances are formed are called chemical changes, and the process is called a chemical reaction. Blowing exhaled air into lime water turns it milky: carbon dioxide reacts with lime water (calcium hydroxide) to form calcium carbonate, an insoluble white substance, and a small amount of water. The turning of lime water milky is also used as a test for carbon dioxide. Vinegar and baking soda produce a fizzing sound and a gas that turns lime water milky, so the gas is carbon dioxide and a chemical change has occurred. In the rusting of iron a new substance, iron oxide, is formed, so rusting is also a chemical change.",
       "hint": "What is a chemical change and how do we detect carbon dioxide?",
       "probe": "Explain chemical changes and the lime water test.",
@@ -214,14 +214,52 @@
               "criterion": "States that carbon dioxide turns lime water milky.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is carbon dioxide gas tested?"
+              "followUp": "How is carbon dioxide gas tested?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "milky",
+                      "milkie"
+                    ],
+                    [
+                      "lime"
+                    ],
+                    [
+                      "turn"
+                    ],
+                    [
+                      "dioxid*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7s5_t1c2_2_2",
               "criterion": "States that the milkiness is due to insoluble calcium carbonate.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is carbon dioxide gas tested?"
+              "followUp": "How is carbon dioxide gas tested?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "insolu*"
+                    ],
+                    [
+                      "calciu*"
+                    ],
+                    [
+                      "carbon*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -323,7 +361,7 @@
         63,
         64
       ],
-      "conceptHash": "ce4ee48f91a8204db163d74d579f1779e74e84338d9cbde777fce58f1d9602f1",
+      "conceptHash": "a0d297935ce76218a7df4f836551f75141ee7a61f5a9d97e28d7e0316c377a05",
       "cardText": "When magnesium ribbon is burnt, magnesium oxide is formed with heat and light, a chemical change. A chemical reaction in which a substance reacts with oxygen and produces heat and/or light is called combustion. Substances that undergo combustion reactions are called combustible substances, for example wood, paper, cotton and kerosene. A candle covered with a glass tumbler stops burning after some time because it does not have a continuous supply of air; the component of air that supports combustion is oxygen. The minimum temperature at which a substance catches fire is called its ignition temperature. Combustion needs three things: a combustible substance (fuel), oxygen, and heat that allows the fuel to reach its ignition temperature. If a person’s clothes catch fire, wrapping a blanket around them cuts off the supply of air.",
       "hint": "What does a fire need to burn?",
       "probe": "Explain combustion and the three requirements for it.",
@@ -351,7 +389,28 @@
               "criterion": "States that combustion is a reaction with oxygen that produces heat and/or light.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is the burning of magnesium in air called?"
+              "followUp": "What is the burning of magnesium in air called?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "combus*"
+                    ],
+                    [
+                      "light"
+                    ],
+                    [
+                      "heat"
+                    ],
+                    [
+                      "reacti*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -377,7 +436,28 @@
               "criterion": "States that the ignition temperature is the minimum temperature at which a substance catches fire.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why can sunlight through a magnifying glass set paper alight?"
+              "followUp": "Why can sunlight through a magnifying glass set paper alight?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "igniti*"
+                    ],
+                    [
+                      "catch",
+                      "catche"
+                    ],
+                    [
+                      "minimu*"
+                    ],
+                    [
+                      "fire"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -401,7 +481,27 @@
               "criterion": "Names fuel, oxygen and heat reaching the ignition temperature.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What three things are needed to keep a fire going?"
+              "followUp": "What three things are needed to keep a fire going?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fuel"
+                    ],
+                    [
+                      "igniti*"
+                    ],
+                    [
+                      "heat"
+                    ],
+                    [
+                      "oxygen*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7s5_t2c1_3_2",
@@ -476,7 +576,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "a9dbf0807f704c535fc7def462ef50dd960d3714f3a5553242f6d61a22010d35",
+      "conceptHash": "886cdfefe994b05689071727c1f57a8164ef24f4fe1751edcd48d8a1e23c074a",
       "cardText": "When a candle is lit, the wax melts, is carried up the wick and evaporates due to the heat of the flame. The vapour of wax burns to produce a flame. The melting of wax, its solidification and evaporation are physical changes. The burning of vapour, on the other hand, is a chemical change. So the burning of a candle involves both physical and chemical changes. In the nineteenth century, Michael Faraday delivered a series of lectures called Chemical History of a Candle.",
       "hint": "Can one process involve both kinds of change?",
       "probe": "Explain the physical and chemical changes in a burning candle.",
@@ -504,14 +604,50 @@
               "criterion": "States that melting and evaporation of wax are physical changes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Of the steps in a burning candle, which one produces a new substance?"
+              "followUp": "Of the steps in a burning candle, which one produces a new substance?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "meltin*"
+                    ],
+                    [
+                      "evapor*"
+                    ],
+                    [
+                      "physic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_g7s5_t2c2_1_2",
               "criterion": "States that burning of wax vapour is a chemical change.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Of the steps in a burning candle, which one produces a new substance?"
+              "followUp": "Of the steps in a burning candle, which one produces a new substance?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "burnin*"
+                    ],
+                    [
+                      "vapour*"
+                    ],
+                    [
+                      "chemic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -536,7 +672,24 @@
               "criterion": "Says that candle wax melts, climbs the wick, turns to vapour and then burns.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What journey does the wax take before it gives a flame?"
+              "followUp": "What journey does the wax take before it gives a flame?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "wick"
+                    ],
+                    [
+                      "candle*"
+                    ],
+                    [
+                      "melt"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -725,7 +878,7 @@
         67,
         68
       ],
-      "conceptHash": "878790813ae393722088eefe657771b74a9efc3fb77a932f0402159511f558bc",
+      "conceptHash": "de064b5190fa50f5496f4803d6356ba6a72caead5a903207ed18be178cea4986",
       "cardText": "Large rocks break into smaller pieces because of temperature changes, growing roots of trees and freezing of water within cracks; these are physical changes. Water or chemicals present in water can also react with rocks and cause chemical changes, for example black basalt containing iron changes to produce a red layer of iron oxide. These physical and chemical changes in rocks are collectively called weathering, which eventually leads to the formation of soil. Erosion is the process in which rock pebbles, soil and sediments are broken down and moved by natural forces like wind and flowing water; during a landslide it is a physical change. When water slows, the material settles, and these sediments harden over time and become new rocks. Most of these changes take thousands of years.",
       "hint": "What slow natural changes happen to rocks?",
       "probe": "Describe weathering and erosion.",
@@ -753,7 +906,28 @@
               "criterion": "States that weathering includes physical and chemical changes of rocks and leads to soil.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What process slowly turns rock into soil?"
+              "followUp": "What process slowly turns rock into soil?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "weathe*"
+                    ],
+                    [
+                      "rock"
+                    ],
+                    [
+                      "lead"
+                    ],
+                    [
+                      "physic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -779,7 +953,27 @@
               "criterion": "States that erosion moves broken rock, soil and sediments by wind and flowing water.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What carries sand down a river and deposits it?"
+              "followUp": "What carries sand down a river and deposits it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "erosio*"
+                    ],
+                    [
+                      "sedime*"
+                    ],
+                    [
+                      "flowin*"
+                    ],
+                    [
+                      "wind"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

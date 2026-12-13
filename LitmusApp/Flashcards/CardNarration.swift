@@ -108,6 +108,7 @@ final class CardNarrator: NSObject, ObservableObject, AVSpeechSynthesizerDelegat
 
 enum KeywordHighlighter {
     private static let keywordColor = AppTheme.focusGold
+    private static let wordEndings: Set<String> = ["", "s", "es", "d", "ed", "ing", "n", "l", "al", "ic"]
 
     /// The card text with its key terms in bold gold. While the card is being read, the word being spoken
     /// also gets a light background. `spokenRange` is relative to the text (UTF-16 offsets).
@@ -116,10 +117,19 @@ enum KeywordHighlighter {
         for keyword in keywords where keyword.count >= 3 {
             var cursor = result.startIndex
             while cursor < result.endIndex, let found = result[cursor...].range(of: keyword, options: .caseInsensitive) {
-                result[found].foregroundColor = keywordColor
-                // Bold relative to the text around it, so a key term is always the same size as the words beside it
-                result[found].inlinePresentationIntent = .stronglyEmphasized
                 cursor = found.upperBound
+                // A term is a word, not letters inside one ("saturated" in "unsaturated"). Its ending goes with it
+                // ("tree" in "trees"); a longer word that only starts like it is a different word ("gene" in "generation")
+                if found.lowerBound > result.startIndex,
+                   result.characters[result.characters.index(before: found.lowerBound)].isLetter { continue }
+                var end = found.upperBound
+                while end < result.endIndex, result.characters[end].isLetter { end = result.characters.index(after: end) }
+                guard wordEndings.contains(String(result[found.upperBound..<end].characters).lowercased()) else { continue }
+                let word = found.lowerBound..<end
+                result[word].foregroundColor = keywordColor
+                // Bold relative to the text around it, so a key term is always the same size as the words beside it
+                result[word].inlinePresentationIntent = .stronglyEmphasized
+                cursor = end
             }
         }
         if let spokenRange, spokenRange.location >= 0, spokenRange.location + spokenRange.length <= text.utf16.count {

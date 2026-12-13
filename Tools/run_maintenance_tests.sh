@@ -12,6 +12,7 @@ xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name Maintena
   "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
   "$ROOT/LitmusApp/Curriculum/CompiledCurriculumStore.swift" \
   "$ROOT/LitmusApp/Curriculum/ProgressStore.swift" \
+  "$ROOT/Tools/TestSupport/CloudBackupStub.swift" \
   "$ROOT/LitmusApp/Grading/DriftCheck.swift" \
   "$ROOT/Tools/MaintenanceTests/main.swift" \
   -o "$BUILD/maintenance-tests"

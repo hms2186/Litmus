@@ -12,7 +12,7 @@ struct ShortCard: Codable { var bullets: [String]; var terms: [String]; var sour
 
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let outURL = root.appending(path: "LitmusApp/short_cards.json")
-let urls = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
+let urls = ((FileManager.default.enumerator(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: urls)
 var done: [String: ShortCard] = (try? JSONDecoder().decode([String: ShortCard].self, from: Data(contentsOf: outURL))) ?? [:]

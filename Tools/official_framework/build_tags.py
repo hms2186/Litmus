@@ -103,7 +103,7 @@ for c in official:
                 ind["level"], ind["levelSource"] = clo["level"], "from-outcome"
 
 compiled = []
-for f in sorted(glob.glob(f"{ROOT}/LitmusApp/Compiled/*.compiled.json")):
+for f in sorted(glob.glob(f"{ROOT}/LitmusApp/Compiled/**/*.compiled.json", recursive=True)):
     d = json.load(open(f))
     area = {"Civics": "Political Science", "Political Science": "Political Science"}.get(d["subject"], d["subject"])
     compiled.append({"file": os.path.basename(f), "cls": d["gradeLevel"], "area": area, "subject": d["subject"],

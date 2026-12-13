@@ -154,7 +154,7 @@ enum FlashcardLibrary {
         DeckChapter.isInPart(chapterTitle, part: part)
     }
 
-    /// The Class 10 Social Science book a chapter is in.
+    /// The social science subject a chapter belongs to (for Class 10, the book it is in).
     static func branch(of chapterTitle: String, grade: String = "Class 10") -> SocialBranch? {
         guard let chapter = CurriculumCatalog.shared.allChapters.first(where: { $0.chapterName == chapterTitle && $0.normalizedGrade == grade }) else { return nil }
         return SocialBranch.allCases.first { $0.contains(subject: chapter.subject) }
@@ -169,7 +169,8 @@ enum FlashcardLibrary {
                 ?? "Don't just repeat the card: explain it in your own words with an example. \(concept.probe)"
             // The textbook diagrams of the concept: the first on its own card, each other on a card of its own
             let diagrams = ConceptDiagrams.diagrams(for: concept.conceptId)
-            let short = ShortCards.text(conceptId: concept.conceptId, label: concept.label, passage: concept.cardText)
+            let needed = concept.keyPoints.filter { $0.role == .core }.flatMap(\.requiredEvidence)
+            let short = ShortCards.text(conceptId: concept.conceptId, label: concept.label, passage: concept.cardText, mustHold: needed)
             let deckTerms = short.terms + terms
             var cards = [FlashcardCard(id: concept.conceptId, title: concept.label, body: short.body, imageName: diagrams.first?.image, figureCaption: diagrams.first?.title, pitfall: pitfall, keywords: deckTerms)]
             for (index, diagram) in diagrams.dropFirst().enumerated() {

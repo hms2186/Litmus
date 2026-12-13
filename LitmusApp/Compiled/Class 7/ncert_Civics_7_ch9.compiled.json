@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Civics_7_ch9.json",
-  "sourceSha256": "1acb434b36200351134c407ac873c4c708c12a629c96164336a63d148152edd8",
+  "sourceSha256": "053591498ed970e964566c64d138ab6d8e3fd552bad5fc0424e528345fb6e901",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -50,7 +50,7 @@
         188,
         189
       ],
-      "conceptHash": "c71aea29cc1cb22ed45ae439acf3d765e4d625ea11d2d5dd3e3c777efddf919d",
+      "conceptHash": "26efbc829837326afd24b09f43fbb76060804233d45630a1fd29baaeb58ad5e7",
       "cardText": "Democracy is best understood as ‘rule of the people’. This means that the source of power and authority in a democracy are the people of the country. In a school example, the students considered three ways to form a committee: everyone becomes part of the committee, the Head Teacher chooses the students herself, or the students choose their representatives through voting. The first method is hard to carry out, since decisions are difficult if everyone is on the committee. In the second, many students will not have a role and won’t have a way to ensure that their voices are heard. In the third method, students from each grade choose one representative from among themselves, which is a democratic way to choose representatives. Like the school committee, a government must create necessary rules, implement them, and ensure that everyone follows these rules. These three responsibilities are known as the functions of government. The creation of rules is called the legislative function, the implementation of rules and administration of the country is known as the executive function, and ensuring that the rules are followed is referred to as the judicial function.",
       "hint": "What are the functions of government and how are representatives chosen in a democracy?",
       "probe": "Explain the three functions of government and why democracies choose representatives.",
@@ -112,14 +112,54 @@
               "criterion": "States that creating rules is the legislative function.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which function of government is making the rules, which is putting them into practice and which is making sure they are obeyed?"
+              "followUp": "Which function of government is making the rules, which is putting them into practice and which is making sure they are obeyed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "legisl*"
+                    ],
+                    [
+                      "creati*"
+                    ],
+                    [
+                      "rule"
+                    ],
+                    [
+                      "functi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_executive_judicial",
               "criterion": "States that implementing the rules is the executive function and ensuring rules are followed is the judicial function.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which function of government is making the rules, which is putting them into practice and which is making sure they are obeyed?"
+              "followUp": "Which function of government is making the rules, which is putting them into practice and which is making sure they are obeyed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "execut*"
+                    ],
+                    [
+                      "ensuri*"
+                    ],
+                    [
+                      "judici*"
+                    ],
+                    [
+                      "implem*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -173,7 +213,7 @@
         190,
         191
       ],
-      "conceptHash": "37d3177d3bcd7e9399671e232fc5ba9cce52908a14edc119c34a07d8efb05e0a",
+      "conceptHash": "c1944027dbd79335fab2b208bd6971026de97a12d1345bdda05fb041c157b543",
       "cardText": "The government of any country evolves over time. Since countries have their own history, culture, and aspirations, it is natural that governments of different countries are different. There are four key differences between governments. First, who gets to decide that ‘this is the government’? In a democracy like India, it is the people of the country who are the source of authority, while in a theocracy, the source of authority is religious beliefs and the head of a religious institution. Second, how is the government formed? In a democracy, a government is formed usually through some kind of election, while in kingdoms, usually someone from within the family continues to rule. Third, what are the different parts of the government and what do they do? The system can be written down in a book of fundamental rules of the country, called the ‘constitution’, as in most democracies, or it can be decided by the king or queen, as in ‘monarchies’. Fourth, what is the government working for? Some governments, like the government of India, are designed to work towards equality and prosperity for all, while some other governments may be designed only for the prosperity of some families or groups.",
       "hint": "How can governments differ from one another?",
       "probe": "Explain the four key differences between governments.",
@@ -201,7 +241,28 @@
               "criterion": "States that governments differ in the source of authority: the people in a democracy, religious beliefs and religious heads in a theocracy.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In a democracy like India, who is the source of the government’s authority?"
+              "followUp": "In a democracy like India, who is the source of the government’s authority?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "author*"
+                    ],
+                    [
+                      "belief*"
+                    ],
+                    [
+                      "theocr*"
+                    ],
+                    [
+                      "head"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -227,7 +288,27 @@
               "criterion": "States that a democratic government is formed usually through elections, while in kingdoms someone from within the family continues to rule.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is a government usually formed in a democracy, and how in a kingdom?"
+              "followUp": "How is a government usually formed in a democracy, and how in a kingdom?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "usuall*"
+                    ],
+                    [
+                      "kingdo*"
+                    ],
+                    [
+                      "family*"
+                    ],
+                    [
+                      "electi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_constitution",
@@ -314,7 +395,7 @@
         191,
         192
       ],
-      "conceptHash": "176e7fc708a02334230ce199278750c56689d98df32f95e0fb730dcf5187d013",
+      "conceptHash": "2059230a5f7e12f2262800215653940cee9c4fb169ffa71b9c3be7efc7dec381",
       "cardText": "Democracy is the most popular form of government in the modern world. There are some fundamental principles of any democracy. Equality in a democracy means that every person has the right to be treated equally, with equal access to facilities like education and health, and everyone equal before the law. Freedom means that citizens have the right to make their own choices and express their opinions. Representative participation means that every person has a right to choose and elect their representatives through elections. Universal adult franchise grants every citizen above a certain age the right to vote to choose their representative. Fundamental rights of a citizen, such as the right to equality, right to freedom of speech and expression, and right against exploitation, are provided and protected in a democracy. An independent judiciary ensures that every citizen’s fundamental rights are protected and that laws are followed by the citizens and by all the parts of the government.",
       "hint": "What principles do all democracies share?",
       "probe": "Explain the fundamental principles of democracy.",
@@ -342,14 +423,56 @@
               "criterion": "States that equality in a democracy means every person has the right to be treated equally and everyone is equal before the law.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does equality mean in a democracy, and what does freedom mean?"
+              "followUp": "What does equality mean in a democracy, and what does freedom mean?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "treate*"
+                    ],
+                    [
+                      "before*"
+                    ],
+                    [
+                      "equall*"
+                    ],
+                    [
+                      "equali*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_freedom",
               "criterion": "States that freedom means citizens have the right to make their own choices and express their opinions.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does equality mean in a democracy, and what does freedom mean?"
+              "followUp": "What does equality mean in a democracy, and what does freedom mean?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "choice*"
+                    ],
+                    [
+                      "opinio*"
+                    ],
+                    [
+                      "freedo*"
+                    ],
+                    [
+                      "expres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -375,14 +498,54 @@
               "criterion": "States that representative participation means every person has the right to choose and elect their representatives through elections.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does universal adult franchise give every adult citizen?"
+              "followUp": "What does universal adult franchise give every adult citizen?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "choose*"
+                    ],
+                    [
+                      "elect"
+                    ],
+                    [
+                      "person*"
+                    ],
+                    [
+                      "right"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_franchise",
               "criterion": "States that universal adult franchise grants every citizen above a certain age the right to vote.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does universal adult franchise give every adult citizen?"
+              "followUp": "What does universal adult franchise give every adult citizen?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "franch*"
+                    ],
+                    [
+                      "grant"
+                    ],
+                    [
+                      "univer*"
+                    ],
+                    [
+                      "adult"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -405,7 +568,27 @@
               "criterion": "States that an independent judiciary protects every citizen’s fundamental rights and ensures laws are followed by all, including the government.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which institution protects fundamental rights and makes sure the government also follows the law?"
+              "followUp": "Which institution protects fundamental rights and makes sure the government also follows the law?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "judici*"
+                    ],
+                    [
+                      "ensure*"
+                    ],
+                    [
+                      "fundam*"
+                    ],
+                    [
+                      "indepe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -474,7 +657,7 @@
         192,
         193
       ],
-      "conceptHash": "dffe88186ad04fe7a599834a3f45e389ba9e422a93b2049a20c32886072873ea",
+      "conceptHash": "54b51265549089661193390237359f21727256661b857cc455fe6e683fcd2583",
       "cardText": "In a direct democracy, all the citizens of a country are directly responsible for all the rules, regulations and functions. They participate in all the decisions directly. In contemporary times, some kinds of this form are followed in a few countries, like Switzerland. The limitation of this form of government is that it is very hard to carry out in practice, particularly in larger countries. In a representative democracy, the people elect their representatives through universal adult franchise, just like in India. In this form of democracy, the people do not directly govern, but the government is always accountable to the people. Accountability in democracy means that the government is answerable to the people who have elected them. Elections are an integral part of representative democracy, and happen at regular and fixed intervals of time. In India we have general elections every five years, while in the United States of America they occur every four years.",
       "hint": "How does direct democracy differ from representative democracy?",
       "probe": "Explain direct and representative democracy and accountability.",
@@ -502,14 +685,57 @@
               "criterion": "States that in a direct democracy all the citizens directly take part in all the decisions.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why is direct democracy hard to practise in a large country?"
+              "followUp": "Why is direct democracy hard to practise in a large country?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "decisi*"
+                    ],
+                    [
+                      "citize*"
+                    ],
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "take"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_direct_limit",
               "criterion": "States that this form is very hard to carry out in practice, especially in larger countries.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why is direct democracy hard to practise in a large country?"
+              "followUp": "Why is direct democracy hard to practise in a large country?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "hard"
+                    ],
+                    [
+                      "carry",
+                      "carrie"
+                    ],
+                    [
+                      "larger*"
+                    ],
+                    [
+                      "practi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -535,14 +761,51 @@
               "criterion": "States that in a representative democracy the people elect representatives and do not directly govern.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does it mean that the government in a representative democracy is accountable?"
+              "followUp": "What does it mean that the government in a representative democracy is accountable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "elect"
+                    ],
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "repres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_accountable",
               "criterion": "States that the government is accountable, answerable to the people who elected it, with elections at regular intervals.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does it mean that the government in a representative democracy is accountable?"
+              "followUp": "What does it mean that the government in a representative democracy is accountable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "interv*"
+                    ],
+                    [
+                      "accoun*"
+                    ],
+                    [
+                      "electi*"
+                    ],
+                    [
+                      "regula*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -611,7 +874,7 @@
         195,
         196
       ],
-      "conceptHash": "03da4d68146134f5bb74f4d815d3317e47f4166aeec2c8546eee918759aac3b7",
+      "conceptHash": "4f5882595cf5a3ecf9dfe9525f80fd9f810298fcc6af6f63873df2548392d69d",
       "cardText": "Most democracies today are representative democracies, but every democracy functions differently. In a parliamentary democracy, the members of the executive are also part of the legislature. For example, in India, the prime minister and the council of ministers are also members of the parliament. The council of ministers are accountable to the legislature and continue working as long as they have the confidence of the legislature. In this form of government, people elect the legislature but not the executive. In a presidential democracy, the executive works independently of the legislature. The president is elected by the people. The president does not need to have the confidence of the legislature for his or her position. In most countries the legislature has two houses, the Upper House and the Lower House. In India, the Lower House is called the Lok Sabha, and the Upper House is called the Rajya Sabha. Separation of Power means that the three organs of the government — Legislature, Executive, and Judiciary — work independently and do not interfere in each other’s functions.",
       "hint": "How do parliamentary and presidential democracies differ?",
       "probe": "Compare parliamentary and presidential democracy and explain the two Houses and separation of power.",
@@ -639,14 +902,56 @@
               "criterion": "States that in a parliamentary democracy the members of the executive are also part of the legislature, as in India.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which type of democracy is India, and how is its executive related to the legislature?"
+              "followUp": "Which type of democracy is India, and how is its executive related to the legislature?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "execut*"
+                    ],
+                    [
+                      "parlia*"
+                    ],
+                    [
+                      "legisl*"
+                    ],
+                    [
+                      "member*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_confidence",
               "criterion": "States that the council of ministers continues only while it has the confidence of the legislature.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which type of democracy is India, and how is its executive related to the legislature?"
+              "followUp": "Which type of democracy is India, and how is its executive related to the legislature?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "counci*"
+                    ],
+                    [
+                      "confid*"
+                    ],
+                    [
+                      "minist*"
+                    ],
+                    [
+                      "legisl*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -672,7 +977,27 @@
               "criterion": "States that in a presidential democracy the executive works independently of the legislature and the president is elected by the people.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is the head of the executive chosen in a presidential democracy, and on whom does he or she depend?"
+              "followUp": "How is the head of the executive chosen in a presidential democracy, and on whom does he or she depend?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "presid*"
+                    ],
+                    [
+                      "presid*"
+                    ],
+                    [
+                      "execut*"
+                    ],
+                    [
+                      "legisl*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -696,7 +1021,27 @@
               "criterion": "States that in India the Lower House is the Lok Sabha and the Upper House the Rajya Sabha.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do we call the arrangement in which the legislature, executive and judiciary work independently?"
+              "followUp": "What do we call the arrangement in which the legislature, executive and judiciary work independently?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sabha"
+                    ],
+                    [
+                      "rajya"
+                    ],
+                    [
+                      "upper"
+                    ],
+                    [
+                      "house"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_separation",
@@ -761,7 +1106,7 @@
         197,
         198
       ],
-      "conceptHash": "24d6058edfc0570441a8d3020691edb8495475e2d37ddf7ce786ffba1318f842",
+      "conceptHash": "07f6002f9a3a80fe6e0505e249a9f94249c9111ce349f44c72bbad1d6c63b982",
       "cardText": "A republic is a form of government in which the head of state is elected and is not a hereditary monarch. This was the case in at least two of India’s ancient mahājanapadas. In the Vajji mahājanapada, the Lichchhavi clan, in particular, practised collective decision-making, and leaders were chosen based on merit rather than birth. Key positions were filled through elections, and representatives from various clans met regularly to address issues. As a result, such states have been called early republics. The voice of the common people has been valued in India through the ages, even when the power was in the hands of a king or queen. A remarkable example from the Chola period is seen in the Uttaramerur inscriptions from the 10th century CE in Tamil Nadu, which provide us with details about the election of members to the village sabhā. We learn about the election process, including sealed ballot boxes, qualifications of members, their duties, and also the conditions that could lead to their dismissal. For instance, members would be immediately removed if found to have indulged in any corruption.",
       "hint": "What is a republic, and how did early India have elections?",
       "probe": "Explain what a republic is and describe the early republics and the Uttaramerur inscriptions.",
@@ -796,7 +1141,28 @@
               "criterion": "States that in Vajji the Lichchhavi clan chose leaders by merit rather than birth, so such states were called early republics.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What makes a government a republic, and which ancient mahājanapada’s Lichchhavi clan practised it?"
+              "followUp": "What makes a government a republic, and which ancient mahājanapada’s Lichchhavi clan practised it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "lichch*"
+                    ],
+                    [
+                      "vajji"
+                    ],
+                    [
+                      "merit"
+                    ],
+                    [
+                      "clan"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -885,7 +1251,7 @@
         200,
         201
       ],
-      "conceptHash": "cfc84c600b00d4ddcb86c035ecc6643d9187c6db9e437430860bd271260851b4",
+      "conceptHash": "a7f8110f8439315717518d646162538c5249930a0cbd1b6157d4283417e653a1",
       "cardText": "As empires were built and expanded across India, kings began to gain immense power. Yet, they relied on a council of ministers and a network of officials to help them govern the empire. In many parts of India, the power of the raja was neither absolute nor beyond question. The king was expected to make decisions while staying within the limits of rājadharma; this meant ruling according to dharma and ensuring the welfare of all people. A monarchy is the type of government that is ruled by a monarch. Kings and queens are called monarchs, who exercise their sovereign power. Monarchies are usually hereditary. In an absolute monarchy the monarch has complete control in the making of laws, ensuring that they are followed and adjudicating when they are not. Saudi Arabia is an example of an absolute monarchy. In a constitutional monarchy, such as the United Kingdom, the head of the state is the king or queen, but he or she has only nominal power and the real power of the executive is exercised by the prime minister. The legislative power is exercised by the parliament.",
       "hint": "What is a monarchy and what are its types?",
       "probe": "Explain monarchy, rājadharma and the difference between absolute and constitutional monarchy.",
@@ -913,7 +1279,28 @@
               "criterion": "States that a monarchy is a type of government ruled by a monarch, a king or queen, and is usually hereditary.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is the next ruler usually chosen in a monarchy?"
+              "followUp": "How is the next ruler usually chosen in a monarchy?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "queen"
+                    ],
+                    [
+                      "heredi*"
+                    ],
+                    [
+                      "ruled"
+                    ],
+                    [
+                      "monarc*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -963,14 +1350,54 @@
               "criterion": "States that in an absolute monarchy the monarch has complete control in making laws and ensuring they are followed.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In which kind of monarchy does an elected parliament make the laws and a prime minister run the executive?"
+              "followUp": "In which kind of monarchy does an elected parliament make the laws and a prime minister run the executive?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "absolu*"
+                    ],
+                    [
+                      "monarc*"
+                    ],
+                    [
+                      "comple*"
+                    ],
+                    [
+                      "contro*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_constitutional",
               "criterion": "States that in a constitutional monarchy the king or queen has only nominal power, and the prime minister and parliament hold real power.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In which kind of monarchy does an elected parliament make the laws and a prime minister run the executive?"
+              "followUp": "In which kind of monarchy does an elected parliament make the laws and a prime minister run the executive?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "queen"
+                    ],
+                    [
+                      "prime"
+                    ],
+                    [
+                      "real"
+                    ],
+                    [
+                      "nomina*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1025,7 +1452,7 @@
         203,
         204
       ],
-      "conceptHash": "a38fce6a0319de676899f778d10df9e7c72131ca2de022882045d4c9181e8568",
+      "conceptHash": "1201696b333917dc4b21569e2eeeca2d8e814ce3bf7e9220e53e4ac25498cf04",
       "cardText": "A theocracy is a form of government where the country is ruled by the rules of religion and religious leaders. Iran has a unique political system combining elements of both a theocratic and democratic governance; its Supreme Leader, who has the ultimate authority over the legislature, executive and judiciary, is selected by a group of Islamic clerics and his term is for life. Other theocracies currently in existence include Afghanistan and Vatican City. A dictatorship is a form of government in which one person, or a small group, possesses absolute power — they do not have any limits imposed on them by a constitution or law. Adolf Hitler, soon after being appointed Chancellor of Germany in 1933, passed laws that gave him full power and eliminated the opposition. He was responsible for the killing of at least six million Jews, known as the ‘Holocaust’, and was the cause of World War II. The word ‘oligarchy’ is of Greek origin, where olígos means a few and árkhō means to rule or command. It is a type of government where a small, powerful group makes all the important decisions; usually they are wealthy families or influential people.",
       "hint": "What are theocracy, dictatorship and oligarchy?",
       "probe": "Explain theocracy, dictatorship and oligarchy with examples.",
@@ -1053,7 +1480,28 @@
               "criterion": "States that a theocracy is ruled by the rules of religion and religious leaders.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "By whose rules is a theocracy governed? Name one."
+              "followUp": "By whose rules is a theocracy governed? Name one.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "theocr*"
+                    ],
+                    [
+                      "leader*"
+                    ],
+                    [
+                      "ruled"
+                    ],
+                    [
+                      "religi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1103,7 +1551,27 @@
               "criterion": "States that an oligarchy is a government where a small, powerful group, usually wealthy families or influential people, makes all the important decisions.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who makes the important decisions in an oligarchy?"
+              "followUp": "Who makes the important decisions in an oligarchy?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "oligar*"
+                    ],
+                    [
+                      "wealth*"
+                    ],
+                    [
+                      "powerf*"
+                    ],
+                    [
+                      "influe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1157,8 +1625,8 @@
         206,
         207
       ],
-      "conceptHash": "8a6b5cdc544a94f0bb2445d450fafcdb84f125eee1f24fae10239f3eaff3fe8c",
-      "cardText": "These different types of governments show us that democracy is not the only way in which countries are governed. But in most countries, democracy is considered to be a better form of government than others. In a genuine democracy, the people can lead their everyday lives in the way they want. They can choose what to speak, what to wear, what beliefs to follow, and how to express themselves. All of this can be done in a democracy until and unless it harms someone else’s rights. In a democratic government, the people choose their government. The government is accountable for protecting the rights of its people and is responsible for providing basic needs to its citizens. If the government does not perform its functions properly, the people can change their representatives through elections. This ensures that there is a constant check of what the government does. Even democracies have their problems. Issues such as corruption, wealth disparity, excessive control by a few over democratic institutions, erosion of the judiciary’s independence, and manipulation of information channels can cause hurdles in achieving the ideals of democracy. We should remain vigilant.",
+      "conceptHash": "0e09d037f9e504bd46e7d65ce62942551d51af747469efd180512b31e78c2628",
+      "cardText": "The different types of governments show us that democracy is not the only way in which countries are governed. But in most countries, democracy is considered to be a better form of government than others. In a genuine democracy, the people can lead their everyday lives in the way they want. They can choose what to speak, what to wear, what beliefs to follow, and how to express themselves. All of this can be done in a democracy until and unless it harms someone else’s rights. In a democratic government, the people choose their government. The government is accountable for protecting the rights of its people and is responsible for providing basic needs to its citizens. If the government does not perform its functions properly, the people can change their representatives through elections. This ensures that there is a constant check of what the government does. Even democracies have their problems. Issues such as corruption, wealth disparity, excessive control by a few over democratic institutions, erosion of the judiciary’s independence, and manipulation of information channels can cause hurdles in achieving the ideals of democracy. We should remain vigilant.",
       "hint": "Why is democracy considered better than other forms of government?",
       "probe": "Explain why democracy matters and what challenges it faces.",
       "relevanceCheck": {
@@ -1185,7 +1653,28 @@
               "criterion": "States that in a democratic government the people choose their government, which is accountable for protecting their rights.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What can people do if a democratic government does not perform its functions properly?"
+              "followUp": "What can people do if a democratic government does not perform its functions properly?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "choose*"
+                    ],
+                    [
+                      "accoun*"
+                    ],
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "right"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_g7ch9_change_reps",

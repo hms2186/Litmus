@@ -9,7 +9,7 @@ import Foundation
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let setURL = root.appending(path: "LitmusApp/Resources/Evaluation/drift_set.json")
 let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: setURL))
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
+let compiled = ((FileManager.default.enumerator(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 

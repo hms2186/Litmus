@@ -162,8 +162,27 @@ nonisolated enum NLTokenizerShim {
     static func sentences(_ text: String) -> [String] {
         let tokenizer = NLTokenizer(unit: .sentence)
         tokenizer.string = text
-        return tokenizer.tokens(for: text.startIndex..<text.endIndex)
-            .map { String(text[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { $0.count > 15 }
+        var pieces: [String] = []
+        for range in tokenizer.tokens(for: text.startIndex..<text.endIndex) {
+            let piece = String(text[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let first = piece.first else { continue }
+            // "etc." ends no sentence when what follows is its closing bracket or goes on in small letters
+            if !pieces.isEmpty, ")],;:".contains(first) {
+                pieces[pieces.count - 1] += piece
+            } else if let last = pieces.last, first.isLowercase || endsInsideName(last) {
+                pieces[pieces.count - 1] += " " + piece
+            } else {
+                pieces.append(piece)
+            }
+        }
+        return pieces.filter { $0.count > 15 }
+    }
+
+    /// The tokenizer stops after "Dr." and after initials such as "B.R.", in the middle of a name.
+    private static func endsInsideName(_ piece: String) -> Bool {
+        guard let word = piece.split(whereSeparator: { $0.isWhitespace || $0 == "(" }).last else { return false }
+        if ["Dr.", "Mr.", "Mrs.", "Prof.", "St."].contains(String(word)) { return true }
+        let initials = word.split(separator: ".", omittingEmptySubsequences: false).dropLast()
+        return word.hasSuffix(".") && initials.count >= 2 && initials.allSatisfy { $0.count == 1 && $0.first?.isUppercase == true }
     }
 }

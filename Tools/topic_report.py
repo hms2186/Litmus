@@ -67,7 +67,7 @@ def build(card_path):
     skip = dict(dp.SKIP_LOG)
     lab = load_labelled(); card = load_card(card_path)
     recs = []
-    for f in sorted(glob.glob("LitmusApp/Resources/Chapters/*.json")):
+    for f in sorted(glob.glob("LitmusApp/Resources/Chapters/**/*.json", recursive=True), key=os.path.basename):
         fn = os.path.basename(f); d = json.load(open(f))
         for t in d["topics"]:
             for c in t["concepts"]:

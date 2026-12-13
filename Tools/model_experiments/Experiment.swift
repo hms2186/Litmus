@@ -326,7 +326,7 @@ setvbuf(stdout, nil, _IOLBF, 0) // line-buffered, so a piped run shows each resu
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let only = CommandLine.arguments.count > 2 ? Set(CommandLine.arguments[2].split(separator: ",").map(String.init)) : nil
 let set = try JSONDecoder().decode(DriftSet.self, from: Data(contentsOf: root.appending(path: "LitmusApp/Resources/Evaluation/drift_set.json")))
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
+let compiled = ((FileManager.default.enumerator(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 struct TagFile: Decodable { struct Ind: Decodable { let text: String; let level: String? }; struct Tag: Decodable { let status: String; let indicators: [Ind]? }; let tags: [String: Tag] }

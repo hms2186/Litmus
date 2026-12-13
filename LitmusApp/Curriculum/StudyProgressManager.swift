@@ -421,15 +421,15 @@ public final class StudyProgressManager: ObservableObject {
         return sessions.filter { $0.date >= start }.count
     }
 
-    /// Topics whose latest session still has something to work on.
-    public var topicsToRevisit: Int {
+    /// Topics whose latest session still has something to work on, newest first.
+    public func weakTopics() -> [StudySession] {
         var seen = Set<String>()
-        var count = 0
-        for record in sessions where seen.insert(record.topic).inserted {
-            if record.reviewNote != nil { count += 1 }
-        }
-        return count
+        // Every topic is noted as seen before its note is looked at: only the latest session of a topic decides
+        return sessions.filter { seen.insert($0.topic).inserted && $0.reviewNote != nil }
     }
+
+    /// How many topics still have something to work on.
+    public var topicsToRevisit: Int { weakTopics().count }
 
     /// Clears the activity history (streaks, study minutes, sessions). Coins stay.
     public func clearStudyData() {

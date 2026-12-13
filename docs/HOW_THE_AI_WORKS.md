@@ -26,9 +26,9 @@ written from the chapter) can overrule it, but only up to "Likely mastered".
 
 ## What the curriculum looks like
 
-63 chapter files (Class 10: Science 13, Civics 5, Economics 5, Geography 7, History 5; Class 9: Science 13, Social
-Science 15) are compiled into **961 concepts**. A concept has key points (3,196 in all; 2,259 are *core*, the rest
-*supporting*), and each key point has checks. There are 3,073 *required* checks, 825 common misconceptions, and "cause
+149 chapter files (Class 6: 26, Class 7: 32, Class 8: 28, Class 9: 28, Class 10: 35; Science and Social Science in each)
+are compiled into **1,569 concepts**. A concept has key points (4,682 in all; 3,591 are *core*, the rest
+*supporting*), and each key point has checks. There are 4,920 *required* checks, 1,433 common misconceptions, and "cause
 link" checks (`lnk_`) that need a real cause and effect. The checks are written from the textbook text and every
 evidence quote in the data is verified against the extracted book by the compiler.
 
@@ -50,7 +50,9 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
    chapter, the topic and the NCERT passage as the source of truth; misconception and relevance checks are given only a
    role line, because the passage made the model less willing to report what a student said.
 5. **Keyword guard (code).** A list of terms with no statements ("reactants, products, coefficients...") has no
-   finite verb (`NLTagger`) and cannot pass, however the model answered.
+   finite verb (`NLTagger`) and cannot pass, however the model answered. A running app can find itself without the
+   tagger's word classes (seen in the iPad simulator); the code then uses a simpler, stricter sentence test
+   (`CodeGrader.readsAsStatement`) so that a correct answer can still pass.
 6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
    wording.
 7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4

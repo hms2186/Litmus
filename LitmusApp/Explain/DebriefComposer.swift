@@ -77,7 +77,13 @@ nonisolated enum DebriefComposer {
         var missing = missingLine(report, gaps: gaps, passing: passing, concept: concept, answers: answers)
         // What the learner could have said, written out in the lesson's own words, so a gap is never only "one idea"
         if !passing, let points, points.hasGaps {
-            let could = couldSay(points)
+            // A plain "not passed" ends the attempt: the next answer is graded on its own, so it has to say all of it
+            let startsOver: Bool
+            switch outcome {
+            case .partial?, .notYet?: startsOver = true
+            default: startsOver = false
+            }
+            let could = couldSay(points, startsOver: startsOver)
             missing = report.corrections.isEmpty ? could : missing + "\n\nAlso needed to pass:" + could.drop { $0 != "\n" }
         }
         return DebriefRows(
@@ -117,12 +123,13 @@ nonisolated enum DebriefComposer {
         lead + points.map { "\n• " + $0 }.joined()
     }
 
-    private static func couldSay(_ points: LessonPoints) -> String {
+    private static func couldSay(_ points: LessonPoints, startsOver: Bool) -> String {
+        let ask = startsOver ? "To pass, explain it all again and add" : "To pass, say"
         if points.needed.isEmpty, points.choices.count == 1, let choice = points.choices.first {
-            return list("To pass, say at least \(choice.count) of these clearly:", choice.points.map(stop))
+            return list("\(ask) at least \(choice.count) of these clearly:", choice.points.map(stop))
         }
         let choices = points.choices.map { "At least \($0.count) of these: " + $0.points.map(whole).joined(separator: "; ") + "." }
-        return list("To pass, say these clearly:", points.needed.map(stop) + choices)
+        return list(startsOver ? "\(ask):" : "\(ask) these clearly:", points.needed.map(stop) + choices)
     }
 
     // MARK: Right

@@ -16,6 +16,7 @@ xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name AppFlowT
   "$ROOT/LitmusApp/Explain/FeedbackPhrasing.swift" \
   "$ROOT/LitmusApp/Explain/DebriefComposer.swift" \
   "$ROOT/LitmusApp/Curriculum/ProgressStore.swift" \
+  "$ROOT/Tools/TestSupport/CloudBackupStub.swift" \
   "$ROOT/Tools/AppFlowTests/main.swift" \
   -o "$BUILD/app-flow-tests"
 "$BUILD/app-flow-tests" "$ROOT/LitmusApp/Compiled"

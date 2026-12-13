@@ -28,7 +28,7 @@ weak.
 - A native **SwiftUI** app for **iPad and iPhone** (`TARGETED_DEVICE_FAMILY = 1,2`), pure SwiftUI, no third-party
   packages, Swift 5 language mode with **MainActor default isolation** (so non-UI types are marked `nonisolated`).
   About 26,000 lines of Swift across `LitmusApp/`, `LitmusWidgets/` and `Shared/`.
-- A study companion for **NCERT Class 9 and 10** (Science, and Social Science: Civics, Economics, Geography, History).
+- A study companion for **NCERT Class 6 to 10** (Science, and Social Science: Civics, Economics, Geography, History).
   Idea: the Feynman method. The student runs a focus timer, then *explains* the topic by voice, handwriting (Apple
   Pencil) or typing. An **on-device** model, wrapped in deterministic code, grades the explanation against a compiled
   curriculum and gives feedback. Nothing leaves the device.
@@ -39,10 +39,10 @@ weak.
   API on 26+ and a material/bordered fallback before.
 - Bundle ids `dev.Mohith.Litmus` and `dev.Mohith.Litmus.LitmusWidgets`. App Group used in code:
   `group.dev.Mohith.Litmus` (`Shared/LitmusWidgetData.swift`).
-- **Entitlements, as checked in:** `Litmus.entitlements` holds only the iCloud key-value identifier; `LitmusWidgets.entitlements`
-  is empty. Family Controls (Screen Time blocking) and the App Group are used in code but are **not** listed in these
-  files, so they have to be added as capabilities before a device or TestFlight build. Family Controls distribution
-  also needs Apple's approval. This is unverified on a device.
+- **Entitlements, as checked in:** `Litmus.entitlements` holds the iCloud key-value identifier and the App Group;
+  `LitmusWidgets.entitlements` holds the App Group. Family Controls (Screen Time blocking) is used in code but is **not**
+  listed, so it has to be added as a capability before app blocking can work, and distribution also needs Apple's
+  approval. Signed device and TestFlight builds are unverified.
 - Not a git-pushed or released app yet: heading to TestFlight.
 
 ## 2. USER-FACING FLOW
@@ -74,9 +74,9 @@ tips (`DesignSystem/LitmusTips.swift`) guide new learners.
   (`Grading/AppMaintenance.swift`).
 - **iCloud** (`LitmusApp/Curriculum/CloudBackup.swift`): a small progress summary (no transcripts) in the iCloud key-value store.
 - **Compiled curriculum**: `LitmusApp/Compiled/*.compiled.json`, loaded by `CompiledCurriculumStore` into
-  `CompiledChapter` / `CompiledConcept` (`LitmusApp/Curriculum/CompiledCurriculum.swift`). Current content: **63 chapters, 961
-  concepts, 3,196 key points (2,259 core, the rest supporting), 3,073 required checks, 825 misconceptions**, and
-  **2,004 required checks carrying `acceptedPhrasings` rules** (1,902 derived and 102 hand written; one hand-written check has two rules). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
+  `CompiledChapter` / `CompiledConcept` (`LitmusApp/Curriculum/CompiledCurriculum.swift`). Current content: **149 chapters, 1,569
+  concepts, 4,682 key points (3,591 core, the rest supporting), 4,920 required checks, 1,433 misconceptions**, and
+  **3,213 required checks carrying `acceptedPhrasings` rules** (3,111 derived and 102 hand written; one hand-written check has two rules). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
   compiles and checks them, including that every evidence quote exists in the extracted textbook text.
 - **Widgets**: `Timer/WidgetSync.swift` writes a snapshot to the App Group defaults for `LitmusHomeWidgets`.
 
@@ -95,7 +95,7 @@ Pipeline: `AnswerSorter` → `AttemptMachine` → `GradingCoordinator` → `Rule
   30 s in total, then keyword fallback.
 - **Layers, in order:** sorter (empty/unclear/"don't know"/off topic) → model screening of the concept's checks in batches
   (key-point and cause-link checks get the NCERT passage; misconception/relevance checks do not) → keyword-stuffing guard
-  (a list of terms with no finite verb cannot pass; checked with NLTagger) → re-check of a blocking "no" in lenient
+  (a list of terms with no finite verb cannot pass; checked with NLTagger, or with a simpler word-list test when the tagger has no word classes) → re-check of a blocking "no" in lenient
   wording → quote proof (every counted "yes" needs a verbatim quote of 4+ words, a full statement, confirmed by the model in
   context; misconception confirmation is two-sided) → **evidence lift** (`supportWithEvidence`: the student's own sentence
   contains the textbook evidence phrase, not negated) → **phrase-rule lift** (`supportWithPhrasing`) → `RuleEngine.decide`.
@@ -134,7 +134,7 @@ on-device model on one Mac (OS 27 family). The iOS 26 model has not been measure
   Those answers were written after the rules, so treat that gain as an upper bound.
 - **Card-text test** (each of the 961 topics' own `cardText` given as the answer, real model; `cardText` is also the passage the
   key-point checks are judged against; run with `Tools/model_experiments/cardtext_all_set.json`, results in
-  `docs/benchmarks/card_text_run_2026-12-11.jsonl`, per-topic table in `docs/benchmarks/topic_report_2026-12-11.md`):
+  `docs/benchmarks/card_text_run_2026-12-11.jsonl`):
   879 of 961 passed at first, **905 of 961** after the card text of 27 topics was extended with missing key-point sentences
   (26 of those 27 now pass; labelled answers of those topics: correct 11 → 12 of 27, others 0 of 52 pass, wrong-topic 0 of 59).
   Failure rate was 4.0% where all evidence phrases are in the card and 20.6% where under 60% are. 14 other extended cards were
@@ -153,14 +153,14 @@ on-device model on one Mac (OS 27 family). The iOS 26 model has not been measure
 - `Tools/run_regression_gate.sh`, `Tools/run_release_eval.sh`, `Tools/release/release_gate.py`: model-based gates.
 - `Tools/model_experiments/run.sh <mode>`: `stress` (end to end on an answer set), `phrasecheck` and `gate` (no model),
   older prompt-comparison modes. `Tools/run_benchmark.sh` and `Tools/benchmark_summary.py`: the standing benchmark.
-- `Tools/derive_phrasings.py`, `Tools/validate_chapter_v3.py`, `Tools/compile_curriculum.py`, `Tools/chapters/*.py`, and (no model) `Tools/topic_report.py`
+- `Tools/derive_phrasings.py`, `Tools/validate_chapter_v3.py`, `Tools/compile_curriculum.py`, `Tools/chapters/dsl.py`, and (no model) `Tools/topic_report.py`
   (per-topic report) and `Tools/lint_chapter.py` (checks a new chapter file, used with the templates in `docs/templates/`).
 - Policy: model runs are repeatable for the same input, so only affected rows are re-run; never two model runs at once;
   changes are accepted only if the benchmark shows no regression; nothing is committed or pushed by tooling.
 
 ## 7. HONEST WEAKNESSES TO INCLUDE
 
-- Accuracy evidence is developer-written answers only; no real-student data and no teacher review of the 63 chapters or of
+- Accuracy evidence is developer-written answers only; no real-student data and no teacher review of the 149 chapters or of
   the derived rules.
 - iOS 26's model has not been measured; numbers are from a Mac with the OS 27 model, and wording of borderline answers moves
   between runs and between Mac, iPad and simulator.
@@ -172,7 +172,7 @@ on-device model on one Mac (OS 27 family). The iOS 26 model has not been measure
   distinctive words, more than 4 parts, examples that are the content, or the gate rejected the candidate).
 - Rules can move a keyword-style answer up one non-passing state; none passed.
 - `cardText` is the model's source of truth: 331 key points (168 core) in 208 topics are mostly absent from their card, and 9 topics fail their own card because the model reads a contrasting or negated misconception sentence as asserted.
-- Entitlements for Family Controls and the App Group are not in the checked-in files (see section 1).
+- The Family Controls entitlement is not in the checked-in files (see section 1).
 - Several large view files mix layout, state and logic; `StudyProgressManager` keeps progress in UserDefaults with a manual
   profile namespace.
 - Speech recognition, Screen Time and Live Activity behaviour depends on permissions that are not proven here.

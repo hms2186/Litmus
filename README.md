@@ -15,7 +15,7 @@ Litmus is built on the Feynman technique: you understand an idea when you can ex
 
 Everything runs on the device. Speech recognition, handwriting recognition and grading use Apple frameworks and the on-device Foundation Models, so a student's answers never leave the iPad.
 
-The app covers the NCERT syllabus for Class 9 and Class 10 Science, and for Class 10 Social Science (Civics, Economics, Geography and History).
+The app covers NCERT Science and Social Science (Civics, Economics, Geography and History) for Class 6 to Class 10.
 
 ## Configure the sample code project
 

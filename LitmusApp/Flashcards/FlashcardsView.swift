@@ -687,12 +687,12 @@ struct FlashcardsView: View {
         var id: String { title }
     }
 
-    /// Class 10 Social Science is grouped by its four books, Class 9 by its two parts. A chapter that belongs to
-    /// neither is kept under "Other", so no deck is ever left out.
+    /// Class 9 Social Science is grouped by its two parts; Class 10 by its four books, and Classes 6 to 8 by the same
+    /// four subjects. A chapter that belongs to none is kept under "Other", so no deck is ever left out.
     private var groups: [DeckGroup] {
         let named: [DeckGroup] = grade == "Class 9"
             ? SocialPart.allCases.map { part in DeckGroup(title: part.rawValue, chapters: chapters.filter { FlashcardLibrary.isInPart($0.title, part: part) }) }
-            : SocialBranch.allCases.map { branch in DeckGroup(title: branch.rawValue, chapters: chapters.filter { FlashcardLibrary.branch(of: $0.title) == branch }) }
+            : SocialBranch.allCases.map { branch in DeckGroup(title: branch.rawValue, chapters: chapters.filter { FlashcardLibrary.branch(of: $0.title, grade: grade) == branch }) }
         let placed = Set(named.flatMap { $0.chapters.map(\.id) })
         let rest = chapters.filter { !placed.contains($0.id) }
         return (named + [DeckGroup(title: "Other", chapters: rest)]).filter { !$0.chapters.isEmpty }
@@ -884,7 +884,8 @@ struct NarratedText: View {
         var current = ""
         var start = 0
         var offset = 0
-        for character in text {
+        for position in text.indices {
+            let character = text[position]
             let width = String(character).utf16.count
             // Space or a line break between two sentences belongs to neither: it would indent the next one
             if current.isEmpty && character.isWhitespace {
@@ -894,7 +895,7 @@ struct NarratedText: View {
             }
             current.append(character)
             offset += width
-            if ".!?\n".contains(character) {
+            if character == "\n" || (".!?".contains(character) && Self.endsSentence(text, at: position)) {
                 result.append(Sentence(id: result.count, text: current, location: start))
                 current = ""
                 start = offset
@@ -902,6 +903,21 @@ struct NarratedText: View {
         }
         if !current.isEmpty { result.append(Sentence(id: result.count, text: current, location: start)) }
         sentences = result
+    }
+
+    /// Abbreviations and dotted initials that are followed by a capital or a number without ending the sentence.
+    private static let abbreviations: Set<String> = ["Dr", "Mr", "Mrs", "St", "Prof", "Fig", "No", "vs", "approx", "e.g", "i.e"]
+
+    /// A full stop ends a sentence only when the text ends there or a new sentence follows: not in "1.676 m", "i.e. the",
+    /// "etc.), a bigger area", "Fig. 3" or initials such as "B.R. Ambedkar".
+    private static func endsSentence(_ text: String, at position: String.Index) -> Bool {
+        let rest = text[text.index(after: position)...]
+        guard let next = rest.first else { return true }
+        guard next.isWhitespace else { return false }
+        if let following = rest.first(where: { !$0.isWhitespace }), following.isLowercase { return false }
+        let word = String(text[..<position].reversed().prefix { $0.isLetter || $0 == "." }.reversed())
+        let initials = word.contains(".") && word.split(separator: ".").allSatisfy { $0.count == 1 && $0.first?.isUppercase == true }
+        return !initials && !abbreviations.contains(word)
     }
 
     private func index(of range: NSRange?) -> Int? {

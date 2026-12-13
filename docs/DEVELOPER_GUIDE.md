@@ -153,7 +153,7 @@ answer ──▶ AnswerSorter ──▶ AttemptMachine ──▶ GradingCoordina
 1. **`AnswerSorter`** (in `AttemptMachine.swift`) decides whether an answer can be graded at all: empty, unintelligible, "I don't know" and off-topic answers never reach grading.
 2. **`AttemptMachine`** is a pure state machine: `ready`, `grading`, `awaitingFollowUp`, `correcting`, `finished` and the re-prompt states. The view model feeds events in and reads the state out.
 3. **`GradingCoordinator`** turns an answer into checked results. Every layer has a switch in `GradingSettings`, with the measurement that decided it documented next to the switch. In order: the code checks; the model graders in parallel batches (15 s a batch, 30 s in all; omitted IDs are retried once; a failed or timed-out batch falls back to keyword matching); the keyword-stuffing guard; the re-check of a blocking "no"; the proof of every counted "yes" (a verbatim quote of at least four words, confirmed in context); the evidence lift and the phrase-rule lift (below); and `dropUnbackedYeses`.
-4. **`Graders`**: `CodeGrader` (checks that need no model: finite verb, keyword stuffing, term lists), `ModelGrader` (the on-device model through a `ModelTransport`; its replies are checked, unknown IDs are dropped and anything that is not clearly true counts as "left out") and `LexicalGrader` (phrase matching and the fallback, never says no).
+4. **`Graders`**: `CodeGrader` (checks that need no model: finite verb, keyword stuffing, term lists; `readsAsStatement` stands in for the finite-verb test when `NLTagger` returns no word classes, and `LitmusApp.init` asks for that language data at launch), `ModelGrader` (the on-device model through a `ModelTransport`; its replies are checked, unknown IDs are dropped and anything that is not clearly true counts as "left out") and `LexicalGrader` (phrase matching and the fallback, never says no).
    The grader prompts are built from the compiled chapter (`GradingContext`): the key-point and cause-link checks are told the class, subject, chapter, topic and the NCERT textbook passage as the source of truth; the misconception, relevance, comparison and quote checks get only the role line (the passage made the model less willing to report what a student said).
 5. **`RubricMatrix`** holds the PARAKH level mapping and the code layers that may overrule a model "no" (never to "Mastered"):
    - `supportWithEvidence`: the student's own sentence contains the textbook evidence phrase, not negated.
@@ -182,7 +182,7 @@ Transcripts are stored only on the device.
 
 ## The curriculum
 
-Chapters are authored as JSON in `LitmusApp/Resources/Chapters/ncert_*.json` and compiled to `LitmusApp/Compiled/*.compiled.json`, which the app loads from its bundle (`CompiledCurriculumStore`). A file written by an unsupported compiler version is refused as a whole, so no chapter is half-understood. The current content is 63 chapters, 961 concepts, 3,196 key points (2,259 core), 3,073 required checks, 825 misconceptions and 2,004 checks that carry phrase rules.
+Chapters are authored as JSON in `LitmusApp/Resources/Chapters/ncert_*.json` and compiled to `LitmusApp/Compiled/*.compiled.json`, which the app loads from its bundle (`CompiledCurriculumStore`). A file written by an unsupported compiler version is refused as a whole, so no chapter is half-understood. The current content is 149 chapters, 1,569 concepts, 4,682 key points (3,591 core), 4,920 required checks, 1,433 misconceptions and 3,213 checks that carry phrase rules. Class 6 to 8 chapters are in the `Class 6/` to `Class 8/` folders; every tool that reads chapters looks into them.
 
 | Content | Chapters |
 |---|---|
@@ -191,20 +191,23 @@ Chapters are authored as JSON in `LitmusApp/Resources/Chapters/ncert_*.json` and
 | Class 10 Civics, Economics, History | 5 each |
 | Class 10 Geography | 7 |
 | Class 9 Social Science (`ncert_ss_9`, `ncert_ss2_9`) | 9 + 6 |
+| Class 8 Science, Social Science | 13, 15 |
+| Class 7 Science, Social Science | 12, 20 |
+| Class 6 Science, Social Science | 12, 14 |
 
-**The card text is the grading passage.** `cardText` of a concept is shown to the model as the source of truth for its key-point and cause-link checks (`GradingContext.passage`), and the in-app class test (`ClassTestRunner`) uses it as the "textbook" answer. It is not shown to students as a study card. A check can only be met if the card states its idea, so write or extend the card until it states every key point and every `requiredEvidence` phrase (`Tools/lint_chapter.py` checks this for new chapters). When a card is extended, add to the end, never in the middle: `ShortCards` builds the flashcard sentences from the start of the card. After any card change, run the card test on the topic (its own card as the answer, expected to pass; see [JSON_IMPROVEMENT_REPORT.md](JSON_IMPROVEMENT_REPORT.md)) and its labelled answers.
+**The card text is the grading passage.** `cardText` of a concept is shown to the model as the source of truth for its key-point and cause-link checks (`GradingContext.passage`), and the in-app class test (`ClassTestRunner`) uses it as the "textbook" answer. It is not shown to students as a study card. A check can only be met if the card states its idea, so write or extend the card until it states every key point and every `requiredEvidence` phrase (`Tools/lint_chapter.py` checks this for new chapters). When a card is extended, add to the end, never in the middle: `ShortCards` builds the flashcard sentences from the start of the card. A topic without a hand-made short card (all of Class 6 to 8) shows the first sentences and then every later sentence that holds a `requiredEvidence` phrase of a core key point, so the study card never leaves out something needed to pass. After any card change, run the card test on the topic (its own card as the answer, expected to pass; see [JSON_IMPROVEMENT_REPORT.md](JSON_IMPROVEMENT_REPORT.md)) and its labelled answers.
 
-New classes (6 to 8): [ADDING_CLASSES_6_TO_8.md](ADDING_CLASSES_6_TO_8.md), with a template and format guide in `docs/templates/`.
+Class 6 to 8 status and what is still missing: [ADDING_CLASSES_6_TO_8.md](ADDING_CLASSES_6_TO_8.md), with a template and format guide in `docs/templates/`.
 
 To add or change a chapter:
 
 ```bash
-python3 -I Tools/chapters/sci10_1.py        # build a chapter from its compact description
+# edit the chapter file in LitmusApp/Resources/Chapters/, then:
 python3 -I Tools/compile_curriculum.py migrate
 python3 -I Tools/compile_curriculum.py      # checks everything; writes nothing if it finds an error
 ```
 
-`Tools/chapters/dsl.py` builds a chapter from a short description and checks every quote against the extracted textbook text. A chapter cannot contain a quote that is not in the book. The compile step uses the same check. [`Curriculum/README.md`](../Curriculum/README.md) describes the folders, the follow-up question files and the review report (`Curriculum/review_report.html`, rewritten by every compile). After a content change, run the engine tests, the `phrasecheck` mode and the benchmark (next section).
+Lessons are edited in the chapter JSON itself. `Tools/chapters/dsl.py` can build a new chapter from a short description and checks every quote against the extracted textbook text. A chapter cannot contain a quote that is not in the book. The compile step uses the same check. [`Curriculum/README.md`](../Curriculum/README.md) describes the folders, the follow-up question files and the review report (`Curriculum/review_report.html`, rewritten by every compile). After a content change, run the engine tests, the `phrasecheck` mode and the benchmark (next section).
 
 ## Improving grading: the workflow
 
@@ -276,7 +279,7 @@ The deployment target is iPadOS 18. Liquid Glass, the glass button styles, the s
 
 ## App blocking (Screen Time)
 
-`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). **Check the entitlements before a device or TestFlight build.** The checked-in `Litmus.entitlements` holds only `com.apple.developer.ubiquity-kvstore-identifier` (the iCloud backup), and `LitmusWidgets.entitlements` is empty. They do not list `com.apple.developer.family-controls` or the App Group `group.dev.Mohith.Litmus` that `Shared/LitmusWidgetData.swift` uses to share the timer and streak data with the widgets. Add those capabilities in Xcode (Signing & Capabilities) for both targets when you need them. Family Controls works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.** An older copy of the release entitlements (Family Controls plus the App Group) is in `Litmus.release.entitlements` and `LitmusWidgets.release.entitlements` in the repository root; the Xcode project does not use them.
+`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). **Check the entitlements before a device or TestFlight build.** The checked-in `Litmus.entitlements` holds `com.apple.developer.ubiquity-kvstore-identifier` (the iCloud backup) and the App Group `group.dev.Mohith.Litmus`; `LitmusWidgets.entitlements` holds the same App Group. `Shared/LitmusWidgetData.swift` uses it to share the streak, daily goal and Revise topics with the Home Screen widgets, and both privacy manifests declare the reason for it (`1C8F.1`). Neither file lists `com.apple.developer.family-controls`: add that capability in Xcode (Signing & Capabilities) when you need app blocking. Family Controls works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.** An older copy of the release entitlements (Family Controls plus the App Group) is in `Litmus.release.entitlements` and `LitmusWidgets.release.entitlements` in the repository root; the Xcode project does not use them.
 
 A shield lives in the system, not in the app. `startBlocking(for:)` records when it must end, and `reconcileShield(coldLaunch:)` lifts a shield the app left behind: at every launch, and when the app becomes active after the lap's time has passed.
 
@@ -307,7 +310,7 @@ A shield lives in the system, not in the app. `startBlocking(for:)` records when
 | `Tools/run_regression_gate.sh` | Regression gate for the grading pipeline on the real model (about 15 minutes): the suites pass, no keyword list passes, no "must not pass" answer passes |
 | `Tools/run_benchmark.sh` | The standing held-out benchmark (185 answers plus 64 wrong-topic checks, about 35 minutes on the real model; `Tools/benchmark_summary.py` compares two result files) |
 | `Tools/model_experiments/run.sh <mode>` | Builds the experiment tool; modes `stress` (end to end on an answer set), `phrasecheck` and `gate` (no model, test phrase rules) and older comparison modes |
-| `Tools/topic_report.py [CARD_RESULT.jsonl] [--out PATH]` | No model: one row per topic (961) with rule coverage, evidence in the card, labelled answers, the card-test result and what to do; writes PATH.csv and PATH.md. Last run: `docs/benchmarks/topic_report_2026-12-11.*`, card test 905 of 961 pass (`docs/benchmarks/card_text_run_2026-12-11.jsonl`) |
+| `Tools/topic_report.py [CARD_RESULT.jsonl] [--out PATH]` | No model: one row per topic (961) with rule coverage, evidence in the card, labelled answers, the card-test result and what to do; writes PATH.csv and PATH.md. Last run 11 Dec: card test 905 of 961 pass (`docs/benchmarks/card_text_run_2026-12-11.jsonl`) |
 | `Tools/lint_chapter.py FILE.json [--strict]` | No model: checks a new chapter file (evidence phrases in the card, long or multi-part criteria, missing follow-ups) before it goes into `LitmusApp/Resources/Chapters/` |
 | `Tools/extract_pdf_text.swift FILE.pdf` | macOS only (PDFKit): writes the textbook text in the format of `Curriculum/pdf_text/*.txt` to standard output, so the compiler can check a new book's quotes |
 | `Tools/validate_chapter_v3.py FILE` | A hand-written rule file: sayings, negatives, wrong sayings, links |
@@ -322,6 +325,8 @@ The scripts compile the engine's source files directly with `swiftc`, so keep th
 **The timer's Live Activity does not appear.** Check that **Widget Timer** is on in Settings, and that Live Activities are allowed for Litmus in iPadOS Settings. The widget extension must be built and embedded: build the **Litmus** scheme, not only the app target.
 
 **Grading is always "keyword" matching.** The on-device model is not available, for example on a simulator or a device without Apple Intelligence. The keyword grader is the fallback, and results can only be **Likely mastered** at best.
+
+**A correct answer fails in the app but passes in the harness.** Check the word tagger inside the running app: tag any sentence with `NLTagger(tagSchemes: [.lexicalClass])`. If every word is `OtherWord`, the process has no word classes; `CodeGrader.hasFiniteVerb` then falls back to `readsAsStatement` (see `docs/MODEL_REPORT.md` 8zd).
 
 **A phrase rule does not fire.** Check it with `Tools/model_experiments/run.sh phrasecheck`: the sentence needs a finite verb, every anchor group needs a phrase in that one sentence, a negation word within three words before a phrase blocks it, and the check must be a required key-point check whose model result was not "yes".
 

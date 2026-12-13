@@ -793,7 +793,8 @@ nonisolated enum CodeGrader {
             let passed: Bool
             if check.id.contains("complete_sentences") {
                 // One full sentence counts: what the check rules out is a list of fragments
-                passed = !stuffing && !isCommaList(transcript) && (hasFiniteVerb(transcript) || readsAsProse(transcript))
+                passed = (!stuffing || isWrittenInSentences(transcript)) && !isCommaList(transcript)
+                    && (hasFiniteVerb(transcript) || readsAsProse(transcript))
                     && wordCount(transcript) >= 8
             } else if check.id.contains("chapter_terms") {
                 passed = keywordOverlap(transcript, phrases: vocabulary) > 0
@@ -803,6 +804,14 @@ nonisolated enum CodeGrader {
             results[check.id] = CheckResult(state: passed ? .yes : .no, source: .code)
         }
         return results
+    }
+
+    /// Two or more sentences that each have a verb are full sentences, however many names they hold: "Shah Jahan built
+    /// the Taj Mahal. It has arches, flower designs and calligraphy." counts as a keyword list by nouns per verb, and
+    /// the learner was told to write in full sentences. Used only for that advice.
+    static func isWrittenInSentences(_ transcript: String) -> Bool {
+        let sentences = transcript.split(whereSeparator: { ".!?".contains($0) }).map(String.init).filter { wordCount($0) > 1 }
+        return sentences.count >= 2 && sentences.allSatisfy(hasFiniteVerb)
     }
 
     /// Phase 2: matches against the concept's evidence and the chapter vocabulary. Only a count: it
@@ -949,6 +958,9 @@ nonisolated enum CodeGrader {
             return true
         }
         if found { return true }
+        // A running app can find itself without the word-class model (seen on the iPad simulator, 2026-12-12). Every word then
+        // comes back as "other", this test rejected every proof quote, and a correct answer could not pass.
+        if !words.isEmpty, words.allSatisfy({ $0.tag == nil || $0.tag == .otherWord }) { return readsAsStatement(text) }
         // The tagger reads a plain verb after a plural subject as a noun in "villagers living near a forest form a committee
         // and guard it". A word it calls a noun counts as the verb only when it sits between a noun or pronoun and the start of
         // an object (a determiner or a pronoun) and is a verb when read after "they". A list of terms has no such shape.
@@ -962,6 +974,22 @@ nonisolated enum CodeGrader {
             if probe.tag(at: range.lowerBound, unit: .word, scheme: .lexicalClass).0 == .verb { return true }
         }
         return false
+    }
+
+    private static let helpingVerbs: Set<String> = ["is", "are", "was", "were", "am", "be", "been", "being", "has", "have", "had", "does",
+        "do", "did", "can", "cannot", "could", "will", "would", "shall", "should", "may", "might", "must"]
+    private static let joiningWords: Set<String> = ["a", "an", "this", "these", "those", "it", "its", "they", "their", "we", "you", "in",
+        "on", "at", "to", "from", "by", "with", "for", "as", "into", "than", "so", "that", "because", "which", "who", "when", "where", "if"]
+
+    /// Stands in for `hasFiniteVerb` only when the tagger has no word classes at all: not a comma list, and either a
+    /// helping verb or a past "-ed" form, or two words that join a sentence together. It is stricter than the tagger
+    /// (of 1104 sentences from the test answers it turns down 75 the tagger accepts), and it turns down a bare list of
+    /// terms. It says nothing about whether the idea is right: the model still decides that.
+    static func readsAsStatement(_ text: String) -> Bool {
+        if isCommaList(text) { return false }
+        let words = text.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init)
+        return words.contains { helpingVerbs.contains($0) || ($0.count > 4 && $0.hasSuffix("ed")) }
+            || words.filter(joiningWords.contains).count >= 2
     }
 
     /// A list of terms with no statement in it. A list can name the words of a topic, but it cannot state any idea about

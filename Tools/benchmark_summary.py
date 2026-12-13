@@ -31,7 +31,7 @@ def walk(o):
 
 def check_roles():
     roles = {}
-    for f in glob.glob(os.path.join(ROOT, "LitmusApp", "Resources", "Chapters", "*.json")):
+    for f in glob.glob(os.path.join(ROOT, "LitmusApp", "Resources", "Chapters", "**", "*.json"), recursive=True):
         for c in walk(json.load(open(f))):
             for kp in c["keyPoints"]:
                 for ch in kp["assessment"]["checks"]:

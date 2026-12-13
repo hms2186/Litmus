@@ -189,7 +189,7 @@ print("Golden scenarios: \(goldenFailures == 0 ? "all passed" : "\(goldenFailure
 // MARK: - 2. Every compiled concept
 
 let compiledDir = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "Curriculum/compiled")
-let files = try FileManager.default.contentsOfDirectory(at: compiledDir, includingPropertiesForKeys: nil)
+let files = ((FileManager.default.enumerator(at: compiledDir, includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
 var concepts: [CompiledConcept] = []

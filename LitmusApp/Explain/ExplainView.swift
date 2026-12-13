@@ -102,6 +102,8 @@ struct ExplainView: View {
     /// The stage's width, so the dock fits a narrow window.
     @State private var explainSeconds: Int = 0
     @State private var explainStartedAt = Date()
+    /// The time of this topic's earlier attempts, so the summary and the daily goal count every try, not only the last
+    @State private var explainBanked = 0
     @Environment(\.modelContext) private var modelContext
     @State private var latestEvaluationResult: StudioDebrief? = nil
     @FocusState private var isFieldFocused: Bool
@@ -240,6 +242,17 @@ struct ExplainView: View {
         return .stage
     }
 
+    /// A new try starts its clock; what the tries before it took is kept.
+    private func restartExplainClock() {
+        explainBanked = explainSeconds
+        explainStartedAt = Date()
+    }
+
+    private func resetExplainClock() {
+        explainSeconds = 0
+        explainBanked = 0
+    }
+
     /// Leaves the explanation and returns to the Explain start page.
     private func leaveExplanation() {
         let wasReviewed = hasEvaluated
@@ -260,6 +273,7 @@ struct ExplainView: View {
             isActivelyExplaining = false
         }
         feedback.reset()
+        resetExplainClock()
         if wasReviewed && isTabActive { CoachDemo.send(.explainReviewClosed) }
     }
 
@@ -602,10 +616,11 @@ struct ExplainView: View {
             voice.stop()
             VoiceEngineService.silence(speechSynthesizer)
             lastSpokenLine = ""
-            if mode != nil { explainStartedAt = Date() }
+            if mode != nil { restartExplainClock() }
             speakRadioLine()
         }
         .onChange(of: showSummary) { _, showing in if showing { onSessionSummary?(explainSeconds) } }
+        .onChange(of: topic.title) { _, _ in resetExplainClock() }
         .onAppear {
             if isTabActive {
                 if reduceMotion { micAppeared = true }
@@ -921,7 +936,7 @@ struct ExplainView: View {
         voice.stop()
         inputMode = .voice
         transcriptionText = ""
-        explainStartedAt = Date()
+        restartExplainClock()
         withAnimation(.smooth(duration: 0.55)) {
             isListeningStage = true
             isActivelyExplaining = true
@@ -2086,18 +2101,22 @@ struct ExplainView: View {
     /// medium detent that opens to large for a long answer. The text can be selected and copied. Earlier tries are not
     /// shown: the learner wants the answer they ended with, though some ticks may have come from an earlier one.
     private var answerSheet: some View {
-        let answer = feedback.attemptAnswers.last ?? transcriptionText.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Every reply that was graded, in order: a follow-up adds to the explanation before it, it does not replace it
+        let typed = transcriptionText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let answers = feedback.attemptAnswers.isEmpty ? [typed].filter { !$0.isEmpty } : feedback.attemptAnswers
         return NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if answer.isEmpty {
+                    if answers.isEmpty {
                         Text("There is no answer text to show.")
                             .foregroundStyle(.secondary)
                     } else {
-                        Text(answer)
-                            .font(.body)
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ForEach(Array(answers.enumerated()), id: \.offset) { _, answer in
+                            Text(answer)
+                                .font(.body)
+                                .textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                     }
                 }
                 .padding(20)
@@ -2306,7 +2325,7 @@ struct ExplainView: View {
 
     /// Sends the spoken answer to the v4.0 engine through the view model; the UI reacts to its state.
     private func evaluateTranscription() {
-        explainSeconds = max(0, Int(Date().timeIntervalSince(explainStartedAt)))
+        explainSeconds = explainBanked + max(0, Int(Date().timeIntervalSince(explainStartedAt)))
         isEvaluating = true
         isActivelyExplaining = true
         Task { @MainActor in
@@ -2357,7 +2376,7 @@ struct ExplainView: View {
                 inputNotice = text.isEmpty ? "I can't see an answer yet. Type a few sentences, then tap Done." : "Can you say a bit more? Add a few more sentences, then tap Done."
                 return
             }
-            explainSeconds = max(0, Int(Date().timeIntervalSince(explainStartedAt)))
+            explainSeconds = explainBanked + max(0, Int(Date().timeIntervalSince(explainStartedAt)))
             transcriptionText = text
             feedback.evaluate(text, topic: topic, confidence: nil)
             if feedback.engineTopicActive, let notice = notice(for: feedback.machine.state) {

@@ -16,7 +16,7 @@ func expect(_ condition: Bool, _ name: String, _ detail: @autoclosure () -> Stri
 }
 
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
-let compiled = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
+let compiled = ((FileManager.default.enumerator(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: compiled)
 let entry = store.entry(forLabel: "Money as a Medium of Exchange")!

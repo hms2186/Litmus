@@ -4,8 +4,7 @@ Every quote is verified against the extracted NCERT PDF text at the printed page
 that is written cannot contain a quote that is not in the book. IDs are generated, so they follow the
 naming used by the earlier chapters (chk_geo4_*, lnk_geo4_*, misc_geo4_*, geo10_ch4_t1_c1, ...).
 
-A chapter is a dict `meta` and a list of topics: (title, [concept, ...]). See geo4.py for an example.
-Run a chapter file directly: python3 -I Tools/chapters/geo4.py
+A chapter is a dict `meta` and a list of topics: (title, [concept, ...]). A chapter file imports this and calls `build`.
 """
 import json
 import os

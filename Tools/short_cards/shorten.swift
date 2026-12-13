@@ -48,7 +48,7 @@ func damage(_ old: String, _ new: String, sentences: [String]) -> String? {
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let fileURL = root.appending(path: "LitmusApp/short_cards.json")
 var cards = try JSONDecoder().decode([String: ShortCard].self, from: Data(contentsOf: fileURL))
-let urls = try FileManager.default.contentsOfDirectory(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)
+let urls = ((FileManager.default.enumerator(at: root.appending(path: "LitmusApp/Compiled"), includingPropertiesForKeys: nil)?.allObjects as? [URL]) ?? [])
     .filter { $0.lastPathComponent.hasSuffix(".compiled.json") }
 let store = CompiledCurriculumStore(urls: urls)
 
