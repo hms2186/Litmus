@@ -898,33 +898,25 @@
                   "difference in brightness",
                   "magnification"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c2_mic_features",
-                    "criterion": "Names the three features improved: resolution (clarity), contrast (difference in brightness between parts of an object) and magnification.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "featur*"
-                          ],
-                          [
-                            "clarit*"
-                          ],
-                          [
-                            "magnif*"
-                          ],
-                          [
-                            "bright*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c2_mic_features_1",
+                    "criterion": "Names resolution as a feature that microscopes have improved.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c2_mic_features_2",
+                    "criterion": "Names contrast as a feature that microscopes have improved.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c2_mic_features_3",
+                    "criterion": "Names magnification as a feature that microscopes have improved.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -2040,33 +2032,25 @@
                   "cytoplasm",
                   "nucleus"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c2_pk_three",
-                    "criterion": "Names the three basic parts of most cells: the plasma membrane, the cytoplasm and the nucleus.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "basic"
-                          ],
-                          [
-                            "plasma*"
-                          ],
-                          [
-                            "nucleu*"
-                          ],
-                          [
-                            "cytopl*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c2_pk_three_1",
+                    "criterion": "Names the plasma membrane as one of the three basic parts of most cells.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c2_pk_three_2",
+                    "criterion": "Names the cytoplasm as one of the three basic parts of most cells.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c2_pk_three_3",
+                    "criterion": "Names the nucleus as one of the three basic parts of most cells.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

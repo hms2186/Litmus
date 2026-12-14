@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_10_ch3.json",
-  "sourceSha256": "1cc869562da185af104d17e7fa873f07b39e35409032561050086ccdfb27eab7",
+  "sourceSha256": "343bc33c67e6f7951c45c0c5382f04029fb554aca2f3deb205dce5fc4046b664",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -1682,7 +1682,7 @@
         59,
         60
       ],
-      "conceptHash": "1e033fb54d06d74e07709c0ef1bab5c087d7f9c6227448ec2d5663e640c54671",
+      "conceptHash": "46a2d64e84aeba5ac5e5061bfaabf602bfbbeac6f78fb1492fab842d323aa1df",
       "cardText": "Railways, steamships and the telegraph were important inventions without which the transformed nineteenth-century world is unimaginable, but technological advances were often the result of larger social, political and economic factors. Colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly. The meat trade shows this: until the 1870s animals were shipped live from America to Europe, took up ship space and often died or lost weight, so meat was an expensive luxury beyond the European poor. Refrigerated ships allowed animals to be slaughtered at the starting point and shipped as frozen meat, which reduced shipping costs and lowered meat prices, so the poor could add meat, butter and eggs to a diet of bread and potatoes.",
       "hint": "How did refrigerated ships change who could afford meat?",
       "probe": "Give two examples from history to show the impact of technology on food availability.",
@@ -1701,44 +1701,54 @@
           },
           "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
           "requiredEvidence": [
-            "railways, steamships, the telegraph",
             "larger social, political and economic factors",
             "colonisation stimulated new investments",
-            "faster railways, lighter wagons and larger ships",
             "more cheaply and quickly"
           ],
           "checks": [
             {
-              "id": "chk_hist3_tech_inventions",
-              "criterion": "Names railways, steamships and the telegraph as important inventions of the nineteenth century.",
-              "isRequired": true,
-              "lexical": "never",
-              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "steams*"
-                    ],
-                    [
-                      "telegr*"
-                    ],
-                    [
-                      "invent*"
-                    ],
-                    [
-                      "railwa*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
-            },
-            {
               "id": "chk_hist3_tech_colonisation",
               "criterion": "States that colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly.",
               "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "hist3_t2c4_kp1b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
+          "requiredEvidence": [
+            "railways, steamships, the telegraph",
+            "faster railways, lighter wagons and larger ships"
+          ],
+          "checks": [
+            {
+              "id": "chk_hist3_tech_inventions_1",
+              "criterion": "Names railways as an important invention of the nineteenth century.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+            },
+            {
+              "id": "chk_hist3_tech_inventions_2",
+              "criterion": "Names steamships as an important invention of the nineteenth century.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+            },
+            {
+              "id": "chk_hist3_tech_inventions_3",
+              "criterion": "Names the telegraph as an important invention of the nineteenth century.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
             }
@@ -1867,8 +1877,8 @@
       ],
       "misconceptions": [],
       "weights": {
-        "core": 6,
-        "scored": 6
+        "core": 8,
+        "scored": 8
       },
       "batches": {
         "topic": [
@@ -1878,10 +1888,14 @@
         ],
         "a": [
           [
-            "chk_hist3_tech_inventions",
             "chk_hist3_tech_colonisation",
+            "chk_hist3_tech_inventions_1",
+            "chk_hist3_tech_inventions_2",
+            "chk_hist3_tech_inventions_3",
             "chk_hist3_tech_live",
-            "chk_hist3_tech_luxury",
+            "chk_hist3_tech_luxury"
+          ],
+          [
             "chk_hist3_tech_fridge",
             "chk_hist3_tech_diet"
           ]

@@ -659,13 +659,20 @@ if let only, only.contains("stress") {
     let handle = FileHandle(forWritingAtPath: outPath)!
     func emit(_ obj: [String: Any]) { if let d = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) { handle.write(d); handle.write(Data("\n".utf8)) } }
     func isPass(_ o: EvaluationOutcome) -> Bool { switch o { case .mastered, .likelyMastered: return true; default: return false } }
+    // SPEECH=1 tidies a spoken answer the way FeedbackViewModel does before grading it.
+    let tidySpeech = ProcessInfo.processInfo.environment["SPEECH"] == "1"
+    func heard(_ a: SA, _ concept: CompiledConcept, _ chapter: CompiledChapter) -> String {
+        guard tidySpeech, a.spoken else { return a.text }
+        return TranscriptCleaner.clean(SpeechNormalizer.normalize(a.text, concept: concept, vocabulary: chapter.chapterVocabulary),
+                                       concept: concept, vocabulary: chapter.chapterVocabulary)
+    }
     var falsePass = 0, missed = 0, ok = 0, total = 0
     var secs: [Double] = []
     let conceptOrder = Array(Set(sset.answers.map(\.conceptId))).sorted()
     for a in sset.answers {
         guard let e = store.entriesById[a.conceptId] else { continue }
         let t0 = ContinuousClock.now
-        let res = await coord.grade(answer: a.text, concept: e.concept, chapter: e.chapter, spoken: a.spoken)
+        let res = await coord.grade(answer: heard(a, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: a.spoken)
         let wall = Double((ContinuousClock.now - t0).components.seconds) + Double((ContinuousClock.now - t0).components.attoseconds) / 1e18
         guard case .graded(let o) = res else { print("BLOCKED \(a.id)"); emit(["run": "own", "id": a.id, "blocked": true]); continue }
         total += 1; secs.append(wall)
@@ -677,17 +684,17 @@ if let only, only.contains("stress") {
             ["id": id, "kind": "\(catalog[id]?.kind as Any)", "state": r.state.rawValue, "source": r.source.rawValue, "quote": r.quote ?? "", "lexical": catalog[id]?.lexical == .evidence]
         }
         emit(["run": "own", "id": a.id, "concept": e.concept.label, "category": a.category, "expectPass": a.expectPass, "passed": passed, "outcome": "\(o.decision.outcome)",
-              "seconds": (wall * 10).rounded() / 10, "green": o.decision.report.right.count, "missing": o.decision.report.missing.count, "vague": o.decision.report.vague.count,
+              "seconds": (wall * 10).rounded() / 10, "heard": heard(a, e.concept, e.chapter), "green": o.decision.report.right.count, "missing": o.decision.report.missing.count, "vague": o.decision.report.vague.count,
               "corrections": o.decision.report.corrections.count, "rightRows": o.decision.report.right, "missingRows": o.decision.report.missing, "vagueRows": o.decision.report.vague, "correctionRows": o.decision.report.corrections, "phrasingLifted": o.log.phrasingSupported, "evidenceLifted": o.log.rubricSupported,
               "keywordStuffing": o.log.keywordStuffing, "termListOverruled": o.log.termListOverruled, "proofRejected": o.log.proofRejected, "rechecked": o.log.rechecked, "focusedRechecked": o.log.focusedRechecked, "focusedFlipped": o.log.focusedFlipped,
-              "recheckFlipped": o.log.recheckFlipped, "calls": o.log.modelCalls, "checks": checks])
+              "recheckFlipped": o.log.recheckFlipped, "reread": o.log.reread, "rereadAccepted": o.log.rereadAccepted, "calls": o.log.modelCalls, "checks": checks])
         print("\(tag.padding(toLength: 10, withPad: " ", startingAt: 0)) \(a.id.padding(toLength: 10, withPad: " ", startingAt: 0)) \("\(o.decision.outcome)".prefix(34).padding(toLength: 34, withPad: " ", startingAt: 0)) green \(o.decision.report.right.count) | \(String(format: "%.1f", wall)) s | lifted \(o.log.phrasingSupported)")
     }
     print("PART 1 (own topic): \(ok)/\(total) as labelled | false passes \(falsePass) | missed passes \(missed) | mean \(String(format: "%.1f", secs.reduce(0, +) / Double(max(secs.count, 1)))) s | max \(String(format: "%.1f", secs.max() ?? 0)) s")
     var wrongPass = 0, wrongGreen = 0, wrongRows = 0, wrongTotal = 0
     for a in sset.answers where a.category == "P" || a.category == "S" {
         guard let idx = conceptOrder.firstIndex(of: a.conceptId), let e = store.entriesById[conceptOrder[(idx + 1) % conceptOrder.count]] else { continue }
-        let res = await coord.grade(answer: a.text, concept: e.concept, chapter: e.chapter, spoken: a.spoken)
+        let res = await coord.grade(answer: heard(a, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: a.spoken)
         guard case .graded(let o) = res else { emit(["run": "wrongTopic", "id": a.id, "blocked": true]); continue }
         wrongTotal += 1
         let n = o.decision.report.right.count

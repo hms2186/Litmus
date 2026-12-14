@@ -1526,7 +1526,10 @@
             {
               "id": "lnk_ch4_internal_to_dynastic",
               "linksChecks": [
-                "chk_ch4_internal_democracy",
+                "chk_ch4_internal_democracy_1",
+                "chk_ch4_internal_democracy_2",
+                "chk_ch4_internal_democracy_3",
+                "chk_ch4_internal_democracy_4",
                 "chk_ch4_dynastic"
               ],
               "criterion": "Connects the lack of open and transparent procedures inside parties to dynastic succession, since leaders can favour people close to them.",
@@ -1547,12 +1550,30 @@
                   "membership registers",
                   "internal elections"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ch4_internal_democracy",
-                    "criterion": "Names lack of internal democracy as a challenge: power concentrated in one or few leaders, no membership registers, meetings or regular internal elections.",
-                    "isRequired": true,
+                    "id": "chk_ch4_internal_democracy_1",
+                    "criterion": "Says that when parties lack internal democracy, power is concentrated in one or a few leaders.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ch4_internal_democracy_2",
+                    "criterion": "Says that when parties lack internal democracy, membership registers are not kept.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ch4_internal_democracy_3",
+                    "criterion": "Says that when parties lack internal democracy, organisational meetings are not held.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ch4_internal_democracy_4",
+                    "criterion": "Says that when parties lack internal democracy, internal elections are not held regularly.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

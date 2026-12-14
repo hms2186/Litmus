@@ -355,7 +355,12 @@
             {
               "id": "lnk_ss9a6_rights_powers_chain",
               "linksChecks": [
-                "chk_ss9a6_fr_rights",
+                "chk_ss9a6_fr_rights_1",
+                "chk_ss9a6_fr_rights_2",
+                "chk_ss9a6_fr_rights_3",
+                "chk_ss9a6_fr_rights_4",
+                "chk_ss9a6_fr_rights_5",
+                "chk_ss9a6_fr_rights_6",
                 "chk_ss9a6_fr_separation"
               ],
               "criterion": "Connects enforceable Fundamental Rights to the judiciary's role in a system of separated powers.",
@@ -382,13 +387,43 @@
                   "enforceable in courts of law",
                   "reasonable restrictions"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a6_fr_rights",
-                    "criterion": "Names the six Fundamental Rights (equality, freedom, against exploitation, freedom of religion, cultural and educational rights, constitutional remedies), which are enforceable in courts through Articles 32 and 226, indivisible and inalienable, subject to reasonable restrictions.",
-                    "isRequired": true,
-                    "lexical": "evidence"
+                    "id": "chk_ss9a6_fr_rights_1",
+                    "criterion": "Names the right to equality as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a6_fr_rights_2",
+                    "criterion": "Names the right to freedom as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a6_fr_rights_3",
+                    "criterion": "Names the right to protection against exploitation as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a6_fr_rights_4",
+                    "criterion": "Names the right to freedom of religion as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a6_fr_rights_5",
+                    "criterion": "Names the right to cultural and educational rights as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a6_fr_rights_6",
+                    "criterion": "Names the right to constitutional remedies as a Fundamental Right.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

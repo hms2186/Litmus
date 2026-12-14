@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch2.json",
-  "sourceSha256": "d96920738b589ce982e42df20c0e79ab5fc7b29615731b6242a9b74a4d1755e0",
+  "sourceSha256": "5f9103db04062f9b42a4f6565ff1d6cc0588929d90b849fa184583e55a41fe4c",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -1010,7 +1010,7 @@
         10,
         11
       ],
-      "conceptHash": "f71e182b458092717f0125815eab48d0a534579de9421ab15a21a1b200be6d63",
+      "conceptHash": "01c779a21118c511588bb5fca7d688383161d5347b82bb28a042abb21e4cb219",
       "cardText": "A microscope allows us to see very small structures clearly and is an essential tool for studying cell structure. Over the years scientists have improved the microscope by improving three main features: resolution (the measure of clarity), contrast (the difference in brightness between various parts of an object) and magnification. Electron microscopes use a beam of electrons instead of light to produce highly magnified images, allowing cell structure to be seen at the nanometre scale (a nanometre is one-billionth of a metre) with remarkable clarity. An example is the picture of the lower surface of a Colocasia leaf taken with a scanning electron microscope.",
       "hint": "Which three features have scientists improved, and what do electron microscopes use instead of light?",
       "probe": "How have technological improvements to the microscope helped us understand cells beyond what the naked eye can see?",
@@ -1025,7 +1025,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What three things have scientists made better in microscopes?",
           "requiredEvidence": [
@@ -1038,31 +1039,25 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c2_mic_features",
-              "criterion": "Names the three features improved: resolution (clarity), contrast (difference in brightness between parts of an object) and magnification.",
-              "isRequired": true,
+              "id": "chk_sci9c2_mic_features_1",
+              "criterion": "Names resolution as a feature that microscopes have improved.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What three things have scientists made better in microscopes?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "featur*"
-                    ],
-                    [
-                      "clarit*"
-                    ],
-                    [
-                      "magnif*"
-                    ],
-                    [
-                      "bright*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What three things have scientists made better in microscopes?"
+            },
+            {
+              "id": "chk_sci9c2_mic_features_2",
+              "criterion": "Names contrast as a feature that microscopes have improved.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What three things have scientists made better in microscopes?"
+            },
+            {
+              "id": "chk_sci9c2_mic_features_3",
+              "criterion": "Names magnification as a feature that microscopes have improved.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What three things have scientists made better in microscopes?"
             }
           ],
           "misconceptionIds": []
@@ -1208,7 +1203,9 @@
         ],
         "a": [
           [
-            "chk_sci9c2_mic_features",
+            "chk_sci9c2_mic_features_1",
+            "chk_sci9c2_mic_features_2",
+            "chk_sci9c2_mic_features_3",
             "chk_sci9c2_mic_electron",
             "chk_sci9c2_mic_nano"
           ]
@@ -2349,7 +2346,7 @@
         15,
         16
       ],
-      "conceptHash": "33d30ca91a93d726f755b45910f1a6b6b6dd353b13c37ecd65828399447e8a00",
+      "conceptHash": "829cc6a1f808a639e16bd7fd0c4b77aff31d099d45e1e5038d9e5f3e5e70c857",
       "cardText": "Most cells have three basic parts: a selectively permeable plasma membrane, a semi-fluid jelly-like cytoplasm, and a prominent nucleus. In addition to the nucleus, the cytoplasm contains sub-cellular components called organelles, most of which are visible only with an electron microscope. A bacterial cell lacks a well-defined nucleus and membrane-bound organelles (organelles surrounded by their own membranes); such cells are prokaryotic (pro means primitive, karyon means nucleus), and most of their cellular activities take place directly in the cytoplasm. Prokaryotic DNA is present as a single circular molecule associated with specific proteins, in a region called the nucleoid. Plant and animal cells have a well-defined nucleus and several membrane-bound organelles; they are eukaryotic (eu means true). In eukaryotic cells a network of fine fibres forms the cytoskeleton, which provides structural support, maintains cell shape and enables cell movement and internal transport. The cytoplasm may also store starch or crystals of calcium oxalate or silica, known as cell inclusions.",
       "hint": "What do prokaryotic cells lack compared with eukaryotic cells, and where is their DNA?",
       "probe": "Compare prokaryotic and eukaryotic cells in terms of nucleus and organelles.",
@@ -2364,7 +2361,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which basic parts do most cells share?",
           "requiredEvidence": [
@@ -2376,31 +2374,25 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c2_pk_three",
-              "criterion": "Names the three basic parts of most cells: the plasma membrane, the cytoplasm and the nucleus.",
-              "isRequired": true,
+              "id": "chk_sci9c2_pk_three_1",
+              "criterion": "Names the plasma membrane as one of the three basic parts of most cells.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which basic parts do most cells share?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "basic"
-                    ],
-                    [
-                      "plasma*"
-                    ],
-                    [
-                      "nucleu*"
-                    ],
-                    [
-                      "cytopl*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which basic parts do most cells share?"
+            },
+            {
+              "id": "chk_sci9c2_pk_three_2",
+              "criterion": "Names the cytoplasm as one of the three basic parts of most cells.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which basic parts do most cells share?"
+            },
+            {
+              "id": "chk_sci9c2_pk_three_3",
+              "criterion": "Names the nucleus as one of the three basic parts of most cells.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which basic parts do most cells share?"
             }
           ],
           "misconceptionIds": []
@@ -2635,7 +2627,9 @@
         ],
         "a": [
           [
-            "chk_sci9c2_pk_three",
+            "chk_sci9c2_pk_three_1",
+            "chk_sci9c2_pk_three_2",
+            "chk_sci9c2_pk_three_3",
             "chk_sci9c2_pk_prokaryote",
             "chk_sci9c2_pk_eukaryote"
           ]

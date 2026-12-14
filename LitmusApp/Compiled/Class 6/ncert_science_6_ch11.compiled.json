@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch11.json",
-  "sourceSha256": "462172393d2d40516bd39d33566185c35ff2f81ca7901752ce8f3441dbc225d0",
+  "sourceSha256": "605a4ebeee3502dcd141868102fd5004ec93543949e5b1a336b69384b098097a",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -49,7 +49,7 @@
         209,
         210
       ],
-      "conceptHash": "c247494baeb1af2409f89b48a7b8b1be2a07e76353784c4ea03b1130f6cb52e7",
+      "conceptHash": "6c23877d72446e5e668f7565d9f6d7311794d17654dc97783690291c7437a806",
       "cardText": "The air which we breathe in has oxygen. Our body needs oxygen to perform its functions. We can survive without food or water for a few days, but we cannot survive without oxygen for even a few minutes. Most of the living beings also need oxygen for their survival. The air which surrounds the Earth is a mixture of gases. Air contains nitrogen, oxygen, argon, carbon dioxide and other gases in small quantities. Out of 100 parts, 78 are nitrogen, 21 are oxygen, and 1 is argon, carbon dioxide and other gases. Moving air is called wind. Wind rotates the wings of a windmill. Windmills can be used to run flour mills, to pull up water from a well, or to generate electricity.",
       "hint": "What is air made of and why do we need it?",
       "probe": "Explain why we need air, what it is made of and how wind is used.",
@@ -99,31 +99,18 @@
           ],
           "checks": [
             {
-              "id": "chk_g6s11_composition",
-              "criterion": "States that air is a mixture of gases, mostly nitrogen, with oxygen next.",
+              "id": "chk_g6s11_composition_a",
+              "criterion": "States that air is a mixture of gases.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which gas makes up most of the air we breathe?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "nitrog*"
-                    ],
-                    [
-                      "gase"
-                    ],
-                    [
-                      "mixtur*"
-                    ],
-                    [
-                      "oxygen*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which gas makes up most of the air we breathe?"
+            },
+            {
+              "id": "chk_g6s11_composition_b",
+              "criterion": "States that air is mostly nitrogen, with oxygen next.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Which gas makes up most of the air we breathe?"
             }
           ],
           "misconceptionIds": []
@@ -203,7 +190,8 @@
         "a": [
           [
             "chk_g6s11_oxygen_need",
-            "chk_g6s11_composition"
+            "chk_g6s11_composition_a",
+            "chk_g6s11_composition_b"
           ]
         ],
         "b": [
@@ -830,7 +818,7 @@
         219,
         220
       ],
-      "conceptHash": "f436a6bc9e1acaac89d1888727f40c535b6db348f7c724c41d29027b5adc0834",
+      "conceptHash": "30217ab2f6652f66f4bce5e8865cc2d70cf1c43ebe05736d81f1013c1e853093",
       "cardText": "The roots of plants hold on to the soil and prevent it from being washed away. The leaves that fall from the trees decay and enrich the soil with nutrients. This is an example of recycling in nature. Earthworms are natural agents that help in turning and loosening the soil. There are many things in the soil, such as sand, insects and worms. Plants and animals also become part of the soil as they decompose and decay. The soil samples collected from different places may be of different colours because they may contain different materials. Soil is formed by the disintegration (breaking apart) of rocks by actions of the Sun, water and living organisms over a long time (thousands of years). Soil is a precious treasure that supports biodiversity.",
       "hint": "How is soil formed and why is it precious?",
       "probe": "Explain how soil is formed and what it contains.",
@@ -903,7 +891,7 @@
           "checks": [
             {
               "id": "chk_g6s11_soil_contents",
-              "criterion": "States that soil contains small particles along with living and decayed things.",
+              "criterion": "Says that soil has different things in it, such as sand, insects, worms or decayed matter.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why might soil samples from different places be of different colours?",
@@ -1221,7 +1209,7 @@
         222,
         223
       ],
-      "conceptHash": "e58c0ba9d96cd5d7ddcd9e5dc6f96b0d3a86ce8d69223f688fdee262c2b9470c",
+      "conceptHash": "6e385e119e16823c9df8452ea67939c9742495fa8402ada6e224800a1495fd74",
       "cardText": "Petrol, diesel and kerosene are obtained from petroleum. Petroleum along with natural gas and coal are commonly called fossil fuels. They are formed essentially from the remains of microorganisms and plants that got buried deep inside the earth, and were converted to petroleum, natural gas and coal. It takes millions of years for these fuels to form. Natural gas is used for cooking and generating electricity. Compressed Natural Gas (CNG) is a cleaner fuel than petrol or diesel. Coal is mainly used for the production of electricity. Fossil fuels are found in limited quantities. Hence, we will soon run out of fossil fuels if we continue to use them in the manner that we currently do. When fossil fuels are burnt, smoke and carbon dioxide gas are produced which pollutes the air. We can conserve fossil fuels by walking or cycling to nearby places and using public transport.",
       "hint": "What are fossil fuels and why must we save them?",
       "probe": "Explain what fossil fuels are, how they form and why we must conserve them.",
@@ -1240,38 +1228,9 @@
           },
           "followUp": "Name the three fossil fuels and say how long they take to form.",
           "requiredEvidence": [
-            "Petroleum along with natural gas and coal are commonly called fossil fuels",
             "It takes millions of years for these fuels to form"
           ],
           "checks": [
-            {
-              "id": "chk_g6s11_fossil_def",
-              "criterion": "Names the fossil fuels: petroleum, natural gas and coal.",
-              "isRequired": true,
-              "lexical": "never",
-              "followUp": "Name the three fossil fuels and say how long they take to form.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "fossil*"
-                    ],
-                    [
-                      "petrol*"
-                    ],
-                    [
-                      "coal"
-                    ],
-                    [
-                      "fuel"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true,
-                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                }
-              ]
-            },
             {
               "id": "chk_g6s11_fossil_formed",
               "criterion": "States that they form from the remains of microorganisms and plants buried deep inside the earth, taking millions of years.",
@@ -1304,6 +1263,44 @@
           "misconceptionIds": [
             "misc_g6s11_fossil_renew"
           ]
+        },
+        {
+          "id": "g6s11_t2c4_kp1b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "Name the three fossil fuels and say how long they take to form.",
+          "requiredEvidence": [
+            "Petroleum along with natural gas and coal are commonly called fossil fuels"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6s11_fossil_def_1",
+              "criterion": "Names petroleum as a fossil fuel.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three fossil fuels and say how long they take to form."
+            },
+            {
+              "id": "chk_g6s11_fossil_def_2",
+              "criterion": "Names natural gas as a fossil fuel.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three fossil fuels and say how long they take to form."
+            },
+            {
+              "id": "chk_g6s11_fossil_def_3",
+              "criterion": "Names coal as a fossil fuel.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three fossil fuels and say how long they take to form."
+            }
+          ],
+          "misconceptionIds": []
         },
         {
           "id": "g6s11_t2c4_kp2",
@@ -1422,7 +1419,9 @@
         {
           "id": "lnk_g6s11_t2c4",
           "linksChecks": [
-            "chk_g6s11_fossil_def",
+            "chk_g6s11_fossil_def_1",
+            "chk_g6s11_fossil_def_2",
+            "chk_g6s11_fossil_def_3",
             "chk_g6s11_limited"
           ],
           "criterion": "Connects remains of living things buried long ago to fossil fuels forming.",
@@ -1445,8 +1444,8 @@
         }
       ],
       "weights": {
-        "core": 4,
-        "scored": 5
+        "core": 6,
+        "scored": 7
       },
       "batches": {
         "topic": [
@@ -1457,8 +1456,10 @@
         ],
         "a": [
           [
-            "chk_g6s11_fossil_def",
             "chk_g6s11_fossil_formed",
+            "chk_g6s11_fossil_def_1",
+            "chk_g6s11_fossil_def_2",
+            "chk_g6s11_fossil_def_3",
             "chk_g6s11_limited",
             "chk_g6s11_air_pollution"
           ]

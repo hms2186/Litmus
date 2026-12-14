@@ -550,7 +550,10 @@
             {
               "id": "lnk_geo3_pollution_to_scarcity",
               "linksChecks": [
-                "chk_geo3_pollutants",
+                "chk_geo3_pollutants_1",
+                "chk_geo3_pollutants_2",
+                "chk_geo3_pollutants_3",
+                "chk_geo3_pollutants_4",
                 "chk_geo3_quality_scarcity"
               ],
               "criterion": "Connects pollution by wastes, chemicals, pesticides and fertilisers to water becoming hazardous and scarce despite being ample.",
@@ -614,33 +617,31 @@
                   "chemicals, pesticides and fertilisers",
                   "hazardous for human use"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_geo3_pollutants",
-                    "criterion": "Names sources of water pollution: domestic and industrial wastes, chemicals, pesticides and fertilisers used in agriculture, making water hazardous for human use.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "pollut*"
-                          ],
-                          [
-                            "domest*"
-                          ],
-                          [
-                            "pestic*"
-                          ],
-                          [
-                            "hazard*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo3_pollutants_1",
+                    "criterion": "Names domestic wastes as a source of water pollution.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo3_pollutants_2",
+                    "criterion": "Names industrial wastes as a source of water pollution.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo3_pollutants_3",
+                    "criterion": "Names chemicals as a source of water pollution.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo3_pollutants_4",
+                    "criterion": "Names pesticides and fertilisers from agriculture as a source of water pollution.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

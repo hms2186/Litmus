@@ -70,7 +70,11 @@
               "id": "lnk_ss9b6_entre_chain",
               "linksChecks": [
                 "chk_ss9b6_en_def",
-                "chk_ss9b6_en_tasks"
+                "chk_ss9b6_en_tasks_1",
+                "chk_ss9b6_en_tasks_2",
+                "chk_ss9b6_en_tasks_3",
+                "chk_ss9b6_en_tasks_4",
+                "chk_ss9b6_en_tasks_5"
               ],
               "criterion": "Connects the meaning of entrepreneurship to the tasks an entrepreneur performs and the value created for society.",
               "isRequired": true
@@ -120,12 +124,36 @@
                   "welfare of society",
                   "passion and a commitment"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9b6_en_tasks",
-                    "criterion": "Lists what an entrepreneur does: identifies a problem and solves it innovatively, combines factors of production, takes risks with money and time, makes key decisions about the business and contributes to society, driven by passion and a commitment to creating value.",
-                    "isRequired": true,
+                    "id": "chk_ss9b6_en_tasks_1",
+                    "criterion": "Says that an entrepreneur identifies a problem and solves it in a new way.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9b6_en_tasks_2",
+                    "criterion": "Says that an entrepreneur combines the factors of production.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9b6_en_tasks_3",
+                    "criterion": "Says that an entrepreneur takes risks with money and time.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9b6_en_tasks_4",
+                    "criterion": "Says that an entrepreneur makes the key decisions of the business.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9b6_en_tasks_5",
+                    "criterion": "Says that an entrepreneur contributes to society.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

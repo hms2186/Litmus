@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Civics_10_ch4.json",
-  "sourceSha256": "2714960f9da843eb36eb9ac91a287cdebaa041cb645ea5499ae5a4a8d529b25b",
+  "sourceSha256": "0d68be37a2de12a8362b49d14224f486a4c0a6f30f22b91cb7a2a5f0eb69e0cb",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -1816,7 +1816,7 @@
         57,
         58
       ],
-      "conceptHash": "befb014fe0e00d4688f9c43283b29ad920208c3432e7123952872ed1098c6ee0",
+      "conceptHash": "5508345810412b4c99acb541bec0172ecd0cf08ea6ca2e53f087348ea13e8612",
       "cardText": "Popular dissatisfaction with parties focuses on four problem areas. First, lack of internal democracy: power is concentrated in one or few leaders, and parties keep no membership registers and hold no regular internal elections. Second, dynastic succession: top positions are controlled by one family, which is unfair to other members and bad for democracy. Third, the growing role of money and muscle power, especially during elections. Fourth, parties often do not offer a meaningful choice, as ideological differences between them have declined.",
       "hint": "Think of four problems: internal democracy, family control, money and muscle, and choice.",
       "probe": "What are the various challenges faced by political parties?",
@@ -1831,7 +1831,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What is the first challenge parties face in how they are run inside?",
           "requiredEvidence": [
@@ -1842,9 +1843,30 @@
           ],
           "checks": [
             {
-              "id": "chk_ch4_internal_democracy",
-              "criterion": "Names lack of internal democracy as a challenge: power concentrated in one or few leaders, no membership registers, meetings or regular internal elections.",
-              "isRequired": true,
+              "id": "chk_ch4_internal_democracy_1",
+              "criterion": "Says that when parties lack internal democracy, power is concentrated in one or a few leaders.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What is the first challenge parties face in how they are run inside?"
+            },
+            {
+              "id": "chk_ch4_internal_democracy_2",
+              "criterion": "Says that when parties lack internal democracy, membership registers are not kept.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What is the first challenge parties face in how they are run inside?"
+            },
+            {
+              "id": "chk_ch4_internal_democracy_3",
+              "criterion": "Says that when parties lack internal democracy, organisational meetings are not held.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What is the first challenge parties face in how they are run inside?"
+            },
+            {
+              "id": "chk_ch4_internal_democracy_4",
+              "criterion": "Says that when parties lack internal democracy, internal elections are not held regularly.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What is the first challenge parties face in how they are run inside?"
             }
@@ -1955,7 +1977,10 @@
         {
           "id": "lnk_ch4_internal_to_dynastic",
           "linksChecks": [
-            "chk_ch4_internal_democracy",
+            "chk_ch4_internal_democracy_1",
+            "chk_ch4_internal_democracy_2",
+            "chk_ch4_internal_democracy_3",
+            "chk_ch4_internal_democracy_4",
             "chk_ch4_dynastic"
           ],
           "criterion": "Connects the lack of open and transparent procedures inside parties to dynastic succession, since leaders can favour people close to them.",
@@ -1975,9 +2000,14 @@
         ],
         "a": [
           [
-            "chk_ch4_internal_democracy",
+            "chk_ch4_internal_democracy_1",
+            "chk_ch4_internal_democracy_2",
+            "chk_ch4_internal_democracy_3",
+            "chk_ch4_internal_democracy_4",
             "chk_ch4_dynastic",
-            "chk_ch4_money_muscle",
+            "chk_ch4_money_muscle"
+          ],
+          [
             "chk_ch4_no_choice"
           ]
         ],

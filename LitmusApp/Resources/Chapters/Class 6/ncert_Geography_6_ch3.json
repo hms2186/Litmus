@@ -123,33 +123,25 @@
                 "requiredEvidence": [
                   "three categories — mountains, plateaus and plains"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g6ch3_three_types",
-                    "criterion": "Names the three broad categories of landforms: mountains, plateaus and plains.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "landfo*"
-                          ],
-                          [
-                            "platea*"
-                          ],
-                          [
-                            "plain"
-                          ],
-                          [
-                            "catego*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch3_three_types_1",
+                    "criterion": "Names mountains as one of the three broad categories of landforms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch3_three_types_2",
+                    "criterion": "Names plateaus as one of the three broad categories of landforms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch3_three_types_3",
+                    "criterion": "Names plains as one of the three broad categories of landforms.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -261,8 +253,7 @@
               "followUp": "What three features help you recognise a mountain from a distance?",
               "assessment": {
                 "requiredEvidence": [
-                  "much higher than the surrounding landscape",
-                  "a broad base, steep slopes and a narrow summit"
+                  "much higher than the surrounding landscape"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -291,32 +282,40 @@
                         "generated": true
                       }
                     ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g6ch3_t1c2_kp1b",
+              "weight": 2,
+              "role": "core",
+              "text": "Mountains are much higher than the surrounding landscape and can be recognised by a broad base, steep slopes and a narrow summit.",
+              "followUp": "What three features help you recognise a mountain from a distance?",
+              "assessment": {
+                "requiredEvidence": [
+                  "a broad base, steep slopes and a narrow summit"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_g6ch3_mountain_features_1",
+                    "criterion": "Names a broad base as a feature of a mountain.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_g6ch3_mountain_features",
-                    "criterion": "Names the features of a mountain: a broad base, steep slopes and a narrow summit.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "mounta*"
-                          ],
-                          [
-                            "steep"
-                          ],
-                          [
-                            "summit*"
-                          ],
-                          [
-                            "broad"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch3_mountain_features_2",
+                    "criterion": "Names steep slopes as a feature of a mountain.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch3_mountain_features_3",
+                    "criterion": "Names a narrow summit as a feature of a mountain.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -424,14 +423,16 @@
               "page": 42,
               "quote": "Mountains are landforms that are much higher than the surrounding landscape.",
               "supports": [
-                "g6ch3_t1c2_kp1"
+                "g6ch3_t1c2_kp1",
+                "g6ch3_t1c2_kp1b"
               ]
             },
             {
               "page": 42,
               "quote": "They can be recognised by a broad base, steep slopes and a narrow summit.",
               "supports": [
-                "g6ch3_t1c2_kp1"
+                "g6ch3_t1c2_kp1",
+                "g6ch3_t1c2_kp1b"
               ]
             },
             {

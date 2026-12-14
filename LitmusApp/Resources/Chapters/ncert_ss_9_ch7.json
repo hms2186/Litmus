@@ -689,7 +689,12 @@
               "id": "lnk_ss9a7_inclusive_chain",
               "linksChecks": [
                 "chk_ss9a7_fi_fair",
-                "chk_ss9a7_fi_initiatives"
+                "chk_ss9a7_fi_initiatives_1",
+                "chk_ss9a7_fi_initiatives_2",
+                "chk_ss9a7_fi_initiatives_3",
+                "chk_ss9a7_fi_initiatives_4",
+                "chk_ss9a7_fi_initiatives_5",
+                "chk_ss9a7_fi_initiatives_6"
               ],
               "criterion": "Connects the need for fairness to the ECI's inclusion measures and digital tools.",
               "isRequired": true
@@ -745,13 +750,43 @@
                   "Saksham",
                   "Voter Helpline App"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a7_fi_initiatives",
-                    "criterion": "Names ECI inclusion measures: accessibility and technology-assisted inclusion for persons with disabilities, senior citizens, transgender persons and tribal groups, voting from home for those above 85 and PwDs (2024), and apps such as cVIGIL (report code violations), Saksham and the Voter Helpline.",
-                    "isRequired": true,
-                    "lexical": "evidence"
+                    "id": "chk_ss9a7_fi_initiatives_1",
+                    "criterion": "Names help for persons with disabilities as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a7_fi_initiatives_2",
+                    "criterion": "Names help for senior citizens as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a7_fi_initiatives_3",
+                    "criterion": "Names including transgender persons as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a7_fi_initiatives_4",
+                    "criterion": "Names including tribal groups as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a7_fi_initiatives_5",
+                    "criterion": "Names voting from home as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a7_fi_initiatives_6",
+                    "criterion": "Names apps such as cVIGIL, Saksham or the Voter Helpline as a measure the Election Commission takes to include voters.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

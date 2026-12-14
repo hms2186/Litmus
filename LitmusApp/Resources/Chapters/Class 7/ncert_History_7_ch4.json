@@ -920,34 +920,50 @@
                   "Vaishyas were supposed to increase the society’s wealth",
                   "Shudras were the artisans, craftspeople, workers or servants"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g7ch4_four_varnas",
-                    "criterion": "Names the four varṇas: Brahmins, Kshatriyas, Vaishyas and Shudras.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "four"
-                          ],
-                          [
-                            "kshatr*"
-                          ],
-                          [
-                            "shudra*"
-                          ],
-                          [
-                            "vaishy*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g7ch4_four_varnas_1",
+                    "criterion": "Names Brahmins as one of the four varnas.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_g7ch4_four_varnas_2",
+                    "criterion": "Names Kshatriyas as one of the four varnas.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch4_four_varnas_3",
+                    "criterion": "Names Vaishyas as one of the four varnas.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch4_four_varnas_4",
+                    "criterion": "Names Shudras as one of the four varnas.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g7ch4_t2c1_kp2x",
+              "weight": 1,
+              "role": "extra",
+              "text": "The four varṇas, a concept from the Vedic texts, were Brahmins (knowledge and rituals), Kshatriyas (defending society and the land), Vaishyas (trade, business and agriculture) and Shudras (artisans, craftspeople, workers or servants).",
+              "assessment": {
+                "requiredEvidence": [
+                  "Brahmins were engaged in preserving and spreading knowledge",
+                  "Kshatriyas were expected to defend the society and the land",
+                  "Vaishyas were supposed to increase the society’s wealth",
+                  "Shudras were the artisans, craftspeople, workers or servants"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_g7ch4_varna_roles",
                     "criterion": "States the roles: Brahmins knowledge and rituals, Kshatriyas defence, Vaishyas trade and agriculture, Shudras artisans and workers.",
@@ -1064,14 +1080,16 @@
               "page": 76,
               "quote": "Along with the jāti, there is another category, that of varṇa",
               "supports": [
-                "g7ch4_t2c1_kp2"
+                "g7ch4_t2c1_kp2",
+                "g7ch4_t2c1_kp2x"
               ]
             },
             {
               "page": 76,
               "quote": "were engaged in preserving and spreading",
               "supports": [
-                "g7ch4_t2c1_kp2"
+                "g7ch4_t2c1_kp2",
+                "g7ch4_t2c1_kp2x"
               ]
             },
             {
@@ -1169,34 +1187,43 @@
                   "the Cholas, the Cheras and the Pāṇḍyas",
                   "precious and semiprecious stones, gold, and spices"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g7ch4_three_kingdoms",
-                    "criterion": "Names the three southern kingdoms: the Cholas, the Cheras and the Pāṇḍyas.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "kingdo*"
-                          ],
-                          [
-                            "chera"
-                          ],
-                          [
-                            "chola"
-                          ],
-                          [
-                            "three"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g7ch4_three_kingdoms_1",
+                    "criterion": "Names the Cholas as one of the three southern kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_g7ch4_three_kingdoms_2",
+                    "criterion": "Names the Cheras as one of the three southern kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch4_three_kingdoms_3",
+                    "criterion": "Names the Pandyas as one of the three southern kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g7ch4_t2c2_kp2x",
+              "weight": 1,
+              "role": "extra",
+              "text": "In the south cities began emerging from about 400 BCE, three kingdoms emerged, the Cholas, Cheras and Pāṇḍyas, and the south, rich in gems, gold and spices, traded with the rest of India and overseas.",
+              "assessment": {
+                "requiredEvidence": [
+                  "cities began emerging from about 400 BCE",
+                  "the Cholas, the Cheras and the Pāṇḍyas",
+                  "precious and semiprecious stones, gold, and spices"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_g7ch4_south_trade",
                     "criterion": "States that the south was rich in stones, gold and spices and traded with the rest of India and overseas.",
@@ -1278,21 +1305,24 @@
               "page": 79,
               "quote": "In the Subcontinent’s southern regions, cities began",
               "supports": [
-                "g7ch4_t2c2_kp2"
+                "g7ch4_t2c2_kp2",
+                "g7ch4_t2c2_kp2x"
               ]
             },
             {
               "page": 79,
               "quote": "emerging from about 400 BCE",
               "supports": [
-                "g7ch4_t2c2_kp2"
+                "g7ch4_t2c2_kp2",
+                "g7ch4_t2c2_kp2x"
               ]
             },
             {
               "page": 80,
               "quote": "precious and semiprecious stones, gold, and spices",
               "supports": [
-                "g7ch4_t2c2_kp2"
+                "g7ch4_t2c2_kp2",
+                "g7ch4_t2c2_kp2x"
               ]
             },
             {

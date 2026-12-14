@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_10_ch6.json",
-  "sourceSha256": "204deab8881df8d3b42ec59dfcb1abd4038cbb3a62beae8b89c797052b0eda58",
+  "sourceSha256": "bb9aad0c59a70c44de7923a9cda4cd9f81d68ca9bb2e77582925548591167eaf",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -414,7 +414,7 @@
         58,
         59
       ],
-      "conceptHash": "8ca4af42ceb05acf2ccf797c5c93d4e4ae401139ad4b64f04076feb56c76c678",
+      "conceptHash": "02dfcd6acdafe8611bfec6154489eef017694edead4564ebf315d192faeec00e",
       "cardText": "Agriculture and industry are not exclusive of each other; they move hand in hand. Agro-industries in India have given a major boost to agriculture by raising its productivity. They depend on agriculture for raw materials and sell their products, such as irrigation pumps, fertilisers, insecticides, pesticides, plastic and PVC pipes, machines and tools, to the farmers. The development and competitiveness of manufacturing industry has assisted agriculturists in increasing production and made production processes very efficient.",
       "hint": "What does industry give farmers, and what does it take from farming?",
       "probe": "Explain how agriculture and industry depend on each other.",
@@ -467,9 +467,6 @@
           "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?",
           "requiredEvidence": [
             "raw materials",
-            "irrigation pumps",
-            "fertilisers",
-            "pesticides",
             "farmers"
           ],
           "checks": [
@@ -479,11 +476,58 @@
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "geo6_t1c3_kp2b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?",
+          "requiredEvidence": [
+            "irrigation pumps",
+            "fertilisers",
+            "pesticides"
+          ],
+          "checks": [
+            {
+              "id": "chk_geo6_ag_sell_1",
+              "criterion": "Names irrigation pumps as a product sold to farmers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
             },
             {
-              "id": "chk_geo6_ag_sell",
-              "criterion": "Names products sold to farmers such as irrigation pumps, fertilisers, insecticides, pesticides, PVC pipes, machines and tools.",
-              "isRequired": true,
+              "id": "chk_geo6_ag_sell_2",
+              "criterion": "Names fertilisers as a product sold to farmers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
+            },
+            {
+              "id": "chk_geo6_ag_sell_3",
+              "criterion": "Names insecticides and pesticides as a product sold to farmers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
+            },
+            {
+              "id": "chk_geo6_ag_sell_4",
+              "criterion": "Names PVC pipes as a product sold to farmers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
+            },
+            {
+              "id": "chk_geo6_ag_sell_5",
+              "criterion": "Names machines and tools as a product sold to farmers.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?"
             }
@@ -522,7 +566,11 @@
           "id": "lnk_geo6_two_way",
           "linksChecks": [
             "chk_geo6_ag_raw",
-            "chk_geo6_ag_sell"
+            "chk_geo6_ag_sell_1",
+            "chk_geo6_ag_sell_2",
+            "chk_geo6_ag_sell_3",
+            "chk_geo6_ag_sell_4",
+            "chk_geo6_ag_sell_5"
           ],
           "criterion": "Connects industries depending on agriculture for raw materials to industries supplying farmers with inputs that raise productivity.",
           "isRequired": true
@@ -530,8 +578,8 @@
       ],
       "misconceptions": [],
       "weights": {
-        "core": 4,
-        "scored": 5
+        "core": 6,
+        "scored": 7
       },
       "batches": {
         "topic": [
@@ -543,8 +591,14 @@
           [
             "chk_geo6_ag_hand",
             "chk_geo6_ag_boost",
-            "chk_geo6_ag_raw",
-            "chk_geo6_ag_sell"
+            "chk_geo6_ag_raw"
+          ],
+          [
+            "chk_geo6_ag_sell_1",
+            "chk_geo6_ag_sell_2",
+            "chk_geo6_ag_sell_3",
+            "chk_geo6_ag_sell_4",
+            "chk_geo6_ag_sell_5"
           ]
         ],
         "b": [
@@ -2383,7 +2437,7 @@
       "sourcePages": [
         64
       ],
-      "conceptHash": "8fdea41ebfcf8d4389a9259f1c9f804ea15251878fbf5ad9abeaed24401c92ce",
+      "conceptHash": "e8dffb7dc668c4536017e717656d98e35bc1be9466267a943e813814a6691f35",
       "cardText": "Aluminium smelting is the second most important metallurgical industry in India. Aluminium is light, resistant to corrosion, a good conductor of heat, malleable and becomes strong when mixed with other metals. It is used to manufacture aircraft, utensils and wires, and has gained popularity as a substitute for steel, copper, zinc and lead. Plants are located in Odisha, West Bengal, Kerala, Uttar Pradesh, Chhattisgarh, Maharashtra and Tamil Nadu. Bauxite is a very bulky, dark reddish coloured rock. A regular supply of electricity and an assured source of raw material at minimum cost are the two prime factors for location.",
       "hint": "Why is aluminium popular as a substitute, and what two factors decide where smelters are located?",
       "probe": "Describe the aluminium smelting industry: properties, uses and location factors.",
@@ -2442,7 +2496,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?",
           "requiredEvidence": [
@@ -2454,38 +2509,67 @@
           ],
           "checks": [
             {
-              "id": "chk_geo6_al_props",
-              "criterion": "Names properties of aluminium: light, resistant to corrosion, a good conductor of heat, malleable, and strong when mixed with other metals.",
-              "isRequired": true,
+              "id": "chk_geo6_al_props_1",
+              "criterion": "Says that aluminium is light.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "mallea*"
-                    ],
-                    [
-                      "mixed"
-                    ],
-                    [
-                      "corros*"
-                    ],
-                    [
-                      "resist*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
             },
+            {
+              "id": "chk_geo6_al_props_2",
+              "criterion": "Says that aluminium is resistant to corrosion.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
+            },
+            {
+              "id": "chk_geo6_al_props_3",
+              "criterion": "Says that aluminium is a good conductor of heat.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
+            },
+            {
+              "id": "chk_geo6_al_props_4",
+              "criterion": "Says that aluminium is malleable.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
+            },
+            {
+              "id": "chk_geo6_al_props_5",
+              "criterion": "Says that aluminium is strong when mixed with other metals.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "geo6_t4c2_kp2x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "light",
+            "resistant to corrosion",
+            "good conductor of heat",
+            "malleable",
+            "substitute of steel, copper, zinc and lead"
+          ],
+          "checks": [
             {
               "id": "chk_geo6_al_uses",
               "criterion": "States that aluminium is used to make aircraft, utensils and wires and is a substitute for steel, copper, zinc and lead.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which qualities of aluminium have made it popular, and what has it replaced?"
+              "followUp": "Why is aluminium popular as a substitute, and what two factors decide where smelters are located?"
             }
           ],
           "misconceptionIds": []
@@ -2595,8 +2679,13 @@
         ],
         "a": [
           [
-            "chk_geo6_al_props",
-            "chk_geo6_al_uses",
+            "chk_geo6_al_props_1",
+            "chk_geo6_al_props_2",
+            "chk_geo6_al_props_3",
+            "chk_geo6_al_props_4",
+            "chk_geo6_al_props_5"
+          ],
+          [
             "chk_geo6_al_bauxite",
             "chk_geo6_al_location"
           ]
@@ -2604,6 +2693,7 @@
         "b": [
           [
             "chk_geo6_al_rank",
+            "chk_geo6_al_uses",
             "chk_geo6_al_states",
             "lnk_geo6_two_prime_factors"
           ]
@@ -2839,7 +2929,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "b7b2b2f2f20329b53f8c8e8853a48d011e081b0c222de7f7968c272a6e48c1e9",
+      "conceptHash": "6f462ce9700c9344942dcdce8eefcebaa743cbf52b0ef3f19084cd325b6c59ee",
       "cardText": "The fertilizer industry is centred around nitrogenous fertilizers (mainly urea), phosphatic fertilizers, ammonium phosphate (DAP) and complex fertilizers with a combination of nitrogen (N), phosphate (P) and potash (K). Potash is entirely imported because the country has no reserves of commercially usable potash or potassium compounds. After the Green Revolution the industry expanded to several other parts of the country. Gujarat, Tamil Nadu, Uttar Pradesh, Punjab and Kerala contribute towards half of the fertilizer production.",
       "hint": "Which fertilizer ingredient does India have to import, and why?",
       "probe": "Describe the fertilizer industry, its products and where it is located.",
@@ -2854,7 +2944,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine.",
           "requiredEvidence": [
@@ -2866,31 +2957,32 @@
           ],
           "checks": [
             {
-              "id": "chk_geo6_fert_types",
-              "criterion": "Names the fertilizers produced: nitrogenous fertilizers (mainly urea), phosphatic fertilizers, ammonium phosphate (DAP) and complex fertilizers with N, P and K.",
-              "isRequired": true,
-              "lexical": "evidence",
-              "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "fertil*"
-                    ],
-                    [
-                      "urea"
-                    ],
-                    [
-                      "phosph*"
-                    ],
-                    [
-                      "ammoni*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "id": "chk_geo6_fert_types_1",
+              "criterion": "Names nitrogenous fertilisers such as urea as a kind of fertiliser produced.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine."
+            },
+            {
+              "id": "chk_geo6_fert_types_2",
+              "criterion": "Names phosphatic fertilisers as a kind of fertiliser produced.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine."
+            },
+            {
+              "id": "chk_geo6_fert_types_3",
+              "criterion": "Names ammonium phosphate (DAP) as a kind of fertiliser produced.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine."
+            },
+            {
+              "id": "chk_geo6_fert_types_4",
+              "criterion": "Names complex fertilisers with N, P and K as a kind of fertiliser produced.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the main kinds of fertilizer produced, and say what the mixed ones combine."
             }
           ],
           "misconceptionIds": []
@@ -2990,7 +3082,10 @@
         ],
         "a": [
           [
-            "chk_geo6_fert_types",
+            "chk_geo6_fert_types_1",
+            "chk_geo6_fert_types_2",
+            "chk_geo6_fert_types_3",
+            "chk_geo6_fert_types_4",
             "chk_geo6_fert_potash"
           ]
         ],
@@ -3011,7 +3106,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "80a9e67ac3f4d51939e87af3babcde3004039126d992e623d415ccae6c29bd0c",
+      "conceptHash": "4f0832b2745f88d9861b1af43c14c04391c8744d238b8ab877b543024b7bd5b9",
       "cardText": "Cement is essential for construction activity such as building houses, factories, bridges, roads, airports, dams and other commercial establishments. The industry requires bulky and heavy raw materials like limestone, silica and gypsum, and coal and electric power are needed apart from rail transportation. The first cement plant was set up in Chennai in 1904, and after Independence the industry expanded. The industry has strategically located plants in Gujarat that have suitable access to the market in the Gulf countries.",
       "hint": "What raw materials and inputs does cement need, and why are plants in Gujarat well placed?",
       "probe": "Describe the cement industry: uses, raw materials and location.",
@@ -3070,7 +3165,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What raw materials and other inputs does the cement industry need?",
           "requiredEvidence": [
@@ -3083,40 +3179,54 @@
           ],
           "checks": [
             {
-              "id": "chk_geo6_cem_raw",
-              "criterion": "Names the bulky and heavy raw materials: limestone, silica and gypsum.",
-              "isRequired": true,
+              "id": "chk_geo6_cem_raw_1",
+              "criterion": "Names limestone as a bulky raw material of the cement industry.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What raw materials and other inputs does the cement industry need?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "bulky",
-                      "bulkie"
-                    ],
-                    [
-                      "heavy",
-                      "heavie"
-                    ],
-                    [
-                      "silica*"
-                    ],
-                    [
-                      "gypsum*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What raw materials and other inputs does the cement industry need?"
             },
+            {
+              "id": "chk_geo6_cem_raw_2",
+              "criterion": "Names silica as a bulky raw material of the cement industry.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What raw materials and other inputs does the cement industry need?"
+            },
+            {
+              "id": "chk_geo6_cem_raw_3",
+              "criterion": "Names gypsum as a bulky raw material of the cement industry.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What raw materials and other inputs does the cement industry need?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "geo6_t4c5_kp2x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "bulky and heavy",
+            "limestone",
+            "silica",
+            "gypsum",
+            "coal and electric power",
+            "rail transportation"
+          ],
+          "checks": [
             {
               "id": "chk_geo6_cem_inputs",
               "criterion": "States that coal, electric power and rail transportation are also needed.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What raw materials and other inputs does the cement industry need?"
+              "followUp": "What raw materials and inputs does cement need, and why are plants in Gujarat well placed?"
             }
           ],
           "misconceptionIds": []
@@ -3171,12 +3281,14 @@
         "a": [
           [
             "chk_geo6_cem_use",
-            "chk_geo6_cem_raw",
-            "chk_geo6_cem_inputs"
+            "chk_geo6_cem_raw_1",
+            "chk_geo6_cem_raw_2",
+            "chk_geo6_cem_raw_3"
           ]
         ],
         "b": [
           [
+            "chk_geo6_cem_inputs",
             "chk_geo6_cem_first",
             "chk_geo6_cem_gujarat"
           ]
@@ -3533,7 +3645,7 @@
       "sourcePages": [
         66
       ],
-      "conceptHash": "4ac1d2d367e21bb890d8f9db68810a12b7348f87514e212797973d6bcad06f0c",
+      "conceptHash": "de44ec1cd1212f12a3e0e94c20db2086d28b83e8740861ce71b2393265086b21",
       "cardText": "Although industries contribute significantly to India's economic growth, the increase in pollution of land, water, air and noise and resulting degradation of the environment cannot be overlooked. Industries are responsible for four types of pollution: air, water, land and noise. Polluting industries also include thermal power plants.",
       "hint": "Name the four types of pollution caused by industries.",
       "probe": "How do industries pollute the environment?",
@@ -3555,10 +3667,7 @@
             "economic growth",
             "pollution",
             "four types",
-            "air",
-            "water",
-            "land",
-            "noise"
+            "air"
           ],
           "checks": [
             {
@@ -3587,33 +3696,53 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "geo6_t5c1_kp1b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?",
+          "requiredEvidence": [
+            "water",
+            "land",
+            "noise"
+          ],
+          "checks": [
+            {
+              "id": "chk_geo6_pol_four_1",
+              "criterion": "Names air pollution as a type caused by industries.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?"
             },
             {
-              "id": "chk_geo6_pol_four",
-              "criterion": "Names the four types of pollution caused by industries: air, water, land and noise.",
-              "isRequired": true,
+              "id": "chk_geo6_pol_four_2",
+              "criterion": "Names water pollution as a type caused by industries.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "pollut*"
-                    ],
-                    [
-                      "land"
-                    ],
-                    [
-                      "noise"
-                    ],
-                    [
-                      "caused*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?"
+            },
+            {
+              "id": "chk_geo6_pol_four_3",
+              "criterion": "Names land pollution as a type caused by industries.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?"
+            },
+            {
+              "id": "chk_geo6_pol_four_4",
+              "criterion": "Names noise pollution as a type caused by industries.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?"
             }
           ],
           "misconceptionIds": []
@@ -3646,8 +3775,8 @@
       "causeLinks": [],
       "misconceptions": [],
       "weights": {
-        "core": 2,
-        "scored": 3
+        "core": 4,
+        "scored": 5
       },
       "batches": {
         "topic": [
@@ -3658,7 +3787,10 @@
         "a": [
           [
             "chk_geo6_pol_growth",
-            "chk_geo6_pol_four"
+            "chk_geo6_pol_four_1",
+            "chk_geo6_pol_four_2",
+            "chk_geo6_pol_four_3",
+            "chk_geo6_pol_four_4"
           ]
         ],
         "b": [

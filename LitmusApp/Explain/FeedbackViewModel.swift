@@ -99,14 +99,13 @@ final class FeedbackViewModel: ObservableObject {
         reviewCard = nil
     }
 
-    /// Chapter terms and the concept's evidence phrases, to prime speech recognition.
+    /// Chapter terms, and the names and key nouns of this concept, to prime speech recognition.
     func speechHints(for topic: NCERTTopic) -> [String] {
         guard let entry = CompiledCurriculumStore.shared.entry(forLabel: topic.title) else { return [] }
-        var seen = Set<String>()
-        return (entry.concept.keyPoints.flatMap(\.requiredEvidence) + entry.chapter.chapterVocabulary)
-            .filter { seen.insert($0.lowercased()).inserted }
-            .prefix(100)
-            .map { $0 }
+        // The concept's accepted examples reach the topic as its application anchors
+        return SpeechNormalizer.hints(vocabulary: entry.chapter.chapterVocabulary,
+                                      evidence: entry.concept.keyPoints.flatMap(\.requiredEvidence),
+                                      examples: topic.parakh.anchors)
     }
 
     /// `confidence`: mean speech confidence of the final results, nil for typed answers.
@@ -140,10 +139,12 @@ final class FeedbackViewModel: ObservableObject {
             activeEntry = entry
         }
         engineTopicActive = true
-        // A spoken answer comes from a recogniser that mishears the topic's own words; typed text is left exactly as typed
+        // A spoken answer carries hesitations and words the recogniser misheard; typed text is left exactly as typed
         let heard = text
+        let vocabulary = entry.chapter.chapterVocabulary
         let text = confidence == nil ? text
-            : TranscriptCleaner.clean(text, concept: entry.concept, vocabulary: entry.chapter.chapterVocabulary)
+            : TranscriptCleaner.clean(SpeechNormalizer.normalize(text, concept: entry.concept, vocabulary: vocabulary),
+                                      concept: entry.concept, vocabulary: vocabulary)
         #if DEBUG
         print("🗣️ [Answer] \(confidence == nil ? "typed" : "spoken, confidence \(String(format: "%.2f", confidence ?? 0))") | \(heard.split(whereSeparator: { $0.isWhitespace }).count) words")
         print("🗣️ [Answer] model ready: \(transport.isReady)")

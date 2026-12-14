@@ -981,33 +981,37 @@
                 "requiredEvidence": [
                   "The major nutrients in our food include carbohydrates, proteins, fats, vitamins and minerals"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g6s3_major_nutrients",
-                    "criterion": "Names the major nutrients: carbohydrates, proteins, fats, vitamins and minerals.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "nutrie*"
-                          ],
-                          [
-                            "vitami*"
-                          ],
-                          [
-                            "minera*"
-                          ],
-                          [
-                            "carboh*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6s3_major_nutrients_1",
+                    "criterion": "Names carbohydrates as one of the major nutrients in food.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s3_major_nutrients_2",
+                    "criterion": "Names proteins as one of the major nutrients in food.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s3_major_nutrients_3",
+                    "criterion": "Names fats as one of the major nutrients in food.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s3_major_nutrients_4",
+                    "criterion": "Names vitamins as one of the major nutrients in food.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s3_major_nutrients_5",
+                    "criterion": "Names minerals as one of the major nutrients in food.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

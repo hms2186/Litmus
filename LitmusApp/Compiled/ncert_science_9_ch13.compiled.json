@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch13.json",
-  "sourceSha256": "c179151e3ca74bb05a8440ea8bb11e9336ad319cd84da207e1ac2aa6b25fe99f",
+  "sourceSha256": "3eaf9fc90130169b596e3b38a159a42b3c4a53f68b22e1236378b2dca403e26e",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -5131,7 +5131,7 @@
       "sourcePages": [
         266
       ],
-      "conceptHash": "93585fa58be6b647db7d0f2fa4ef01883d345a94acd9bcb4f9ff28b1ee5c2dd4",
+      "conceptHash": "b27f30930ebb0c3bf5fe004aee58708ac3c71a4060f05b4d67ba5b45299146b6",
       "cardText": "While human impact affects all the Earth's spheres, a combination of local actions and global cooperation can help restore the Earth's natural systems. The Montreal Protocol has started the recovery of the ozone layer through global cooperation, though the Kyoto Protocol and the Paris Agreement, in which countries were supposed to reduce their CO2 emissions, have been less successful. Conserving energy and energy resources, switching to renewable energy resources like solar and wind, planting trees, saving water and practising sustainable farming can help restore the balance. India has planted billions of trees, expanded energy from solar and renewable sources significantly and promoted sustainable farming practices. Individuals can contribute by saving resources (water, food and energy), reducing waste, and reusing and recycling materials. Mission LiFE (Lifestyle for Environment), an India-led global initiative introduced in 2021, encourages people to adopt mindful, eco-friendly lifestyles.",
       "hint": "What can countries and individuals do to restore the balance of the Earth's systems?",
       "probe": "Describe actions, local and global, that help restore the Earth's natural systems.",
@@ -5241,7 +5241,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "List steps in daily life and policy that can help restore balance.",
           "requiredEvidence": [
@@ -5254,31 +5255,39 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c13_rs_actions",
-              "criterion": "Lists actions that help restore the balance: conserving energy, switching to renewable energy like solar and wind, planting trees, saving water and sustainable farming.",
-              "isRequired": true,
+              "id": "chk_sci9c13_rs_actions_1",
+              "criterion": "Names conserving energy as an action that helps restore the balance.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "List steps in daily life and policy that can help restore balance.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "restor*"
-                    ],
-                    [
-                      "switch*"
-                    ],
-                    [
-                      "renewa*"
-                    ],
-                    [
-                      "balanc*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "List steps in daily life and policy that can help restore balance."
+            },
+            {
+              "id": "chk_sci9c13_rs_actions_2",
+              "criterion": "Names switching to renewable energy as an action that helps restore the balance.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List steps in daily life and policy that can help restore balance."
+            },
+            {
+              "id": "chk_sci9c13_rs_actions_3",
+              "criterion": "Names planting trees as an action that helps restore the balance.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List steps in daily life and policy that can help restore balance."
+            },
+            {
+              "id": "chk_sci9c13_rs_actions_4",
+              "criterion": "Names saving water as an action that helps restore the balance.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List steps in daily life and policy that can help restore balance."
+            },
+            {
+              "id": "chk_sci9c13_rs_actions_5",
+              "criterion": "Names sustainable farming as an action that helps restore the balance.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List steps in daily life and policy that can help restore balance."
             }
           ],
           "misconceptionIds": []
@@ -5341,7 +5350,11 @@
           "id": "lnk_sci9c13_cooperation_actions",
           "linksChecks": [
             "chk_sci9c13_rs_global",
-            "chk_sci9c13_rs_actions"
+            "chk_sci9c13_rs_actions_1",
+            "chk_sci9c13_rs_actions_2",
+            "chk_sci9c13_rs_actions_3",
+            "chk_sci9c13_rs_actions_4",
+            "chk_sci9c13_rs_actions_5"
           ],
           "criterion": "Connects global cooperation like the Montreal Protocol and local actions like planting trees and renewable energy to restoring the Earth's natural systems.",
           "isRequired": true
@@ -5376,7 +5389,11 @@
         "a": [
           [
             "chk_sci9c13_rs_global",
-            "chk_sci9c13_rs_actions"
+            "chk_sci9c13_rs_actions_1",
+            "chk_sci9c13_rs_actions_2",
+            "chk_sci9c13_rs_actions_3",
+            "chk_sci9c13_rs_actions_4",
+            "chk_sci9c13_rs_actions_5"
           ]
         ],
         "b": [

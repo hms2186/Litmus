@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch4.json",
-  "sourceSha256": "a2f9f5b1b3ebe0d28b7c662126b2ce4d4dcc4031f62b8afcfe8f59189b8562d5",
+  "sourceSha256": "1e972b386c078eea13ce8439c1dc176dff14ea4b3a8cb35a48590494aa81326e",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -2202,7 +2202,7 @@
         64,
         65
       ],
-      "conceptHash": "f13a317e9a35e2ab21cef61589b36a4f9f495790cda34ddcd8982c8c1f205546",
+      "conceptHash": "103d300e4575fa3473c7ffb783acb9c226bc36d79e59cd0149b2d8c5e77ba4f7",
       "cardText": "For the special case of motion with constant acceleration, the acceleration at each instant equals the average acceleration over any time interval. From the definition of average acceleration the first equation is v = u + at, which lets us calculate the velocity at all times if the initial velocity and acceleration are known. The displacement s during time t is given by the area under the velocity-time graph, a rectangle plus a triangle, which gives the second equation. These two are the primary equations; combining them in different ways gives three more, of which one, v squared equals u squared plus 2as, is derived by eliminating t. For motion in a straight line with constant acceleration the five physical quantities displacement, time interval, initial velocity, final velocity and acceleration are related by these kinematic equations, which describe how the motion changes with time and let us predict position or velocity at a future time. They are valid only when the acceleration is constant, and in straight-line motion in both directions the signs of u, v, a and s tell their directions.",
       "hint": "What are the five quantities the kinematic equations connect, and when do they apply?",
       "probe": "State the kinematic equations for straight-line motion and say when they can be used.",
@@ -2350,7 +2350,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which five quantities do the equations of motion link?",
           "requiredEvidence": [
@@ -2362,31 +2363,39 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c4_ke_five",
-              "criterion": "Names the five quantities related by the kinematic equations: displacement, time interval, initial velocity, final velocity and acceleration.",
-              "isRequired": true,
+              "id": "chk_sci9c4_ke_five_1",
+              "criterion": "Names displacement as a quantity used in the kinematic equations.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which five quantities do the equations of motion link?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "equati*"
-                    ],
-                    [
-                      "final"
-                    ],
-                    [
-                      "accele*"
-                    ],
-                    [
-                      "interv*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which five quantities do the equations of motion link?"
+            },
+            {
+              "id": "chk_sci9c4_ke_five_2",
+              "criterion": "Names time interval as a quantity used in the kinematic equations.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five quantities do the equations of motion link?"
+            },
+            {
+              "id": "chk_sci9c4_ke_five_3",
+              "criterion": "Names initial velocity as a quantity used in the kinematic equations.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five quantities do the equations of motion link?"
+            },
+            {
+              "id": "chk_sci9c4_ke_five_4",
+              "criterion": "Names final velocity as a quantity used in the kinematic equations.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five quantities do the equations of motion link?"
+            },
+            {
+              "id": "chk_sci9c4_ke_five_5",
+              "criterion": "Names acceleration as a quantity used in the kinematic equations.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five quantities do the equations of motion link?"
             }
           ],
           "misconceptionIds": []
@@ -2523,8 +2532,14 @@
           [
             "chk_sci9c4_ke_basis",
             "chk_sci9c4_ke_first",
-            "chk_sci9c4_ke_second",
-            "chk_sci9c4_ke_five",
+            "chk_sci9c4_ke_second"
+          ],
+          [
+            "chk_sci9c4_ke_five_1",
+            "chk_sci9c4_ke_five_2",
+            "chk_sci9c4_ke_five_3",
+            "chk_sci9c4_ke_five_4",
+            "chk_sci9c4_ke_five_5",
             "chk_sci9c4_ke_valid"
           ]
         ],
@@ -2545,7 +2560,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "c6c7d0af0985bb9d4f5a7733e2206992b986fa7b5fbe3bc3901145c34c053079",
+      "conceptHash": "e3a6611b595d99e5deba9258b205e6db6c8f6526308dc2fab78dfc8eec4dfa4b",
       "cardText": "In Example 4.8 a car brakes with an acceleration of -4 m per second squared. Starting from 54 km per hour the distance travelled before stopping is 28.1 m, and starting from 108 km per hour it is 112.5 m. When brakes are applied the vehicle moves some distance before stopping, and this distance depends upon the velocity of the vehicle when the brakes are applied, the road surface, the braking capacity of the vehicle, and the driver's reaction time. This is why it is important to maintain a safe distance from the vehicle ahead and adjust it according to your initial velocity. Vehicle-to-vehicle communication technology, being developed in many countries including India, lets vehicles exchange signals and warns drivers of possible collisions.",
       "hint": "What does the stopping distance depend on?",
       "probe": "Why must we keep a safe distance from the vehicle ahead, and what affects the distance a vehicle needs to stop?",
@@ -2609,7 +2624,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What factors decide how far a vehicle runs after the brakes are applied?",
           "requiredEvidence": [
@@ -2620,31 +2636,32 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c4_brk_factors",
-              "criterion": "Names what the stopping distance depends on: the velocity when braking, the road surface, the braking capacity, and the driver's reaction time.",
-              "isRequired": true,
+              "id": "chk_sci9c4_brk_factors_1",
+              "criterion": "Names the velocity when braking as something the stopping distance depends on.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What factors decide how far a vehicle runs after the brakes are applied?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "distan*"
-                    ],
-                    [
-                      "brakin*"
-                    ],
-                    [
-                      "driver*"
-                    ],
-                    [
-                      "capaci*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What factors decide how far a vehicle runs after the brakes are applied?"
+            },
+            {
+              "id": "chk_sci9c4_brk_factors_2",
+              "criterion": "Names the road surface as something the stopping distance depends on.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What factors decide how far a vehicle runs after the brakes are applied?"
+            },
+            {
+              "id": "chk_sci9c4_brk_factors_3",
+              "criterion": "Names the braking capacity as something the stopping distance depends on.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What factors decide how far a vehicle runs after the brakes are applied?"
+            },
+            {
+              "id": "chk_sci9c4_brk_factors_4",
+              "criterion": "Names the driver's reaction time as something the stopping distance depends on.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What factors decide how far a vehicle runs after the brakes are applied?"
             }
           ],
           "misconceptionIds": []
@@ -2747,7 +2764,10 @@
           "id": "lnk_sci9c4_speed_distance",
           "linksChecks": [
             "chk_sci9c4_brk_example",
-            "chk_sci9c4_brk_factors"
+            "chk_sci9c4_brk_factors_1",
+            "chk_sci9c4_brk_factors_2",
+            "chk_sci9c4_brk_factors_3",
+            "chk_sci9c4_brk_factors_4"
           ],
           "criterion": "Connects the larger initial velocity to the much longer distance travelled before stopping, and so to the need for a larger safe distance.",
           "isRequired": true
@@ -2782,7 +2802,10 @@
         "a": [
           [
             "chk_sci9c4_brk_example",
-            "chk_sci9c4_brk_factors"
+            "chk_sci9c4_brk_factors_1",
+            "chk_sci9c4_brk_factors_2",
+            "chk_sci9c4_brk_factors_3",
+            "chk_sci9c4_brk_factors_4"
           ]
         ],
         "b": [

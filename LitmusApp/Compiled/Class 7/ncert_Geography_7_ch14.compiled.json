@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_7_ch14.json",
-  "sourceSha256": "905c3abe30df071355647778dffcacb2beb39c93a36ddf3c45efcbf3bd0612a7",
+  "sourceSha256": "212eb10f195e11efd2da45168e4e62ac2f7b1070d4d85d910490f37081132cac",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -47,7 +47,7 @@
         30,
         32
       ],
-      "conceptHash": "3af08ce335de9baa7217e8c805adf66f31f15a8aa7dd436cd4dd180ef81a207c",
+      "conceptHash": "211e6e16e5576533a2105a17dbb296670841bafbd4a1d77350d2dace6c104d89",
       "cardText": "When we think of a neighbour, we often imagine a country that shares a land boundary with us. In that sense, Pakistan and Afghanistan in the northwest, China’s region of Tibet, Nepal, and Bhutan in the north, and Bangladesh and Myanmar in the east are indeed our neighbours. India’s total land boundary stretches over 15,100 km. India, however, has always been a maritime nation, surrounded by the sea on three sides. This makes Sri Lanka and the Maldives our immediate neighbours across the waters. A maritime neighbour is a country connected to another by a shared sea or ocean, even without a direct land border. With a long coastline of approximately 11,100 km, India holds a unique maritime position, making her a vital link between Southeast Asia, West Asia, and Africa. This has allowed India to play a key role in trade and regional cooperation. Such involvement in the region is called regionalism and helps create peace, stability, and shared progress.",
       "hint": "Who counts as a neighbour of India?",
       "probe": "Explain land and maritime neighbours and why India’s location in the Indian Ocean matters.",
@@ -126,7 +126,7 @@
           "checks": [
             {
               "id": "chk_g7ch14_t1c1_2_1",
-              "criterion": "States that India has a very long land boundary with its neighbours.",
+              "criterion": "Says that India's land boundary with its neighbours is thousands of kilometres long.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How long is India’s coastline according to the chapter?",
@@ -703,7 +703,7 @@
         44,
         45
       ],
-      "conceptHash": "d6b5bd27dcb29fe8f415a64bea2495e13568c020c7c9939fa072181c35d37854",
+      "conceptHash": "fbc96aa630edafc067631b0282d992c23b9e13cba7dd0bfb70983dc60f70cd38",
       "cardText": "Three main schools of Buddhism grew in ancient India and migrated to many of her neighbours. Theravāda, or the ‘School of the Elders’, took shape around the 3rd century BCE and today has followers mainly in Sri Lanka and in Southeast Asia, especially Thailand and Myanmar. Mahāyāna or the ‘Great Vehicle’ came into being around the 1st century BCE and travelled to China, Japan and Korea. Vajrayāna, or the ‘Diamond Vehicle’, also generally known as ‘Tantric Buddhism’, arose around the 6th century CE as an extension of Mahāyāna, and Tibetan Buddhism derived from it around the 7th century CE. Afghanistan, a multiethnic landlocked country in south-central Asia, once shared a direct land border with India; the creation of Pakistan in 1947 has complicated access between the two countries. The historic Uttarāpatha trade route linked the Ganga plains to Central Asia via Afghanistan. The gigantic Buddhas of Bamiyan stood as symbols of Mahāyāna Buddhism’s reach from India; sadly, they were destroyed in 2001.",
       "hint": "What are the schools of Buddhism and how is Afghanistan connected to India?",
       "probe": "Name the three schools of Buddhism that spread to India’s neighbours and describe India’s link with Afghanistan.",
@@ -718,7 +718,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the school of Buddhism that came into being around the 1st century BCE.",
           "requiredEvidence": [
@@ -727,36 +728,22 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch14_t2c3_1_1",
-              "criterion": "Names the three schools Theravāda, Mahāyāna and Vajrayāna.",
-              "isRequired": true,
+              "id": "chk_g7ch14_t2c3_1_1_1",
+              "criterion": "Names the Theravada school of Buddhism.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the school of Buddhism that came into being around the 1st century BCE.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "therav*"
-                    ],
-                    [
-                      "vajray*"
-                    ],
-                    [
-                      "school*"
-                    ],
-                    [
-                      "three"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true,
-                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                }
-              ]
+              "followUp": "Name the school of Buddhism that came into being around the 1st century BCE."
             },
             {
-              "id": "chk_g7ch14_t2c3_1_2",
-              "criterion": "States that the schools grew in ancient India and migrated to many of her neighbours.",
+              "id": "chk_g7ch14_t2c3_1_1_2",
+              "criterion": "Names the Mahayana school of Buddhism.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the school of Buddhism that came into being around the 1st century BCE."
+            },
+            {
+              "id": "chk_g7ch14_t2c3_1_1_3",
+              "criterion": "Names the Vajrayana school of Buddhism.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Name the school of Buddhism that came into being around the 1st century BCE."
@@ -765,6 +752,31 @@
           "misconceptionIds": [
             "misc_g7ch14_t2c3"
           ]
+        },
+        {
+          "id": "g7ch14_t2c3_kp1x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "Three main schools of Buddhism grew in ancient India",
+            "Mahāyāna or the ‘Great Vehicle’"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7ch14_t2c3_1_2",
+              "criterion": "States that the schools grew in ancient India and migrated to many of her neighbours.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What are the schools of Buddhism and how is Afghanistan connected to India?"
+            }
+          ],
+          "misconceptionIds": []
         },
         {
           "id": "g7ch14_t2c3_kp2",
@@ -878,14 +890,16 @@
         ],
         "a": [
           [
-            "chk_g7ch14_t2c3_1_1",
-            "chk_g7ch14_t2c3_1_2",
+            "chk_g7ch14_t2c3_1_1_1",
+            "chk_g7ch14_t2c3_1_1_2",
+            "chk_g7ch14_t2c3_1_1_3",
             "chk_g7ch14_t2c3_2_1",
             "chk_g7ch14_t2c3_2_2"
           ]
         ],
         "b": [
           [
+            "chk_g7ch14_t2c3_1_2",
             "chk_g7ch14_t2c3_3_1",
             "chk_g7ch14_t2c3_3_2"
           ]

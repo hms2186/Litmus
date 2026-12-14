@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch8.json",
-  "sourceSha256": "7e292d4b5aae28ad9017c5ea68e0b89ea99808538f413be2d1d827e66145dbc2",
+  "sourceSha256": "3b70aab306a4d632473d0cf72f14e752ec0a52de08b19310228cc67915c6602f",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -443,7 +443,7 @@
         149,
         150
       ],
-      "conceptHash": "7a54bd676e26aa1e52b9a9440800e596aa4cb41f4f900ab8ff88b91c8531ddb8",
+      "conceptHash": "142e4836a8d126a42ddfd1fc82ee207ee497fa368cdfb573d86184958fa5b661",
       "cardText": "When the water vapour present in the air comes in contact with a cold surface, it forms water droplets. The process of conversion of water vapour into its liquid state is called condensation. Dew drops on plants are formed this way. When we boil water in a half-filled utensil and cover it with a steel plate, some water drops accumulate on the inner side of the steel plate. In the activity with a glass tumbler of cold water and ice cubes, water vapour from the air comes in contact with the cold surface of the glass tumbler and gets converted into water droplets. The amount of water vapour in the air is also known as humidity. The water level in the glass tumbler does not go down, so water is not seeping from the glass tumbler and the extra water is getting collected because of condensation.",
       "hint": "Why do water droplets appear on the outside of a glass of cold water?",
       "probe": "Explain condensation and why droplets form on a cold glass.",
@@ -543,7 +543,7 @@
           "checks": [
             {
               "id": "chk_g6s8_tumbler_condensation",
-              "criterion": "States that the droplets on the outside of the glass form by condensation of water vapour from the air.",
+              "criterion": "Says that water on the outside of the cold glass comes from water vapour in the air condensing.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How could you show that the droplets on the outside of a glass of ice water did not seep out from inside?",
@@ -682,7 +682,7 @@
       "sourcePages": [
         152
       ],
-      "conceptHash": "d0c44bed99fb3c638d3798ec9d2b58be5a937464f7f4a50b375e3d0ca4a6ddc2",
+      "conceptHash": "156d590e7cc9054c1e6131dace09b24145e11d77161eb9d9978a3333d19eb9d4",
       "cardText": "If we have to change ice into water, and water into water vapour, we have to supply heat to it. If we want to change water into ice, we place water in a cold environment, such as a freezer. Water freezes and is converted into ice. If we take the ice out of the freezer, it melts and is converted into water. A candle, which is made of wax, can also change from solid to liquid. Hence, we can see that water and other substances change their states on heating or cooling. The process of conversion of a solid into liquid state is called melting. The process of conversion of liquid into solid state is called freezing.",
       "hint": "How do substances change between solid and liquid?",
       "probe": "Explain melting and freezing and what causes them.",
@@ -781,28 +781,25 @@
           ],
           "checks": [
             {
-              "id": "chk_g6s8_heating_cooling",
-              "criterion": "States that heat is supplied to change ice into water and water into water vapour, and cooling changes water into ice.",
+              "id": "chk_g6s8_heating_cooling_a",
+              "criterion": "States that heat is supplied to change ice into water.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What must we do to change water into ice, and what to change ice into water?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "heat"
-                    ],
-                    [
-                      "vapour*"
-                    ],
-                    [
-                      "coolin*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What must we do to change water into ice, and what to change ice into water?"
+            },
+            {
+              "id": "chk_g6s8_heating_cooling_b",
+              "criterion": "States that heat is supplied to change water into water vapour.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What must we do to change water into ice, and what to change ice into water?"
+            },
+            {
+              "id": "chk_g6s8_heating_cooling_c",
+              "criterion": "States that cooling water changes it into ice.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "What must we do to change water into ice, and what to change ice into water?"
             }
           ],
           "misconceptionIds": []
@@ -813,7 +810,9 @@
           "id": "lnk_g6s8_t2c3",
           "linksChecks": [
             "chk_g6s8_melting",
-            "chk_g6s8_heating_cooling"
+            "chk_g6s8_heating_cooling_a",
+            "chk_g6s8_heating_cooling_b",
+            "chk_g6s8_heating_cooling_c"
           ],
           "criterion": "Connects adding or removing heat to water melting or freezing.",
           "isRequired": true
@@ -849,7 +848,9 @@
           [
             "chk_g6s8_melting",
             "chk_g6s8_freezing",
-            "chk_g6s8_heating_cooling"
+            "chk_g6s8_heating_cooling_a",
+            "chk_g6s8_heating_cooling_b",
+            "chk_g6s8_heating_cooling_c"
           ]
         ],
         "b": [

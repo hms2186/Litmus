@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_7_ch8.json",
-  "sourceSha256": "318c0f248ffa99f8643135a20b756413a8754687f2855b1728b540834360afc5",
+  "sourceSha256": "7e76d50f98d247f3696f9d7fe3793fac6bfd1f4fa65a09eac9352ffc215f5115",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -814,7 +814,7 @@
         175,
         176
       ],
-      "conceptHash": "2f505383220c479a807b8f4719c46a51233080766e313bf9087e93d21aeccda5",
+      "conceptHash": "fbff2a58241ed1dfada70cb695dad3655188275b739310d641d081ef84a0053f",
       "cardText": "Rivers have been worshipped in India since Vedic times. The nadīstuti sūkta of the Ṛigveda is a hymn in praise of rivers that invokes 19 major rivers of ancient northwest India. Even today, many rituals involving water invoke the presence of some of the most important rivers of India. These rivers have been lifelines for the Indian civilisation. Their sources, tributaries and the places they flow through are often regarded as sacred too, and are visited by many pilgrims. Prayagraj hosts the Kumbh Mela. Prayag is located at the confluence of three rivers — Ganga, Yamuna and the invisible Sarasvatī. UNESCO listed the Kumbh Mela as an ‘intangible heritage of the world’. The Kumbh Mela originates in the legend of amṛita manthana, in which a few drops of amṛita fell over four places — Haridwar, Prayagraj, Nashik and Ujjain — where the Kumbh Mela has been held. A dip in the rivers there during a prescribed period is considered most auspicious.",
       "hint": "Why are rivers sacred in India, and what is the Kumbh Mela?",
       "probe": "Explain river worship and the Kumbh Mela.",
@@ -880,8 +880,7 @@
           },
           "followUp": "At which four places is the Kumbh Mela held, and why?",
           "requiredEvidence": [
-            "the legend of amṛita manthana",
-            "Haridwar, Prayagraj, Nashik and Ujjain"
+            "the legend of amṛita manthana"
           ],
           "checks": [
             {
@@ -910,33 +909,51 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7ch8_t2c1_kp2b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "At which four places is the Kumbh Mela held, and why?",
+          "requiredEvidence": [
+            "Haridwar, Prayagraj, Nashik and Ujjain"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7ch8_kumbh_places_1",
+              "criterion": "Names Haridwar as a place where the Kumbh Mela is held.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "At which four places is the Kumbh Mela held, and why?"
             },
             {
-              "id": "chk_g7ch8_kumbh_places",
-              "criterion": "Names the four places where the Kumbh Mela is held: Haridwar, Prayagraj, Nashik and Ujjain.",
-              "isRequired": true,
+              "id": "chk_g7ch8_kumbh_places_2",
+              "criterion": "Names Prayagraj as a place where the Kumbh Mela is held.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "At which four places is the Kumbh Mela held, and why?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "kumbh"
-                    ],
-                    [
-                      "haridw*"
-                    ],
-                    [
-                      "ujjain*"
-                    ],
-                    [
-                      "nashik*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "At which four places is the Kumbh Mela held, and why?"
+            },
+            {
+              "id": "chk_g7ch8_kumbh_places_3",
+              "criterion": "Names Nashik as a place where the Kumbh Mela is held.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "At which four places is the Kumbh Mela held, and why?"
+            },
+            {
+              "id": "chk_g7ch8_kumbh_places_4",
+              "criterion": "Names Ujjain as a place where the Kumbh Mela is held.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "At which four places is the Kumbh Mela held, and why?"
             }
           ],
           "misconceptionIds": []
@@ -959,8 +976,8 @@
         }
       ],
       "weights": {
-        "core": 4,
-        "scored": 4
+        "core": 6,
+        "scored": 6
       },
       "batches": {
         "topic": [
@@ -973,7 +990,10 @@
           [
             "chk_g7ch8_river_worship",
             "chk_g7ch8_kumbh_legend",
-            "chk_g7ch8_kumbh_places"
+            "chk_g7ch8_kumbh_places_1",
+            "chk_g7ch8_kumbh_places_2",
+            "chk_g7ch8_kumbh_places_3",
+            "chk_g7ch8_kumbh_places_4"
           ]
         ],
         "b": []

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss2_9_ch6.json",
-  "sourceSha256": "6a0b411ea807a72b0da6f8b74c33e12b270c5be475f7af1b4d81c4c83d3692c6",
+  "sourceSha256": "f79db28b26213238afa79627f235907dbc314d737003ee0faf525a6fdd27d31f",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -57,7 +57,7 @@
         126,
         140
       ],
-      "conceptHash": "f893ba6efb485cc3478ee52d2e375a17afa01c500af65a0c9f1a472844515367",
+      "conceptHash": "ff53c14a69b4a378154f4c8c8a7dbc852e1eb01c156c723af8e5ad548ef348f3",
       "cardText": "Running a lemonade stall at a school festival shows the essence of running a business: planning, organising and learning by doing. You decide how much to spend on lemons and sugar, how much to charge a glass, and whether you made a profit or a loss. This is entrepreneurship, a process through which individuals, or a group of individuals, convert a potential idea into a business venture. Entrepreneurs are curious individuals who see opportunities where others see challenges and turn that spark into action, driven by passion and a commitment to creating value for society. Their tasks are to identify a problem and solve it with an innovative solution, combine various factors of production, take risks by investing money and time, make key decisions on how the business operates, and contribute to the welfare of society. The Jataka tale of the young man who turned a dead mouse into a fortune shows that hard work and a clever mind can start something big.",
       "hint": "What is entrepreneurship and what do entrepreneurs do?",
       "probe": "Explain what entrepreneurship is and the tasks performed by an entrepreneur.",
@@ -99,7 +99,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?",
           "requiredEvidence": [
@@ -114,9 +115,37 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9b6_en_tasks",
-              "criterion": "Lists what an entrepreneur does: identifies a problem and solves it innovatively, combines factors of production, takes risks with money and time, makes key decisions about the business and contributes to society, driven by passion and a commitment to creating value.",
-              "isRequired": true,
+              "id": "chk_ss9b6_en_tasks_1",
+              "criterion": "Says that an entrepreneur identifies a problem and solves it in a new way.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+            },
+            {
+              "id": "chk_ss9b6_en_tasks_2",
+              "criterion": "Says that an entrepreneur combines the factors of production.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+            },
+            {
+              "id": "chk_ss9b6_en_tasks_3",
+              "criterion": "Says that an entrepreneur takes risks with money and time.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+            },
+            {
+              "id": "chk_ss9b6_en_tasks_4",
+              "criterion": "Says that an entrepreneur makes the key decisions of the business.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+            },
+            {
+              "id": "chk_ss9b6_en_tasks_5",
+              "criterion": "Says that an entrepreneur contributes to society.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
             }
@@ -131,7 +160,11 @@
           "id": "lnk_ss9b6_entre_chain",
           "linksChecks": [
             "chk_ss9b6_en_def",
-            "chk_ss9b6_en_tasks"
+            "chk_ss9b6_en_tasks_1",
+            "chk_ss9b6_en_tasks_2",
+            "chk_ss9b6_en_tasks_3",
+            "chk_ss9b6_en_tasks_4",
+            "chk_ss9b6_en_tasks_5"
           ],
           "criterion": "Connects the meaning of entrepreneurship to the tasks an entrepreneur performs and the value created for society.",
           "isRequired": true
@@ -166,7 +199,11 @@
         "a": [
           [
             "chk_ss9b6_en_def",
-            "chk_ss9b6_en_tasks"
+            "chk_ss9b6_en_tasks_1",
+            "chk_ss9b6_en_tasks_2",
+            "chk_ss9b6_en_tasks_3",
+            "chk_ss9b6_en_tasks_4",
+            "chk_ss9b6_en_tasks_5"
           ]
         ],
         "b": [

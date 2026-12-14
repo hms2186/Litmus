@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_7_ch4.json",
-  "sourceSha256": "3c7482b70ff92f3eac03a70d9014f16ff5ddf1c870f727de0627a4547b58021a",
+  "sourceSha256": "0aca39eec01bb675d5ffa2627ef3252b9664a2d01bb32e223981976832b0e19d",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -773,7 +773,7 @@
         76,
         77
       ],
-      "conceptHash": "ab10d9195f531a2f262906ddbeb9cd9b3826eb74ee809e12f361afcbaf43fd23",
+      "conceptHash": "df540acd41178e85aaa0d4c7051252344f982bb3c86544a066f0a0cbd8ee7ccf",
       "cardText": "In India, the society was organised in a two-fold system. One category was the jāti, a group or community of people with a specific professional occupation closely tied to their livelihood. The skills that defined a particular jāti was generally transmitted from generation to generation. Along with the jāti, there is another category, that of varṇa, a concept that emerged from Vedic texts. There were four varṇas: Brahmins were engaged in preserving and spreading knowledge, and in the performance of rituals; Kshatriyas were expected to defend the society and the land, and to engage in warfare if necessary; Vaishyas were supposed to increase the society’s wealth through occupations of trade, business or agriculture; finally, Shudras were the artisans, craftspeople, workers or servants. There is historical evidence that in the early period individuals and communities changed their professional occupations if circumstances demanded. In time, however, the system became rigid and led to inequalities and discrimination towards the lower jātis or some communities excluded from the varṇa-jāti system.",
       "hint": "How was society organised through varṇa and jāti?",
       "probe": "Explain the varṇa and jāti categories and how the system changed over time.",
@@ -842,7 +842,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the four varṇas and what each was expected to do.",
           "requiredEvidence": [
@@ -853,38 +854,59 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch4_four_varnas",
-              "criterion": "Names the four varṇas: Brahmins, Kshatriyas, Vaishyas and Shudras.",
-              "isRequired": true,
+              "id": "chk_g7ch4_four_varnas_1",
+              "criterion": "Names Brahmins as one of the four varnas.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four varṇas and what each was expected to do.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "four"
-                    ],
-                    [
-                      "kshatr*"
-                    ],
-                    [
-                      "shudra*"
-                    ],
-                    [
-                      "vaishy*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the four varṇas and what each was expected to do."
             },
+            {
+              "id": "chk_g7ch4_four_varnas_2",
+              "criterion": "Names Kshatriyas as one of the four varnas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the four varṇas and what each was expected to do."
+            },
+            {
+              "id": "chk_g7ch4_four_varnas_3",
+              "criterion": "Names Vaishyas as one of the four varnas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the four varṇas and what each was expected to do."
+            },
+            {
+              "id": "chk_g7ch4_four_varnas_4",
+              "criterion": "Names Shudras as one of the four varnas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the four varṇas and what each was expected to do."
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7ch4_t2c1_kp2x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "Brahmins were engaged in preserving and spreading knowledge",
+            "Kshatriyas were expected to defend the society and the land",
+            "Vaishyas were supposed to increase the society’s wealth",
+            "Shudras were the artisans, craftspeople, workers or servants"
+          ],
+          "checks": [
             {
               "id": "chk_g7ch4_varna_roles",
               "criterion": "States the roles: Brahmins knowledge and rituals, Kshatriyas defence, Vaishyas trade and agriculture, Shudras artisans and workers.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four varṇas and what each was expected to do."
+              "followUp": "How was society organised through varṇa and jāti?"
             }
           ],
           "misconceptionIds": []
@@ -993,13 +1015,21 @@
           [
             "chk_g7ch4_jati",
             "chk_g7ch4_jati_skills",
-            "chk_g7ch4_four_varnas",
-            "chk_g7ch4_varna_roles",
+            "chk_g7ch4_four_varnas_1",
+            "chk_g7ch4_four_varnas_2",
+            "chk_g7ch4_four_varnas_3",
+            "chk_g7ch4_four_varnas_4"
+          ],
+          [
             "chk_g7ch4_flexible",
             "chk_g7ch4_rigid"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "chk_g7ch4_varna_roles"
+          ]
+        ]
       }
     },
     {
@@ -1013,7 +1043,7 @@
         79,
         80
       ],
-      "conceptHash": "7c6c240424f6b79034816edc8a0958afe692a350c10210b529d4d8b6066697c2",
+      "conceptHash": "2088619cf332920d845f8f3015b00a2bffd2d4ae95e5b00b000d48c660f9b6a1",
       "cardText": "In the 1st millennium BCE, important communication routes opened up for purposes of trade, pilgrimage, military campaigns, etc. Two routes became widely used: the Uttarapatha and the Dakṣhiṇapatha. The first connected the northwest regions to the Ganga plains, all the way to eastern India; the second started from Kauśhāmbī, and crossed the Vindhya Range of hills to proceed all the way south. In the eastern region, major cities emerged, such as Śhiśhupalgarh, the capital of the Kalinga region, which followed a strict square ground plan, with imposing fortifications and broad streets. In the Subcontinent’s southern regions, cities began emerging from about 400 BCE. Around this time, three kingdoms emerged — the Cholas, the Cheras and the Pāṇḍyas. Because the southern regions are rich in resources such as precious and semiprecious stones, gold, and spices, they profitably traded not only with the rest of India but also with kingdoms and empires overseas. By 300 or 200 BCE, almost the entire Subcontinent was one vibrant interconnected land. About the same time, the mahājanapadas ceased to exist.",
       "hint": "How were different parts of India connected in the Second Urbanisation?",
       "probe": "Explain the two great routes, the eastern and southern cities and the connected Subcontinent.",
@@ -1082,7 +1112,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?",
           "requiredEvidence": [
@@ -1092,38 +1123,51 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch4_three_kingdoms",
-              "criterion": "Names the three southern kingdoms: the Cholas, the Cheras and the Pāṇḍyas.",
-              "isRequired": true,
+              "id": "chk_g7ch4_three_kingdoms_1",
+              "criterion": "Names the Cholas as one of the three southern kingdoms.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "kingdo*"
-                    ],
-                    [
-                      "chera"
-                    ],
-                    [
-                      "chola"
-                    ],
-                    [
-                      "three"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?"
             },
+            {
+              "id": "chk_g7ch4_three_kingdoms_2",
+              "criterion": "Names the Cheras as one of the three southern kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?"
+            },
+            {
+              "id": "chk_g7ch4_three_kingdoms_3",
+              "criterion": "Names the Pandyas as one of the three southern kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g7ch4_t2c2_kp2x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "cities began emerging from about 400 BCE",
+            "the Cholas, the Cheras and the Pāṇḍyas",
+            "precious and semiprecious stones, gold, and spices"
+          ],
+          "checks": [
             {
               "id": "chk_g7ch4_south_trade",
               "criterion": "States that the south was rich in stones, gold and spices and traded with the rest of India and overseas.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which three southern kingdoms emerged, and what made the south prosperous in trade?"
+              "followUp": "How were different parts of India connected in the Second Urbanisation?"
             }
           ],
           "misconceptionIds": []
@@ -1185,12 +1229,14 @@
           [
             "chk_g7ch4_uttarapatha",
             "chk_g7ch4_dakshinapatha",
-            "chk_g7ch4_three_kingdoms",
-            "chk_g7ch4_south_trade"
+            "chk_g7ch4_three_kingdoms_1",
+            "chk_g7ch4_three_kingdoms_2",
+            "chk_g7ch4_three_kingdoms_3"
           ]
         ],
         "b": [
           [
+            "chk_g7ch4_south_trade",
             "chk_g7ch4_connected"
           ]
         ]

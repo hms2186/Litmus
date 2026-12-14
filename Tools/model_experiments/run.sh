@@ -12,5 +12,6 @@ xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name Experime
   "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
   "$ROOT/LitmusApp/Grading/Graders.swift" "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
   "$ROOT/LitmusApp/Curriculum/CompiledCurriculumStore.swift" "$ROOT/LitmusApp/Grading/DriftCheck.swift" \
+  "$ROOT/LitmusApp/Grading/TranscriptCleaner.swift" "$ROOT/LitmusApp/Grading/SpeechNormalizer.swift" \
   "$BUILD/src/main.swift" -o "$BUILD/experiment"
 "$BUILD/experiment" "$ROOT" "${1:-current,contextPermissive,hybrid2}"

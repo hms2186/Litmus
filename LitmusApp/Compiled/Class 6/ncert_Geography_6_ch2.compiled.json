@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_6_ch2.json",
-  "sourceSha256": "978a2c18386de669f2106868f2c99e30724831bb392c0ea20a4877b51b574aef",
+  "sourceSha256": "db5a56df07ca80764f8e2c0ae2fd42176582813ae87ad0dbcc1eb09593c73eb9",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -434,7 +434,7 @@
       "sourcePages": [
         31
       ],
-      "conceptHash": "5605a5572a1ed13471cbf0c528e6ce8e4c4ffe89d2805f3fd2f305ad3c08bda4",
+      "conceptHash": "9267c806e08bd4450df5a3c7ff5db88c1d7168d75cc90630097d3b761ab08f48",
       "cardText": "On the world map we can observe five oceans — the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Arctic Ocean and the Southern (or Antarctic) Ocean. Although we have listed five oceans, it is clear from the map that they are not really separate. The lines that divide them on the map are no more than conventions — the natural world does not follow such boundaries. Seawater, for example, constantly flows across different oceans, sustaining a rich diversity of marine life.",
       "hint": "How many oceans does the map show, and are they really separate?",
       "probe": "Name the five oceans and explain whether they are separate.",
@@ -449,7 +449,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Can you list all the oceans shown on a world map?",
           "requiredEvidence": [
@@ -457,31 +458,39 @@
           ],
           "checks": [
             {
-              "id": "chk_g6ch2_five_names",
-              "criterion": "Names the five oceans: Pacific, Atlantic, Indian, Arctic and Southern.",
-              "isRequired": true,
+              "id": "chk_g6ch2_five_names_1",
+              "criterion": "Names the Pacific Ocean as one of the five oceans.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Can you list all the oceans shown on a world map?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "five"
-                    ],
-                    [
-                      "pacifi*"
-                    ],
-                    [
-                      "southe*"
-                    ],
-                    [
-                      "atlant*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Can you list all the oceans shown on a world map?"
+            },
+            {
+              "id": "chk_g6ch2_five_names_2",
+              "criterion": "Names the Atlantic Ocean as one of the five oceans.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Can you list all the oceans shown on a world map?"
+            },
+            {
+              "id": "chk_g6ch2_five_names_3",
+              "criterion": "Names the Indian Ocean as one of the five oceans.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Can you list all the oceans shown on a world map?"
+            },
+            {
+              "id": "chk_g6ch2_five_names_4",
+              "criterion": "Names the Arctic Ocean as one of the five oceans.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Can you list all the oceans shown on a world map?"
+            },
+            {
+              "id": "chk_g6ch2_five_names_5",
+              "criterion": "Names the Southern Ocean as one of the five oceans.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Can you list all the oceans shown on a world map?"
             }
           ],
           "misconceptionIds": []
@@ -550,7 +559,13 @@
         ],
         "a": [
           [
-            "chk_g6ch2_five_names",
+            "chk_g6ch2_five_names_1",
+            "chk_g6ch2_five_names_2",
+            "chk_g6ch2_five_names_3",
+            "chk_g6ch2_five_names_4",
+            "chk_g6ch2_five_names_5"
+          ],
+          [
             "chk_g6ch2_connected",
             "chk_g6ch2_conventions"
           ]

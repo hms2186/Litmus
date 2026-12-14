@@ -4549,7 +4549,11 @@
               "id": "lnk_sci9c13_cooperation_actions",
               "linksChecks": [
                 "chk_sci9c13_rs_global",
-                "chk_sci9c13_rs_actions"
+                "chk_sci9c13_rs_actions_1",
+                "chk_sci9c13_rs_actions_2",
+                "chk_sci9c13_rs_actions_3",
+                "chk_sci9c13_rs_actions_4",
+                "chk_sci9c13_rs_actions_5"
               ],
               "criterion": "Connects global cooperation like the Montreal Protocol and local actions like planting trees and renewable energy to restoring the Earth's natural systems.",
               "isRequired": true
@@ -4663,33 +4667,37 @@
                   "saving water",
                   "sustainable farming"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c13_rs_actions",
-                    "criterion": "Lists actions that help restore the balance: conserving energy, switching to renewable energy like solar and wind, planting trees, saving water and sustainable farming.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "restor*"
-                          ],
-                          [
-                            "switch*"
-                          ],
-                          [
-                            "renewa*"
-                          ],
-                          [
-                            "balanc*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c13_rs_actions_1",
+                    "criterion": "Names conserving energy as an action that helps restore the balance.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c13_rs_actions_2",
+                    "criterion": "Names switching to renewable energy as an action that helps restore the balance.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c13_rs_actions_3",
+                    "criterion": "Names planting trees as an action that helps restore the balance.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c13_rs_actions_4",
+                    "criterion": "Names saving water as an action that helps restore the balance.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c13_rs_actions_5",
+                    "criterion": "Names sustainable farming as an action that helps restore the balance.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

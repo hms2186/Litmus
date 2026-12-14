@@ -597,7 +597,10 @@
             {
               "id": "lnk_geo2_threats_to_project",
               "linksChecks": [
-                "chk_geo2_tiger_threats",
+                "chk_geo2_tiger_threats_1",
+                "chk_geo2_tiger_threats_2",
+                "chk_geo2_tiger_threats_3",
+                "chk_geo2_tiger_threats_4",
                 "chk_geo2_project_tiger_1973"
               ],
               "criterion": "Connects the threats to tigers (poaching, shrinking habitat, depletion of prey) and their falling numbers to the launch of Project Tiger.",
@@ -667,35 +670,51 @@
                   "tiger skins",
                   "bones in traditional medicines"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_geo2_tiger_threats",
-                    "criterion": "Names threats to tigers: poaching for trade, shrinking habitat, depletion of prey base species, or growing human population.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "tiger"
-                          ],
-                          [
-                            "poachi*"
-                          ],
-                          [
-                            "prey",
-                            "preie"
-                          ],
-                          [
-                            "deplet*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo2_tiger_threats_1",
+                    "criterion": "Names poaching for trade as a threat to tigers.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_geo2_tiger_threats_2",
+                    "criterion": "Names shrinking habitat as a threat to tigers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo2_tiger_threats_3",
+                    "criterion": "Names loss of prey species as a threat to tigers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo2_tiger_threats_4",
+                    "criterion": "Names a growing human population as a threat to tigers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "geo2_t2c3_kp2x",
+              "weight": 1,
+              "role": "extra",
+              "text": "The major threats to tiger population are poaching for trade, shrinking habitat, depletion of prey base species, growing human population, etc. The trade of tiger skins and the use of their bones in traditional medicines, especially in the Asian countries, left the tiger population on the verge of extinction. Since India and Nepal provide habitat to about two-thirds of the surviving tiger population in the world, these two nations became prime targets for poaching and illegal trading.",
+              "assessment": {
+                "requiredEvidence": [
+                  "poaching for trade",
+                  "shrinking habitat",
+                  "depletion of prey base species",
+                  "tiger skins",
+                  "bones in traditional medicines"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_geo2_skins_bones",
                     "criterion": "Mentions the trade in tiger skins and use of bones in traditional medicines, or India and Nepal holding about two-thirds of surviving tigers and becoming prime targets for poaching.",
@@ -803,8 +822,8 @@
           "verify": [
             { "page": 14, "quote": "Tiger is one of the key wildlife species in the faunal web.", "supports": ["geo2_t2c3_kp1"] },
             { "page": 14, "quote": "dwindled to 1,827 from an estimated 55,000 at the turn of the century", "supports": ["geo2_t2c3_kp1"] },
-            { "page": 14, "quote": "such as poaching for trade, shrinking habitat, depletion of prey base species, growing human population", "supports": ["geo2_t2c3_kp2"] },
-            { "page": 14, "quote": "the tiger population on the verge of extinction", "supports": ["geo2_t2c3_kp2"] },
+            { "page": 14, "quote": "such as poaching for trade, shrinking habitat, depletion of prey base species, growing human population", "supports": ["geo2_t2c3_kp2", "geo2_t2c3_kp2x"] },
+            { "page": 14, "quote": "the tiger population on the verge of extinction", "supports": ["geo2_t2c3_kp2", "geo2_t2c3_kp2x"] },
             { "page": 14, "quote": "was launched in 1973", "supports": ["geo2_t2c3_kp3"] },
             { "page": 15, "quote": "preserving biotypes of sizeable magnitude", "supports": ["geo2_t2c3_kp3"] },
             { "page": 15, "quote": "are some of the tiger reserves of India", "supports": ["geo2_t2c3_kp4"] }

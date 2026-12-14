@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch12.json",
-  "sourceSha256": "fa62973466649aeb4bdcb3b1222cbbbf10364dc0e6930b0ec91b4164a4af21b3",
+  "sourceSha256": "87795bef73a3eab81d12ca7a677d254c84aa10d165693f875f37ae9c45286bf3",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -55,7 +55,7 @@
         228,
         229
       ],
-      "conceptHash": "30a51ddf0784761700215d01aeacdda835528febe5f9547fabae45c2486bbef2",
+      "conceptHash": "5b90ae00ba3bed0f839bad2dbbb586094d4593c6274c90b08d4bd3cc34c225c8",
       "cardText": "The immense variety of living organisms on the Earth is known as biodiversity, and it is essential for life on the Earth. Every organism plays a role in keeping nature stable and functioning: microscopic algae in the oceans release most of the oxygen we breathe, fungi and bacteria decompose fallen leaves and convert waste into manure making the soil fertile, birds, bees and bats pollinate flowers, and plants capture sunlight to prepare food that supports nearly all life. Humans depend on biodiversity for food, shelter, medicines and livelihoods. For centuries farmers conserved diverse crop varieties with useful characteristics, realising that diversity reduces the risk of crop failure and strengthens food security. To study diversity systematically, scientists group and classify organisms based on their shared characteristics and evolutionary relationships.",
       "hint": "Why is the variety of living organisms important, to nature and to people?",
       "probe": "What is biodiversity, and why is it important for nature and for humans?",
@@ -119,7 +119,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Give examples of tiny organisms that help supply oxygen or recycle waste.",
           "requiredEvidence": [
@@ -131,9 +132,30 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c12_bio_roles",
-              "criterion": "Gives roles of organisms: algae release most of our oxygen, fungi and bacteria decompose waste and make soil fertile, birds, bees and bats pollinate flowers, and plants capture sunlight to make food.",
-              "isRequired": true,
+              "id": "chk_sci9c12_bio_roles_1",
+              "criterion": "Says that algae release most of our oxygen.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of tiny organisms that help supply oxygen or recycle waste."
+            },
+            {
+              "id": "chk_sci9c12_bio_roles_2",
+              "criterion": "Says that fungi and bacteria decompose waste and make soil fertile.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of tiny organisms that help supply oxygen or recycle waste."
+            },
+            {
+              "id": "chk_sci9c12_bio_roles_3",
+              "criterion": "Says that birds, bees and bats pollinate flowers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of tiny organisms that help supply oxygen or recycle waste."
+            },
+            {
+              "id": "chk_sci9c12_bio_roles_4",
+              "criterion": "Says that plants capture sunlight to make food.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Give examples of tiny organisms that help supply oxygen or recycle waste."
             }
@@ -280,7 +302,10 @@
           "id": "lnk_sci9c12_diversity_security",
           "linksChecks": [
             "chk_sci9c12_bio_def",
-            "chk_sci9c12_bio_roles",
+            "chk_sci9c12_bio_roles_1",
+            "chk_sci9c12_bio_roles_2",
+            "chk_sci9c12_bio_roles_3",
+            "chk_sci9c12_bio_roles_4",
             "chk_sci9c12_bio_crops"
           ],
           "criterion": "Connects diversity of crop varieties to a reduced risk of crop failure and strengthened food security.",
@@ -316,7 +341,10 @@
         "a": [
           [
             "chk_sci9c12_bio_def",
-            "chk_sci9c12_bio_roles",
+            "chk_sci9c12_bio_roles_1",
+            "chk_sci9c12_bio_roles_2",
+            "chk_sci9c12_bio_roles_3",
+            "chk_sci9c12_bio_roles_4",
             "chk_sci9c12_bio_crops"
           ]
         ],
@@ -845,7 +873,7 @@
       "sourcePages": [
         231
       ],
-      "conceptHash": "d2712a61075cceb93bb64045d3092e0aea8c2e0187ba31b8f466de36f9eced80",
+      "conceptHash": "c0bc3520f72d30da54c2bd9d289516f70476b3ebc91b40fccfcf6b55bcaa1726",
       "cardText": "The same organism can fit into different groups depending on the criterion chosen. Scientists often look at broad and easily visible features and then at more detailed features. The criteria they use include external features such as shape, size and body organisation; mode of nutrition, autotrophic or heterotrophic; internal structures such as skeletal patterns, presence or absence of organs and different types of tissues; cell structure, whether unicellular or multicellular, eukaryote or prokaryote, with or without a cell wall; ecological role as producer, consumer or decomposer; reproduction by asexual and/or sexual methods; and genetic similarity, studied in detail using DNA. These features help in understanding similarities and differences among organisms. Similar features in organisms suggest that they have evolved from common ancestors.",
       "hint": "Name some features scientists use to group organisms.",
       "probe": "List criteria used to classify organisms and say what similar features suggest.",
@@ -948,7 +976,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "List some visible features and the ways of obtaining food that can be used to group organisms.",
           "requiredEvidence": [
@@ -959,9 +988,23 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c12_cr_list",
-              "criterion": "Lists criteria: external features (shape, size, body organisation), mode of nutrition (autotrophic or heterotrophic) and internal structures (skeletal patterns, organs, tissues).",
-              "isRequired": true,
+              "id": "chk_sci9c12_cr_list_1",
+              "criterion": "Names external features as a criterion for classifying organisms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List some visible features and the ways of obtaining food that can be used to group organisms."
+            },
+            {
+              "id": "chk_sci9c12_cr_list_2",
+              "criterion": "Names mode of nutrition as a criterion for classifying organisms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "List some visible features and the ways of obtaining food that can be used to group organisms."
+            },
+            {
+              "id": "chk_sci9c12_cr_list_3",
+              "criterion": "Names internal structures as a criterion for classifying organisms.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "List some visible features and the ways of obtaining food that can be used to group organisms."
             }
@@ -1070,7 +1113,9 @@
         {
           "id": "lnk_sci9c12_similar_ancestor",
           "linksChecks": [
-            "chk_sci9c12_cr_list",
+            "chk_sci9c12_cr_list_1",
+            "chk_sci9c12_cr_list_2",
+            "chk_sci9c12_cr_list_3",
             "chk_sci9c12_cr_ancestry"
           ],
           "criterion": "Connects organisms sharing similar features to their having evolved from common ancestors.",
@@ -1106,7 +1151,9 @@
         "a": [
           [
             "chk_sci9c12_cr_same",
-            "chk_sci9c12_cr_list",
+            "chk_sci9c12_cr_list_1",
+            "chk_sci9c12_cr_list_2",
+            "chk_sci9c12_cr_list_3",
             "chk_sci9c12_cr_list2",
             "chk_sci9c12_cr_ancestry"
           ]
@@ -1793,7 +1840,7 @@
         234,
         235
       ],
-      "conceptHash": "042b6657f55af0016e882f9e7ac399502f54f268530c90593df357145f35d9b4",
+      "conceptHash": "dca4c02a76a6616d93a80d00612651de7d36700a58cf5f20d85eae6103df355e",
       "cardText": "In the five kingdom classification all life forms are grouped based on certain common features. The criteria are cell type (prokaryote or eukaryote), cell structure (presence or absence of a cell wall), level of organisation (unicellular or multicellular) and mode of nutrition (autotrophic or heterotrophic). Scientists classify organisms based on the cell structure, number of cells, mode of nutrition and the organism's ecological role. Whittaker's five kingdom classification system, Monera, Protista, Fungi, Plantae and Animalia, is a simple and useful system to understand diversity. It offered a more comprehensive way to group organisms than the previous systems, but it still could not fully explain the diversity of life. Viruses, which contain genetic material but lack cellular organisation, do not fit into any of the five kingdoms.",
       "hint": "Which four features separate the five kingdoms?",
       "probe": "State the criteria on which the five kingdom classification is based and name the kingdoms.",
@@ -1904,7 +1951,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Who proposed the scheme and what are the groups called?",
           "requiredEvidence": [
@@ -1914,32 +1962,39 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c12_fk_names",
-              "criterion": "Names Whittaker's five kingdoms: Monera, Protista, Fungi, Plantae and Animalia.",
-              "isRequired": true,
-              "lexical": "evidence",
-              "followUp": "Who proposed the scheme and what are the groups called?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "whitta*"
-                    ],
-                    [
-                      "monera*"
-                    ],
-                    [
-                      "animal*"
-                    ],
-                    [
-                      "protis*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true,
-                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                }
-              ]
+              "id": "chk_sci9c12_fk_names_1",
+              "criterion": "Names Monera as one of Whittaker's five kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who proposed the scheme and what are the groups called?"
+            },
+            {
+              "id": "chk_sci9c12_fk_names_2",
+              "criterion": "Names Protista as one of Whittaker's five kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who proposed the scheme and what are the groups called?"
+            },
+            {
+              "id": "chk_sci9c12_fk_names_3",
+              "criterion": "Names Fungi as one of Whittaker's five kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who proposed the scheme and what are the groups called?"
+            },
+            {
+              "id": "chk_sci9c12_fk_names_4",
+              "criterion": "Names Plantae as one of Whittaker's five kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who proposed the scheme and what are the groups called?"
+            },
+            {
+              "id": "chk_sci9c12_fk_names_5",
+              "criterion": "Names Animalia as one of Whittaker's five kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Who proposed the scheme and what are the groups called?"
             }
           ],
           "misconceptionIds": [
@@ -1976,7 +2031,11 @@
           "id": "lnk_sci9c12_criteria_kingdoms",
           "linksChecks": [
             "chk_sci9c12_fk_criteria",
-            "chk_sci9c12_fk_names"
+            "chk_sci9c12_fk_names_1",
+            "chk_sci9c12_fk_names_2",
+            "chk_sci9c12_fk_names_3",
+            "chk_sci9c12_fk_names_4",
+            "chk_sci9c12_fk_names_5"
           ],
           "criterion": "Connects the four criteria (cell type, cell wall, level of organisation, nutrition) to the grouping of organisms into the five kingdoms.",
           "isRequired": true
@@ -2011,8 +2070,14 @@
         "a": [
           [
             "chk_sci9c12_fk_criteria",
-            "chk_sci9c12_fk_criteria2",
-            "chk_sci9c12_fk_names"
+            "chk_sci9c12_fk_criteria2"
+          ],
+          [
+            "chk_sci9c12_fk_names_1",
+            "chk_sci9c12_fk_names_2",
+            "chk_sci9c12_fk_names_3",
+            "chk_sci9c12_fk_names_4",
+            "chk_sci9c12_fk_names_5"
           ]
         ],
         "b": [
@@ -5321,7 +5386,7 @@
         243,
         244
       ],
-      "conceptHash": "787e1a8ed369b1250f6a0d981d1f3a61846abfda14111a6ec9d3d0ac168ce1a0",
+      "conceptHash": "d842d41b87119f7e5155ede0377bf754a403986567dabdf56d582c8c90f5f7d5",
       "cardText": "Protochordates, like Amphioxus, possess a notochord at least once during their life. This structure provides internal support without restricting movement and represents a crucial change in body organisation; protochordates are a primitive type of chordates that help us understand how animals with a notochord may have arisen from simpler forms. Vertebrates possess a vertebral column (backbone), an internal skeletal structure that supports the body and protects vital organs such as the brain and the spinal cord. This internal framework allows a larger body size, efficient movement and the development of complex organ systems, and vertebrates show advanced sensory abilities and coordinated behaviour. Vertebrates are classified into five groups, namely fish, amphibians, reptiles, birds and mammals, based on the broad patterns of their habitat use, body covering and reproduction.",
       "hint": "What do protochordates have at least once in life, and what do vertebrates have instead?",
       "probe": "Describe protochordates and vertebrates and name the five groups of vertebrates.",
@@ -5481,7 +5546,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the five groups of animals with a backbone.",
           "requiredEvidence": [
@@ -5491,31 +5557,39 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c12_ve_five",
-              "criterion": "Names the five vertebrate groups: fish, amphibians, reptiles, birds and mammals, based on broad patterns of habitat use, body covering and reproduction.",
-              "isRequired": true,
+              "id": "chk_sci9c12_ve_five_1",
+              "criterion": "Names fish as one of the five vertebrate groups.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the five groups of animals with a backbone.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "verteb*"
-                    ],
-                    [
-                      "amphib*"
-                    ],
-                    [
-                      "mammal*"
-                    ],
-                    [
-                      "reprod*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the five groups of animals with a backbone."
+            },
+            {
+              "id": "chk_sci9c12_ve_five_2",
+              "criterion": "Names amphibians as one of the five vertebrate groups.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five groups of animals with a backbone."
+            },
+            {
+              "id": "chk_sci9c12_ve_five_3",
+              "criterion": "Names reptiles as one of the five vertebrate groups.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five groups of animals with a backbone."
+            },
+            {
+              "id": "chk_sci9c12_ve_five_4",
+              "criterion": "Names birds as one of the five vertebrate groups.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five groups of animals with a backbone."
+            },
+            {
+              "id": "chk_sci9c12_ve_five_5",
+              "criterion": "Names mammals as one of the five vertebrate groups.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five groups of animals with a backbone."
             }
           ],
           "misconceptionIds": []
@@ -5526,7 +5600,11 @@
           "id": "lnk_sci9c12_backbone_complex",
           "linksChecks": [
             "chk_sci9c12_ve_backbone",
-            "chk_sci9c12_ve_five"
+            "chk_sci9c12_ve_five_1",
+            "chk_sci9c12_ve_five_2",
+            "chk_sci9c12_ve_five_3",
+            "chk_sci9c12_ve_five_4",
+            "chk_sci9c12_ve_five_5"
           ],
           "criterion": "Connects the vertebral column, an internal framework protecting the brain and spinal cord, to larger body size, efficient movement and complex organ systems.",
           "isRequired": true
@@ -5561,8 +5639,14 @@
         "a": [
           [
             "chk_sci9c12_pc_def",
-            "chk_sci9c12_ve_backbone",
-            "chk_sci9c12_ve_five"
+            "chk_sci9c12_ve_backbone"
+          ],
+          [
+            "chk_sci9c12_ve_five_1",
+            "chk_sci9c12_ve_five_2",
+            "chk_sci9c12_ve_five_3",
+            "chk_sci9c12_ve_five_4",
+            "chk_sci9c12_ve_five_5"
           ]
         ],
         "b": [
@@ -5583,7 +5667,7 @@
       "sourcePages": [
         244
       ],
-      "conceptHash": "e44ce6ea9266f2cd0f61e1c034483dfdfcc7668c5bf717489907ed2164fc943b",
+      "conceptHash": "a84aa214c8920a4fc36d3c004bb2fa19dfb88327ef8cfe051121ce2758c8ba15",
       "cardText": "The diversity seen in animals today is an outcome of changes in body structure over long periods of time. Fins and gills allow fish to move and breathe in water. Feathers and hollow bones make flight possible in birds. Fat storage in camels and thick fur in polar bears illustrate how structural features support survival under extreme conditions. In mammals, mammary glands represent an additional structural and functional change that improves the survival of young ones. These features are interconnected and reflect how different vertebrates tackle the challenges of survival in different environments. Forests with rich biodiversity can also work as barriers: villages with more mangroves experienced less destruction in the 1999 super cyclone in Orissa.",
       "hint": "Give examples of structures that help animals survive in their environments.",
       "probe": "Give examples of structural features as adaptations in different vertebrates.",
@@ -5647,7 +5731,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Give examples of body structures that help swimming animals, flying animals and desert animals.",
           "requiredEvidence": [
@@ -5660,9 +5745,23 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c12_ad_examples",
-              "criterion": "Gives examples: fins and gills let fish move and breathe in water, feathers and hollow bones make flight possible in birds, and fat storage in camels and thick fur in polar bears support survival in extreme conditions.",
-              "isRequired": true,
+              "id": "chk_sci9c12_ad_examples_1",
+              "criterion": "Gives the example of fins and gills helping fish move and breathe in water.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of body structures that help swimming animals, flying animals and desert animals."
+            },
+            {
+              "id": "chk_sci9c12_ad_examples_2",
+              "criterion": "Gives the example of feathers and hollow bones helping birds fly.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of body structures that help swimming animals, flying animals and desert animals."
+            },
+            {
+              "id": "chk_sci9c12_ad_examples_3",
+              "criterion": "Gives the example of fat in camels or thick fur in polar bears helping them survive extremes.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Give examples of body structures that help swimming animals, flying animals and desert animals."
             }
@@ -5745,7 +5844,9 @@
         {
           "id": "lnk_sci9c12_structure_survival",
           "linksChecks": [
-            "chk_sci9c12_ad_examples",
+            "chk_sci9c12_ad_examples_1",
+            "chk_sci9c12_ad_examples_2",
+            "chk_sci9c12_ad_examples_3",
             "chk_sci9c12_ad_outcome"
           ],
           "criterion": "Connects structural features such as fins, feathers, fat storage and mammary glands to survival in particular environments.",
@@ -5781,7 +5882,9 @@
         "a": [
           [
             "chk_sci9c12_ad_outcome",
-            "chk_sci9c12_ad_examples"
+            "chk_sci9c12_ad_examples_1",
+            "chk_sci9c12_ad_examples_2",
+            "chk_sci9c12_ad_examples_3"
           ]
         ],
         "b": [

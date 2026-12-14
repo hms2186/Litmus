@@ -11,6 +11,7 @@ xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name GraderTe
   "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
   "$ROOT/LitmusApp/Grading/Graders.swift" \
   "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
+  "$ROOT/LitmusApp/Grading/TranscriptCleaner.swift" "$ROOT/LitmusApp/Grading/SpeechNormalizer.swift" \
   "$ROOT/Tools/GraderTests/main.swift" \
   -o "$BUILD/grader-tests"
 "$BUILD/grader-tests" "$ROOT/LitmusApp/Compiled" "$@"

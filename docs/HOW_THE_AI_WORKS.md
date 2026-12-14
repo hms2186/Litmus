@@ -27,10 +27,14 @@ written from the chapter) can overrule it, but only up to "Likely mastered".
 ## What the curriculum looks like
 
 149 chapter files (Class 6: 26, Class 7: 32, Class 8: 28, Class 9: 28, Class 10: 35; Science and Social Science in each)
-are compiled into **1,569 concepts**. A concept has key points (4,682 in all; 3,591 are *core*, the rest
-*supporting*), and each key point has checks. There are 4,920 *required* checks, 1,433 common misconceptions, and "cause
+are compiled into **1,569 concepts**. A concept has key points (4,712 in all; 3,609 are *core*, the rest
+*supporting* or unscored), and each key point has checks. There are 4,856 *required* checks, 1,433 common misconceptions, and "cause
 link" checks (`lnk_`) that need a real cause and effect. The checks are written from the textbook text and every
 evidence quote in the data is verified against the extracted book by the compiler.
+
+A key point normally needs all its required checks (`allRequired`). One that lists three or more things ("the five
+oceans") has one check for each thing and passes when any two are named (`minCount:2`). Lists where every item is
+essential (what a fire needs to burn) or where the order matters stay whole.
 
 A check has an id (`chk_...`), a criterion in plain words ("States that ..."), and optionally `acceptedPhrasings`, the
 phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_`), misconception (`mchk_`), relevance
@@ -39,10 +43,14 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 ## The journey of one answer
 
 1. **Speech or typing.** Spoken answers use Apple's `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26; `SFSpeechRecognizer`
-   before), with the chapter's own terms passed as hints so words like "proto-industrialisation" are heard correctly.
+   before), with the chapter's terms, names and key nouns passed as hints. The older recogniser uses them; in a test on 16
+   computer-voiced clips, `SpeechTranscriber` wrote exactly the same text with and without them.
    Handwriting is read with Vision. Typed text is used exactly as typed.
-2. **Clean-up (speech only).** `TranscriptCleaner` snaps close misspellings of real chapter words to the chapter's
-   vocabulary. Other words are not changed.
+2. **Clean-up (speech only).** `SpeechNormalizer` takes out what the student did not mean to say ("um", "uh", repeated
+   and half-said words, a short false start before "I mean" or "sorry"), joins a sentence that a thinking pause cut in
+   two, and puts back chapter words the recogniser heard wrongly ("sarpunch" to "sarpanch"). It adds no idea and takes
+   out no "not". `TranscriptCleaner` then snaps close misspellings to the chapter's vocabulary. A real English word is
+   left alone, except a long one that differs only by an "h". Typed answers skip both.
 3. **Sorting.** `AnswerSorter` decides if this is gradable at all: empty, too short, "I don't know", off topic. Those get
    a friendly prompt, not a grade.
 4. **Checks.** `GradingCoordinator` runs the concept's checks against the on-device model in small batches (15 s per
@@ -52,17 +60,37 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 5. **Keyword guard (code).** A list of terms with no statements ("reactants, products, coefficients...") has no
    finite verb (`NLTagger`) and cannot pass, however the model answered. A running app can find itself without the
    tagger's word classes (seen in the iPad simulator); the code then uses a simpler, stricter sentence test
-   (`CodeGrader.readsAsStatement`) so that a correct answer can still pass.
+   (`CodeGrader.readsAsStatement`) so that a correct answer can still pass. The tagger also reads some verbs as
+   nouns ("humidity **refers** to water vapour"); in a sentence that ends with a full stop the code finds those from
+   the subject and verb around them. Two or more full sentences joined by small words are never treated as a list,
+   however many names they hold (`CodeGrader.isPassage`), so a passage about maps or dynasties is not mistaken for one.
 6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
    wording.
 7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4
    words, a full statement with a verb, found verbatim in the answer, and then confirmed by the model reading the quote
    in its context. A misconception flag is confirmed two-sided (does the quote take the wrong side, the right side or
-   neither). A "yes" that fails any step is thrown out.
+   neither). A sentence copied whole from the card is never counted as a wrong idea. A "yes" that fails any step is
+   thrown out.
+   A core check that is still not met, although the answer holds every textbook phrase for it word for word, is asked
+   once more with only the sentences holding those phrases (`lookAtTextbookSentences`). A half answer lacks a phrase,
+   so it gets no second look. The same step takes a core check of two or more parts that the model left "not sure",
+   when the answer says the parts in different sentences: the model reads one sentence for each part together
+   (`RubricMatrix.sentences(speakingToEachPartOf:topic:in:)`). The words of the topic's own name do not count as saying
+   a part, and an answer that leaves a part out has no sentence for it.
+   A point that gives examples ("benefits such as job security, fixed hours or pensions") and that the model refused,
+   although the answer names at least two of them, is left open so the app asks a follow-up. It never passes anything.
 8. **Evidence lift (code, `RubricMatrix.supportWithEvidence`).** If the model said "no" but the student's own sentence
    contains the textbook evidence phrase, not negated, the check is lifted to "yes" and marked *lexical*.
 9. **Phrase-rule lift (code, `RubricMatrix.supportWithPhrasing`).** The same for the compiled `acceptedPhrasings` rules
    of a check (see next section).
+   **List items (code, `RubricMatrix.confirmNamedItems`).** In a "name any two" point where the model has accepted one
+   item, an item said in the same breath ("the Pacific and Atlantic oceans") is ticked too, and so is an item the model
+   left "not sure" that a statement of the answer names. With no accepted item, or for a bare list of words, nothing is
+   ticked.
+   **Three more readings (model).** Sometimes the model says yes, quotes the right words, then says no when it reads the
+   quote by itself. If such points are all that stands between the answer and a pass, each is read three more ways: the
+   quoted sentence alone, that point alone against the whole answer, and "the whole point, part of it, or not at all?".
+   It counts only if all three agree. The middle choice is what catches a half answer.
 10. **Decision.** `RuleEngine` turns the check results into an outcome. No model involved. A pass needs every core key
     point to pass and no stated misconception; supporting points left out are listed, not held against the student.
     One clarification round is allowed when something is unclear.
@@ -90,19 +118,29 @@ How a rule is matched (`RubricMatrix.matches`):
 - A phrase does not count if a negation word ("not", "never", "cannot", ...) is in the three words before it.
   `exclude` phrases switch the rule off for that sentence.
 - A list of terms or a keyword-stuffed answer never lifts anything.
+- In a short answer (90 words or fewer) a derived rule also needs every part of the point to be heard. A rule holds only
+  three or four words, and they can all sit in one half of a two-part point ("physical infrastructure is the backbone of
+  our nation" holds every word of the rule for "... is very important and makes life easier"). The criterion is split
+  into its parts, and the answer must use at least one telling word of each (a word no other part has)
+  (`RubricMatrix.hearsEveryPart`). A longer answer is left alone: it usually says each part in words the rule does not
+  list. Hand-written rules are not affected.
 
 What a rule may do: lift a model "no", "not sure" or "left out" on a **required key-point check** to "yes", marked
 *lexical*. It cannot create "Mastered" (the best result is "Likely mastered"), it is skipped when the student stated a
 misconception on that key point, and it never fires for a different concept.
+
+A rule reads words, not their order, so no rule ticks a point where the order is the claim: a comparison, "from … to",
+one side set against another ("while", "but"), a share or a rank, two directions of change, or a proportion
+(`RubricMatrix.dependsOnWordOrder`, 334 of the checks with rules). There the model alone decides.
 
 Two kinds of rules exist:
 
 | Kind | Where | How made | Count |
 | --- | --- | --- | --- |
 | Hand written | Civics Class 10 ch.1 and ch.2, plus 2 earlier checks | Written from the textbook, each with 3+ student-voice test sentences that must fire and wrong sentences that must not; `Tools/validate_chapter_v3.py` and the `phrasecheck` mode test them | 103 rules on 102 checks |
-| Derived (`"generated": true`) | Every other chapter | `Tools/derive_phrasings.py`: takes the claim of the criterion (examples after "e.g.", "such as" and brackets with examples are dropped), splits it into its parts, and takes the rarest textbook word of every part, all from one textbook sentence. A rule is kept only if it passes a gate: it fires on the key point's own sentence and on none of the concept's misconception sentences, its other key points, or 60 sampled sentences of other concepts | 1,902 (one per check) |
+| Derived (`"generated": true`) | Every other chapter | `Tools/derive_phrasings.py`: takes the claim of the criterion (examples after "e.g.", "such as" and brackets with examples are dropped), splits it into its parts, and takes the rarest textbook word of every part, all from one textbook sentence. A rule is kept only if it passes a gate: it fires on the key point's own sentence and on none of the concept's misconception sentences, its other key points, or 60 sampled sentences of other concepts | 3,057 (one per check) |
 
-Together 2,004 of the 3,073 required checks carry a rule. `GradingSettings.phrasingSupport` switches all rules off and
+Together 3,159 of the 4,856 required checks carry a rule. `GradingSettings.phrasingSupport` switches all rules off and
 `GradingSettings.generatedPhrasing` switches only the derived ones off. The compiler refuses a hand rule with fewer than
 3 groups or fewer than 2 phrases per group, and requires a reviewer note on a key point that has a misconception.
 
@@ -140,6 +178,8 @@ reviewed. PARAKH defines the levels, not a scoring recipe for spoken answers.
 - `RubricMatrix.swift` – PARAKH mapping, the evidence lift, the phrase-rule lift and the experimental meaning match
   (`NLEmbedding`, off because its distances did not separate right from wrong statements).
 - `RuleEngine.swift` – the final, deterministic decision.
+- `SpeechNormalizer.swift` – tidies a spoken transcript (fillers, stutters, self-corrections, pauses, misheard terms)
+  and builds the recogniser's hint words.
 - `TranscriptCleaner.swift` – snaps misheard speech to chapter vocabulary.
 - `DriftCheck.swift` – re-tests the model on a fixed set after an OS update; until it passes, the best result is "Likely
   mastered".
@@ -179,7 +219,8 @@ checks against): 879 of 961 topics passed at first; after the card text of 27 to
 sentences it was missing, **905 of 961 (94.2%)**, with no new wrong pass in the labelled answers of those topics (11 → 12 of
 27 correct ones pass, 0 of 52 others, 0 of 59 wrong-topic answers). Topics whose evidence phrases are all in the card
 failed 4.0%; with under 60% in the card, 20.6%. The per-topic table and what to do next are in
-`docs/JSON_IMPROVEMENT_REPORT.md`.
+`docs/JSON_IMPROVEMENT_REPORT.md`. After the grading changes of 13 and 14 December the same test passes **940 of 961
+(97.8%)**, and no card that passed before fails.
 
 Other runs: the hand-written Civics rules lifted passes from 12 to 22 of 67 answers (ch.2) and from 11 to 16 of 16
 student-voice answers (ch.1), and the derived rules gained 9 passes and lost none on the 291 answers they touch. A
@@ -195,7 +236,7 @@ the model (all numbers are from the OS 27 model on a Mac).
   the missing check. The rules neither cause nor fix this.
 - The model sometimes reads a correct negative statement as the misconception it denies ("a machine cannot reduce the
   total work" flagged as "a machine reduces the work").
-- Long, multi-part criteria often get "not sure" from the model; 1,069 required checks have no phrase rule yet
+- Long, multi-part criteria often get "not sure" from the model; 1,697 required checks have no phrase rule yet
   (mostly criteria with few distinctive words, or ideas spread over several sentences).
 - Rules can move a keyword-style answer up one non-passing step; none has passed.
 - The card text is the model's source of truth, so a check whose idea the card does not state can fail even for a perfect answer: 331 key points (168 core) in 208 topics are still mostly absent from their card.

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_7_ch9.json",
-  "sourceSha256": "b5088fd8a54456e96e27dd979845cb0eedf312e2276290875b2389ce4c6d2138",
+  "sourceSha256": "a2618685fd092e626c50a4eb1f65081d7f5110b02dc1b6644fd6d0f6d7fd9ad7",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -813,7 +813,7 @@
         131,
         132
       ],
-      "conceptHash": "91fae851ba8cb5d206918b0190b5b7ccc512938254b9b2bcbc8bea215d954ce3",
+      "conceptHash": "b540f0a56d00710bae08431bde5e8c27c58111913ebda9ff7e01ddd3aabaa0ce",
       "cardText": "Inhaled air passes through the nostrils, nasal passages and windpipe to the lungs, whose branches end in small balloon-like sacs called alveoli. The hair and mucus in the nose trap dust. The alveoli have thin walls surrounded by fine tubes containing blood; carbon dioxide passes from blood to the alveoli and oxygen from the alveoli passes into the blood. Oxygen helps break down glucose to release energy; this is called respiration: Glucose + Oxygen gives Carbon dioxide + Water + Energy. Exhaled air turns lime water milky, showing the exhaled air contains more carbon dioxide than inhaled air. Breathing is a physical process, while respiration is a chemical process inside the body.",
       "hint": "What is the difference between breathing and respiration?",
       "probe": "Explain how gases are exchanged and how respiration releases energy.",
@@ -956,31 +956,18 @@
           ],
           "checks": [
             {
-              "id": "chk_g7s9_t3c1_3_1",
-              "criterion": "States that breathing is physical and respiration chemical.",
+              "id": "chk_g7s9_t3c1_3_1_a",
+              "criterion": "States that breathing is a physical process.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "breath*"
-                    ],
-                    [
-                      "respir*"
-                    ],
-                    [
-                      "physic*"
-                    ],
-                    [
-                      "chemic*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?"
+            },
+            {
+              "id": "chk_g7s9_t3c1_3_1_b",
+              "criterion": "States that respiration is a chemical process.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "How do the two processes differ in kind, one moving air and the other releasing energy?"
             },
             {
               "id": "chk_g7s9_t3c1_3_2",
@@ -1016,7 +1003,8 @@
           "linksChecks": [
             "chk_g7s9_t3c1_1_1",
             "chk_g7s9_t3c1_2_1",
-            "chk_g7s9_t3c1_3_1"
+            "chk_g7s9_t3c1_3_1_a",
+            "chk_g7s9_t3c1_3_1_b"
           ],
           "criterion": "Connects breathing in air to oxygen reaching the blood and carbon dioxide leaving.",
           "isRequired": true
@@ -1053,7 +1041,8 @@
             "chk_g7s9_t3c1_1_1",
             "chk_g7s9_t3c1_1_2",
             "chk_g7s9_t3c1_2_1",
-            "chk_g7s9_t3c1_3_1",
+            "chk_g7s9_t3c1_3_1_a",
+            "chk_g7s9_t3c1_3_1_b",
             "chk_g7s9_t3c1_3_2"
           ]
         ],

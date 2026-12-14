@@ -75,35 +75,40 @@ tips (`DesignSystem/LitmusTips.swift`) guide new learners.
 - **iCloud** (`LitmusApp/Curriculum/CloudBackup.swift`): a small progress summary (no transcripts) in the iCloud key-value store.
 - **Compiled curriculum**: `LitmusApp/Compiled/*.compiled.json`, loaded by `CompiledCurriculumStore` into
   `CompiledChapter` / `CompiledConcept` (`LitmusApp/Curriculum/CompiledCurriculum.swift`). Current content: **149 chapters, 1,569
-  concepts, 4,682 key points (3,591 core, the rest supporting), 4,920 required checks, 1,433 misconceptions**, and
-  **3,213 required checks carrying `acceptedPhrasings` rules** (3,111 derived and 102 hand written; one hand-written check has two rules). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
+  concepts, 4,712 key points (3,609 core, the rest supporting or unscored), 4,856 required checks, 1,433 misconceptions**, and
+  **3,159 required checks carrying `acceptedPhrasings` rules** (3,057 derived and 103 hand written; one hand-written check has two rules). A key point that lists three or more interchangeable things has one check per thing and passes on any two (`minCount:2`). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
   compiles and checks them, including that every evidence quote exists in the extracted textbook text.
 - **Widgets**: `Timer/WidgetSync.swift` writes a snapshot to the App Group defaults for `LitmusHomeWidgets`.
 
 ## 4. THE GRADING ENGINE (the heart of the app)
 
-Pipeline: `AnswerSorter` → `AttemptMachine` → `GradingCoordinator` → `RuleEngine` → `ProgressStore`.
+Pipeline: `AnswerSorter` → `AttemptMachine` → `GradingCoordinator` → `RuleEngine` → `ProgressStore`. A spoken answer is
+first tidied by `SpeechNormalizer` (fillers, stutters, self-corrections, misheard chapter words, sentences cut by a pause)
+and `TranscriptCleaner` (misspelt chapter words); typed answers are not touched.
 
 - **Design principle:** the model never decides the result. It answers narrow true/false questions per check; code
   verifies and decides. All settings, with the measurement that justified each, are in `GradingSettings`
   (`Grading/GradingCoordinator.swift`).
 - **Files** in `LitmusApp/Grading/`: `AttemptMachine` (sorter and state machine), `GradingCoordinator` (the pipeline),
   `Graders` (`ModelGrader`, `LexicalGrader`, `CodeGrader`, prompts, `FoundationModelsTransport`), `RubricMatrix` (PARAKH mapping
-  and the code lifts), `RuleEngine` (pure decision), `TranscriptCleaner`, `DriftCheck`, `AppMaintenance`, `FeynmanContracts`.
+  and the code lifts), `RuleEngine` (pure decision), `SpeechNormalizer` and
+  `TranscriptCleaner` (speech only), `DriftCheck`, `AppMaintenance`, `FeynmanContracts`.
 - **Model use:** `SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)`, greedy sampling,
   capped output tokens, plain-JSON replies parsed by hand (guided generation was tested and rejected). 15 s per batch,
   30 s in total, then keyword fallback.
 - **Layers, in order:** sorter (empty/unclear/"don't know"/off topic) → model screening of the concept's checks in batches
   (key-point and cause-link checks get the NCERT passage; misconception/relevance checks do not) → keyword-stuffing guard
-  (a list of terms with no finite verb cannot pass; checked with NLTagger, or with a simpler word-list test when the tagger has no word classes) → re-check of a blocking "no" in lenient
+  (a list of terms with no finite verb cannot pass; checked with NLTagger, or with a simpler word-list test when the tagger has no word classes; a verb the tagger reads as a noun is still found in a sentence that ends with a full stop; two or more full sentences joined by small words are never treated as a list) → re-check of a blocking "no" in lenient
   wording → quote proof (every counted "yes" needs a verbatim quote of 4+ words, a full statement, confirmed by the model in
-  context; misconception confirmation is two-sided) → **evidence lift** (`supportWithEvidence`: the student's own sentence
-  contains the textbook evidence phrase, not negated) → **phrase-rule lift** (`supportWithPhrasing`) → `RuleEngine.decide`.
+  context; misconception confirmation is two-sided, and a sentence copied whole from the card is never a misconception) → **textbook second look** (a core check still unmet although every textbook phrase is in the answer is asked again on just those sentences; so is a two-part core check the model left "not sure" whose parts are in different sentences, on one sentence for each part) → **evidence lift** (`supportWithEvidence`: the student's own sentence
+  contains the textbook evidence phrase, not negated) → **phrase-rule lift** (`supportWithPhrasing`) → in a "name any two" point with one item already accepted by the model, items listed with it, or left uncertain but named in a statement, are ticked (`confirmNamedItems`) → a refused check that gives examples, two of which the answer names, is left open for a follow-up (`openNamedExamples`); before that, core points the model quoted but turned down on their own, when they alone block a pass, are read three more ways (quoted sentence alone, that point alone against the whole answer, "whole, part or not at all") and count only if all agree (`rereadTurnedDownQuotes`) → `RuleEngine.decide`.
 - **Phrase rules (`acceptedPhrasings`)**: groups of phrases that must all appear in one sentence of the answer (finite verb,
   negation within 3 words blocks, tokens lower-cased with trailing "s" dropped on words over 3 letters, `*` = prefix,
   optional `lemma`). A rule can lift only a required key-point check whose model result was not "yes", never when the
   student stated that key point's misconception, never for a keyword list, and never above "Likely mastered" (lifted checks
-  are stored as *lexical*). Hand-written rules cover Civics Class 10 chapters 1 and 2; every other chapter has rules derived by
+  are stored as *lexical*). In an answer of 90 words or fewer a derived rule also needs a telling word of every part of
+  the criterion (`hearsEveryPart`), so a half answer is not ticked by it. No rule ticks a criterion whose meaning depends on
+  word order (comparisons, from/to, "while", shares and ranks; `dependsOnWordOrder`, 334 checks): the model decides those. Hand-written rules cover Civics Class 10 chapters 1 and 2; every other chapter has rules derived by
   `Tools/derive_phrasings.py` from the chapter's own text and kept only if they pass a gate (fires on the key point's sentence;
   silent on misconception sentences, sibling key points and 60 sampled sentences of other concepts). Settings:
   `phrasingSupport` (all) and `generatedPhrasing` (derived only), both on.
@@ -139,6 +144,7 @@ on-device model on one Mac (OS 27 family). The iOS 26 model has not been measure
   (26 of those 27 now pass; labelled answers of those topics: correct 11 → 12 of 27, others 0 of 52 pass, wrong-topic 0 of 59).
   Failure rate was 4.0% where all evidence phrases are in the card and 20.6% where under 60% are. 14 other extended cards were
   put back because they did not improve or let an omission pass. Full analysis: `docs/JSON_IMPROVEMENT_REPORT.md`.
+  Re-run on 2026-12-14 after code changes (`docs/benchmarks/card_text_run_2026-12-14.jsonl`): **940 of 961** pass, none lost.
 - **No-model checks** on all 2,004 rules: 0 problems; 104 "unsaid" answers: 0 rules fire on the omitted checks.
 - **Older self-labelled set** (30 answers): 23–24 of 30 outcomes agree with the labels, 0 false passes; keyword-only answers
   passing 0 of 24; drift baseline 0.9173.
@@ -168,7 +174,7 @@ on-device model on one Mac (OS 27 family). The iOS 26 model has not been measure
   for the missing check.
 - The model can read a correctly negated sentence as the misconception it denies ("a machine cannot reduce the work"), and
   misconception checks (`mchk_`) are model-only, with no code negation guard.
-- Long multi-part criteria often come back "not sure" from the model. About 1,069 required checks have no phrase rule (few
+- Long multi-part criteria often come back "not sure" from the model. About 1,697 required checks have no phrase rule (few
   distinctive words, more than 4 parts, examples that are the content, or the gate rejected the candidate).
 - Rules can move a keyword-style answer up one non-passing state; none passed.
 - `cardText` is the model's source of truth: 331 key points (168 core) in 208 topics are mostly absent from their card, and 9 topics fail their own card because the model reads a contrasting or negated misconception sentence as asserted.

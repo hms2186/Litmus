@@ -298,12 +298,24 @@
                   "Bryophyllum",
                   "tiny plantlets"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c11_vp_examples",
-                    "criterion": "Gives examples: potato and ginger sprout from underground stems without seeds, stem cuttings of money plant and sugarcane grow into new plants, and Bryophyllum leaves sprout plantlets.",
-                    "isRequired": true,
+                    "id": "chk_sci9c11_vp_examples_1",
+                    "criterion": "Gives the example of potato or ginger sprouting from underground stems.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_vp_examples_2",
+                    "criterion": "Gives the example of money plant or sugarcane growing from stem cuttings.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_vp_examples_3",
+                    "criterion": "Gives the example of Bryophyllum leaves sprouting plantlets.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -3503,33 +3515,31 @@
                   "uterus",
                   "vagina"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c11_fe_parts",
-                    "criterion": "Names the parts: a pair of ovaries, oviducts (fallopian tubes), a uterus and a vagina.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "fallop*"
-                          ],
-                          [
-                            "vagina*"
-                          ],
-                          [
-                            "oviduc*"
-                          ],
-                          [
-                            "uteru"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c11_fe_parts_1",
+                    "criterion": "Names a pair of ovaries as a part of the female reproductive system.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_fe_parts_2",
+                    "criterion": "Names oviducts (fallopian tubes) as a part of the female reproductive system.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_fe_parts_3",
+                    "criterion": "Names a uterus as a part of the female reproductive system.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_fe_parts_4",
+                    "criterion": "Names a vagina as a part of the female reproductive system.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -4891,13 +4901,25 @@
                   "Intra-Uterine Devices",
                   "copper-T"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c11_sm_methods",
-                    "criterion": "Names contraceptive methods: barriers such as condoms or vaginal covers that stop sperm reaching the egg, oral pills that alter hormones and the release of eggs, and intra-uterine devices such as copper-T placed in the uterus.",
-                    "isRequired": true,
-                    "lexical": "evidence"
+                    "id": "chk_sci9c11_sm_methods_1",
+                    "criterion": "Names barriers such as condoms as a method of contraception.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_sm_methods_2",
+                    "criterion": "Names oral pills that change hormone levels as a method of contraception.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c11_sm_methods_3",
+                    "criterion": "Names intra-uterine devices such as the copper-T as a method of contraception.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

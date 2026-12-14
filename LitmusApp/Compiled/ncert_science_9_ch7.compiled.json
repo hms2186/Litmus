@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch7.json",
-  "sourceSha256": "9805cb1baabd09fb968e2ee766bd8b5a74f812497d96d0bbb190d23e52a4a72e",
+  "sourceSha256": "71fff64dace8a431dddb915a1f9c214555b41766ad1195d6cf8806fd6958a587",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -3504,7 +3504,7 @@
         134,
         135
       ],
-      "conceptHash": "22c93669a598f6e8546a89157821760e3f77626f424eae92148fc5f3432096c7",
+      "conceptHash": "106ffeb4d231e6b3eabb5ead23cf1d4ea94a9c7069532ea9784fbc2264b892ef",
       "cardText": "A lever is a rigid bar that can rotate about a fixed point. It has three main parts: the fulcrum, a fixed point about which the lever rotates; the load, the force to be overcome; and the effort, the force applied. The distance of the load from the fulcrum is the load arm and the distance of the effort from the fulcrum is the effort arm. The end of the lever on which the smaller force is applied moves a larger distance, while the other end, which applies a larger force to lift a heavier object, moves a smaller distance; the work done on one end is transferred to the other, so F1 x d1 = F2 x d2. A beam balance is a lever, and it balances when effort x effort arm = load x load arm. If the effort arm is increased, the effort required to move the same load is reduced, and the mechanical advantage of a lever is the ratio of the effort arm to the load arm. The effort required is generally smaller but has to move a larger distance, so a lever reduces the force required but not the total work done. Levers are of three classes depending on the relative positions of the effort, fulcrum and load.",
       "hint": "What are the parts of a lever, and what is its balancing rule?",
       "probe": "Describe the parts of a lever, the condition for balance, and what a lever does and does not change.",
@@ -3543,7 +3543,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the three main parts of a lever.",
           "requiredEvidence": [
@@ -3555,31 +3556,25 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c7_lev_parts",
-              "criterion": "Names the parts of a lever: fulcrum (fixed point), load (force to be overcome) and effort (force applied), with the load arm and effort arm being their distances from the fulcrum.",
-              "isRequired": true,
+              "id": "chk_sci9c7_lev_parts_1",
+              "criterion": "Names the fulcrum as a part of a lever.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the three main parts of a lever.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "lever"
-                    ],
-                    [
-                      "fulcru*"
-                    ],
-                    [
-                      "load"
-                    ],
-                    [
-                      "overco*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the three main parts of a lever."
+            },
+            {
+              "id": "chk_sci9c7_lev_parts_2",
+              "criterion": "Names the load as a part of a lever.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three main parts of a lever."
+            },
+            {
+              "id": "chk_sci9c7_lev_parts_3",
+              "criterion": "Names the effort as a part of a lever.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three main parts of a lever."
             }
           ],
           "misconceptionIds": []
@@ -3813,9 +3808,13 @@
         "a": [
           [
             "chk_sci9c7_lev_def",
-            "chk_sci9c7_lev_parts",
+            "chk_sci9c7_lev_parts_1",
+            "chk_sci9c7_lev_parts_2",
+            "chk_sci9c7_lev_parts_3",
             "chk_sci9c7_lev_dist",
-            "chk_sci9c7_lev_balance",
+            "chk_sci9c7_lev_balance"
+          ],
+          [
             "chk_sci9c7_lev_ma",
             "chk_sci9c7_lev_work"
           ]

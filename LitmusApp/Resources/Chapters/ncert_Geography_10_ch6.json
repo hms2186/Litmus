@@ -373,7 +373,11 @@
               "id": "lnk_geo6_two_way",
               "linksChecks": [
                 "chk_geo6_ag_raw",
-                "chk_geo6_ag_sell"
+                "chk_geo6_ag_sell_1",
+                "chk_geo6_ag_sell_2",
+                "chk_geo6_ag_sell_3",
+                "chk_geo6_ag_sell_4",
+                "chk_geo6_ag_sell_5"
               ],
               "criterion": "Connects industries depending on agriculture for raw materials to industries supplying farmers with inputs that raise productivity.",
               "isRequired": true
@@ -420,9 +424,6 @@
               "assessment": {
                 "requiredEvidence": [
                   "raw materials",
-                  "irrigation pumps",
-                  "fertilisers",
-                  "pesticides",
                   "farmers"
                 ],
                 "passRule": "allRequired",
@@ -432,11 +433,53 @@
                     "criterion": "States that agro-industries depend on agriculture for raw materials.",
                     "isRequired": true,
                     "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "geo6_t1c3_kp2b",
+              "weight": 2,
+              "role": "core",
+              "text": "They depend on the latter for raw materials and sell their products such as irrigation pumps, fertilisers, insecticides, pesticides, plastic and PVC pipes, machines and tools, etc. to the farmers.",
+              "followUp": "What do industries based on farm produce take from agriculture, and what do they supply in return?",
+              "assessment": {
+                "requiredEvidence": [
+                  "irrigation pumps",
+                  "fertilisers",
+                  "pesticides"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_geo6_ag_sell_1",
+                    "criterion": "Names irrigation pumps as a product sold to farmers.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_geo6_ag_sell",
-                    "criterion": "Names products sold to farmers such as irrigation pumps, fertilisers, insecticides, pesticides, PVC pipes, machines and tools.",
-                    "isRequired": true,
+                    "id": "chk_geo6_ag_sell_2",
+                    "criterion": "Names fertilisers as a product sold to farmers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_ag_sell_3",
+                    "criterion": "Names insecticides and pesticides as a product sold to farmers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_ag_sell_4",
+                    "criterion": "Names PVC pipes as a product sold to farmers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_ag_sell_5",
+                    "criterion": "Names machines and tools as a product sold to farmers.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -475,7 +518,7 @@
             { "page": 58, "quote": "Agriculture and industry are not exclusive of each other.", "supports": ["geo6_t1c3_kp1"] },
             { "page": 58, "quote": "They move hand in hand.", "supports": ["geo6_t1c3_kp1"] },
             { "page": 58, "quote": "the agro-industries in India have given a major boost to agriculture by raising its productivity", "supports": ["geo6_t1c3_kp1"] },
-            { "page": 58, "quote": "They depend on the latter for raw materials and sell their products such as irrigation pumps, fertilisers, insecticides, pesticides, plastic and PVC pipes, machines and tools, etc. to the farmers.", "supports": ["geo6_t1c3_kp2"] },
+            { "page": 58, "quote": "They depend on the latter for raw materials and sell their products such as irrigation pumps, fertilisers, insecticides, pesticides, plastic and PVC pipes, machines and tools, etc. to the farmers.", "supports": ["geo6_t1c3_kp2", "geo6_t1c3_kp2b"] },
             { "page": 59, "quote": "manufacturing industry has not only assisted agriculturists in increasing their production but also made the production processes very efficient", "supports": ["geo6_t1c3_kp3"] }
           ]
         },
@@ -2080,34 +2123,57 @@
                   "malleable",
                   "substitute of steel, copper, zinc and lead"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_geo6_al_props",
-                    "criterion": "Names properties of aluminium: light, resistant to corrosion, a good conductor of heat, malleable, and strong when mixed with other metals.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "mallea*"
-                          ],
-                          [
-                            "mixed"
-                          ],
-                          [
-                            "corros*"
-                          ],
-                          [
-                            "resist*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo6_al_props_1",
+                    "criterion": "Says that aluminium is light.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_geo6_al_props_2",
+                    "criterion": "Says that aluminium is resistant to corrosion.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_al_props_3",
+                    "criterion": "Says that aluminium is a good conductor of heat.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_al_props_4",
+                    "criterion": "Says that aluminium is malleable.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_al_props_5",
+                    "criterion": "Says that aluminium is strong when mixed with other metals.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "geo6_t4c2_kp2x",
+              "weight": 1,
+              "role": "extra",
+              "text": "It is light, resistant to corrosion, a good conductor of heat, malleable and becomes strong when it is mixed with other metals. It is used to manufacture aircraft, utensils and wires. It has gained popularity as a substitute of steel, copper, zinc and lead in a number of industries.",
+              "assessment": {
+                "requiredEvidence": [
+                  "light",
+                  "resistant to corrosion",
+                  "good conductor of heat",
+                  "malleable",
+                  "substitute of steel, copper, zinc and lead"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_geo6_al_uses",
                     "criterion": "States that aluminium is used to make aircraft, utensils and wires and is a substitute for steel, copper, zinc and lead.",
@@ -2203,9 +2269,9 @@
           "misconceptions": [],
           "verify": [
             { "page": 64, "quote": "Aluminium smelting is the second most important metallurgical industry in India.", "supports": ["geo6_t4c2_kp1"] },
-            { "page": 64, "quote": "It is light, resistant to corrosion, a good conductor of heat, malleable and becomes strong when it is mixed with other metals.", "supports": ["geo6_t4c2_kp2"] },
-            { "page": 64, "quote": "It is used to manufacture aircraft, utensils and wires.", "supports": ["geo6_t4c2_kp2"] },
-            { "page": 64, "quote": "It has gained popularity as a substitute of steel, copper, zinc and lead in a number of industries.", "supports": ["geo6_t4c2_kp2"] },
+            { "page": 64, "quote": "It is light, resistant to corrosion, a good conductor of heat, malleable and becomes strong when it is mixed with other metals.", "supports": ["geo6_t4c2_kp2", "geo6_t4c2_kp2x"] },
+            { "page": 64, "quote": "It is used to manufacture aircraft, utensils and wires.", "supports": ["geo6_t4c2_kp2", "geo6_t4c2_kp2x"] },
+            { "page": 64, "quote": "It has gained popularity as a substitute of steel, copper, zinc and lead in a number of industries.", "supports": ["geo6_t4c2_kp2", "geo6_t4c2_kp2x"] },
             { "page": 64, "quote": "Aluminium smelting plants in the country are located in Odisha, West Bengal, Kerala, Uttar Pradesh, Chhattisgarh, Maharashtra and Tamil Nadu.", "supports": ["geo6_t4c2_kp3"] },
             { "page": 64, "quote": "Bauxite, the raw material used in the smelters is a very bulky, dark reddish coloured rock.", "supports": ["geo6_t4c2_kp4"] },
             { "page": 64, "quote": "Regular supply of electricity and an assured source of raw material at minimum cost are the two prime factors for location of the industry.", "supports": ["geo6_t4c2_kp4"] },
@@ -2426,33 +2492,31 @@
                   "DAP",
                   "complex fertilizers"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_geo6_fert_types",
-                    "criterion": "Names the fertilizers produced: nitrogenous fertilizers (mainly urea), phosphatic fertilizers, ammonium phosphate (DAP) and complex fertilizers with N, P and K.",
-                    "isRequired": true,
-                    "lexical": "evidence",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "fertil*"
-                          ],
-                          [
-                            "urea"
-                          ],
-                          [
-                            "phosph*"
-                          ],
-                          [
-                            "ammoni*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo6_fert_types_1",
+                    "criterion": "Names nitrogenous fertilisers such as urea as a kind of fertiliser produced.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_fert_types_2",
+                    "criterion": "Names phosphatic fertilisers as a kind of fertiliser produced.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_fert_types_3",
+                    "criterion": "Names ammonium phosphate (DAP) as a kind of fertiliser produced.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_fert_types_4",
+                    "criterion": "Names complex fertilisers with N, P and K as a kind of fertiliser produced.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -2614,36 +2678,46 @@
                   "coal and electric power",
                   "rail transportation"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_geo6_cem_raw",
-                    "criterion": "Names the bulky and heavy raw materials: limestone, silica and gypsum.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "bulky",
-                            "bulkie"
-                          ],
-                          [
-                            "heavy",
-                            "heavie"
-                          ],
-                          [
-                            "silica*"
-                          ],
-                          [
-                            "gypsum*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo6_cem_raw_1",
+                    "criterion": "Names limestone as a bulky raw material of the cement industry.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_geo6_cem_raw_2",
+                    "criterion": "Names silica as a bulky raw material of the cement industry.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_cem_raw_3",
+                    "criterion": "Names gypsum as a bulky raw material of the cement industry.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "geo6_t4c5_kp2x",
+              "weight": 1,
+              "role": "extra",
+              "text": "This industry requires bulky and heavy raw materials like limestone, silica and gypsum. Coal and electric power are needed apart from rail transportation.",
+              "assessment": {
+                "requiredEvidence": [
+                  "bulky and heavy",
+                  "limestone",
+                  "silica",
+                  "gypsum",
+                  "coal and electric power",
+                  "rail transportation"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_geo6_cem_inputs",
                     "criterion": "States that coal, electric power and rail transportation are also needed.",
@@ -2693,8 +2767,8 @@
           "misconceptions": [],
           "verify": [
             { "page": 65, "quote": "Cement is essential for construction activity such as building houses, factories, bridges, roads, airports, dams and for other commercial establishments.", "supports": ["geo6_t4c5_kp1"] },
-            { "page": 65, "quote": "This industry requires bulky and heavy raw materials like limestone, silica and gypsum.", "supports": ["geo6_t4c5_kp2"] },
-            { "page": 65, "quote": "Coal and electric power are needed apart from rail transportation.", "supports": ["geo6_t4c5_kp2"] },
+            { "page": 65, "quote": "This industry requires bulky and heavy raw materials like limestone, silica and gypsum.", "supports": ["geo6_t4c5_kp2", "geo6_t4c5_kp2x"] },
+            { "page": 65, "quote": "Coal and electric power are needed apart from rail transportation.", "supports": ["geo6_t4c5_kp2", "geo6_t4c5_kp2x"] },
             { "page": 65, "quote": "The first cement plant was set-up in Chennai in 1904.", "supports": ["geo6_t4c5_kp3"] },
             { "page": 65, "quote": "The industry has strategically located plants in Gujarat that have suitable access to the market in the Gulf countries.", "supports": ["geo6_t4c5_kp3"] }
           ]
@@ -3016,10 +3090,7 @@
                   "economic growth",
                   "pollution",
                   "four types",
-                  "air",
-                  "water",
-                  "land",
-                  "noise"
+                  "air"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -3048,32 +3119,48 @@
                         "generated": true
                       }
                     ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "geo6_t5c1_kp1b",
+              "weight": 2,
+              "role": "core",
+              "text": "Although industries contribute significantly to India's economic growth and development, the increase in pollution of land, water, air, noise and resulting degradation of environment that they have caused, cannot be overlooked. Industries are responsible for four types of pollution: (a) Air (b) Water (c) Land (d) Noise.",
+              "followUp": "Why can the damage industries cause not be overlooked, and what kinds of pollution are they responsible for?",
+              "assessment": {
+                "requiredEvidence": [
+                  "water",
+                  "land",
+                  "noise"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_geo6_pol_four_1",
+                    "criterion": "Names air pollution as a type caused by industries.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_geo6_pol_four",
-                    "criterion": "Names the four types of pollution caused by industries: air, water, land and noise.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "pollut*"
-                          ],
-                          [
-                            "land"
-                          ],
-                          [
-                            "noise"
-                          ],
-                          [
-                            "caused*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_geo6_pol_four_2",
+                    "criterion": "Names water pollution as a type caused by industries.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_pol_four_3",
+                    "criterion": "Names land pollution as a type caused by industries.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_geo6_pol_four_4",
+                    "criterion": "Names noise pollution as a type caused by industries.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -3108,10 +3195,10 @@
           "extraExamplesOk": [],
           "misconceptions": [],
           "verify": [
-            { "page": 66, "quote": "Industries are responsible for four types of pollution: (a) Air (b) Water (c) Land (d) Noise.", "supports": ["geo6_t5c1_kp1"] },
-            { "page": 66, "quote": "the increase in pollution of land, water, air, noise and resulting degradation of environment that they have caused, cannot be overlooked", "supports": ["geo6_t5c1_kp1"] },
+            { "page": 66, "quote": "Industries are responsible for four types of pollution: (a) Air (b) Water (c) Land (d) Noise.", "supports": ["geo6_t5c1_kp1", "geo6_t5c1_kp1b"] },
+            { "page": 66, "quote": "the increase in pollution of land, water, air, noise and resulting degradation of environment that they have caused, cannot be overlooked", "supports": ["geo6_t5c1_kp1", "geo6_t5c1_kp1b"] },
             { "page": 66, "quote": "The polluting industries also include thermal power plants.", "supports": ["geo6_t5c1_kp2"] },
-            { "page": 69, "quote": "How do industries pollute the environment?", "supports": ["geo6_t5c1_kp1"] }
+            { "page": 69, "quote": "How do industries pollute the environment?", "supports": ["geo6_t5c1_kp1", "geo6_t5c1_kp1b"] }
           ]
         },
         {

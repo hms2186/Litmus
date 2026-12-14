@@ -188,7 +188,8 @@
               "linksChecks": [
                 "chk_sci10c12_ml_field",
                 "chk_sci10c12_ml_direction",
-                "chk_sci10c12_ml_properties"
+                "chk_sci10c12_ml_properties_a",
+                "chk_sci10c12_ml_properties_b"
               ],
               "criterion": "Connects the idea of a field to the direction, closeness and non-crossing properties of field lines.",
               "isRequired": true
@@ -289,8 +290,14 @@
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_sci10c12_ml_properties",
-                    "criterion": "States that closely spaced (crowded) field lines indicate a stronger field, and that no two field lines cross because the compass needle cannot point in two directions at one point.",
+                    "id": "chk_sci10c12_ml_properties_a",
+                    "criterion": "States that closely spaced (crowded) field lines indicate a stronger field.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c12_ml_properties_b",
+                    "criterion": "States that no two field lines cross each other.",
                     "isRequired": true,
                     "lexical": "never"
                   }

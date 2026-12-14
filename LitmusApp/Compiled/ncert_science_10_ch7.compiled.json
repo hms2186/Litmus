@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch7.json",
-  "sourceSha256": "90ef6a07d3056c87308c09612ea714bec9a0b07cc7a36778c6f5d0d4a1553a44",
+  "sourceSha256": "f8ee5263bb9f95720077113765c7b824be9c056665ed32e60b589183edb1651b",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -2532,7 +2532,7 @@
         124,
         125
       ],
-      "conceptHash": "4b82f485a6f07170801762cf222cc0ed8fa4d1c11711085ee70749f5db782f63",
+      "conceptHash": "f0c83f14e808277d014914f7211c5d34133cd6bd8ad2d1d051478c2260b0dfbb",
       "cardText": "Sexual maturation is gradual and takes place while general body growth is still going on, so some maturation does not mean the body or mind is ready for sexual acts or for bringing up children. Many diseases can be sexually transmitted, including gonorrhoea and syphilis (bacterial) and warts and HIV-AIDS (viral). A condom helps prevent transmission of many of these to some extent. Contraceptive methods avoid pregnancy: mechanical barriers such as condoms, hormonal pills that stop eggs being released, devices such as the loop or copper-T placed in the uterus, and surgical methods blocking the vas deferens or the fallopian tube. Each has possible side-effects. Sex-selective abortion of female foetuses is illegal and declines the child sex ratio.",
       "hint": "What are the main kinds of contraceptive methods and which one also protects against infections?",
       "probe": "Explain the different methods of contraception and the health issues linked to sexual activity.",
@@ -2598,7 +2598,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Give three different ways pregnancy can be prevented and say what each does to stop it.",
           "requiredEvidence": [
@@ -2614,9 +2615,30 @@
           ],
           "checks": [
             {
-              "id": "chk_sci10c7_rh_methods",
-              "criterion": "Lists contraceptive methods: mechanical barriers (condoms), hormonal pills that stop release of eggs, devices placed in the uterus (loop, copper-T), and surgical blocking of the vas deferens or fallopian tube, with possible side effects.",
-              "isRequired": true,
+              "id": "chk_sci10c7_rh_methods_1",
+              "criterion": "Names mechanical barriers such as condoms as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give three different ways pregnancy can be prevented and say what each does to stop it."
+            },
+            {
+              "id": "chk_sci10c7_rh_methods_2",
+              "criterion": "Names hormonal pills as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give three different ways pregnancy can be prevented and say what each does to stop it."
+            },
+            {
+              "id": "chk_sci10c7_rh_methods_3",
+              "criterion": "Names devices placed in the uterus such as the copper-T as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give three different ways pregnancy can be prevented and say what each does to stop it."
+            },
+            {
+              "id": "chk_sci10c7_rh_methods_4",
+              "criterion": "Names surgical blocking of the vas deferens or fallopian tube as a method of contraception.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Give three different ways pregnancy can be prevented and say what each does to stop it."
             }
@@ -2629,7 +2651,10 @@
           "id": "lnk_sci10c7_health_chain",
           "linksChecks": [
             "chk_sci10c7_rh_sti",
-            "chk_sci10c7_rh_methods"
+            "chk_sci10c7_rh_methods_1",
+            "chk_sci10c7_rh_methods_2",
+            "chk_sci10c7_rh_methods_3",
+            "chk_sci10c7_rh_methods_4"
           ],
           "criterion": "Connects the risks of sexual contact to the choices of contraceptive methods and their limits.",
           "isRequired": true
@@ -2664,7 +2689,10 @@
         "a": [
           [
             "chk_sci10c7_rh_sti",
-            "chk_sci10c7_rh_methods"
+            "chk_sci10c7_rh_methods_1",
+            "chk_sci10c7_rh_methods_2",
+            "chk_sci10c7_rh_methods_3",
+            "chk_sci10c7_rh_methods_4"
           ]
         ],
         "b": [

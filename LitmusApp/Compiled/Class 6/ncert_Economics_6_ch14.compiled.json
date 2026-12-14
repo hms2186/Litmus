@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Economics_6_ch14.json",
-  "sourceSha256": "e2147def0d33c76e0e1af168429a86cc370d0885e03e3f98b63c0469001a6344",
+  "sourceSha256": "526355f459129b6fd00b7906d74b936e6402e3abd36234596c3bc819d975ec32",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         196
       ],
-      "conceptHash": "2cc41abd63febe8611db2444a5674206498130fb79ce80b1ace97ac8c0f0ab0c",
+      "conceptHash": "6d1840fcb7857b3a64d6d0ba03753cd0671d87571e95057564523c198ffc35ca",
       "cardText": "Over the decades, the number of economic activities has increased tremendously. Earlier most people were involved in activities such as agriculture, livestock rearing, production of tools, pottery and weaving cloth. As societies progressed, the number of economic activities through which people earn their livelihoods increased vastly. Some economic activities share similar characteristics and based on this, they can be grouped together or classified into broader groups called economic sectors. The three main types of economic sectors are primary, secondary and tertiary economic sectors. Classifying all these activities helps us to understand how they function and the links they have with each other.",
       "hint": "How are economic activities grouped into sectors?",
       "probe": "Explain how economic activities are classified into sectors and why.",
@@ -113,8 +113,7 @@
           },
           "followUp": "Name the three main economic sectors.",
           "requiredEvidence": [
-            "grouped together or classified into broader groups called economic sectors",
-            "primary, secondary and tertiary economic sectors"
+            "grouped together or classified into broader groups called economic sectors"
           ],
           "checks": [
             {
@@ -143,33 +142,44 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch14_t1c1_kp2b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "Name the three main economic sectors.",
+          "requiredEvidence": [
+            "primary, secondary and tertiary economic sectors"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch14_three_sectors_1",
+              "criterion": "Names the primary sector as one of the three main sectors of the economy.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three main economic sectors."
             },
             {
-              "id": "chk_g6ch14_three_sectors",
-              "criterion": "Names the three main sectors: primary, secondary and tertiary.",
-              "isRequired": true,
+              "id": "chk_g6ch14_three_sectors_2",
+              "criterion": "Names the secondary sector as one of the three main sectors of the economy.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the three main economic sectors.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "main"
-                    ],
-                    [
-                      "primar*"
-                    ],
-                    [
-                      "tertia*"
-                    ],
-                    [
-                      "sector*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the three main economic sectors."
+            },
+            {
+              "id": "chk_g6ch14_three_sectors_3",
+              "criterion": "Names the tertiary sector as one of the three main sectors of the economy.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the three main economic sectors."
             }
           ],
           "misconceptionIds": []
@@ -235,8 +245,8 @@
         }
       ],
       "weights": {
-        "core": 4,
-        "scored": 5
+        "core": 6,
+        "scored": 7
       },
       "batches": {
         "topic": [
@@ -249,7 +259,9 @@
           [
             "chk_g6ch14_increased",
             "chk_g6ch14_sectors_def",
-            "chk_g6ch14_three_sectors"
+            "chk_g6ch14_three_sectors_1",
+            "chk_g6ch14_three_sectors_2",
+            "chk_g6ch14_three_sectors_3"
           ]
         ],
         "b": [

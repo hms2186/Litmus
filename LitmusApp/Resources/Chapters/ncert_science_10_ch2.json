@@ -2774,7 +2774,9 @@
               "id": "lnk_sci10c2_bleach_use",
               "linksChecks": [
                 "chk_sci10c2_bp_make",
-                "chk_sci10c2_bp_uses"
+                "chk_sci10c2_bp_uses_1",
+                "chk_sci10c2_bp_uses_2",
+                "chk_sci10c2_bp_uses_3"
               ],
               "criterion": "Connects the manufacture from chlorine and dry slaked lime to its uses in bleaching and in making drinking water germ free.",
               "isRequired": true
@@ -2844,33 +2846,25 @@
                   "oxidising agent",
                   "drinking water free from germs"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci10c2_bp_uses",
-                    "criterion": "States uses of bleaching powder: bleaching cotton, linen, wood pulp and washed clothes, as an oxidising agent, and to make drinking water free from germs.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "bleach*"
-                          ],
-                          [
-                            "linen"
-                          ],
-                          [
-                            "washed*"
-                          ],
-                          [
-                            "drinki*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci10c2_bp_uses_1",
+                    "criterion": "Says that bleaching powder is used for bleaching cotton, linen, wood pulp or washed clothes.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c2_bp_uses_2",
+                    "criterion": "Says that bleaching powder is used as an oxidising agent.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c2_bp_uses_3",
+                    "criterion": "Says that bleaching powder is used to make drinking water free from germs.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -3058,7 +3052,10 @@
               "id": "lnk_sci10c2_wash_make",
               "linksChecks": [
                 "chk_sci10c2_ws_make",
-                "chk_sci10c2_ws_uses"
+                "chk_sci10c2_ws_uses_1",
+                "chk_sci10c2_ws_uses_2",
+                "chk_sci10c2_ws_uses_3",
+                "chk_sci10c2_ws_uses_4"
               ],
               "criterion": "Connects obtaining sodium carbonate by heating baking soda and recrystallising it to washing soda and its uses.",
               "isRequired": true
@@ -3106,12 +3103,30 @@
                   "cleaning agent for domestic purposes",
                   "removing permanent hardness of water"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci10c2_ws_uses",
-                    "criterion": "States uses of washing soda: glass, soap and paper industries, making borax, domestic cleaning, and removing permanent hardness of water.",
-                    "isRequired": true,
+                    "id": "chk_sci10c2_ws_uses_1",
+                    "criterion": "Says that washing soda is used in the glass, soap or paper industry.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c2_ws_uses_2",
+                    "criterion": "Says that washing soda is used to make borax.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c2_ws_uses_3",
+                    "criterion": "Says that washing soda is used for domestic cleaning.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c2_ws_uses_4",
+                    "criterion": "Says that washing soda is used to remove permanent hardness of water.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

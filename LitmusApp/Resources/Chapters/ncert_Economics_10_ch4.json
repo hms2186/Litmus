@@ -439,7 +439,9 @@
             {
               "id": "lnk_eco4_trade_to_integration",
               "linksChecks": [
-                "chk_eco4_trade_effects",
+                "chk_eco4_trade_effects_1",
+                "chk_eco4_trade_effects_2",
+                "chk_eco4_trade_effects_3",
                 "chk_eco4_market_integration"
               ],
               "criterion": "Connects goods travelling between markets (more choice, equal prices, close competition) to the integration of markets in different countries.",
@@ -545,24 +547,51 @@
               "followUp": "What happens to choice and prices in two markets once trade opens between them?",
               "assessment": {
                 "requiredEvidence": [
-                  "choice of goods",
-                  "prices of similar goods",
-                  "tend to become equal",
-                  "closely compete",
                   "integration of markets"
                 ],
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_eco4_trade_effects",
-                    "criterion": "Names the effects of opening trade: choice of goods rises, prices of similar goods tend to become equal, and producers in different countries compete closely.",
-                    "isRequired": true,
-                    "lexical": "never"
-                  },
-                  {
                     "id": "chk_eco4_market_integration",
                     "criterion": "States that foreign trade results in the integration of markets in different countries.",
                     "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "eco4_t3c1_kp3b",
+              "weight": 2,
+              "role": "core",
+              "text": "In general, with the opening of trade, goods travel from one market to another. Choice of goods in the markets rises. Prices of similar goods in the two markets tend to become equal. And, producers in the two countries now closely compete against each other even though they are separated by thousands of miles. Foreign trade thus results in connecting the markets or integration of markets in different countries.",
+              "followUp": "What happens to choice and prices in two markets once trade opens between them?",
+              "assessment": {
+                "requiredEvidence": [
+                  "choice of goods",
+                  "prices of similar goods",
+                  "tend to become equal",
+                  "closely compete"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_eco4_trade_effects_1",
+                    "criterion": "Says that opening trade raises the choice of goods.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_eco4_trade_effects_2",
+                    "criterion": "Says that opening trade makes prices of similar goods tend to become equal.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_eco4_trade_effects_3",
+                    "criterion": "Says that opening trade makes producers in different countries compete closely.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -590,8 +619,8 @@
             { "page": 60, "quote": "70 to 80 per cent of the toy shops have replaced Indian toys with Chinese toys", "supports": ["eco4_t3c1_kp2"] },
             { "page": 60, "quote": "Indian buyers have a greater choice of toys and at lower prices.", "supports": ["eco4_t3c1_kp2"] },
             { "page": 60, "quote": "They face losses, as their toys are selling much less.", "supports": ["eco4_t3c1_kp2"] },
-            { "page": 61, "quote": "Prices of similar goods in the two markets tend to become equal.", "supports": ["eco4_t3c1_kp3"] },
-            { "page": 61, "quote": "Foreign trade thus results in connecting the markets or integration of markets in different countries.", "supports": ["eco4_t3c1_kp3"] },
+            { "page": 61, "quote": "Prices of similar goods in the two markets tend to become equal.", "supports": ["eco4_t3c1_kp3", "eco4_t3c1_kp3b"] },
+            { "page": 61, "quote": "Foreign trade thus results in connecting the markets or integration of markets in different countries.", "supports": ["eco4_t3c1_kp3", "eco4_t3c1_kp3b"] },
             { "page": 61, "quote": "2. Distinguish between foreign trade and foreign investment.", "supports": ["eco4_t3c1_kp1"] }
           ]
         }

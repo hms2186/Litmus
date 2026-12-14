@@ -246,7 +246,10 @@
               "id": "lnk_sci10c5_lp_chain",
               "linksChecks": [
                 "chk_sci10c5_lp_def",
-                "chk_sci10c5_lp_four"
+                "chk_sci10c5_lp_four_1",
+                "chk_sci10c5_lp_four_2",
+                "chk_sci10c5_lp_four_3",
+                "chk_sci10c5_lp_four_4"
               ],
               "criterion": "Connects food and oxygen taken in for energy to the transport needed to carry them and the excretion of the wastes they create.",
               "isRequired": true
@@ -314,33 +317,31 @@
                   "transportation system",
                   "excretion"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci10c5_lp_four",
-                    "criterion": "Names the essential life processes: nutrition (taking in food), respiration (using oxygen to break down food), transport of materials, and excretion of waste products.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "oxygen*"
-                          ],
-                          [
-                            "excret*"
-                          ],
-                          [
-                            "waste"
-                          ],
-                          [
-                            "transp*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci10c5_lp_four_1",
+                    "criterion": "Names nutrition as an essential life process.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c5_lp_four_2",
+                    "criterion": "Names respiration as an essential life process.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c5_lp_four_3",
+                    "criterion": "Names transport of materials as an essential life process.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci10c5_lp_four_4",
+                    "criterion": "Names excretion as an essential life process.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

@@ -965,7 +965,12 @@
               "id": "lnk_ss9a2_agents_landforms_chain",
               "linksChecks": [
                 "chk_ss9a2_al_coast",
-                "chk_ss9a2_al_glacier",
+                "chk_ss9a2_al_glacier_1",
+                "chk_ss9a2_al_glacier_2",
+                "chk_ss9a2_al_glacier_3",
+                "chk_ss9a2_al_glacier_4",
+                "chk_ss9a2_al_glacier_5",
+                "chk_ss9a2_al_glacier_6",
                 "chk_ss9a2_al_wind_ground"
               ],
               "criterion": "Connects each agent to its erosional and depositional landforms and to their value for people.",
@@ -1045,33 +1050,43 @@
                   "deposition",
                   "till"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a2_al_glacier",
-                    "criterion": "Names glacial landforms: U-shaped valleys, cirques, aretes, hanging valleys and fjords from erosion, and moraines (till deposited when a glacier melts).",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "glacia*"
-                          ],
-                          [
-                            "cirque*"
-                          ],
-                          [
-                            "fjord"
-                          ],
-                          [
-                            "glacie*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_ss9a2_al_glacier_1",
+                    "criterion": "Names U-shaped valleys as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a2_al_glacier_2",
+                    "criterion": "Names cirques as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a2_al_glacier_3",
+                    "criterion": "Names aretes as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a2_al_glacier_4",
+                    "criterion": "Names hanging valleys as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a2_al_glacier_5",
+                    "criterion": "Names fjords as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a2_al_glacier_6",
+                    "criterion": "Names moraines as a glacial landform.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

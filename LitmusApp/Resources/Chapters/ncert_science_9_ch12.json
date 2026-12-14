@@ -69,7 +69,10 @@
               "id": "lnk_sci9c12_diversity_security",
               "linksChecks": [
                 "chk_sci9c12_bio_def",
-                "chk_sci9c12_bio_roles",
+                "chk_sci9c12_bio_roles_1",
+                "chk_sci9c12_bio_roles_2",
+                "chk_sci9c12_bio_roles_3",
+                "chk_sci9c12_bio_roles_4",
                 "chk_sci9c12_bio_crops"
               ],
               "criterion": "Connects diversity of crop varieties to a reduced risk of crop failure and strengthened food security.",
@@ -139,12 +142,30 @@
                   "pollinate flowers",
                   "plants capture sunlight"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c12_bio_roles",
-                    "criterion": "Gives roles of organisms: algae release most of our oxygen, fungi and bacteria decompose waste and make soil fertile, birds, bees and bats pollinate flowers, and plants capture sunlight to make food.",
-                    "isRequired": true,
+                    "id": "chk_sci9c12_bio_roles_1",
+                    "criterion": "Says that algae release most of our oxygen.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_bio_roles_2",
+                    "criterion": "Says that fungi and bacteria decompose waste and make soil fertile.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_bio_roles_3",
+                    "criterion": "Says that birds, bees and bats pollinate flowers.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_bio_roles_4",
+                    "criterion": "Says that plants capture sunlight to make food.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -753,7 +774,9 @@
             {
               "id": "lnk_sci9c12_similar_ancestor",
               "linksChecks": [
-                "chk_sci9c12_cr_list",
+                "chk_sci9c12_cr_list_1",
+                "chk_sci9c12_cr_list_2",
+                "chk_sci9c12_cr_list_3",
                 "chk_sci9c12_cr_ancestry"
               ],
               "criterion": "Connects organisms sharing similar features to their having evolved from common ancestors.",
@@ -859,12 +882,24 @@
                   "autotrophic or heterotrophic",
                   "internal structures"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c12_cr_list",
-                    "criterion": "Lists criteria: external features (shape, size, body organisation), mode of nutrition (autotrophic or heterotrophic) and internal structures (skeletal patterns, organs, tissues).",
-                    "isRequired": true,
+                    "id": "chk_sci9c12_cr_list_1",
+                    "criterion": "Names external features as a criterion for classifying organisms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_cr_list_2",
+                    "criterion": "Names mode of nutrition as a criterion for classifying organisms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_cr_list_3",
+                    "criterion": "Names internal structures as a criterion for classifying organisms.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -1604,7 +1639,11 @@
               "id": "lnk_sci9c12_criteria_kingdoms",
               "linksChecks": [
                 "chk_sci9c12_fk_criteria",
-                "chk_sci9c12_fk_names"
+                "chk_sci9c12_fk_names_1",
+                "chk_sci9c12_fk_names_2",
+                "chk_sci9c12_fk_names_3",
+                "chk_sci9c12_fk_names_4",
+                "chk_sci9c12_fk_names_5"
               ],
               "criterion": "Connects the four criteria (cell type, cell wall, level of organisation, nutrition) to the grouping of organisms into the five kingdoms.",
               "isRequired": true
@@ -1715,34 +1754,37 @@
                   "Monera, Protista, Fungi, Plantae and Animalia",
                   "simple and useful system"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c12_fk_names",
-                    "criterion": "Names Whittaker's five kingdoms: Monera, Protista, Fungi, Plantae and Animalia.",
-                    "isRequired": true,
-                    "lexical": "evidence",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "whitta*"
-                          ],
-                          [
-                            "monera*"
-                          ],
-                          [
-                            "animal*"
-                          ],
-                          [
-                            "protis*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true,
-                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                      }
-                    ]
+                    "id": "chk_sci9c12_fk_names_1",
+                    "criterion": "Names Monera as one of Whittaker's five kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_fk_names_2",
+                    "criterion": "Names Protista as one of Whittaker's five kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_fk_names_3",
+                    "criterion": "Names Fungi as one of Whittaker's five kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_fk_names_4",
+                    "criterion": "Names Plantae as one of Whittaker's five kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_fk_names_5",
+                    "criterion": "Names Animalia as one of Whittaker's five kingdoms.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": [
@@ -4593,7 +4635,11 @@
               "id": "lnk_sci9c12_backbone_complex",
               "linksChecks": [
                 "chk_sci9c12_ve_backbone",
-                "chk_sci9c12_ve_five"
+                "chk_sci9c12_ve_five_1",
+                "chk_sci9c12_ve_five_2",
+                "chk_sci9c12_ve_five_3",
+                "chk_sci9c12_ve_five_4",
+                "chk_sci9c12_ve_five_5"
               ],
               "criterion": "Connects the vertebral column, an internal framework protecting the brain and spinal cord, to larger body size, efficient movement and complex organ systems.",
               "isRequired": true
@@ -4751,33 +4797,37 @@
                   "fish, amphibians, reptiles, birds and mammals",
                   "habitat use, body covering and reproduction"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c12_ve_five",
-                    "criterion": "Names the five vertebrate groups: fish, amphibians, reptiles, birds and mammals, based on broad patterns of habitat use, body covering and reproduction.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "verteb*"
-                          ],
-                          [
-                            "amphib*"
-                          ],
-                          [
-                            "mammal*"
-                          ],
-                          [
-                            "reprod*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c12_ve_five_1",
+                    "criterion": "Names fish as one of the five vertebrate groups.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ve_five_2",
+                    "criterion": "Names amphibians as one of the five vertebrate groups.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ve_five_3",
+                    "criterion": "Names reptiles as one of the five vertebrate groups.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ve_five_4",
+                    "criterion": "Names birds as one of the five vertebrate groups.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ve_five_5",
+                    "criterion": "Names mammals as one of the five vertebrate groups.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -4816,7 +4866,9 @@
             {
               "id": "lnk_sci9c12_structure_survival",
               "linksChecks": [
-                "chk_sci9c12_ad_examples",
+                "chk_sci9c12_ad_examples_1",
+                "chk_sci9c12_ad_examples_2",
+                "chk_sci9c12_ad_examples_3",
                 "chk_sci9c12_ad_outcome"
               ],
               "criterion": "Connects structural features such as fins, feathers, fat storage and mammary glands to survival in particular environments.",
@@ -4887,12 +4939,24 @@
                   "fat storage in camels",
                   "thick fur in polar bears"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c12_ad_examples",
-                    "criterion": "Gives examples: fins and gills let fish move and breathe in water, feathers and hollow bones make flight possible in birds, and fat storage in camels and thick fur in polar bears support survival in extreme conditions.",
-                    "isRequired": true,
+                    "id": "chk_sci9c12_ad_examples_1",
+                    "criterion": "Gives the example of fins and gills helping fish move and breathe in water.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ad_examples_2",
+                    "criterion": "Gives the example of feathers and hollow bones helping birds fly.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c12_ad_examples_3",
+                    "criterion": "Gives the example of fat in camels or thick fur in polar bears helping them survive extremes.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

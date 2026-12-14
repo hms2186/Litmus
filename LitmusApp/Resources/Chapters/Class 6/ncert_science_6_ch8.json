@@ -600,7 +600,7 @@
                 "checks": [
                   {
                     "id": "chk_g6s8_tumbler_condensation",
-                    "criterion": "States that the droplets on the outside of the glass form by condensation of water vapour from the air.",
+                    "criterion": "Says that water on the outside of the cold glass comes from water vapour in the air condensing.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -772,7 +772,9 @@
               "id": "lnk_g6s8_t2c3",
               "linksChecks": [
                 "chk_g6s8_melting",
-                "chk_g6s8_heating_cooling"
+                "chk_g6s8_heating_cooling_a",
+                "chk_g6s8_heating_cooling_b",
+                "chk_g6s8_heating_cooling_c"
               ],
               "criterion": "Connects adding or removing heat to water melting or freezing.",
               "isRequired": true
@@ -866,27 +868,22 @@
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_g6s8_heating_cooling",
-                    "criterion": "States that heat is supplied to change ice into water and water into water vapour, and cooling changes water into ice.",
+                    "id": "chk_g6s8_heating_cooling_a",
+                    "criterion": "States that heat is supplied to change ice into water.",
                     "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "heat"
-                          ],
-                          [
-                            "vapour*"
-                          ],
-                          [
-                            "coolin*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s8_heating_cooling_b",
+                    "criterion": "States that heat is supplied to change water into water vapour.",
+                    "isRequired": true,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6s8_heating_cooling_c",
+                    "criterion": "States that cooling water changes it into ice.",
+                    "isRequired": true,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -947,6 +944,27 @@
               "quote": "is called freezing",
               "supports": [
                 "g6s8_t2c3_kp1"
+              ]
+            },
+            {
+              "page": 152,
+              "quote": "If we have to change ice into water",
+              "supports": [
+                "g6s8_t2c3_kp2"
+              ]
+            },
+            {
+              "page": 152,
+              "quote": "water, and water into water vapour, we have to supply heat to it",
+              "supports": [
+                "g6s8_t2c3_kp2"
+              ]
+            },
+            {
+              "page": 152,
+              "quote": "placing water in a cold environment, such as a freezer",
+              "supports": [
+                "g6s8_t2c3_kp2"
               ]
             }
           ]

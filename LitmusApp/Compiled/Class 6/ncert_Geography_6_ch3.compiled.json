@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_6_ch3.json",
-  "sourceSha256": "4735e19647159b25cc737e8e866b13f8b30fc1c75ecdf91092578adc173e65a7",
+  "sourceSha256": "d511bc503c66c213db46f91ca21e67f2eb43913d2c8596151da982f7c0dde450",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         42
       ],
-      "conceptHash": "c3b92c07cf52f806e6de05f199c0e2efdc732f435d2e07c7072210e8dcd51161",
+      "conceptHash": "9abddf6b761bb3f2b5862ef03bb6cf098128b73a274df777d1911ca546e9dda0",
       "cardText": "A landform is a physical feature on the surface of our planet Earth. Landforms take shape over millions of years and have a significant connection with the environment and life. They can broadly be divided into three categories — mountains, plateaus and plains. These landforms have different climates and are home to a variety of flora and fauna. Humans have adapted to all landforms, but the number of people living on different kinds of landforms varies throughout the world.",
       "hint": "What is a landform, and what are the three main kinds?",
       "probe": "Explain what a landform is and name its three broad categories.",
@@ -116,7 +116,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "If you sort all landforms into three groups, what would you call the groups?",
           "requiredEvidence": [
@@ -124,31 +125,25 @@
           ],
           "checks": [
             {
-              "id": "chk_g6ch3_three_types",
-              "criterion": "Names the three broad categories of landforms: mountains, plateaus and plains.",
-              "isRequired": true,
+              "id": "chk_g6ch3_three_types_1",
+              "criterion": "Names mountains as one of the three broad categories of landforms.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "If you sort all landforms into three groups, what would you call the groups?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "landfo*"
-                    ],
-                    [
-                      "platea*"
-                    ],
-                    [
-                      "plain"
-                    ],
-                    [
-                      "catego*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "If you sort all landforms into three groups, what would you call the groups?"
+            },
+            {
+              "id": "chk_g6ch3_three_types_2",
+              "criterion": "Names plateaus as one of the three broad categories of landforms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "If you sort all landforms into three groups, what would you call the groups?"
+            },
+            {
+              "id": "chk_g6ch3_three_types_3",
+              "criterion": "Names plains as one of the three broad categories of landforms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "If you sort all landforms into three groups, what would you call the groups?"
             }
           ],
           "misconceptionIds": []
@@ -229,7 +224,9 @@
           [
             "chk_g6ch3_landform_def",
             "chk_g6ch3_landform_time",
-            "chk_g6ch3_three_types"
+            "chk_g6ch3_three_types_1",
+            "chk_g6ch3_three_types_2",
+            "chk_g6ch3_three_types_3"
           ]
         ],
         "b": [
@@ -249,7 +246,7 @@
         42,
         43
       ],
-      "conceptHash": "27664b22f1fd03c4f47ed9d8acc0c0a40314aa2b5d3a65346364aa4b5cf5cc45",
+      "conceptHash": "bbc572d5535e97fe6f12726377a0c1f9e26b29516a78d5c91628ea5edab9158d",
       "cardText": "Mountains are landforms that are much higher than the surrounding landscape. They can be recognised by a broad base, steep slopes and a narrow summit. Depending on their height, some mountains are covered with snow. At lower altitudes, the snow melts every summer and turns into water that feeds rivers. At high altitudes, the snow may never melt, leaving the mountain permanently snow-capped. Other highlands with a lower height, less steep slopes and rounded tops are called hills.",
       "hint": "How can you recognise a mountain, and what does melting snow do?",
       "probe": "Describe the features of mountains and say how they feed rivers.",
@@ -268,8 +265,7 @@
           },
           "followUp": "What three features help you recognise a mountain from a distance?",
           "requiredEvidence": [
-            "much higher than the surrounding landscape",
-            "a broad base, steep slopes and a narrow summit"
+            "much higher than the surrounding landscape"
           ],
           "checks": [
             {
@@ -298,33 +294,44 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch3_t1c2_kp1b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "What three features help you recognise a mountain from a distance?",
+          "requiredEvidence": [
+            "a broad base, steep slopes and a narrow summit"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch3_mountain_features_1",
+              "criterion": "Names a broad base as a feature of a mountain.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What three features help you recognise a mountain from a distance?"
             },
             {
-              "id": "chk_g6ch3_mountain_features",
-              "criterion": "Names the features of a mountain: a broad base, steep slopes and a narrow summit.",
-              "isRequired": true,
+              "id": "chk_g6ch3_mountain_features_2",
+              "criterion": "Names steep slopes as a feature of a mountain.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What three features help you recognise a mountain from a distance?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "mounta*"
-                    ],
-                    [
-                      "steep"
-                    ],
-                    [
-                      "summit*"
-                    ],
-                    [
-                      "broad"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What three features help you recognise a mountain from a distance?"
+            },
+            {
+              "id": "chk_g6ch3_mountain_features_3",
+              "criterion": "Names a narrow summit as a feature of a mountain.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What three features help you recognise a mountain from a distance?"
             }
           ],
           "misconceptionIds": []
@@ -436,8 +443,8 @@
         }
       ],
       "weights": {
-        "core": 4,
-        "scored": 5
+        "core": 6,
+        "scored": 7
       },
       "batches": {
         "topic": [
@@ -449,7 +456,9 @@
         "a": [
           [
             "chk_g6ch3_mountain_def",
-            "chk_g6ch3_mountain_features",
+            "chk_g6ch3_mountain_features_1",
+            "chk_g6ch3_mountain_features_2",
+            "chk_g6ch3_mountain_features_3",
             "chk_g6ch3_snow_rivers"
           ]
         ],

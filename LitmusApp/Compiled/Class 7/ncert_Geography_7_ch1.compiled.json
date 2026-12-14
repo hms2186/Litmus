@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_7_ch1.json",
-  "sourceSha256": "2dfa9245a9a4b12d4163df758bbdba09766ec670d77873896f31d3c744902c4c",
+  "sourceSha256": "2c273ffc122dca5ae1d0953e4e31ea847250345b160a89d0988cb50d94db915d",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -47,7 +47,7 @@
       "sourcePages": [
         2
       ],
-      "conceptHash": "90e6142a30834e6107101ee3898615ae79e46e693f96a7837cdc4746e5ad1229",
+      "conceptHash": "df3d28bde094b84792139963ec642488b855d435853bc78ab2088ca49ea84b91",
       "cardText": "India is the seventh-largest country in the world, and a part of Asia. Along with its neighbours — Pakistan, Bangladesh, Nepal, Bhutan, Sri Lanka, and Myanmar — it forms the region known as the Indian Subcontinent. Often, for the purpose of discussion, we refer to five regions — the great mountain zone, the plains of the Ganga and the Indus, the desert region, the southern peninsula, and the islands. The Himalayan Mountain range stands as a natural barrier in the north, while the Thar Desert and the Arabian Sea mark its western limits. To the south, the Indian Ocean and to the east, the Bay of Bengal form a natural boundary. These geographical features create a separation between India and the rest of the continent and have played a crucial role in shaping India’s climate, culture, and history.",
       "hint": "What natural features mark the boundaries of India?",
       "probe": "Explain the five regions of India and the natural features that bound it.",
@@ -62,9 +62,65 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which five regions do we often refer to when discussing India’s geography?",
+          "requiredEvidence": [
+            "the seventh-largest country in the world",
+            "the great mountain zone, the plains of the Ganga and the Indus, the desert region, the southern peninsula, and the islands"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7ch1_five_regions_1",
+              "criterion": "Names the great mountain zone as one of India's five regions.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
+            },
+            {
+              "id": "chk_g7ch1_five_regions_2",
+              "criterion": "Names the plains as one of India's five regions.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
+            },
+            {
+              "id": "chk_g7ch1_five_regions_3",
+              "criterion": "Names the desert region as one of India's five regions.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
+            },
+            {
+              "id": "chk_g7ch1_five_regions_4",
+              "criterion": "Names the southern peninsula as one of India's five regions.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
+            },
+            {
+              "id": "chk_g7ch1_five_regions_5",
+              "criterion": "Names the islands as one of India's five regions.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
+            }
+          ],
+          "misconceptionIds": [
+            "misc_g7ch1_no_boundary"
+          ]
+        },
+        {
+          "id": "g7ch1_t1c1_kp1x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
           "requiredEvidence": [
             "the seventh-largest country in the world",
             "the great mountain zone, the plains of the Ganga and the Indus, the desert region, the southern peninsula, and the islands"
@@ -75,40 +131,10 @@
               "criterion": "States that India is the seventh-largest country in the world.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which five regions do we often refer to when discussing India’s geography?"
-            },
-            {
-              "id": "chk_g7ch1_five_regions",
-              "criterion": "Names the five regions: the great mountain zone, the plains, the desert region, the southern peninsula and the islands.",
-              "isRequired": true,
-              "lexical": "never",
-              "followUp": "Which five regions do we often refer to when discussing India’s geography?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "five"
-                    ],
-                    [
-                      "penins*"
-                    ],
-                    [
-                      "island*"
-                    ],
-                    [
-                      "zone"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true,
-                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                }
-              ]
+              "followUp": "What natural features mark the boundaries of India?"
             }
           ],
-          "misconceptionIds": [
-            "misc_g7ch1_no_boundary"
-          ]
+          "misconceptionIds": []
         },
         {
           "id": "g7ch1_t1c1_kp2",
@@ -211,13 +237,22 @@
         ],
         "a": [
           [
-            "chk_g7ch1_largest",
-            "chk_g7ch1_five_regions",
+            "chk_g7ch1_five_regions_1",
+            "chk_g7ch1_five_regions_2",
+            "chk_g7ch1_five_regions_3",
+            "chk_g7ch1_five_regions_4",
+            "chk_g7ch1_five_regions_5"
+          ],
+          [
             "chk_g7ch1_north_west",
             "chk_g7ch1_south_east"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "chk_g7ch1_largest"
+          ]
+        ]
       }
     },
     {
@@ -231,7 +266,7 @@
         5,
         6
       ],
-      "conceptHash": "a71d90f9cff9de210c36ff312588038257ff1145c1bbc5e2feb2e78dd2a365f8",
+      "conceptHash": "198eb5ec8bfd897512fdfdecb22611416bbac9ad6e69a7a1e98052648e606023",
       "cardText": "Many peaks of the Himalayas are over 8000 metres in height and are together called the ‘Eight Thousanders’. This mountain range stretches across six countries in Asia. In the summer, the snow on the mountains melts and feeds major rivers, such as the Ganga, Indus, and Brahmaputra. Hence, the Himalayas are sometimes called the ‘Water Tower of Asia’. A long time ago, India was part of a much bigger landmass called ‘Gondwana’. At some point, it broke away and slowly started moving north. About 50 million years ago, it reached the landmass of Eurasia and collided with it. The land between them crumpled and rose up, and that is how the Himalayan mountains were formed. The Himalayas are broadly categorised into three main ranges: the Himadri (the Greater Himalayas), the Himachal (the Lower Himalayas) and the Shivalik Hills (the Outer Himalayas).",
       "hint": "Why are the Himalayas called the Water Tower of Asia, and how were they formed?",
       "probe": "Explain the importance, formation and three ranges of the Himalayas.",
@@ -365,7 +400,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which is the highest of the three Himalayan ranges, and which is the outermost and lowest?",
           "requiredEvidence": [
@@ -375,31 +411,25 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch1_three_ranges",
-              "criterion": "Names the three ranges: Himadri, Himachal and Shivalik.",
-              "isRequired": true,
+              "id": "chk_g7ch1_three_ranges_1",
+              "criterion": "Names the Himadri as one of the three Himalayan ranges.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which is the highest of the three Himalayan ranges, and which is the outermost and lowest?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "range"
-                    ],
-                    [
-                      "himadr*"
-                    ],
-                    [
-                      "shival*"
-                    ],
-                    [
-                      "himach*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which is the highest of the three Himalayan ranges, and which is the outermost and lowest?"
+            },
+            {
+              "id": "chk_g7ch1_three_ranges_2",
+              "criterion": "Names the Himachal as one of the three Himalayan ranges.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which is the highest of the three Himalayan ranges, and which is the outermost and lowest?"
+            },
+            {
+              "id": "chk_g7ch1_three_ranges_3",
+              "criterion": "Names the Shivalik as one of the three Himalayan ranges.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which is the highest of the three Himalayan ranges, and which is the outermost and lowest?"
             }
           ],
           "misconceptionIds": []
@@ -411,7 +441,9 @@
           "linksChecks": [
             "chk_g7ch1_water_tower",
             "chk_g7ch1_collision",
-            "chk_g7ch1_three_ranges"
+            "chk_g7ch1_three_ranges_1",
+            "chk_g7ch1_three_ranges_2",
+            "chk_g7ch1_three_ranges_3"
           ],
           "criterion": "Connects melting snow to feeding the great rivers.",
           "isRequired": true
@@ -448,7 +480,9 @@
             "chk_g7ch1_water_tower",
             "chk_g7ch1_collision",
             "chk_g7ch1_crumpled",
-            "chk_g7ch1_three_ranges"
+            "chk_g7ch1_three_ranges_1",
+            "chk_g7ch1_three_ranges_2",
+            "chk_g7ch1_three_ranges_3"
           ]
         ],
         "b": [

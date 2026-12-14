@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_7_ch6.json",
-  "sourceSha256": "91a6ab9144c2404afe4f933dc3e87dff83ef1382d8dd61cae8382d03f121d218",
+  "sourceSha256": "113036b7299bbbf35ade97b4d9843fe761a1121f7db4510964f54fc06ebce971",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -413,7 +413,7 @@
         126,
         127
       ],
-      "conceptHash": "ea8b6643f2963201a18496a9fc71f29cdb140ccf921fe8a6567a67b086662123",
+      "conceptHash": "dc9986700da95aede7fb9c2d6835402252c97e83d21dab9c7c44b86d6df3ede8",
       "cardText": "The Sātavāhanas ruled large parts of the Deccan from the 2nd century BCE onward, to the south of the Śhunga Empire. Their empire largely comprised present-day Andhra Pradesh, Telangana and Maharashtra, with different capital cities at different times, the most famous being Amrāvatī and Pratiṣhṭhāna (Paithan). Sātavāhana coins found in various regions of India depicted ships, suggesting that maritime trade was an important part of economic life. Agriculture flourished in the Krishna-Godavari river system. The Sātavāhanas had active trade networks that reached as far as the Roman Empire, with exchange of goods like spices, textiles, sandalwood, and luxury items like gold-plated pearls and ivory. Tolls and taxes on trade added revenue to the kingdom. In the Sātavāhana tradition, princes were often named after their mothers, as Gautamīputra Sātakarṇi was named after his mother, Gautamī Balaśhrī. Sātavāhana kings often granted tax-free agricultural land to Vedic scholars, Jaina and Buddhist monks. In the 3rd century CE, the empire fragmented into smaller independent kingdoms, the most significant reason being weak central control and a gradual economic decline.",
       "hint": "What was the Sātavāhana kingdom like?",
       "probe": "Describe the Sātavāhanas, their trade, their traditions and their decline.",
@@ -471,7 +471,7 @@
             },
             {
               "id": "chk_g7ch6_roman_trade",
-              "criterion": "States that their trade networks reached as far as the Roman Empire.",
+              "criterion": "Says that the Satavahanas traded with the Roman Empire.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do Sātavāhana coins with ships tell us about their economy?",
@@ -735,7 +735,7 @@
         129,
         130
       ],
-      "conceptHash": "42c0e9065be6f8cfaba09e821cd6b52b24ea4fcc680389b2b95c98d75590f8ac",
+      "conceptHash": "bc1fff7948be9c4b2d0d94dc92360d097c069777b341003251e923c026d79581",
       "cardText": "In India’s southern region, between the 2nd or 3rd century BCE and the 3rd century CE, there was the rise to prominence of three powerful kingdoms — the Cheras, the Cholas and the Pānḍyas — which often competed with each other for control over the South, while also contributing to the region’s growth in trade and culture. Aśhoka’s empire stopped at those south Indian kingdoms, which suggests that they remained independent even at the height of Mauryan power. That period saw the advent of many poets whose works, collectively known as ‘Sangam literature’, defined the entire era: it came to be known as the ‘Sangam Age’. The word sangam is derived from the Sanskrit sangha, which translates to ‘association’ and ‘coming together’, referring to an assembly of the poets. The Sangam literature, the oldest in south India, consists of several collections or anthologies of poems and is much consulted by historians. Primarily, Sangam poetry expresses with great skill and delicacy personal emotions such as love or societal values like heroism and generosity.",
       "hint": "What was the Sangam Age?",
       "probe": "Explain the Sangam Age and Sangam literature and the three southern kingdoms.",
@@ -750,7 +750,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which three kingdoms rose in south India in this period?",
           "requiredEvidence": [
@@ -759,36 +760,22 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch6_three_south",
-              "criterion": "Names the three southern kingdoms: the Cheras, the Cholas and the Pānḍyas.",
-              "isRequired": true,
+              "id": "chk_g7ch6_three_south_1",
+              "criterion": "Names the Cholas as one of the three southern kingdoms.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which three kingdoms rose in south India in this period?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "kingdo*"
-                    ],
-                    [
-                      "chera"
-                    ],
-                    [
-                      "chola"
-                    ],
-                    [
-                      "three"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true,
-                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
-                }
-              ]
+              "followUp": "Which three kingdoms rose in south India in this period?"
             },
             {
-              "id": "chk_g7ch6_independent",
-              "criterion": "States that they remained independent even at the height of Mauryan power.",
+              "id": "chk_g7ch6_three_south_2",
+              "criterion": "Names the Cheras as one of the three southern kingdoms.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which three kingdoms rose in south India in this period?"
+            },
+            {
+              "id": "chk_g7ch6_three_south_3",
+              "criterion": "Names the Pandyas as one of the three southern kingdoms.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Which three kingdoms rose in south India in this period?"
@@ -797,6 +784,31 @@
           "misconceptionIds": [
             "misc_g7ch6_south_maurya"
           ]
+        },
+        {
+          "id": "g7ch6_t2c1_kp1x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "the Cheras, the Cholas and the Pānḍyas",
+            "remained independent even at the height of Mauryan power"
+          ],
+          "checks": [
+            {
+              "id": "chk_g7ch6_independent",
+              "criterion": "States that they remained independent even at the height of Mauryan power.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What was the Sangam Age?"
+            }
+          ],
+          "misconceptionIds": []
         },
         {
           "id": "g7ch6_t2c1_kp2",
@@ -880,13 +892,18 @@
         ],
         "a": [
           [
-            "chk_g7ch6_three_south",
-            "chk_g7ch6_independent",
+            "chk_g7ch6_three_south_1",
+            "chk_g7ch6_three_south_2",
+            "chk_g7ch6_three_south_3",
             "chk_g7ch6_sangam_word",
             "chk_g7ch6_sangam_lit"
           ]
         ],
-        "b": []
+        "b": [
+          [
+            "chk_g7ch6_independent"
+          ]
+        ]
       }
     },
     {

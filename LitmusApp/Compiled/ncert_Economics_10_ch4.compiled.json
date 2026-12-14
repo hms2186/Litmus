@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Economics_10_ch4.json",
-  "sourceSha256": "f014ad60585250d541e74076998650c3ca3f8bad3b04303ee999cf95783dee00",
+  "sourceSha256": "6939b84b239240f222fcf68be5643ec22ad1dd8dfca7f794c6e3139ef487f9ff",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -478,7 +478,7 @@
         60,
         61
       ],
-      "conceptHash": "439bc2aa5bfd8f77739a9925d2e713271f96c0825a05380a72ea2f9dda4d4310",
+      "conceptHash": "da7f3e56094a1970725b8dfdf9890c29930c88816de4b8a8dc9a55575bb4a8a1",
       "cardText": "Foreign trade creates an opportunity for producers to reach beyond domestic markets, and for buyers to choose goods beyond what is produced at home. When Chinese toy makers export cheaper, new-design toys to India, 70 to 80 per cent of toy shops replace Indian toys within a year: Indian buyers get more choice at lower prices and Chinese makers expand, but Indian toy makers face losses. With trade, the choice of goods rises, prices of similar goods in the two markets tend to become equal, and producers in distant countries compete closely. Foreign trade thus integrates markets in different countries.",
       "hint": "What happened to toy prices, buyers and Indian toy makers when Chinese toys arrived?",
       "probe": "How does foreign trade lead to integration of markets across countries? Explain with an example.",
@@ -589,24 +589,54 @@
           },
           "followUp": "What happens to choice and prices in two markets once trade opens between them?",
           "requiredEvidence": [
-            "choice of goods",
-            "prices of similar goods",
-            "tend to become equal",
-            "closely compete",
             "integration of markets"
           ],
           "checks": [
             {
-              "id": "chk_eco4_trade_effects",
-              "criterion": "Names the effects of opening trade: choice of goods rises, prices of similar goods tend to become equal, and producers in different countries compete closely.",
+              "id": "chk_eco4_market_integration",
+              "criterion": "States that foreign trade results in the integration of markets in different countries.",
               "isRequired": true,
+              "lexical": "never",
+              "followUp": "What happens to choice and prices in two markets once trade opens between them?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "eco4_t3c1_kp3b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "What happens to choice and prices in two markets once trade opens between them?",
+          "requiredEvidence": [
+            "choice of goods",
+            "prices of similar goods",
+            "tend to become equal",
+            "closely compete"
+          ],
+          "checks": [
+            {
+              "id": "chk_eco4_trade_effects_1",
+              "criterion": "Says that opening trade raises the choice of goods.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What happens to choice and prices in two markets once trade opens between them?"
             },
             {
-              "id": "chk_eco4_market_integration",
-              "criterion": "States that foreign trade results in the integration of markets in different countries.",
-              "isRequired": true,
+              "id": "chk_eco4_trade_effects_2",
+              "criterion": "Says that opening trade makes prices of similar goods tend to become equal.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What happens to choice and prices in two markets once trade opens between them?"
+            },
+            {
+              "id": "chk_eco4_trade_effects_3",
+              "criterion": "Says that opening trade makes producers in different countries compete closely.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What happens to choice and prices in two markets once trade opens between them?"
             }
@@ -618,7 +648,9 @@
         {
           "id": "lnk_eco4_trade_to_integration",
           "linksChecks": [
-            "chk_eco4_trade_effects",
+            "chk_eco4_trade_effects_1",
+            "chk_eco4_trade_effects_2",
+            "chk_eco4_trade_effects_3",
             "chk_eco4_market_integration"
           ],
           "criterion": "Connects goods travelling between markets (more choice, equal prices, close competition) to the integration of markets in different countries.",
@@ -641,8 +673,8 @@
         }
       ],
       "weights": {
-        "core": 6,
-        "scored": 6
+        "core": 8,
+        "scored": 8
       },
       "batches": {
         "topic": [
@@ -655,8 +687,10 @@
           [
             "chk_eco4_trade_function",
             "chk_eco4_toys_example",
-            "chk_eco4_trade_effects",
-            "chk_eco4_market_integration"
+            "chk_eco4_market_integration",
+            "chk_eco4_trade_effects_1",
+            "chk_eco4_trade_effects_2",
+            "chk_eco4_trade_effects_3"
           ]
         ],
         "b": [

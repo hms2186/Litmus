@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch11.json",
-  "sourceSha256": "2b13a717c392b6254351cb0080eb2ce3a525a86daf2686c157acd720c8e8bb31",
+  "sourceSha256": "ef5a08420f7716faaeea91c360aa1bd709e16cbd62d717a9e74690eb2883a11d",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -252,7 +252,7 @@
       "sourcePages": [
         209
       ],
-      "conceptHash": "ea469a5890c11aa87bce753131b2b65582d01858269de258fc718f49e5e883dc",
+      "conceptHash": "c54e1ea355d38f7b530d0cd13cb39b60df27759c7713fa3de46f89d4782a9b3e",
       "cardText": "Asexual reproduction is seen in many unicellular organisms such as bacteria, amoeba and yeast and in simple multicellular organisms such as hydra and sponge. It is also seen in many plants. Plants with fleshy underground stems, such as potato and ginger, sprout new plants without producing seeds; money plant stem and sugarcane stem cuttings grow into new plants; and Bryophyllum leaves sprout tiny plantlets. All these are examples of vegetative propagation, which means that new plants arise from the vegetative parts, the growing parts of a plant. The key point is that this type of reproduction involves only one parent and hence produces genetically identical individuals.",
       "hint": "From which part of a plant do new plants arise in vegetative propagation, and how many parents are involved?",
       "probe": "What is vegetative propagation, and why are the new plants genetically identical to the parent?",
@@ -313,7 +313,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Give examples of plants that sprout new individuals from underground stems or cut stems without seeds.",
           "requiredEvidence": [
@@ -325,9 +326,23 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c11_vp_examples",
-              "criterion": "Gives examples: potato and ginger sprout from underground stems without seeds, stem cuttings of money plant and sugarcane grow into new plants, and Bryophyllum leaves sprout plantlets.",
-              "isRequired": true,
+              "id": "chk_sci9c11_vp_examples_1",
+              "criterion": "Gives the example of potato or ginger sprouting from underground stems.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of plants that sprout new individuals from underground stems or cut stems without seeds."
+            },
+            {
+              "id": "chk_sci9c11_vp_examples_2",
+              "criterion": "Gives the example of money plant or sugarcane growing from stem cuttings.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Give examples of plants that sprout new individuals from underground stems or cut stems without seeds."
+            },
+            {
+              "id": "chk_sci9c11_vp_examples_3",
+              "criterion": "Gives the example of Bryophyllum leaves sprouting plantlets.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Give examples of plants that sprout new individuals from underground stems or cut stems without seeds."
             }
@@ -462,7 +477,9 @@
         ],
         "a": [
           [
-            "chk_sci9c11_vp_examples",
+            "chk_sci9c11_vp_examples_1",
+            "chk_sci9c11_vp_examples_2",
+            "chk_sci9c11_vp_examples_3",
             "chk_sci9c11_vp_def",
             "chk_sci9c11_vp_one"
           ]
@@ -3995,7 +4012,7 @@
         219,
         220
       ],
-      "conceptHash": "a9730aa764065af48cac2e19e731a0408902b100cf0620a32c6490fe38ddb612",
+      "conceptHash": "239382bb91866df0af74ecbb8451344cb94273dfc17f969cd34a261a92d3a9de",
       "cardText": "The female reproductive system has a pair of ovaries, oviducts (fallopian tubes), a uterus and a vagina. The ovaries produce the female germ cells (eggs) and also release hormones. The hormones bring about changes during puberty. The oviducts connect each ovary to the uterus. The uterus is a bag-like structure where a foetus develops. The uterus opens into the vagina through a narrow passage called the cervix.",
       "hint": "Name the parts of the female reproductive system and what the ovaries and uterus do.",
       "probe": "Describe the parts of the female reproductive system and the functions of the ovaries and uterus.",
@@ -4010,7 +4027,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the parts of the female reproductive system.",
           "requiredEvidence": [
@@ -4022,31 +4040,32 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c11_fe_parts",
-              "criterion": "Names the parts: a pair of ovaries, oviducts (fallopian tubes), a uterus and a vagina.",
-              "isRequired": true,
+              "id": "chk_sci9c11_fe_parts_1",
+              "criterion": "Names a pair of ovaries as a part of the female reproductive system.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the parts of the female reproductive system.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "fallop*"
-                    ],
-                    [
-                      "vagina*"
-                    ],
-                    [
-                      "oviduc*"
-                    ],
-                    [
-                      "uteru"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the parts of the female reproductive system."
+            },
+            {
+              "id": "chk_sci9c11_fe_parts_2",
+              "criterion": "Names oviducts (fallopian tubes) as a part of the female reproductive system.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the parts of the female reproductive system."
+            },
+            {
+              "id": "chk_sci9c11_fe_parts_3",
+              "criterion": "Names a uterus as a part of the female reproductive system.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the parts of the female reproductive system."
+            },
+            {
+              "id": "chk_sci9c11_fe_parts_4",
+              "criterion": "Names a vagina as a part of the female reproductive system.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the parts of the female reproductive system."
             }
           ],
           "misconceptionIds": []
@@ -4181,7 +4200,10 @@
         ],
         "a": [
           [
-            "chk_sci9c11_fe_parts",
+            "chk_sci9c11_fe_parts_1",
+            "chk_sci9c11_fe_parts_2",
+            "chk_sci9c11_fe_parts_3",
+            "chk_sci9c11_fe_parts_4",
             "chk_sci9c11_fe_ovary",
             "chk_sci9c11_fe_uterus"
           ]
@@ -5479,7 +5501,7 @@
         223,
         224
       ],
-      "conceptHash": "c39b9092536bd2deb32d1a85d78330d6401eb6fc486c193a26eb6184613d9c37",
+      "conceptHash": "10c0650c1f3503d5fcbed7ad594ed02f901f1477a166521835df13434bf55886",
       "cardText": "Adolescence brings sexual maturation, meaning our bodies are becoming capable of reproduction. It happens gradually, like the production of sperm in boys and menstrual cycles in girls, but emotional maturity takes longer; being emotionally mature means handling feelings, communicating clearly and making thoughtful decisions. Responsible choices help prevent unplanned pregnancies and sexually transmitted infections and support healthy relationships. Because sexual activity involves close physical contact, some infections can be transmitted from an infected person to an uninfected one; these are called Sexually Transmitted Infections (STIs) and include gonorrhoea, herpes, syphilis, genital warts and HIV, which can eventually lead to AIDS. Some of these are not curable yet, and using condoms can prevent their transmission and also help prevent pregnancy. Contraceptive methods include barriers like condoms or vaginal covers, oral pills that alter hormones, and intra-uterine devices such as copper-T, and surgical methods block the vas deferens in males or the fallopian tubes in females. Prenatal sex determination is strictly prohibited by law in India because self-selective abortion driven by gender preference can lead to a marked imbalance in the societal sex-ratio.",
       "hint": "Why is physical maturity not the same as readiness, and how are infections and unwanted pregnancy prevented?",
       "probe": "Explain sexual maturity versus emotional maturity, and the ways to prevent STIs and unwanted pregnancies.",
@@ -5598,7 +5620,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name barrier and medicine based methods that prevent unwanted pregnancy.",
           "requiredEvidence": [
@@ -5611,10 +5634,24 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c11_sm_methods",
-              "criterion": "Names contraceptive methods: barriers such as condoms or vaginal covers that stop sperm reaching the egg, oral pills that alter hormones and the release of eggs, and intra-uterine devices such as copper-T placed in the uterus.",
-              "isRequired": true,
-              "lexical": "evidence",
+              "id": "chk_sci9c11_sm_methods_1",
+              "criterion": "Names barriers such as condoms as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name barrier and medicine based methods that prevent unwanted pregnancy."
+            },
+            {
+              "id": "chk_sci9c11_sm_methods_2",
+              "criterion": "Names oral pills that change hormone levels as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name barrier and medicine based methods that prevent unwanted pregnancy."
+            },
+            {
+              "id": "chk_sci9c11_sm_methods_3",
+              "criterion": "Names intra-uterine devices such as the copper-T as a method of contraception.",
+              "isRequired": false,
+              "lexical": "never",
               "followUp": "Name barrier and medicine based methods that prevent unwanted pregnancy."
             }
           ],
@@ -5736,7 +5773,9 @@
             "chk_sci9c11_sm_maturity",
             "chk_sci9c11_sm_responsible",
             "chk_sci9c11_sm_sti",
-            "chk_sci9c11_sm_methods"
+            "chk_sci9c11_sm_methods_1",
+            "chk_sci9c11_sm_methods_2",
+            "chk_sci9c11_sm_methods_3"
           ]
         ],
         "b": [

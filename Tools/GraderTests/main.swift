@@ -159,6 +159,23 @@ expect(CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Conne
        "U15g a quote needs the asked number of content words in common with the point")
 expect(CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: "reactants and products", in: "Reactants and products are the two sides of an equation."))
        && !CodeGrader.hasFiniteVerb("reactants and products"), "U15c a quote that is a phrase of a full sentence counts as a statement")
+expect(CodeGrader.hasFiniteVerb("Each level deals with different matters.") && CodeGrader.hasFiniteVerb("Living beings need food for their growth and development.")
+       && CodeGrader.hasFiniteVerb("Humidity refers to the amount of water vapour in the air."), "U15d a verb the tagger reads as a noun is found in a full sentence")
+expect(!CodeGrader.hasFiniteVerb("atom counting, rearrangement of atoms, conservation of mass, equations.")
+       && !CodeGrader.hasFiniteVerb("reactants, products, coefficients, subscripts, equations, atoms."), "U15e a list with a full stop is still not a statement")
+let card = "Magnets have two poles. An iron bar can rest along any direction."
+expect(GradingCoordinator.isFromBook("An iron bar can rest along any direction.", passage: card)
+       && !GradingCoordinator.isFromBook("A magnet can rest along any direction.", passage: card)
+       && !GradingCoordinator.isFromBook("rest along any direction", passage: card), "U15f only a whole card sentence counts as the book's own")
+expect(ModelGrader.parseStates("{\"A1_T2C_1_1\": true}", ids: ["chk_a1_t2c_1_1"])["chk_a1_t2c_1_1"] == .some(.yes), "U20d a key without chk_ is read")
+let matter = "Solids keep a fixed shape. Liquids have no fixed shape but have a fixed volume. Gases tend to occupy the entire available space. Ice melts."
+let both = ["no fixed shape but have a fixed volume", "tend to occupy the entire available space"]
+expect(CodeGrader.sentences(holding: both, in: matter) == "Liquids have no fixed shape but have a fixed volume. Gases tend to occupy the entire available space.",
+       "U21a the sentences holding every textbook phrase are picked out")
+expect(CodeGrader.sentences(holding: both, in: "Liquids have no fixed shape but have a fixed volume.") == nil, "U21b a half answer is never asked again")
+expect(CodeGrader.sentences(holding: ["fixed volume"], in: "Gases do not have a fixed volume.") == nil, "U21c a negated phrase does not count")
+expect(CodeGrader.sentences(holding: ["reactants", "products"], in: "reactants, products, coefficients, subscripts, equations, atoms.") == nil,
+       "U21d a list of terms is not asked again")
 expect(ModelGrader.excerpt(around: "the farmer wants shoes", in: story, contextSentences: 2).hasPrefix("The farmer wants shoes.") , "U16 context stops at the start of the answer")
 
 let paired = ModelGrader.parseStates("```json {\"criterion\": \"a1\", \"answer\": \"true\", \"criterion\": \"b2\", \"answer\": false} ```", ids: ["a1", "b2"])
@@ -173,6 +190,15 @@ let partialPositional = ModelGrader.parseStates("{\"criterion_1\": true}", ids: 
 expect(partialPositional["a1"] == .some(nil) && partialPositional["b2"] == .some(nil), "U19 a partial positional reply is not guessed", "\(partialPositional)")
 let mixed = ModelGrader.parseStates("{\"a1\": true, \"criterion_2\": false}", ids: ["a1", "b2"])
 expect(mixed["a1"] == .some(.yes) && mixed["b2"] == .some(nil), "U20 positional is used only when no ID was found by name", "\(mixed)")
+
+let mistyped = ModelGrader.parseStates("{\"chk_g8s9_t2_c2_1_1\": \"true\", \"chk_g8s9_t2c2_2_1\": false}",
+                                       ids: ["chk_g8s9_t2c2_1_1", "chk_g8s9_t2c2_2_1", "chk_g8s9_t2c2_3_1"])
+expect(mistyped["chk_g8s9_t2c2_1_1"] == .some(.yes) && mistyped["chk_g8s9_t2c2_2_1"] == .some(.no) && mistyped["chk_g8s9_t2c2_3_1"] == .some(nil),
+       "U20a an ID with an extra underscore is read, a missing one stays left out", "\(mistyped)")
+let twice = ModelGrader.parseStates("{\"chk_a_t2_c2_1\": true, \"chk_a_t2c2_1\": false}", ids: ["chk_a_t2c_2_1"])
+expect(twice["chk_a_t2c_2_1"] == .some(nil), "U20b two keys that could both be the ID are not guessed", "\(twice)")
+let digits = ModelGrader.parseStates("{\"chk_a_1_11\": true}", ids: ["chk_a_11_1"])
+expect(digits["chk_a_11_1"] == .some(nil), "U20c underscores between digits still count", "\(digits)")
 
 // Chapter-aware instructions (measured in Curriculum/official/EXPERIMENT_instructions.md)
 let arrayed = ModelGrader.parseStates("```json\n[{\"ID\": \"a1\", \"result\": \"true\"}, {\"ID\": \"b2\", \"value\": false}, {\"ID\": \"c3\", \"status\": true}]", ids: ["a1", "b2", "c3", "d4"])
@@ -229,6 +255,10 @@ expect(CodeGrader.isKeywordStuffing("money barter exchange wants coincidence med
 expect(!CodeGrader.isKeywordStuffing(goodAnswer), "U11 real sentences")
 expect(!CodeGrader.isKeywordStuffing("In a chemical reaction a substance changes into something new and different."), "U11a a plain short sentence is not a keyword dump")
 expect(!CodeGrader.isPlainSentence("This topic is about money and barter and wants and coincidence and medium and currency."), "U11b a sentence padded round a list of terms gets no exemption")
+let namesPassage = "The Delhi Sultanate was a kingdom of north India. Its rulers were the Mamluks, the Khiljis and the Tughlaqs."
+expect(CodeGrader.isPassage(namesPassage) && !CodeGrader.isKeywordStuffing(namesPassage), "U11c sentences that name many things are not a keyword dump")
+let dottedList = "Barter money trade. Wants coincidence goods. Medium exchange currency."
+expect(!CodeGrader.isPassage(dottedList) && CodeGrader.isKeywordStuffing(dottedList), "U11d full stops do not make a list into sentences")
 do {
     let soil = try! loadChapter("ncert_Geography_10_ch1.compiled.json").concepts.first { $0.conceptId == "geo10_ch1_t6_c2" }!
     func yes(_ id: String) -> ResultSet { [id: CheckResult(state: .yes, source: .model)] }
@@ -502,6 +532,33 @@ o = await contextOnly(noContext)
 expect(o?.log.quoteNotConfirmed == [dcw] && o?.decision.outcome == .needsClarification(targetCheckId: dcw),
        "F26b the same quote read alone is not confirmed", show(o))
 
+// A quote turned down with its neighbours is read three more ways, and counts only if all three agree. `sentence` is the
+// answer to the quoted sentence on its own, `degree` the letter for "whole point, part of it, or not at all".
+func threeWay(sentence: Bool, degree: String, truth: [String: Bool] = goodTruth, settings: GradingSettings = fast) async -> GradingOutcome? {
+    outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in
+        if prompt.hasPrefix("POINT\n") { return degree }
+        if style == .screening && ids == [dcw] && !prompt.contains("Money sits in the middle") {
+            let alone = !prompt.contains("A shoe maker who wants wheat")
+            return json([(dcw, alone && sentence ? "true" : "false")])
+        }
+        return try await standard(truth, quotes: goodQuotes)(style, ids, prompt)
+    }, settings: settings))
+}
+o = await threeWay(sentence: true, degree: "A")
+expect(o?.decision.outcome == .mastered && o?.results[dcw]?.quoteCheck == .proven && o?.log.rereadAccepted == [dcw],
+       "RR1 three readings that agree accept the point", show(o))
+o = await threeWay(sentence: true, degree: "B")
+expect(o?.results[dcw]?.state == .uncertain && o?.log.reread == [dcw] && o?.log.rereadAccepted.isEmpty == true
+       && o?.decision.outcome == .needsClarification(targetCheckId: dcw), "RR2 'only part of it' keeps the point open", show(o))
+o = await threeWay(sentence: false, degree: "A")
+expect(o?.results[dcw]?.state == .uncertain && o?.log.rereadAccepted.isEmpty == true, "RR3 the sentence alone must state it", show(o))
+var twoReadings = fast
+twoReadings.threeWaySecondReading = false
+o = await threeWay(sentence: true, degree: "A", settings: twoReadings)
+expect(o?.results[dcw]?.state == .uncertain && o?.log.reread.isEmpty == true, "RR4 the step can be switched off", show(o))
+o = await threeWay(sentence: true, degree: "A", truth: goodTruth.merging([moe: false]) { $1 })
+expect(o?.log.reread.isEmpty == true && o?.results[dcw]?.state == .uncertain, "RR5 not asked when another point is missing anyway", show(o))
+
 // A flag that cannot be backed is ruled out only when the student's own words explicitly reject or
 // correct the wrong idea: a genuine quote that, read on its own, states the correct idea.
 let mrej = "mrej_misc_eco3_barter_needs_money"
@@ -613,6 +670,43 @@ if let previous = first2 {
            "M2b contradiction", show(followed))
 }
 
+// M3 a check whose textbook phrases are all in the answer is asked again on just the sentences holding them.
+// A check that needs two textbook phrases, so that one of them can be left out
+let twoPhrase = [(economics3, economics3.concepts), (geography1, geography1.concepts)].lazy.flatMap { chapter, concepts in
+    concepts.flatMap { concept in
+        concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks).compactMap { check in
+            GradingCoordinator.catalog(concept)[check.id].flatMap { $0.evidence.count >= 2 ? (chapter, concept, $0) : nil }
+        }
+    }
+}.first!
+let spoken = twoPhrase.2.evidence.map { "The book says that \($0)." }
+// Says no whenever the whole answer is read (marked by the dog), yes when only the textbook sentences are
+let distracted: Handler = { style, ids, prompt in
+    if style == .proof { return ids.map { "\($0): NONE" }.joined(separator: "\n") }
+    return json(ids.map { ($0, prompt.contains("dog") ? "false" : "true") })
+}
+let heldCheck = twoPhrase.2.id
+let looked = outcome(await grade(spoken.joined(separator: " ") + " My dog likes long walks.", twoPhrase.1, twoPhrase.0, distracted))
+expect(looked?.results[heldCheck]?.state == .yes && looked?.log.textbookFlipped.contains(heldCheck) == true,
+       "M3a the second look reads only the textbook sentences", show(looked))
+let halfLooked = outcome(await grade(spoken[0] + " My dog likes long walks.", twoPhrase.1, twoPhrase.0, distracted))
+expect(halfLooked?.results[heldCheck]?.state != .yes && halfLooked?.log.textbookAsked.contains(heldCheck) != true,
+       "M3b a half answer gets no second look", show(halfLooked))
+
+// M4 a two-part check the model leaves uncertain is asked again on one sentence for each part
+let antibiotics = "Says that antibiotics fight bacteria but do not work against viruses."
+let antibioticsTopic = "Antibiotics and Antibiotic Resistance"
+func partSentences(_ answer: String) -> String? { RubricMatrix.sentences(speakingToEachPartOf: antibiotics, topic: antibioticsTopic, in: answer) }
+expect(partSentences("Antibiotics can kill bacteria. They are of no use against viruses. We should not overuse them.")
+       == "Antibiotics can kill bacteria. They are of no use against viruses.", "M4a the sentence for each part is picked out")
+expect(partSentences("Antibiotics can kill bacteria. We should not overuse them. Antibiotics are medicines.") == nil, "M4b a half answer is not asked again")
+expect(partSentences("Antibiotics kill bacteria but not viruses. Doctors give them. We should not overuse them.") == nil,
+       "M4c one sentence that holds every part has already been read")
+expect(RubricMatrix.sentences(speakingToEachPartOf: "Says that in a solution the solid is the solute and the liquid is the solvent.",
+                              topic: "Solutions, Solute and Solvent",
+                              in: "Air is a solution. Nitrogen is the solvent. The others are solutes. It is uniform.") == nil,
+       "M4d the topic's own name does not show that a part was said")
+
 // MARK: - Live smoke test
 
 if CommandLine.arguments.contains("--live") {
@@ -653,6 +747,17 @@ let verticalCatalog = GradingCoordinator.catalog(federal)
 expect(!verticalCatalog[vertical]!.phrasings.isEmpty, "P0 opted-in check carries its phrasings")
 expect(GradingCoordinator.catalog(money)[dcw]!.phrasings.allSatisfy { $0.generated == true }, "P0b checks outside the hand-reviewed rules carry only derived ones")
 expect(GradingSettings().phrasingSupport, "P0c phrasing support is on, and it affects only opted-in checks (P0b)")
+
+// A word rule reads words, not their order, so it may not tick a point where the order is the claim
+expect(RubricMatrix.dependsOnWordOrder("States that Kerala has a much lower Infant Mortality Rate than Haryana."), "O1 a comparison depends on word order")
+expect(RubricMatrix.dependsOnWordOrder("States that water moves from the dilute solution to the concentrated solution."), "O2 a direction depends on word order")
+expect(!RubricMatrix.dependsOnWordOrder(verticalCatalog[vertical]!.criterion), "O3 a point with no sides to swap does not")
+let civics2 = try loadChapter("ncert_Civics_10_ch2.compiled.json")
+let decentral = civics2.concepts.first { $0.conceptId == "civ10_ch2_t4_c1" }!
+var unticked: ResultSet = [:]
+for (id, _) in GradingCoordinator.catalog(decentral) { unticked[id] = CheckResult(state: .uncertain, source: .model) }
+let reversed = RubricMatrix.supportWithPhrasing(&unticked, concept: decentral, catalog: GradingCoordinator.catalog(decentral), transcript: "Decentralisation means taking power away from local government and giving it to Central and State governments.", keywordStuffing: false)
+expect(!reversed.contains("chk_ch2_decentralisation_def"), "O4 the same words said the other way round are not ticked", "\(reversed)")
 
 func phrasingResults(misconception: CheckState = .no, corrected: Bool = false) -> ResultSet {
     var results: ResultSet = [:]
@@ -735,6 +840,65 @@ do {
     let with = RuleEngine.decide(federal, results: withLift, context: context, articulationChecks: civics1.articulationChecks)
     expect(without.outcome != .mastered && without.outcome != .likelyMastered, "P9a without the lift the core check blocks the pass", "\(without.outcome)")
     expect(with.outcome == .likelyMastered, "P9b with the lift the outcome is Likely mastered and never Mastered", "\(with.outcome) | \(with.trace.joined(separator: " | "))")
+}
+
+// A short answer is held to every part of the point before a generated rule may tick it
+do {
+    let chapter = try loadChapter("Class 7/ncert_Economics_7_ch19.compiled.json")
+    let check = "chk_g7ch19_t1c1_2_1"   // "… physical infrastructure is very important for the nation and makes life easier."
+    let concept = chapter.concepts.first { $0.keyPoints.contains { $0.checks.contains { $0.id == check } } }!
+    let catalog = GradingCoordinator.catalog(concept)
+    func ticked(_ answer: String) -> Bool {
+        var results = catalog.mapValues { _ in CheckResult(state: .no, source: .model) }
+        return RubricMatrix.supportWithPhrasing(&results, concept: concept, catalog: catalog, transcript: answer, keywordStuffing: false).contains(check)
+    }
+    expect(!ticked("Physical infrastructure is the backbone of our nation."), "P10 half of a two-part point is not ticked by a generated rule")
+    expect(ticked("Physical infrastructure is the backbone of our nation and it makes life easier."), "P10a both parts in the student's words are ticked")
+    let filler = String(repeating: "We learned about roads, trains and power in class this week. ", count: 9)
+    expect(ticked(filler + "Physical infrastructure is the backbone of our nation."), "P10b a long answer is not held to the rule's own wording of each part")
+    expect(RubricMatrix.ideaParts(of: "Says that treaties and new rules let the British take real power.").count == 1, "P10c a lone word is not a part of its own")
+    expect(RubricMatrix.ideaParts(of: "Says that sacred places were destroyed, yet Indian beliefs continued (e.g. Bhakti).").count == 2, "P10d clauses are parts, brackets are not")
+}
+
+// Examples an answer names, and "any two" list points
+do {
+    let benefits = "Describes organised sector benefits such as job security, fixed hours, overtime pay, paid leave, provident fund, medical benefits or pensions."
+    let topic = "Organised and Unorganised Sectors"
+    func named(_ answer: String) -> Int { RubricMatrix.examplesNamed(in: benefits, topic: topic, by: answer) }
+    expect(RubricMatrix.exampleItems(in: benefits).count == 7, "EX1 each example is an item", "\(RubricMatrix.exampleItems(in: benefits))")
+    expect(named("Workers there get a pension and a provident fund.") == 2, "EX2 two named examples are counted", "\(named("Workers there get a pension and a provident fund."))")
+    expect(named("Those jobs are much better for people.") == 0, "EX3 talk about the topic names no example")
+    expect(RubricMatrix.exampleItems(in: "States that soil is formed from rocks over a long time.").isEmpty, "EX4 a criterion without examples has no items")
+
+    let chapter = try loadChapter("Class 6/ncert_Geography_6_ch2.compiled.json")
+    let concept = chapter.concepts.first { $0.keyPoints.contains { $0.checks.contains { $0.id == "chk_g6ch2_five_names_1" } } }!
+    let keyPoint = concept.keyPoints.first { $0.checks.contains { $0.id == "chk_g6ch2_five_names_1" } }!
+    func outcome(yes: Int) -> KeyPointOutcome {
+        var results: ResultSet = [:]
+        for (index, check) in keyPoint.checks.enumerated() { results[check.id] = CheckResult(state: index < yes ? .yes : .no, source: .model) }
+        return RuleEngine.keyPointOutcome(keyPoint, concept: concept, results: results)
+    }
+    expect(outcome(yes: 2) == .pass, "ML1 naming two of five passes a list point")
+    expect(outcome(yes: 1) == .fail, "ML2 naming one does not")
+
+    // Items said in one breath with an accepted one, and uncertain items the answer names
+    let ids = keyPoint.checks.map(\.id)  // Pacific, Atlantic, Indian, Arctic, Southern
+    func ticked(_ text: String, accepted: Int?, others: CheckState = .no) -> Set<String> {
+        var results: ResultSet = [:]
+        for (index, id) in ids.enumerated() { results[id] = CheckResult(state: index == accepted ? .yes : others, source: .model) }
+        return Set(RubricMatrix.confirmNamedItems(&results, concept: concept, transcript: text))
+    }
+    let pair = "The five oceans include the Pacific and Atlantic oceans."
+    expect(ticked(pair, accepted: 1) == [ids[0]], "ML3 an item listed with an accepted one is ticked", "\(ticked(pair, accepted: 1))")
+    expect(ticked(pair, accepted: nil, others: .uncertain).isEmpty, "ML4 nothing is ticked when the model accepted no item")
+    expect(ticked("The Pacific and Atlantic are not oceans.", accepted: 0).isEmpty, "ML5 a sentence with a not is left alone")
+    expect(ticked("The Atlantic is an ocean, and ships left Europe to cross the Pacific.", accepted: 1).isEmpty,
+           "ML6 an item said elsewhere in the sentence stays refused")
+    expect(ticked("The Atlantic is an ocean. Ships also cross the Pacific.", accepted: 1, others: .uncertain) == [ids[0]],
+           "ML7 an uncertain item named in a statement is ticked")
+    expect(ticked("Pacific, Atlantic, Indian.", accepted: 0, others: .uncertain).isEmpty, "ML8 a list of terms gains nothing")
+    expect(ticked("The oceans are the Pacific, the Atlantic, the Indian and the Arctic.", accepted: 3) == Set(ids[0..<3]),
+           "ML9 a whole list is ticked from its last item")
 }
 
 // MARK: - Relevance of green rows
@@ -862,6 +1026,7 @@ do {
     expect(verdict("chk_sci10c1_cb_def", "sci10c1_cb_def: " + words) == .genuine(words), "L1 a quote labelled without chk_ is read")
     expect(verdict("chk_sci10c1_cb_def", "- chk_sci10c1_cb_def: " + words) == .genuine(words), "L2 the full label is still read")
     expect(verdict("chk_sci10c1_cb_def", "cb_def: " + words) == .unparsed, "L3 a label cut further is not guessed")
+    expect(verdict("chk_g8s9_t2c2_1_1", "chk_g8s9_t2_c2_1_1: " + words) == .genuine(words), "L3a a label with an extra underscore is read")
     expect(verdict("chk_sci10c1_cb_def", "mchk_sci10c1_cb_def: " + words) == .unparsed, "L4 a wrong-idea label is not taken for the check")
     expect(verdict("mchk_misc_sci10c1_cb_two_products", "misc_sci10c1_cb_two_products: " + words) == .unparsed, "L5 a wrong-idea label must be written in full")
     expect(verdict("chk_sci10c1_cb_def", "sci10c1_cb_def: a single product is always a gas") == .invented, "L6 words not in the answer are still rejected")
@@ -874,6 +1039,65 @@ expect(CodeGrader.readsAsStatement("atoms are conserved")
 for list in ["atom counting, rearrangement of atoms", "arches, floral motifs, latticework and calligraphy", "marble, coal, smoke, pollution ban",
              "tombs, forts and palaces of the Mughals", "the legislature, the executive and the judiciary", "evaporation condensation precipitation collection"] {
     expect(!CodeGrader.readsAsStatement(list), "T2 a list of terms is not a statement: " + list)
+}
+
+// MARK: - Speech normalizer
+
+do {
+    func entry(_ file: String, _ id: String) throws -> (CompiledConcept, [String]) {
+        let chapter = try loadChapter(file)
+        return (chapter.concepts.first { $0.conceptId == id }!, chapter.chapterVocabulary)
+    }
+    let village = try entry("Class 6/ncert_Civics_6_ch11.compiled.json", "civ6_ch11_t1_c3")
+    let lanka = try entry("ncert_Civics_10_ch1.compiled.json", "civ10_ch1_t1_c3")
+    let plants = try entry("Class 7/ncert_science_7_ch10.compiled.json", "sci7_ch10_t3_c1")
+    let salts = try entry("ncert_science_10_ch1.compiled.json", "sci10_ch1_t5_c1")
+    let guptas = try entry("Class 7/ncert_History_7_ch7.compiled.json", "his7_ch7_t1_c2")
+
+    func tidy(_ said: String, _ topic: (CompiledConcept, [String])) -> String {
+        SpeechNormalizer.normalize(said, concept: topic.0, vocabulary: topic.1)
+    }
+    func becomes(_ said: String, _ wanted: String, _ name: String, _ topic: (CompiledConcept, [String])? = nil) {
+        let got = tidy(said, topic ?? village)
+        expect(got == wanted, name, "'\(said)' -> '\(got)', wanted '\(wanted)'")
+    }
+    func stays(_ said: String, _ name: String, _ topic: (CompiledConcept, [String])? = nil) { becomes(said, said, name, topic) }
+
+    becomes("Um, the Sarpanch is, uh, the head of the Gram Panchayat.", "The Sarpanch is the head of the Gram Panchayat.", "N1 hesitation sounds go")
+    stays("The rough ER makes the proteins.", "N2 ER in capitals is not a hesitation")
+    becomes("The the Sarpanch is is the head.", "The Sarpanch is the head.", "N3 a doubled word is said once")
+    stays("It is a day in the sea, sea water is salty.", "N4 a repeat across a comma can be meant")
+    becomes("They take the sick to the hosp hospital.", "They take the sick to the hospital.", "N5 a half-said word goes")
+    stays("It is kept in inside the office.", "N6 a small word is not a stutter")
+    stays("They burn carbon in the car carbon engine.", "N7 a real word is not a stutter")
+    becomes("The members are elected by the MLA, I mean the Gram Sabha.", "The members are elected by the Gram Sabha.", "N8 the corrected words go")
+    becomes("The food is carried by the xylem, no, phloem.", "The food is carried by the phloem.", "N9 a correction with no", plants)
+    stays("The gases do not, I mean stomata decide that.", "N10 a negation is never taken out", plants)
+    stays("By democracy I mean rule by the people.", "N11 a definition is not a correction")
+    stays("Is it the Lok Sabha? No, the Gram Sabha decides.", "N12 an answer of no is not a correction")
+    becomes("The Sarpunch leads the gram saba.", "The Sarpanch leads the gram sabha.", "N13 misheard chapter words come back")
+    becomes("Major it arian rule ignores the minority.", "Majoritarian rule ignores the minority.", "N14 a word heard as three is joined", lanka)
+    stays("The reaction forms calcium sulphite.", "N15 a salt's ending changes what it is", salts)
+    stays("Chandragupta II expanded the empire and Chandragupta I founded it.", "N16 a numeral is never changed", guptas)
+    stays("The  Sarpanch is the head of the village.", "N17 a clean answer comes back exactly as it was")
+    becomes("The Sarpanch is. Um. Elected by the Gram Sabha.", "The Sarpanch is elected by the Gram Sabha.", "N18 a pause in the middle of a sentence")
+    becomes("The members are elected. By the Gram Sabha.", "The members are elected by the Gram Sabha.", "N19 a phrase left behind by a pause")
+    stays("The Sarpanch is the head. The Patwari keeps land records.", "N20 two sentences stay two")
+    becomes("Gram Sabha. Um. Sarpanch. Um. Patwari.", "Gram Sabha. Sarpanch. Patwari.", "N21 a list of terms is never glued into a sentence")
+    stays("Plants and animals live on the planet.", "N22 an ordinary word is not turned into a chapter word", plants)
+
+    func cleaned(_ said: String, _ topic: (CompiledConcept, [String])) -> String {
+        TranscriptCleaner.clean(said, concept: topic.0, vocabulary: topic.1)
+    }
+    expect(cleaned("The reaction forms calcium sulphite.", salts) == "The reaction forms calcium sulphite.", "N23 the cleaner keeps sulphite")
+    expect(cleaned("The animals live on this planet.", plants) == "The animals live on this planet.", "N24 the cleaner keeps real words")
+
+    let hints = SpeechNormalizer.hints(vocabulary: ["Sarpanch", "Gram Sabha"],
+                                       evidence: ["elected by the Gram Sabha", "maintains land records"],
+                                       examples: ["The Madras Corporation was set up in 1688"])
+    expect(hints.first == "Sarpanch" && hints.contains("Madras Corporation") && hints.contains("records"), "N25 hints hold terms, names and nouns", "\(hints)")
+    expect(Set(hints.map { $0.lowercased() }).count == hints.count, "N26 no hint twice", "\(hints)")
+    expect(SpeechNormalizer.hints(vocabulary: (1...140).map { "term\($0)" }, evidence: [], examples: []).count == 100, "N27 at most 100 hints")
 }
 
 // MARK: - Result

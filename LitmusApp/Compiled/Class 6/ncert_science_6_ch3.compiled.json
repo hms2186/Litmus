@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_6_ch3.json",
-  "sourceSha256": "bc3c5e20aa7a8c69d9abcd22a2cbff503c6d75b4c43900ded1485afaccf0f469",
+  "sourceSha256": "d96ba99c1e7347ded08ce175f2f7ef2bb9d8a1e1cca2dd2723946848eadfd1d0",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -891,7 +891,7 @@
         46,
         47
       ],
-      "conceptHash": "fff9b65ea4a76745879ba0e754c8059ffb5383e5d84262aa086a096d13457a4c",
+      "conceptHash": "a206f02787f24e2d34eea4c466159e6d3fe952a84dd7981a94737419e4b8b17f",
       "cardText": "Food components that provide energy, support growth, help repair and protect our body from diseases, and maintain various bodily functions are called nutrients. The major nutrients in our food include carbohydrates, proteins, fats, vitamins and minerals. In addition to the essential nutrients, our body needs dietary fibres and water. Dietary fibres, also known as roughage, do not provide any nutrients to our body. However, they are an essential component of our food. They help our body get rid of undigested food and ensure smooth passage of stools. Roughage in our food is provided mainly by suitable plant products. Green leafy vegetables, fresh fruits, wholegrains, pulses and nuts are good sources of roughage. Water is also an essential part of our diet. It helps the body absorb nutrients from food. It removes waste from the body through sweat and urine.",
       "hint": "What are nutrients, and why do we also need roughage and water?",
       "probe": "Explain nutrients, roughage and water.",
@@ -906,7 +906,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the major nutrients in our food.",
           "requiredEvidence": [
@@ -914,31 +915,39 @@
           ],
           "checks": [
             {
-              "id": "chk_g6s3_major_nutrients",
-              "criterion": "Names the major nutrients: carbohydrates, proteins, fats, vitamins and minerals.",
-              "isRequired": true,
+              "id": "chk_g6s3_major_nutrients_1",
+              "criterion": "Names carbohydrates as one of the major nutrients in food.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the major nutrients in our food.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "nutrie*"
-                    ],
-                    [
-                      "vitami*"
-                    ],
-                    [
-                      "minera*"
-                    ],
-                    [
-                      "carboh*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the major nutrients in our food."
+            },
+            {
+              "id": "chk_g6s3_major_nutrients_2",
+              "criterion": "Names proteins as one of the major nutrients in food.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the major nutrients in our food."
+            },
+            {
+              "id": "chk_g6s3_major_nutrients_3",
+              "criterion": "Names fats as one of the major nutrients in food.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the major nutrients in our food."
+            },
+            {
+              "id": "chk_g6s3_major_nutrients_4",
+              "criterion": "Names vitamins as one of the major nutrients in food.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the major nutrients in our food."
+            },
+            {
+              "id": "chk_g6s3_major_nutrients_5",
+              "criterion": "Names minerals as one of the major nutrients in food.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the major nutrients in our food."
             }
           ],
           "misconceptionIds": []
@@ -1064,7 +1073,11 @@
         ],
         "a": [
           [
-            "chk_g6s3_major_nutrients",
+            "chk_g6s3_major_nutrients_1",
+            "chk_g6s3_major_nutrients_2",
+            "chk_g6s3_major_nutrients_3",
+            "chk_g6s3_major_nutrients_4",
+            "chk_g6s3_major_nutrients_5",
             "chk_g6s3_roughage"
           ]
         ],

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch3.json",
-  "sourceSha256": "8ba719f325e05135e1337f400b3351c07288eeb6c82fa06120661e360ad0282b",
+  "sourceSha256": "c1a0d3a70bb4390fcfa2aa9b4fa7bece1f07d0df1de5a338c53bd90664fa3ebb",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -493,7 +493,7 @@
       "sourcePages": [
         29
       ],
-      "conceptHash": "f27af60ee8f6eb3d4c74b14d56c5d3600a39be89425c1390cc35731c092e1c1e",
+      "conceptHash": "8123bd1273324a079490b842a3624157f9311776e3e6454c9cf0e8f28d18b2db",
       "cardText": "A small seedling grows into a tall tree, roots grow deep into the soil, stems become thicker with time and grass grows again after being eaten by grazing animals. Plants grow in three ways: an increase in length (height of stem and depth of roots), an increase in girth (thickness of stem), and regrowth after cutting the branches or grazing by animals. This growth requires actively dividing cells that together form a tissue called a meristematic tissue.",
       "hint": "In what three ways do plants grow, and which cells make this growth possible?",
       "probe": "How do plants grow, and which kind of tissue is responsible?",
@@ -508,7 +508,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "In what three ways can a plant increase in size or recover?",
           "requiredEvidence": [
@@ -519,31 +520,25 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c3_mer_ways",
-              "criterion": "Names the three kinds of plant growth: increase in length, increase in girth (thickness of stem), and regrowth after cutting or grazing.",
-              "isRequired": true,
+              "id": "chk_sci9c3_mer_ways_1",
+              "criterion": "Names increase in length as a kind of plant growth.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "In what three ways can a plant increase in size or recover?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "thickn*"
-                    ],
-                    [
-                      "regrow*"
-                    ],
-                    [
-                      "girth"
-                    ],
-                    [
-                      "grazin*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "In what three ways can a plant increase in size or recover?"
+            },
+            {
+              "id": "chk_sci9c3_mer_ways_2",
+              "criterion": "Names increase in girth (thickness of the stem) as a kind of plant growth.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "In what three ways can a plant increase in size or recover?"
+            },
+            {
+              "id": "chk_sci9c3_mer_ways_3",
+              "criterion": "Names regrowth after cutting or grazing as a kind of plant growth.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "In what three ways can a plant increase in size or recover?"
             }
           ],
           "misconceptionIds": []
@@ -607,7 +602,9 @@
         ],
         "a": [
           [
-            "chk_sci9c3_mer_ways",
+            "chk_sci9c3_mer_ways_1",
+            "chk_sci9c3_mer_ways_2",
+            "chk_sci9c3_mer_ways_3",
             "chk_sci9c3_mer_def"
           ]
         ],
@@ -2324,7 +2321,7 @@
       "sourcePages": [
         33
       ],
-      "conceptHash": "9706b415767c151f643e4a29d6c96960102d7d7b72314285c05cf7da30571c56",
+      "conceptHash": "e56fea8bd560d091d27f6d996ff0d16260bb154f22832c968b331d6efc0375f4",
       "cardText": "Plants have specialised conducting tissues called xylem and phloem, together known as complex permanent tissues because they are made up of different types of cells working together. Xylem is the tissue that transports water and minerals from the roots to other parts of the plant, and it also provides strength. Xylem consists of tracheids, vessels, xylem parenchyma and xylem fibres. Tracheids and vessels are tubular and thick-walled. Xylem parenchyma are the only living component of xylem, while tracheids, vessels and xylem fibres are primarily sclerenchymatous.",
       "hint": "What does xylem carry, and which of its cells are living?",
       "probe": "Describe xylem: its job, its parts and which parts are living.",
@@ -2413,7 +2410,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which cell types make up this tissue, and which one of them is alive?",
           "requiredEvidence": [
@@ -2425,38 +2423,60 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c3_xyl_parts",
-              "criterion": "Names the cells of xylem: tracheids, vessels, xylem parenchyma and xylem fibres.",
-              "isRequired": true,
+              "id": "chk_sci9c3_xyl_parts_1",
+              "criterion": "Names tracheids as a kind of cell in xylem.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Which cell types make up this tissue, and which one of them is alive?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "xylem"
-                    ],
-                    [
-                      "trache*"
-                    ],
-                    [
-                      "parenc*"
-                    ],
-                    [
-                      "vessel*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Which cell types make up this tissue, and which one of them is alive?"
             },
+            {
+              "id": "chk_sci9c3_xyl_parts_2",
+              "criterion": "Names vessels as a kind of cell in xylem.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which cell types make up this tissue, and which one of them is alive?"
+            },
+            {
+              "id": "chk_sci9c3_xyl_parts_3",
+              "criterion": "Names xylem parenchyma as a kind of cell in xylem.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which cell types make up this tissue, and which one of them is alive?"
+            },
+            {
+              "id": "chk_sci9c3_xyl_parts_4",
+              "criterion": "Names xylem fibres as a kind of cell in xylem.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which cell types make up this tissue, and which one of them is alive?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "sci9c3_t3c6_kp3x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "tracheids",
+            "vessels",
+            "xylem parenchyma",
+            "xylem fibres",
+            "only living component"
+          ],
+          "checks": [
             {
               "id": "chk_sci9c3_xyl_living",
               "criterion": "States that xylem parenchyma are the only living component of xylem, while tracheids, vessels and fibres are primarily sclerenchymatous.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which cell types make up this tissue, and which one of them is alive?"
+              "followUp": "What does xylem carry, and which of its cells are living?"
             }
           ],
           "misconceptionIds": []
@@ -2467,7 +2487,10 @@
           "id": "lnk_sci9c3_complex_cells",
           "linksChecks": [
             "chk_sci9c3_xyl_complex",
-            "chk_sci9c3_xyl_parts"
+            "chk_sci9c3_xyl_parts_1",
+            "chk_sci9c3_xyl_parts_2",
+            "chk_sci9c3_xyl_parts_3",
+            "chk_sci9c3_xyl_parts_4"
           ],
           "criterion": "Connects xylem being made of different types of cells working together to its being called a complex permanent tissue.",
           "isRequired": true
@@ -2503,12 +2526,15 @@
           [
             "chk_sci9c3_xyl_complex",
             "chk_sci9c3_xyl_func",
-            "chk_sci9c3_xyl_parts",
-            "chk_sci9c3_xyl_living"
+            "chk_sci9c3_xyl_parts_1",
+            "chk_sci9c3_xyl_parts_2",
+            "chk_sci9c3_xyl_parts_3",
+            "chk_sci9c3_xyl_parts_4"
           ]
         ],
         "b": [
           [
+            "chk_sci9c3_xyl_living",
             "lnk_sci9c3_complex_cells"
           ]
         ]
@@ -3848,7 +3874,7 @@
       "sourcePages": [
         38
       ],
-      "conceptHash": "2def924a52e3b40eb8a4c76adcda9b63ca8c68a9c17a4ba9428b1b138e70499f",
+      "conceptHash": "d3cffb4ca987d01d8d1b954bf95c231f18c8c76937fd87a7e225b71fbeccecf3",
       "cardText": "Actions such as pulling your hand away from something hot are controlled by nervous tissue, which forms the body's control and coordination network. The brain acts as the control centre, coordinating activities, memory and responses across the body. Muscles, both voluntary and involuntary, cannot function independently; they receive instructions from the nervous tissue, for example the brain signals the heart to beat faster during exercise to meet the body's increased oxygen demand. The cells of nervous tissue are neurons, or nerve cells, specialised to receive, process and transmit messages. Each neuron has a cell body that contains the nucleus and controls cell activities, dendrites that receive signals from other neurons, and an axon, a long fibre that carries messages from the cell and ends at axon terminals, which transmit the messages to other cells.",
       "hint": "What are the three parts of a neuron, and what does each do?",
       "probe": "What does nervous tissue do, and what are the parts of a neuron?",
@@ -3983,7 +4009,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What are the three parts of one of these cells and what does each do?",
           "requiredEvidence": [
@@ -3996,9 +4023,23 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c3_ner_parts",
-              "criterion": "Names the three main parts of a neuron: the cell body (contains the nucleus), dendrites (receive signals) and an axon (carries messages away, ending at axon terminals).",
-              "isRequired": true,
+              "id": "chk_sci9c3_ner_parts_1",
+              "criterion": "Names the cell body as a main part of a neuron.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What are the three parts of one of these cells and what does each do?"
+            },
+            {
+              "id": "chk_sci9c3_ner_parts_2",
+              "criterion": "Names dendrites as a main part of a neuron.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What are the three parts of one of these cells and what does each do?"
+            },
+            {
+              "id": "chk_sci9c3_ner_parts_3",
+              "criterion": "Names an axon as a main part of a neuron.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What are the three parts of one of these cells and what does each do?"
             }
@@ -4048,7 +4089,9 @@
             "chk_sci9c3_ner_control",
             "chk_sci9c3_ner_muscle",
             "chk_sci9c3_ner_neuron",
-            "chk_sci9c3_ner_parts"
+            "chk_sci9c3_ner_parts_1",
+            "chk_sci9c3_ner_parts_2",
+            "chk_sci9c3_ner_parts_3"
           ]
         ],
         "b": [

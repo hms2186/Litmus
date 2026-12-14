@@ -3173,33 +3173,25 @@
                   "load arm",
                   "effort arm"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c7_lev_parts",
-                    "criterion": "Names the parts of a lever: fulcrum (fixed point), load (force to be overcome) and effort (force applied), with the load arm and effort arm being their distances from the fulcrum.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "lever"
-                          ],
-                          [
-                            "fulcru*"
-                          ],
-                          [
-                            "load"
-                          ],
-                          [
-                            "overco*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c7_lev_parts_1",
+                    "criterion": "Names the fulcrum as a part of a lever.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c7_lev_parts_2",
+                    "criterion": "Names the load as a part of a lever.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c7_lev_parts_3",
+                    "criterion": "Names the effort as a part of a lever.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

@@ -459,7 +459,10 @@
               "id": "lnk_ss9a1_disciplines_chain",
               "linksChecks": [
                 "chk_ss9a1_di_group",
-                "chk_ss9a1_di_four"
+                "chk_ss9a1_di_four_1",
+                "chk_ss9a1_di_four_2",
+                "chk_ss9a1_di_four_3",
+                "chk_ss9a1_di_four_4"
               ],
               "criterion": "Connects the complexity of society (the drought example) to the need for several disciplines and what each contributes.",
               "isRequired": true
@@ -536,12 +539,30 @@
                   "Economics",
                   "produce, distribute, and utilise resources"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a1_di_four",
-                    "criterion": "States the four core disciplines and what each studies: Geography (the Earth and people-environment relationships), History (the human past and change), Political Science (governance, power, rights and responsibilities), Economics (how societies produce, distribute and use resources).",
-                    "isRequired": true,
+                    "id": "chk_ss9a1_di_four_1",
+                    "criterion": "Says that one of the core disciplines is Geography, which studies the Earth and people-environment relationships.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a1_di_four_2",
+                    "criterion": "Says that one of the core disciplines is History, which studies the human past and change.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a1_di_four_3",
+                    "criterion": "Says that one of the core disciplines is Political Science, which studies governance, power, rights and responsibilities.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a1_di_four_4",
+                    "criterion": "Says that one of the core disciplines is Economics, which studies how societies use resources.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

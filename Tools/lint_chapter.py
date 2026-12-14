@@ -14,6 +14,8 @@ the things that made correct answers fail in the Class 9 and 10 data (see docs/J
          fails the check. Keep figures and examples out of required criteria unless they ARE the idea.
   WARN   the cardText is longer than 200 words (the model's context is limited) or a core key point has no follow-up question.
   WARN   a concept has no misconception, or a key point has more than 4 required checks.
+  WARN   a required check asks for a list of 3 or more things that must all be named, or ends in "and others" / "etc.": make one
+         check per item under "minCount:2" (keep it whole only when every item is essential, e.g. what a fire needs to burn).
 
 Exit status 1 when there is an ERROR (or any finding with --strict).
 """
@@ -29,6 +31,22 @@ def words(text):
 def contains(hay, needle):
     n = " ".join(words(needle))
     return bool(n) and (" " + n + " ") in (" " + " ".join(words(hay)) + " ")
+
+
+LIST_VERB = re.compile(r"^(Names|Lists|Identifies|Mentions|Gives)\b")
+SERIES = re.compile(r"[^,;:.]+,\s+[^,;:.]+(?:,\s+[^,;:.]+)*,?\s+and\s+[^,;:.]+")
+OPEN_ENDED = re.compile(r"\b(?:and others|and so on)\b|\betc\b")
+
+
+def asks_for_list(criterion):
+    """True when the criterion asks for three or more things to be named together. An "or" list is not one: any item will do."""
+    if OPEN_ENDED.search(criterion):
+        return True
+    plain = re.sub(r"\([^)]*\)", "", criterion)
+    if LIST_VERB.match(plain):
+        return bool(SERIES.search(plain))
+    head, colon, tail = plain.partition(":")
+    return bool(colon) and bool(SERIES.match(tail.strip()))
 
 
 def lint(chapter):
@@ -60,6 +78,8 @@ def lint(chapter):
                     parts = [p for p in re.split(r";|, and |\bwhile\b|\bwhereas\b", crit) if p.strip()]
                     if len(parts) > 2:
                         warns.append((ch["id"], "criterion has %d parts: split it" % len(parts)))
+                    if ch.get("isRequired") and asks_for_list(crit):
+                        warns.append((ch["id"], "criterion asks for a list: one check per item under minCount:2"))
                     if re.search(r"\d", crit):
                         warns.append((ch["id"], "criterion holds a figure: required only if the number IS the idea"))
                     if re.search(r"\be\.g\.|\bsuch as\b|\bfor example\b|\bfor instance\b", crit):

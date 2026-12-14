@@ -2107,33 +2107,37 @@
                   "final velocity",
                   "acceleration"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c4_ke_five",
-                    "criterion": "Names the five quantities related by the kinematic equations: displacement, time interval, initial velocity, final velocity and acceleration.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "equati*"
-                          ],
-                          [
-                            "final"
-                          ],
-                          [
-                            "accele*"
-                          ],
-                          [
-                            "interv*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c4_ke_five_1",
+                    "criterion": "Names displacement as a quantity used in the kinematic equations.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_ke_five_2",
+                    "criterion": "Names time interval as a quantity used in the kinematic equations.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_ke_five_3",
+                    "criterion": "Names initial velocity as a quantity used in the kinematic equations.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_ke_five_4",
+                    "criterion": "Names final velocity as a quantity used in the kinematic equations.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_ke_five_5",
+                    "criterion": "Names acceleration as a quantity used in the kinematic equations.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -2268,7 +2272,10 @@
               "id": "lnk_sci9c4_speed_distance",
               "linksChecks": [
                 "chk_sci9c4_brk_example",
-                "chk_sci9c4_brk_factors"
+                "chk_sci9c4_brk_factors_1",
+                "chk_sci9c4_brk_factors_2",
+                "chk_sci9c4_brk_factors_3",
+                "chk_sci9c4_brk_factors_4"
               ],
               "criterion": "Connects the larger initial velocity to the much longer distance travelled before stopping, and so to the need for a larger safe distance.",
               "isRequired": true
@@ -2336,33 +2343,31 @@
                   "braking capacity",
                   "reaction time"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c4_brk_factors",
-                    "criterion": "Names what the stopping distance depends on: the velocity when braking, the road surface, the braking capacity, and the driver's reaction time.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "distan*"
-                          ],
-                          [
-                            "brakin*"
-                          ],
-                          [
-                            "driver*"
-                          ],
-                          [
-                            "capaci*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c4_brk_factors_1",
+                    "criterion": "Names the velocity when braking as something the stopping distance depends on.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_brk_factors_2",
+                    "criterion": "Names the road surface as something the stopping distance depends on.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_brk_factors_3",
+                    "criterion": "Names the braking capacity as something the stopping distance depends on.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c4_brk_factors_4",
+                    "criterion": "Names the driver's reaction time as something the stopping distance depends on.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

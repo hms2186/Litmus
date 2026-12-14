@@ -220,12 +220,36 @@
                 "requiredEvidence": [
                   "temperature, precipitation, atmospheric pressure, wind and humidity"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g7ch2_five_elements",
-                    "criterion": "Names the five elements of weather: temperature, precipitation, atmospheric pressure, wind and humidity.",
-                    "isRequired": true,
+                    "id": "chk_g7ch2_five_elements_1",
+                    "criterion": "Names temperature as one of the elements of weather.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch2_five_elements_2",
+                    "criterion": "Names precipitation as one of the elements of weather.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch2_five_elements_3",
+                    "criterion": "Names atmospheric pressure as one of the elements of weather.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch2_five_elements_4",
+                    "criterion": "Names wind as one of the elements of weather.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch2_five_elements_5",
+                    "criterion": "Names humidity as one of the elements of weather.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

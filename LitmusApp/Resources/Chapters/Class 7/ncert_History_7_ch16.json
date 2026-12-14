@@ -419,8 +419,7 @@
               "assessment": {
                 "requiredEvidence": [
                   "Līlāvatī",
-                  "Bījagaṇita",
-                  "Siddhāntaśhiromaṇi"
+                  "Bījagaṇita"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -429,11 +428,39 @@
                     "criterion": "States that Bhāskarāchārya was one of India's greatest mathematicians and astronomers.",
                     "isRequired": true,
                     "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g7ch16_t1c2_kp3b",
+              "weight": 2,
+              "role": "core",
+              "text": "Bhāskara II, better known as Bhāskarāchārya, born in 1114, was one of India’s greatest mathematicians and astronomers. His most famous works, all in Sanskrit, are Līlāvatī, Bījagaṇita and Siddhāntaśhiromaṇi.",
+              "followUp": "Name one work by the great mathematician born in 1114.",
+              "assessment": {
+                "requiredEvidence": [
+                  "Siddhāntaśhiromaṇi"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_g7ch16_t1c2_3_2_1",
+                    "criterion": "Names Lilavati as one of Bhaskaracharya's works.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_g7ch16_t1c2_3_2",
-                    "criterion": "Names his works Līlāvatī, Bījagaṇita and Siddhāntaśhiromaṇi.",
-                    "isRequired": true,
+                    "id": "chk_g7ch16_t1c2_3_2_2",
+                    "criterion": "Names Bijaganita as one of Bhaskaracharya's works.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch16_t1c2_3_2_3",
+                    "criterion": "Names Siddhantashiromani as one of Bhaskaracharya's works.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -488,14 +515,16 @@
               "page": 104,
               "quote": "Born in 1114, probably in present-day Maharashtra",
               "supports": [
-                "g7ch16_t1c2_kp3"
+                "g7ch16_t1c2_kp3",
+                "g7ch16_t1c2_kp3b"
               ]
             },
             {
               "page": 105,
               "quote": "His most famous works (all in Sanskrit) are Līlāvatī",
               "supports": [
-                "g7ch16_t1c2_kp3"
+                "g7ch16_t1c2_kp3",
+                "g7ch16_t1c2_kp3b"
               ]
             }
           ]
@@ -936,7 +965,7 @@
                   },
                   {
                     "id": "chk_g7ch16_t3c1_1_2",
-                    "criterion": "States that Bhoja ruled for a very long time.",
+                    "criterion": "Says that Bhoja ruled for almost half a century or for a long time.",
                     "isRequired": true,
                     "lexical": "never"
                   }

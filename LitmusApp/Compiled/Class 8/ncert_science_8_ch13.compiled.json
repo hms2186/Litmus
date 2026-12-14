@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_8_ch13.json",
-  "sourceSha256": "dfd135d581fe0114ba04506a674d398d074128f950b3d32e541aeef26ac5b67e",
+  "sourceSha256": "df3541a309f421a24aa827b49bdd3e4d11dbb9390b9469e1fd9f2ddd940f0fa3",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 8",
@@ -347,7 +347,7 @@
         218,
         219
       ],
-      "conceptHash": "9bb93c41dd22c65c08cd8f52388a6f0fa34a429a68ed7210ed3ed9672f1bf9f2",
+      "conceptHash": "b05749d25f9bddac829594011c40c423763caafd1d6cf514da67a88ee9177842",
       "cardText": "Water is essential for life. You have learnt that it covers about 70 per cent of the Earth’s surface and is found in ponds, lakes, rivers, springs, seas, oceans, and groundwater. All this water forms the hydrosphere. The solid parts of the Earth, including materials like rocks, soils, and minerals are known as the geosphere. All living beings, along with the places where they live, make up the biosphere. Even a small change in one part—like cutting down a forest—can impact rainfall, soil, air quality, and the animals that live there. It is this balance that keeps our planet habitable.",
       "hint": "What parts make up our living planet?",
       "probe": "Explain hydrosphere, geosphere, biosphere and balance.",
@@ -362,7 +362,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What name is given to all the water on our planet?",
           "requiredEvidence": [
@@ -371,9 +372,23 @@
           ],
           "checks": [
             {
-              "id": "chk_g8s13_t2c1_1_1",
-              "criterion": "Says that Earth's water, rocks and living things each have their own named sphere.",
-              "isRequired": true,
+              "id": "chk_g8s13_t2c1_1_1_1",
+              "criterion": "Names the hydrosphere, which is all the water.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What name is given to all the water on our planet?"
+            },
+            {
+              "id": "chk_g8s13_t2c1_1_1_2",
+              "criterion": "Names the geosphere, which is the rocks and soil.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What name is given to all the water on our planet?"
+            },
+            {
+              "id": "chk_g8s13_t2c1_1_1_3",
+              "criterion": "Names the biosphere, which is all living things.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "What name is given to all the water on our planet?"
             }
@@ -411,7 +426,9 @@
         {
           "id": "lnk_g8s13_t2_c1",
           "linksChecks": [
-            "chk_g8s13_t2c1_1_1",
+            "chk_g8s13_t2c1_1_1_1",
+            "chk_g8s13_t2c1_1_1_2",
+            "chk_g8s13_t2c1_1_1_3",
             "chk_g8s13_t2c1_2_1"
           ],
           "criterion": "Connects a change in one part of Earth to effects on rain, soil, air and animals.",
@@ -446,7 +463,9 @@
         ],
         "a": [
           [
-            "chk_g8s13_t2c1_1_1",
+            "chk_g8s13_t2c1_1_1_1",
+            "chk_g8s13_t2c1_1_1_2",
+            "chk_g8s13_t2c1_1_1_3",
             "chk_g8s13_t2c1_2_1"
           ]
         ],

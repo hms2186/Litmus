@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_9_ch9.json",
-  "sourceSha256": "23e3fd89b62fa92fc9bba86dc72e911910fb249e18c78207d9ab72b624c98c28",
+  "sourceSha256": "3c180681bfd0f556d4caebe06b38c2c2e8b1bdf8d9dddd47b3f908b4d6966995",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -2738,7 +2738,7 @@
       "sourcePages": [
         175
       ],
-      "conceptHash": "00d0adfbfc51e32a9f735b2bd02a45bf962fcae741784bfc4267e6b6347344fb",
+      "conceptHash": "410c9f93821c5c9dcba4378f60ff6febe99fb81b57917125fcf191db525093c8",
       "cardText": "A chemical formula for a covalent compound can be written quickly in three steps: write the symbols of the constituent elements of the compound; write the valencies of these elements; and cross over the valencies of the combining atoms and write them as subscripts after the symbols. For hydrogen chloride, hydrogen and chlorine each have a valency of one, so the formula is HCl; if the valency is one after criss-crossing it is not written. For hydrogen sulfide, hydrogen has valency 1 and sulfur 2, so the formula is H2S. For carbon tetrachloride, carbon has valency 4 and chlorine 1, so the formula is CCl4.",
       "hint": "How does the criss-cross method give the formula of a covalent compound?",
       "probe": "Describe the steps for writing the formula of a covalent compound, with an example.",
@@ -2826,7 +2826,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Following the steps for hydrogen combined with the element of atomic number 16, what formula results?",
           "requiredEvidence": [
@@ -2837,9 +2838,23 @@
           ],
           "checks": [
             {
-              "id": "chk_sci9c9_wc_examples",
-              "criterion": "Gives examples: hydrogen (valency 1) and chlorine (1) give HCl, hydrogen (1) and sulfur (2) give H2S, and carbon (4) and chlorine (1) give CCl4.",
-              "isRequired": true,
+              "id": "chk_sci9c9_wc_examples_1",
+              "criterion": "Gives the example of hydrogen and chlorine giving HCl.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Following the steps for hydrogen combined with the element of atomic number 16, what formula results?"
+            },
+            {
+              "id": "chk_sci9c9_wc_examples_2",
+              "criterion": "Gives the example of hydrogen and sulfur giving H2S.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Following the steps for hydrogen combined with the element of atomic number 16, what formula results?"
+            },
+            {
+              "id": "chk_sci9c9_wc_examples_3",
+              "criterion": "Gives the example of carbon and chlorine giving CCl4.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Following the steps for hydrogen combined with the element of atomic number 16, what formula results?"
             }
@@ -2852,7 +2867,9 @@
           "id": "lnk_sci9c9_crossover_subscripts",
           "linksChecks": [
             "chk_sci9c9_wc_steps",
-            "chk_sci9c9_wc_examples"
+            "chk_sci9c9_wc_examples_1",
+            "chk_sci9c9_wc_examples_2",
+            "chk_sci9c9_wc_examples_3"
           ],
           "criterion": "Connects crossing over the valencies of the combining atoms to the subscripts in the formula, with a valency of one left unwritten.",
           "isRequired": true
@@ -2887,7 +2904,9 @@
         "a": [
           [
             "chk_sci9c9_wc_steps",
-            "chk_sci9c9_wc_examples"
+            "chk_sci9c9_wc_examples_1",
+            "chk_sci9c9_wc_examples_2",
+            "chk_sci9c9_wc_examples_3"
           ]
         ],
         "b": [

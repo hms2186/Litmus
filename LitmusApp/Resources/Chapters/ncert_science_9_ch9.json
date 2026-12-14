@@ -2434,7 +2434,9 @@
               "id": "lnk_sci9c9_crossover_subscripts",
               "linksChecks": [
                 "chk_sci9c9_wc_steps",
-                "chk_sci9c9_wc_examples"
+                "chk_sci9c9_wc_examples_1",
+                "chk_sci9c9_wc_examples_2",
+                "chk_sci9c9_wc_examples_3"
               ],
               "criterion": "Connects crossing over the valencies of the combining atoms to the subscripts in the formula, with a valency of one left unwritten.",
               "isRequired": true
@@ -2524,12 +2526,24 @@
                   "valency",
                   "sulfur"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c9_wc_examples",
-                    "criterion": "Gives examples: hydrogen (valency 1) and chlorine (1) give HCl, hydrogen (1) and sulfur (2) give H2S, and carbon (4) and chlorine (1) give CCl4.",
-                    "isRequired": true,
+                    "id": "chk_sci9c9_wc_examples_1",
+                    "criterion": "Gives the example of hydrogen and chlorine giving HCl.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c9_wc_examples_2",
+                    "criterion": "Gives the example of hydrogen and sulfur giving H2S.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c9_wc_examples_3",
+                    "criterion": "Gives the example of carbon and chlorine giving CCl4.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

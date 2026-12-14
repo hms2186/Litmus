@@ -587,7 +587,9 @@
               "id": "lnk_ss9a5_pan_india_chain",
               "linksChecks": [
                 "chk_ss9a5_pi_terms",
-                "chk_ss9a5_pi_examples"
+                "chk_ss9a5_pi_examples_1",
+                "chk_ss9a5_pi_examples_2",
+                "chk_ss9a5_pi_examples_3"
               ],
               "criterion": "Connects the terms expressing pan-Indian awareness to the Arthaśhāstra's definition and to rulers who expressed the ideal.",
               "isRequired": true
@@ -663,12 +665,24 @@
                   "Gangaikonda",
                   "repeatedly expressed"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a5_pi_examples",
-                    "criterion": "Gives examples of the aspiration to subcontinental authority: Aśhoka's edict on Jambudvīpa, the Chera king Nedunjeral Adan reaching the Himalayas, and the Chola Rajendra I taking the title Gangaikonda after conquering along the Ganga.",
-                    "isRequired": true,
+                    "id": "chk_ss9a5_pi_examples_1",
+                    "criterion": "Gives the example of Ashoka's edict speaking of Jambudvipa.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_pi_examples_2",
+                    "criterion": "Gives the example of the Chera king Nedunjeral Adan reaching the Himalayas.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_pi_examples_3",
+                    "criterion": "Gives the example of Rajendra Chola taking the title Gangaikonda.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -718,7 +732,13 @@
             {
               "id": "lnk_ss9a5_saptanga_chain",
               "linksChecks": [
-                "chk_ss9a5_sg_seven",
+                "chk_ss9a5_sg_seven_1",
+                "chk_ss9a5_sg_seven_2",
+                "chk_ss9a5_sg_seven_3",
+                "chk_ss9a5_sg_seven_4",
+                "chk_ss9a5_sg_seven_5",
+                "chk_ss9a5_sg_seven_6",
+                "chk_ss9a5_sg_seven_7",
                 "chk_ss9a5_sg_council"
               ],
               "criterion": "Connects the seven constituents of the state to cooperative governance through the council of ministers.",
@@ -746,33 +766,49 @@
                   "allies",
                   "properly integrated"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_ss9a5_sg_seven",
-                    "criterion": "Lists Kauṭilya's seven constituents of the state (king, ministers, territory, forts, treasury, army, allies) and states that the state functions effectively only when they are properly integrated.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "consti*"
-                          ],
-                          [
-                            "integr*"
-                          ],
-                          [
-                            "effect*"
-                          ],
-                          [
-                            "proper*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_ss9a5_sg_seven_1",
+                    "criterion": "Names the king as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_2",
+                    "criterion": "Names the ministers as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_3",
+                    "criterion": "Names the territory as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_4",
+                    "criterion": "Names the forts as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_5",
+                    "criterion": "Names the treasury as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_6",
+                    "criterion": "Names the army as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_ss9a5_sg_seven_7",
+                    "criterion": "Names the allies as one of Kautilya's seven constituents of the state.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

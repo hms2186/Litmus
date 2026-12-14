@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss_9_ch7.json",
-  "sourceSha256": "d97d20630d9704ccfad62520c688f67408f201b8b324e3d0bbcf5bdb530eac00",
+  "sourceSha256": "a0b9803fdf088354f2d92fca2e001171081c33d2c6f99139cf1760b426955874",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -791,7 +791,7 @@
         170,
         171
       ],
-      "conceptHash": "d9eca1fd97fa5462adffed546f25232dfffa0a0c1cbde992adefec6bd6c298cc",
+      "conceptHash": "0fd0aabaf2ff2cdcce017400c38b3409d8149ba6d02d71a1eecae2039e657952",
       "cardText": "For elections to be meaningful, the entire process must be conducted in a fair and transparent manner: if fairness is not ensured, public confidence weakens. If candidates are influenced by personal favours, votes are not counted accurately, or some participants cannot vote because of accessibility problems, the democratic value of elections is reduced. Democracy is not only about conducting elections but also about making the process inclusive, impartial and trustworthy. The ECI has taken initiatives for infrastructure accessibility and technology-assisted inclusion for Persons with Disabilities, senior citizens, transgender persons and Particularly Vulnerable Tribal Groups: voting from home for senior citizens above 85 and PwDs with 40% benchmark disability was extended across India for the first time in the 2024 General Elections, and EVMs with Braille exist. Its digital ecosystem includes the Voter Helpline App, Saksham, cVIGIL for reporting violations, Suvidha, Sugam, ERONET and ETPBS. The ECI manages the exercise for over 96.8 crore voters autonomously with extensive use of technology and e-governance.",
       "hint": "How does the ECI make elections free, fair and inclusive?",
       "probe": "Explain how the Election Commission ensures that elections are free, fair and inclusive, with examples of its initiatives.",
@@ -837,7 +837,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?",
           "requiredEvidence": [
@@ -854,10 +855,45 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9a7_fi_initiatives",
-              "criterion": "Names ECI inclusion measures: accessibility and technology-assisted inclusion for persons with disabilities, senior citizens, transgender persons and tribal groups, voting from home for those above 85 and PwDs (2024), and apps such as cVIGIL (report code violations), Saksham and the Voter Helpline.",
-              "isRequired": true,
-              "lexical": "evidence",
+              "id": "chk_ss9a7_fi_initiatives_1",
+              "criterion": "Names help for persons with disabilities as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
+            },
+            {
+              "id": "chk_ss9a7_fi_initiatives_2",
+              "criterion": "Names help for senior citizens as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
+            },
+            {
+              "id": "chk_ss9a7_fi_initiatives_3",
+              "criterion": "Names including transgender persons as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
+            },
+            {
+              "id": "chk_ss9a7_fi_initiatives_4",
+              "criterion": "Names including tribal groups as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
+            },
+            {
+              "id": "chk_ss9a7_fi_initiatives_5",
+              "criterion": "Names voting from home as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
+            },
+            {
+              "id": "chk_ss9a7_fi_initiatives_6",
+              "criterion": "Names apps such as cVIGIL, Saksham or the Voter Helpline as a measure the Election Commission takes to include voters.",
+              "isRequired": false,
+              "lexical": "never",
               "followUp": "What can the ECI do for a voter who is 88 years old or has a disability, and how can a citizen report a code-of-conduct violation quickly?"
             }
           ],
@@ -869,7 +905,12 @@
           "id": "lnk_ss9a7_inclusive_chain",
           "linksChecks": [
             "chk_ss9a7_fi_fair",
-            "chk_ss9a7_fi_initiatives"
+            "chk_ss9a7_fi_initiatives_1",
+            "chk_ss9a7_fi_initiatives_2",
+            "chk_ss9a7_fi_initiatives_3",
+            "chk_ss9a7_fi_initiatives_4",
+            "chk_ss9a7_fi_initiatives_5",
+            "chk_ss9a7_fi_initiatives_6"
           ],
           "criterion": "Connects the need for fairness to the ECI's inclusion measures and digital tools.",
           "isRequired": true
@@ -903,8 +944,15 @@
         ],
         "a": [
           [
-            "chk_ss9a7_fi_fair",
-            "chk_ss9a7_fi_initiatives"
+            "chk_ss9a7_fi_fair"
+          ],
+          [
+            "chk_ss9a7_fi_initiatives_1",
+            "chk_ss9a7_fi_initiatives_2",
+            "chk_ss9a7_fi_initiatives_3",
+            "chk_ss9a7_fi_initiatives_4",
+            "chk_ss9a7_fi_initiatives_5",
+            "chk_ss9a7_fi_initiatives_6"
           ]
         ],
         "b": [

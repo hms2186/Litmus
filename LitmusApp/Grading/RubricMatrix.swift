@@ -91,7 +91,213 @@ nonisolated enum RubricMatrix {
         return changed
     }
 
+    // MARK: - Named list items
+
+    /// Asked about one item of a list at a time, the model often hands the question back in place of the student's words, or
+    /// takes only one of two items said in one breath. Once it has accepted an item of a "name any two" point:
+    /// - an item listed with that one ("the Pacific and Atlantic oceans") is ticked, and
+    /// - an item it left uncertain is ticked when a statement of the answer names it, not negated.
+    /// Without an item the model accepted nothing is ticked, and a list of terms stays a list of terms.
+    @discardableResult
+    static func confirmNamedItems(_ results: inout ResultSet, concept: CompiledConcept, transcript: String) -> [String] {
+        guard !CodeGrader.isTermList(transcript) else { return [] }
+        let statements = sentences(of: transcript).filter(CodeGrader.hasFiniteVerb)
+        var changed: [String] = []
+        for keyPoint in concept.keyPoints {
+            guard case .minCount = keyPoint.passRule, keyPoint.checks.count > 1 else { continue }
+            let accepted = Set(keyPoint.checks.indices.filter {
+                results[keyPoint.checks[$0].id]?.state == .yes && results[keyPoint.checks[$0].id]?.source == .model
+            })
+            guard !accepted.isEmpty else { continue }
+            if concept.misconceptions.contains(where: { $0.keyPointIds.contains(keyPoint.id) && results[$0.checkId]?.state == .yes
+                && results[$0.checkId]?.corrected != true }) { continue }
+            let criteria = keyPoint.checks.map { LexicalGrader.tokenize($0.criterion) }
+            // The words every item shares are the frame of the question ("Names … as a glacial landform")
+            let frame = criteria.dropFirst().reduce(Set(criteria[0])) { $0.intersection($1) }
+            let items = criteria.map { words in words.filter { !frame.contains($0) } }
+            var named: Set<Int> = []
+            for sentence in statements {
+                named.formUnion(itemsListed(with: accepted, items: items, in: sentence))
+                let tokens = LexicalGrader.tokenize(sentence)
+                for (index, item) in items.enumerated() where results[keyPoint.checks[index].id]?.state == .uncertain
+                    && results[keyPoint.checks[index].id]?.source == .model && (1...4).contains(item.count) {
+                    if LexicalGrader.evidence([item.joined(separator: " ")], in: tokens, minimum: 1) == .found { named.insert(index) }
+                }
+            }
+            for index in named.sorted() {
+                let id = keyPoint.checks[index].id
+                guard results[id]?.state != .yes else { continue }
+                results[id]?.state = .yes
+                results[id]?.source = .lexical
+                changed.append(id)
+            }
+        }
+        return changed
+    }
+
+    private static let listJoiners: Set<String> = [",", "and", "or", "the", "a", "an", "also", "as", "well"]
+
+    /// The items said in one list with an accepted one: only commas, "and", "or" and articles between them. A sentence
+    /// with any "not" or "no" in it is left alone.
+    private static func itemsListed(with accepted: Set<Int>, items: [[String]], in sentence: String) -> Set<Int> {
+        var tokens: [String] = []
+        for part in sentence.split(separator: ",") {
+            if !tokens.isEmpty { tokens.append(",") }
+            tokens += LexicalGrader.tokenize(String(part))
+        }
+        guard !tokens.contains(where: LexicalGrader.negations.contains) else { return [] }
+        var mentions: [(start: Int, end: Int, item: Int)] = []
+        for (index, item) in items.enumerated() where (1...4).contains(item.count) && tokens.count >= item.count {
+            for start in 0...(tokens.count - item.count) where Array(tokens[start..<start + item.count]) == item {
+                mentions.append((start, start + item.count, index))
+            }
+        }
+        var listed: Set<Int> = []
+        var group: Set<Int> = []
+        var end = 0
+        for mention in mentions.sorted(by: { $0.start < $1.start }) {
+            let between = mention.start >= end ? tokens[end..<mention.start] : []
+            let linked = between.contains { $0 == "," || $0 == "and" || $0 == "or" } && between.allSatisfy(listJoiners.contains)
+            if !linked {
+                if !group.isDisjoint(with: accepted) { listed.formUnion(group) }
+                group = []
+            }
+            group.insert(mention.item)
+            end = mention.end
+        }
+        if !group.isDisjoint(with: accepted) { listed.formUnion(group) }
+        return listed
+    }
+
     // MARK: - Phrasing support
+
+    /// Longest answer, in words, in which a generated phrasing rule must also hear every part of the point. A rule holds three
+    /// or four words of a criterion and they can all sit in one half of a two-part point, so a short answer could be ticked for
+    /// a half it never said. A longer answer usually says each part in words the rule does not list, and is left alone.
+    /// The limit is measured on recorded answers (docs/MODEL_REPORT.md section 8zg).
+    static let shortAnswerWords = 90
+
+    /// Whether the answer uses at least one telling word of every part of a criterion that has two or more parts.
+    /// `tokens` are the answer's words and their base forms.
+    static func hearsEveryPart(of criterion: String, in tokens: Set<String>) -> Bool {
+        let parts = ideaParts(of: criterion)
+        guard parts.count > 1 else { return true }
+        return tellingWords(of: parts).allSatisfy { telling in telling.isEmpty || telling.contains { isHeard($0, in: tokens) } }
+    }
+
+    /// A long word is heard in any word that starts with its first six letters; a short one only as itself.
+    private static func isHeard(_ word: String, in tokens: Set<String>) -> Bool {
+        if word.count > 5 { return tokens.contains { $0.hasPrefix(word.prefix(6)) } }
+        // The tokenizer drops a final "s", so "parties" arrives as "partie" and "boxes" as "boxe".
+        return tokens.contains(word) || tokens.contains(word + "e") || (word.hasSuffix("y") && tokens.contains(word.dropLast() + "ie"))
+    }
+
+    /// The words that tell each part of a criterion from the others: not too general, and in no other part.
+    private static func tellingWords(of parts: [[String]]) -> [[String]] {
+        func stem(_ word: String) -> String { String(word.prefix(5)) }
+        return parts.indices.map { index in
+            let elsewhere = parts.indices.filter { $0 != index }.flatMap { parts[$0] }
+            return parts[index].filter { word in
+                !emptyWords.contains(word) && !elsewhere.contains { $0.hasPrefix(stem(word)) || word.hasPrefix(stem($0)) }
+            }
+        }
+    }
+
+    /// For a criterion of two or more parts that an answer says in different sentences: the sentence of `transcript` that
+    /// speaks most to each part, in the answer's order. Nil when a part has no sentence, when one sentence serves every part
+    /// (the quote check has already read it), when a chosen sentence states nothing, or when no sentence would be left out.
+    /// A word of the topic's own name (`topic`) does not show that a part was said: every answer on the topic has it.
+    static func sentences(speakingToEachPartOf criterion: String, topic: String, in transcript: String) -> String? {
+        let parts = ideaParts(of: criterion)
+        guard parts.count > 1 else { return nil }
+        let statements = sentences(of: transcript).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        guard statements.count > 1 else { return nil }
+        let tokens = statements.map { sentence in
+            let words = LexicalGrader.tokenize(sentence)
+            return Set(words + lemmaTokens(words))
+        }
+        let topicWords = Set(LexicalGrader.tokenize(topic))
+        var chosen: Set<Int> = []
+        for (index, telling) in tellingWords(of: parts).enumerated() {
+            let own = telling.filter { !isHeard($0, in: topicWords) }
+            let words = own.isEmpty ? parts[index] : own
+            let scores = tokens.map { sentence in words.filter { isHeard($0, in: sentence) }.count }
+            guard let best = scores.max(), best > 0,
+                  // Two sentences that serve a part equally: the one no other part has taken
+                  let pick = scores.indices.first(where: { scores[$0] == best && !chosen.contains($0) }) ?? scores.firstIndex(of: best)
+            else { return nil }
+            chosen.insert(pick)
+        }
+        let picked = chosen.sorted().map { statements[$0] }
+        guard picked.count > 1, picked.count < statements.count, picked.allSatisfy(CodeGrader.hasFiniteVerb) else { return nil }
+        return picked.joined(separator: " ")
+    }
+
+    // MARK: - Examples an answer named
+
+    /// The things a criterion gives as examples ("such as a, b or c"), each as its content words. Empty when it gives none.
+    /// A piece of more than five content words is the rest of the sentence, not an example, and ends the list.
+    static func exampleItems(in criterion: String) -> [[String]] {
+        guard let marker = criterion.firstMatch(of: #/\b(?:such as|for example|for instance|e\.g\.|including)/#) else { return [] }
+        let tail = criterion[marker.range.upperBound...].prefix { $0 != ")" && $0 != ";" }
+        var items: [[String]] = []
+        for piece in tail.split(separator: #/,\s+(?:or\s+|and\s+)?|\s+\b(?:or|and)\b\s+/#) {
+            let words = LexicalGrader.tokenize(String(piece)).filter { $0.count > 2 && !functionWords.contains($0) && !emptyWords.contains($0) }
+            guard words.count <= 5 else { break }
+            if !words.isEmpty { items.append(words) }
+        }
+        return items
+    }
+
+    /// How many of a criterion's examples `transcript` names. A word of the topic's name, of the claim before the examples,
+    /// or shared by two examples does not show which example was meant, nor does a short word of a longer example ("job" of
+    /// "job security").
+    static func examplesNamed(in criterion: String, topic: String, by transcript: String) -> Int {
+        let items = exampleItems(in: criterion)
+        guard items.count > 1 else { return 0 }
+        let words = LexicalGrader.tokenize(transcript)
+        let tokens = Set(words + lemmaTokens(words))
+        let claim = criterion.firstMatch(of: #/\b(?:such as|for example|for instance|e\.g\.|including)/#).map { String(criterion[..<$0.range.lowerBound]) } ?? ""
+        let general = Set(LexicalGrader.tokenize(topic + " " + claim))
+        return items.indices.filter { index in
+            let elsewhere = Set(items.indices.filter { $0 != index }.flatMap { items[$0] })
+            let long = items[index].filter { $0.count > 3 }
+            return (long.isEmpty ? items[index] : long).contains { !elsewhere.contains($0) && !isHeard($0, in: general) && isHeard($0, in: tokens) }
+        }.count
+    }
+
+    /// The content words of each part of a criterion: its clauses, without the leading verb ("States that"), brackets and
+    /// examples. A lone word ("treaties and new rules") is not a part of its own.
+    static func ideaParts(of criterion: String) -> [[String]] {
+        var claim = criterion.replacing(#/^\s*(?:Says|States|Names|Explains|Describes|Gives|Mentions|Notes|Identifies|Defines|Lists|Shows|Distinguishes|Compares)(?:\s+(?:both\s+)?that)?\s+/#, with: "")
+        claim = claim.replacing(#/\([^)]*\)/#, with: "")
+        if let example = claim.firstMatch(of: #/\b(?:such as|for example|for instance|e\.g\.)/#) { claim = String(claim[..<example.range.lowerBound]) }
+        let joint = #/\s*[;:]\s*|,?\s+\b(?:and|while|whereas|but|which|because|yet|although|though)\b\s+|,\s+so\b\s+|\s+so that\s+|,\s+(?=then\b|not\b)/#
+        var parts: [[String]] = []
+        for piece in claim.split(separator: joint) {
+            let words = LexicalGrader.tokenize(String(piece)).filter { ($0.count > 3 || $0.allSatisfy(\.isNumber)) && !functionWords.contains($0) }
+            if let last = parts.last, words.count < 2 || last.count < 2 {
+                parts[parts.count - 1] = last + words
+            } else {
+                parts.append(words)
+            }
+        }
+        return parts
+    }
+
+    /// Words that carry no part of a claim.
+    private static let functionWords: Set<String> = [
+        "were", "been", "being", "with", "their", "this", "these", "those", "from", "such", "example", "something", "which", "when", "where", "than", "also",
+        "each", "both", "about", "between", "into", "more", "most", "only", "never", "that", "there", "then", "they", "them", "have",
+        "does", "over", "under", "down", "very", "much", "many", "other", "another", "same", "state", "mention", "explain", "describe",
+        "define", "give", "note", "identify", "name", "list", "show", "called", "known", "named", "mean", "made", "make",
+    ]
+
+    /// Words too general to show that a part was said.
+    private static let emptyWords: Set<String> = [
+        "become", "cause", "bring", "allow", "help", "form", "used", "take", "give", "lead", "provide", "include", "result", "keep",
+        "work", "need", "three", "four", "first", "second", "such", "still", "even", "different", "thing", "way",
+    ]
 
     /// Lifts a model "no" or "uncertain" on an opted-in check (compiled `acceptedPhrasings`) to a lexical yes when ONE statement
     /// of the answer (a sentence with a finite verb) contains every anchor group of one accepted phrasing. Same guards as
@@ -113,6 +319,10 @@ nonisolated enum RubricMatrix {
         guard !statements.isEmpty else { return [] }
         // Base forms are only worked out when some rule asks for them
         let lemmaStatements = catalog.values.contains(where: { $0.phrasings.contains { $0.lemma == true } }) ? statements.map(lemmaTokens) : statements
+        // A short answer is also held to every part of the point before a generated rule may tick it
+        let isShort = transcript.split(whereSeparator: \.isWhitespace).count <= shortAnswerWords
+        let answerTokens = LexicalGrader.tokenize(transcript)
+        let heard = isShort ? Set(answerTokens + lemmaTokens(answerTokens)) : []
         var changed: [String] = []
         for keyPoint in concept.keyPoints {
             let statedMisconception = concept.misconceptions.contains { misconception in
@@ -125,9 +335,12 @@ nonisolated enum RubricMatrix {
                 guard let current = results[check.id], current.state != .yes,
                       current.source == .model || current.source == .omitted,
                       let gradable = catalog[check.id], gradable.kind == .keyPoint, !gradable.phrasings.isEmpty,
-                      statements.indices.contains(where: { index in
+                      // A rule reads words, not their order, so it never ticks a point that says which side is which
+                      !dependsOnWordOrder(gradable.criterion) else { continue }
+                let everyPartHeard = !isShort || hearsEveryPart(of: gradable.criterion, in: heard)
+                guard statements.indices.contains(where: { index in
                           gradable.phrasings.contains { rule in
-                              (includeGenerated || rule.generated != true)
+                              (rule.generated == true ? includeGenerated && everyPartHeard : true)
                                   && matches(rule, surface: statements[index], lemmas: lemmaStatements[index])
                           }
                       })
@@ -141,6 +354,14 @@ nonisolated enum RubricMatrix {
             }
         }
         return changed
+    }
+
+    /// True when the same words said the other way round would be a different claim: a comparison, "from … to", one thing
+    /// set against another, a share or a rank, two directions of change, or a proportion.
+    static func dependsOnWordOrder(_ criterion: String) -> Bool {
+        criterion.contains(#/\bthan\b|\bcompared (?:to|with)\b|\bfrom\b.+\b(?:to|into)\b|\b(?:changes?|turns?|converts?|converted|changed|transforms?) (?:in)?to\b/#.ignoresCase())
+            || criterion.contains(#/\b(?:while|whereas)\b|,\s*but\b|\bmostly\b|\bfollowed by\b|\bnext\b|\bfirst\b.+\bthen\b|\bmajority\b.+\bminority\b/#.ignoresCase())
+            || criterion.contains(#/\b(?:increases?|rises?|falls?|decreases?)\b.+\b(?:increases?|rises?|falls?|decreases?)\b|\bdirectly proportional|\binversely/#.ignoresCase())
     }
 
     /// Every anchor group needs a phrase in this one sentence, and that occurrence must not have a negation word in the

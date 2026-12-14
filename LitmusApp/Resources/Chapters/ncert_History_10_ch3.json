@@ -1492,44 +1492,51 @@
               "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
               "assessment": {
                 "requiredEvidence": [
-                  "railways, steamships, the telegraph",
                   "larger social, political and economic factors",
                   "colonisation stimulated new investments",
-                  "faster railways, lighter wagons and larger ships",
                   "more cheaply and quickly"
                 ],
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_hist3_tech_inventions",
-                    "criterion": "Names railways, steamships and the telegraph as important inventions of the nineteenth century.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "steams*"
-                          ],
-                          [
-                            "telegr*"
-                          ],
-                          [
-                            "invent*"
-                          ],
-                          [
-                            "railwa*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
-                  },
-                  {
                     "id": "chk_hist3_tech_colonisation",
                     "criterion": "States that colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly.",
                     "isRequired": true,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "hist3_t2c4_kp1b",
+              "weight": 2,
+              "role": "core",
+              "text": "The railways, steamships, the telegraph, for example, were important inventions without which we cannot imagine the transformed nineteenth-century world. But technological advances were often the result of larger social, political and economic factors. For example, colonisation stimulated new investments and improvements in transport: faster railways, lighter wagons and larger ships helped move food more cheaply and quickly from faraway farms to final markets.",
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
+              "assessment": {
+                "requiredEvidence": [
+                  "railways, steamships, the telegraph",
+                  "faster railways, lighter wagons and larger ships"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_hist3_tech_inventions_1",
+                    "criterion": "Names railways as an important invention of the nineteenth century.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_hist3_tech_inventions_2",
+                    "criterion": "Names steamships as an important invention of the nineteenth century.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_hist3_tech_inventions_3",
+                    "criterion": "Names the telegraph as an important invention of the nineteenth century.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -1648,9 +1655,9 @@
           "extraExamplesOk": [],
           "misconceptions": [],
           "verify": [
-            { "page": 59, "quote": "The railways, steamships, the telegraph, for example, were important inventions without which we cannot imagine the transformed nineteenth-century world.", "supports": ["hist3_t2c4_kp1"] },
-            { "page": 59, "quote": "But technological advances were often the result of larger social, political and economic factors.", "supports": ["hist3_t2c4_kp1"] },
-            { "page": 59, "quote": "colonisation stimulated new investments and improvements in transport: faster railways, lighter wagons and larger ships helped move food more cheaply and quickly from faraway farms to final markets", "supports": ["hist3_t2c4_kp1"] },
+            { "page": 59, "quote": "The railways, steamships, the telegraph, for example, were important inventions without which we cannot imagine the transformed nineteenth-century world.", "supports": ["hist3_t2c4_kp1", "hist3_t2c4_kp1b"] },
+            { "page": 59, "quote": "But technological advances were often the result of larger social, political and economic factors.", "supports": ["hist3_t2c4_kp1", "hist3_t2c4_kp1b"] },
+            { "page": 59, "quote": "colonisation stimulated new investments and improvements in transport: faster railways, lighter wagons and larger ships helped move food more cheaply and quickly from faraway farms to final markets", "supports": ["hist3_t2c4_kp1", "hist3_t2c4_kp1b"] },
             { "page": 60, "quote": "Till the 1870s, animals were shipped live from America to Europe and then slaughtered when they arrived there.", "supports": ["hist3_t2c4_kp2"] },
             { "page": 60, "quote": "But live animals took up a lot of ship space.", "supports": ["hist3_t2c4_kp2"] },
             { "page": 60, "quote": "Meat was hence an expensive luxury beyond the reach of the European poor.", "supports": ["hist3_t2c4_kp2"] },
@@ -1658,7 +1665,7 @@
             { "page": 60, "quote": "Now animals were slaughtered for food at the starting point – in America, Australia or New Zealand – and then transported to Europe as frozen meat.", "supports": ["hist3_t2c4_kp3"] },
             { "page": 60, "quote": "This reduced shipping costs and lowered meat prices in Europe.", "supports": ["hist3_t2c4_kp3"] },
             { "page": 60, "quote": "The poor in Europe could now consume", "supports": ["hist3_t2c4_kp3"] },
-            { "page": 78, "quote": "Give two examples from history to show the impact of technology on food", "supports": ["hist3_t2c4_kp1"] }
+            { "page": 78, "quote": "Give two examples from history to show the impact of technology on food", "supports": ["hist3_t2c4_kp1", "hist3_t2c4_kp1b"] }
           ]
         },
         {

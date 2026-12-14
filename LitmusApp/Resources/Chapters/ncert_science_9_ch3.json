@@ -457,33 +457,25 @@
                   "regrowth after cutting",
                   "grazing by animals"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c3_mer_ways",
-                    "criterion": "Names the three kinds of plant growth: increase in length, increase in girth (thickness of stem), and regrowth after cutting or grazing.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "thickn*"
-                          ],
-                          [
-                            "regrow*"
-                          ],
-                          [
-                            "girth"
-                          ],
-                          [
-                            "grazin*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c3_mer_ways_1",
+                    "criterion": "Names increase in length as a kind of plant growth.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_mer_ways_2",
+                    "criterion": "Names increase in girth (thickness of the stem) as a kind of plant growth.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_mer_ways_3",
+                    "criterion": "Names regrowth after cutting or grazing as a kind of plant growth.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -1997,7 +1989,10 @@
               "id": "lnk_sci9c3_complex_cells",
               "linksChecks": [
                 "chk_sci9c3_xyl_complex",
-                "chk_sci9c3_xyl_parts"
+                "chk_sci9c3_xyl_parts_1",
+                "chk_sci9c3_xyl_parts_2",
+                "chk_sci9c3_xyl_parts_3",
+                "chk_sci9c3_xyl_parts_4"
               ],
               "criterion": "Connects xylem being made of different types of cells working together to its being called a complex permanent tissue.",
               "isRequired": true
@@ -2090,34 +2085,51 @@
                   "xylem fibres",
                   "only living component"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c3_xyl_parts",
-                    "criterion": "Names the cells of xylem: tracheids, vessels, xylem parenchyma and xylem fibres.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "xylem"
-                          ],
-                          [
-                            "trache*"
-                          ],
-                          [
-                            "parenc*"
-                          ],
-                          [
-                            "vessel*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_sci9c3_xyl_parts_1",
+                    "criterion": "Names tracheids as a kind of cell in xylem.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
+                  {
+                    "id": "chk_sci9c3_xyl_parts_2",
+                    "criterion": "Names vessels as a kind of cell in xylem.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_xyl_parts_3",
+                    "criterion": "Names xylem parenchyma as a kind of cell in xylem.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_xyl_parts_4",
+                    "criterion": "Names xylem fibres as a kind of cell in xylem.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "sci9c3_t3c6_kp3x",
+              "weight": 1,
+              "role": "extra",
+              "text": "Xylem consists of tracheids, vessels, xylem parenchyma and xylem fibres. Tracheids and vessels are tubular and thick-walled. Xylem parenchyma are the only living component of xylem",
+              "assessment": {
+                "requiredEvidence": [
+                  "tracheids",
+                  "vessels",
+                  "xylem parenchyma",
+                  "xylem fibres",
+                  "only living component"
+                ],
+                "passRule": "minCount:0",
+                "checks": [
                   {
                     "id": "chk_sci9c3_xyl_living",
                     "criterion": "States that xylem parenchyma are the only living component of xylem, while tracheids, vessels and fibres are primarily sclerenchymatous.",
@@ -2145,9 +2157,9 @@
             { "page": 33, "quote": "Plants have specialised conducting tissues called xylem and phloem, together known as complex permanent tissues, because they are made up of different types of cells working together.", "supports": ["sci9c3_t3c6_kp1"] },
             { "page": 33, "quote": "Xylem (Fig. 3.9a) is the tissue that transports water and minerals from the roots to other parts", "supports": ["sci9c3_t3c6_kp2"] },
             { "page": 33, "quote": "of the plant. It also provides strength to the plant.", "supports": ["sci9c3_t3c6_kp2"] },
-            { "page": 33, "quote": "Xylem consists of tracheids, vessels, xylem parenchyma and xylem fibres.", "supports": ["sci9c3_t3c6_kp3"] },
-            { "page": 33, "quote": "Tracheids and vessels are tubular and thick-walled.", "supports": ["sci9c3_t3c6_kp3"] },
-            { "page": 33, "quote": "Xylem parenchyma are the only living component of xylem", "supports": ["sci9c3_t3c6_kp3"] },
+            { "page": 33, "quote": "Xylem consists of tracheids, vessels, xylem parenchyma and xylem fibres.", "supports": ["sci9c3_t3c6_kp3", "sci9c3_t3c6_kp3x"] },
+            { "page": 33, "quote": "Tracheids and vessels are tubular and thick-walled.", "supports": ["sci9c3_t3c6_kp3", "sci9c3_t3c6_kp3x"] },
+            { "page": 33, "quote": "Xylem parenchyma are the only living component of xylem", "supports": ["sci9c3_t3c6_kp3", "sci9c3_t3c6_kp3x"] },
             { "page": 34, "quote": "Once water is absorbed by plant roots, it has to travel against gravity through xylem.", "supports": ["sci9c3_t3c6_kp2"] },
             { "page": 45, "quote": "Which plant tissue would be affected by further damage to the tree trunk even after debarking?", "supports": ["sci9c3_t3c6_kp2"] }
           ]
@@ -3444,12 +3456,24 @@
                   "axon",
                   "axon terminals"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_sci9c3_ner_parts",
-                    "criterion": "Names the three main parts of a neuron: the cell body (contains the nucleus), dendrites (receive signals) and an axon (carries messages away, ending at axon terminals).",
-                    "isRequired": true,
+                    "id": "chk_sci9c3_ner_parts_1",
+                    "criterion": "Names the cell body as a main part of a neuron.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_ner_parts_2",
+                    "criterion": "Names dendrites as a main part of a neuron.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_sci9c3_ner_parts_3",
+                    "criterion": "Names an axon as a main part of a neuron.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

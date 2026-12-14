@@ -142,33 +142,25 @@
                 "requiredEvidence": [
                   "ancient texts, accounts of travellers and pilgrims, and inscriptions"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g6ch5_name_sources",
-                    "criterion": "Names the sources of India’s ancient names: texts, accounts of travellers and pilgrims, and inscriptions.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "ancien*"
-                          ],
-                          [
-                            "text"
-                          ],
-                          [
-                            "pilgri*"
-                          ],
-                          [
-                            "inscri*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch5_name_sources_1",
+                    "criterion": "Names texts as a source of India's ancient names.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch5_name_sources_2",
+                    "criterion": "Names accounts of travellers and pilgrims as a source of India's ancient names.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch5_name_sources_3",
+                    "criterion": "Names inscriptions as a source of India's ancient names.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

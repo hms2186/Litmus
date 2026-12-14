@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss_9_ch2.json",
-  "sourceSha256": "f56129b32c1d828fecfd78d01764691c648ee6e6e85abb0097451d445974588e",
+  "sourceSha256": "d5de7afafbab797624f6faf7431bab360bc735185a3cef6f9a7e70aed1072381",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -1092,7 +1092,7 @@
         30,
         31
       ],
-      "conceptHash": "3379ddcd9128e21a84cf7b83b3c369001924be65f4f1a9a8ca669cc6f12c1941",
+      "conceptHash": "3361a89b7121df8b98b21ab36c51325941f2e6b32f5914758783578a184ddd9b",
       "cardText": "Waves and currents reshape the coast, creating beaches, sand bars, sea cliffs, caves, arches and stacks. A beach is sand, pebbles or rocks along a shoreline created by deposition by waves; coastal erosion forms cliffs, wave-cut platforms, caves, arches and stacks. Glaciers carve U-shaped valleys, cirques, aretes, hanging valleys and fjords, and deposit moraines (rocks, soil and debris called till) carried along and left behind when a glacier melts. Wind erosion makes yardangs, ventifacts, deflation hollows and desert pavements, and wind deposits form dunes such as barchan, longitudinal, star and parabolic dunes. Underground water in limestone areas creates Karst topography through chemical weathering and erosion, with caves, stalactites, stalagmites, sinkholes and underground rivers. These landforms matter to humans for tourism, fresh water, fertile soil, harbours and natural protection.",
       "hint": "Which landforms do waves, glaciers, wind and underground water make and why do they matter to people?",
       "probe": "Describe the characteristic landforms made by waves, glaciers, wind and underground water and their importance to humans.",
@@ -1162,7 +1162,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?",
           "requiredEvidence": [
@@ -1178,31 +1179,46 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9a2_al_glacier",
-              "criterion": "Names glacial landforms: U-shaped valleys, cirques, aretes, hanging valleys and fjords from erosion, and moraines (till deposited when a glacier melts).",
-              "isRequired": true,
+              "id": "chk_ss9a2_al_glacier_1",
+              "criterion": "Names U-shaped valleys as a glacial landform.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "glacia*"
-                    ],
-                    [
-                      "cirque*"
-                    ],
-                    [
-                      "fjord"
-                    ],
-                    [
-                      "glacie*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
+            },
+            {
+              "id": "chk_ss9a2_al_glacier_2",
+              "criterion": "Names cirques as a glacial landform.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
+            },
+            {
+              "id": "chk_ss9a2_al_glacier_3",
+              "criterion": "Names aretes as a glacial landform.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
+            },
+            {
+              "id": "chk_ss9a2_al_glacier_4",
+              "criterion": "Names hanging valleys as a glacial landform.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
+            },
+            {
+              "id": "chk_ss9a2_al_glacier_5",
+              "criterion": "Names fjords as a glacial landform.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
+            },
+            {
+              "id": "chk_ss9a2_al_glacier_6",
+              "criterion": "Names moraines as a glacial landform.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What shapes remain in a mountain valley after a glacier has retreated, and what happens to the rock and debris it carried?"
             }
           ],
           "misconceptionIds": []
@@ -1267,7 +1283,12 @@
           "id": "lnk_ss9a2_agents_landforms_chain",
           "linksChecks": [
             "chk_ss9a2_al_coast",
-            "chk_ss9a2_al_glacier",
+            "chk_ss9a2_al_glacier_1",
+            "chk_ss9a2_al_glacier_2",
+            "chk_ss9a2_al_glacier_3",
+            "chk_ss9a2_al_glacier_4",
+            "chk_ss9a2_al_glacier_5",
+            "chk_ss9a2_al_glacier_6",
             "chk_ss9a2_al_wind_ground"
           ],
           "criterion": "Connects each agent to its erosional and depositional landforms and to their value for people.",
@@ -1302,8 +1323,17 @@
         ],
         "a": [
           [
-            "chk_ss9a2_al_coast",
-            "chk_ss9a2_al_glacier",
+            "chk_ss9a2_al_coast"
+          ],
+          [
+            "chk_ss9a2_al_glacier_1",
+            "chk_ss9a2_al_glacier_2",
+            "chk_ss9a2_al_glacier_3",
+            "chk_ss9a2_al_glacier_4",
+            "chk_ss9a2_al_glacier_5",
+            "chk_ss9a2_al_glacier_6"
+          ],
+          [
             "chk_ss9a2_al_wind_ground"
           ]
         ],

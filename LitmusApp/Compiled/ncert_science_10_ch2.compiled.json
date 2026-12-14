@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch2.json",
-  "sourceSha256": "222d4e8f581e98876bdd8b3283e3f980ac51ccfe70bed34034a988e4647aab66",
+  "sourceSha256": "88579098fa264b3bebe1b7e6d37002f2fc74f13e5a993ec52cd0432c37fa3869",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -3226,7 +3226,7 @@
         30,
         31
       ],
-      "conceptHash": "a0ab94bd3c87959e569e28e91d70e2087f454c63bdbabedeb98bf9c1208db1cd",
+      "conceptHash": "918c59a7716a4db09c42d9d77b9c6f57c3bdcd1bf9bddcc3d09bcc2a574ff8a3",
       "cardText": "Chlorine is produced during the electrolysis of aqueous sodium chloride (brine), and this chlorine gas is used for the manufacture of bleaching powder. Bleaching powder is produced by the action of chlorine on dry slaked lime, Ca(OH)2. It is represented as Ca(ClO)2, though the actual composition is quite complex. Bleaching powder is used for bleaching cotton and linen in the textile industry, for bleaching wood pulp in paper factories and for bleaching washed clothes in laundry; as an oxidising agent in many chemical industries; and to make drinking water free from germs.",
       "hint": "What is bleaching powder made from, and what is it used for?",
       "probe": "Explain how bleaching powder is made and what it is used for.",
@@ -3291,7 +3291,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name some uses of this white powder in making cloth and paper white, in industry, and in making water safe to drink.",
           "requiredEvidence": [
@@ -3303,31 +3304,25 @@
           ],
           "checks": [
             {
-              "id": "chk_sci10c2_bp_uses",
-              "criterion": "States uses of bleaching powder: bleaching cotton, linen, wood pulp and washed clothes, as an oxidising agent, and to make drinking water free from germs.",
-              "isRequired": true,
+              "id": "chk_sci10c2_bp_uses_1",
+              "criterion": "Says that bleaching powder is used for bleaching cotton, linen, wood pulp or washed clothes.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name some uses of this white powder in making cloth and paper white, in industry, and in making water safe to drink.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "bleach*"
-                    ],
-                    [
-                      "linen"
-                    ],
-                    [
-                      "washed*"
-                    ],
-                    [
-                      "drinki*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name some uses of this white powder in making cloth and paper white, in industry, and in making water safe to drink."
+            },
+            {
+              "id": "chk_sci10c2_bp_uses_2",
+              "criterion": "Says that bleaching powder is used as an oxidising agent.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name some uses of this white powder in making cloth and paper white, in industry, and in making water safe to drink."
+            },
+            {
+              "id": "chk_sci10c2_bp_uses_3",
+              "criterion": "Says that bleaching powder is used to make drinking water free from germs.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name some uses of this white powder in making cloth and paper white, in industry, and in making water safe to drink."
             }
           ],
           "misconceptionIds": []
@@ -3338,7 +3333,9 @@
           "id": "lnk_sci10c2_bleach_use",
           "linksChecks": [
             "chk_sci10c2_bp_make",
-            "chk_sci10c2_bp_uses"
+            "chk_sci10c2_bp_uses_1",
+            "chk_sci10c2_bp_uses_2",
+            "chk_sci10c2_bp_uses_3"
           ],
           "criterion": "Connects the manufacture from chlorine and dry slaked lime to its uses in bleaching and in making drinking water germ free.",
           "isRequired": true
@@ -3373,7 +3370,9 @@
         "a": [
           [
             "chk_sci10c2_bp_make",
-            "chk_sci10c2_bp_uses"
+            "chk_sci10c2_bp_uses_1",
+            "chk_sci10c2_bp_uses_2",
+            "chk_sci10c2_bp_uses_3"
           ]
         ],
         "b": [
@@ -3565,7 +3564,7 @@
         31,
         32
       ],
-      "conceptHash": "e621c3f077719ecf5ad2fbb50f4a1f06e41b95aac4b9bb511b933449ee430cf8",
+      "conceptHash": "cf7f52ed7b754713b4a2ada899bde4ef6a2a379502b5efc88456ca1fe2779bb1",
       "cardText": "Washing soda, Na2CO3.10H2O, is another chemical obtained from sodium chloride. Sodium carbonate can be obtained by heating baking soda, and recrystallisation of sodium carbonate gives washing soda. It is also a basic salt. Sodium carbonate and sodium hydrogencarbonate are useful chemicals for many industrial processes. Washing soda is used in glass, soap and paper industries, in the manufacture of sodium compounds such as borax, and as a cleaning agent for domestic purposes. It is also used for removing permanent hardness of water.",
       "hint": "How is washing soda made, and what is it used for?",
       "probe": "Explain how washing soda is made from baking soda and what it is used for.",
@@ -3609,7 +3608,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which industries and household jobs use this cleaning salt, and what does it do to hard water?",
           "requiredEvidence": [
@@ -3620,9 +3620,30 @@
           ],
           "checks": [
             {
-              "id": "chk_sci10c2_ws_uses",
-              "criterion": "States uses of washing soda: glass, soap and paper industries, making borax, domestic cleaning, and removing permanent hardness of water.",
-              "isRequired": true,
+              "id": "chk_sci10c2_ws_uses_1",
+              "criterion": "Says that washing soda is used in the glass, soap or paper industry.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which industries and household jobs use this cleaning salt, and what does it do to hard water?"
+            },
+            {
+              "id": "chk_sci10c2_ws_uses_2",
+              "criterion": "Says that washing soda is used to make borax.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which industries and household jobs use this cleaning salt, and what does it do to hard water?"
+            },
+            {
+              "id": "chk_sci10c2_ws_uses_3",
+              "criterion": "Says that washing soda is used for domestic cleaning.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which industries and household jobs use this cleaning salt, and what does it do to hard water?"
+            },
+            {
+              "id": "chk_sci10c2_ws_uses_4",
+              "criterion": "Says that washing soda is used to remove permanent hardness of water.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Which industries and household jobs use this cleaning salt, and what does it do to hard water?"
             }
@@ -3635,7 +3656,10 @@
           "id": "lnk_sci10c2_wash_make",
           "linksChecks": [
             "chk_sci10c2_ws_make",
-            "chk_sci10c2_ws_uses"
+            "chk_sci10c2_ws_uses_1",
+            "chk_sci10c2_ws_uses_2",
+            "chk_sci10c2_ws_uses_3",
+            "chk_sci10c2_ws_uses_4"
           ],
           "criterion": "Connects obtaining sodium carbonate by heating baking soda and recrystallising it to washing soda and its uses.",
           "isRequired": true
@@ -3670,7 +3694,10 @@
         "a": [
           [
             "chk_sci10c2_ws_make",
-            "chk_sci10c2_ws_uses"
+            "chk_sci10c2_ws_uses_1",
+            "chk_sci10c2_ws_uses_2",
+            "chk_sci10c2_ws_uses_3",
+            "chk_sci10c2_ws_uses_4"
           ]
         ],
         "b": [

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_7_ch2.json",
-  "sourceSha256": "42dfaec093450f55f60360f995d1cb790c29681a2f6d8f0e32b8d316c88b31c5",
+  "sourceSha256": "db973b75014866cc2765ff83751d7c2786e94277f67719fe5942f52b91c1f1af",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 7",
@@ -201,7 +201,7 @@
       "sourcePages": [
         29
       ],
-      "conceptHash": "0f4e8a8f287ac485aeb7961ad6c9a55eb07b5d13413fbc5b5197b16baebf1865",
+      "conceptHash": "283c1f844dd0be1213fa2db0fa94a0876d7e8b912b9f0e314d0fcbfbf9a5a356",
       "cardText": "The elements of weather are temperature, precipitation, atmospheric pressure, wind and humidity. Temperature is how hot or cold the atmosphere is. Precipitation is any form of water, such as rain, snow, sleet or hail, that falls from the sky. Atmospheric pressure is the weight of the air above us, felt on the Earth’s surface. Wind is the movement of air, including its speed and direction. Humidity is the amount of water vapour in the air. It would be difficult for two people to convey how cold it is unless there is a commonly agreed way to measure the temperature. It is the same with other elements of the weather. From early times, humans have closely observed Nature, such as birds flying low or ants carrying eggs, to forecast the weather.",
       "hint": "What are the elements of weather?",
       "probe": "Name the elements of weather and say what each one is.",
@@ -216,7 +216,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the five elements of weather.",
           "requiredEvidence": [
@@ -224,9 +225,37 @@
           ],
           "checks": [
             {
-              "id": "chk_g7ch2_five_elements",
-              "criterion": "Names the five elements of weather: temperature, precipitation, atmospheric pressure, wind and humidity.",
-              "isRequired": true,
+              "id": "chk_g7ch2_five_elements_1",
+              "criterion": "Names temperature as one of the elements of weather.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five elements of weather."
+            },
+            {
+              "id": "chk_g7ch2_five_elements_2",
+              "criterion": "Names precipitation as one of the elements of weather.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five elements of weather."
+            },
+            {
+              "id": "chk_g7ch2_five_elements_3",
+              "criterion": "Names atmospheric pressure as one of the elements of weather.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five elements of weather."
+            },
+            {
+              "id": "chk_g7ch2_five_elements_4",
+              "criterion": "Names wind as one of the elements of weather.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the five elements of weather."
+            },
+            {
+              "id": "chk_g7ch2_five_elements_5",
+              "criterion": "Names humidity as one of the elements of weather.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Name the five elements of weather."
             }
@@ -388,7 +417,13 @@
         ],
         "a": [
           [
-            "chk_g7ch2_five_elements",
+            "chk_g7ch2_five_elements_1",
+            "chk_g7ch2_five_elements_2",
+            "chk_g7ch2_five_elements_3",
+            "chk_g7ch2_five_elements_4",
+            "chk_g7ch2_five_elements_5"
+          ],
+          [
             "chk_g7ch2_temp_precip",
             "chk_g7ch2_humidity_def",
             "chk_g7ch2_pressure_def",

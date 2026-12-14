@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_6_ch5.json",
-  "sourceSha256": "0dd0143861ab64c05c12ca920ccbae86033cbce22c23254768395605876c5f0d",
+  "sourceSha256": "9685453f0bc5f7a4fc21ac7e431cae692b52bd34d3a806c00f89b43c1b2de47a",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -47,7 +47,7 @@
       "sourcePages": [
         77
       ],
-      "conceptHash": "1b4db78d8afd64e68f0f9c6d61197c3aba66846e2c111f9b54b81e54b05f7f30",
+      "conceptHash": "64e87cb0cbdeb43893506ebb0248b621cb3241ccaab666f97272eaeeba34534a",
       "cardText": "Today, the India we know is a modern nation, with defined borders, defined states and a known population. However, it was very different 500 years ago, 2,000 years ago or even 5,000 years ago. This region of the world, which we often call the ‘Indian Subcontinent’, has had many different names and shifting boundaries. In the course of history, India has been called by many names — both by its inhabitants and by visitors from outside. These names come to us from ancient texts, accounts of travellers and pilgrims, and inscriptions.",
       "hint": "Was India always the same country with the same name?",
       "probe": "Explain how India and its names have changed over time and how we know the names.",
@@ -135,7 +135,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "How do we come to know what India was called in ancient times?",
           "requiredEvidence": [
@@ -143,31 +144,25 @@
           ],
           "checks": [
             {
-              "id": "chk_g6ch5_name_sources",
-              "criterion": "Names the sources of India’s ancient names: texts, accounts of travellers and pilgrims, and inscriptions.",
-              "isRequired": true,
+              "id": "chk_g6ch5_name_sources_1",
+              "criterion": "Names texts as a source of India's ancient names.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "How do we come to know what India was called in ancient times?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "ancien*"
-                    ],
-                    [
-                      "text"
-                    ],
-                    [
-                      "pilgri*"
-                    ],
-                    [
-                      "inscri*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "How do we come to know what India was called in ancient times?"
+            },
+            {
+              "id": "chk_g6ch5_name_sources_2",
+              "criterion": "Names accounts of travellers and pilgrims as a source of India's ancient names.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "How do we come to know what India was called in ancient times?"
+            },
+            {
+              "id": "chk_g6ch5_name_sources_3",
+              "criterion": "Names inscriptions as a source of India's ancient names.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "How do we come to know what India was called in ancient times?"
             }
           ],
           "misconceptionIds": []
@@ -204,7 +199,9 @@
           [
             "chk_g6ch5_modern_nation",
             "chk_g6ch5_shifting",
-            "chk_g6ch5_name_sources"
+            "chk_g6ch5_name_sources_1",
+            "chk_g6ch5_name_sources_2",
+            "chk_g6ch5_name_sources_3"
           ]
         ],
         "b": []

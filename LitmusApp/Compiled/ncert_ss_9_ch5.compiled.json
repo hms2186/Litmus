@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss_9_ch5.json",
-  "sourceSha256": "9d3c4e5d98f5fc580bf52f90b53b0c36959ee5d873b6b9c7bdb0a0734b194f9a",
+  "sourceSha256": "2293008fb77a38c3d95a223f2fd02cb415dc264006c91794cfce79151b5c9b22",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -666,7 +666,7 @@
       "sourcePages": [
         107
       ],
-      "conceptHash": "edd4d9d3d3929d6f646488a5940de439735e7ee8e737812121f60ca733414f30",
+      "conceptHash": "7fbe68cfe6e6004b6c89b72989de7804419d6d2fab54f692dab314d224ea34f7",
       "cardText": "The geopolitical awareness of early Indian monarchs was not limited to the boundaries of their kingdoms but extended to the whole Indian subcontinent. This was expressed through terms such as Jambudvīpa, Bhāratavarṣha, Aśhvamedha and Rājasūya yajña, Prithivi and chakravarti kṣhetra, embedding ideas of sovereignty over a territory largely the subcontinent. Aśhoka states in an edict that his 'energetic exertions' led to 'significant changes in the spiritual life in Jambudvīpa'. In the Arthaśhāstra, prithivi is defined as 'the area lying between the Himavat (Himalayas) and the sea' and equated with the chakravarti kṣhetra, the 'domain of a universal paramount ruler'. The aspiration continued: the Chera king Nedunjeral Adan extended his conquests to the Himalayas, and the Chola ruler Rajendra I adopted the title Gangaikonda in the 11th century CE.",
       "hint": "What does the idea of the chakravarti kṣhetra show about early Indian ideas of political authority?",
       "probe": "Explain how early Indian monarchs expressed the ideal of authority over the whole subcontinent, with examples.",
@@ -735,7 +735,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name rulers from the Mauryas, the Sangam Cheras and the Cholas who each reflected the idea of reaching far across the subcontinent.",
           "requiredEvidence": [
@@ -749,9 +750,23 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9a5_pi_examples",
-              "criterion": "Gives examples of the aspiration to subcontinental authority: Aśhoka's edict on Jambudvīpa, the Chera king Nedunjeral Adan reaching the Himalayas, and the Chola Rajendra I taking the title Gangaikonda after conquering along the Ganga.",
-              "isRequired": true,
+              "id": "chk_ss9a5_pi_examples_1",
+              "criterion": "Gives the example of Ashoka's edict speaking of Jambudvipa.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name rulers from the Mauryas, the Sangam Cheras and the Cholas who each reflected the idea of reaching far across the subcontinent."
+            },
+            {
+              "id": "chk_ss9a5_pi_examples_2",
+              "criterion": "Gives the example of the Chera king Nedunjeral Adan reaching the Himalayas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name rulers from the Mauryas, the Sangam Cheras and the Cholas who each reflected the idea of reaching far across the subcontinent."
+            },
+            {
+              "id": "chk_ss9a5_pi_examples_3",
+              "criterion": "Gives the example of Rajendra Chola taking the title Gangaikonda.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Name rulers from the Mauryas, the Sangam Cheras and the Cholas who each reflected the idea of reaching far across the subcontinent."
             }
@@ -764,7 +779,9 @@
           "id": "lnk_ss9a5_pan_india_chain",
           "linksChecks": [
             "chk_ss9a5_pi_terms",
-            "chk_ss9a5_pi_examples"
+            "chk_ss9a5_pi_examples_1",
+            "chk_ss9a5_pi_examples_2",
+            "chk_ss9a5_pi_examples_3"
           ],
           "criterion": "Connects the terms expressing pan-Indian awareness to the Arthaśhāstra's definition and to rulers who expressed the ideal.",
           "isRequired": true
@@ -799,7 +816,9 @@
         "a": [
           [
             "chk_ss9a5_pi_terms",
-            "chk_ss9a5_pi_examples"
+            "chk_ss9a5_pi_examples_1",
+            "chk_ss9a5_pi_examples_2",
+            "chk_ss9a5_pi_examples_3"
           ]
         ],
         "b": [
@@ -819,7 +838,7 @@
         108,
         109
       ],
-      "conceptHash": "78254b23393a205c6d07e84213cbc0b2e88e4b5febe61e0556e51912d9daa651",
+      "conceptHash": "4eaecf3bcdebdf58b7df7b305f7bc92556b402ec8281873d773f53fb276e2938",
       "cardText": "The state was regarded as an organic whole composed of seven constituents. Kauṭilya identified the seven (Saptāṁga) as the king (swāmi), the ministers and high officials (amātya), the territory with its population (janapada), the fortified towns (durga), the treasury (koṣha), the forces of defence and law and order (daṇḍa) and the allies (mitra). The state can function effectively only if these constituents remain properly integrated. The Arthaśhāstra states that 'one wheel does not move the carriage', capturing the belief that governance needs cooperation and a well-organised administrative machinery. The king did not rule alone but governed through a multi-layered administrative system whose centre was the council of ministers (mantri–pariṣhad), a small body of elder statesmen who advised and supported the king; it generally included the treasurer, the chief tax collector, the chief legal advisor and the commander-in-chief. An Aśhokan inscription refers to decisions taken by the council during the emperor's absence.",
       "hint": "What are the seven constituents of the state and what did the council of ministers do?",
       "probe": "Explain Kauṭilya's seven constituents of the state and the role of the council of ministers.",
@@ -834,7 +853,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work.",
           "requiredEvidence": [
@@ -852,31 +872,53 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9a5_sg_seven",
-              "criterion": "Lists Kauṭilya's seven constituents of the state (king, ministers, territory, forts, treasury, army, allies) and states that the state functions effectively only when they are properly integrated.",
-              "isRequired": true,
+              "id": "chk_ss9a5_sg_seven_1",
+              "criterion": "Names the king as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work.",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "consti*"
-                    ],
-                    [
-                      "integr*"
-                    ],
-                    [
-                      "effect*"
-                    ],
-                    [
-                      "proper*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_2",
+              "criterion": "Names the ministers as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_3",
+              "criterion": "Names the territory as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_4",
+              "criterion": "Names the forts as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_5",
+              "criterion": "Names the treasury as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_6",
+              "criterion": "Names the army as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
+            },
+            {
+              "id": "chk_ss9a5_sg_seven_7",
+              "criterion": "Names the allies as one of Kautilya's seven constituents of the state.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Name the seven parts that Kauṭilya said make up a state and what has to be true of them for it to work."
             }
           ],
           "misconceptionIds": []
@@ -940,7 +982,13 @@
         {
           "id": "lnk_ss9a5_saptanga_chain",
           "linksChecks": [
-            "chk_ss9a5_sg_seven",
+            "chk_ss9a5_sg_seven_1",
+            "chk_ss9a5_sg_seven_2",
+            "chk_ss9a5_sg_seven_3",
+            "chk_ss9a5_sg_seven_4",
+            "chk_ss9a5_sg_seven_5",
+            "chk_ss9a5_sg_seven_6",
+            "chk_ss9a5_sg_seven_7",
             "chk_ss9a5_sg_council"
           ],
           "criterion": "Connects the seven constituents of the state to cooperative governance through the council of ministers.",
@@ -975,7 +1023,15 @@
         ],
         "a": [
           [
-            "chk_ss9a5_sg_seven",
+            "chk_ss9a5_sg_seven_1",
+            "chk_ss9a5_sg_seven_2",
+            "chk_ss9a5_sg_seven_3",
+            "chk_ss9a5_sg_seven_4",
+            "chk_ss9a5_sg_seven_5",
+            "chk_ss9a5_sg_seven_6"
+          ],
+          [
+            "chk_ss9a5_sg_seven_7",
             "chk_ss9a5_sg_council"
           ]
         ],

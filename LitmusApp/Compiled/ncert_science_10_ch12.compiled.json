@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch12.json",
-  "sourceSha256": "5cd1ffd4239e468ab95d9316a5c1372bdc197e19ff5e1c92b5f2299c6013a094",
+  "sourceSha256": "7143d290af06c9f6e2bf4ec95de45ca3b4def02f138b1364e78a94d66e7479d8",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -202,7 +202,7 @@
         196,
         197
       ],
-      "conceptHash": "de3c5f5a4e30e61d79f06c0ac92f28a38550134064137c89b93b4443ee7b63bc",
+      "conceptHash": "58e2775c1ae72ed39f1437944c73848929324353ddef04802150116e9d5f675c",
       "cardText": "A compass needle is a small bar magnet whose north-seeking end is the north pole and south-seeking end is the south pole. Like poles repel and unlike poles attract. The region surrounding a magnet in which its force can be detected is said to have a magnetic field. Iron filings sprinkled around a bar magnet line up along magnetic field lines. A magnetic field has both direction and magnitude. Its direction is the direction in which a north pole of a compass needle moves inside it, so by convention field lines emerge from the north pole and merge at the south pole outside the magnet, and run from south to north inside it: they are closed curves. Closer field lines show a stronger field, and no two field lines cross, since at a crossing the needle would have to point two ways.",
       "hint": "What is a magnetic field and what are the properties of magnetic field lines?",
       "probe": "Explain magnetic field and list the properties of magnetic field lines.",
@@ -308,8 +308,15 @@
           ],
           "checks": [
             {
-              "id": "chk_sci10c12_ml_properties",
-              "criterion": "States that closely spaced (crowded) field lines indicate a stronger field, and that no two field lines cross because the compass needle cannot point in two directions at one point.",
+              "id": "chk_sci10c12_ml_properties_a",
+              "criterion": "States that closely spaced (crowded) field lines indicate a stronger field.",
+              "isRequired": true,
+              "lexical": "never",
+              "followUp": "Where around a magnet would you find the lines packed most tightly, and what does that tell you? Why can two lines never meet?"
+            },
+            {
+              "id": "chk_sci10c12_ml_properties_b",
+              "criterion": "States that no two field lines cross each other.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where around a magnet would you find the lines packed most tightly, and what does that tell you? Why can two lines never meet?"
@@ -326,7 +333,8 @@
           "linksChecks": [
             "chk_sci10c12_ml_field",
             "chk_sci10c12_ml_direction",
-            "chk_sci10c12_ml_properties"
+            "chk_sci10c12_ml_properties_a",
+            "chk_sci10c12_ml_properties_b"
           ],
           "criterion": "Connects the idea of a field to the direction, closeness and non-crossing properties of field lines.",
           "isRequired": true
@@ -362,7 +370,8 @@
           [
             "chk_sci10c12_ml_field",
             "chk_sci10c12_ml_direction",
-            "chk_sci10c12_ml_properties"
+            "chk_sci10c12_ml_properties_a",
+            "chk_sci10c12_ml_properties_b"
           ]
         ],
         "b": [

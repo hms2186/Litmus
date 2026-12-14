@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_10_ch2.json",
-  "sourceSha256": "1348fa6ec97944d00375ce007e9949a1ef76d4bb6e71f38b92b7cd8a96cef4b5",
+  "sourceSha256": "761287f2e3f4453e8456aef4aa68edc7b351f71c8422bfff5601bc690650d82e",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -685,7 +685,7 @@
         14,
         15
       ],
-      "conceptHash": "93f1ac02d0ea9c12905262ca54f82f4c4f09addcb416c79c9a9318153767483e",
+      "conceptHash": "4a0f36e6d7979c1a36f155d891709c7e595d0ff9fe7b01fa36d470ce27bd8e34",
       "cardText": "The tiger is a key wildlife species in the faunal web. In 1973 the authorities realised the tiger population had dwindled to 1,827 from an estimated 55,000 at the turn of the century. The major threats are poaching for trade, shrinking habitat, depletion of prey base species and growing human population. The trade in tiger skins and the use of their bones in traditional medicines left the tiger on the verge of extinction; because India and Nepal hold about two-thirds of the world's surviving tigers, they became prime targets for poaching. Project Tiger was launched in 1973, viewed not only as saving an endangered species but equally as a means of preserving biotypes of sizeable magnitude. Tiger reserves include Corbett (Uttarakhand), Sunderbans (West Bengal), Bandhavgarh (Madhya Pradesh), Sariska (Rajasthan), Manas (Assam) and Periyar (Kerala).",
       "hint": "What happened to tiger numbers by 1973? What were the main threats?",
       "probe": "Why was Project Tiger launched, and what did it aim to preserve?",
@@ -746,7 +746,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What were the main threats to tigers?",
           "requiredEvidence": [
@@ -758,39 +759,60 @@
           ],
           "checks": [
             {
-              "id": "chk_geo2_tiger_threats",
-              "criterion": "Names threats to tigers: poaching for trade, shrinking habitat, depletion of prey base species, or growing human population.",
-              "isRequired": true,
+              "id": "chk_geo2_tiger_threats_1",
+              "criterion": "Names poaching for trade as a threat to tigers.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What were the main threats to tigers?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "tiger"
-                    ],
-                    [
-                      "poachi*"
-                    ],
-                    [
-                      "prey",
-                      "preie"
-                    ],
-                    [
-                      "deplet*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What were the main threats to tigers?"
             },
+            {
+              "id": "chk_geo2_tiger_threats_2",
+              "criterion": "Names shrinking habitat as a threat to tigers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What were the main threats to tigers?"
+            },
+            {
+              "id": "chk_geo2_tiger_threats_3",
+              "criterion": "Names loss of prey species as a threat to tigers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What were the main threats to tigers?"
+            },
+            {
+              "id": "chk_geo2_tiger_threats_4",
+              "criterion": "Names a growing human population as a threat to tigers.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What were the main threats to tigers?"
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "geo2_t2c3_kp2x",
+          "role": "extra",
+          "weight": 1,
+          "scored": false,
+          "passRule": {
+            "kind": "minCount",
+            "n": 0
+          },
+          "followUp": null,
+          "requiredEvidence": [
+            "poaching for trade",
+            "shrinking habitat",
+            "depletion of prey base species",
+            "tiger skins",
+            "bones in traditional medicines"
+          ],
+          "checks": [
             {
               "id": "chk_geo2_skins_bones",
               "criterion": "Mentions the trade in tiger skins and use of bones in traditional medicines, or India and Nepal holding about two-thirds of surviving tigers and becoming prime targets for poaching.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What were the main threats to tigers?"
+              "followUp": "What happened to tiger numbers by 1973? What were the main threats?"
             }
           ],
           "misconceptionIds": []
@@ -884,7 +906,10 @@
         {
           "id": "lnk_geo2_threats_to_project",
           "linksChecks": [
-            "chk_geo2_tiger_threats",
+            "chk_geo2_tiger_threats_1",
+            "chk_geo2_tiger_threats_2",
+            "chk_geo2_tiger_threats_3",
+            "chk_geo2_tiger_threats_4",
             "chk_geo2_project_tiger_1973"
           ],
           "criterion": "Connects the threats to tigers (poaching, shrinking habitat, depletion of prey) and their falling numbers to the launch of Project Tiger.",
@@ -920,14 +945,19 @@
         "a": [
           [
             "chk_geo2_tiger_numbers",
-            "chk_geo2_tiger_threats",
-            "chk_geo2_skins_bones",
+            "chk_geo2_tiger_threats_1",
+            "chk_geo2_tiger_threats_2",
+            "chk_geo2_tiger_threats_3",
+            "chk_geo2_tiger_threats_4"
+          ],
+          [
             "chk_geo2_project_tiger_1973",
             "chk_geo2_biotypes"
           ]
         ],
         "b": [
           [
+            "chk_geo2_skins_bones",
             "chk_geo2_tiger_reserves",
             "lnk_geo2_threats_to_project"
           ]

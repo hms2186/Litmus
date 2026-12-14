@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_6_ch7.json",
-  "sourceSha256": "414e6cadb490ca846360be04978fca3ac8b5ab4161c20e32f64e6f5efdaff90d",
+  "sourceSha256": "0b026b280d163ec289a70b6689f0643b221405b8e082d98a779665d69ef24d8d",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 6",
@@ -271,7 +271,7 @@
         106,
         107
       ],
-      "conceptHash": "995fe436e2bfb82fc74bb19cdeac806a05b07e70f7ab0bc2c252f44a89f9ec6d",
+      "conceptHash": "8c9ac4777ba738ab131f2af5d3cb1ecb34df706fe3469d6f6a4c4807f07c6ccb",
       "cardText": "The word “Veda” comes from the Sanskrit vid which means ‘knowledge’. There are four Vedas — the Ṛig Veda, the Yajur Veda, the Sāma Veda and the Atharva Veda. They are the most ancient texts of India, and indeed among the most ancient in the world. The Vedas consist of thousands of hymns — prayers in the form of poems and songs — that were recited orally, not written. Those hymns were composed in the Sapta Sindhava region. For anything between 100 and 200 generations, these texts have been committed to memory through rigorous training and passed on orally with hardly any alterations.",
       "hint": "What are the Vedas, and how were they passed on?",
       "probe": "Explain what the Vedas are and how they were preserved.",
@@ -320,33 +320,52 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "g6ch7_t1c2_kp1b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "What does the word Veda mean, and how many Vedas are there?",
+          "requiredEvidence": [
+            "vid which means ‘knowledge’",
+            "four Vedas"
+          ],
+          "checks": [
+            {
+              "id": "chk_g6ch7_four_vedas_1",
+              "criterion": "Names the Rig Veda as one of the four Vedas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What does the word Veda mean, and how many Vedas are there?"
             },
             {
-              "id": "chk_g6ch7_four_vedas",
-              "criterion": "Names the four Vedas: Ṛig, Yajur, Sāma and Atharva.",
-              "isRequired": true,
+              "id": "chk_g6ch7_four_vedas_2",
+              "criterion": "Names the Yajur Veda as one of the four Vedas.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What does the word Veda mean, and how many Vedas are there?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "veda"
-                    ],
-                    [
-                      "yajur"
-                    ],
-                    [
-                      "atharv*"
-                    ],
-                    [
-                      "four"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What does the word Veda mean, and how many Vedas are there?"
+            },
+            {
+              "id": "chk_g6ch7_four_vedas_3",
+              "criterion": "Names the Sama Veda as one of the four Vedas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What does the word Veda mean, and how many Vedas are there?"
+            },
+            {
+              "id": "chk_g6ch7_four_vedas_4",
+              "criterion": "Names the Atharva Veda as one of the four Vedas.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What does the word Veda mean, and how many Vedas are there?"
             }
           ],
           "misconceptionIds": []
@@ -467,8 +486,8 @@
         }
       ],
       "weights": {
-        "core": 6,
-        "scored": 6
+        "core": 8,
+        "scored": 8
       },
       "batches": {
         "topic": [
@@ -480,7 +499,12 @@
         "a": [
           [
             "chk_g6ch7_veda_meaning",
-            "chk_g6ch7_four_vedas",
+            "chk_g6ch7_four_vedas_1",
+            "chk_g6ch7_four_vedas_2",
+            "chk_g6ch7_four_vedas_3",
+            "chk_g6ch7_four_vedas_4"
+          ],
+          [
             "chk_g6ch7_ancient",
             "chk_g6ch7_oral",
             "chk_g6ch7_memory"

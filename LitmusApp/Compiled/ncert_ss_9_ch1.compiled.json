@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss_9_ch1.json",
-  "sourceSha256": "4f5545cfc18fd1fddf7c4cd8bd3588dbb965fea3b4e2857287a1cac632b7f059",
+  "sourceSha256": "f84ce62120acd98254bb120a395a2153aa8646fe61700a630da0bbc9b6b3342f",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -516,7 +516,7 @@
       "sourcePages": [
         4
       ],
-      "conceptHash": "e9c2e1ecc2de584ad8cbf2167c7f3c7ae2dea03584ca0e0bbaf3de69934d568a",
+      "conceptHash": "69e1b55abd2bbaef20daed54e562dbeb4586ba7f70c893867c25f7825e05a3be",
       "cardText": "Human society is complex and no single field of study can fully explain it. A drought, for example, affects crops (environment), farmers' incomes (economy), government relief measures (politics), migration to cities (society) and traditional ways of coping with scarcity (culture). So Social Science is not a single subject but a group of related disciplines, each focusing on a different aspect of human life. In Grades 9 to 10 it primarily draws from four core disciplines: Geography, History, Political Science and Economics. Sociology, Philosophy, Anthropology and Psychology also form part of the broader family. Geography studies the Earth, its environments and the relationships between people and their surroundings; History examines the human past and how societies change; Political Science analyses systems of governance, power, and rights and responsibilities; Economics explores how societies produce, distribute and utilise resources.",
       "hint": "Why is Social Science a group of disciplines and what does each of the four core disciplines study?",
       "probe": "Explain why Social Science is a group of disciplines and what Geography, History, Political Science and Economics each study.",
@@ -584,7 +584,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "Which of the four disciplines would you turn to for questions about a river's course, a ruler's reforms, how a law is made and how prices are set?",
           "requiredEvidence": [
@@ -600,9 +601,30 @@
           ],
           "checks": [
             {
-              "id": "chk_ss9a1_di_four",
-              "criterion": "States the four core disciplines and what each studies: Geography (the Earth and people-environment relationships), History (the human past and change), Political Science (governance, power, rights and responsibilities), Economics (how societies produce, distribute and use resources).",
-              "isRequired": true,
+              "id": "chk_ss9a1_di_four_1",
+              "criterion": "Says that one of the core disciplines is Geography, which studies the Earth and people-environment relationships.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which of the four disciplines would you turn to for questions about a river's course, a ruler's reforms, how a law is made and how prices are set?"
+            },
+            {
+              "id": "chk_ss9a1_di_four_2",
+              "criterion": "Says that one of the core disciplines is History, which studies the human past and change.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which of the four disciplines would you turn to for questions about a river's course, a ruler's reforms, how a law is made and how prices are set?"
+            },
+            {
+              "id": "chk_ss9a1_di_four_3",
+              "criterion": "Says that one of the core disciplines is Political Science, which studies governance, power, rights and responsibilities.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Which of the four disciplines would you turn to for questions about a river's course, a ruler's reforms, how a law is made and how prices are set?"
+            },
+            {
+              "id": "chk_ss9a1_di_four_4",
+              "criterion": "Says that one of the core disciplines is Economics, which studies how societies use resources.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Which of the four disciplines would you turn to for questions about a river's course, a ruler's reforms, how a law is made and how prices are set?"
             }
@@ -615,7 +637,10 @@
           "id": "lnk_ss9a1_disciplines_chain",
           "linksChecks": [
             "chk_ss9a1_di_group",
-            "chk_ss9a1_di_four"
+            "chk_ss9a1_di_four_1",
+            "chk_ss9a1_di_four_2",
+            "chk_ss9a1_di_four_3",
+            "chk_ss9a1_di_four_4"
           ],
           "criterion": "Connects the complexity of society (the drought example) to the need for several disciplines and what each contributes.",
           "isRequired": true
@@ -650,7 +675,10 @@
         "a": [
           [
             "chk_ss9a1_di_group",
-            "chk_ss9a1_di_four"
+            "chk_ss9a1_di_four_1",
+            "chk_ss9a1_di_four_2",
+            "chk_ss9a1_di_four_3",
+            "chk_ss9a1_di_four_4"
           ]
         ],
         "b": [

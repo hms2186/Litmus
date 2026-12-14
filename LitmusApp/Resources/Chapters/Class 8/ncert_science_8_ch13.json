@@ -366,7 +366,9 @@
             {
               "id": "lnk_g8s13_t2_c1",
               "linksChecks": [
-                "chk_g8s13_t2c1_1_1",
+                "chk_g8s13_t2c1_1_1_1",
+                "chk_g8s13_t2c1_1_1_2",
+                "chk_g8s13_t2c1_1_1_3",
                 "chk_g8s13_t2c1_2_1"
               ],
               "criterion": "Connects a change in one part of Earth to effects on rain, soil, air and animals.",
@@ -385,12 +387,24 @@
                   "All this water forms the hydrosphere",
                   "All living beings, along with the places where"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g8s13_t2c1_1_1",
-                    "criterion": "Says that Earth's water, rocks and living things each have their own named sphere.",
-                    "isRequired": true,
+                    "id": "chk_g8s13_t2c1_1_1_1",
+                    "criterion": "Names the hydrosphere, which is all the water.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g8s13_t2c1_1_1_2",
+                    "criterion": "Names the geosphere, which is the rocks and soil.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g8s13_t2c1_1_1_3",
+                    "criterion": "Names the biosphere, which is all living things.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],

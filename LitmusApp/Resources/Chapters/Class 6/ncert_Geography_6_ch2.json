@@ -450,33 +450,37 @@
                 "requiredEvidence": [
                   "the Pacific Ocean, the Atlantic Ocean, the Indian Ocean, the Arctic Ocean and the Southern (or Antarctic) Ocean"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g6ch2_five_names",
-                    "criterion": "Names the five oceans: Pacific, Atlantic, Indian, Arctic and Southern.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "five"
-                          ],
-                          [
-                            "pacifi*"
-                          ],
-                          [
-                            "southe*"
-                          ],
-                          [
-                            "atlant*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch2_five_names_1",
+                    "criterion": "Names the Pacific Ocean as one of the five oceans.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch2_five_names_2",
+                    "criterion": "Names the Atlantic Ocean as one of the five oceans.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch2_five_names_3",
+                    "criterion": "Names the Indian Ocean as one of the five oceans.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch2_five_names_4",
+                    "criterion": "Names the Arctic Ocean as one of the five oceans.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch2_five_names_5",
+                    "criterion": "Names the Southern Ocean as one of the five oceans.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

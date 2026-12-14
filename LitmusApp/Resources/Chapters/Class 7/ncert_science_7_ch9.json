@@ -834,7 +834,8 @@
               "linksChecks": [
                 "chk_g7s9_t3c1_1_1",
                 "chk_g7s9_t3c1_2_1",
-                "chk_g7s9_t3c1_3_1"
+                "chk_g7s9_t3c1_3_1_a",
+                "chk_g7s9_t3c1_3_1_b"
               ],
               "criterion": "Connects breathing in air to oxygen reaching the blood and carbon dioxide leaving.",
               "isRequired": true
@@ -971,30 +972,16 @@
                 "passRule": "allRequired",
                 "checks": [
                   {
-                    "id": "chk_g7s9_t3c1_3_1",
-                    "criterion": "States that breathing is physical and respiration chemical.",
+                    "id": "chk_g7s9_t3c1_3_1_a",
+                    "criterion": "States that breathing is a physical process.",
                     "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "breath*"
-                          ],
-                          [
-                            "respir*"
-                          ],
-                          [
-                            "physic*"
-                          ],
-                          [
-                            "chemic*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7s9_t3c1_3_1_b",
+                    "criterion": "States that respiration is a chemical process.",
+                    "isRequired": true,
+                    "lexical": "never"
                   },
                   {
                     "id": "chk_g7s9_t3c1_3_2",
@@ -1079,6 +1066,13 @@
             {
               "page": 131,
               "quote": "exhaled air contains more carbon dioxide",
+              "supports": [
+                "g7s9_t3c1_kp3"
+              ]
+            },
+            {
+              "page": 132,
+              "quote": "respiration is a chemical process",
               "supports": [
                 "g7s9_t3c1_kp3"
               ]

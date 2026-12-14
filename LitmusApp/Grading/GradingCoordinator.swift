@@ -30,6 +30,12 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// Ask a blocking model "no" again, alone and in lenient wording, when that is all that stands between the
     /// answer and mastery (Milestone 6). The flipped yes must still survive a genuine quote and its confirmation.
     var recheckNoResults = true
+    /// Ask again about a core check whose textbook phrases are all in the answer, reading just the sentences that hold them.
+    var textbookSecondLook = true
+    /// Ask again about a two-part core check the model left "uncertain", reading one sentence for each part together.
+    var partsSecondLook = true
+    /// A point the model said yes to and then turned down on its own quote is read three more ways; it counts only if all agree.
+    var threeWaySecondReading = true
     /// PARAKH rubric: textbook evidence in the student's own words may overrule a model "no" (see RubricMatrix).
     var rubricEvidence = true
     /// Experimental, off: lets a statement close in meaning to a criterion (NLEmbedding) support a model "no". On the labelled answers its distances did not separate right from wrong statements (see docs/MODEL_REPORT.md).
@@ -64,6 +70,7 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// (asked only when the first answer chose neither statement). On since 3 Dec 2026, see docs/MODEL_REPORT.md.
     var confirmMisconceptionBothOrders = true
     static let maxRechecks = 3
+    static let maxRereads = 5
     var clarificationRounds = 1
     /// Set when the drift check fails after an OS update: the best outcome is Likely mastered.
     var provisionalOnly = false
@@ -87,8 +94,20 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Mastery checks whose quote was genuine but, read on its own, did not state the check (found by the
     /// Milestone 6 dry run: a real sentence about per capita income was accepted as proof of a World Bank check).
     var quoteNotConfirmed: [String] = []
+    /// Those points read three more ways, and the ones every reading accepted.
+    var reread: [String] = []
+    var rereadAccepted: [String] = []
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
     var rechecked: [String] = []
+    /// Core checks asked again on the sentences holding their textbook phrases, and the ones that became yes.
+    var textbookAsked: [String] = []
+    var textbookFlipped: [String] = []
+    /// Two-part core checks asked again on one sentence for each part (those that became yes are in `textbookFlipped`).
+    var partsAsked: [String] = []
+    /// Core checks refused outright although the answer named two of their examples: left open for a follow-up instead.
+    var examplesOpened: [String] = []
+    /// Items of a "name any two" point ticked in code once the model had accepted another item of the list.
+    var itemsConfirmed: [String] = []
     var recheckFlipped: [String] = []
     /// Where each re-check of a model \"no\" stopped (\"ask: no\", \"prove: ...\", \"confirm: no\") or that it flipped.
     var recheckStages: [String] = []
@@ -193,6 +212,7 @@ nonisolated struct GradingCoordinator: Sendable {
         await recheckFocused(&results, concept: concept, catalog: catalog, transcript: answer, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: answer, deadline: deadline, log: &log, proveShown: true)
+        await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: answer, deadline: deadline, log: &log)
 
         if settings.scoredSharedQuoteGuard {
             log.partialSharedQuote = Self.dropPartialsOnSharedQuote(&results, concept: concept)
@@ -212,6 +232,10 @@ nonisolated struct GradingCoordinator: Sendable {
                                                                      includeGenerated: settings.generatedPhrasing)
         }
         dropUnbackedYeses(&results, concept: concept, transcript: answer, log: &log)
+        log.itemsConfirmed = RubricMatrix.confirmNamedItems(&results, concept: concept, transcript: answer)
+        await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
+                                     transcript: answer, deadline: deadline, log: &log)
+        openNamedExamples(&results, concept: concept, context: context, transcript: answer, log: &log)
         let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: [answer], results: results, context: context, decision: decision, events: [], log: log))
@@ -317,8 +341,11 @@ nonisolated struct GradingCoordinator: Sendable {
                                  transcript: combined, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: combined, deadline: deadline, log: &log, proveShown: true)
+        await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: combined, deadline: deadline, log: &log)
 
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
+        await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
+                                     transcript: combined, deadline: deadline, log: &log)
         let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: answers, results: results, context: context, decision: decision,
@@ -382,7 +409,10 @@ nonisolated struct GradingCoordinator: Sendable {
                                  transcript: combined, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: combined, deadline: deadline, log: &log)
+        await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: combined, deadline: deadline, log: &log)
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
+        await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
+                                     transcript: combined, deadline: deadline, log: &log)
         let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: transcripts, results: results, context: context, decision: decision, events: [], log: log))
@@ -549,6 +579,137 @@ nonisolated struct GradingCoordinator: Sendable {
     private func dropUnbackedYeses(_ results: inout ResultSet, concept: CompiledConcept, transcript: String, log: inout GradingLog) {
         log.unbacked = CodeGrader.unbackedChecks(results, concept: concept, transcript: transcript)
         for id in log.unbacked { results[id]?.state = .uncertain }
+    }
+
+    // MARK: - Second look at the textbook sentences
+
+    /// A core check can fail although the answer holds its textbook phrases word for word: the one sentence quoted gave
+    /// only half of a two-part point, or its neighbours distracted the model. The model is then asked once more with just
+    /// the sentences that hold the phrases. A half answer lacks a phrase, so it is never asked about.
+    ///
+    /// The same happens without the textbook phrases when the model left a check of two or more parts "uncertain" and
+    /// the answer speaks to the parts in different sentences: one quoted sentence cannot show both, so the model reads
+    /// one sentence for each part together. An answer that leaves a part out has no sentence for it.
+    private func lookAtTextbookSentences(_ results: inout ResultSet, concept: CompiledConcept, catalog: [String: GradableCheck],
+                                         transcript: String, deadline: ContinuousClock.Instant, log: inout GradingLog) async {
+        guard transport.isReady, !log.keywordStuffing else { return }
+        var byParts: [String] = []
+        let pairs = concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks).compactMap { check -> (GradableCheck, String)? in
+            guard let current = results[check.id], current.state != .yes, let gradable = catalog[check.id] else { return nil }
+            if settings.textbookSecondLook, let sentences = CodeGrader.sentences(holding: gradable.evidence, in: transcript) {
+                return (gradable, sentences)
+            }
+            if settings.partsSecondLook, current.state == .uncertain, current.source == .model,
+               let sentences = RubricMatrix.sentences(speakingToEachPartOf: gradable.criterion, topic: concept.label, in: transcript) {
+                byParts.append(check.id)
+                return (gradable, sentences)
+            }
+            return nil
+        }
+        guard !pairs.isEmpty else { return }
+        log.textbookAsked += pairs.map(\.0.id).filter { !byParts.contains($0) }
+        log.partsAsked += byParts
+        let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
+        var flipped: [String: String] = [:]
+        await withTaskGroup(of: (String, String)?.self) { group in
+            for (check, sentences) in pairs {
+                group.addTask {
+                    let remaining = Self.seconds(until: deadline)
+                    guard remaining > 0, let result = try? await Self.withTimeout(remaining, {
+                        try await grader.grade([check], style: .screening, answers: [sentences])
+                    }), result[check.id]?.state == .yes else { return nil }
+                    return (check.id, sentences)
+                }
+            }
+            for await found in group { if let found { flipped[found.0] = found.1 } }
+        }
+        log.modelCalls += pairs.count
+        for (id, sentences) in flipped.sorted(by: { $0.key < $1.key }) {
+            results[id]?.state = .yes
+            results[id]?.source = .model
+            results[id]?.quote = sentences
+            results[id]?.quoteCheck = .proven
+            log.textbookFlipped.append(id)
+        }
+    }
+
+    // MARK: - Three more readings of a turned-down quote
+
+    /// Most correct answers that failed, failed here: the model said yes, quoted the right words, then said no when it read
+    /// the quote by itself. Dropping that step would also pass half answers, so such a point is read three more ways and
+    /// counts only if all agree: the quoted sentence alone, this point alone against the whole answer, and "the whole point,
+    /// part of it, or not at all?". Asked only when these points are all that stands between the answer and a pass.
+    private func rereadTurnedDownQuotes(_ results: inout ResultSet, concept: CompiledConcept, chapter: CompiledChapter,
+                                        catalog: [String: GradableCheck], context: AttemptContext, transcript: String,
+                                        deadline: ContinuousClock.Instant, log: inout GradingLog) async {
+        guard settings.threeWaySecondReading, transport.isReady, !log.keywordStuffing, !CodeGrader.isTermList(transcript) else { return }
+        let turnedDown = Set(log.quoteNotConfirmed)
+        let candidates = concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks).compactMap { check -> (GradableCheck, String)? in
+            guard turnedDown.contains(check.id), let current = results[check.id], current.state == .uncertain, current.source == .model,
+                  let quote = current.quote, let gradable = catalog[check.id] else { return nil }
+            return (gradable, quote)
+        }
+        guard (1...GradingSettings.maxRereads).contains(candidates.count) else { return }
+        var assumed = results
+        for (check, _) in candidates { assumed[check.id]?.state = .yes }
+        let outcome = RuleEngine.decide(concept, results: assumed, context: context, articulationChecks: chapter.articulationChecks).outcome
+        guard outcome == .mastered || outcome == .likelyMastered else { return }
+
+        log.reread += candidates.map(\.0.id)
+        let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
+        var accepted: Set<String> = []
+        var calls = 0
+        await withTaskGroup(of: (String, Bool, Int).self) { group in
+            for (check, quote) in candidates {
+                group.addTask {
+                    func left() -> Double { Self.seconds(until: deadline) }
+                    let sentence = ModelGrader.sentence(of: quote, in: transcript)
+                    guard left() > 0, let alone = try? await Self.withTimeout(left(), {
+                        try await grader.grade([check], style: .screening, answers: [sentence])
+                    }), alone[check.id]?.state == .yes else { return (check.id, false, 1) }
+                    guard left() > 0, let whole = try? await Self.withTimeout(left(), {
+                        try await grader.grade([check], style: .screening, answers: [transcript], strictFormat: true)
+                    }), whole[check.id]?.state == .yes else { return (check.id, false, 2) }
+                    guard left() > 0, let all = try? await Self.withTimeout(left(), {
+                        try await grader.saysWholePoint(check.criterion, transcript: transcript)
+                    }) else { return (check.id, false, 3) }
+                    return (check.id, all, 3)
+                }
+            }
+            for await (id, yes, used) in group {
+                calls += used
+                if yes { accepted.insert(id) }
+            }
+        }
+        log.modelCalls += calls
+        for id in accepted {
+            results[id]?.state = .yes
+            results[id]?.quoteCheck = .proven
+        }
+        // A figure the answer never gave still keeps a point open, as everywhere else
+        for id in CodeGrader.unbackedChecks(results, concept: concept, transcript: transcript) where accepted.contains(id) {
+            results[id]?.state = .uncertain
+            accepted.remove(id)
+        }
+        log.rereadAccepted += accepted.sorted()
+    }
+
+    // MARK: - Examples the answer named
+
+    /// A point that gives examples ("benefits such as job security, fixed hours or pensions") and that the model refused
+    /// outright, although the answer named at least two of them, is asked about in a follow-up instead of being failed.
+    /// Nothing passes by this: the check is only left open.
+    private func openNamedExamples(_ results: inout ResultSet, concept: CompiledConcept, context: AttemptContext,
+                                   transcript: String, log: inout GradingLog) {
+        guard context.clarificationRoundsLeft > 0, !log.keywordStuffing else { return }
+        for keyPoint in concept.keyPoints where keyPoint.role == .core && keyPoint.passRule == .allRequired {
+            for check in keyPoint.checks
+            where check.isRequired && results[check.id]?.state == .no && results[check.id]?.source == .model
+                && RubricMatrix.examplesNamed(in: check.criterion, topic: concept.label, by: transcript) >= 2 {
+                results[check.id]?.state = .uncertain
+                log.examplesOpened.append(check.id)
+            }
+        }
     }
 
     // MARK: - Recheck of blocking "no" results
@@ -760,6 +921,8 @@ nonisolated struct GradingCoordinator: Sendable {
                 // "India is …" cannot be what a learner said if they never mentioned India, and words with nothing in common with
                 // the wrong idea cannot state it ("no leave, no appointment letter" is not "there are no rules")
                 let wrong = concept.misconceptions.first { $0.checkId == id }?.wrong ?? ""
+                // The book's own sentence, read back, is not a wrong idea ("An iron bar can rest along any direction")
+                guard !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: self.context?.passage ?? "") else { return nil }
                 return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.sharesContent(quote, with: wrong) ? (check, quote, .topic) : nil
             }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
@@ -861,6 +1024,18 @@ nonisolated struct GradingCoordinator: Sendable {
         }.map(\.id)
         for id in dropped { results[id]?.state = .uncertain }
         return dropped
+    }
+
+    /// True when every sentence of `words` is, word for word, a whole sentence of the card.
+    static func isFromBook(_ words: String, passage: String) -> Bool {
+        func sentences(_ text: String) -> [String] {
+            let tokenizer = NLTokenizer(unit: .sentence)
+            tokenizer.string = text
+            return tokenizer.tokens(for: text.startIndex..<text.endIndex).map { ModelGrader.normalise(String(text[$0])) }
+                .filter { !$0.isEmpty }
+        }
+        let said = sentences(words), book = Set(sentences(passage))
+        return !said.isEmpty && said.allSatisfy(book.contains)
     }
 
     /// True when a key point this misconception is bound to has a check whose genuine proof quote is the same words.

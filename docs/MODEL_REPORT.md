@@ -1234,3 +1234,299 @@ Five topics whose card read back before do not now: `sci8_ch6_t3_c3`, `sci8_ch7_
 **Next.** Labelled answers from real Class 6 to 8 students; then the cards and criteria that still fail read-back.
 
 **Files.** Some files named in earlier sections (old answer sets, one-off reviews and run outputs) were moved out of the repository on 2026-12-12; `PROJECT_MAP.md` lists them.
+
+## 8ze. Full Class 6 to 8 run: a second look at textbook sentences (2026-12-13)
+
+**What was run** (Mac model, typed, one run at a time): every Class 6 to 8 card read back as the answer (608) and 990 written answers. 60 of the written ones state a single idea and are judged by that idea's tick (40 of 60, unchanged by everything below), so they are left out of the pass counts.
+
+| Class 6 to 8 | Before | After |
+|---|---|---|
+| Card read-back passes (should pass) | 497 of 608 | 536 of 608 |
+| Other correct answers that pass | 142 of 224 | 155 of 224 |
+| Half answers that pass (own words, one fact left out) | 9 of 188 | 6 of 188 |
+| Card with one sentence cut that passes (two sets) | 40 of 228 | 40 of 228 |
+| Other answers that should fail (keyword lists, wrong facts) that pass | 0 | 0 |
+
+No answer that passed before fails now, and no answer that should fail started passing.
+
+**Code changes.**
+1. **Second look at textbook sentences** (`lookAtTextbookSentences`, `CodeGrader.sentences(holding:in:)`, setting `textbookSecondLook`). When a core check is not met although the answer holds every textbook phrase for it, word for word and not negated, in sentences that state something, the model is asked once more with only those sentences. A half answer lacks a phrase, so it is not asked about. It recovered 28 cards and 10 other correct answers; none of the 169 answers that should fail and were asked again passed. One model call for each re-asked check (mean time on the 330 answers concerned: 6.1 s before, 6.2 s after).
+2. **Verbs read as nouns.** `NLTagger` reads "deals", "need" and "refers" as nouns, so full sentences were rejected as stating nothing. In a sentence of six words or more ending in a full stop, a verb is now found from the subject and verb around it. Over 9,318 card sentences, rejected ones fell from 137 to 74; headings and term lists without a full stop are judged as before (157 accepted both times).
+3. **The book's own sentence is not a wrong idea.** A quote whose sentence is word for word a sentence of the card is never confirmed as a misconception ("An iron bar can rest along any direction" had been).
+4. **Mistyped check IDs** are read when the model adds or drops an underscore or the leading "chk_", and only one ID can be meant.
+
+**Content changes** (Class 7 and 8; `Compiled/` rebuilt).
+- `his7_ch15_t5_c1` graded facts its card did not state (King Dāhar killed, two petty states, "season"): the textbook's sentences added.
+- `civ8_ch12_t3_c1`: textbook sentence added and the criterion reworded to match it.
+- Half answers: `civ7_ch9` "Names problems" now asks for the problems to be named; `geo8_ch1_t1_c1` and `sci8_ch7_t2_c1` got the second half of a two-part idea as its own check (one more row on the analysis screen).
+
+**Tried and not kept.**
+- Confirming the quoted sentence on its own when the excerpt says no: 22 more correct answers, 2 that should fail. Asking it in two differently worded prompts gave identical results.
+- Asking again about each textbook phrase of a two-phrase idea on answers that passed: would fail 25 to 34 of 41 correct answers.
+- Splitting every two-part idea (40-topic trial): half answers passing fell from 9 to 1 of 40, correct own-words answers from 26 to 20.
+- Splitting the saturated-solution criterion (`sci8_ch9_t1_c2`): caught the half answer but failed the card read-back. Undone.
+- A reworded economics criterion (`eco8_ch13_t2_c2`): failed a correct answer. Undone.
+
+**Class 9 and 10 benchmark** (`heldout_set.json`, with changes 2 to 4): correct answers 60 of 64, wrong ideas 0 of 34, core omissions passing 4 of 72, supporting omissions passing 14 of 15 (13 before; the app lets these pass by design), wrong-topic passes 0 of 64. No drop. Change 1 can touch 20 of the 185 answers; those were run again and none changed.
+
+**Limits.** No student speech. The second look helps answers that use the textbook's words; own-words answers that fail for other reasons still fail. The half-answer content changes were chosen against these same answers, so they are not independent evidence, and only these topics were changed: other two-part criteria can let half through. Of the 6 half answers still passing, 3 do state what the criterion asks (labelling errors), 2 leave out only a term and 1 is real (`sci8_ch9_t1_c2`). The "one sentence cut" sets often still state the fact elsewhere. 72 cards still fail: in 51 the model is unsure or will not confirm the quote, in 21 it says no to a main idea. The app screens were not looked at. Engine, grader, maintenance and app-flow tests pass.
+
+## 8zf. The 72 card read-backs that still failed (2026-12-13)
+
+**Why they failed.** 77 main-idea checks in 72 topics: the model was unsure in 56 and said no in 21, although the textbook's phrases were in the answer. Nine of the cards were also flagged as keyword lists, which switches off the re-check and the second look.
+
+**What was run.** Every answer the change could touch (318 of the 1,598 Class 6 to 8 answers) again on the Mac model; the other 1,280 have the same content and code path as before. Before a new wording was kept, the card had to pass, and new guard answers for the topic (own words, half, wrong) plus the existing written answers could not lose a correct result or gain a wrong one. Partial answers were then run against every kept wording (187 probes).
+
+| Class 6 to 8 | Before | After |
+|---|---|---|
+| Card read-back passes (should pass) | 536 of 608 | 584 of 608 |
+| Other correct answers that pass | 155 of 224 | 172 of 224 |
+| Single-idea answers that tick their idea (should tick) | 40 of 60 | 43 of 60 |
+| Half answers that pass | 6 of 188 | 6 of 188 |
+| Card with one sentence cut that passes (two sets) | 40 of 228 | 40 of 228 |
+| Other answers that should fail that pass, or left-out ideas that tick | 0 | 0 |
+
+No answer that passed before fails now, and no answer that should fail started passing.
+
+**Code change.** Two or more full sentences joined by small words are no longer treated as a keyword list (`CodeGrader.isPassage`). The guard had flagged passages that name many things, such as maps or dynasties. 20 of 25 flagged cards and 15 of 87 flagged written answers are no longer flagged; on its own this passes 4 cards.
+
+**Content changes.**
+- 46 criteria in 44 topics reworded.
+- The generated word-match rule on `chk_g8c11_t2c1_1_1` removed: it ticked a two-part idea when only one part was said.
+
+**Partial answers matter.** The first guard set had one half answer per idea, and 54 rewordings passed it. A second partial answer, written as a full sentence, showed several of them ticking on half an idea or on a wrong claim ("fish indirectly harm the plants"). Those were reworded again or undone. Some very short ones were judged off topic and proved little. For any future rewording: try each half of the idea separately, in full sentences.
+
+**Looser than before** (kept; no probe ticked, but they ask a little less): soil contents ("things such as..."), soil types (no longer asks for the six names; other checks ask about two of them), infrastructure (no longer asks that it helps government work), the plant experiment (no longer asks for the pot comparison), Muhammad bin Tughlaq (no longer asks for the moving of the capital), lost lakes ("urbanisation or encroachment"), fish and flowers (asks for the indirect help and more seeds, not the dragonfly step), Xuanzang (no longer asks "for many years").
+
+**Still failing (24 cards).**
+- 9: no wording tried made the model confirm the idea: `eco6_ch13_t1_c2`, `eco7_ch11_t1_c2`, `eco7_ch12_t3_c3`, `his7_ch17_t1_c1`, `sci7_ch2_t2_c1`, `sci7_ch9_t1_c1`, `eco8_ch14_t1_c1`, `his8_ch10_t3_c2`, `sci8_ch12_t3_c1`.
+- 15: a wording passed the card and was not kept, because it ticked on half an idea, lost a correct answer's tick, or let a cut-down card pass: `geo6_ch1_t1_c2`, `sci6_ch11_t1_c1`, `sci6_ch12_t2_c4`, `civ7_ch18_t3_c1`, `his7_ch16_t3_c2`, `sci7_ch4_t3_c1`, `civ8_ch6_t3_c1`, `his8_ch2_t3_c2`, `his8_ch3_t2_c1`, `his8_ch9_t5_c2`, `sci8_ch11_t2_c1`, `sci8_ch12_t2_c1`, `sci8_ch2_t3_c1`, `sci8_ch6_t3_c2`, `sci8_ch6_t3_c3`.
+
+**Limits.** Many wordings per idea (up to a dozen) were tried against the same card and guard answers, so these numbers are not independent evidence; a fresh set of student answers would likely score lower. No student speech and no look at the app screens. Seven cut-down cards that pass do so partly through a generated word-match rule; rules that cover only half an idea have not been searched for. The Class 9 and 10 content is unchanged; the code change touches 6 rows of `heldout_set.json`, and their pass or fail is the same (three now tick one or two more parts). Engine, grader, maintenance and app-flow tests pass and the app builds.
+
+## 8zg. Half ideas in the word rules, and two-part points the model left unsure (2026-12-14)
+
+**Question.** Do any word-match rules accept only half of an idea? Checked for Class 6 to 10.
+
+**Found (no model).** Each rule was tried on its own criterion with one part left out. Of 1,914 rules whose criterion has two or more parts, 254 ticked on half of it (215 Class 9/10, 18 Class 7, 13 Class 6, 8 Class 8). A rule holds three or four words, and they can all sit in one part: "Physical infrastructure is the backbone of our nation" ticked "... is very important for the nation and makes life easier".
+
+**Change 1: a short answer must say every part** (`RubricMatrix.hearsEveryPart`). In an answer of 90 words or fewer, a derived rule ticks only if the answer also has a telling word of every part of the criterion. Hand-written rules are unchanged.
+
+| | Before | After |
+|---|---|---|
+| Rules that tick on half of their own criterion | 254 | 18 (15 hand written, 3 where the other part is an example) |
+| Rule ticks on correct answers in recorded runs (2,744 answers) | 148 | 148 |
+| Passes that existed only because a rule ticked half an idea | 1 | 0 |
+
+Tried and not used: adding one more word group to each of the 254 rules lost 9 correct passes and removed 1 wrong one, all on long answers. In a prototype, a limit of 120 words instead of 90 would have lost 3 correct passes.
+
+**Change 2: a second look at two-part points** (`lookAtTextbookSentences`, `RubricMatrix.sentences(speakingToEachPartOf:topic:in:)`). The largest group of rejected correct answers was a point the model left "unsure" with its two parts in different sentences, which one quoted sentence cannot show. The model now reads one sentence for each part together. It runs only when every part has a sentence, the parts need more than one sentence, and the words of the topic's name are not counted as saying a part.
+
+All 23 recorded answers this can touch were graded again: 5 correct answers now pass (4 Class 6 to 8 written answers, 1 Class 9 card), none was lost, and one card with a sentence cut now passes, though it still states the point in other words. A looser version gained 7 but passed an answer about gases for a point about solids and liquids, so it was not used.
+
+**Standing benchmark** (`heldout_set.json`, 185 Class 9/10 answers, against 2026-12-11):
+
+| | Before | After |
+|---|---|---|
+| Correct answers that pass | 60 of 64 | 60 of 64 |
+| Misconception answers that pass | 0 of 34 | 0 of 34 |
+| Core-omission answers that pass | 4 of 72 | 4 of 72 |
+| Supporting-omission answers that pass (allowed) | 13 of 15 | 14 of 15 |
+| Wrong-topic passes | 0 of 64 | 0 of 64 |
+
+The one new pass states all three required ideas and leaves out a supporting one.
+
+**All 961 Class 9 and 10 cards** (each card's own text as the answer): 905 passed on 2026-12-11, 940 pass now (`docs/benchmarks/card_text_run_2026-12-14.jsonl`), and no card that passed before fails now. 34 of the 35 gains come from the changes of 2026-12-13 and one from the second look. Of the 21 that still fail, most ask a follow-up on one point.
+
+**The other four labelled sets** (241 answers), graded with the new code:
+
+| Set | As labelled | Wrong passes | Wrong-topic passes |
+|---|---|---|---|
+| `adversarial_set.json` | 21 of 21 | 0 | not run |
+| `stress_set.json` | 76 of 80 | 0 | 0 of 20 |
+| `holdout_set.json` | 25 of 40 | 0 | 0 of 20 |
+| `dev_set.json` | 88 of 100 | 0 | 0 of 40 |
+
+Every answer that did not match its label was a correct one that did not pass. The 31 of them were graded again with the code from before these two changes, and none passed there either, so neither change lost an answer. `adversarial_set.json` has no `category` field, so it was run from a copy with that field added.
+
+**Still open: points that ask for several things at once.** In `holdout_set.json` only 5 of 20 correct answers pass (4 of 20 when the set was first run). Most fail on a point that names a list or two ideas, and the answer gives only some of them, for example "disabled and senior citizens" for a point that also names transgender persons and others. 8 of the 15 get one follow-up question, the other 7 a partial or "not yet" result. Decided on 2026-12-14: keep it strict. Such a point is not passed when the answer names only most of it.
+
+**Cut-down cards that pass (Class 6 to 8).** These were read. In most the cut sentence held no required idea, or the card states the idea again elsewhere. One is a real partial pass (changes of state: water to vapour is missing). The count mostly reflects how those test answers were built.
+
+**Limits.** Both changes were designed and measured on the same recorded answers, so this is not independent evidence. The guard looks for words, not meaning: a half answer that happens to use a word of the other part still gets through it. A rule can still tick a sentence with the roles swapped ("the judiciary makes laws, the legislature implements them"). The second look also runs after a follow-up question, which no test set covers. No student speech and no look at the app screens.
+
+## 8zh. Points that ask for several things, and two changes in one check (2026-12-14)
+
+**What was asked.** The two weaknesses left open in 8zg: points that ask for several things at once, and half answers
+that pass on Class 6 to 8 cut-down cards (changes of state passing with "water to vapour" missing). This reverses the
+"keep it strict" decision of 8zg for lists.
+
+**Changes.** The full list is in [LIST_CHECK_AUDIT.md](LIST_CHECK_AUDIT.md).
+
+1. 73 checks that named three or more interchangeable things are now one check per item; any two pass the key point.
+2. 13 checks that held two processes or state changes were split so that each is required. Nine were then put back to
+   one check (below), so four remain split.
+3. `openNamedExamples`: a refused point that gives examples, two of which the answer names, gets a follow-up. It never
+   passes anything.
+4. `confirmNamedItems`: asked item by item, the model often quoted the question instead of the answer, or took only one
+   of two items said together. Once it has accepted one item, an item listed with it is ticked, and so is an item left
+   "not sure" that a statement of the answer names.
+5. `hearsEveryPart` was **not** tightened. Requiring every noun of a two-part point would have removed 29 wrong passes
+   and 652 correct ones on recorded answers.
+
+**Answers on the changed topics** (129 answers, old content and code against new):
+
+| | Before | After |
+|---|---|---|
+| Correct answers that pass | 88 of 101 | 85 of 101 |
+| Answers that should not pass, but do | 4 of 28 | 2 of 28 |
+
+No answer that should not pass started passing. **Correct answers went down: 5 lost, 2 gained.** Three losses are on
+splits still in place (changes of state twice, soil once), where the model left one half "not sure" although the text
+states it. One is a list where the model accepted no item, and one is a check next to a list on a Class 9 card.
+
+**Half and wrong lists** (346 short answers written for this, none meant to pass, none passed):
+
+| Answer | Items ticked |
+|---|---|
+| names one item | never two |
+| names wrong items | none |
+| denies the items | one tick on 2 of 73 (the model's own) |
+| names two items | both on 40 of 73 (27 without change 4) |
+
+The model itself is the limit here: on short one-line lists it often refuses a named item.
+
+**Wrong-topic answers** (83): none passes. Change 4 added a tick on four of them, each an item the text does name.
+
+**Tried and not used: word rules for the split checks.** `derive_phrasings.py` found rules for 17 of the 27 parts that
+passed its gate, but two splits ("soil heats faster / cools faster than water", "light colours reflect / dark absorb")
+then accepted the statement said the wrong way round. A word rule does not read word order, so none were kept.
+
+**Also tried: each half asked on its own.** The 88 answers on the split topics gave the same passes and the same ticked
+halves as when the halves were asked together, so the model's "not sure" does not come from seeing both at once.
+
+**Why nine splits were undone.** On short answers written for the 13 split checks:
+
+| Answer | The nine, as one check | The four, as one check | The four, split (kept) |
+|---|---|---|---|
+| says one half | accepted 0 of 19 | accepted 0 of 9 | whole point never ticked, 0 of 9 |
+| says it the wrong way round | accepted 0 of 9 | accepted 3 of 4 | no half ticked, 0 of 4 |
+| says the whole point | accepted 4 of 9 | accepted 2 of 4 | every half ticked, 0 of 4 |
+
+Splitting the nine stopped no wrong answer that the single check had accepted, and lost two correct answers, so they are
+one check again (decided on 2026-12-14). Their seven topics now hold the same content as before the split, and the 51
+answers on them that had an earlier result came out the same check for check. All 7 wrong-topic answers are refused.
+The four kept splits stop the swapped statements (soil, colours, breathing) and a half answer on a long cut-down card on
+changes of state. Their cost: a short, full statement is no longer ticked in both halves, and three correct answers are
+lost.
+
+**Lint.** `lint_chapter.py` now flags a required check that asks for three or more things or ends in "etc.". The chapter
+files already had about 2,700 "evidence phrase not in the cardText" errors; moving lists into new key points repeats two
+of them.
+
+**Limits.** Changes 1 to 4 were designed and measured on the same answers, and which splits to keep was chosen on them. The short answers were written by the
+developer. No student speech and no look at the app screens.
+
+## 8zi. Real student speech: tidying the transcript before grading (2026-12-14)
+
+**What was asked.** Make grading hold up on what `SpeechTranscriber` writes down from a student, with no new wrong pass.
+
+**Apple's options** (documentation and the iOS 27.2 SDK). `SpeechTranscriber` has one transcription option,
+`etiquetteReplacements`, and no punctuation switch. `fastResults` trades accuracy for speed and is not used. The
+`contextualStrings` documentation names only `DictationTranscriber`. `LiveSpeechRecorder` was not changed.
+
+**Changes.**
+
+1. `SpeechNormalizer` (new): takes out fillers, repeats, half-said words and short false starts; joins a sentence cut by
+   a pause; puts back chapter words heard wrongly. Typed answers do not go through it.
+2. `TranscriptCleaner` was changing real words. On 1,569 clean textbook passages the committed version changed 894
+   (for example "planet" to "plant"), and it turned "sulphite" into "sulphate", "nitrite" into "nitrate" and "ethane" into
+   "ethene", which can make a wrong answer look right. It now changes 90 (mostly "11th" to "eleventh") and keeps those.
+3. The recogniser's hint words now include names and nouns from each topic's evidence and examples (at most 100).
+
+**Speech test set** (`Tools/model_experiments/speech_holdout_set.json`, 48 messy transcripts written for this, 16 topics,
+Classes 6 to 10), graded with the committed processing and with the new one:
+
+| Answers | Before | After |
+|---|---|---|
+| Correct answers that pass | 6 of 16 | 10 of 16 |
+| Partial answers that pass | 0 of 16 | 0 of 16 |
+| Wrong answers that pass | 0 of 16 | 0 of 16 |
+| Wrong-topic passes | 0 of 16 | 0 of 16 |
+
+Of the existing labelled spoken answers, 26 come out differently under the new processing. Old and new give the same
+pass or fail on all 26 (21 pass), with 0 of 26 wrong-topic passes. A second run gave identical results check for check.
+
+**Recogniser on 16 clips** (computer voices, Indian English; not used to design the tidying). Chapter words heard,
+out of 63:
+
+| Recogniser | As heard | After tidying |
+|---|---|---|
+| `SpeechTranscriber` | 43 | 51 |
+| `SpeechTranscriber` with hints | 43 (same text) | 51 |
+| `DictationTranscriber` | 48 | 49 |
+| `DictationTranscriber` with hints | 50 | 50 |
+
+Word errors for `SpeechTranscriber` fell from 17.0% to 12.1% after tidying. So the recorder stays as it is.
+
+**Other checks.** Drift check: agreement 0.908, where at least 0.871 is needed. Unit suites pass (216 grading checks,
+with N1 to N27 for the normalizer, 66 app-flow, engine, 29 maintenance). The app builds. The standing benchmark was not
+re-run: none of its 185 answers is on a changed topic, it grades text without the speech processing, and replaying the code
+changes on the recorded results adds no tick.
+
+**Still missed.** "called. Sardar." is not joined without a filler; "flowem" and "fluam" are not read as "phloem", and
+"gram Sabhar" not as "gram sabha". These were seen in the test data and left alone, so the set stays a fair test.
+
+**Limits.** The transcripts were written by the developer and the clips are computer voices. No real student speech, no
+microphone or device test, and no look at the app screens.
+
+## 8zj. Points the model quoted and then turned down (2026-12-14)
+
+**Where correct answers were failing.** Of 138 points blocking failed correct own-words answers in the recorded runs, 83
+had the same history: the model said yes, quoted the right words, then said no on reading that quote with its
+neighbouring sentences. Dropping that second reading is not an option. Replayed over all recorded answers it would pass
+80 more correct answers and 46 that should fail.
+
+**What was tried.** On 159 borderline cases, four other questions were asked: the quoted sentence alone, this point alone
+against the whole answer, and "whole point, part of it, or not at all?" with and without the textbook passage. No single
+question was clean. Accepting a point only when the sentence, the whole answer and the three-way question (with the
+passage) all agree rescued 12 correct answers in that trial; the one "bad" answer it passed does state the point.
+
+**Change** (`rereadTurnedDownQuotes`, setting `threeWaySecondReading`). Those three readings, only for core points whose
+quote was turned down, and only when such points are all that stands between the answer and a pass (at most 5 points).
+
+**Through the whole grader**, on the 126 answers the change can touch:
+
+| | Result |
+|---|---|
+| Correct answers that newly pass because of it | 10 |
+| Answers that should not pass, passed because of it | 0 |
+| Standing benchmark answers affected (15) | none accepted, so unchanged |
+| 33 trap answers written afterwards (halves, wrong versions, denials) | none accepted |
+
+It also ticked three points on answers that still did not pass: two are right, one is generous (`sci8_ch12_t1_c2`, an
+answer about overfishing ticked "living and non-living parts act together as an ecosystem").
+
+**Not changed: points the model refuses outright.** Accepting them would gain at most about 70 correct answers and let
+345 that should fail through. The "no" is mostly right.
+
+**Found: bad answers that passed without this change.** 5 of the 33 traps passed, including "air is a mixture of gases,
+mostly oxygen, with nitrogen next". That one was ticked by the generated word rule, not by the model: the rule asks for
+the words and does not read their order. Four of the five are on two checks that hold two facts each.
+
+**Fixed: those two checks are split** (`chk_g6s11_composition`, `chk_sci10c12_ml_properties`; the first also loses its
+word rule). Graded from the lesson files: the four traps are refused; the three recorded correct answers still pass;
+of six answers written after the split, the four wrong ones are refused and the two correct ones pass. Two cards with a
+sentence cut, labelled "should not pass", now pass; both still state both facts. The field-line check no longer asks for
+the reason two lines cannot cross.
+
+**Still open.** The fifth trap ("clean habits" without "stop germs spreading") still passes. Only 11 topics were tried
+with traps, so other checks holding two facts, and other word rules on comparisons, may leak the same way.
+
+**Checks.** Unit suites pass (221 grading checks, including five new ones for this step, 66 app-flow, engine, 29
+maintenance) and the app builds.
+
+**Limits.** The rule was chosen on the same answers it rescues, so 10 is likely optimistic. The benchmark and the traps
+were not used to choose it, but neither had an answer it accepted, so they show it did no harm there and not how often it
+helps. Each re-read costs up to three extra model calls. No student speech and no look at the app screens.
+

@@ -961,8 +961,7 @@
               "followUp": "At which four places is the Kumbh Mela held, and why?",
               "assessment": {
                 "requiredEvidence": [
-                  "the legend of amṛita manthana",
-                  "Haridwar, Prayagraj, Nashik and Ujjain"
+                  "the legend of amṛita manthana"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -991,32 +990,46 @@
                         "generated": true
                       }
                     ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g7ch8_t2c1_kp2b",
+              "weight": 2,
+              "role": "core",
+              "text": "The Kumbh Mela originates in the legend of amṛita manthana, in which drops of amṛita fell at Haridwar, Prayagraj, Nashik and Ujjain, the four places where it is held; Prayag lies at the confluence of the Ganga, Yamuna and the invisible Sarasvatī.",
+              "followUp": "At which four places is the Kumbh Mela held, and why?",
+              "assessment": {
+                "requiredEvidence": [
+                  "Haridwar, Prayagraj, Nashik and Ujjain"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_g7ch8_kumbh_places_1",
+                    "criterion": "Names Haridwar as a place where the Kumbh Mela is held.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_g7ch8_kumbh_places",
-                    "criterion": "Names the four places where the Kumbh Mela is held: Haridwar, Prayagraj, Nashik and Ujjain.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "kumbh"
-                          ],
-                          [
-                            "haridw*"
-                          ],
-                          [
-                            "ujjain*"
-                          ],
-                          [
-                            "nashik*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g7ch8_kumbh_places_2",
+                    "criterion": "Names Prayagraj as a place where the Kumbh Mela is held.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch8_kumbh_places_3",
+                    "criterion": "Names Nashik as a place where the Kumbh Mela is held.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g7ch8_kumbh_places_4",
+                    "criterion": "Names Ujjain as a place where the Kumbh Mela is held.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -1051,21 +1064,24 @@
               "page": 176,
               "quote": "The Kumbh Mela originates in the legend of amṛita manthana",
               "supports": [
-                "g7ch8_t2c1_kp2"
+                "g7ch8_t2c1_kp2",
+                "g7ch8_t2c1_kp2b"
               ]
             },
             {
               "page": 176,
               "quote": "a few drops fell over four places — Haridwar, Prayagraj, Nashik,",
               "supports": [
-                "g7ch8_t2c1_kp2"
+                "g7ch8_t2c1_kp2",
+                "g7ch8_t2c1_kp2b"
               ]
             },
             {
               "page": 176,
               "quote": "located at the confluence of three rivers",
               "supports": [
-                "g7ch8_t2c1_kp2"
+                "g7ch8_t2c1_kp2",
+                "g7ch8_t2c1_kp2b"
               ]
             }
           ]

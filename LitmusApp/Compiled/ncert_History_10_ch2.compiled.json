@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_10_ch2.json",
-  "sourceSha256": "68828a6619857e9b2acab063c0ab896f20b272fc81b129f8cbc8767695070513",
+  "sourceSha256": "a79f266887e293a9e2467d002b1bc50682393ff4a48d4e713ca29aed8909a96b",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -4816,7 +4816,7 @@
       "sourcePages": [
         46
       ],
-      "conceptHash": "50fbf3319235919fed01f5a1b57b7a1af56f12e9b4d29e7ddda2e9ffc36caa2b",
+      "conceptHash": "ad4076dfc1db6743e7f185f3327667ccbd43ecd245e3102a400e276350d58002",
       "cardText": "Nationalism spreads when people begin to believe that they are all part of the same nation and discover some unity that binds them together. This sense of collective belonging came partly through the experience of united struggles, but there were also a variety of cultural processes through which nationalism captured people's imagination. History and fiction, folklore and songs, popular prints and symbols all played a part in the making of nationalism.",
       "hint": "Besides united struggle, what helped people feel part of one nation?",
       "probe": "How did a sense of collective belonging develop among people of different communities, regions and languages?",
@@ -4881,10 +4881,7 @@
           "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
           "requiredEvidence": [
             "united struggles",
-            "cultural processes",
-            "history and fiction",
-            "folklore and songs",
-            "popular prints and symbols"
+            "cultural processes"
           ],
           "checks": [
             {
@@ -4913,11 +4910,44 @@
                   "generated": true
                 }
               ]
+            }
+          ],
+          "misconceptionIds": []
+        },
+        {
+          "id": "hist2_t6c1_kp2b",
+          "role": "core",
+          "weight": 2,
+          "scored": true,
+          "passRule": {
+            "kind": "minCount",
+            "n": 2
+          },
+          "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
+          "requiredEvidence": [
+            "history and fiction",
+            "folklore and songs",
+            "popular prints and symbols"
+          ],
+          "checks": [
+            {
+              "id": "chk_hist2_belong_culture_1",
+              "criterion": "Names history and fiction as a cultural process that built a sense of belonging.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
             },
             {
-              "id": "chk_hist2_belong_culture",
-              "criterion": "Names cultural processes that helped: history and fiction, folklore and songs, popular prints and symbols.",
-              "isRequired": true,
+              "id": "chk_hist2_belong_culture_2",
+              "criterion": "Names folklore and songs as a cultural process that built a sense of belonging.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
+            },
+            {
+              "id": "chk_hist2_belong_culture_3",
+              "criterion": "Names popular prints and symbols as a cultural process that built a sense of belonging.",
+              "isRequired": false,
               "lexical": "never",
               "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
             }
@@ -4928,8 +4958,8 @@
       "causeLinks": [],
       "misconceptions": [],
       "weights": {
-        "core": 4,
-        "scored": 4
+        "core": 6,
+        "scored": 6
       },
       "batches": {
         "topic": [
@@ -4941,7 +4971,9 @@
           [
             "chk_hist2_belong_belief",
             "chk_hist2_belong_struggle",
-            "chk_hist2_belong_culture"
+            "chk_hist2_belong_culture_1",
+            "chk_hist2_belong_culture_2",
+            "chk_hist2_belong_culture_3"
           ]
         ],
         "b": []

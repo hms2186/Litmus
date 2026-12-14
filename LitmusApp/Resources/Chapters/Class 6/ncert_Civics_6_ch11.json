@@ -344,33 +344,25 @@
                   "Panchayat Samiti",
                   "Zila Parishad"
                 ],
-                "passRule": "allRequired",
+                "passRule": "minCount:2",
                 "checks": [
                   {
-                    "id": "chk_g6ch11_names",
-                    "criterion": "Names the institutions: Gram Panchayat (village), Panchayat Samiti (block) and Zila Parishad (district).",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "instit*"
-                          ],
-                          [
-                            "samiti*"
-                          ],
-                          [
-                            "zila"
-                          ],
-                          [
-                            "parish*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch11_names_1",
+                    "criterion": "Names the Gram Panchayat as one of the three Panchayati Raj institutions.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch11_names_2",
+                    "criterion": "Names the Panchayat Samiti as one of the three Panchayati Raj institutions.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch11_names_3",
+                    "criterion": "Names the Zila Parishad as one of the three Panchayati Raj institutions.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []

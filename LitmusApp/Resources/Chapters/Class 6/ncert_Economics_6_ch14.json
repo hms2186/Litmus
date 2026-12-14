@@ -115,8 +115,7 @@
               "followUp": "Name the three main economic sectors.",
               "assessment": {
                 "requiredEvidence": [
-                  "grouped together or classified into broader groups called economic sectors",
-                  "primary, secondary and tertiary economic sectors"
+                  "grouped together or classified into broader groups called economic sectors"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -145,32 +144,40 @@
                         "generated": true
                       }
                     ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "g6ch14_t1c1_kp2b",
+              "weight": 2,
+              "role": "core",
+              "text": "Economic activities that share similar characteristics are grouped into broader groups called economic sectors; the three main sectors are primary, secondary and tertiary.",
+              "followUp": "Name the three main economic sectors.",
+              "assessment": {
+                "requiredEvidence": [
+                  "primary, secondary and tertiary economic sectors"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_g6ch14_three_sectors_1",
+                    "criterion": "Names the primary sector as one of the three main sectors of the economy.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_g6ch14_three_sectors",
-                    "criterion": "Names the three main sectors: primary, secondary and tertiary.",
-                    "isRequired": true,
-                    "lexical": "never",
-                    "acceptedPhrasings": [
-                      {
-                        "all": [
-                          [
-                            "main"
-                          ],
-                          [
-                            "primar*"
-                          ],
-                          [
-                            "tertia*"
-                          ],
-                          [
-                            "sector*"
-                          ]
-                        ],
-                        "lemma": true,
-                        "generated": true
-                      }
-                    ]
+                    "id": "chk_g6ch14_three_sectors_2",
+                    "criterion": "Names the secondary sector as one of the three main sectors of the economy.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_g6ch14_three_sectors_3",
+                    "criterion": "Names the tertiary sector as one of the three main sectors of the economy.",
+                    "isRequired": false,
+                    "lexical": "never"
                   }
                 ],
                 "misconceptionIds": []
@@ -254,28 +261,32 @@
               "page": 196,
               "quote": "they can be grouped together or",
               "supports": [
-                "g6ch14_t1c1_kp2"
+                "g6ch14_t1c1_kp2",
+                "g6ch14_t1c1_kp2b"
               ]
             },
             {
               "page": 196,
               "quote": "classified into broader groups called economic sectors",
               "supports": [
-                "g6ch14_t1c1_kp2"
+                "g6ch14_t1c1_kp2",
+                "g6ch14_t1c1_kp2b"
               ]
             },
             {
               "page": 196,
               "quote": "primary, secondary and",
               "supports": [
-                "g6ch14_t1c1_kp2"
+                "g6ch14_t1c1_kp2",
+                "g6ch14_t1c1_kp2b"
               ]
             },
             {
               "page": 196,
               "quote": "tertiary economic sectors",
               "supports": [
-                "g6ch14_t1c1_kp2"
+                "g6ch14_t1c1_kp2",
+                "g6ch14_t1c1_kp2b"
               ]
             },
             {

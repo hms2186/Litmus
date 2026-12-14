@@ -4296,10 +4296,7 @@
               "assessment": {
                 "requiredEvidence": [
                   "united struggles",
-                  "cultural processes",
-                  "history and fiction",
-                  "folklore and songs",
-                  "popular prints and symbols"
+                  "cultural processes"
                 ],
                 "passRule": "allRequired",
                 "checks": [
@@ -4328,11 +4325,41 @@
                         "generated": true
                       }
                     ]
+                  }
+                ],
+                "misconceptionIds": []
+              }
+            },
+            {
+              "id": "hist2_t6c1_kp2b",
+              "weight": 2,
+              "role": "core",
+              "text": "This sense of collective belonging came partly through the experience of united struggles. But there were also a variety of cultural processes through which nationalism captured people’s imagination. History and fiction, folklore and songs, popular prints and symbols, all played a part in the making of nationalism.",
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
+              "assessment": {
+                "requiredEvidence": [
+                  "history and fiction",
+                  "folklore and songs",
+                  "popular prints and symbols"
+                ],
+                "passRule": "minCount:2",
+                "checks": [
+                  {
+                    "id": "chk_hist2_belong_culture_1",
+                    "criterion": "Names history and fiction as a cultural process that built a sense of belonging.",
+                    "isRequired": false,
+                    "lexical": "never"
                   },
                   {
-                    "id": "chk_hist2_belong_culture",
-                    "criterion": "Names cultural processes that helped: history and fiction, folklore and songs, popular prints and symbols.",
-                    "isRequired": true,
+                    "id": "chk_hist2_belong_culture_2",
+                    "criterion": "Names folklore and songs as a cultural process that built a sense of belonging.",
+                    "isRequired": false,
+                    "lexical": "never"
+                  },
+                  {
+                    "id": "chk_hist2_belong_culture_3",
+                    "criterion": "Names popular prints and symbols as a cultural process that built a sense of belonging.",
+                    "isRequired": false,
                     "lexical": "never"
                   }
                 ],
@@ -4345,9 +4372,9 @@
           "misconceptions": [],
           "verify": [
             { "page": 46, "quote": "Nationalism spreads when people begin to believe that they are all part of the same nation, when they discover some unity that binds them together.", "supports": ["hist2_t6c1_kp1"] },
-            { "page": 46, "quote": "This sense of collective belonging came partly through the experience of united struggles.", "supports": ["hist2_t6c1_kp2"] },
-            { "page": 46, "quote": "But there were also a variety of cultural processes through which nationalism captured people’s imagination.", "supports": ["hist2_t6c1_kp2"] },
-            { "page": 46, "quote": "History and fiction, folklore and songs, popular prints and symbols, all played a part in the making of nationalism.", "supports": ["hist2_t6c1_kp2"] }
+            { "page": 46, "quote": "This sense of collective belonging came partly through the experience of united struggles.", "supports": ["hist2_t6c1_kp2", "hist2_t6c1_kp2b"] },
+            { "page": 46, "quote": "But there were also a variety of cultural processes through which nationalism captured people’s imagination.", "supports": ["hist2_t6c1_kp2", "hist2_t6c1_kp2b"] },
+            { "page": 46, "quote": "History and fiction, folklore and songs, popular prints and symbols, all played a part in the making of nationalism.", "supports": ["hist2_t6c1_kp2", "hist2_t6c1_kp2b"] }
           ]
         },
         {

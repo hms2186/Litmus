@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_10_ch3.json",
-  "sourceSha256": "7d5da00bb7b6e0798e3d88672763f470c9611a932a41e5a7d61d73b70b715590",
+  "sourceSha256": "8bf5767326f8ac313cec6a4c6bbead0e040282560c901f3bf66e1994ada8d7e5",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -634,7 +634,7 @@
       "sourcePages": [
         21
       ],
-      "conceptHash": "4f762d48b687c567948aaf25937be34b2fa6159971637cb699f3c458221a78d3",
+      "conceptHash": "e2d2243b7d0405e56e4565332539bed94ae4c199ee45b1c779d0ca20ccbf8ca3",
       "cardText": "Water scarcity is not only about quantity. An area may have enough water to meet people's needs but still suffer from water scarcity because of bad quality of water. Even where water is ample, much of it may be polluted by domestic and industrial wastes, chemicals, pesticides and fertilisers used in agriculture, making it hazardous for human use. The Jal Jeevan Mission aims to give every rural household an assured supply of potable piped water at 55 litres per capita per day.",
       "hint": "Can a place with plenty of water still face scarcity? What pollutes the water?",
       "probe": "How can a region with sufficient water still suffer from water scarcity?",
@@ -694,7 +694,8 @@
           "weight": 2,
           "scored": true,
           "passRule": {
-            "kind": "allRequired"
+            "kind": "minCount",
+            "n": 2
           },
           "followUp": "What pollutes water and makes it unsafe to use?",
           "requiredEvidence": [
@@ -704,31 +705,32 @@
           ],
           "checks": [
             {
-              "id": "chk_geo3_pollutants",
-              "criterion": "Names sources of water pollution: domestic and industrial wastes, chemicals, pesticides and fertilisers used in agriculture, making water hazardous for human use.",
-              "isRequired": true,
+              "id": "chk_geo3_pollutants_1",
+              "criterion": "Names domestic wastes as a source of water pollution.",
+              "isRequired": false,
               "lexical": "never",
-              "followUp": "What pollutes water and makes it unsafe to use?",
-              "acceptedPhrasings": [
-                {
-                  "all": [
-                    [
-                      "pollut*"
-                    ],
-                    [
-                      "domest*"
-                    ],
-                    [
-                      "pestic*"
-                    ],
-                    [
-                      "hazard*"
-                    ]
-                  ],
-                  "lemma": true,
-                  "generated": true
-                }
-              ]
+              "followUp": "What pollutes water and makes it unsafe to use?"
+            },
+            {
+              "id": "chk_geo3_pollutants_2",
+              "criterion": "Names industrial wastes as a source of water pollution.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What pollutes water and makes it unsafe to use?"
+            },
+            {
+              "id": "chk_geo3_pollutants_3",
+              "criterion": "Names chemicals as a source of water pollution.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What pollutes water and makes it unsafe to use?"
+            },
+            {
+              "id": "chk_geo3_pollutants_4",
+              "criterion": "Names pesticides and fertilisers from agriculture as a source of water pollution.",
+              "isRequired": false,
+              "lexical": "never",
+              "followUp": "What pollutes water and makes it unsafe to use?"
             }
           ],
           "misconceptionIds": []
@@ -764,7 +766,10 @@
         {
           "id": "lnk_geo3_pollution_to_scarcity",
           "linksChecks": [
-            "chk_geo3_pollutants",
+            "chk_geo3_pollutants_1",
+            "chk_geo3_pollutants_2",
+            "chk_geo3_pollutants_3",
+            "chk_geo3_pollutants_4",
             "chk_geo3_quality_scarcity"
           ],
           "criterion": "Connects pollution by wastes, chemicals, pesticides and fertilisers to water becoming hazardous and scarce despite being ample.",
@@ -785,7 +790,10 @@
         "a": [
           [
             "chk_geo3_quality_scarcity",
-            "chk_geo3_pollutants"
+            "chk_geo3_pollutants_1",
+            "chk_geo3_pollutants_2",
+            "chk_geo3_pollutants_3",
+            "chk_geo3_pollutants_4"
           ]
         ],
         "b": [
