@@ -449,8 +449,6 @@ private struct ProfilePickerPanel: View {
     @ObservedObject private var store = ProfileStore.shared
     var close: () -> Void
     @State private var showAdd = false
-    @State private var newAvatar: Int?
-    @State private var newMonogramSeed: Int?
     @State private var pendingDelete: LearnerProfile?
 
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
@@ -459,27 +457,26 @@ private struct ProfilePickerPanel: View {
     private var cell: CGFloat { isPhone ? 76 : 104 }
     private var columns: [GridItem] { Array(repeating: GridItem(.fixed(cell), spacing: isPhone ? 12 : 22), count: 3) }
 
-    private func addProfileFlow(asSheet: Bool) -> some View {
-        OnboardingView(
-                initialName: "",
-                initialAcademicYear: "Grade 10",
-                initialNationality: "India",
-                onSave: { name, year, nationality, curriculum in
-                    store.add(name: name, grade: year, nationality: nationality, curriculum: curriculum, avatar: newAvatar, monogramSeed: newMonogramSeed)
-                    showAdd = false
-                    close()
-                    // A new learner gets the tour too
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(500))
-                        NotificationCenter.default.post(name: .litmusReplayTour, object: nil)
-                    }
-                },
-                onDismiss: { showAdd = false },
-                onAvatarChosen: { newAvatar = $0 },
-                onMonogramSeedChosen: { newMonogramSeed = $0 },
-                showsBackChevron: true,
-                asSheet: asSheet
-            )
+    /// The same setup as a first launch; the answers become a new learner. Back on its first screen leaves.
+    private var addProfileFlow: some View {
+        WelcomeView(
+            onGetStarted: { name, grade, minutes in
+                // With no name there are no initials to draw, so one of the characters is picked
+                store.add(name: name, grade: "Grade \(grade)", nationality: "India", curriculum: "NCERT",
+                          avatar: name.isEmpty ? nil : ProfileAvatar.monogram, monogramSeed: Int.random(in: 0..<1000))
+                // The daily goal belongs to the profile that was just made
+                UserDefaults.standard.set(minutes, forKey: "learner_daily_goal_minutes")
+                store.captureActive()
+                showAdd = false
+                close()
+                // A new learner gets the tour too
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(500))
+                    NotificationCenter.default.post(name: .litmusReplayTour, object: nil)
+                }
+            },
+            onCancel: { showAdd = false }
+        )
     }
 
     var body: some View {
@@ -491,9 +488,7 @@ private struct ProfilePickerPanel: View {
         }
         .padding(isPhone ? 16 : 24)
         .preferredColorScheme(.dark)
-        // A phone shows it as the system's own sheet; an iPad as a full screen page
-        .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false) }
-        .sheet(isPresented: Binding(get: { showAdd && isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: true) }
+        .fullScreenCover(isPresented: $showAdd) { addProfileFlow }
         .confirmationDialog("Delete this profile?", isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { profile in
             Button("Delete \(profile.name.isEmpty ? "profile" : profile.name)", role: .destructive) { store.delete(profile) }

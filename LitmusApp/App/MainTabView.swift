@@ -104,32 +104,32 @@ struct MainTabView: View {
 
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
-    private func onboardingView(asSheet: Bool) -> some View {
-        OnboardingView(
-                        initialName: learnerName,
-                        initialAcademicYear: learnerGrade,
-                        initialNationality: learnerNationality,
-                        onSave: { name, year, nationality, curriculum in
-                            withAnimation(AppMotionSystem.interactiveSpring) {
-                                learnerName = name
-                                learnerGrade = year
-                                learnerNationality = nationality
-                                learnerCurriculum = curriculum
-                                studentCountry = StudentCountry.from(nationality: nationality)
-                                hasCompletedOnboarding = true
-                                showOnboarding = false
-                            }
-                        },
-                        onDismiss: {
-                            withAnimation(AppMotionSystem.interactiveSpring) {
-                                hasCompletedOnboarding = true
-                                showOnboarding = false
-                            }
-                        },
-                        onAvatarChosen: { UserDefaults.standard.set($0, forKey: "learner_avatar") },
-                        onMonogramSeedChosen: { UserDefaults.standard.set($0, forKey: "learner_monogram_color") },
-                        asSheet: asSheet
-                    )
+    /// First-time setup. What is answered becomes this learner's profile.
+    private var welcomeView: some View {
+        WelcomeView(
+            onGetStarted: { name, grade, minutes in
+                // With no name there are no initials to draw, so the original picture is used
+                UserDefaults.standard.set(name.isEmpty ? 0 : ProfileAvatar.monogram, forKey: "learner_avatar")
+                UserDefaults.standard.set(Int.random(in: 0..<1000), forKey: "learner_monogram_color")
+                withAnimation(AppMotionSystem.interactiveSpring) {
+                    learnerName = name
+                    learnerGrade = "Grade \(grade)"
+                    learnerNationality = "India"
+                    learnerCurriculum = "NCERT"
+                    studentCountry = .india
+                    dailyGoalMinutes = minutes
+                    hasCompletedOnboarding = true
+                    showOnboarding = false
+                }
+                ProfileStore.shared.captureActive()
+            },
+            onRestored: {
+                withAnimation(AppMotionSystem.interactiveSpring) {
+                    hasCompletedOnboarding = true
+                    showOnboarding = false
+                }
+            }
+        )
     }
 
     /// The end-of-lap screen: the system's sheet on an iPhone (as first-time setup is), a full card on iPad
@@ -315,25 +315,13 @@ struct MainTabView: View {
                 }
             }
         }
-        // iPhone: the first-time setup is the system's own sheet, over a plain backdrop so the dashboard never shows
+        // First-time setup covers the whole app; the dashboard never shows behind it
         .overlay {
-            if showOnboarding && isPhone {
-                AppBackground()
-                    .ignoresSafeArea()
+            if showOnboarding {
+                welcomeView
+                    .ignoresSafeArea(.keyboard)
                     .transition(.opacity)
-            }
-        }
-        .sheet(isPresented: Binding(get: { showOnboarding && isPhone }, set: { _ in })) {
-            onboardingView(asSheet: true)
-        }
-        .overlay {
-            if showOnboarding && !isPhone {
-                ZStack {
-                    Color.black.ignoresSafeArea()
-                    onboardingView(asSheet: false)
-                }
-                .transition(.opacity)
-                .accessibilityAddTraits(.isModal)
+                    .accessibilityAddTraits(.isModal)
             }
         }
         .sheet(isPresented: Binding(get: { showCongratulations && isPhone }, set: { _ in })) {

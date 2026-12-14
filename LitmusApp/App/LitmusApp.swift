@@ -153,6 +153,7 @@ private struct LaunchScene: View {
             Color.black.ignoresSafeArea()
             if showDashboard {
                 MainTabView()
+                    .environment(\.launchSplashVisible, showSplash)
                     // The other learner's own progress store, and a new identity so no state carries over; the old
                     // dashboard fades out as the new one fades in, inside the switch's single animation
                     .modelContainer(LitmusApp.container(for: profiles.activeStorageKey))
