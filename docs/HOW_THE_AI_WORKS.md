@@ -129,9 +129,10 @@ What a rule may do: lift a model "no", "not sure" or "left out" on a **required 
 *lexical*. It cannot create "Mastered" (the best result is "Likely mastered"), it is skipped when the student stated a
 misconception on that key point, and it never fires for a different concept.
 
-A rule reads words, not their order, so no rule ticks a point where the order is the claim: a comparison, "from … to",
-one side set against another ("while", "but"), a share or a rank, two directions of change, or a proportion
-(`RubricMatrix.dependsOnWordOrder`, 334 of the checks with rules). There the model alone decides.
+A rule reads words, not their order. On a point where the order is the claim (a comparison, "from … to", one side set
+against another with "while" or "but", a share or a rank, two directions of change, a proportion:
+`RubricMatrix.dependsOnWordOrder`, 334 of the checks with rules) a matching rule ticks nothing by itself: the model is
+asked "whole point, part of it, or not at all?", and only "whole point" lets the rule tick.
 
 Two kinds of rules exist:
 

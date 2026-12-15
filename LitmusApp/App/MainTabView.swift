@@ -18,6 +18,7 @@ struct MainTabView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
     @Environment(\.litmusCanvasWidth) private var canvasWidth
+    @Environment(\.launchSplashVisible) private var splashVisible
     @StateObject private var feedback = FeedbackViewModel(transport: LitmusApp.transport)
     @AppStorage("hasCompletedSuperLicenseOnboarding") private var hasCompletedOnboarding = false
 
@@ -105,12 +106,11 @@ struct MainTabView: View {
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
     /// First-time setup. What is answered becomes this learner's profile.
-    private var welcomeView: some View {
+    private func welcomeView(asSheet: Bool) -> some View {
         WelcomeView(
-            onGetStarted: { name, grade, minutes in
-                // With no name there are no initials to draw, so the original picture is used
-                UserDefaults.standard.set(name.isEmpty ? 0 : ProfileAvatar.monogram, forKey: "learner_avatar")
-                UserDefaults.standard.set(Int.random(in: 0..<1000), forKey: "learner_monogram_color")
+            onGetStarted: { name, avatar, monogramSeed, grade, minutes in
+                UserDefaults.standard.set(avatar, forKey: "learner_avatar")
+                UserDefaults.standard.set(monogramSeed, forKey: "learner_monogram_color")
                 withAnimation(AppMotionSystem.interactiveSpring) {
                     learnerName = name
                     learnerGrade = "Grade \(grade)"
@@ -128,7 +128,8 @@ struct MainTabView: View {
                     hasCompletedOnboarding = true
                     showOnboarding = false
                 }
-            }
+            },
+            asSheet: asSheet
         )
     }
 
@@ -315,14 +316,25 @@ struct MainTabView: View {
                 }
             }
         }
-        // First-time setup covers the whole app; the dashboard never shows behind it
+        // First-time setup covers the whole app; the dashboard never shows behind it. An iPhone uses the system's own
+        // sheet over a plain backdrop, an iPad its own card
         .overlay {
             if showOnboarding {
-                welcomeView
-                    .ignoresSafeArea(.keyboard)
-                    .transition(.opacity)
-                    .accessibilityAddTraits(.isModal)
+                if isPhone {
+                    AppBackground()
+                        .ignoresSafeArea()
+                        .transition(.opacity)
+                } else {
+                    welcomeView(asSheet: false)
+                        .ignoresSafeArea(.keyboard)
+                        .transition(.opacity)
+                        .accessibilityAddTraits(.isModal)
+                }
             }
+        }
+        // Held until the launch animation is gone: a sheet would otherwise rise over it
+        .sheet(isPresented: Binding(get: { showOnboarding && isPhone && !splashVisible }, set: { _ in })) {
+            welcomeView(asSheet: true)
         }
         .sheet(isPresented: Binding(get: { showCongratulations && isPhone }, set: { _ in })) {
             congratulationsView(asSheet: true)

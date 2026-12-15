@@ -458,12 +458,11 @@ private struct ProfilePickerPanel: View {
     private var columns: [GridItem] { Array(repeating: GridItem(.fixed(cell), spacing: isPhone ? 12 : 22), count: 3) }
 
     /// The same setup as a first launch; the answers become a new learner. Back on its first screen leaves.
-    private var addProfileFlow: some View {
+    private func addProfileFlow(asSheet: Bool) -> some View {
         WelcomeView(
-            onGetStarted: { name, grade, minutes in
-                // With no name there are no initials to draw, so one of the characters is picked
+            onGetStarted: { name, avatar, monogramSeed, grade, minutes in
                 store.add(name: name, grade: "Grade \(grade)", nationality: "India", curriculum: "NCERT",
-                          avatar: name.isEmpty ? nil : ProfileAvatar.monogram, monogramSeed: Int.random(in: 0..<1000))
+                          avatar: avatar, monogramSeed: monogramSeed)
                 // The daily goal belongs to the profile that was just made
                 UserDefaults.standard.set(minutes, forKey: "learner_daily_goal_minutes")
                 store.captureActive()
@@ -475,7 +474,8 @@ private struct ProfilePickerPanel: View {
                     NotificationCenter.default.post(name: .litmusReplayTour, object: nil)
                 }
             },
-            onCancel: { showAdd = false }
+            onCancel: { showAdd = false },
+            asSheet: asSheet
         )
     }
 
@@ -488,7 +488,9 @@ private struct ProfilePickerPanel: View {
         }
         .padding(isPhone ? 16 : 24)
         .preferredColorScheme(.dark)
-        .fullScreenCover(isPresented: $showAdd) { addProfileFlow }
+        // A phone shows it as the system's own sheet; an iPad as a full screen page
+        .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false) }
+        .sheet(isPresented: Binding(get: { showAdd && isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: true) }
         .confirmationDialog("Delete this profile?", isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { profile in
             Button("Delete \(profile.name.isEmpty ? "profile" : profile.name)", role: .destructive) { store.delete(profile) }

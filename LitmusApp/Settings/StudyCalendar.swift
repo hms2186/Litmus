@@ -91,6 +91,8 @@ struct StudyCalendarSheet: View {
     @Environment(\.appReduceMotion) private var reduceMotion
     @State private var monthOffset = 0
     @State private var selected: Date?
+    /// The least height the upright layout needs; it grows with the text, so large text scrolls instead of being cut off
+    @ScaledMetric private var roomNeeded: CGFloat = 560
 
     /// Opens on the month of `day`, with that day chosen
     init(day: Date = Date()) {
@@ -158,12 +160,21 @@ struct StudyCalendarSheet: View {
                     }
                     .padding(.horizontal, 20)
                 } else {
-                    VStack(spacing: 12) {
-                        header.padding(.horizontal, 20)
-                        FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays).padding(.horizontal, 20)
-                        // The month grid fills the sheet's width, as in Apple's Calendar
-                        monthGrid.padding(.horizontal, 12)
-                        dayDetail.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20)
+                    // In a scroll view, so the month starts under the title bar whatever height the sheet first offers:
+                    // a page sheet opened on an iPad on its side offered too little and pushed the month up behind the bar.
+                    // The grid takes the height left over; with less room than it needs, the sheet scrolls
+                    GeometryReader { sheet in
+                        ScrollView(showsIndicators: false) {
+                            VStack(spacing: 12) {
+                                header.padding(.horizontal, 20)
+                                FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays).padding(.horizontal, 20)
+                                // The month grid fills the sheet's width, as in Apple's Calendar
+                                monthGrid.padding(.horizontal, 12)
+                                dayDetail.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20)
+                            }
+                            .frame(height: max(sheet.size.height, roomNeeded), alignment: .top)
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
                     }
                 }
             }

@@ -1530,3 +1530,44 @@ maintenance) and the app builds.
 were not used to choose it, but neither had an answer it accepted, so they show it did no harm there and not how often it
 helps. Each re-read costs up to three extra model calls. No student speech and no look at the app screens.
 
+## 8zk. Word rules ticked statements said the wrong way round (2026-12-14)
+
+**The fault.** A word rule asks for certain words in one sentence. It does not read their order, so "Kerala has a much
+lower infant mortality rate than Haryana" and the same sentence with the states swapped look alike to it. By the wording
+of the criterion (comparisons, "from … to", "while"/"but", shares and ranks, two directions of change, proportions), 334
+of the 3,159 checks with a rule are exposed, 279 of them core.
+
+**Test.** For 93 of those checks, one statement with the sides swapped or reversed and one correct statement in a
+student's words. The rules alone ticked **38 of the wrong ones** and only 21 of the correct ones. All four hand-written
+rules on these checks also ticked a wrong version.
+
+**Three fixes compared.**
+
+| Fix | Wrong ones ticked | Recorded correct passes lost (of 12 that depended on such a tick) |
+|---|---|---|
+| Ignore rules on these checks | 1 | 11 |
+| Rule must keep the criterion's word order | 4 to 5 | about 9 (estimated on recorded results) |
+| **Rule ticks only if the model agrees** (used) | 1 | 2 |
+
+**Change** (`dependsOnWordOrder`, `ruleMatchesTheModelAgrees`). On these checks a rule match is put to the model as
+"whole point, part of it, or not at all?" (the question of 8zj), and ticks only on "whole point". One more model call,
+only when a rule fits such a point the model had refused. No lesson data changed.
+
+**Through the whole grader:**
+
+| | Before | After |
+|---|---|---|
+| Wrong-way statements with the point ticked (93) | 38 | 1 |
+| Correct statements with the point ticked (93) | 82 | 82 |
+| Recorded answers that passed with such a tick (12) | 12 | 10 |
+
+The change only takes ticks away, so only the 15 recorded answers that had such a tick were re-run; the standing
+benchmark answers among them pass as before.
+
+**What is left.** One wrong-way statement is ticked by the model itself (net sown area and gross cropped area swapped).
+The two lost passes give Kerala against Haryana in figures (6 against 28) and the model will not take that as "much
+lower". Criteria whose order matters without any of those words (who eats whom) are not covered. The statements were
+written by the developer; no student speech and no device.
+
+**Checks.** Unit suites pass, with seven new grading checks, and the app builds.
+

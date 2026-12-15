@@ -759,6 +759,18 @@ for (id, _) in GradingCoordinator.catalog(decentral) { unticked[id] = CheckResul
 let reversed = RubricMatrix.supportWithPhrasing(&unticked, concept: decentral, catalog: GradingCoordinator.catalog(decentral), transcript: "Decentralisation means taking power away from local government and giving it to Central and State governments.", keywordStuffing: false)
 expect(!reversed.contains("chk_ch2_decentralisation_def"), "O4 the same words said the other way round are not ticked", "\(reversed)")
 
+expect(RubricMatrix.ruleMatchesNeedingTheModel(unticked, concept: decentral, catalog: GradingCoordinator.catalog(decentral), transcript: "Decentralisation means taking power away from local government and giving it to Central and State governments.", keywordStuffing: false) == ["chk_ch2_decentralisation_def"], "O5 but the rule's match is put to the model")
+func ruleWithModel(_ degree: String) async -> GradingOutcome? {
+    outcome(await grade("Decentralisation means taking power away from the Central and State governments and giving it to local government.", decentral, civics2, { style, ids, prompt in
+        if prompt.hasPrefix("POINT\n") { return degree }
+        return try await standard(["chk_relevance": true])(style, ids, prompt)
+    }))
+}
+var asked = await ruleWithModel("A")
+expect(asked?.results["chk_ch2_decentralisation_def"]?.state == .yes && asked?.results["chk_ch2_decentralisation_def"]?.source == .lexical && asked?.log.ruleAsked == ["chk_ch2_decentralisation_def"], "O6 the rule ticks when the model agrees", show(asked))
+asked = await ruleWithModel("C")
+expect(asked != nil && asked?.results["chk_ch2_decentralisation_def"]?.state != .yes && asked?.log.ruleAsked == ["chk_ch2_decentralisation_def"], "O7 and not when it does not", show(asked))
+
 func phrasingResults(misconception: CheckState = .no, corrected: Bool = false) -> ResultSet {
     var results: ResultSet = [:]
     for (id, check) in verticalCatalog {

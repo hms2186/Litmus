@@ -97,6 +97,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Those points read three more ways, and the ones every reading accepted.
     var reread: [String] = []
     var rereadAccepted: [String] = []
+    /// Points where a word rule fitted and the model was asked before it could tick them.
+    var ruleAsked: [String] = []
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
     var rechecked: [String] = []
     /// Core checks asked again on the sentences holding their textbook phrases, and the ones that became yes.
@@ -227,9 +229,10 @@ nonisolated struct GradingCoordinator: Sendable {
                                                                     keywordStuffing: log.keywordStuffing)
         }
         if settings.phrasingSupport {
+            let agreed = await ruleMatchesTheModelAgrees(results, concept: concept, catalog: catalog, transcript: answer, deadline: deadline, log: &log)
             log.phrasingSupported = RubricMatrix.supportWithPhrasing(&results, concept: concept, catalog: catalog, transcript: answer,
                                                                      keywordStuffing: log.keywordStuffing,
-                                                                     includeGenerated: settings.generatedPhrasing)
+                                                                     includeGenerated: settings.generatedPhrasing, modelAgrees: agreed)
         }
         dropUnbackedYeses(&results, concept: concept, transcript: answer, log: &log)
         log.itemsConfirmed = RubricMatrix.confirmNamedItems(&results, concept: concept, transcript: answer)
@@ -631,6 +634,29 @@ nonisolated struct GradingCoordinator: Sendable {
             results[id]?.quoteCheck = .proven
             log.textbookFlipped.append(id)
         }
+    }
+
+    // MARK: - A rule match on a point where word order matters
+
+    /// A word rule reads words, not their order. On a point that says which side is which, the model is asked whether the
+    /// answer states the whole point, and only then may the rule tick it.
+    private func ruleMatchesTheModelAgrees(_ results: ResultSet, concept: CompiledConcept, catalog: [String: GradableCheck],
+                                           transcript: String, deadline: ContinuousClock.Instant, log: inout GradingLog) async -> Set<String> {
+        let waiting = RubricMatrix.ruleMatchesNeedingTheModel(results, concept: concept, catalog: catalog, transcript: transcript,
+                                                              keywordStuffing: log.keywordStuffing, includeGenerated: settings.generatedPhrasing)
+        guard !waiting.isEmpty, transport.isReady else { return [] }
+        let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
+        var agreed: Set<String> = []
+        for id in waiting.prefix(GradingSettings.maxRereads) {
+            let left = Self.seconds(until: deadline)
+            guard left > 0, let check = catalog[id] else { continue }
+            log.ruleAsked.append(id)
+            log.modelCalls += 1
+            if let yes = try? await Self.withTimeout(left, { try await grader.saysWholePoint(check.criterion, transcript: transcript) }), yes {
+                agreed.insert(id)
+            }
+        }
+        return agreed
     }
 
     // MARK: - Three more readings of a turned-down quote

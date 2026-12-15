@@ -799,8 +799,9 @@ struct HomeView: View {
             let list = term.isEmpty ? all : all.filter { $0.chapterName.localizedCaseInsensitiveContains(term) }
             let tileSide = chapterTileSide
             let innerRadius = chapterCardCornerRadius
-            // The gap between tiles equals the bezel around them, so the spacing reads as one even rhythm (HIG: consistent spacing)
-            let glassPadding = isPhoneWidth ? min(max(innerRadius * 0.52, 10), 16) : chapterTileSpacing
+            // The gap between tiles equals the bezel around them on every device, so the spacing reads as one even rhythm
+            // (HIG: consistent spacing)
+            let glassPadding = chapterTileSpacing
             let outerRadius = innerRadius + glassPadding
             // The glass dock is the width of the screen's content, with a uniform concentric bezel around the scrolling tiles
             ScrollView(.horizontal, showsIndicators: false) {
@@ -822,7 +823,7 @@ struct HomeView: View {
             .scrollTargetBehavior(.viewAligned)
             .padding(glassPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // Sweet-spot concentric geometry: outerRadius = innerRadius + glassPadding (clamped 10–16 pt)
+            // Concentric geometry: outerRadius = innerRadius + glassPadding
             .litmusGlassBackdrop(clear: true, in: RoundedRectangle(cornerRadius: outerRadius, style: .continuous))
             .coachTarget(.chapters, cornerRadius: outerRadius)
             .overlay {

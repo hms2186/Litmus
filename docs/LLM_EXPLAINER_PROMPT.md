@@ -107,8 +107,9 @@ and `TranscriptCleaner` (misspelt chapter words); typed answers are not touched.
   optional `lemma`). A rule can lift only a required key-point check whose model result was not "yes", never when the
   student stated that key point's misconception, never for a keyword list, and never above "Likely mastered" (lifted checks
   are stored as *lexical*). In an answer of 90 words or fewer a derived rule also needs a telling word of every part of
-  the criterion (`hearsEveryPart`), so a half answer is not ticked by it. No rule ticks a criterion whose meaning depends on
-  word order (comparisons, from/to, "while", shares and ranks; `dependsOnWordOrder`, 334 checks): the model decides those. Hand-written rules cover Civics Class 10 chapters 1 and 2; every other chapter has rules derived by
+  the criterion (`hearsEveryPart`), so a half answer is not ticked by it. On a criterion whose meaning depends on
+  word order (comparisons, from/to, "while", shares and ranks; `dependsOnWordOrder`, 334 checks) a rule match ticks only if the
+  model also answers "whole point" to a three-way question. Hand-written rules cover Civics Class 10 chapters 1 and 2; every other chapter has rules derived by
   `Tools/derive_phrasings.py` from the chapter's own text and kept only if they pass a gate (fires on the key point's sentence;
   silent on misconception sentences, sibling key points and 60 sampled sentences of other concepts). Settings:
   `phrasingSupport` (all) and `generatedPhrasing` (derived only), both on.

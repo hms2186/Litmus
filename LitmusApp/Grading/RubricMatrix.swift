@@ -311,7 +311,8 @@ nonisolated enum RubricMatrix {
         transcript: String,
         keywordStuffing: Bool,
         round: Int = 0,
-        includeGenerated: Bool = true
+        includeGenerated: Bool = true,
+        modelAgrees: Set<String> = []
     ) -> [String] {
         // The coordinator passes its own keyword-stuffing verdict; checking again (and refusing a term list, which can meet no criterion) keeps this safe when called alone.
         guard !keywordStuffing, !CodeGrader.isKeywordStuffing(transcript), !CodeGrader.isTermList(transcript) else { return [] }
@@ -335,8 +336,8 @@ nonisolated enum RubricMatrix {
                 guard let current = results[check.id], current.state != .yes,
                       current.source == .model || current.source == .omitted,
                       let gradable = catalog[check.id], gradable.kind == .keyPoint, !gradable.phrasings.isEmpty,
-                      // A rule reads words, not their order, so it never ticks a point that says which side is which
-                      !dependsOnWordOrder(gradable.criterion) else { continue }
+                      // A rule reads words, not their order: on a point that says which side is which the model must agree
+                      !dependsOnWordOrder(gradable.criterion) || modelAgrees.contains(check.id) else { continue }
                 let everyPartHeard = !isShort || hearsEveryPart(of: gradable.criterion, in: heard)
                 guard statements.indices.contains(where: { index in
                           gradable.phrasings.contains { rule in
@@ -354,6 +355,15 @@ nonisolated enum RubricMatrix {
             }
         }
         return changed
+    }
+
+    /// The points where a rule fits the answer but may tick only if the model agrees (`dependsOnWordOrder`).
+    static func ruleMatchesNeedingTheModel(_ results: ResultSet, concept: CompiledConcept, catalog: [String: GradableCheck], transcript: String,
+                                           keywordStuffing: Bool, includeGenerated: Bool = true) -> [String] {
+        var trial = results
+        return supportWithPhrasing(&trial, concept: concept, catalog: catalog, transcript: transcript, keywordStuffing: keywordStuffing,
+                                   includeGenerated: includeGenerated, modelAgrees: Set(catalog.keys))
+            .filter { catalog[$0].map { dependsOnWordOrder($0.criterion) } == true }
     }
 
     /// True when the same words said the other way round would be a different claim: a comparison, "from … to", one thing
