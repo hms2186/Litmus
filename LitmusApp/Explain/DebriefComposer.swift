@@ -67,7 +67,7 @@ nonisolated enum DebriefComposer {
 
     static func rows(report: EvaluationReport, outcome: EvaluationOutcome?, concept: CompiledConcept?, answers: [String],
                      points: LessonPoints? = nil) -> DebriefRows {
-        let report = withoutRepeats(report, concept: concept)
+        let report = withoutTermAdviceOnTopic(withoutRepeats(report, concept: concept), concept: concept, answers: answers)
         let passing: Bool
         switch outcome {
         case .mastered?, .likelyMastered?: passing = true
@@ -86,6 +86,12 @@ nonisolated enum DebriefComposer {
             let could = couldSay(points, startsOver: startsOver)
             missing = report.corrections.isEmpty ? could : missing + "\n\nAlso needed to pass:" + could.drop { $0 != "\n" }
         }
+        // A wrong idea that no listed misconception covers: the student's sentence beside the textbook's, ahead of what
+        // is still needed
+        if !passing, report.corrections.isEmpty, !report.disputed.isEmpty {
+            let lines = report.disputed.map { "You said “\(whole($0.said))”. The textbook says: “\(whole($0.book))”." }
+            missing = (lines.count == 1 ? lines[0] : list("", lines)) + "\n\n" + missing
+        }
         return DebriefRows(
             missing: missing,
             vague: vagueLine(report, firstGap: gaps.first, passing: passing, concept: concept),
@@ -102,6 +108,18 @@ nonisolated enum DebriefComposer {
         if !(report.missing + report.corrections + report.conflicts).isEmpty {
             trimmed.vague = report.vague.filter { !links.contains($0) }
         }
+        return trimmed
+    }
+
+    /// The check on chapter words only counts words from the chapter's own word list. An answer about the topic that uses
+    /// other words (a wrong idea about pitch, say) is not told to "use an important word": the advice stays only when no
+    /// sentence of the answer shares two content words with the topic's key ideas.
+    private static func withoutTermAdviceOnTopic(_ report: EvaluationReport, concept: CompiledConcept?, answers: [String]) -> EvaluationReport {
+        guard let concept, report.vague.contains(where: { $0.hasPrefix("The answer correctly uses at least one term") }) else { return report }
+        let topic = concept.keyPoints.flatMap { $0.checks.map(\.criterion) + $0.requiredEvidence }
+        guard quote(matching: topic, in: answers) != nil else { return report }
+        var trimmed = report
+        trimmed.vague = report.vague.filter { !$0.hasPrefix("The answer correctly uses at least one term") }
         return trimmed
     }
 

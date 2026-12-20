@@ -144,7 +144,8 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.relevanceScore = 1
         content.categoryIdentifier = Category.focus
         content.threadIdentifier = "litmus.session"
-        content.userInfo = ["url": "litmus://explain"]
+        // With no topic there is nothing to explain yet: the app opens where the session ended
+        content.userInfo = ["url": topic.trimmingCharacters(in: .whitespaces).isEmpty ? "litmus://timer" : "litmus://explain"]
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)
         try? await center.add(UNNotificationRequest(identifier: ID.focus, content: content, trigger: trigger))
     }
@@ -155,7 +156,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// "+5 Min Break": one more notice when the break is over
-    private func scheduleBreakOver() async {
+    private func scheduleBreakOver(opening url: String) async {
         let content = UNMutableNotificationContent()
         content.title = "Break Complete"
         content.body = "Your 5-minute break has finished."
@@ -163,7 +164,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.interruptionLevel = .timeSensitive
         content.categoryIdentifier = Category.focus
         content.threadIdentifier = "litmus.session"
-        content.userInfo = ["url": "litmus://explain"]
+        content.userInfo = ["url": url]
         try? await center.add(UNNotificationRequest(identifier: ID.breakOver, content: content,
                                                     trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5 * 60, repeats: false)))
     }
@@ -293,7 +294,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         case UNNotificationDefaultActionIdentifier:
             if let text, let url = URL(string: text) { UIApplication.shared.open(url, options: [:], completionHandler: nil) }
         case Action.breakFive:
-            await scheduleBreakOver()
+            await scheduleBreakOver(opening: text ?? "litmus://explain")
         case Action.snoozeDaily:
             try? await center.add(UNNotificationRequest(identifier: ID.dailySnooze, content: dailyContent(),
                                                         trigger: UNTimeIntervalNotificationTrigger(timeInterval: 30 * 60, repeats: false)))

@@ -69,7 +69,9 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4
    words, a full statement with a verb, found verbatim in the answer, and then confirmed by the model reading the quote
    in its context. A misconception flag is confirmed two-sided (does the quote take the wrong side, the right side or
-   neither). A sentence copied whole from the card is never counted as a wrong idea. A "yes" that fails any step is
+   neither). A sentence copied whole from the card is never counted as a wrong idea, nor are six or more words of one card
+   sentence said nearly word for word (`CodeGrader.isBooksRun`; leaving out a "not" or a limit such as "some" turns
+   this off). A "yes" that fails any step is
    thrown out.
    A core check that is still not met, although the answer holds every textbook phrase for it word for word, is asked
    once more with only the sentences holding those phrases (`lookAtTextbookSentences`). A half answer lacks a phrase,
@@ -77,6 +79,15 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
    when the answer says the parts in different sentences: the model reads one sentence for each part together
    (`RubricMatrix.sentences(speakingToEachPartOf:topic:in:)`). The words of the topic's own name do not count as saying
    a part, and an answer that leaves a part out has no sentence for it.
+   A key point the model said "yes" to with a genuine quote, and then declined when it read that quote alone, still counts if
+   the quoted statement holds every textbook phrase for the check (no negation just before a phrase). It is kept as an
+   unproven "yes", so the answer can reach "Likely mastered" but never "Mastered" (`keepYesOnTextbookPhrasesInQuote`).
+   An answer that is the topic's whole study text, word for word, with nothing left out or added, counts as saying every
+   core point, and is not treated as keyword stuffing for listing a lot (`CodeGrader.isWholeCard`,
+   `copiedCardCounts`). One changed or missing sentence turns this off. It does nothing for answers in a student's own
+   words.
+   The off-topic test counts the chapter's words in the answer; a word of seven letters or more also counts in another
+   form with the same first seven letters ("pilgrims" for "pilgrimage").
    A point that gives examples ("benefits such as job security, fixed hours or pensions") and that the model refused,
    although the answer names at least two of them, is left open so the app asks a follow-up. It never passes anything.
 8. **Evidence lift (code, `RubricMatrix.supportWithEvidence`).** If the model said "no" but the student's own sentence
@@ -95,6 +106,12 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
     point to pass and no stated misconception; supporting points left out are listed, not held against the student.
     One clarification round is allowed when something is unclear.
 11. **Feedback.** The review screen shows what was missing, vague and right, using the student's own quoted words.
+    **A wrong idea no stored mistake covers (model, `ModelGrader.textbookAgainst`).** When an answer does not pass, no stored
+    misconception fits it, and its words are about this topic (no other topic of the chapter matches them clearly better), each of its sentences (up to eight, leaving out the textbook's own) is asked about in
+    turn: which textbook sentence shows it false, can the two both be true, does the textbook one support it, and is it
+    false against the whole passage. The textbook sentence must also share a word with the student's. Only when all the answers point the same way does the review say "You said …. The
+    textbook says …" (two sentences at most). It changes no check, result or score (`nameUnlistedWrongIdeas`, at most
+    10 seconds inside the 30).
 12. **Saving.** `ProgressRecorder` stores the result per profile, on the device only.
 
 ## Phrase rules: how the code can overrule a model "no"
@@ -242,6 +259,8 @@ the model (all numbers are from the OS 27 model on a Mac).
 - Rules can move a keyword-style answer up one non-passing step; none has passed.
 - The card text is the model's source of truth, so a check whose idea the card does not state can fail even for a perfect answer: 331 key points (168 core) in 208 topics are still mostly absent from their card.
 - 9 topics fail their own card text because the model reads a sentence that contrasts or negates a misconception as the student asserting it.
+- Naming a wrong idea no stored mistake covers rests on the model's reading of one textbook sentence. In testing it called one
+  true statement false in 197 correct or incomplete answers (a summary of two textbook sentences).
 
 ## What it will not do
 

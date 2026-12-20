@@ -84,13 +84,29 @@ struct MainTabView: View {
     /// The tab bar leaves a moment before Settings is pushed, so its large title is in place when the screen arrives
     @State private var showRevise = false
     /// Timer "Change": the chosen chapter's topics, over the Timer
-    @State private var showTopicChange = false
     /// The notification question is on screen, before the first timer's start lights
     @State private var askingBeforeLap = false
     /// Raised to rebuild Explain and Flashcards, so nothing tried during the tour stays open
     @State private var demoReset = 0
     /// A step of the tour is being tried
     @State private var tourTrying = false
+    /// The topic sheet the Timer opens, and what a picked topic leads to
+    private enum TopicPurpose: String, Identifiable {
+        /// The "Choose Topic" pill: stay on the Timer
+        case show
+        /// Begin was pressed: start that timer
+        case begin
+        /// Skip timer: go to Explain
+        case skip
+        var id: String { rawValue }
+    }
+    @State private var topicChooser: TopicPurpose?
+    /// Runs once the topic sheet has closed, so the next screen does not open over it
+    @State private var afterTopicChooser: (() -> Void)?
+    /// A time picked before Begin asked for a topic stays when the topic arrives
+    @State private var holdsPickedTime = false
+    /// The lap that just ended had no topic
+    @State private var lapNeedsTopic = false
     /// What was chosen before the tour, put back when it ends
     @State private var beforeTour: (topic: NCERTTopic?, text: String, minutes: Double)?
 
@@ -137,13 +153,13 @@ struct MainTabView: View {
     private func congratulationsView(asSheet: Bool) -> some View {
         CongratulationsView(
             driverName: profile.name,
-            topicTitle: sessionTopic.title,
+            topicTitle: lapNeedsTopic ? "" : sessionTopic.title,
             onMoreTime: {
-                // Back to choosing a timer, not back onto the track
+                // Back to choosing a timer, not back onto the track. A session with no topic offers Home here instead
                 withAnimation(AppMotionSystem.fluidPageSpring) {
                     showCongratulations = false
                     lapClock.remaining = Int(focusMinutes * 60)
-                    selectedTab = .timer
+                    selectedTab = lapNeedsTopic ? .home : .timer
                 }
             },
             onStartRadio: {
@@ -155,7 +171,10 @@ struct MainTabView: View {
                 }
                 CoachDemo.send(.timerCompleted)
             },
-            asSheet: asSheet
+            asSheet: asSheet,
+            needsTopic: lapNeedsTopic,
+            grade: studyGrade,
+            onTopicChosen: explainAfterTimer
         )
     }
 
@@ -204,11 +223,17 @@ struct MainTabView: View {
                     onRedFlag: { showResetLap = true },
                     onFinishLap: finishLapSoon,
                     onFinishedLearning: {
-                        // Finish was confirmed: save the session and go to Explain, with no congratulations screen
+                        // Finish was confirmed: save the session and go to Explain, with no congratulations screen. With no
+                        // topic there is nothing to explain, so the learner is simply back on the Timer
                         finishLap(celebrate: false)
-                        withAnimation(AppMotionSystem.fluidPageSpring) {
-                            resetAttempt()
-                            selectedTab = .explain
+                        if lapNeedsTopic {
+                            lapClock.remaining = lapTotalSeconds
+                            selectedTab = .timer
+                        } else {
+                            withAnimation(AppMotionSystem.fluidPageSpring) {
+                                resetAttempt()
+                                selectedTab = .explain
+                            }
                         }
                         CoachDemo.send(.timerCompleted)
                     }
@@ -339,7 +364,18 @@ struct MainTabView: View {
         .sheet(isPresented: Binding(get: { showCongratulations && isPhone }, set: { _ in })) {
             congratulationsView(asSheet: true)
         }
-        .sheet(isPresented: $showTopicChange) { topicChangeSheet }
+        .sheet(item: $topicChooser, onDismiss: {
+            let next = afterTopicChooser
+            afterTopicChooser = nil
+            next?()
+        }) { purpose in
+            TopicChooserSheet(grade: studyGrade,
+                              current: hasTopic ? (chosenTopic ?? sessionTopic) : nil,
+                              onChoose: { chose($0, for: purpose) },
+                              onClose: { topicChooser = nil })
+                .presentationSizing(.page)
+                .presentationCornerRadius(36)
+        }
         .onReceive(NotificationCenter.default.publisher(for: .litmusReplayTour)) { _ in
             showSettings = false
             settingsTabBarHidden = false
@@ -394,12 +430,16 @@ struct MainTabView: View {
                 withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .timer }
             }
         }
-        .onChange(of: sessionTopic.id) { _, _ in if !isLapActive { refreshRecommendation() } }
+        .onChange(of: sessionTopic.id) { _, _ in
+            guard !isLapActive, !showStartLights else { return }
+            refreshRecommendation(keepingTime: holdsPickedTime)
+            holdsPickedTime = false
+        }
         .task(id: isFocusTimerRunning) { await runClock() }
         .onChange(of: isFocusTimerRunning) { _, running in
             // The widget shows Paused, or runs again from the time that is left
             guard isLapActive else { return }
-            LiveActivityManager.shared.updateLapProgress(remainingSeconds: lapClock.remaining, totalMinutes: focusMinutes, isPaused: !running, topicTitle: customTopicText)
+            LiveActivityManager.shared.updateLapProgress(remainingSeconds: lapClock.remaining, totalMinutes: focusMinutes, isPaused: !running, topicTitle: lapTitle)
             // The "timer finished" notification follows the clock: gone while paused, set again for the time left on resume
             if running {
                 let topic = customTopicText, left = Double(lapClock.remaining)
@@ -524,27 +564,19 @@ struct MainTabView: View {
                                     selectedCircuit: $selectedCircuit,
                                     focusMinutes: $focusMinutes,
                                     selectedTyre: $selectedTyre,
-                                    onLightsOut: {
-                                        if customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                                            showTopicRequired = true
-                                        } else {
-                                            beginLap()
-                                        }
-                                    },
+                                    // A topic is optional here: the timer runs on its own too
+                                    onLightsOut: { beginLap() },
                                     onSkipTimer: {
-                                        // A session can start without a timer, so the first one may begin here
-                                        startSession {
-                                            withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .explain }
-                                            CoachDemo.send(.timerSkipped)
-                                        }
+                                        // There is nothing to explain without a topic, so it is asked for first
+                                        if hasTopic { skipToExplain() } else { topicChooser = .skip }
                                     },
                                     // The advice comes from the topic's own content, so with none chosen there is none to give. The
                                     // session holds a placeholder topic until then, and its advice read as the learner's
                                     recommendation: customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : timerRecommendation,
                                     // Only a topic the learner has actually chosen; none chosen shows no "Studying" pill
                                     topicTitle: customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : sessionTopic.title,
-                                    onChooseTopic: { withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .home } },
-                                    onChangeTopic: { showTopicChange = true }
+                                    onChooseTopic: { topicChooser = .show },
+                                    onChooseTopicToBegin: hasTopic ? nil : { topicChooser = .begin }
                                 )
                                 // At least the visible height, never exactly it: with the custom wheel open the page is taller
                                 // than the screen, so it grows and scrolls (Begin can be brought above the tab bar) instead of
@@ -686,29 +718,50 @@ struct MainTabView: View {
 
     // MARK: - Changing the topic from the Timer
 
-    @ViewBuilder
-    private var topicChangeSheet: some View {
-        let current = chosenTopic ?? sessionTopic
-        let catalog = CurriculumCatalog.shared
-        let topics = catalog.allChapters.lazy
-            .filter { $0.chapterName == current.chapter }
-            .map { catalog.topics(forChapter: $0) }
-            .first { $0.contains { $0.title == current.title } } ?? []
-        TopicPickerSheet(
-            chapterName: current.chapter,
-            items: topics.map { TopicPickerSheet.Item(id: $0.title, title: $0.title) },
-            style: .confirm,
-            currentID: current.title,
-            onChoose: { title in
-                showTopicChange = false
-                guard let topic = topics.first(where: { $0.title == title }) else { return }
-                chosenTopic = topic
-                customTopicText = topic.title
-            },
-            onClose: { showTopicChange = false }
-        )
-        .presentationSizing(.page)
-        .presentationCornerRadius(36)
+    // MARK: - Choosing a topic from the Timer
+
+    private var hasTopic: Bool { !customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// What the running timer is called on the Lock Screen
+    private var lapTitle: String { hasTopic ? customTopicText : "Focus Session" }
+
+    private func chose(_ topic: NCERTTopic, for purpose: TopicPurpose) {
+        if purpose == .begin, topic.id != sessionTopic.id { holdsPickedTime = true }
+        switch purpose {
+        case .show: take(topic)
+        case .begin: take(topic); afterTopicChooser = { beginLap() }
+        case .skip: take(topic); afterTopicChooser = { skipToExplain() }
+        }
+        topicChooser = nil
+    }
+
+    private func take(_ topic: NCERTTopic) {
+        chosenTopic = topic
+        customTopicText = topic.title
+        updateSessionTopic()
+    }
+
+    private func skipToExplain() {
+        // A session can start without a timer, so the first one may begin here
+        startSession {
+            withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .explain }
+            CoachDemo.send(.timerSkipped)
+        }
+    }
+
+    /// The timer ran without a topic and one is picked now: the session is saved under it, and Explain opens
+    private func explainAfterTimer(_ topic: NCERTTopic) {
+        take(topic)
+        resetAttempt()
+        if !showTour, lapSecondsStudied >= Self.shortestStudy {
+            progress.attachTimerSession(seconds: lapSecondsStudied, topic: topic.title, chapter: topic.chapter, subject: topic.subject)
+            if lapSecondsStudied * 2 >= lapTotalSeconds {
+                progress.leaveSessionOpen(topic: topic.title, chapter: topic.chapter, subject: topic.subject, focusDone: true)
+            }
+        }
+        withAnimation(AppMotionSystem.fluidPageSpring) {
+            showCongratulations = false
+            selectedTab = .explain
+        }
     }
 
     // MARK: - The tour's demo
@@ -717,7 +770,7 @@ struct MainTabView: View {
     private func coachMove(to tab: AppNavigationTab) {
         let needsReset = selectedTab != tab
             || isLapActive || showStartLights || showCongratulations
-            || showTopicChange || showRevise || showSettings
+            || topicChooser != nil || showRevise || showSettings
             || isActivelyExplaining || isRecording || tourState.explainCanvasActive
         if needsReset { closeDemoScreens() }
         // The timer and the explanation need a topic to demonstrate with
@@ -740,7 +793,8 @@ struct MainTabView: View {
             abortLap()
             withAnimation(.smooth(duration: 0.3)) { showStartLights = false; showCongratulations = false }
         }
-        showTopicChange = false
+        afterTopicChooser = nil
+        topicChooser = nil
         showRevise = false
         showSettings = false
         settingsTabBarHidden = false
@@ -792,10 +846,12 @@ struct MainTabView: View {
         refreshRecommendation()
     }
 
-    /// Works out the recommendation for the current topic and selects that timer, unless a lap is running.
-    private func refreshRecommendation() {
+    /// Works out the recommendation for the current topic and selects that timer, unless a lap is running or the time
+    /// already picked is to be kept.
+    private func refreshRecommendation(keepingTime: Bool = false) {
         let recommendation = TimerAdvisor.recommend(for: sessionTopic)
         timerRecommendation = recommendation
+        guard !keepingTime else { return }
         focusMinutes = Double(recommendation.minutes)
         lapClock.remaining = recommendation.minutes * 60
         switch recommendation.minutes {
@@ -829,7 +885,7 @@ struct MainTabView: View {
             awardCheckpointCoinsIfDue()
             // The widget's car is drawn from the clock whenever the widget redraws: a fresh state every few seconds keeps it close
             if isLapActive && left % 5 == 0 {
-                LiveActivityManager.shared.updateLapProgress(remainingSeconds: left, totalMinutes: focusMinutes, isPaused: false, topicTitle: customTopicText)
+                LiveActivityManager.shared.updateLapProgress(remainingSeconds: left, totalMinutes: focusMinutes, isPaused: false, topicTitle: lapTitle)
             }
             if left == 0 && isLapActive { finishLapSoon() }
         }
@@ -882,6 +938,7 @@ struct MainTabView: View {
 
     private func runStartLights() {
         progress.startNewLap()
+        holdsPickedTime = false
         lapCoinsEarned = 0
         lapSecondsStudied = 0
         lapClock.remaining = lapTotalSeconds
@@ -906,7 +963,9 @@ struct MainTabView: View {
         // The tour's demo timer blocks no apps, sends nothing and is not remembered
         guard !showTour else { return }
         // Until the topic is explained, Home offers to continue it
-        progress.leaveSessionOpen(topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject, focusDone: false)
+        if hasTopic {
+            progress.leaveSessionOpen(topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject, focusDone: false)
+        }
         // App Blocking: the apps chosen in Settings are shielded while the timer runs
         AppBlocker.shared.startBlocking(for: Double(lapTotalSeconds))
         let topic = customTopicText
@@ -914,7 +973,7 @@ struct MainTabView: View {
         Task { await NotificationManager.shared.scheduleTimerFinished(topic: topic, after: seconds, totalMinutes: Int(focusMinutes)) }
         // With Widget Timer on, the timer also runs as a Live Activity on the Lock Screen, with the app in the background
         if UserDefaults.standard.object(forKey: "settings_widget_timer") as? Bool ?? true {
-            LiveActivityManager.shared.startLapActivity(topicTitle: customTopicText, subject: sessionTopic.subject, durationMinutes: focusMinutes, tyreCompound: selectedTyre.name)
+            LiveActivityManager.shared.startLapActivity(topicTitle: lapTitle, subject: hasTopic ? sessionTopic.subject : "", durationMinutes: focusMinutes, tyreCompound: selectedTyre.name)
         }
     }
 
@@ -925,7 +984,9 @@ struct MainTabView: View {
     /// counted). Coins are the reward for staying with it, and still come only from the lap's checkpoints.
     private func recordStudiedTime() {
         guard !showTour, lapElapsedSeconds >= Self.shortestStudy else { return }
-        progress.recordSession(studiedSeconds: lapElapsedSeconds, topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject)
+        // With no topic chosen the minutes count, but nothing is filed under the placeholder topic
+        progress.recordSession(studiedSeconds: lapElapsedSeconds, topic: hasTopic ? sessionTopic.title : "",
+                               chapter: hasTopic ? sessionTopic.chapter : "", subject: hasTopic ? sessionTopic.subject : "")
     }
 
     /// The session is done (time ran out, or Finish was tapped).
@@ -934,7 +995,8 @@ struct MainTabView: View {
         lapSecondsStudied = lapElapsedSeconds
         awardCheckpointCoinsIfDue()
         recordStudiedTime()
-        if lapReachedHalfway, !showTour {
+        lapNeedsTopic = !hasTopic
+        if lapReachedHalfway, !showTour, hasTopic {
             progress.leaveSessionOpen(topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject, focusDone: true)
         }
         withAnimation(AppMotionSystem.interactiveSpring) {

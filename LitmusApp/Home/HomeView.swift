@@ -220,7 +220,7 @@ struct HomeView: View {
 
     /// Inner Apple TV–style continuous squircle radius derived from rendered tile size (`min(width, height) * 0.125`).
     private var chapterCardCornerRadius: CGFloat {
-        chapterTileSide * 0.125
+        ChapterCoverArt.shape(side: chapterTileSide).cornerSize.width
     }
 
     // MARK: - Layout
@@ -331,7 +331,6 @@ struct HomeView: View {
     // MARK: - Body
 
     var body: some View {
-        ScrollViewReader { proxy in
         VStack(alignment: .leading, spacing: 24) {
             // The width of the screen, read from a spacer the content cannot widen
             Color.clear
@@ -362,7 +361,6 @@ struct HomeView: View {
                     withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) { screenWidth = measured }
                 }
             firstScreen
-                .id("home_bottom_cards")
         }
         // The page already has 16 points each side on a phone, which is the standard margin; the extra 40 and 28 made a narrow column
         // A phone turned sideways is short of width too, so it gets the phone's slim margin instead of the iPad's 40 and 28
@@ -433,7 +431,6 @@ struct HomeView: View {
                 withAnimation(.smooth(duration: 0.6)) { revisePage = (revisePage + 1) % revisePages.count }
             }
         }
-        }
     }
 
     /// Coming back to Home keeps what was chosen.
@@ -503,14 +500,7 @@ struct HomeView: View {
             }
             HStack(spacing: isPhoneWidth ? 6 : d(16)) {
                 ForEach(dayLabels.indices, id: \.self) { index in
-                    Button { streakDay = StreakDay(id: weekDate(index)) } label: {
-                        streakTile(index)
-                    }
-                    // The tile is interactive glass, like the back and close buttons: it lifts under a finger and
-                    // highlights under a pointer (the glass supplies the press animation, so no extra spring here)
-                    .buttonStyle(.plain)
-                    .hoverEffect(.highlight)
-                    .accessibilityHint("Shows what was studied that day")
+                    streakTile(index)
                 }
             }
         }
@@ -557,7 +547,7 @@ struct HomeView: View {
     }
 
     /// The ring fills with that day's study time toward its goal. A filled day is a flame; a day a streak freeze
-    /// covered shows a snowflake.
+    /// covered shows a snowflake. A tap shows what was studied that day.
     private func streakTile(_ index: Int) -> some View {
         let date = weekDate(index)
         let isToday = index == todayIndex
@@ -572,14 +562,13 @@ struct HomeView: View {
             : frozen ? "kept by a streak freeze"
             : isFuture ? "still to come"
             : "\(Int(day.minutes.rounded())) of \(day.goal) minutes studied"
-        let shape = RoundedRectangle(cornerRadius: d(18), style: .continuous)
         let number = date.formatted(.dateTime.day())
         // The weekday sits inside the ring, above the date, on a phone as on iPad (short, three letters, on a phone). Today is picked
         // out in yellow, ring and text, rather than by a box.
         let phoneName = String(name.prefix(3))
         let shownName = isPhoneWidth ? phoneName : name
         let todayColor: Color = isToday ? yellow : .white
-        return VStack(spacing: 0) {
+        return Button { streakDay = StreakDay(id: date) } label: {
             Group {
                 if done {
                     StreakFlame(letter: number, size: marker, caption: shownName)
@@ -612,18 +601,23 @@ struct HomeView: View {
                 }
             }
             .frame(width: marker, height: marker)
-            // The day is a circle of its own, the shape of its ring: interactive glass, like the back and close buttons
             .padding(4)
-            .litmusGlass(interactive: true, in: Circle())
-            .overlay { if isToday && !isPhoneWidth { Circle().strokeBorder(yellow, lineWidth: 1.5) } }
+            .contentShape(Circle())
         }
+        .buttonStyle(.plain)
+        // The day is a circle of its own, the shape of its ring: interactive glass, like the back and close buttons, so
+        // it lifts under a finger (no extra spring here). The glass goes on the Button, not inside its label: iOS 27 can
+        // crash drawing glass from inside a button's label as tabs change
+        .litmusGlass(interactive: true, in: Circle())
+        // Once the goal is filled the flame stands on its own: no ring round it
+        .overlay { if isToday && !isPhoneWidth && !done { Circle().strokeBorder(yellow, lineWidth: 1.5).allowsHitTesting(false) } }
         .opacity(isFuture ? 0.5 : 1)
-        .frame(maxWidth: .infinity)
-        .contentShape(shape)
         .contentShape(.hoverEffect, Circle())
+        .hoverEffect(.highlight)
         .animation(AppMotionSystem.smooth, value: done)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(date.formatted(.dateTime.weekday(.wide).day().month(.wide))), \(status)\(isToday ? ", today" : "")")
+        .accessibilityHint("Shows what was studied that day")
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Ready for the session?
@@ -889,65 +883,18 @@ struct HomeView: View {
     private func chapterCard(_ chapter: ChapterData, number: Int) -> some View {
         let reduce = reduceMotion
         let selected = chapter.chapterName == chapterName
-        let cover = chapterCovers[chapter.chapterName]
-        let titled = DeckChapter.coverHasTitle(chapter.chapterName)
         let side = chapterTileSide
-        let width = side
-        let f = chapterTileFactor
-        let shape = RoundedRectangle(cornerRadius: chapterCardCornerRadius, style: .continuous)
+        let shape = ChapterCoverArt.shape(side: side)
         return Button {
             withAnimation(reduce ? .easeInOut(duration: 0.2) : .smooth(duration: 0.25)) { choose(chapter: chapter, in: subject, thenTopic: false) }
             openChapter = OpenChapter(id: chapter.chapterName)
         } label: {
-            ZStack(alignment: .bottomLeading) {
-                if let cover, titled {
-                    Image(cover).resizable().scaledToFill()
-                } else if let cover {
-                    // A textbook diagram, shown whole on a light page
-                    Color(red: 238/255, green: 242/255, blue: 250/255)
-                    Image(cover).resizable().scaledToFit().padding(d(20) * f).padding(.bottom, d(40) * f)
-                } else {
-                    LinearGradient(colors: [Color(red: 70/255, green: 24/255, blue: 30/255), Color(red: 18/255, green: 18/255, blue: 24/255)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                    Image(systemName: "book.closed.fill")
-                        .font(.system(size: d(70) * f))
-                        .foregroundStyle(.white.opacity(0.18))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.bottom, d(30) * f)
-                }
-                // A soft shade behind the chapter number and topic count, so they read on any picture
-                LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: .init(x: 0.5, y: 0.28))
-                if !titled {
-                    LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
-                    Text(chapter.chapterName)
-                        .scaledFont(size: d(22) * f, weight: .semibold)
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.leading)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.7)
-                        .padding((isPhoneWidth ? d(14) : d(12)) * f)
-                }
-            }
-            .frame(width: width, height: side)
-            .clipShape(shape)
-            .overlay(alignment: .top) {
-                HStack {
-                    Text(String(format: "CH %02d", number))
-                    Spacer()
-                    Text("\(catalog.topics(forChapter: chapter).count) Topics")
-                }
-                // On an iPhone the cards are smaller than the "Chapter N" pill in their cover art, so the labels are a little
-                // smaller there and keep clear of it (iPad is unchanged)
-                // These sit on the cover art, either side of its "Chapter N" pill, so they grow only as far as that allows. The
-                // whole count is also in the card's VoiceOver label
-                .scaledFont(size: d(isPhoneWidth ? 12 : 14) * f, weight: .medium, maxScale: 1.0)
-                .foregroundStyle(.white)
-                .padding((isPhoneWidth ? d(14) : d(12)) * f)
-                .shadow(color: .black.opacity(0.6), radius: 4)
-            }
-            .overlay(shape.stroke(Color.white.opacity(0.12), lineWidth: 1))
-            // The whole card (labels and outline included) is the zoom source, so nothing is left behind when it lifts
-            .matchedTransitionSource(id: chapter.chapterName, in: chapterZoom) { $0.clipShape(shape) }
-            .contentShape(shape)
+            ChapterCoverArt(chapterName: chapter.chapterName, number: number, topicCount: catalog.topics(forChapter: chapter).count,
+                            cover: chapterCovers[chapter.chapterName], side: side, unit: d(1) * chapterTileFactor,
+                            compact: isPhoneWidth)
+                // The whole card (labels and outline included) is the zoom source, so nothing is left behind when it lifts
+                .matchedTransitionSource(id: chapter.chapterName, in: chapterZoom) { $0.clipShape(shape) }
+                .contentShape(shape)
         }
         .buttonStyle(.cardPressSpring)
         .scrollTransition(.interactive, axis: .horizontal) { content, phase in

@@ -1112,6 +1112,67 @@ do {
     expect(SpeechNormalizer.hints(vocabulary: (1...140).map { "term\($0)" }, evidence: [], examples: []).count == 100, "N27 at most 100 hints")
 }
 
+// MARK: - Wrong ideas the catalogue does not list
+
+/// The four dispute questions answered from a script; everything else goes to the usual fixture.
+nonisolated struct DisputingTransport: ModelTransport {
+    let base: FixtureTransport
+    let verdict: String
+    let asked = Counter()
+    var isReady: Bool { true }
+    func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
+        switch instructions {
+        case GradingPrompts.disputePickInstructions: _ = asked.bump("pick"); return prompt.contains("shopkeepers") ? "1" : "0"
+        case GradingPrompts.disputeBothInstructions, GradingPrompts.disputeSupportInstructions: return "NO"
+        case GradingPrompts.disputeFalseInstructions: return verdict
+        default: return try await base.respond(instructions: instructions, prompt: prompt, maximumTokens: maximumTokens)
+        }
+    }
+}
+
+do {
+    let wrong = "Money is printed only by the shopkeepers of each village."
+    let weak = "People exchange goods through barter in a market. " + wrong
+    let weakTruth: [String: Bool] = ["chk_relevance": true]
+    func run(_ answer: String, truth: [String: Bool], verdict: String, on: Bool = true, quotes: [String: String] = [:]) async -> (GradingOutcome?, DisputingTransport) {
+        let transport = DisputingTransport(base: FixtureTransport(handler: standard(truth, quotes: quotes)), verdict: verdict)
+        var settings = fast
+        settings.nameUnlistedWrongIdeas = on
+        let result = await GradingCoordinator(transport: transport, settings: settings).grade(answer: answer, concept: money, chapter: economics3)
+        return (outcome(result), transport)
+    }
+    let off = await run(weak, truth: weakTruth, verdict: "FALSE", on: false).0
+    let named = await run(weak, truth: weakTruth, verdict: "FALSE").0
+    expect(named?.decision.report.disputed.map(\.said) == [wrong], "W1 a sentence the textbook goes against is named", show(named))
+    expect(named?.decision.report.disputed.first.map { money.cardText.contains($0.book) } == true, "W2 beside a sentence of the textbook")
+    expect(off?.decision.report.disputed.isEmpty == true && named?.decision.outcome == off?.decision.outcome && named?.results == off?.results,
+           "W3 naming it changes no check and no result", show(off) + " / " + show(named))
+    let doubted = await run(weak, truth: weakTruth, verdict: "TRUE").0
+    expect(doubted?.decision.report.disputed.isEmpty == true, "W4 one reply the other way and nothing is named")
+    let passed = await run(goodAnswer, truth: goodTruth, verdict: "FALSE", quotes: [dcw: "Both must want what the other has",
+        moe: "Money sits in the middle of every trade", link: "With money, the shoe maker sells shoes to anyone for money"])
+    expect(passed.0?.decision.report.disputed.isEmpty == true && passed.1.asked.bump("pick") == 1, "W5 a passing answer is not asked about", show(passed.0))
+
+    let others = economics3.concepts.map(\.cardText)
+    let neighbour = economics3.concepts.first { $0.conceptId != money.conceptId }!
+    expect(CodeGrader.isAbout(weak + " " + goodAnswer, cardText: money.cardText, chapterTexts: others), "W10 an answer on the topic is checked")
+    expect(!CodeGrader.isAbout(neighbour.cardText, cardText: money.cardText, chapterTexts: others), "W11 one about a neighbouring topic is not")
+    let elsewhere = await run("Volcanoes erupt when molten rock pushes up through the crust of the earth. " + wrong, truth: weakTruth, verdict: "FALSE")
+    expect(elsewhere.0?.decision.report.disputed.isEmpty == true && elsewhere.1.asked.bump("pick") == 1, "W12 and nothing is asked about another subject", show(elsewhere.0))
+
+    let book = "He sent his navy, which defeated the Śrīvijaya forces and captured their capital. He did not try to occupy the defeated empire."
+    expect(CodeGrader.isBooksRun("his navy defeated the Srivijaya and captured their capital", cardText: book), "W13 the textbook's words with two left out are its own")
+    expect(!CodeGrader.isBooksRun("his navy defeated the Srivijaya and occupied their capital", cardText: book), "W14 one changed word is not")
+    expect(!CodeGrader.isBooksRun("he did try to occupy the defeated empire", cardText: book), "W15 nor is the line with its not left out")
+    expect(!CodeGrader.isBooksRun("navy captured their capital", cardText: book), "W16 nor a few words picked out of it")
+
+    let card = "Barter needs both sides to want what the other has. Money does not need that. It sits in the middle of trade."
+    expect(CodeGrader.sentencesToCheck("Barter needs both sides to want what the other has.", cardText: card).isEmpty, "W6 the textbook's own sentence is not asked about")
+    expect(CodeGrader.sentencesToCheck("Barter needs both sides to want.", cardText: card).isEmpty, "W7 nor one with words left out")
+    expect(CodeGrader.sentencesToCheck("Money does need that in trade.", cardText: card).count == 1, "W8 a dropped not is asked about")
+    expect(CodeGrader.sentencesToCheck("Barter is good.", cardText: card).isEmpty, "W9 a few words are not asked about")
+}
+
 // MARK: - Result
 
 print("Grader tests: \(testsRun) checks")

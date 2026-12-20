@@ -188,7 +188,6 @@ public struct ReviseFlashcardsView: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 28)
             .frame(maxWidth: .infinity)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .stroke(
@@ -196,13 +195,13 @@ public struct ReviseFlashcardsView: View {
                         lineWidth: isSelected ? 3.0 : 0.75
                     )
             )
-            .shadow(
-                color: isSelected ? Color(red: 255/255, green: 24/255, blue: 36/255).opacity(0.35) : Color.black.opacity(0.25),
-                radius: isSelected ? 16 : 10,
-                y: 6
-            )
         }
-        .buttonStyle(.cardPressSpring)
+        .glassCardButton(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(
+            color: isSelected ? Color(red: 255/255, green: 24/255, blue: 36/255).opacity(0.35) : Color.black.opacity(0.25),
+            radius: isSelected ? 16 : 10,
+            y: 6
+        )
         .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .contentShape(.hoverEffect, RoundedRectangle(cornerRadius: 28, style: .continuous))
         .hoverEffect(.lift)

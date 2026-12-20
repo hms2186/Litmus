@@ -304,12 +304,11 @@ struct ExplainView: View {
     }
 
     private func reopen(_ mode: ExplainInputMode) {
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(0.35))
-            withAnimation(AppMotionSystem.snappy) {
-                activeInputMode = mode
-                isActivelyExplaining = true
-            }
+        // Straight away, with the review leaving: waiting a beat showed the Speak stage for an instant between the two
+        // screens, with the engineer sitting in the wrong place as the screen settled
+        withAnimation(AppMotionSystem.snappy) {
+            activeInputMode = mode
+            isActivelyExplaining = true
         }
     }
 
@@ -809,6 +808,9 @@ struct ExplainView: View {
                 }
                 .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : (isListeningStage ? 56 : 40))
             }
+            // This screen has no text field: a keyboard still on screen from another tab (the Home search, a typed answer)
+            // must not lift the mic dock off the bottom edge
+            .ignoresSafeArea(.keyboard)
         }
         .animation(.smooth(duration: 0.55), value: isListeningStage)
     }

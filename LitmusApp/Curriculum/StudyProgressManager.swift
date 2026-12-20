@@ -362,6 +362,19 @@ public final class StudyProgressManager: ObservableObject {
         refreshStreakRow()
     }
 
+    /// A timer run without a topic has its topic chosen afterwards: the session gets its record then. Its minutes were
+    /// counted when the timer ended, so they are not added again.
+    public func attachTimerSession(seconds: Int, topic: String, chapter: String, subject: String) {
+        guard !topic.isEmpty, seconds > 0 else { return }
+        resetWeekIfNeeded()
+        sessions.insert(StudySession(topic: topic, chapter: chapter, subject: subject, date: Date(), seconds: seconds), at: 0)
+        sessions = Array(sessions.prefix(60))
+        addTopic(topic, explained: false, on: Date())
+        saveSessions()
+        syncFreezeAward()
+        refreshStreakRow()
+    }
+
     /// An explanation is done: its time joins today's bar, toward the daily goal.
     /// The topic's session of today (from the focus lap) takes the time too; without a lap it gets a record.
     public func recordExplanation(seconds: Int, topic: String, chapter: String, subject: String) {

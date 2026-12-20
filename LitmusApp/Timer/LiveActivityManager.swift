@@ -130,7 +130,7 @@ public final class LiveActivityManager: ObservableObject {
         topicTitle: String = ""
     ) {
         let totalSecs = Int(max(1.0, totalMinutes) * 60)
-        let title = topicTitle.isEmpty ? (currentActivity?.content.state.topicTitle ?? "Double Coincidence of Wants") : topicTitle
+        let title = topicTitle.isEmpty ? (currentActivity?.content.state.topicTitle ?? "Focus Session") : topicTitle
         updateFocusActivity(
             secondsRemaining: remainingSeconds,
             totalSeconds: totalSecs,

@@ -492,9 +492,9 @@ public struct FocusTimerView: View {
         .haptic(.success, trigger: coinLanded)
         // A plain alert (HIG: Alerts): a short title, a clear choice, no extra explanation. "Not Yet" is the cancel role,
         // so the student stays on the timer exactly as it was.
-        .alert("Did you finish learning?", isPresented: $showFinishAlert) {
+        .alert(topicTitle.isEmpty ? "Finish this session?" : "Did you finish learning?", isPresented: $showFinishAlert) {
             Button("Not Yet", role: .cancel) {}
-            Button("Yes, Finished") { Task { await sprintToFinish() } }
+            Button(topicTitle.isEmpty ? "Finish" : "Yes, Finished") { Task { await sprintToFinish() } }
                 .keyboardShortcut(.defaultAction)
         }
         .onChange(of: progressManager.coins) { old, new in
@@ -524,15 +524,17 @@ public struct FocusTimerView: View {
             // Left Title Block paired with Native Chevron Back Button
             HStack(alignment: .top, spacing: 18) {
                 VStack(alignment: .leading, spacing: 4) {
-                    // The study book, as on the Timer page's "Studying" pill, so the two screens read as one
-                    HStack(spacing: 8) {
-                        Image(systemName: "book.fill")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(AppTheme.focusGold)
-                            .accessibilityHidden(true)
-                        Text("Studying")
-                            .scaledFont(size: 16, weight: .medium)
-                            .foregroundStyle(Color(white: 0.60))
+                    if !topicTitle.isEmpty {
+                        // The study book, as on the Timer page's "Studying" pill, so the two screens read as one
+                        HStack(spacing: 8) {
+                            Image(systemName: "book.fill")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(AppTheme.focusGold)
+                                .accessibilityHidden(true)
+                            Text("Studying")
+                                .scaledFont(size: 16, weight: .medium)
+                                .foregroundStyle(Color(white: 0.60))
+                        }
                     }
                     Text(topicTitle.isEmpty ? "Focus Session" : topicTitle)
                         .scaledFont(size: sizeClass == .compact ? 28 : 40, weight: .bold)
@@ -540,7 +542,7 @@ public struct FocusTimerView: View {
                         .lineLimit(sizeClass == .compact ? nil : 4)
                         .minimumScaleFactor(sizeClass == .compact ? 1 : 0.7)
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel("Studying \(topicTitle)")
+                        .accessibilityLabel(topicTitle.isEmpty ? "Focus Session" : "Studying \(topicTitle)")
                 }
             }
 
@@ -744,7 +746,7 @@ public struct FocusTimerView: View {
                         remainingSeconds: focusSecondsRemaining,
                         totalMinutes: focusMinutes,
                         isPaused: !isFocusTimerRunning,
-                        topicTitle: topicTitle.isEmpty ? "Focus Lap Stint" : topicTitle
+                        topicTitle: topicTitle.isEmpty ? "Focus Session" : topicTitle
                     )
                 } label: {
                     Text(startLabel)

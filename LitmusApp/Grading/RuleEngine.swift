@@ -153,6 +153,13 @@ nonisolated enum KeyPointOutcome: String, Codable, Sendable {
     case misconception
 }
 
+/// A sentence of the student's that the textbook goes against where no listed misconception says so. Found by the grading
+/// layer for the review screen; the rules never read it.
+nonisolated struct DisputedSentence: Equatable, Sendable {
+    let said: String
+    let book: String
+}
+
 nonisolated struct EvaluationReport: Equatable, Sendable {
     /// The fix for each misconception the student stated and did not correct.
     var corrections: [String] = []
@@ -164,13 +171,15 @@ nonisolated struct EvaluationReport: Equatable, Sendable {
     var vague: [String] = []
     /// Earlier points the follow-up contradicted.
     var conflicts: [String] = []
+    /// Wrong ideas the catalogue does not list, for an answer that did not pass.
+    var disputed: [DisputedSentence] = []
     /// The question to ask, for Needs clarification only.
     var followUp: String? = nil
 }
 
 nonisolated struct Decision: Equatable, Sendable {
     let outcome: EvaluationOutcome
-    let report: EvaluationReport
+    var report: EvaluationReport
     let keyPointOutcomes: [String: KeyPointOutcome]
     let passedWeight: Int
     let scoredWeight: Int

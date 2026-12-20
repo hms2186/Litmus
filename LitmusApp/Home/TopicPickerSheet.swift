@@ -3,6 +3,7 @@
 //  A chapter's topics in a sheet, with a search field that also takes voice. Two ways of choosing:
 //  - from Home, one tap on a topic chooses it and moves on, so it is plain that only one can be picked;
 //  - from the Timer's "Change", the chosen topic is marked, and the tick at the top right confirms the new one.
+//  The Timer's chapter chooser is already a sheet, so it pushes these topics instead, with the system's back chevron.
 //
 
 import SwiftUI
@@ -23,6 +24,8 @@ struct TopicPickerSheet: View {
     let style: Style
     /// The topic chosen now, marked in the confirm style
     var currentID: String = ""
+    /// Pushed onto another sheet's navigation stack: the back chevron leads out, so there is no stack or close button here
+    var isPushed = false
     var onChoose: (String) -> Void
     var onClose: () -> Void
 
@@ -35,47 +38,59 @@ struct TopicPickerSheet: View {
     private var picked: String { pickedID ?? currentID }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                // The tour is behind this sheet, so the next thing to do is said here: in a place of its own above the list,
-                // where no row can show through it
-                if CoachDemo.isRunning { tourHint }
-                List {
-                    ForEach(matches) { item in row(item) }
-                    if matches.isEmpty {
-                        Text("No topics match \u{201C}\(search)\u{201D}")
-                            .foregroundStyle(.white.opacity(0.6))
-                    }
-                }
-                .listStyle(.insetGrouped)
-                .scrollContentBackground(.hidden)
-                .safeAreaInset(edge: .top, spacing: 0) { searchField }
+        Group {
+            if isPushed {
+                topics
+            } else {
+                NavigationStack { topics }
+                    .preferredColorScheme(.dark)
             }
-            .navigationTitle(chapterName)
-            .navigationBarTitleDisplayMode(.inline)
-            .containerBackground(for: .navigation) { AppBackground(showsLaunchBackdrop: false) }
-            .toolbar {
+        }
+        .tint(.white)
+        .onDisappear { voiceSearch.stopRecording() }
+    }
+
+    private var topics: some View {
+        VStack(spacing: 0) {
+            // The tour is behind this sheet, so the next thing to do is said here: in a place of its own above the list,
+            // where no row can show through it
+            if CoachDemo.isRunning { tourHint }
+            List {
+                ForEach(matches) { item in row(item) }
+                if matches.isEmpty {
+                    Text("No topics match \u{201C}\(search)\u{201D}")
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+            }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                SheetSearchField(prompt: "Choose a topic", search: $search, voiceSearch: voiceSearch)
+            }
+        }
+        .navigationTitle(chapterName)
+        .navigationBarTitleDisplayMode(.inline)
+        .containerBackground(for: .navigation) { AppBackground(showsLaunchBackdrop: false) }
+        .toolbar {
+            if !isPushed {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel) { onClose() } label: { Image(systemName: "xmark") }
                         .tint(.white)
                         .accessibilityLabel("Close")
                 }
-                if style == .confirm {
-                    ToolbarItem(placement: .confirmationAction) {
-                        // Not the system confirm role, which takes the app's tab bar accent
-                        Button { onChoose(picked) } label: { Image(systemName: "checkmark").fontWeight(.semibold) }
-                            .litmusProminentGlassButton()
-                            .buttonBorderShape(.circle)
-                            .tint(AppTheme.accent)
-                            .disabled(picked.isEmpty)
-                            .accessibilityLabel("Done")
-                    }
+            }
+            if style == .confirm {
+                ToolbarItem(placement: .confirmationAction) {
+                    // Not the system confirm role, which takes the app's tab bar accent
+                    Button { onChoose(picked) } label: { Image(systemName: "checkmark").fontWeight(.semibold) }
+                        .litmusProminentGlassButton()
+                        .buttonBorderShape(.circle)
+                        .tint(AppTheme.accent)
+                        .disabled(picked.isEmpty)
+                        .accessibilityLabel("Done")
                 }
             }
         }
-        .tint(.white)
-        .preferredColorScheme(.dark)
-        .onDisappear { voiceSearch.stopRecording() }
     }
 
     private func row(_ item: Item) -> some View {
@@ -134,12 +149,19 @@ struct TopicPickerSheet: View {
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
     }
+}
 
-    /// Type, or tap the mic and say the topic.
-    private var searchField: some View {
+/// The search field of the topic sheets: type, or tap the mic and say the topic.
+struct SheetSearchField: View {
+    let prompt: String
+    @Binding var search: String
+    @ObservedObject var voiceSearch: LiveSpeechRecorder
+    @Environment(\.appReduceMotion) private var reduceMotion
+
+    var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.white.opacity(0.6))
-            TextField("Choose a topic", text: $search)
+            TextField(prompt, text: $search)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled(false)
                 .submitLabel(.search)

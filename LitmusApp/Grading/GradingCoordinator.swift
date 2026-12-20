@@ -51,6 +51,18 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     /// yes counts only with a genuine quote that is confirmed in context. Off by default: measured on 2026-11-20 it re-asked 22 of 100 dev
     /// answers and flipped one row (see docs/MODEL_REPORT.md 8j).
     var focusedRecheck = false
+    /// A key-point yes whose genuine quote (a statement with a verb) holds every textbook phrase of the
+    /// check (no negation within three words before a phrase), stays a yes when the model, reading that quote on its own, then declines it. It is kept as an unproven yes, which
+    /// the Rule Engine caps at Likely mastered, exactly like a yes whose proof timed out. Misconceptions are not touched.
+    /// Measured 2026-12-18 (docs/MODEL_REPORT.md section 8zl): held-out benchmark gained 3 correct passes, lost 0, no new wrong pass.
+    var keepYesOnTextbookPhrasesInQuote = true
+    /// An answer that is the whole study text, word for word, counts as saying every core point.
+    var copiedCardCounts = true
+    /// Name a wrong idea that no listed misconception covers: for an answer that did not pass, each sentence is checked
+    /// against the study text and one the model calls false three ways is shown on the review screen. Display only: no
+    /// check, result or score changes. Measured in docs/MODEL_REPORT.md section 8zo.
+    var nameUnlistedWrongIdeas = true
+    var disputeSeconds = 10.0
     /// Experiment (off): screening answered as 0, 1 or 2 per criterion (see `ModelGrader.scored`). Measured in docs/MODEL_REPORT.md 8k.
     var scoredScreening = false
     var scoredPartialCounts = true
@@ -94,6 +106,9 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Mastery checks whose quote was genuine but, read on its own, did not state the check (found by the
     /// Milestone 6 dry run: a real sentence about per capita income was accepted as proof of a World Bank check).
     var quoteNotConfirmed: [String] = []
+    var keptOnTextbookPhrases: [String] = []
+    /// Sentences shown as going against the textbook, each with the textbook's sentence.
+    var disputed: [String] = []
     /// Those points read three more ways, and the ones every reading accepted.
     var reread: [String] = []
     var rereadAccepted: [String] = []
@@ -239,7 +254,9 @@ nonisolated struct GradingCoordinator: Sendable {
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: answer, deadline: deadline, log: &log)
         openNamedExamples(&results, concept: concept, context: context, transcript: answer, log: &log)
-        let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        decision.report.disputed = await disputedSentences(in: answer, decision: decision, concept: concept, chapter: chapter,
+                                                           results: results, deadline: deadline, log: &log)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: [answer], results: results, context: context, decision: decision, events: [], log: log))
     }
@@ -349,7 +366,9 @@ nonisolated struct GradingCoordinator: Sendable {
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: combined, deadline: deadline, log: &log)
-        let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        decision.report.disputed = await disputedSentences(in: answer, decision: decision, concept: concept, chapter: chapter,
+                                                           results: results, deadline: deadline, log: &log)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: answers, results: results, context: context, decision: decision,
                                       events: previous.events + events, log: log))
@@ -558,9 +577,47 @@ nonisolated struct GradingCoordinator: Sendable {
         log.stillOmitted += omitted.map(\.id).filter { results[$0]?.source == .omitted }
     }
 
+    /// A wrong idea the catalogue does not list: the student's sentences the textbook goes against, for the review screen.
+    /// Only for an answer about this topic that did not pass and stated no listed misconception. It never changes a check
+    /// or the result.
+    private func disputedSentences(in transcript: String, decision: Decision, concept: CompiledConcept, chapter: CompiledChapter,
+                                   results: ResultSet, deadline: ContinuousClock.Instant, log: inout GradingLog) async -> [DisputedSentence] {
+        guard settings.nameUnlistedWrongIdeas, transport.isReady,
+              RuleEngine.statedMisconceptions(concept, results: results).isEmpty,
+              CodeGrader.isAbout(transcript, cardText: concept.cardText, chapterTexts: chapter.concepts.map(\.cardText)) else { return [] }
+        switch decision.outcome {
+        case .needsClarification, .partial, .notYet: break
+        default: return []
+        }
+        let sentences = CodeGrader.sentencesToCheck(transcript, cardText: concept.cardText)
+        let book = CodeGrader.textbookSentences(concept.cardText)
+        let passage = concept.cardText
+        let grader = ModelGrader(transport: transport, context: self.context)
+        let end = min(deadline, ContinuousClock.now.advanced(by: .seconds(settings.disputeSeconds)))
+        var found: [Int: DisputedSentence] = [:]
+        await withTaskGroup(of: (Int, DisputedSentence?).self) { group in
+            for (index, sentence) in sentences.enumerated() {
+                group.addTask {
+                    let remaining = Self.seconds(until: end)
+                    guard remaining > 0, let textbook = try? await Self.withTimeout(remaining, {
+                        try await grader.textbookAgainst(sentence, book: book, passage: passage)
+                    }) else { return (index, nil) }
+                    return (index, DisputedSentence(said: sentence, book: textbook))
+                }
+            }
+            for await (index, disputed) in group { found[index] = disputed }
+        }
+        log.modelCalls += sentences.count
+        // Two at most: a review that doubts every line teaches nothing
+        let disputed = found.sorted { $0.key < $1.key }.prefix(2).map(\.value)
+        log.disputed = disputed.map { "\($0.said) | \($0.book)" }
+        return disputed
+    }
+
     private func guardAgainstKeywordStuffing(_ results: inout ResultSet, concept: CompiledConcept, transcript: String, log: inout GradingLog) {
         let stitched = CodeGrader.isStitchedPhrases(transcript, concept: concept)
-        guard stitched || CodeGrader.isKeywordStuffing(transcript) else { return }
+        guard stitched || (CodeGrader.isKeywordStuffing(transcript)
+                           && !CodeGrader.isWholeCard(transcript, cardText: concept.cardText)) else { return }
         log.keywordStuffing = true
         // A list of terms connects nothing (complete_sentences is already no from CodeGrader).
         for link in concept.causeLinks {
@@ -597,8 +654,15 @@ nonisolated struct GradingCoordinator: Sendable {
                                          transcript: String, deadline: ContinuousClock.Instant, log: inout GradingLog) async {
         guard transport.isReady, !log.keywordStuffing else { return }
         var byParts: [String] = []
+        var copied: [String: String] = [:]
+        let copiedCard = settings.copiedCardCounts && CodeGrader.isWholeCard(transcript, cardText: concept.cardText)
         let pairs = concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks).compactMap { check -> (GradableCheck, String)? in
             guard let current = results[check.id], current.state != .yes, let gradable = catalog[check.id] else { return nil }
+            // The whole study text, copied, needs no second opinion
+            if copiedCard {
+                copied[check.id] = transcript
+                return nil
+            }
             if settings.textbookSecondLook, let sentences = CodeGrader.sentences(holding: gradable.evidence, in: transcript) {
                 return (gradable, sentences)
             }
@@ -609,11 +673,11 @@ nonisolated struct GradingCoordinator: Sendable {
             }
             return nil
         }
-        guard !pairs.isEmpty else { return }
+        guard !pairs.isEmpty || !copied.isEmpty else { return }
         log.textbookAsked += pairs.map(\.0.id).filter { !byParts.contains($0) }
         log.partsAsked += byParts
         let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
-        var flipped: [String: String] = [:]
+        var flipped = copied
         await withTaskGroup(of: (String, String)?.self) { group in
             for (check, sentences) in pairs {
                 group.addTask {
@@ -948,7 +1012,8 @@ nonisolated struct GradingCoordinator: Sendable {
                 // the wrong idea cannot state it ("no leave, no appointment letter" is not "there are no rules")
                 let wrong = concept.misconceptions.first { $0.checkId == id }?.wrong ?? ""
                 // The book's own sentence, read back, is not a wrong idea ("An iron bar can rest along any direction")
-                guard !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: self.context?.passage ?? "") else { return nil }
+                guard !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: self.context?.passage ?? ""),
+                      !CodeGrader.isBooksRun(quote, cardText: concept.cardText) else { return nil }
                 return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.sharesContent(quote, with: wrong) ? (check, quote, .topic) : nil
             }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
@@ -972,6 +1037,11 @@ nonisolated struct GradingCoordinator: Sendable {
             case .genuine(let quote)? where misconceptionSet.contains(id) && !confirmed.contains(id):
                 log.misconceptionNotConfirmed.append(id)
                 results[id]?.state = .uncertain
+                results[id]?.quote = quote
+            case .genuine(let quote)? where !confirmed.contains(id) && settings.keepYesOnTextbookPhrasesInQuote
+                && Self.quoteHoldsTextbookPhrases(quote, check: catalog[id], transcript: transcript):
+                log.keptOnTextbookPhrases.append(id)
+                results[id]?.quoteCheck = .timedOut
                 results[id]?.quote = quote
             case .genuine(let quote)? where !confirmed.contains(id):
                 log.quoteNotConfirmed.append(id)
@@ -1031,6 +1101,15 @@ nonisolated struct GradingCoordinator: Sendable {
             }
         }
         Self.signposter.endInterval("pass2", interval)
+    }
+
+    /// The student's quoted statement holds every textbook phrase of a key-point check (word for word, not negated). A phrase in a list of
+    /// terms proves nothing, so the sentence must have a verb.
+    static func quoteHoldsTextbookPhrases(_ quote: String, check: GradableCheck?, transcript: String) -> Bool {
+        guard let check, check.kind == .keyPoint, !check.evidence.isEmpty else { return false }
+        let sentence = ModelGrader.sentence(of: quote, in: transcript)
+        guard CodeGrader.hasFiniteVerb(sentence) else { return false }
+        return LexicalGrader.evidence(check.evidence, in: LexicalGrader.tokenize(sentence)) == .found
     }
 
     /// One sentence that is only "partly" two different ideas shows neither of them ("Congress was founded in 1885 and the BJP in

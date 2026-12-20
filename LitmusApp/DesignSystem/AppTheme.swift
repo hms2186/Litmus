@@ -1079,16 +1079,58 @@ private struct SpringButtonBody: View {
     let configuration: ButtonStyle.Configuration
     let scale: CGFloat
     let pressedOpacity: Double
-    @Environment(\.appReduceMotion) private var reduceMotion
     
     var body: some View {
         configuration.label
-            .scaleEffect(configuration.isPressed && !reduceMotion ? scale : 1.0)
-            .opacity(configuration.isPressed ? pressedOpacity : 1.0)
+            .modifier(SpringPress(isPressed: configuration.isPressed, scale: scale, pressedOpacity: pressedOpacity))
+    }
+}
+
+private struct SpringPress: ViewModifier {
+    let isPressed: Bool
+    let scale: CGFloat
+    let pressedOpacity: Double
+    @Environment(\.appReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(isPressed && !reduceMotion ? scale : 1.0)
+            .opacity(isPressed ? pressedOpacity : 1.0)
             .animation(
                 reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.22, dampingFraction: 0.82),
-                value: configuration.isPressed
+                value: isPressed
             )
+    }
+}
+
+extension View {
+    /// The `cardPressSpring` style for a button with a glass face. The glass goes on the Button, never inside its label:
+    /// iOS 27 can crash drawing glass from inside a button's label as tabs change. The press is therefore applied out
+    /// here, so that glass and label still move together.
+    func glassCardButton<S: Shape>(in shape: S) -> some View {
+        modifier(GlassCardButton(shape: shape))
+    }
+}
+
+private struct GlassCardButton<S: Shape>: ViewModifier {
+    let shape: S
+    @State private var isPressed = false
+
+    func body(content: Content) -> some View {
+        content
+            .buttonStyle(PressReportingStyle(isPressed: $isPressed))
+            .litmusGlass(in: shape)
+            .modifier(SpringPress(isPressed: isPressed, scale: 0.985, pressedOpacity: 0.96))
+    }
+}
+
+/// Draws the label untouched and says when the button is held down
+private struct PressReportingStyle: ButtonStyle {
+    @Binding var isPressed: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .onChange(of: configuration.isPressed) { _, pressed in isPressed = pressed }
     }
 }
 

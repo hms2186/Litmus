@@ -7,6 +7,11 @@ result, because the on-device model judges the wording.
   without its final full stop. The off-topic line was run on all four topics.
 - **2 December:** all 17 answers here (the off-topic line on all four topics, every pass, follow-up pair, fail and wrong
   idea) gave the same result after that day's three later grading fixes (MODEL_REPORT.md, "2 Dec 2026"), on the Mac.
+- **18 December:** the 13 answers for Federalism, Metalled and Unmetalled Roads, Millets and How Soap Cleans (every
+  pass, follow-up first answer, fail and wrong idea) gave the expected result on the Mac after the "textbook phrases in
+  a quote" change (MODEL_REPORT.md 8zl), and the same result with that change switched off. The off-topic line and the
+  simulator were not run again. Federalism, Millets and the Federalism follow-up pass as **Likely mastered**; the
+  Roads and Soap passes as **Mastered**.
 - **iPad simulator:** only the Federalism follow-up pair was run again after the fixes. Answers marked **iPad + Mac**
   below also gave their result in the simulator earlier that day, before the fixes. **Mac only** ones have not been
   seen on screen.

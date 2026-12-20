@@ -16,18 +16,31 @@ public struct CongratulationsView: View {
     public var onStartRadio: () -> Void
     /// On an iPhone it is the system's sheet, like first-time setup: a column that reads top to bottom
     public var asSheet: Bool
+    /// The timer ran without a topic: the two choices are Home and Choose Topic
+    var needsTopic: Bool
+    var grade: String
+    /// A topic was picked here, after the timer
+    var onTopicChosen: (NCERTTopic) -> Void
+    @State private var choosingTopic = false
+    @State private var picked: NCERTTopic?
 
     private let headlineColor = AppTheme.focusGold
     @State private var appeared = false
     @Environment(\.appReduceMotion) private var reduceMotion
 
-    public init(
+    init(
         driverName: String = "Aarushi",
         topicTitle: String = "",
         onMoreTime: @escaping () -> Void,
         onStartRadio: @escaping () -> Void,
-        asSheet: Bool = false
+        asSheet: Bool = false,
+        needsTopic: Bool = false,
+        grade: String = "Class 10",
+        onTopicChosen: @escaping (NCERTTopic) -> Void = { _ in }
     ) {
+        self.needsTopic = needsTopic
+        self.grade = grade
+        self.onTopicChosen = onTopicChosen
         self.asSheet = asSheet
         self.driverName = driverName
         self.topicTitle = topicTitle
@@ -36,7 +49,23 @@ public struct CongratulationsView: View {
     }
 
     public var body: some View {
-        if asSheet { sheetBody } else { cardBody }
+        Group {
+            if asSheet { sheetBody } else { cardBody }
+        }
+        // The topic is handed on once the sheet has gone, so the two never close over each other
+        .sheet(isPresented: $choosingTopic, onDismiss: { if let picked { onTopicChosen(picked) } }) {
+            TopicChooserSheet(grade: grade,
+                              onChoose: { picked = $0; choosingTopic = false },
+                              onClose: { choosingTopic = false })
+                .presentationSizing(.page)
+                .presentationCornerRadius(36)
+        }
+    }
+
+    private var secondaryTitle: String { needsTopic ? "Home" : "Not Yet" }
+    private var primaryTitle: String { needsTopic ? "Choose Topic" : "Start" }
+    private func primaryAction() {
+        if needsTopic { choosingTopic = true } else { onStartRadio() }
     }
 
     /// The sheet: the popper on top, the congratulation and the question under it, the two choices at the foot, all
@@ -57,10 +86,10 @@ public struct CongratulationsView: View {
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                 VStack(spacing: 6) {
-                    Text("It’s time to explain")
+                    Text(needsTopic ? "Now choose what you studied" : "It’s time to explain")
                         .font(.title2)
                         .foregroundStyle(.white.opacity(0.75))
-                    Text(topicName)
+                    Text(needsTopic ? "Then explain it" : topicName)
                         .font(.system(size: 30, weight: .semibold))
                         .foregroundStyle(.white)
                         .minimumScaleFactor(0.7)
@@ -89,7 +118,7 @@ public struct CongratulationsView: View {
             // Side by side (HIG, Buttons): the main action on the trailing side, as in an alert
             HStack(spacing: 12) {
                 Button(action: onMoreTime) {
-                    Text("Not Yet")
+                    Text(secondaryTitle)
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 38)
@@ -98,9 +127,9 @@ public struct CongratulationsView: View {
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
                 .tint(.white)
-                .accessibilityLabel("Not yet, I want more time")
-                Button(action: onStartRadio) {
-                    Text("Start")
+                .accessibilityLabel(needsTopic ? "Go to Home" : "Not yet, I want more time")
+                Button(action: primaryAction) {
+                    Text(primaryTitle)
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 38)
@@ -109,7 +138,7 @@ public struct CongratulationsView: View {
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
                 .tint(AppTheme.accent)
-                .accessibilityLabel("Yes, start explaining")
+                .accessibilityLabel(needsTopic ? "Choose a topic to explain" : "Yes, start explaining")
             }
             .padding(.top, 12)
             .opacity(appeared ? 1 : 0)
@@ -156,6 +185,7 @@ public struct CongratulationsView: View {
 
     /// "It's time to explain <topic>", or the general line when no topic was chosen.
     private var question: String {
+        if needsTopic { return "Choose what you studied, then explain it" }
         let topic = topicTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         return topic.isEmpty ? "It’s time to explain what you learned" : "It’s time to explain \(topic)"
     }
@@ -202,7 +232,7 @@ public struct CongratulationsView: View {
                 VStack(spacing: 40) {
                     HStack(spacing: 24) {
                         Button(action: onMoreTime) {
-                            Text("Not Yet")
+                            Text(secondaryTitle)
                                 .scaledFont(size: 18, weight: .medium)
                                 .foregroundStyle(.white)
                                 .lineLimit(1)
@@ -212,9 +242,9 @@ public struct CongratulationsView: View {
                         }
                         .litmusGlassButton()
                         .buttonBorderShape(.capsule)
-                        .accessibilityLabel("Not yet, I want more time")
-                        Button(action: onStartRadio) {
-                            Text("Start")
+                        .accessibilityLabel(needsTopic ? "Go to Home" : "Not yet, I want more time")
+                        Button(action: primaryAction) {
+                            Text(primaryTitle)
                                 .scaledFont(size: 18, weight: .medium)
                                 .foregroundStyle(.white)
                                 .lineLimit(1)
@@ -225,7 +255,7 @@ public struct CongratulationsView: View {
                         .litmusProminentGlassButton()
                         .buttonBorderShape(.capsule)
                         .tint(AppTheme.accent)
-                        .accessibilityLabel("Yes, start explaining")
+                        .accessibilityLabel(needsTopic ? "Choose a topic to explain" : "Yes, start explaining")
                     }
                 }
                 .padding(.trailing, 60)

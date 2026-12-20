@@ -27,10 +27,11 @@ public struct TimerSetupView: View {
     /// A timer suggested for the chosen topic, with the reason shown beside it.
     public var recommendation: TimerRecommendation? = nil
     public var topicTitle: String = ""
-    /// Shown beside "No topic chosen" so the way to pick one is right there
+    /// Opens the chapter covers: behind "No topic chosen" and behind "Change" beside a chosen topic
     public var onChooseTopic: (() -> Void)? = nil
-    /// The "Change" button beside a chosen topic: takes the learner to that chapter's topic list
-    public var onChangeTopic: (() -> Void)? = nil
+    /// Set while no topic is chosen: Begin asks first, and this is its "Choose Topic"
+    var onChooseTopicToBegin: (() -> Void)? = nil
+    @State private var asksForTopic = false
 
     // The four tyre presets; the fifth tile sets a custom time
     public struct PresetStrategy: Identifiable {
@@ -97,9 +98,9 @@ public struct TimerSetupView: View {
         recommendation: TimerRecommendation? = nil,
         topicTitle: String = "",
         onChooseTopic: (() -> Void)? = nil,
-        onChangeTopic: (() -> Void)? = nil
+        onChooseTopicToBegin: (() -> Void)? = nil
     ) {
-        self.onChangeTopic = onChangeTopic
+        self.onChooseTopicToBegin = onChooseTopicToBegin
         self._selectedCircuit = selectedCircuit
         self._focusMinutes = focusMinutes
         self._selectedTyre = selectedTyre
@@ -108,6 +109,11 @@ public struct TimerSetupView: View {
         self.recommendation = recommendation
         self.topicTitle = topicTitle
         self.onChooseTopic = onChooseTopic
+    }
+
+    /// Begin: with no topic chosen, choosing one is offered first
+    private func begin() {
+        if onChooseTopicToBegin != nil { asksForTopic = true } else { onLightsOut() }
     }
 
     private func updateCompoundForMinutes(_ mins: Int) {
@@ -148,12 +154,7 @@ public struct TimerSetupView: View {
         return total % 60 == 0 ? "\(total / 60) h" : "\(total / 60) h \(total % 60) min"
     }
 
-    /// A card is ringed only once there is a choice to show: the learner tapped it, or it is the advice for their
-    /// topic. The clock's starting value of 25 minutes is neither, and ringed it read as a choice already made
-    @State private var pickedByHand = false
-
     private func selectStrategy(_ preset: PresetStrategy) {
-        pickedByHand = true
         customTapped = false
         selectedTyre = preset.compound
         focusMinutes = Double(preset.minutes)
@@ -184,6 +185,47 @@ public struct TimerSetupView: View {
                     }
                 }
         }
+    }
+
+    /// What the "no topic" button shows. On a phone it runs the full width of the tiles below, like the chosen topic it
+    /// turns into, and is as tall as that row: 56 in this layout, which a phone draws at 85 % (`scaledToDevice`), so
+    /// about 48 pt under a finger (a button needs 44). Where the words do not fit on one line (large text, narrow
+    /// screens) they stack instead of being squeezed
+    private var noTopicPill: some View {
+        let book = Image(systemName: "book")
+        let state = Text("No topic chosen").foregroundStyle(Color(white: 0.75))
+        let action = Text("Choose Topic").foregroundStyle(AppTheme.focusGold)
+        let chevron = Image(systemName: "chevron.right")
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(Color(white: 0.6))
+        let shape = isCompact ? AnyShape(RoundedRectangle(cornerRadius: 28, style: .continuous)) : AnyShape(Capsule())
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                book
+                state
+                if isCompact { Spacer(minLength: 8) }
+                action
+                chevron
+            }
+            HStack(spacing: 10) {
+                book
+                VStack(alignment: .leading, spacing: 2) {
+                    state
+                    action
+                }
+                Spacer(minLength: 8)
+                chevron
+            }
+        }
+        .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
+        .foregroundStyle(Color(white: 0.75))
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        // 52 keeps it at 44 pt on an iPad mini, which also draws at 85 %
+        .frame(maxWidth: isCompact ? .infinity : nil, minHeight: isCompact ? 56 : 52)
+        .background(Color.white.opacity(0.08), in: shape)
+        .overlay(shape.stroke(Color.white.opacity(0.25), lineWidth: 1))
+        .contentShape(shape)
     }
 
     private var timerBody: some View {
@@ -234,17 +276,20 @@ public struct TimerSetupView: View {
                         .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .frame(maxWidth: isCompact ? .infinity : nil, alignment: .leading)
+                        // As tall as the "No topic chosen" pill on a phone, so picking a topic does not move the page
+                        .frame(maxWidth: isCompact ? .infinity : nil, minHeight: isCompact ? 56 : nil, alignment: .leading)
                         .background(AppTheme.focusGold.opacity(0.14), in: isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule()))
                         .overlay((isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule())).stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Studying \(topicTitle)")
 
-                        if let change = onChangeTopic ?? onChooseTopic {
+                        if let change = onChooseTopic {
                             Button(action: change) {
                                 Text("Change")
                                     .scaledFont(size: isCompact ? 16 : 20, weight: .semibold)
                                     .padding(.horizontal, 6)
+                                    // As tall as Begin on a phone, where the 85 % drawing would leave it under 44 pt
+                                    .padding(.vertical, isCompact ? 4 : 0)
                             }
                             .litmusGlassButton()
                             .buttonBorderShape(.capsule)
@@ -260,22 +305,7 @@ public struct TimerSetupView: View {
                 } else if let onChooseTopic {
                     // No topic yet: say so here, with the way to pick one
                     Button(action: onChooseTopic) {
-                        HStack(spacing: 10) {
-                            Image(systemName: "book")
-                            Text("No topic chosen")
-                                .foregroundStyle(Color(white: 0.75))
-                            Text("Choose Topic")
-                                .foregroundStyle(AppTheme.focusGold)
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(Color(white: 0.6))
-                        }
-                        .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
-                        .foregroundStyle(Color(white: 0.75))
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .background(Color.white.opacity(0.08), in: Capsule())
-                        .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
+                        noTopicPill
                     }
                     .buttonStyle(.pressSpring)
                     .padding(.top, -16)
@@ -344,7 +374,7 @@ public struct TimerSetupView: View {
 
                     // Begin Button (Official Apple Bordered Prominent)
                     Button {
-                        onLightsOut()
+                        begin()
                     } label: {
                         Text("Begin")
                             .scaledFont(size: 17, weight: .semibold)
@@ -357,6 +387,15 @@ public struct TimerSetupView: View {
                     .controlSize(.large)
                     .tint(AppTheme.accent)
                     .accessibilityLabel("Begin Focus Stint")
+                    // Choices about something just pressed go in an action sheet, not an alert (HIG, Action sheets). It opens
+                    // from Begin; where it is a popover a tap outside cancels, elsewhere the system adds Cancel
+                    .confirmationDialog("Choose a Study Topic", isPresented: $asksForTopic, titleVisibility: .visible) {
+                        Button("Choose Topic") { onChooseTopicToBegin?() }
+                            .keyboardShortcut(.defaultAction)
+                        Button("Start Without Topic") { onLightsOut() }
+                    } message: {
+                        Text("\(customDuration) timer. You\u{2019}ll explain it when it ends.")
+                    }
 
                     Spacer()
                 }
@@ -395,7 +434,7 @@ public struct TimerSetupView: View {
                     showCustomSheet = false
                     Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(450))
-                        onLightsOut()
+                        begin()
                     }
                 } label: {
                     Text("Begin")
@@ -478,8 +517,8 @@ public struct TimerSetupView: View {
 
     /// One strategy as a full-width row on a phone: badge, minutes and purpose, and a tick when chosen
     private func presetRow(_ preset: PresetStrategy) -> some View {
-        let isSelected = (pickedByHand || recommendation != nil)
-            && !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
+        // Always ringed: Begin starts this time, so it is never chosen out of sight
+        let isSelected = !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
         let recommended = recommendation?.minutes == preset.minutes
         return Button {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { selectStrategy(preset) }
@@ -597,13 +636,12 @@ public struct TimerSetupView: View {
             .padding(.horizontal, 10)
             // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(isCustom ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isCustom ? 3 : 0.75)
             )
         }
-        .buttonStyle(.cardPressSpring)
+        .glassCardButton(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .matchedTransitionSource(id: "customTimer", in: customZoom) { $0.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous)) }
         .hoverEffect(.lift)
@@ -614,8 +652,8 @@ public struct TimerSetupView: View {
     /// One tyre strategy: the tyre badge, its minutes and what it is for, ringed in blue when chosen.
     @ViewBuilder
     private func presetCard(_ preset: PresetStrategy) -> some View {
-        let isSelected = (pickedByHand || recommendation != nil)
-            && !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
+        // Always ringed: Begin starts this time, so it is never chosen out of sight
+        let isSelected = !isCustom && selectedTyre == preset.compound && Int(focusMinutes) == preset.minutes
 
         Button {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) {
@@ -668,7 +706,6 @@ public struct TimerSetupView: View {
             .padding(.horizontal, 10)
             // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(
@@ -679,7 +716,7 @@ public struct TimerSetupView: View {
                     )
             )
         }
-        .buttonStyle(.cardPressSpring)
+        .glassCardButton(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(.hoverEffect, RoundedRectangle(cornerRadius: 20, style: .continuous))
         .hoverEffect(.lift)
@@ -696,6 +733,8 @@ public struct TimerSetupView: View {
             }
         }
         .accessibilityLabel("Select \(preset.title) tyre strategy\(recommendation?.minutes == preset.minutes ? ", recommended for your topic" : "")")
+        // The blue ring says which time is chosen; VoiceOver says it too
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

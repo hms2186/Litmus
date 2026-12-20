@@ -266,6 +266,13 @@ do {
     expect(corrected.missing.contains("Remember: \(misconception.fix)"), "D6 a stated wrong idea shows the stored correction", corrected.missing)
     expect(corrected.missing.hasPrefix("You said “"), "D7 and the student's own sentence first", corrected.missing)
 
+    var doubted = EvaluationReport()
+    doubted.disputed = [DisputedSentence(said: "Money is printed by shopkeepers.", book: "Money acts as an intermediate in the exchange process.")]
+    let named = DebriefComposer.rows(report: doubted, outcome: .partial(almostThere: false), concept: money, answers: [goodAnswer])
+    expect(named.missing.hasPrefix("You said “Money is printed by shopkeepers”. The textbook says: “Money acts as an intermediate in the exchange process”."), "D7a an unlisted wrong idea is shown beside the textbook's sentence", named.missing)
+    let kept = DebriefComposer.rows(report: doubted, outcome: .mastered, concept: money, answers: [goodAnswer])
+    expect(!kept.missing.contains("The textbook says"), "D7b a passed attempt is not told it was wrong", kept.missing)
+
     let passing = DebriefComposer.rows(report: EvaluationReport(), outcome: .mastered, concept: money, answers: [goodAnswer])
     expect(passing.missing.hasPrefix("Nothing missing") && passing.vague.hasPrefix("Nothing vague"), "D8 a passed attempt may say nothing is missing", "\(passing)")
 

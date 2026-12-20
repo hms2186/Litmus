@@ -648,6 +648,7 @@ if let only, only.contains("stress") {
     var st = GradingSettings()
     st.phrasingSupport = ProcessInfo.processInfo.environment["PHRASING"] == "1"
     st.generatedPhrasing = ProcessInfo.processInfo.environment["GENERATED"] != "0"
+    st.keepYesOnTextbookPhrasesInQuote = ProcessInfo.processInfo.environment["KEEP_PHRASES"] != "0"
     st.scoredScreening = ProcessInfo.processInfo.environment["SCORED"] != nil
     st.scoredPartialCounts = ProcessInfo.processInfo.environment["SCORED"] != "strict"
     st.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
@@ -686,7 +687,7 @@ if let only, only.contains("stress") {
         emit(["run": "own", "id": a.id, "concept": e.concept.label, "category": a.category, "expectPass": a.expectPass, "passed": passed, "outcome": "\(o.decision.outcome)",
               "seconds": (wall * 10).rounded() / 10, "heard": heard(a, e.concept, e.chapter), "green": o.decision.report.right.count, "missing": o.decision.report.missing.count, "vague": o.decision.report.vague.count,
               "corrections": o.decision.report.corrections.count, "rightRows": o.decision.report.right, "missingRows": o.decision.report.missing, "vagueRows": o.decision.report.vague, "correctionRows": o.decision.report.corrections, "phrasingLifted": o.log.phrasingSupported, "evidenceLifted": o.log.rubricSupported,
-              "keywordStuffing": o.log.keywordStuffing, "termListOverruled": o.log.termListOverruled, "proofRejected": o.log.proofRejected, "rechecked": o.log.rechecked, "focusedRechecked": o.log.focusedRechecked, "focusedFlipped": o.log.focusedFlipped,
+              "keywordStuffing": o.log.keywordStuffing, "termListOverruled": o.log.termListOverruled, "proofRejected": o.log.proofRejected, "quoteNotConfirmed": o.log.quoteNotConfirmed, "keptOnTextbookPhrases": o.log.keptOnTextbookPhrases, "disputed": o.log.disputed, "proofNotChecked": o.log.proofNotChecked, "rechecked": o.log.rechecked, "focusedRechecked": o.log.focusedRechecked, "focusedFlipped": o.log.focusedFlipped,
               "recheckFlipped": o.log.recheckFlipped, "reread": o.log.reread, "rereadAccepted": o.log.rereadAccepted, "calls": o.log.modelCalls, "checks": checks])
         print("\(tag.padding(toLength: 10, withPad: " ", startingAt: 0)) \(a.id.padding(toLength: 10, withPad: " ", startingAt: 0)) \("\(o.decision.outcome)".prefix(34).padding(toLength: 34, withPad: " ", startingAt: 0)) green \(o.decision.report.right.count) | \(String(format: "%.1f", wall)) s | lifted \(o.log.phrasingSupported)")
     }

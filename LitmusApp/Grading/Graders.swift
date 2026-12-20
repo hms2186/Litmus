@@ -280,6 +280,13 @@ nonisolated enum GradingPrompts {
     /// Confirms a misconception by making the model choose between the correct idea and the wrong one. A yes/no question
     /// about the wrong idea alone both missed word-for-word wrong statements and accused correct ones. Measured on 196 labelled
     /// quotes: wrong ideas caught 36 to 41 of 65, correct sentences wrongly flagged 18 to 3 of 131 (docs/MODEL_REPORT.md 8r).
+    // The questions behind a disputed sentence (`ModelGrader.textbookAgainst`), worded as measured (docs/MODEL_REPORT.md 8zo)
+    private static let disputeRole = "This is for a tutoring app for school students following the NCERT syllabus in India. Students may describe history, politics or science facts plainly.\n"
+    static let disputePickInstructions = disputeRole + "You compare one student sentence with numbered textbook sentences. If a textbook sentence shows the student sentence is FALSE, reply with that number. If the student sentence agrees with the textbook, says only part of it, or says something the textbook does not mention, reply 0. Reply with the number only."
+    static let disputeBothInstructions = disputeRole + "You are given two statements. Decide whether they can both be true at the same time. Reply YES or NO only."
+    static let disputeSupportInstructions = disputeRole + "Does statement 1 support statement 2, even partly or in other words? Reply YES or NO only."
+    static let disputeFalseInstructions = disputeRole + "You are given a textbook passage and one sentence a student wrote. According to the passage, is the sentence TRUE or FALSE? Missing detail does not make it false. Reply TRUE or FALSE only."
+
     static let sideInstructions = """
     You are given a student's sentence and two statements, A and B. The two statements disagree with each other.
     Say which statement the student's sentence agrees with. Answer C if the sentence agrees with neither, is about something else, or does not take a side.
@@ -473,6 +480,30 @@ nonisolated struct ModelGrader: Sendable {
                                                  prompt: GradingPrompts.side(statement: statement, wrong: fix, fix: wrong),
                                                  maximumTokens: 8)
         return second.uppercased().split(whereSeparator: { !$0.isLetter }).first == "A"
+    }
+
+    /// The textbook sentence a student's sentence goes against, or nil. Each question narrows the one before and any other
+    /// reply ends it: which textbook sentence shows it false; can the two both be true; does the textbook one support it;
+    /// and is it false against the whole passage.
+    func textbookAgainst(_ sentence: String, book: [String], passage: String) async throws -> String? {
+        func firstWord(_ reply: String) -> String {
+            String(reply.uppercased().split(whereSeparator: { !$0.isLetter }).first ?? "")
+        }
+        let numbered = book.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
+        let pick = try await transport.respond(instructions: GradingPrompts.disputePickInstructions,
+                                               prompt: "Textbook:\n\(numbered)\n\nStudent sentence: \(sentence)", maximumTokens: 6)
+        // The line quoted back has to be about something the student said, or it corrects nothing
+        guard let number = Int(pick.trimmingCharacters(in: CharacterSet.decimalDigits.inverted)),
+              book.indices.contains(number - 1),
+              !CodeGrader.contentStems(book[number - 1]).isDisjoint(with: CodeGrader.contentStems(sentence)) else { return nil }
+        let textbook = book[number - 1]
+        let pair = "Statement 1: \(textbook)\nStatement 2: \(sentence)"
+        guard firstWord(try await transport.respond(instructions: GradingPrompts.disputeBothInstructions, prompt: pair, maximumTokens: 4)) == "NO",
+              firstWord(try await transport.respond(instructions: GradingPrompts.disputeSupportInstructions, prompt: pair, maximumTokens: 4)) == "NO",
+              firstWord(try await transport.respond(instructions: GradingPrompts.disputeFalseInstructions,
+                                                    prompt: "Passage:\n\(passage)\n\nStudent sentence: \(sentence)", maximumTokens: 4)) == "FALSE"
+        else { return nil }
+        return textbook
     }
 
     /// True only when the model, offered "whole, part or not there", says the answer states the whole point.
@@ -882,9 +913,17 @@ nonisolated enum CodeGrader {
     static func keywordOverlap(_ transcript: String, phrases: [String]) -> Int {
         let tokens = LexicalGrader.tokenize(transcript)
         return Set(phrases.map { LexicalGrader.tokenize($0) }.filter { words in
-            !words.isEmpty && words.count <= tokens.count
-                && (0...(tokens.count - words.count)).contains { Array(tokens[$0..<$0 + words.count]) == words }
+            guard !words.isEmpty, words.count <= tokens.count else { return false }
+            if (0...(tokens.count - words.count)).contains(where: { Array(tokens[$0..<$0 + words.count]) == words }) { return true }
+            // A long chapter word said in another form ("specialise" for "specialisation", "pilgrims" for "pilgrimage")
+            // still shows the answer is about the chapter
+            return words.count == 1 && tokens.contains { sharesStem($0, words[0]) }
         }.map { $0.joined(separator: " ") }).count
+    }
+
+    /// Two long words that begin with the same seven letters are forms of one word.
+    private static func sharesStem(_ a: String, _ b: String) -> Bool {
+        a.count >= 7 && b.count >= 7 && a.prefix(7) == b.prefix(7)
     }
 
     /// A list of terms rather than an explanation: no verbs, or nouns outnumber verbs about 4 to 1.
@@ -1032,6 +1071,94 @@ nonisolated enum CodeGrader {
         let joined = chosen.joined(separator: " ")
         guard !chosen.isEmpty, chosen.allSatisfy(hasFiniteVerb), holdsAll(joined) else { return nil }
         return joined
+    }
+
+    private static func sentencesAndWords(_ text: String) -> [(text: String, words: [String])] {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = text
+        return tokenizer.tokens(for: text.startIndex..<text.endIndex)
+            .map { String(text[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
+            .map { ($0, LexicalGrader.tokenize($0)) }
+            .filter { !$0.words.isEmpty }
+    }
+
+    /// True when the answer is about this topic: its study text holds at least a fifth of the answer's words, and no other
+    /// text of the chapter holds more than one word more. Keeps a true sentence about another lesson from being called
+    /// wrong against this one.
+    static func isAbout(_ transcript: String, cardText: String, chapterTexts: [String]) -> Bool {
+        let said = contentStems(transcript)
+        let here = said.intersection(contentStems(cardText)).count
+        return !said.isEmpty && here * 5 >= said.count && chapterTexts.allSatisfy { said.intersection(contentStems($0)).count <= here + 1 }
+    }
+
+    /// True when the words are six or more of one textbook sentence, in its order, with at most one word left out at a
+    /// time and that one not a "not" or a limit such as "some". A long name may differ by an accent or a letter
+    /// ("Srivijaya" for "Śrīvijaya").
+    static func isBooksRun(_ words: String, cardText: String) -> Bool {
+        func plain(_ text: String) -> [String] {
+            text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+                .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+        }
+        func near(_ a: String, _ b: String) -> Bool {
+            if a == b { return true }
+            let (short, long) = a.count <= b.count ? (Array(a), Array(b)) : (Array(b), Array(a))
+            guard short.count >= 8, long.count - short.count <= 1 else { return false }
+            let same = zip(short, long).prefix { $0 == $1 }.count
+            return short.dropFirst(long.count == short.count ? same + 1 : same) == long.dropFirst(same + 1)
+        }
+        let denials: Set<String> = ["not", "no", "never", "cannot", "neither", "nor"]
+        let limits = denials.union(["some", "many", "most", "often", "sometimes", "only", "may", "might", "can", "all", "every"])
+        let said = plain(words)
+        guard said.count >= 6 else { return false }
+        return textbookSentences(cardText).map(plain).contains { book in
+            guard denials.intersection(book).isSubset(of: said) else { return false }
+            return book.indices.contains { start in
+                guard near(said[0], book[start]), start == 0 || !limits.contains(book[start - 1]) else { return false }
+                var at = start
+                for word in said.dropFirst() {
+                    if at + 1 < book.count, near(word, book[at + 1]) { at += 1 }
+                    else if at + 2 < book.count, near(word, book[at + 2]), !limits.contains(book[at + 1]) { at += 2 }
+                    else { return false }
+                }
+                return true
+            }
+        }
+    }
+
+    /// The sentences of a study text, for quoting one back.
+    static func textbookSentences(_ cardText: String) -> [String] {
+        sentencesAndWords(cardText).map(\.text)
+    }
+
+    /// The answer's sentences that could state a wrong idea: long enough to say something, short enough to quote back, and
+    /// not the textbook's own words (a textbook sentence, or one with words left out and no "not" among them).
+    static func sentencesToCheck(_ transcript: String, cardText: String, limit: Int = 8) -> [String] {
+        func plain(_ text: String) -> [String] {
+            text.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+        }
+        let denials: Set<String> = ["not", "no", "never", "cannot", "neither", "nor"]
+        let book = textbookSentences(cardText).map(plain)
+        func isTextbooks(_ words: [String]) -> Bool {
+            book.contains { sentence in
+                var rest = sentence[...]
+                for word in words {
+                    guard let at = rest.firstIndex(of: word) else { return false }
+                    rest = rest[(at + 1)...]
+                }
+                return denials.intersection(sentence).isSubset(of: words)
+            }
+        }
+        return Array(sentencesAndWords(transcript).map(\.text)
+            .filter { (5...60).contains(plain($0).count) && !isTextbooks(plain($0)) }
+            .prefix(limit))
+    }
+
+    /// The answer is the topic's whole study text, word for word: every sentence of it, and no other. One changed word,
+    /// a sentence left out or one added makes it false. The textbook lists a lot (seasons, uses, states), and a copy of
+    /// it is not a pile of keywords.
+    static func isWholeCard(_ transcript: String, cardText: String) -> Bool {
+        let textbook = Set(sentencesAndWords(cardText).map(\.words))
+        return !textbook.isEmpty && textbook == Set(sentencesAndWords(transcript).map(\.words))
     }
 
     /// True when the text has a verb that makes a statement: any verb that is not an -ing form. A gerund or a bare noun
