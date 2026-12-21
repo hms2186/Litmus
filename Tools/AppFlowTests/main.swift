@@ -383,6 +383,14 @@ do {
            "P6 a correction comes first, then what is still needed", fix.missing)
 }
 
+// A wrong idea said almost in the card's words: the student's own sentence stands in for a quote copied from the card
+let filterWrong = "Filtration can separate dissolved salt from salt water."
+expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration can separate dissolved salt from salty water. Mud stays on the paper.")
+       == "Filtration can separate dissolved salt from salty water.", "a near word-for-word wrong idea is found")
+expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration cannot separate dissolved salt from salt water.") == nil,
+       "its denial is not the wrong idea")
+expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration separates mud from water.") == nil, "another statement is left alone")
+
 print("App-flow tests: \(checksRun) checks")
 
 if failures.isEmpty {

@@ -1726,3 +1726,15 @@ the script was fixed.
 - A line from the new check sits under "What you could say" (or "What was missing"), not "What was wrong": the review row's
   title is chosen in `ExplainView` from stored misconceptions only.
 
+## Wrong idea quoted back in the card's wording (21 December 2026)
+
+A fresh set of 120 answers on 40 topics not used for tuning: 32 of 40 correct answers passed, 1 of 40 answers with a wrong
+idea passed, 3 of 40 answers missing a core idea passed, and no wrong-topic answer passed.
+
+The wrong-idea pass ("filtration can separate dissolved salt from salty water") had been flagged by the model, but the model
+quoted the card's sentence ("salt water"), the quote check rejected it as `copiedCriterion`, and the flag became "uncertain",
+which does not block a pass. Change: in that case only, the student's own sentence that nearly repeats the wrong idea (80% of
+words shared in both directions, same negation) is used as the quote and confirmed as usual (`GradingCoordinator.restatement`).
+
+Re-run of the answers in earlier results where this rejection had happened, plus a denial of the filtration sentence: 24 of 24
+as labelled, no wrong-topic pass. The full benchmark and the 120 were not re-run.

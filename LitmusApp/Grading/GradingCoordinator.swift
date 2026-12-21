@@ -130,6 +130,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     var recheckStages: [String] = []
     /// Flagged misconceptions ruled out because the student's own words explicitly reject or correct them.
     var misconceptionRuledOut: [String] = []
+    /// Flagged misconceptions whose quote was the card's wording; the student's own matching sentence was confirmed instead.
+    var misconceptionRestated: [String] = []
     /// Checks a model "no" or "uncertain" on which the student's own words showed the textbook evidence (RubricMatrix).
     var rubricSupported: [String] = []
     /// Checks lifted from a model "no" because a statement of the answer was close in meaning to the criterion (NLEmbedding).
@@ -998,10 +1000,18 @@ nonisolated struct GradingCoordinator: Sendable {
         let interval = Self.signposter.beginInterval("pass2")
         // Misconception quotes go in their own batches: guardrail refusals seen in testing were triggered
         // by misconception content and would otherwise take the mastery quotes down with them.
-        let verdicts = await quotes(for: [("proof-misconception", misconceptionIds.compactMap { catalog[$0] }),
+        var verdicts = await quotes(for: [("proof-misconception", misconceptionIds.compactMap { catalog[$0] }),
                                           ("proof", masteryIds.filter { !misconceptionIds.contains($0) }.compactMap { catalog[$0] })],
                                     transcript: transcript, deadline: deadline, log: &log)
         let misconceptionSet = Set(misconceptionIds)
+        // A student who says a wrong idea almost in the card's own words is often "quoted" with the card's wording, which is not in the
+        // answer. Their own matching sentence takes its place and is confirmed like any other quote.
+        for misconception in concept.misconceptions where misconceptionSet.contains(misconception.checkId) {
+            guard case .copiedCriterion? = verdicts[misconception.checkId],
+                  let said = Self.restatement(of: misconception.wrong, in: transcript) else { continue }
+            verdicts[misconception.checkId] = .genuine(said)
+            log.misconceptionRestated.append(misconception.checkId)
+        }
         // A genuine quote only proves the words exist. Each quote is read on its own: a misconception is held
         // against the student, and a mastery check counts, only if that quote alone states it.
         let contextSentences = settings.confirmContextSentences
@@ -1102,6 +1112,17 @@ nonisolated struct GradingCoordinator: Sendable {
             }
         }
         Self.signposter.endInterval("pass2", interval)
+    }
+
+    /// The answer's sentence that says `wrong` nearly word for word: most of each one's words are in the other, and both are
+    /// negated or neither is ("cannot separate" is not "can separate"). Nil when no sentence does.
+    static func restatement(of wrong: String, in transcript: String) -> String? {
+        func negations(_ text: String) -> Int { LexicalGrader.tokenize(text).filter(LexicalGrader.negations.contains).count }
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = transcript
+        return tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex)
+            .map { String(transcript[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { ModelGrader.quoteIsClose($0, in: wrong) && ModelGrader.quoteIsClose(wrong, in: $0) && negations($0) == negations(wrong) }
     }
 
     /// The student's quoted statement holds every textbook phrase of a key-point check (word for word, not negated). A phrase in a list of

@@ -394,6 +394,10 @@ struct SettingsView: View {
                     Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
                 }
             }
+            Link(destination: AppLinks.supportMailto) {
+                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
+            }
+            .buttonStyle(SettingsRowButton())
             // Hidden while English is the only language; turn showsLanguage on when another is added
             if Self.showsLanguage {
                 LabeledContent {
@@ -404,19 +408,9 @@ struct SettingsView: View {
                 .settingsRow()
             }
         }
-        SettingsGroup(inset: 58) {
+        SettingsGroup(footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
                 SettingsLabel(title: "Take the Tour", symbol: "sparkles", color: .indigo)
-            }
-            .buttonStyle(SettingsRowButton())
-        }
-        SettingsGroup(header: "Privacy & Support", footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
-            Link(destination: AppLinks.privacyPolicy) {
-                SettingsLabel(title: "Privacy Policy", symbol: "doc.text.fill", color: .gray)
-            }
-            .buttonStyle(SettingsRowButton())
-            Link(destination: AppLinks.supportMailto) {
-                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
             }
             .buttonStyle(SettingsRowButton())
         }
@@ -699,6 +693,7 @@ struct AboutYouView: View {
                     Label("Needs review: \(note)", systemImage: "exclamationmark.triangle.fill")
                         .font(.subheadline)
                         .foregroundStyle(.yellow)
+                        .fixedSize(horizontal: false, vertical: true)
                 } else {
                     Label("Nothing to review", systemImage: "checkmark.circle.fill")
                         .font(.subheadline)
@@ -742,7 +737,7 @@ struct AboutYouView: View {
         HStack(spacing: 12) {
             sessionThumb(record, size: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(record.topic).lineLimit(1)
+                Text(record.topic).lineLimit(2)
                 Text(when(record.date)).font(.footnote).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
@@ -936,16 +931,25 @@ struct PrivacyView: View {
                 note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
                 note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name). A summary of your progress (never your spoken answers) is also kept in your private iCloud, so it can come back if Litmus is deleted.")
             }
-            SettingsGroup(footer: "Streaks, study minutes and sessions are cleared. Your coins stay.") {
+            SettingsGroup(inset: 58) {
+                Link(destination: AppLinks.privacyPolicy) {
+                    SettingsLabel(title: "Privacy Policy", symbol: "doc.text.fill", color: .gray)
+                }
+                .buttonStyle(SettingsRowButton())
+            }
+            SettingsGroup(footer: "Streaks, study minutes and sessions are cleared, here and in your iCloud backup. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {
                     Text("Delete My Study History").foregroundStyle(.red).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SettingsRowButton())
                 // On the button itself, so the dialog opens from it: on the whole screen it pointed at the sidebar
                 .confirmationDialog("Delete your study history?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                    Button("Delete History", role: .destructive) { progress.clearStudyData() }
+                    Button("Delete History", role: .destructive) {
+                        progress.clearStudyData()
+                        CloudBackup.shared.clearHistory(of: ProfileStore.shared.activeID)
+                    }
                 } message: {
-                    Text("Streaks, study minutes and sessions will be cleared. Your coins stay.")
+                    Text("Streaks, study minutes and sessions will be cleared, here and in your iCloud backup. Your coins stay.")
                 }
             }
         }

@@ -47,6 +47,8 @@ struct MainTabView: View {
     @State private var lapClock = LapClock()
     @State private var isFocusTimerRunning = false
     @State private var isLapActive = false
+    /// Checkpoints paid before a restored lap was closed
+    @State private var restoredCheckpoints = 0
     @State private var showCongratulations = false
     /// Timer "Change": Home opens the chosen chapter's topic list
     @State private var openTopicsOnHome = false
@@ -79,7 +81,7 @@ struct MainTabView: View {
     }
     @State private var settingsTabBarHidden = false
     /// The window's top safe-area inset, kept current across rotations (see the corner controls' overlay)
-    @State private var topInset: CGFloat = MainTabView.windowTopInset
+    @State private var topInset: CGFloat = MainTabView.windowTopInset > 0 ? MainTabView.windowTopInset : 59
     @State private var pushedHidesTabBar = false
     /// The tab bar leaves a moment before Settings is pushed, so its large title is in place when the screen arrives
     @State private var showRevise = false
@@ -394,6 +396,7 @@ struct MainTabView: View {
         }
         .task {
             feedback.modelContext = modelContext
+            restoreStrictLap()
             WidgetSync.refresh(fallback: sessionTopic)
         }
         .task(id: "\(customTopicText)|\(catalog.isLoaded)") { updateSessionTopic() }
@@ -447,6 +450,10 @@ struct MainTabView: View {
             // The widget shows Paused, or runs again from the time that is left
             guard isLapActive else { return }
             LiveActivityManager.shared.updateLapProgress(remainingSeconds: lapClock.remaining, totalMinutes: focusMinutes, isPaused: !running, topicTitle: lapTitle)
+            // App Blocking follows the clock too, so a long pause is not unblocked at the old end time
+            if !showTour, !AppBlocker.shared.isStrictLockActive {
+                AppBlocker.shared.startBlocking(for: running ? Double(lapClock.remaining) : nil)
+            }
             // The "timer finished" notification follows the clock: gone while paused, set again for the time left on resume
             if running {
                 let topic = customTopicText, left = Double(lapClock.remaining)
@@ -643,18 +650,18 @@ struct MainTabView: View {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept
-                        .padding(.top, isPhone ? topInset + 6 : 24)
+                        // Sideways there is no top inset: known at once, so the controls turn with the screen instead of moving after it
+                        .padding(.top, isPhone ? (isPhoneLandscape ? 0 : topInset) + 6 : 24)
                         .padding(.trailing, isPhone ? 16 : 24)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                         .ignoresSafeArea(edges: .top)
-                        // The inset was read once when the page was drawn, so a turn to landscape and back (where the
-                        // top inset is 0) left the controls under the status bar. It is read again after each size
-                        // change, once the window has settled (the inset is 0 in landscape, which is right there).
+                        // The upright inset is read again after each size change, once the window has settled. The 0 of
+                        // landscape is not stored, so turning back finds the controls already in place
                         .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in
                             Task { @MainActor in
                                 try? await Task.sleep(for: .milliseconds(400))
                                 let nextInset = Self.windowTopInset
-                                if abs(nextInset - topInset) >= 1 { topInset = nextInset }
+                                if nextInset >= 1, abs(nextInset - topInset) >= 1 { topInset = nextInset }
                             }
                         }
                 }
@@ -926,8 +933,11 @@ struct MainTabView: View {
     /// Three checkpoints, one coin each: a third of the way, two thirds, and the end of the timer.
     private func awardCheckpointCoinsIfDue() {
         guard isLapActive, !showTour else { return }
-        for checkpoint in 1...3 where lapElapsedSeconds * 3 >= lapTotalSeconds * checkpoint {
-            if progress.awardLapCoin("CP\(checkpoint)") { lapCoinsEarned += 1 }
+        for checkpoint in 1...3 where lapElapsedSeconds * 3 >= lapTotalSeconds * checkpoint && checkpoint > restoredCheckpoints {
+            if progress.awardLapCoin("CP\(checkpoint)") {
+                lapCoinsEarned += 1
+                if var saved = SavedStrictLap.load() { saved.checkpoints = checkpoint; saved.save() }
+            }
         }
     }
 
@@ -965,6 +975,7 @@ struct MainTabView: View {
 
     private func runStartLights() {
         progress.startNewLap()
+        restoredCheckpoints = 0
         holdsPickedTime = false
         lapCoinsEarned = 0
         lapSecondsStudied = 0
@@ -995,6 +1006,11 @@ struct MainTabView: View {
         }
         // App Blocking: the apps chosen in Settings are shielded while the timer runs
         AppBlocker.shared.startBlocking(for: Double(lapTotalSeconds))
+        // A Strict Mode lap is written down, so it comes back if Litmus is closed and opened again
+        if AppBlocker.shared.isStrictLockActive {
+            SavedStrictLap(endsAt: Date().addingTimeInterval(Double(lapTotalSeconds)), minutes: focusMinutes,
+                           title: customTopicText, topic: hasTopic ? sessionTopic : nil, checkpoints: 0).save()
+        }
         let topic = customTopicText
         let seconds = Double(lapTotalSeconds)
         Task { await NotificationManager.shared.scheduleTimerFinished(topic: topic, after: seconds, totalMinutes: Int(focusMinutes)) }
@@ -1033,8 +1049,38 @@ struct MainTabView: View {
         }
         LiveActivityManager.shared.endLapActivity()
         AppBlocker.shared.stopBlocking()
+        SavedStrictLap.clear()
         NotificationManager.shared.cancelTimerFinished()
         WidgetSync.refresh(fallback: sessionTopic)
+    }
+
+    /// Brings back a Strict Mode lap after Litmus was closed: the cockpit returns with the time that is left, or, if its
+    /// time passed meanwhile (within half a day), the lap is finished and counted.
+    private func restoreStrictLap() {
+        guard !isLapActive, let saved = SavedStrictLap.load() else { return }
+        let left = Int(saved.endsAt.timeIntervalSinceNow.rounded(.up))
+        // Screen Time access taken away meanwhile: the hold is over, and so is the lap
+        guard left > -12 * 3600, left <= 0 || AppBlocker.shared.isStrictLockActive else {
+            SavedStrictLap.clear()
+            AppBlocker.shared.stopBlocking()
+            return
+        }
+        focusMinutes = saved.minutes
+        holdsPickedTime = true
+        if let topic = saved.topic {
+            chosenTopic = topic
+            sessionTopic = topic
+            feedback.prepare(topic: topic)
+        }
+        customTopicText = saved.title
+        restoredCheckpoints = saved.checkpoints
+        lapClock.remaining = max(0, left)
+        isLapActive = true
+        guard left > 0 else { finishLap(); return }
+        if UserDefaults.standard.object(forKey: "settings_widget_timer") as? Bool ?? true {
+            LiveActivityManager.shared.startLapActivity(topicTitle: lapTitle, subject: hasTopic ? sessionTopic.subject : "", durationMinutes: focusMinutes, tyreCompound: selectedTyre.name)
+        }
+        isFocusTimerRunning = true
     }
 
     private func abortLap() {
@@ -1045,8 +1091,26 @@ struct MainTabView: View {
         }
         LiveActivityManager.shared.endLapActivity()
         AppBlocker.shared.stopBlocking()
+        SavedStrictLap.clear()
         NotificationManager.shared.cancelTimerFinished()
     }
+}
+
+/// What is needed to bring a Strict Mode lap back after Litmus is closed
+private struct SavedStrictLap: Codable {
+    var endsAt: Date
+    var minutes: Double
+    var title: String
+    var topic: NCERTTopic?
+    /// Checkpoint coins already paid, so reopening never pays one twice
+    var checkpoints: Int
+
+    private static let key = "dev.bongo.Litmus.StrictLap"
+    static func load() -> SavedStrictLap? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(SavedStrictLap.self, from: $0) }
+    }
+    func save() { UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: Self.key) }
+    static func clear() { UserDefaults.standard.removeObject(forKey: key) }
 }
 
 

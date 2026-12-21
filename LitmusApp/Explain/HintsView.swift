@@ -63,7 +63,9 @@ public struct HintsView: View {
     public var onSessionSummary: () -> Void
 
     @State private var activeIndex: Int = 0
-    @State private var rootWidth: CGFloat = 1194
+    /// Taken straight from the window, so a turn of the device is one layout pass, not a second one a moment later
+    @Environment(\.litmusCanvasWidth) private var canvasWidth
+    private var rootWidth: CGFloat { canvasWidth ?? 1194 }
     @State private var bulbLit = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
@@ -230,7 +232,6 @@ public struct HintsView: View {
             .frame(width: rootWidth * 0.66)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .onSettledWidth { width in rootWidth = width }
     }
     
     // MARK: - Carousel Cards View

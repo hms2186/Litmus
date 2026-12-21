@@ -29,13 +29,20 @@ public struct AppBlockingView: View {
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
 
-            SettingsGroup(footer: "Chosen apps are blocked while a timer runs.", inset: 58) {
+            SettingsGroup(footer: "Chosen apps are blocked while a timer runs. With Strict Mode, that timer can’t be paused or ended early, and apps stay blocked until its time is up, even if you close Litmus.", inset: 58) {
                 Toggle(isOn: $manager.isAppBlockingEnabled) {
                     SettingsLabel(title: "Block Apps During Focus", symbol: "hourglass", color: .indigo)
                 }
                 .tint(.green)
                 .settingsRow()
-                // Strict Mode is left out of v1.0: nothing enforces ScreenTimeManager.isStrictMode yet
+                .disabled(manager.isStrictLockActive)
+                Toggle(isOn: $manager.isStrictMode) {
+                    SettingsLabel(title: "Strict Mode", symbol: "lock.fill", color: .red)
+                }
+                .tint(.green)
+                .settingsRow()
+                // Nothing to hold without blocking, and not to be switched off under a running strict timer
+                .disabled(!manager.isAppBlockingEnabled || manager.isStrictLockActive)
             }
 
             SettingsGroup(footer: readiness, inset: 58) {
@@ -51,6 +58,7 @@ public struct AppBlockingView: View {
                     }
                 }
                 .buttonStyle(SettingsRowButton())
+                .disabled(manager.isStrictLockActive)
                 .accessibilityHint("Opens the list of apps and categories to block")
                 if manager.hasSelection {
                     Button(role: .destructive) {
@@ -59,6 +67,7 @@ public struct AppBlockingView: View {
                         Text("Clear Selection").foregroundStyle(.red)
                     }
                     .buttonStyle(SettingsRowButton())
+                    .disabled(manager.isStrictLockActive)
                     .transition(.opacity)
                 }
             }

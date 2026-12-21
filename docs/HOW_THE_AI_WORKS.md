@@ -66,7 +66,11 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
    however many names they hold (`CodeGrader.isPassage`), so a passage about maps or dynasties is not mistaken for one.
 6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
    wording.
-7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4
+7. **Proof (model + code).**
+   When a student says a wrong idea almost word for word as the card writes it, the model sometimes "quotes" the card's
+   wording, which is not in the answer. Code then takes the student's own matching sentence (most of the words shared both
+   ways, negated or not alike) and confirms it like any other quote (`GradingCoordinator.restatement`).
+   Every "yes" that counts must come with a quote of the student's own words: at least 4
    words, a full statement with a verb, found verbatim in the answer, and then confirmed by the model reading the quote
    in its context. A misconception flag is first checked by code, which drops a quote that holds under a third of the wrong
    idea's key words, or that is a negated statement of a negated correction ("can't be reduced" for "cannot be reduced")

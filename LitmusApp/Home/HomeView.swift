@@ -58,40 +58,18 @@ struct HomeView: View {
     var finishedCycles = 0
     @FocusState private var focusedField: Field?
     private enum Field { case chapter, topic }
-    /// The width of the screen: measured from a spacer that the content cannot widen
-    @State private var screenWidth: CGFloat = HomeView.startingWidth
-    @State private var hasMeasured = false
     /// Width of the scrolling chapter tiles, measured so a whole number of tiles fits
     @State private var shelfWidth: CGFloat = 0
     @State private var firstScreenHeight: CGFloat = 730
     /// The Figma frame is 1312 points wide; everything on the first screen is sized from it and scales with the screen.
     @Environment(\.litmusScale) private var litmusScale
+    /// The window's width in design points, known in the same layout pass as a turn of the device
+    @Environment(\.litmusCanvasWidth) private var canvasWidth
+    /// Read straight from the window, never measured and stored afterwards. A turn of the device is then one layout pass
+    /// inside the system's rotation animation, with no second animation of our own following it.
+    private var screenWidth: CGFloat { canvasWidth ?? 1194 }
     private var isPortrait: Bool { screenWidth < 1100 }
-    /// The window's own width, so the first frame already has the right layout. A fixed landscape guess drew the wide
-    /// layout first on a narrow screen (and the other way about) and then moved everything.
-    /// The window's design-space width, matching `DesignScaled`, so Frame 1 matches the settled layout on every device.
-    private static func designCanvasWidth(for size: CGSize) -> CGFloat {
-        guard size.width > 0, size.height > 0 else { return 1194 }
-        let reference = size.width >= size.height ? CGSize(width: 1194, height: 834) : CGSize(width: 834, height: 1194)
-        let raw = min(size.width / reference.width, size.height / reference.height)
-        let scale = abs(raw - 1) <= 0.04 ? 1 : min(max(raw, 0.85), 1.25)
-        return size.width / scale
-    }
-    private static var startingWidth: CGFloat {
-        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        let size = (scene?.windows.first(where: \.isKeyWindow) ?? scene?.windows.first)?.bounds.size
-            ?? scene?.screen.bounds.size
-            ?? CGSize(width: 1194, height: 834)
-        return designCanvasWidth(for: size)
-    }
     private var scale: CGFloat { screenWidth / (isPortrait ? 820 : 1312) }
-    /// The window's design-space width right now (0 when there is none yet)
-    private static var liveDesignWidth: CGFloat {
-        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        guard let size = (scene?.windows.first(where: \.isKeyWindow) ?? scene?.windows.first)?.bounds.size,
-              size.width > 0 else { return 0 }
-        return designCanvasWidth(for: size)
-    }
 
 
     private enum Subject: String, CaseIterable, Identifiable {
@@ -343,36 +321,9 @@ struct HomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            // The width of the screen, read from a spacer the content cannot widen
-            Color.clear
-                .frame(height: 0)
-                .onSettledWidth(delay: .milliseconds(60)) { width in
-                    // While the screen is first laid out, a passing width far narrower than the window is reported (612 of
-                    // 1180 points). Taking it drew the narrow layout for a moment at every launch. A narrow Split View or
-                    // Slide Over window is narrow itself, so its real width still passes
-                    // Phone margins outside this spacer total 40 pt (16*2 + 4*2); iPad/landscape totals 116 pt (24*2 + 40 + 28).
-                    let horizontalPad: CGFloat = width + 40 < 600 || isPhoneLandscape ? 40 : 116
-                    guard width + horizontalPad >= max(320, HomeView.startingWidth * 0.6) else { return }
-                    // Content that is wider than the screen widens this spacer too; the window itself never grows past its own
-                    // width, so the measurement is held to it. Without this a wide row zoomed the whole page, and the zoom stayed
-                    let windowDesign = HomeView.liveDesignWidth
-                    let measured = windowDesign > 0 ? min(width + horizontalPad, windowDesign) : width + horizontalPad
-                    // Ignore minor (< 4 pt) layout rounding / safe-area noise on fixed screens so cards never micro-rescale
-                    if !hasMeasured {
-                        var noAnimation = Transaction(animation: nil)
-                        noAnimation.disablesAnimations = true
-                        withTransaction(noAnimation) {
-                            if abs(screenWidth - measured) >= 4 { screenWidth = measured }
-                            hasMeasured = true
-                        }
-                        return
-                    }
-                    guard abs(screenWidth - measured) >= 4 else { return }
-                    // Eases to the new layout once, after the sidebar (or a turn of the iPad) has finished moving
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) { screenWidth = measured }
-                }
             firstScreen
         }
+        .padding(.top, 24)
         // The page already has 16 points each side on a phone, which is the standard margin; the extra 40 and 28 made a narrow column
         // A phone turned sideways is short of width too, so it gets the phone's slim margin instead of the iPad's 40 and 28
         .padding(.leading, isPhoneWidth || isPhoneLandscape ? 4 : 40)

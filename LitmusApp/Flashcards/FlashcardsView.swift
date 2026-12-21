@@ -581,8 +581,9 @@ struct FlashcardsView: View {
                   : [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
     }
     private var tileCorner: CGFloat { 22 }
-    /// The screen width, measured like Home's, so the pickers here match Home's in size.
-    @State private var screenWidth: CGFloat = 1194
+    /// The window's width, the same one Home uses, so the pickers here match Home's in size and turn with the screen
+    @Environment(\.litmusCanvasWidth) private var canvasWidth
+    private var screenWidth: CGFloat { canvasWidth ?? 1194 }
 
     /// A design width scaled the way Home scales it (820-point portrait frame, 1312-point landscape
     /// frame), never wider than the screen minus the side margins.
@@ -598,11 +599,9 @@ struct FlashcardsView: View {
         ScrollViewReader { proxy in
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
-                    // The screen width, so the pickers come out the size Home's do. Home's measurement lands on the screen width
-                    // itself; this spacer reads about 5 points under it (checked on the iPad Pro 13-inch: both pickers 414 points)
+                    // Holds the space above the heading
                     Color.clear
                         .frame(height: 0)
-                        .onSettledWidth { screenWidth = $0 + 5 }
                     // The title is the page's own large heading: it scrolls away with the tiles, so no second, small title is
                     // left sitting under the tab bar
                     Text("Study Deck")

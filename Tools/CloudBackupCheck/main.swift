@@ -72,6 +72,14 @@ let both = local.merged(with: other)
 check(both.profiles.count == 2 && Set(both.profiles.map(\.storageKey)).count == 2, "store names stay unique")
 check(local.merged(with: local) == local, "merge with itself is a no-op")
 
+// Delete My Study History: the backup loses the days too, so merging cannot bring them back
+let studied = snap([profile(concepts: [concept("a")], days: ["d": DaySnapshot(topics: ["x"], explained: ["x"], minutes: 10)]),
+                    profile(id: UUID(), key: "p2", name: "Ravi", days: ["d": DaySnapshot()])])
+let cleared = studied.clearingHistory(of: pid)
+check(cleared.profiles[0].dayLog.isEmpty && cleared.profiles[0].coins == 10 && cleared.profiles[0].concepts.count == 1, "history cleared, coins and topics kept")
+check(cleared.profiles[1] == studied.profiles[1], "other learners untouched")
+check(snap([profile()]).merged(with: cleared).profiles[0].dayLog.isEmpty, "cleared history stays cleared")
+
 // Stamps: unchanged content keeps its time
 let first = original.stamped(previous: nil, now: at(10))
 let same = original.stamped(previous: first, now: at(20))

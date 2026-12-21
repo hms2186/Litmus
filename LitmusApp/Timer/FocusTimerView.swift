@@ -45,6 +45,8 @@ public struct FocusTimerView: View {
     @State private var showFinishAlert = false
 
     @ObservedObject private var progressManager = StudyProgressManager.shared
+    /// Strict Mode takes away every way to pause or leave the timer while apps are blocked
+    @ObservedObject private var blocker = ScreenTimeManager.shared
     @State private var timerPublisher = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
     @Environment(\.appReduceMotion) private var reduceMotion
     /// On a phone the topic is set smaller so a long one wraps in full beside the coin badge instead of ending in an ellipsis.
@@ -486,6 +488,7 @@ public struct FocusTimerView: View {
                 } label: { Label("Back to Timer Setup", systemImage: "chevron.backward") }
                 .tint(.white)
                 .foregroundStyle(.white)
+                .disabled(blocker.isStrictLockActive)
             }
         }
         }
@@ -758,7 +761,7 @@ public struct FocusTimerView: View {
                 }
                 .litmusProminentGlassButton()
                 .tint(AppTheme.accent)
-                .disabled(sprintProgress != nil)
+                .disabled(sprintProgress != nil || blocker.isStrictLockActive)
                 .accessibilityLabel("\(startLabel) stint timer")
 
                 Button {
@@ -773,8 +776,17 @@ public struct FocusTimerView: View {
                     .frame(width: 116, height: 42)
                 }
                 .litmusGlassButton()
-                .disabled(sprintProgress != nil)
+                .disabled(sprintProgress != nil || blocker.isStrictLockActive)
                 .accessibilityLabel("Finish session")
+            }
+
+            // The dimmed buttons need a reason beside them
+            if blocker.isStrictLockActive {
+                Label("Strict Mode: no pausing or finishing early", systemImage: "lock.fill")
+                    .scaledFont(size: 13, weight: .medium)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.horizontal, 48)

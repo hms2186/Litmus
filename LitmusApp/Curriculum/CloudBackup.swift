@@ -134,6 +134,16 @@ final class CloudBackup: ObservableObject {
         lastBackup = remote.savedAt
     }
 
+    /// Delete My Study History: the learner's history leaves the iCloud copy too.
+    func clearHistory(of id: UUID) {
+        pending?.cancel()
+        guard let remote = fetchRemote()?.clearingHistory(of: id), let data = try? remote.encoded() else { return }
+        store.set(data, forKey: dataKey)
+        store.synchronize()
+        saveLastStamped(remote)
+        lastBackup = remote.savedAt
+    }
+
     /// Reset App: the iCloud copy is removed, so a later install starts empty.
     func eraseCloudCopy() {
         pending?.cancel()

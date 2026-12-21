@@ -7,10 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1597BDBC30D98A2200F27624 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1597BDBB30D98A2200F27624 /* WidgetKit.framework */; };
+		1597BDBE30D98A2200F27624 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1597BDBD30D98A2200F27624 /* SwiftUI.framework */; };
+		1597BDC930D98A2400F27624 /* LitmusShieldMonitorExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1597BDB930D98A2200F27624 /* LitmusShieldMonitorExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		271EBD0F306400AA0057A288 /* LitmusWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 271EBD01306400AA0057A288 /* LitmusWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1597BDC730D98A2400F27624 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 271EBC173064B50D0057A288 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1597BDB830D98A2200F27624;
+			remoteInfo = LitmusShieldMonitorExtension;
+		};
 		271EBD0C306400AA0057A288 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 271EBC173064B50D0057A288 /* Project object */;
@@ -27,6 +37,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				1597BDC930D98A2400F27624 /* LitmusShieldMonitorExtension.appex in Embed Foundation Extensions */,
 				271EBD0F306400AA0057A288 /* LitmusWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
@@ -35,11 +46,21 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1597BDB930D98A2200F27624 /* LitmusShieldMonitorExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LitmusShieldMonitorExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1597BDBB30D98A2200F27624 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		1597BDBD30D98A2200F27624 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 		271EBC1F3064B50D0057A288 /* Litmus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Litmus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		271EBD01306400AA0057A288 /* LitmusWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LitmusWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1597BDCD30D98A2400F27624 /* Exceptions for "LitmusShieldMonitor" folder in "LitmusShieldMonitorExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1597BDB830D98A2200F27624 /* LitmusShieldMonitorExtension */;
+		};
 		2717CF21307217CF00FD4B8D /* Exceptions for "LitmusApp" folder in "Litmus" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -57,6 +78,14 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		1597BDBF30D98A2200F27624 /* LitmusShieldMonitor */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1597BDCD30D98A2400F27624 /* Exceptions for "LitmusShieldMonitor" folder in "LitmusShieldMonitorExtension" target */,
+			);
+			path = LitmusShieldMonitor;
+			sourceTree = "<group>";
+		};
 		271EBC213064B50D0057A288 /* LitmusApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -81,6 +110,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1597BDB630D98A2200F27624 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1597BDBE30D98A2200F27624 /* SwiftUI.framework in Frameworks */,
+				1597BDBC30D98A2200F27624 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		271EBC1C3064B50D0057A288 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -98,12 +136,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1597BDBA30D98A2200F27624 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1597BDBB30D98A2200F27624 /* WidgetKit.framework */,
+				1597BDBD30D98A2200F27624 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		271EBC163064B50D0057A288 = {
 			isa = PBXGroup;
 			children = (
 				271EBC213064B50D0057A288 /* LitmusApp */,
 				271EBD02306400AA0057A288 /* LitmusWidgets */,
 				271EBD03306400AA0057A288 /* Shared */,
+				1597BDBF30D98A2200F27624 /* LitmusShieldMonitor */,
+				1597BDBA30D98A2200F27624 /* Frameworks */,
 				271EBC203064B50D0057A288 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,6 +162,7 @@
 			children = (
 				271EBC1F3064B50D0057A288 /* Litmus.app */,
 				271EBD01306400AA0057A288 /* LitmusWidgets.appex */,
+				1597BDB930D98A2200F27624 /* LitmusShieldMonitorExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -120,6 +170,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1597BDB830D98A2200F27624 /* LitmusShieldMonitorExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1597BDCA30D98A2400F27624 /* Build configuration list for PBXNativeTarget "LitmusShieldMonitorExtension" */;
+			buildPhases = (
+				1597BDB530D98A2200F27624 /* Sources */,
+				1597BDB630D98A2200F27624 /* Frameworks */,
+				1597BDB730D98A2200F27624 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1597BDBF30D98A2200F27624 /* LitmusShieldMonitor */,
+			);
+			name = LitmusShieldMonitorExtension;
+			packageProductDependencies = (
+			);
+			productName = LitmusShieldMonitorExtension;
+			productReference = 1597BDB930D98A2200F27624 /* LitmusShieldMonitorExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		271EBC1E3064B50D0057A288 /* Litmus */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 271EBC2A3064B50F0057A288 /* Build configuration list for PBXNativeTarget "Litmus" */;
@@ -133,6 +205,7 @@
 			);
 			dependencies = (
 				271EBD0D306400AA0057A288 /* PBXTargetDependency */,
+				1597BDC830D98A2400F27624 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				271EBC213064B50D0057A288 /* LitmusApp */,
@@ -175,9 +248,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					1597BDB830D98A2200F27624 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					271EBC1E3064B50D0057A288 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -202,11 +278,19 @@
 			targets = (
 				271EBC1E3064B50D0057A288 /* Litmus */,
 				271EBD05306400AA0057A288 /* LitmusWidgets */,
+				1597BDB830D98A2200F27624 /* LitmusShieldMonitorExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1597BDB730D98A2200F27624 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		271EBC1D3064B50D0057A288 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -224,6 +308,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1597BDB530D98A2200F27624 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		271EBC1B3064B50D0057A288 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -241,6 +332,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1597BDC830D98A2400F27624 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1597BDB830D98A2200F27624 /* LitmusShieldMonitorExtension */;
+			targetProxy = 1597BDC730D98A2400F27624 /* PBXContainerItemProxy */;
+		};
 		271EBD0D306400AA0057A288 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 271EBD05306400AA0057A288 /* LitmusWidgets */;
@@ -249,6 +345,88 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		1597BDCB30D98A2400F27624 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L593TB6JQR;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LitmusShieldMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LitmusShieldMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.Mohith.Litmus.LitmusShieldMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		1597BDCC30D98A2400F27624 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L593TB6JQR;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LitmusShieldMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LitmusShieldMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.Mohith.Litmus.LitmusShieldMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
 		271EBC283064B50F0057A288 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -517,6 +695,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1597BDCA30D98A2400F27624 /* Build configuration list for PBXNativeTarget "LitmusShieldMonitorExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1597BDCB30D98A2400F27624 /* Debug */,
+				1597BDCC30D98A2400F27624 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		271EBC1A3064B50D0057A288 /* Build configuration list for PBXProject "Litmus" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

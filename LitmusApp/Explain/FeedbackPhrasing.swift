@@ -88,12 +88,13 @@ nonisolated enum FeedbackPhrasing {
         return nil
     }
 
-    /// A short note for the review list: the idea without its leading verb, kept to one line.
+    /// The note for the review line: the idea without its leading verb. Kept whole, because the screen that shows it
+    /// wraps it, and a line ending in "…" has nothing behind it to open.
     static func shortNote(_ criterion: String) -> String {
         let text = split(criterion)?.rest ?? criterion
         let cleaned = text.trimmingCharacters(in: CharacterSet(charactersIn: ". "))
         let note = cleaned.hasPrefix("that ") ? String(cleaned.dropFirst(5)) : cleaned
-        return note.count > 70 ? String(note.prefix(67)) + "…" : note
+        return note
     }
 
     private static func sentence(_ text: String) -> String {

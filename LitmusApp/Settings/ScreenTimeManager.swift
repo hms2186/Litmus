@@ -18,6 +18,7 @@ import SwiftUI
 import Combine
 import FamilyControls
 import ManagedSettings
+import DeviceActivity
 
 @MainActor
 public final class ScreenTimeManager: ObservableObject {
@@ -34,11 +35,13 @@ public final class ScreenTimeManager: ObservableObject {
     @Published public private(set) var isShieldActive: Bool = false
     @Published public private(set) var isRequestingAuth: Bool = false
     @Published public private(set) var statusMessage: String = ""
+    /// When a running Strict Mode timer ends. Until then nothing in Litmus lifts the shield, closing and reopening included
+    @Published public private(set) var strictHoldEnd: Date?
 
     /// Master user preference to activate app blocking during focus stints
     @AppStorage("settings_app_blocking") public var isAppBlockingEnabled: Bool = true
 
-    /// Strict mode preference (disallows early stint cancellation). Not enforced anywhere and hidden from Settings in v1.0.
+    /// Strict Mode: while a timer is blocking apps, it cannot be paused or ended early (the timer screen enforces it).
     @AppStorage("settings_app_blocking_strict") public var isStrictMode: Bool = false
 
 
@@ -49,11 +52,21 @@ public final class ScreenTimeManager: ObservableObject {
     /// When the running lap's shield should be gone. Shields live in the system, not in the app, so this is how a
     /// shield left behind by a closed app is found and lifted.
     private let shieldEndKey = "dev.bongo.Litmus.ShieldEndsAt"
+    private let strictHoldKey = "dev.bongo.Litmus.StrictHoldEndsAt"
+    /// The schedule the monitor extension (LitmusShieldMonitor) watches, to lift the shield on time with Litmus closed
+    private let unblockActivity = DeviceActivityName("dev.bongo.Litmus.FocusLap")
     private var cancellables = Set<AnyCancellable>()
 
     // MARK: - Computed Properties
 
     public var isAuthorized: Bool { Self.isApproved(status) }
+
+    /// A Strict Mode timer is running and apps are held until it ends. Taking Screen Time access away in iOS Settings
+    /// releases it (the system then drops the shield itself).
+    public var isStrictLockActive: Bool {
+        guard let end = strictHoldEnd, status != .denied else { return false }
+        return Date() < end
+    }
 
     public var hasSelection: Bool {
         let hasRealSelection = !selection.applicationTokens.isEmpty ||
@@ -83,7 +96,16 @@ public final class ScreenTimeManager: ObservableObject {
         }
 
 
+        let held = UserDefaults.standard.double(forKey: strictHoldKey)
+        if held > 0 { strictHoldEnd = Date(timeIntervalSince1970: held) }
+
         observeAuthorizationStatus()
+
+        // Closing Litmus ends an ordinary lap, so its shield is lifted with it (a Strict Mode shield stays: stopBlocking
+        // refuses). iOS does not send this to a suspended app: the monitor extension and reconcileShield cover that
+        NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)
+            .sink { [weak self] _ in MainActor.assumeIsolated { self?.stopBlocking() } }
+            .store(in: &cancellables)
     }
 
     // MARK: - Authorization
@@ -174,6 +196,12 @@ public final class ScreenTimeManager: ObservableObject {
         // Recorded first, so a shield is never applied without a time by which it must be lifted
         let limit = seconds ?? 4 * 3600
         UserDefaults.standard.set(Date().addingTimeInterval(limit + 10).timeIntervalSince1970, forKey: shieldEndKey)
+        let end = Date().addingTimeInterval(limit)
+        if isStrictMode, seconds != nil {
+            strictHoldEnd = end
+            UserDefaults.standard.set(end.timeIntervalSince1970, forKey: strictHoldKey)
+        }
+        scheduleUnblock(at: end)
 
         let applications = selection.applicationTokens
         let categories = selection.categoryTokens
@@ -187,7 +215,12 @@ public final class ScreenTimeManager: ObservableObject {
 
     /// Lifts all shields immediately, restoring normal access to all applications.
     public func stopBlocking() {
+        // Two seconds of grace: the lap's own clock reaches zero about when the hold does
+        if let end = strictHoldEnd, status != .denied, Date() < end.addingTimeInterval(-2) { return }
+        strictHoldEnd = nil
+        UserDefaults.standard.removeObject(forKey: strictHoldKey)
         UserDefaults.standard.removeObject(forKey: shieldEndKey)
+        DeviceActivityCenter().stopMonitoring([unblockActivity])
         store.clearAllSettings()
         store.shield.applications = nil
         store.shield.applicationCategories = nil
@@ -195,12 +228,26 @@ public final class ScreenTimeManager: ObservableObject {
         isShieldActive = false
     }
 
+    /// Asks the system to run the monitor extension when the lap ends, which lifts the shield even if Litmus is closed.
+    private func scheduleUnblock(at end: Date) {
+        // A schedule shorter than 15 minutes is refused, so a short lap's interval starts in the past
+        let start = min(Date(), end.addingTimeInterval(-15 * 60 - 5))
+        let parts: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
+        let schedule = DeviceActivitySchedule(intervalStart: Calendar.current.dateComponents(parts, from: start),
+                                              intervalEnd: Calendar.current.dateComponents(parts, from: end), repeats: false)
+        do {
+            try DeviceActivityCenter().startMonitoring(unblockActivity, during: schedule)
+        } catch {
+            // The shield is still lifted when Litmus is next in front (reconcileShield)
+            print("[ScreenTimeManager] Could not schedule the unblock: \(error.localizedDescription)")
+        }
+    }
+
     /// Lifts a shield that no lap is using any more. At launch (`coldLaunch`) no lap can be running, because a lap
     /// does not survive the app being closed. While the app is open, a shield is lifted once its time has passed.
     public func reconcileShield(coldLaunch: Bool) {
-        // TODO (pre-App Store): if the app is closed mid-timer the shield stays until the next launch. Once Family Controls is
-        // enabled, add a DeviceActivityMonitor extension whose intervalDidEnd(for:) clears the ManagedSettingsStore, and
-        // schedule that interval in startBlocking(for:).
+        // A Strict Mode lap does survive closing: its shield stays until its time
+        if isStrictLockActive { isShieldActive = true; return }
         let defaults = UserDefaults.standard
         guard defaults.object(forKey: shieldEndKey) != nil else { return }
         let end = defaults.double(forKey: shieldEndKey)

@@ -139,6 +139,20 @@ nonisolated struct ProgressSnapshot: Codable, Equatable, Sendable {
     /// - a concept takes whichever attempt is later; "ever mastered" is kept if either side has it; attempts never go down;
     /// - study days are joined, and a day present on both keeps the fuller record;
     /// - settings, coins and streak freezes come from the profile changed more recently (this device on a tie).
+    /// One learner's study history removed (study days and streak freezes, as `clearStudyData` does on the device).
+    /// Coins, topics and other learners stay. Merging keeps every study day either side has, so the backup must be
+    /// cleared too or the history comes back.
+    func clearingHistory(of id: UUID) -> ProgressSnapshot {
+        var result = self
+        for index in result.profiles.indices where result.profiles[index].id == id {
+            result.profiles[index].dayLog = [:]
+            result.profiles[index].frozenDays = []
+            result.profiles[index].freezesAvailable = 0
+            result.profiles[index].freezeMilestone = 0
+        }
+        return result
+    }
+
     func merged(with remote: ProgressSnapshot) -> ProgressSnapshot {
         var profiles = self.profiles
         for var incoming in remote.profiles {
