@@ -157,6 +157,20 @@ expect(CodeGrader.sharesContent("anything at all", with: "It is."), "U15f a stat
 expect(CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 1)
        && !CodeGrader.sharesContent("Sperms are tiny with a long tail", with: "Connects sperm formation in the testes to the vas deferens", atLeast: 2),
        "U15g a quote needs the asked number of content words in common with the point")
+let workFix = "The total work required for a task cannot be reduced; a machine only changes the magnitude or direction of the force to be applied."
+let workWrong = "A simple machine reduces the total work required for a task."
+expect(!CodeGrader.couldStateWrongIdea("The total work needed for a job can't be reduced", wrong: workWrong, fix: workFix),
+       "U16a a negated quote of a negated correction is not the wrong idea")
+expect(CodeGrader.couldStateWrongIdea("A machine makes the total work less for the task", wrong: workWrong, fix: workFix),
+       "U16b a quote that says the wrong idea is")
+expect(CodeGrader.couldStateWrongIdea("A machine does not need any work to be put in for the task", wrong: "A machine needs no work to be put in for a task.", fix: "A machine needs work to be put in."),
+       "U16c a denial in the wrong idea itself is kept")
+expect(!CodeGrader.couldStateWrongIdea("A plane mirror forms an image that is virtual and erect and the same size as the object.",
+                                       wrong: "The laws of reflection do not apply to curved mirrors.",
+                                       fix: "These laws of reflection are applicable to all types of reflecting surfaces including spherical surfaces."),
+       "U16d a quote with one word of five in common is not the wrong idea")
+expect(CodeGrader.isNegated("it can\u{2019}t be done") && !CodeGrader.isNegated("it is not that it cannot be done") && !CodeGrader.isNegated("it can be done"),
+       "U16e denials are counted, an even number cancels")
 expect(CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: "reactants and products", in: "Reactants and products are the two sides of an equation."))
        && !CodeGrader.hasFiniteVerb("reactants and products"), "U15c a quote that is a phrase of a full sentence counts as a statement")
 expect(CodeGrader.hasFiniteVerb("Each level deals with different matters.") && CodeGrader.hasFiniteVerb("Living beings need food for their growth and development.")
@@ -411,9 +425,9 @@ expect(o?.log.rechecked.isEmpty == true && o?.results[dcw]?.state == .no, "F35 r
 // F36 a flagged wrong idea does not cost the second try, and once its quote is proven it still decides the result.
 let flaggedHandler: Handler = { style, ids, prompt in
     if style == .screening && ids == [dcw] { return json([(dcw, "true")]) }
-    return try await standard(goodTruth.merging([dcw: false, mchk: true]) { $1 }, quotes: goodQuotes.merging([mchk: "With money, the shoe maker sells shoes to anyone for money"]) { $1 })(style, ids, prompt)
+    return try await standard(goodTruth.merging([dcw: false, mchk: true]) { $1 }, quotes: goodQuotes.merging([mchk: "Money is useful only because it is valuable in itself"]) { $1 })(style, ids, prompt)
 }
-o = outcome(await grade(goodAnswer, money, economics3, flaggedHandler))
+o = outcome(await grade(goodAnswer + " Money is useful only because it is valuable in itself.", money, economics3, flaggedHandler))
 expect(o?.log.rechecked == [dcw] && o?.decision.outcome == .needsCorrection, "F36 a proven wrong idea still wins after the second try", show(o))
 // F36b the same flag with no quote behind it: the second try goes ahead and its yes stands.
 o = outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in

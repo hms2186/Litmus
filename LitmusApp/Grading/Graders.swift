@@ -1039,6 +1039,24 @@ nonisolated enum CodeGrader {
         return own.isEmpty || own.intersection(contentStems(quote)).count >= min(atLeast, own.count)
     }
 
+    /// True when a quote could be the wrong idea it was matched to: it holds at least a third of that idea's content words, and
+    /// it is not a negated statement of a negated correction ("can't be reduced" for "cannot be reduced" when the wrong idea is
+    /// "reduces"). The model has picked the wrong side for both: a sentence about a plane mirror for "the laws of reflection do
+    /// not apply to curved mirrors", and the correction itself for the idea it corrects.
+    static func couldStateWrongIdea(_ quote: String, wrong: String, fix: String) -> Bool {
+        let own = contentStems(wrong)
+        if !own.isEmpty, own.intersection(contentStems(quote)).count < (own.count + 2) / 3 { return false }
+        return !(isNegated(quote) && isNegated(fix) && !isNegated(wrong))
+    }
+
+    /// True when the text has an odd number of denials ("not", "no", "never", "cannot", "n't" and the like).
+    static func isNegated(_ text: String) -> Bool {
+        let denials: Set<String> = ["not", "no", "never", "cannot", "neither", "nor", "without", "none", "nothing", "nobody"]
+        let words = text.lowercased().replacingOccurrences(of: "’", with: "'")
+            .components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "'")).inverted).filter { !$0.isEmpty }
+        return words.filter { denials.contains($0) || $0.hasSuffix("n't") }.count % 2 == 1
+    }
+
     /// The content words of a text, cut to their first five letters, with the small joining words left out.
     static func contentStems(_ text: String) -> Set<String> {
         let stop: Set<String> = ["the", "and", "are", "was", "were", "been", "its", "that", "this", "these", "those", "there", "their", "they",

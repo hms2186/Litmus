@@ -1758,7 +1758,8 @@ struct ExplainView: View {
         }
     }
 
-    private var hasWrongIdea: Bool { !(engineReport?.corrections.isEmpty ?? true) }
+    /// A stored mistake the learner stated, or a sentence the textbook goes against (`EvaluationReport.disputed`)
+    private var hasWrongIdea: Bool { !(engineReport?.corrections.isEmpty ?? true) || !(engineReport?.disputed.isEmpty ?? true) }
     private var hasRightIdea: Bool { !(engineReport?.right.isEmpty ?? true) }
 
     /// The result in words, first on the review screen, so it is never left to be worked out from the three lines

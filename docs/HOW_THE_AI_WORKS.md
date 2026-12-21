@@ -68,7 +68,9 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
    wording.
 7. **Proof (model + code).** Every "yes" that counts must come with a quote of the student's own words: at least 4
    words, a full statement with a verb, found verbatim in the answer, and then confirmed by the model reading the quote
-   in its context. A misconception flag is confirmed two-sided (does the quote take the wrong side, the right side or
+   in its context. A misconception flag is first checked by code, which drops a quote that holds under a third of the wrong
+   idea's key words, or that is a negated statement of a negated correction ("can't be reduced" for "cannot be reduced")
+   (`CodeGrader.couldStateWrongIdea`); the model then confirms it two-sided (does the quote take the wrong side, the right side or
    neither). A sentence copied whole from the card is never counted as a wrong idea, nor are six or more words of one card
    sentence said nearly word for word (`CodeGrader.isBooksRun`; leaving out a "not" or a limit such as "some" turns
    this off). A "yes" that fails any step is

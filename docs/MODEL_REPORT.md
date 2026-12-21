@@ -1705,3 +1705,24 @@ a loaded machine and was named when run alone. No correct answer got a line from
 did (its sentence was true: a summary of two textbook sentences). Two correct answers still get a follow-up question instead of
 a pass (the Chola one above and `geo7_ch13_t5_c1`).
 
+**The same 254 on the iPhone 18 Pro simulator (iOS 27.3).** Run on the build of 20 December 22:59 (its grading code is the
+final code), each answer typed in and graded in the app. The passes are the same as on the Mac: correct answers 83 of 87,
+incomplete answers 20 of 110 (15 leave out only a supporting point, which is allowed, and 4 are known from the held-out set),
+wrong-idea answers 0 of 57. Every one of the 57 wrong-idea answers shows a line saying what was wrong: 44 from a stored
+misconception and 13 from the new check. Grading took 10.2 s on average for correct answers, 8.8 s for incomplete ones and
+4.7 s for wrong-idea ones, 19 s at most. Four answers did not run the first time (one chapter tile missed, and one topic that
+opens with a recap of an earlier answer, "Got it, let me try again", which the test script did not tap); they ran after
+the script was fixed.
+
+**Still open.**
+
+- The new check called one true sentence false: `stu7:eco7_ch12_t3_c3` ("ISI is a quality mark by the BIS for electrical
+  goods", a summary of two textbook sentences). 1 of 110 incomplete answers, 0 of 87 correct ones.
+- Three stored-misconception lines on answers that did not state the wrong idea, all in the 18 December results too: a correct
+  answer (`hold:n02_S0`) and two incomplete ones (`hold:n37_U2`, `hold:n38_U2`). The model reads a true statement as the
+  mistake it contradicts.
+- Four correct answers get a follow-up question instead of a pass: `his7_ch16_t2_c2`, `geo7_ch13_t5_c1`, `hold:n02_S0` and
+  `hold:n33_S0`; the last two were already misses on 18 December.
+- A line from the new check sits under "What you could say" (or "What was missing"), not "What was wrong": the review row's
+  title is chosen in `ExplainView` from stored misconceptions only.
+

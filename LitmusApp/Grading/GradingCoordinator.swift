@@ -1014,7 +1014,8 @@ nonisolated struct GradingCoordinator: Sendable {
                 // The book's own sentence, read back, is not a wrong idea ("An iron bar can rest along any direction")
                 guard !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: self.context?.passage ?? ""),
                       !CodeGrader.isBooksRun(quote, cardText: concept.cardText) else { return nil }
-                return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.sharesContent(quote, with: wrong) ? (check, quote, .topic) : nil
+                let fix = concept.misconceptions.first { $0.checkId == id }?.fix ?? ""
+                return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.couldStateWrongIdea(quote, wrong: wrong, fix: fix) ? (check, quote, .topic) : nil
             }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
             guard CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)) else { return nil }
