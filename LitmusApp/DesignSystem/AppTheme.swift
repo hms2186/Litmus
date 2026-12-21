@@ -1063,9 +1063,8 @@ struct AppBackground: View {
             )
             .allowsHitTesting(false)
         }
-        // Drawn once into a texture: pushing and popping screens, each with this background behind it, no longer re-composites
-        // the artwork and the gradients on every frame of the transition
-        .drawingGroup()
+        // Not flattened with drawingGroup(): that redraws a screen-sized offscreen image on the main thread every time the
+        // size changes, which made turning an iPad stutter. An image and two gradients are cheap for the GPU as they are
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
         .clipped()
         .ignoresSafeArea()

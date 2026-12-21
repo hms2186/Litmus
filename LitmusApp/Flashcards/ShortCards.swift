@@ -25,6 +25,7 @@ nonisolated enum ShortCards {
     /// The card text, one bullet per sentence ending in a full stop (the deck reads and highlights it sentence by sentence),
     /// and the terms to highlight. `mustHold` are the textbook phrases behind the topic's core points.
     static func text(conceptId: String, label: String, passage: String, mustHold: [String] = []) -> (body: String, terms: [String]) {
+        let passage = withoutFigureReferences(passage)
         let sentences = NLTokenizerShim.sentences(passage)
         var bullets = (all[conceptId]?.bullets ?? []).filter {
             CardCheck.holds($0.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t")), in: sentences)
@@ -39,6 +40,21 @@ nonisolated enum ShortCards {
             return text
         }
         return (lines.isEmpty ? passage : lines.joined(separator: " "), terms)
+    }
+
+    /// The textbook's pointers to its own figures ("(Fig. 3.14)", "as shown in Fig. 6.14 a"), taken out: the figure is not
+    /// on the card, and the full stop after "Fig" cut the sentence in two.
+    static func withoutFigureReferences(_ text: String) -> String {
+        let figure = #"Fig(?:s?\.|ures?)\s*\d+(?:\.\d+)*\s?[a-z]?\b"#
+        let rules = [
+            // "(Fig. 3.14)", "(see Fig. 1.25)", "(Fig. 2.7b and 2.7c)"
+            (#"\s*\((?:[Ss]ee\s+)?"# + figure + #"(?:\s*(?:,|and|&|–|-)\s*(?:"# + figure + #"|\d+(?:\.\d+)*[a-z]?|[a-z]))*\)"#, ""),
+            // "elements are shown in Fig. 3.18: a gateway" becomes "elements are: a gateway"
+            (#"\b(are|is) shown in "# + figure + #"(?=:)"#, "$1"),
+            // ", as indicated by the curve in Fig. 6.18"
+            (#",\s*as (?:shown|indicated|seen|illustrated|depicted)\b[^.;:]*?\bin "# + figure + #"(?=\s*[.,;])"#, ""),
+        ]
+        return rules.reduce(text) { $0.replacingOccurrences(of: $1.0, with: $1.1, options: .regularExpression) }
     }
 
     /// The textbook's own sentences, whole, in the textbook's order: the first few that a card holds comfortably, then
