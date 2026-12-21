@@ -594,7 +594,12 @@ struct ExplainView: View {
         }
         .alert(reviewingResult ? "Leave this review?" : "Leave this explanation?", isPresented: $showLeaveWarning) {
             Button("Cancel", role: .cancel) {}
-            Button("Leave", role: .destructive) { leaveExplanation() }
+            Button("Leave", role: .destructive) {
+                // Leaving the results ends the cycle, as Done does. An unfinished explanation only goes back to the start
+                let reviewed = reviewingResult
+                leaveExplanation()
+                if reviewed && !CoachDemo.isRunning { onDone() }
+            }
         } message: {
             Text(reviewingResult
                  ? "This feedback and these hints will not be kept."

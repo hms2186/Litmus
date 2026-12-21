@@ -654,6 +654,10 @@ struct FlashcardsView: View {
             }
         }
         .background { AppBackground() }
+        // With the topic cleared, no tile stays ringed for it, and choosing the same one again counts as new
+        .onChange(of: topic?.id) { _, id in
+            if id == nil { highlighted = nil; shownTopic = nil }
+        }
         .navigationDestination(item: $selected) { chapter in
             DeckView(chapter: chapter, coins: coins)
                 .minimalBackButton()

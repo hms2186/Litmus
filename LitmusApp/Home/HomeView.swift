@@ -54,6 +54,8 @@ struct HomeView: View {
     @Namespace private var chapterZoom
     @State private var chapterSearch = ""
     @State private var topicQuery = ""
+    /// Goes up each time an explanation cycle ends: the chapter, topic and search text chosen here are then cleared
+    var finishedCycles = 0
     @FocusState private var focusedField: Field?
     private enum Field { case chapter, topic }
     /// The width of the screen: measured from a spacer that the content cannot widen
@@ -111,10 +113,12 @@ struct HomeView: View {
         onStartLap: @escaping () -> Void,
         onNavigateToRevise: ((String, String) -> Void)? = nil,
         openTopicsRequest: Binding<Bool> = .constant(false),
+        finishedCycles: Int = 0,
         onContinueExplain: @escaping () -> Void = {}
     ) {
         self.onContinueExplain = onContinueExplain
         self._openTopicsRequest = openTopicsRequest
+        self.finishedCycles = finishedCycles
         self._customTopicText = customTopicText
         self._chosenTopic = chosenTopic
         self._studentCountry = studentCountry
@@ -386,6 +390,10 @@ struct HomeView: View {
             if !chapters.contains(where: { $0.chapterName == chapterName }) {
                 chapterName = ""; chapterQuery = ""; topicQuery = ""; topicEntryID = ""; customTopicText = ""; chosenTopic = nil
             }
+        }
+        .onChange(of: finishedCycles) { _, _ in
+            openChapter = nil
+            chapterName = ""; chapterQuery = ""; chapterSearch = ""; topicQuery = ""; topicEntryID = ""
         }
         // The topic can be removed from the Timer page: the search fields here must not keep showing it
         .onChange(of: customTopicText) { _, text in
@@ -804,7 +812,7 @@ struct HomeView: View {
                 Text(book)
                     .scaledFont(size: 15, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
-                    .frame(maxWidth: .infinity, alignment: isPhoneWidth ? .leading : .trailing)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             let all = chapters
             let term = chapterSearch.trimmingCharacters(in: .whitespaces)

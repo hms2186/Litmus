@@ -107,6 +107,8 @@ struct MainTabView: View {
     @State private var holdsPickedTime = false
     /// The topic was just removed on the Timer, so the time picked there stays
     @State private var removedTopic = false
+    /// Explanation cycles finished so far; Home watches it and clears what was chosen
+    @State private var finishedCycles = 0
     /// The lap that just ended had no topic
     @State private var lapNeedsTopic = false
     /// What was chosen before the tour, put back when it ends
@@ -337,9 +339,12 @@ struct MainTabView: View {
         .fullScreenCover(isPresented: $showRevise) {
             ReviseView(cards: FlashcardLibrary.cards(for: sessionTopic), coins: progress.coins) {
                 showRevise = false
-                resetAttempt()
-                withAnimation(reduceMotion ? nil : AppMotionSystem.fluidPageSpring) {
-                    selectedTab = .flashcards
+                // The tour goes on to the flashcards; otherwise this ends the cycle, back on Home
+                if showTour {
+                    resetAttempt()
+                    withAnimation(reduceMotion ? nil : AppMotionSystem.fluidPageSpring) { selectedTab = .flashcards }
+                } else {
+                    withAnimation(reduceMotion ? nil : AppMotionSystem.fluidPageSpring) { finishCycle() }
                 }
             }
         }
@@ -513,10 +518,7 @@ struct MainTabView: View {
                             progress.recordExplanation(seconds: seconds, topic: sessionTopic.title, chapter: sessionTopic.chapter, subject: sessionTopic.subject)
                         },
                         onDone: {
-                            withAnimation(AppMotionSystem.interactiveSpring) {
-                                resetAttempt()
-                                selectedTab = .home
-                            }
+                            withAnimation(AppMotionSystem.interactiveSpring) { finishCycle() }
                         },
                         onReset: {
                             withAnimation(AppMotionSystem.interactiveSpring) {
@@ -529,7 +531,7 @@ struct MainTabView: View {
                     .id(demoReset)
                     }
                 case .flashcards:
-                    FlashcardsView(grade: studyGrade, request: $deckRequest, coins: progress.coins, topic: sessionTopic)
+                    FlashcardsView(grade: studyGrade, request: $deckRequest, coins: progress.coins, topic: hasTopic ? sessionTopic : nil)
                         .id(demoReset)
                         // The same soft top edge as Home's page, so decks fade under the floating tab bar
                         .litmusSoftScrollEdge(for: .top)
@@ -555,6 +557,7 @@ struct MainTabView: View {
                                         withAnimation(AppMotionSystem.fluidPageSpring) { selectedTab = .flashcards }
                                     },
                                     openTopicsRequest: $openTopicsOnHome,
+                                    finishedCycles: finishedCycles,
                                     onContinueExplain: {
                                         updateSessionTopic()
                                         resetAttempt()
@@ -748,6 +751,17 @@ struct MainTabView: View {
         removedTopic = true
         chosenTopic = nil
         customTopicText = ""
+    }
+
+    /// An explanation is over (Done, Revise then Done, or Leave on its results): back to Home with no topic chosen.
+    /// The tour keeps its topic, as its next steps need one
+    private func finishCycle() {
+        resetAttempt()
+        if !showTour {
+            removeTopic()
+            finishedCycles += 1
+        }
+        selectedTab = .home
     }
 
     private func skipToExplain() {
