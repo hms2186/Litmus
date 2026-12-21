@@ -34,7 +34,7 @@ struct HomeView: View {
     private struct CalendarDay: Identifiable { let id: Date }
     @AppStorage("learner_daily_goal_minutes") private var dailyGoal = 120
     @State private var subject: Subject = .science
-    /// Class 9 Social Science is two books; which one the tiles show
+    /// Class 7 to 9 Social Science comes in two parts; which one the tiles show
     @State private var socialPart: SocialPart = .one
     /// Class 10 Social Science is four books; which one the tiles show
     @State private var socialBranch: SocialBranch = .history
@@ -159,8 +159,15 @@ struct HomeView: View {
         }
     }
 
-    private var showsPartPicker: Bool { subject == .socialScience && grade == "Class 9" }
+    private var showsPartPicker: Bool { subject == .socialScience && SocialPart.isUsed(in: grade) }
     private var showsBranchPicker: Bool { subject == .socialScience && grade == "Class 10" }
+
+    /// The NCERT name of the Social Science book the tiles show (Classes 9 and 10)
+    private var selectedBookTitle: String? {
+        if showsPartPicker { return socialPart.bookTitle(grade: grade).map { "\($0), \(socialPart.rawValue)" } }
+        if showsBranchPicker { return socialBranch.bookTitle(grade: grade) }
+        return nil
+    }
 
     private var topics: [NCERTTopic] {
         guard let chapter = chapters.first(where: { $0.chapterName == chapterName }) else { return [] }
@@ -379,6 +386,10 @@ struct HomeView: View {
             if !chapters.contains(where: { $0.chapterName == chapterName }) {
                 chapterName = ""; chapterQuery = ""; topicQuery = ""; topicEntryID = ""; customTopicText = ""; chosenTopic = nil
             }
+        }
+        // The topic can be removed from the Timer page: the search fields here must not keep showing it
+        .onChange(of: customTopicText) { _, text in
+            if text.isEmpty { topicEntryID = ""; topicQuery = "" }
         }
         .task { restoreSelection() }
         .onChange(of: catalog.isLoaded) { _, loaded in
@@ -788,6 +799,13 @@ struct HomeView: View {
                     .frame(minHeight: 38, alignment: .center)
                 }
             }
+            // The segments have room only for the short names, so the chosen book is named in full under them
+            if let book = selectedBookTitle {
+                Text(book)
+                    .scaledFont(size: 15, weight: .medium)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .frame(maxWidth: .infinity, alignment: isPhoneWidth ? .leading : .trailing)
+            }
             let all = chapters
             let term = chapterSearch.trimmingCharacters(in: .whitespaces)
             let list = term.isEmpty ? all : all.filter { $0.chapterName.localizedCaseInsensitiveContains(term) }
@@ -857,7 +875,7 @@ struct HomeView: View {
         .litmusGlass(in: Capsule())
     }
 
-    /// Class 9 picks one of two books, Class 10 one of four. A nil width fills the row it is given.
+    /// Classes 7 to 9 pick one of two parts, Class 10 one of four books. A nil width fills the row it is given.
     @ViewBuilder
     private func socialBookPicker(partWidth: CGFloat?, branchWidth: CGFloat?) -> some View {
         if showsPartPicker {

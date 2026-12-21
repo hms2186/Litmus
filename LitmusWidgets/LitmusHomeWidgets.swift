@@ -15,6 +15,9 @@ private enum Palette {
     static let red = Color(red: 255/255, green: 38/255, blue: 48/255)
     static let yellow = Color(red: 255/255, green: 204/255, blue: 20/255)
     static let teal = Color(red: 26/255, green: 188/255, blue: 156/255)
+    /// The streak flame's red rising into orange, as in the app
+    static let fire = LinearGradient(colors: [Color(red: 232/255, green: 38/255, blue: 44/255), Color(red: 255/255, green: 149/255, blue: 0)],
+                                     startPoint: .top, endPoint: .bottom)
     static let ink = Color(red: 12/255, green: 12/255, blue: 14/255)
 
     static var background: some View {
@@ -232,7 +235,7 @@ struct StreakWidgetView: View {
                         VStack(spacing: 6) {
                             Text(days[index]).font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
                             Circle()
-                                .fill(done ? Palette.teal : (index == today ? Palette.yellow : Color.white.opacity(0.18)))
+                                .fill(done ? AnyShapeStyle(Palette.fire) : AnyShapeStyle(index == today ? Palette.yellow : Color.white.opacity(0.18)))
                                 .overlay(Circle().strokeBorder(index == today ? Palette.yellow : .white.opacity(0.25), lineWidth: index == today ? 2.5 : 1))
                                 .aspectRatio(1, contentMode: .fit)
                                 .overlay {
@@ -244,10 +247,12 @@ struct StreakWidgetView: View {
                 }
                 Spacer(minLength: 0)
             }
-            Image("racer_license_thinking")
+            Image("streak_engineer")
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: 110)
+                // Drawn to the waist: it stands on the widget's bottom edge, through the system's content margin
+                .padding(.bottom, -16)
                 .accessibilityHidden(true)
         }
     }

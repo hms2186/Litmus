@@ -558,6 +558,8 @@ struct FlashcardsView: View {
     @State private var chapters: [DeckChapter] = []
     @State private var selected: DeckChapter?
     @State private var highlighted: String?
+    /// The Home topic whose subject has already been shown, so coming back from a deck keeps the subject picked here
+    @State private var shownTopic: String?
     let coins: Int
     /// The topic chosen on Home: its subject and chapter are shown first and ringed in orange.
     var topic: NCERTTopic? = nil
@@ -654,7 +656,10 @@ struct FlashcardsView: View {
                 .navigationTransition(.zoom(sourceID: chapter.id, in: zoomNamespace))
         }
         .onAppear {
-            if let topic, let wanted = ["Science", "Social Science"].first(where: { $0 == topic.subject }), subject != wanted { subject = wanted }
+            // `onAppear` runs again on every return from a deck: follow the Home topic only when it is a new one
+            guard let topic, topic.id != shownTopic else { return }
+            shownTopic = topic.id
+            if let wanted = ["Science", "Social Science"].first(where: { $0 == topic.subject }), subject != wanted { subject = wanted }
         }
         .task(id: "\(subject)|\(catalog.isLoaded)") {
             guard catalog.isLoaded else { return }
@@ -687,12 +692,18 @@ struct FlashcardsView: View {
         var id: String { title }
     }
 
-    /// Class 9 Social Science is grouped by its two parts; Class 10 by its four books, and Classes 6 to 8 by the same
-    /// four subjects. A chapter that belongs to none is kept under "Other", so no deck is ever left out.
+    /// Classes 7 to 9 are grouped by the two parts of their book, Classes 6 and 10 by subject (Class 10 has a book for
+    /// each, named beside it). A chapter that belongs to none is kept under "Other", so no deck is ever left out.
     private var groups: [DeckGroup] {
-        let named: [DeckGroup] = grade == "Class 9"
-            ? SocialPart.allCases.map { part in DeckGroup(title: part.rawValue, chapters: chapters.filter { FlashcardLibrary.isInPart($0.title, part: part) }) }
-            : SocialBranch.allCases.map { branch in DeckGroup(title: branch.rawValue, chapters: chapters.filter { FlashcardLibrary.branch(of: $0.title, grade: grade) == branch }) }
+        let named: [DeckGroup] = SocialPart.isUsed(in: grade)
+            ? SocialPart.allCases.map { part in
+                DeckGroup(title: [part.rawValue, part.bookTitle(grade: grade)].compactMap { $0 }.joined(separator: " – "),
+                          chapters: chapters.filter { FlashcardLibrary.isInPart($0.title, part: part) })
+            }
+            : SocialBranch.allCases.map { branch in
+                DeckGroup(title: [branch.rawValue, branch.bookTitle(grade: grade)].compactMap { $0 }.joined(separator: " – "),
+                          chapters: chapters.filter { FlashcardLibrary.branch(of: $0.title, grade: grade) == branch })
+            }
         let placed = Set(named.flatMap { $0.chapters.map(\.id) })
         let rest = chapters.filter { !placed.contains($0.id) }
         return (named + [DeckGroup(title: "Other", chapters: rest)]).filter { !$0.chapters.isEmpty }

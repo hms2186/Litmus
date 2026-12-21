@@ -28,12 +28,29 @@ struct FlashcardCard: Identifiable, Hashable {
 enum SocialPart: String, CaseIterable, Identifiable {
     case one = "Part 1", two = "Part 2"
     var id: String { rawValue }
+
+    /// The classes whose Social Science book comes in two parts
+    static func isUsed(in grade: String) -> Bool { ["Class 7", "Class 8", "Class 9"].contains(grade) }
+
+    /// The NCERT name of the book, shown for Class 9
+    func bookTitle(grade: String) -> String? { grade == "Class 9" ? "Understanding Society: India and Beyond" : nil }
 }
 
 /// The four books of the Class 10 Social Science course.
 enum SocialBranch: String, CaseIterable, Identifiable {
     case history = "History", geography = "Geography", civics = "Civics", economics = "Economics"
     var id: String { rawValue }
+
+    /// The NCERT name of the Class 10 book
+    func bookTitle(grade: String) -> String? {
+        guard grade == "Class 10" else { return nil }
+        switch self {
+        case .history: return "India and the Contemporary World–II"
+        case .geography: return "Contemporary India–II"
+        case .civics: return "Democratic Politics–II"
+        case .economics: return "Understanding Economic Development"
+        }
+    }
 
     /// Whether a curriculum subject ("Civics" is filed as "Political Science" in some files) belongs to this book.
     func contains(subject: String) -> Bool {
@@ -229,9 +246,19 @@ struct DeckChapter: Identifiable, Hashable {
         return number
     }
 
-    /// Whether the chapter is in the chosen part of the Class 9 Social Science book.
+    /// Whether the chapter is in the chosen part of the Social Science book (Classes 7 to 9).
     static func isInPart(_ chapterTitle: String, part: SocialPart) -> Bool {
-        (bookOrder(chapterTitle) >= 200) == (part == .two)
+        isInPartTwo(chapterTitle) == (part == .two)
+    }
+
+    /// Classes 7 and 8 number Part 2 straight on from Part 1 (on their covers); Class 9 lists its Part 2 by name.
+    private static func isInPartTwo(_ chapterTitle: String) -> Bool {
+        if socialPart2.contains(chapterTitle) { return true }
+        let lastOfPartOne = ["cover_c7_ss_ch": 12, "cover_c8_ss_ch": 7]
+        guard let cover = covers[chapterTitle] else { return false }
+        return lastOfPartOne.contains { prefix, last in
+            cover.hasPrefix(prefix) && (Int(cover.dropFirst(prefix.count)) ?? 0) > last
+        }
     }
 
     /// The cover is a finished picture with the chapter's name on it.
