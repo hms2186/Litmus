@@ -425,13 +425,13 @@ struct ReviseView: View {
     private var cardScale: CGFloat {
         if sizeClass == .compact { return 1 }      // a phone's card is sized to fit, not scaled
         let cardHeight: CGFloat = (showPitfall ? 380 : 520) + 40
-        let reserved: CGFloat = showPitfall ? 420 : 300
+        let reserved: CGFloat = showPitfall ? 490 : 370
         return min(1.15, max(0.8, (screenHeight - reserved) / cardHeight))
     }
 
     private var reviseCardSize: CGSize {
         if sizeClass == .compact {
-            let available = screenHeight - (showPitfall ? 420 : 260)
+            let available = screenHeight - (showPitfall ? 490 : 330)
             return CGSize(width: screenWidth - 44, height: min(showPitfall ? 340 : 560, max(320, available)))
         }
         return CGSize(width: 680, height: showPitfall ? 380 : 520)
@@ -465,7 +465,12 @@ struct ReviseView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 44)
-                .padding(.bottom, 28)
+                .padding(.bottom, 8)
+
+                if let card = cards[safe: index] {
+                    FlashcardAccuracyNote(card: card.title)
+                        .padding(.bottom, 8)
+                }
             }
         }
         .navigationTitle("Revise")
@@ -809,8 +814,8 @@ struct DeckView: View {
         let landscape = screen.width > screen.height
         // A phone's card takes nearly the whole width (a sliver of the next card shows at each edge); text is smaller there
         let width = sizeClass == .compact ? screen.width - 44 : min(screen.width * (landscape ? 0.66 : 0.8), 900)
-        // What is left once the carousel's own margin (40) and the slider's room (56) are taken, with a little air
-        var height = min(max(screen.height - 128, 440), 880)
+        // What is left once the carousel's own margin (40), the slider's room (56) and the note under it (72) are taken
+        var height = min(max(screen.height - 200, 440), 880)
         // A phone's card keeps the proportions of a card (about 5 by 7), not the whole screen's height, so it reads as a flashcard
         if sizeClass == .compact && screen.height > screen.width { height = min(height, (width * 1.4).rounded()) }
         return CGSize(width: width, height: height)
@@ -825,6 +830,9 @@ struct DeckView: View {
                 DeckCarousel(cards: chapter.cards, index: $index, size: cardSize)
                 Spacer(minLength: 0)
                 Color.clear.frame(height: 56)   // the reading-speed slider hangs below the card
+                if let card = chapter.cards[safe: index] {
+                    FlashcardAccuracyNote(chapter: chapter.title, card: card.title)
+                }
             }
         }
         // Under the title, so the gold words in the card below stay in view while the tip is read
@@ -1082,6 +1090,7 @@ struct CardFullScreenView: View {
                                  imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption,
                                  onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) })
                         .frame(maxWidth: 900)
+                    FlashcardAccuracyNote(card: card.title)
                 }
                 // An iPhone is narrow: smaller margins, so the text runs the width of the screen at about the system's text size
                 .padding(.horizontal, isPhone ? 8 : 48)

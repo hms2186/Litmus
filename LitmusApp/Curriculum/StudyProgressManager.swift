@@ -446,6 +446,8 @@ public final class StudyProgressManager: ObservableObject {
 
     /// Clears the activity history (streaks, study minutes, sessions). Coins stay.
     public func clearStudyData() {
+        // TODO (pre-App Store): this clears this device only. Before iCloud is enabled, also delete or overwrite the copy that
+        // CloudBackup keeps, or ProgressSnapshot.merged can bring the history back.
         weeklyStreaks = Array(repeating: false, count: 7)
         dailyStudyMinutes = Array(repeating: 0, count: 7)
         sessions = []

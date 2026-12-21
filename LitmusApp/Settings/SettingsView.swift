@@ -353,6 +353,9 @@ struct SettingsView: View {
         .toolbar(.hidden, for: .navigationBar)
     }
 
+    /// The Language row. Off while the app is in English only.
+    private static let showsLanguage = false
+
     // MARK: The groups
 
     @ViewBuilder private func groups(split: Bool) -> some View {
@@ -391,17 +394,29 @@ struct SettingsView: View {
                     Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
                 }
             }
-            // English is the only language, so this is a plain value, not something to open
-            LabeledContent {
-                Text("English")
-            } label: {
-                SettingsLabel(title: "Language", symbol: "globe", color: .gray)
+            // Hidden while English is the only language; turn showsLanguage on when another is added
+            if Self.showsLanguage {
+                LabeledContent {
+                    Text("English")
+                } label: {
+                    SettingsLabel(title: "Language", symbol: "globe", color: .gray)
+                }
+                .settingsRow()
             }
-            .settingsRow()
         }
         SettingsGroup(inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
                 SettingsLabel(title: "Take the Tour", symbol: "sparkles", color: .indigo)
+            }
+            .buttonStyle(SettingsRowButton())
+        }
+        SettingsGroup(header: "Privacy & Support", footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
+            Link(destination: AppLinks.privacyPolicy) {
+                SettingsLabel(title: "Privacy Policy", symbol: "doc.text.fill", color: .gray)
+            }
+            .buttonStyle(SettingsRowButton())
+            Link(destination: AppLinks.supportMailto) {
+                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
             }
             .buttonStyle(SettingsRowButton())
         }
@@ -555,7 +570,6 @@ struct AboutYouView: View {
     /// The daily goal when its sheet opened, so Cancel can put it back
     @State private var goalAtOpen: Int?
 
-    private let curricula = ["NCERT", "ICSE", "NGSS", "International Baccalaureate"]
 
     var body: some View {
         SettingsScroll {
@@ -614,13 +628,11 @@ struct AboutYouView: View {
             LabeledContent("Name") { Text(name.isEmpty ? "Driver" : name) }
         }
         .buttonStyle(SettingsRowButton())
-        // Each value is chosen with the system pop-up picker: tap it, pick from the list
-        LabeledContent("Curriculum") {
-            Picker("Curriculum", selection: $curriculum) { ForEach(curricula, id: \.self) { Text($0).tag($0) } }
-                .labelsHidden()
-                .pickerStyle(.menu)
-        }
-        .settingsRow()
+        // NCERT is the only curriculum, so this is a plain value. A profile saved with another one is put back to it
+        LabeledContent("Curriculum") { Text("NCERT") }
+            .settingsRow()
+            .onAppear { curriculum = "NCERT" }
+        // The class is chosen with the system pop-up picker: tap it, pick from the list
         LabeledContent("Grade") {
             // The same classes as in setup: every one the app has lessons for
             Picker("Grade", selection: $grade) { ForEach(6...10, id: \.self) { Text("\($0)th").tag("Grade \($0)") } }

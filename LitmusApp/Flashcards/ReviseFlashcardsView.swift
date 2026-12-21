@@ -263,6 +263,10 @@ public struct FlashcardDeckDetailView: View {
             .frame(width: 620, height: 440)
             
             Spacer()
+
+            if let card = cards.first {
+                FlashcardAccuracyNote(chapter: chapter.title, card: card.title)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.bottom, 24)

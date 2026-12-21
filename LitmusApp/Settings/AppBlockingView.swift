@@ -3,7 +3,7 @@
 //  Litmus
 //
 //  App Blocking inside Settings: Screen Time app shielding (FamilyControls and ManagedSettings) while a focus timer runs.
-//  Kept to what a student decides: whether to block, how strict to be, and which apps. A grouped list like the rest of Settings;
+//  Kept to what a student decides: whether to block, and which apps. A grouped list like the rest of Settings;
 //  the access prompt appears only while permission is missing; the test tools exist only in the simulator.
 //
 
@@ -29,17 +29,13 @@ public struct AppBlockingView: View {
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
 
-            SettingsGroup(footer: "Chosen apps are blocked while a timer runs. Strict Mode does not let a session be paused or stopped early.", inset: 58) {
+            SettingsGroup(footer: "Chosen apps are blocked while a timer runs.", inset: 58) {
                 Toggle(isOn: $manager.isAppBlockingEnabled) {
                     SettingsLabel(title: "Block Apps During Focus", symbol: "hourglass", color: .indigo)
                 }
                 .tint(.green)
                 .settingsRow()
-                Toggle(isOn: $manager.isStrictMode) {
-                    SettingsLabel(title: "Strict Mode", symbol: "flame.fill", color: .orange)
-                }
-                .tint(.green)
-                .settingsRow()
+                // Strict Mode is left out of v1.0: nothing enforces ScreenTimeManager.isStrictMode yet
             }
 
             SettingsGroup(footer: readiness, inset: 58) {
@@ -130,7 +126,7 @@ public struct AppBlockingView: View {
                 } label: {
                     HStack(spacing: 8) {
                         if manager.isRequestingAuth { ProgressView() }
-                        Text(denied ? "Open Settings" : "Allow Access").font(.body.weight(.semibold))
+                        Text(denied ? "Open Settings" : "Continue").font(.body.weight(.semibold))
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }

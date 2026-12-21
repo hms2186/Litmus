@@ -38,7 +38,7 @@ public final class ScreenTimeManager: ObservableObject {
     /// Master user preference to activate app blocking during focus stints
     @AppStorage("settings_app_blocking") public var isAppBlockingEnabled: Bool = true
 
-    /// Strict mode preference (disallows early stint cancellation)
+    /// Strict mode preference (disallows early stint cancellation). Not enforced anywhere and hidden from Settings in v1.0.
     @AppStorage("settings_app_blocking_strict") public var isStrictMode: Bool = false
 
 
@@ -198,6 +198,9 @@ public final class ScreenTimeManager: ObservableObject {
     /// Lifts a shield that no lap is using any more. At launch (`coldLaunch`) no lap can be running, because a lap
     /// does not survive the app being closed. While the app is open, a shield is lifted once its time has passed.
     public func reconcileShield(coldLaunch: Bool) {
+        // TODO (pre-App Store): if the app is closed mid-timer the shield stays until the next launch. Once Family Controls is
+        // enabled, add a DeviceActivityMonitor extension whose intervalDidEnd(for:) clears the ManagedSettingsStore, and
+        // schedule that interval in startBlocking(for:).
         let defaults = UserDefaults.standard
         guard defaults.object(forKey: shieldEndKey) != nil else { return }
         let end = defaults.double(forKey: shieldEndKey)

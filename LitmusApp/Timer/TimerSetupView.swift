@@ -29,6 +29,8 @@ public struct TimerSetupView: View {
     public var topicTitle: String = ""
     /// Opens the chapter covers: behind "No topic chosen" and behind "Change" beside a chosen topic
     public var onChooseTopic: (() -> Void)? = nil
+    /// The x beside a chosen topic: the timer then runs without one
+    var onRemoveTopic: (() -> Void)? = nil
     /// Set while no topic is chosen: Begin asks first, and this is its "Choose Topic"
     var onChooseTopicToBegin: (() -> Void)? = nil
     @State private var asksForTopic = false
@@ -98,6 +100,7 @@ public struct TimerSetupView: View {
         recommendation: TimerRecommendation? = nil,
         topicTitle: String = "",
         onChooseTopic: (() -> Void)? = nil,
+        onRemoveTopic: (() -> Void)? = nil,
         onChooseTopicToBegin: (() -> Void)? = nil
     ) {
         self.onChooseTopicToBegin = onChooseTopicToBegin
@@ -109,6 +112,7 @@ public struct TimerSetupView: View {
         self.recommendation = recommendation
         self.topicTitle = topicTitle
         self.onChooseTopic = onChooseTopic
+        self.onRemoveTopic = onRemoveTopic
     }
 
     /// Begin: with no topic chosen, choosing one is offered first
@@ -273,15 +277,18 @@ public struct TimerSetupView: View {
                                 .fixedSize(horizontal: false, vertical: isCompact)
                                 .multilineTextAlignment(.leading)
                         }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Studying \(topicTitle)")
+                        .frame(maxWidth: isCompact ? .infinity : nil, alignment: .leading)
+                        .modifier(TrailingRemoveButton(remove: onRemoveTopic, size: isCompact ? 52 : 44))
                         .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
-                        .padding(.horizontal, 20)
+                        .padding(.leading, 20)
+                        .padding(.trailing, onRemoveTopic == nil ? 20 : 4)
                         .padding(.vertical, 10)
                         // As tall as the "No topic chosen" pill on a phone, so picking a topic does not move the page
                         .frame(maxWidth: isCompact ? .infinity : nil, minHeight: isCompact ? 56 : nil, alignment: .leading)
                         .background(AppTheme.focusGold.opacity(0.14), in: isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule()))
                         .overlay((isCompact ? AnyShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) : AnyShape(Capsule())).stroke(AppTheme.focusGold.opacity(0.5), lineWidth: 1))
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Studying \(topicTitle)")
 
                         if let change = onChooseTopic {
                             Button(action: change) {
@@ -754,6 +761,34 @@ private struct TimerCardChrome: ViewModifier {
                 .shadow(color: Color.black.opacity(0.35), radius: 24, y: 12)
         } else {
             content
+        }
+    }
+}
+
+/// The remove button at the end of the "Studying" pill. Its touch area is larger than the symbol and does not make the
+/// pill any taller.
+private struct TrailingRemoveButton: ViewModifier {
+    let remove: (() -> Void)?
+    let size: CGFloat
+
+    func body(content: Content) -> some View {
+        HStack(spacing: 4) {
+            content
+            if let remove {
+                Button(action: remove) {
+                    Image(systemName: "xmark.circle.fill")
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(Color.white)
+                        .frame(width: size, height: size)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.vertical, -12)
+                .accessibilityLabel("Remove topic")
+                // The tour's timer step needs its topic
+                .disabled(CoachDemo.isRunning)
+                .opacity(CoachDemo.isRunning ? 0.4 : 1)
+            }
         }
     }
 }

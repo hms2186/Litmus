@@ -105,6 +105,8 @@ struct MainTabView: View {
     @State private var afterTopicChooser: (() -> Void)?
     /// A time picked before Begin asked for a topic stays when the topic arrives
     @State private var holdsPickedTime = false
+    /// The topic was just removed on the Timer, so the time picked there stays
+    @State private var removedTopic = false
     /// The lap that just ended had no topic
     @State private var lapNeedsTopic = false
     /// What was chosen before the tour, put back when it ends
@@ -576,6 +578,7 @@ struct MainTabView: View {
                                     // Only a topic the learner has actually chosen; none chosen shows no "Studying" pill
                                     topicTitle: customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : sessionTopic.title,
                                     onChooseTopic: { topicChooser = .show },
+                                    onRemoveTopic: { removeTopic() },
                                     onChooseTopicToBegin: hasTopic ? nil : { topicChooser = .begin }
                                 )
                                 // At least the visible height, never exactly it: with the custom wheel open the page is taller
@@ -740,6 +743,13 @@ struct MainTabView: View {
         updateSessionTopic()
     }
 
+    /// The x on the Timer: the chosen time stays and the timer runs on its own
+    private func removeTopic() {
+        removedTopic = true
+        chosenTopic = nil
+        customTopicText = ""
+    }
+
     private func skipToExplain() {
         // A session can start without a timer, so the first one may begin here
         startSession {
@@ -824,6 +834,8 @@ struct MainTabView: View {
             return
         }
         let wanted = customTopicText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let keepsTime = removedTopic && wanted.isEmpty
+        removedTopic = false
         let catalog = CurriculumCatalog.shared
         let all = catalog.allChapters.flatMap { catalog.topics(forChapter: $0) }
         var match: NCERTTopic?
@@ -835,6 +847,7 @@ struct MainTabView: View {
         }
         let next = match ?? all.first(where: { feedback.isEngineTopic($0) }) ?? NCERTTopic.sampleChapter[0]
         guard next.id != sessionTopic.id else { return }
+        if keepsTime { holdsPickedTime = true }
         sessionTopic = next
         resetAttempt()
         feedback.prepare(topic: next)

@@ -309,45 +309,26 @@ struct GoalProvider: TimelineProvider {
     }
 }
 
-/// Concentric rings in light pink and black, the target in the middle of the goal ring.
-private struct TargetGlyph: View {
-    var body: some View {
-        GeometryReader { proxy in
-            let d = min(proxy.size.width, proxy.size.height)
-            ZStack {
-                ForEach(Array([(1.0, true), (0.78, false), (0.58, true), (0.38, false), (0.24, true)].enumerated()), id: \.offset) { _, ring in
-                    Circle()
-                        .fill(ring.1 ? Color(red: 255/255, green: 224/255, blue: 224/255) : .black)
-                        .frame(width: d * ring.0, height: d * ring.0)
-                }
-            }
-            .frame(width: proxy.size.width, height: proxy.size.height)
-        }
-    }
-}
-
-/// The ring: a dark red track with the progress over it in a pink-to-red sweep, rounded at both ends, from 12 o'clock.
+/// The ring: a dim orange track with the progress over it, orange running to gold, rounded at both ends, from
+/// 12 o'clock, around a black centre.
 private struct GoalRing: View {
     let fraction: Double
     var line: CGFloat
 
-    private var sweep: AngularGradient {
-        AngularGradient(colors: [Color(red: 1, green: 20/255, blue: 110/255), Color(red: 0.9, green: 0, blue: 50/255), Color(red: 217/255, green: 0, blue: 25/255)],
-                        center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(0.05, fraction)))
-    }
+    private let sweep = LinearGradient(colors: [Color(red: 1, green: 146/255, blue: 41/255), Color(red: 217/255, green: 173/255, blue: 8/255)],
+                                       startPoint: .top, endPoint: .bottomTrailing)
 
     var body: some View {
         ZStack {
-            Circle().stroke(Color(red: 0.26, green: 0, blue: 0.03), lineWidth: line)
+            Circle().fill(.black).padding(line)
+            Circle().stroke(Color(red: 86/255, green: 51/255, blue: 16/255), lineWidth: line).padding(line / 2)
             if fraction > 0 {
                 Circle()
                     .trim(from: 0, to: fraction)
+                    .rotation(.degrees(-90))
                     .stroke(sweep, style: StrokeStyle(lineWidth: line, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+                    .padding(line / 2)
             }
-            // The black disc the target sits on
-            Circle().fill(.black).padding(line)
-            TargetGlyph().padding(line * 2.1)
         }
     }
 }
@@ -356,7 +337,7 @@ struct GoalWidgetView: View {
     @Environment(\.widgetFamily) private var family
     let entry: GoalEntry
 
-    private var value: Color { Color(red: 214/255, green: 0, blue: 70/255) }
+    private var value: Color { Color(red: 1, green: 92/255, blue: 10/255) }
     private var minutesText: String { "\(entry.minutes)/\(entry.goal) MINS" }
 
     var body: some View {
@@ -377,16 +358,16 @@ struct GoalWidgetView: View {
     /// Home Screen: the ring over "DAILY GOAL" and the minutes, as on the design
     private var card: some View {
         VStack(alignment: .leading, spacing: 6) {
-            GoalRing(fraction: entry.fraction, line: 10)
+            GoalRing(fraction: entry.fraction, line: 11)
                 .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
                 Text("DAILY GOAL")
                     .font(.system(size: 11, weight: .regular))
                     .tracking(0.6)
                     .foregroundStyle(.white)
                 Text(minutesText)
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(value)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)

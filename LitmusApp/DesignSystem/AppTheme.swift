@@ -184,52 +184,6 @@ public struct LearnerUserProfile: Identifiable, Hashable {
     }
 }
 
-public struct RaceEngineer: Identifiable, Hashable {
-    public let id: String
-    public let name: String
-    public let shortName: String
-    public let team: String
-    public let teamColor: Color
-    public let teamLiveryHex: String
-    public let helmetIcon: String
-    public let coachingPersona: String
-    public let coachingStyle: String
-    public let radioCallsign: String
-    public let defaultRadioPrompt: String
-    public let catchphrase: String
-
-    public init(
-        id: String,
-        name: String,
-        shortName: String,
-        team: String,
-        teamColor: Color,
-        teamLiveryHex: String,
-        helmetIcon: String,
-        coachingPersona: String,
-        coachingStyle: String,
-        radioCallsign: String,
-        defaultRadioPrompt: String,
-        catchphrase: String
-    ) {
-        self.id = id
-        self.name = name
-        self.shortName = shortName
-        self.team = team
-        self.teamColor = teamColor
-        self.teamLiveryHex = teamLiveryHex
-        self.helmetIcon = helmetIcon
-        self.coachingPersona = coachingPersona
-        self.coachingStyle = coachingStyle
-        self.radioCallsign = radioCallsign
-        self.defaultRadioPrompt = defaultRadioPrompt
-        self.catchphrase = catchphrase
-    }
-    
-    public var coachingQuote: String {
-        catchphrase
-    }
-}
 public let sampleLearnerProfiles: [LearnerUserProfile] = [
     LearnerUserProfile(
         name: "Leo",
@@ -293,79 +247,6 @@ public let sampleLearnerProfiles: [LearnerUserProfile] = [
         pilotRank: "World Champion",
         xp: 1250,
         totalFlights: 140
-    )
-]
-
-public let sampleRaceEngineers: [RaceEngineer] = [
-    RaceEngineer(
-        id: "hamilton",
-        name: "Lewis Hamilton",
-        shortName: "HAM",
-        team: "Mercedes-AMG Petronas",
-        teamColor: Color(red: 0/255, green: 210/255, blue: 190/255),
-        teamLiveryHex: "00D2BE",
-        helmetIcon: "crown.fill",
-        coachingPersona: "Hammer Time Focus",
-        coachingStyle: "Deep calm concentration, surgical breathing, and relentless discipline.",
-        radioCallsign: "Bono / Lewis",
-        defaultRadioPrompt: "Radio check: keep your head down, manage your cognitive tyres, and hit every conceptual apex.",
-        catchphrase: "Still We Rise • Maximum Focus"
-    ),
-    RaceEngineer(
-        id: "verstappen",
-        name: "Max Verstappen",
-        shortName: "VER",
-        team: "Red Bull Racing",
-        teamColor: Color(red: 54/255, green: 113/255, blue: 198/255),
-        teamLiveryHex: "3671C6",
-        helmetIcon: "bolt.fill",
-        coachingPersona: "Aggressive Telemetry",
-        coachingStyle: "Direct first-principles attack. No fluff, full throttle clarity, and apex precision.",
-        radioCallsign: "GP / Max",
-        defaultRadioPrompt: "The telemetry looks clear. Attack the hardest question first. Full send into Sector 1.",
-        catchphrase: "Simply Lovely • Full Attack"
-    ),
-    RaceEngineer(
-        id: "leclerc",
-        name: "Charles Leclerc",
-        shortName: "LEC",
-        team: "Scuderia Ferrari",
-        teamColor: Color(red: 232/255, green: 0/255, blue: 45/255),
-        teamLiveryHex: "E8002D",
-        helmetIcon: "flame.fill",
-        coachingPersona: "Passionate Precision",
-        coachingStyle: "High-tempo analytical rigor, deep mathematical passion, and sector perfection.",
-        radioCallsign: "Bryan / Charles",
-        defaultRadioPrompt: "Telemetry confirm. We are checking the concept models. You are P1 on cognitive pace.",
-        catchphrase: "Forza • Precision Apex"
-    ),
-    RaceEngineer(
-        id: "alonso",
-        name: "Fernando Alonso",
-        shortName: "ALO",
-        team: "Aston Martin Aramco",
-        teamColor: Color(red: 34/255, green: 153/255, blue: 113/255),
-        teamLiveryHex: "229971",
-        helmetIcon: "shield.fill",
-        coachingPersona: "Master Tactician",
-        coachingStyle: "Stamina pacing, ruthless energy conservation, and strategic endurance.",
-        radioCallsign: "Mike / Fernando",
-        defaultRadioPrompt: "Always leave the space for first principles. Manage the lap pace and we take victory.",
-        catchphrase: "Always Leave The Space"
-    ),
-    RaceEngineer(
-        id: "norris",
-        name: "Lando Norris",
-        shortName: "NOR",
-        team: "McLaren Formula 1",
-        teamColor: Color(red: 255/255, green: 128/255, blue: 0/255),
-        teamLiveryHex: "FF8000",
-        helmetIcon: "sparkles",
-        coachingPersona: "Iterative High Energy",
-        coachingStyle: "Rapid problem deconstruction, high dopamine, and smooth intuitive breakdown.",
-        radioCallsign: "Will / Lando",
-        defaultRadioPrompt: "Let's cook! Deconstruct this concept into bite-sized corners and nail the exit speed.",
-        catchphrase: "Smooth Operator • Let's Cook"
     )
 ]
 
@@ -435,7 +316,6 @@ public struct Circuit: Identifiable, Hashable {
     public var speedTrapPosition: Double
     public var speedTrapLabel: String
     public var lapRecordTime: String
-    public var lapRecordHolder: String
     public var grandPrixLaps: Int
     public var firstGrandPrixYear: Int
     public var drsZonesCount: Int
@@ -456,7 +336,6 @@ public struct Circuit: Identifiable, Hashable {
         speedTrapPosition: Double = 0.22,
         speedTrapLabel: String = "354 km/h",
         lapRecordTime: String = "1:17.774",
-        lapRecordHolder: String = "Valtteri Bottas (2021)",
         grandPrixLaps: Int = 71,
         firstGrandPrixYear: Int = 1963,
         drsZonesCount: Int = 3,
@@ -476,7 +355,6 @@ public struct Circuit: Identifiable, Hashable {
         self.speedTrapPosition = speedTrapPosition
         self.speedTrapLabel = speedTrapLabel
         self.lapRecordTime = lapRecordTime
-        self.lapRecordHolder = lapRecordHolder
         self.grandPrixLaps = grandPrixLaps
         self.firstGrandPrixYear = firstGrandPrixYear
         self.drsZonesCount = drsZonesCount
@@ -508,7 +386,6 @@ public struct Circuit: Identifiable, Hashable {
         speedTrapPosition: 0.22,
         speedTrapLabel: "354 km/h Speed Trap",
         lapRecordTime: "1:17.774",
-        lapRecordHolder: "Valtteri Bottas (2021)",
         grandPrixLaps: 71,
         firstGrandPrixYear: 1963,
         drsZonesCount: 3,
@@ -564,7 +441,6 @@ public struct Circuit: Identifiable, Hashable {
         speedTrapPosition: 0.45,
         speedTrapLabel: "328 km/h Hangar Straight",
         lapRecordTime: "1:27.097",
-        lapRecordHolder: "Max Verstappen (2020)",
         grandPrixLaps: 52,
         firstGrandPrixYear: 1950,
         drsZonesCount: 2,
@@ -596,7 +472,6 @@ public struct Circuit: Identifiable, Hashable {
         speedTrapPosition: 0.28,
         speedTrapLabel: "345 km/h Kemmel Straight",
         lapRecordTime: "1:46.286",
-        lapRecordHolder: "Valtteri Bottas (2018)",
         grandPrixLaps: 44,
         firstGrandPrixYear: 1950,
         drsZonesCount: 2,
@@ -628,7 +503,6 @@ public struct Circuit: Identifiable, Hashable {
         speedTrapPosition: 0.50,
         speedTrapLabel: "290 km/h Tunnel Exit",
         lapRecordTime: "1:12.909",
-        lapRecordHolder: "Lewis Hamilton (2021)",
         grandPrixLaps: 78,
         firstGrandPrixYear: 1950,
         drsZonesCount: 1,
