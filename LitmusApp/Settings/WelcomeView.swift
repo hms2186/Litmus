@@ -733,8 +733,8 @@ struct WelcomeView: View {
                 Spacer(minLength: isShort ? 0 : 8)
             }
             Picker("Daily Study Time", selection: $dailyMinutes) {
-                ForEach(Array(stride(from: 5, through: 120, by: 5)), id: \.self) { minutes in
-                    Text("\(minutes) min").tag(minutes)
+                ForEach(DailyGoalChoices.minutes, id: \.self) { minutes in
+                    Text(DailyGoalChoices.label(minutes)).tag(minutes)
                 }
             }
             .pickerStyle(.wheel)
@@ -892,4 +892,22 @@ private enum EngineerArt {
 
 #Preview("iPhone Portrait", traits: .portrait) {
     WelcomeView()
+}
+
+
+/// The daily goals a learner can pick, the same list in setup and in Settings: 5 to 120 minutes in steps of 5
+enum DailyGoalChoices {
+    static let minutes = Array(stride(from: 5, through: 120, by: 5))
+
+    /// "30 min"; a longer goal set before these choices existed reads in hours
+    static func label(_ minutes: Int) -> String {
+        guard minutes > 120 else { return "\(minutes) min" }
+        let hours = minutes / 60, rest = minutes % 60
+        return rest == 0 ? "\(hours) h" : "\(hours) h \(rest) min"
+    }
+
+    /// The choices, with the goal already set added if it is not one of them, so the wheel can show it
+    static func choices(including current: Int) -> [Int] {
+        minutes.contains(current) ? minutes : (minutes + [current]).sorted()
+    }
 }

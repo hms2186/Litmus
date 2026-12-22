@@ -311,6 +311,8 @@ struct StudyCalendarSheet: View {
         let isFuture = day > Date() && !isToday
         let topics = progress.record(for: day)?.topics ?? []
         let frozen = progress.isFrozen(day)
+        // The flame the weekly tiles show, kept on the day so past weeks still tell which days filled the goal
+        let reached = !isFuture && progress.goalProgress(on: day).met
         let beyondRange = day < oldestAllowed
         // The 1st of a month (and the first cell) carry the month too: "1 Nov", "1 Dec"
         let showsMonth = isFirstCell || calendar.component(.day, from: day) == 1
@@ -322,6 +324,7 @@ struct StudyCalendarSheet: View {
             VStack(alignment: .trailing, spacing: 3) {
                 HStack(spacing: 4) {
                     if frozen { Image(systemName: "snowflake").font(.system(size: 12, weight: .bold)).foregroundStyle(freezeBlue) }
+                    if reached { goalFlame.padding(.leading, 3) }
                     Spacer(minLength: 0)
                     // As in Apple's Calendar, a circle holds the day number only: on the 1st the month sits beside it
                     let circled = isToday || isSelected
@@ -378,9 +381,24 @@ struct StudyCalendarSheet: View {
         .hoverEffectDisabled()
         .opacity(beyondRange ? 0.3 : (isFuture ? 0.6 : 1))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityLabel(day.formatted(.dateTime.weekday(.wide).day().month(.wide))
-                            + (topics.isEmpty ? ", nothing studied" : ", studied " + topics.joined(separator: ", "))
-                            + (frozen ? ", streak freeze used" : ""))
+        .accessibilityLabel(spokenDay(day, topics: topics, frozen: frozen, reached: reached))
+    }
+
+    private func spokenDay(_ day: Date, topics: [String], frozen: Bool, reached: Bool) -> String {
+        var words = day.formatted(.dateTime.weekday(.wide).day().month(.wide))
+        words += topics.isEmpty ? ", nothing studied" : ", studied " + topics.joined(separator: ", ")
+        if frozen { words += ", streak freeze used" }
+        if reached { words += ", daily goal reached" }
+        return words
+    }
+
+    /// The streak flame, small, in the corner of a day that filled its goal
+    private var goalFlame: some View {
+        Image(systemName: "flame.fill")
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(LinearGradient(colors: [Color(red: 255/255, green: 149/255, blue: 0), Color(red: 232/255, green: 38/255, blue: 44/255)],
+                                            startPoint: .top, endPoint: .bottom))
+            .accessibilityHidden(true)
     }
 
     // MARK: Selected day
@@ -397,6 +415,12 @@ struct StudyCalendarSheet: View {
                 if concepts > 0 {
                     Text("\(concepts) \(concepts == 1 ? "concept" : "concepts") explained")
                         .scaledFont(size: 14).foregroundStyle(.white.opacity(0.7))
+                }
+            }
+            if progress.goalProgress(on: day).met, day <= Date() {
+                HStack(spacing: 6) {
+                    goalFlame
+                    Text("Daily goal reached").scaledFont(size: 15, weight: .medium).foregroundStyle(.white.opacity(0.85))
                 }
             }
             if let topics = record?.topics, !topics.isEmpty {

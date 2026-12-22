@@ -790,55 +790,34 @@ struct AboutYouView: View {
 
     // MARK: Daily goal
 
-    private func goalLabel(_ minutes: Int) -> String {
-        let hours = minutes / 60, rest = minutes % 60
-        if hours == 0 { return "\(rest)m" }
-        return rest == 0 ? "\(hours)h" : "\(hours)h \(rest)m"
-    }
+    private func goalLabel(_ minutes: Int) -> String { DailyGoalChoices.label(minutes) }
 
-    /// One preset chip of the goal sheet: a capsule on a single line, never broken across lines
-    private func goalPreset(_ preset: Int) -> some View {
-        Button { dailyGoal = preset } label: {
-            Text(goalLabel(preset))
-                .scaledFont(size: 16, weight: .medium)
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .padding(.horizontal, 16).padding(.vertical, 9)
-        }
-        .litmusGlassStyle(prominent: dailyGoal == preset)
-        .buttonBorderShape(.capsule)
-    }
-
+    /// The same wheel as setup asks the daily goal with: 5 to 120 minutes, in steps of 5
     private var goalEditor: some View {
         NavigationStack {
-            VStack(spacing: 28) {
-                Text(goalLabel(dailyGoal))
-                    .scaledFont(size: 64, weight: .bold)
+            VStack(alignment: .leading, spacing: 12) {
+                Text("How much time do you want to study every day?")
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
-                    .contentTransition(.numericText())
-                    .animation(.smooth(duration: 0.2), value: dailyGoal)
-                Stepper("Daily goal", value: $dailyGoal, in: 15...480, step: 15)
-                    .labelsHidden()
-                    .scaleEffect(1.25)
-                // One row where the five presets fit (iPad); on a narrow iPhone, or at a large text size, they wrap onto two
-                // rows instead of squeezing until the labels break letter by letter
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) {
-                        ForEach([30, 60, 90, 120, 180], id: \.self) { goalPreset($0) }
-                    }
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                        ForEach([30, 60, 90, 120, 180], id: \.self) { goalPreset($0).frame(maxWidth: .infinity) }
+                Text("A day counts toward your streak once you reach it.")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.7))
+                Picker("Daily Study Time", selection: $dailyGoal) {
+                    ForEach(DailyGoalChoices.choices(including: goalAtOpen ?? dailyGoal), id: \.self) { minutes in
+                        Text(DailyGoalChoices.label(minutes)).tag(minutes)
                     }
                 }
+                .pickerStyle(.wheel)
+                .frame(height: 180)
+                .clipped()
             }
             .padding(24)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .navigationTitle("Daily Goal")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // Cancel on the left puts the goal back as it was when the sheet opened; Done on the right keeps the one chosen
-                // (the stepper and the presets change it as they are used, so Cancel has something to undo)
+                // (the wheel changes it as it turns, so Cancel has something to undo)
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
                         if let goalAtOpen { dailyGoal = goalAtOpen }
@@ -849,8 +828,8 @@ struct AboutYouView: View {
             }
             .onAppear { goalAtOpen = dailyGoal }
         }
-        // At large text sizes the content needs more than 380 points, so the sheet can be pulled up, and the grabber shows it can
-        .presentationDetents([.height(380), .large])
+        // At large text sizes the content needs more room, so the sheet can be pulled up, and the grabber shows it can
+        .presentationDetents([.height(400), .large])
         .presentationDragIndicator(.visible)
         .preferredColorScheme(.dark)
     }
