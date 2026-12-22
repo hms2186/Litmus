@@ -488,16 +488,6 @@ struct ExplainView: View {
                     .transition(.opacity)
             }
 
-            // An earlier answer was re-graded in the background and needs a look before a new one
-            if let card = feedback.reviewCard, case .ready = feedback.machine.state, !evaluated, activeInputMode == nil {
-                Color.black.opacity(0.55).ignoresSafeArea()
-                ReviewCardView(card: card) { feedback.dismissReviewCard(topic: topic) }
-                    .padding(28)
-                    .frame(maxWidth: 560)
-                    .litmusGlass(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .transition(.scale(scale: 0.96).combined(with: .opacity))
-            }
-
             // Modal: USE REWARDS (Figma 802:3825)
             if showRewardActionSheet {
                 Color.black.opacity(0.70)
@@ -658,6 +648,7 @@ struct ExplainView: View {
         .onChange(of: evaluated) { _, done in
             if done {
                 AccessibilityNotification.Announcement("Feedback is ready").post()
+                feedback.retireStoredReviewCard(topic: topic)
                 CoachDemo.send(.explainChecked)
             }
         }
@@ -1728,6 +1719,13 @@ struct ExplainView: View {
                 debriefRow(order: 2, icon: rows.passed.isEmpty || !hasRightIdea ? "minus.square" : "checkmark.square.fill",
                            color: rows.passed.isEmpty || !hasRightIdea ? Color.white.opacity(0.55) : Color(red: 58/255, green: 221/255, blue: 1/255), title: "What was right",
                            text: rows.passed.isEmpty ? "You haven’t explained a key idea clearly yet." : rows.passed, preview: 2)
+                // An earlier answer on this topic, shown only when this one is not right: what was said last time
+                if !attemptPassed, let earlier = feedback.reviewCard {
+                    Divider().overlay(Color.white.opacity(0.15))
+                    debriefRow(order: 3, icon: "clock.arrow.circlepath", color: Color.white.opacity(0.7),
+                               title: "What you said on \(earlier.answeredOn.formatted(date: .abbreviated, time: .omitted))",
+                               text: earlier.transcripts.joined(separator: " "), preview: 2)
+                }
             }
             // Room for the scroll bar beside the text
             .padding(.trailing, 12)

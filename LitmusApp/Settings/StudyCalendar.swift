@@ -278,11 +278,19 @@ struct StudyCalendarSheet: View {
                 ForEach(0..<rows, id: \.self) { row in
                     HStack(spacing: 0) {
                         ForEach(0..<7, id: \.self) { column in
+                            // Seven equal columns, whatever a day holds
                             dayCell(days[row * 7 + column], isFirstCell: row == 0 && column == 0, cellWidth: cellWidth)
-                                .frame(maxWidth: .infinity)
+                                .frame(width: cellWidth)
                         }
                     }
                     .frame(height: rowHeight)
+                    // The lines between the seven days are drawn once for the row, over the cells, so no day can cover one
+                    .overlay(alignment: .leading) {
+                        ForEach(1..<7, id: \.self) { column in
+                            Rectangle().fill(Color.white.opacity(0.12)).frame(width: 0.5)
+                                .offset(x: cellWidth * CGFloat(column))
+                        }
+                    }
                     .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.16)).frame(height: 0.5) }
                 }
             }
@@ -324,7 +332,6 @@ struct StudyCalendarSheet: View {
             VStack(alignment: .trailing, spacing: 3) {
                 HStack(spacing: 4) {
                     if frozen { Image(systemName: "snowflake").font(.system(size: 12, weight: .bold)).foregroundStyle(freezeBlue) }
-                    if reached { goalFlame.padding(.leading, 3) }
                     Spacer(minLength: 0)
                     // As in Apple's Calendar, a circle holds the day number only: on the 1st the month sits beside it
                     let circled = isToday || isSelected
@@ -373,8 +380,11 @@ struct StudyCalendarSheet: View {
             }
             .padding(.top, 5)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            // In the corner on its own, level with the number, so it never changes how wide a day is
+            .overlay(alignment: .topLeading) {
+                if reached { goalFlame.padding(.leading, 7).padding(.top, 5 + 8) }
+            }
             .clipped()
-            .overlay(alignment: .leading) { Rectangle().fill(Color.white.opacity(0.12)).frame(width: 0.5) }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

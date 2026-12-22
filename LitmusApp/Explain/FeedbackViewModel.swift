@@ -79,6 +79,7 @@ final class FeedbackViewModel: ObservableObject {
         revisitPending = false
         guard let entry = CompiledCurriculumStore.shared.entry(forLabel: topic.title), let modelContext else { return }
         let conceptId = entry.concept.conceptId
+        // Not shown as a pop-up: the review screen offers it only if the new answer is not right
         if let record = ProvisionalMaintenance.reviewCard(for: conceptId, in: modelContext) {
             reviewCard = ReviewCardInfo(conceptLabel: entry.concept.label, answeredOn: record.createdAt,
                                         transcripts: record.transcripts, notes: record.reviewNotes,
@@ -86,6 +87,14 @@ final class FeedbackViewModel: ObservableObject {
         }
         let progress = try? modelContext.fetch(FetchDescriptor<ConceptProgress>(predicate: #Predicate { $0.conceptId == conceptId })).first
         revisitPending = progress?.pendingRevisit == true
+    }
+
+    /// The new answer has been checked, so the earlier one has had its say: the stored transcript is deleted, and the
+    /// card stays in memory for the review screen that is open.
+    func retireStoredReviewCard(topic: NCERTTopic) {
+        guard let entry = CompiledCurriculumStore.shared.entry(forLabel: topic.title), let modelContext,
+              let record = ProvisionalMaintenance.reviewCard(for: entry.concept.conceptId, in: modelContext) else { return }
+        ProvisionalMaintenance.dismissReviewCard(record, in: modelContext)
     }
 
     /// The review card has been read: its stored transcript is deleted.

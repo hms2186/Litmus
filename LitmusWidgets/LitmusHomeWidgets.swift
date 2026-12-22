@@ -314,6 +314,8 @@ struct GoalProvider: TimelineProvider {
 private struct GoalRing: View {
     let fraction: Double
     var line: CGFloat
+    /// The goal is filled: the ring burns like the streak flame, with a flame at its centre
+    var met = false
 
     private let sweep = LinearGradient(colors: [Color(red: 1, green: 146/255, blue: 41/255), Color(red: 217/255, green: 173/255, blue: 8/255)],
                                        startPoint: .top, endPoint: .bottomTrailing)
@@ -321,13 +323,18 @@ private struct GoalRing: View {
     var body: some View {
         ZStack {
             Circle().fill(.black).padding(line)
-            Circle().stroke(Color(red: 86/255, green: 51/255, blue: 16/255), lineWidth: line).padding(line / 2)
+            Circle().stroke(met ? Color(red: 90/255, green: 14/255, blue: 18/255) : Color(red: 86/255, green: 51/255, blue: 16/255), lineWidth: line).padding(line / 2)
             if fraction > 0 {
                 Circle()
                     .trim(from: 0, to: fraction)
                     .rotation(.degrees(-90))
-                    .stroke(sweep, style: StrokeStyle(lineWidth: line, lineCap: .round))
+                    .stroke(met ? AnyShapeStyle(Palette.fire) : AnyShapeStyle(sweep), style: StrokeStyle(lineWidth: line, lineCap: .round))
                     .padding(line / 2)
+            }
+            if met {
+                Image(systemName: "flame.fill")
+                    .font(.system(size: line * 3.2, weight: .bold))
+                    .foregroundStyle(Palette.fire)
             }
         }
     }
@@ -351,14 +358,17 @@ struct GoalWidgetView: View {
         }
         .widgetURL(LitmusShared.timerURL)
         .containerBackground(for: .widget) {
-            if family == .systemSmall || family == .systemMedium { Color(red: 20/255, green: 20/255, blue: 20/255) } else { Color.clear }
+            // Filled goal: the red and black of the Active Days widget
+            if family == .systemSmall || family == .systemMedium {
+                if entry.met { Palette.background } else { Color(red: 20/255, green: 20/255, blue: 20/255) }
+            } else { Color.clear }
         }
     }
 
     /// Home Screen: the ring over "DAILY GOAL" and the minutes, as on the design
     private var card: some View {
         VStack(alignment: .leading, spacing: 6) {
-            GoalRing(fraction: entry.fraction, line: 11)
+            GoalRing(fraction: entry.fraction, line: 11, met: entry.met)
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
@@ -385,7 +395,7 @@ struct GoalWidgetView: View {
         Gauge(value: entry.fraction) {
             Text("Goal")
         } currentValueLabel: {
-            Image(systemName: entry.met ? "checkmark" : "target").widgetAccentable()
+            Image(systemName: entry.met ? "flame.fill" : "target").widgetAccentable()
         }
         .gaugeStyle(.accessoryCircularCapacity)
         .accessibilityLabel("Daily goal")
@@ -394,7 +404,7 @@ struct GoalWidgetView: View {
 
     private var rectangular: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Label("Daily Goal", systemImage: "target").font(.headline).widgetAccentable()
+            Label("Daily Goal", systemImage: entry.met ? "flame.fill" : "target").font(.headline).widgetAccentable()
             Text("\(entry.minutes) of \(entry.goal) min").font(.body)
             Gauge(value: entry.fraction) { EmptyView() }.gaugeStyle(.accessoryLinearCapacity)
         }
