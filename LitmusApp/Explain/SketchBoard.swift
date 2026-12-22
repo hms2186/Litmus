@@ -65,6 +65,8 @@ final class PaperSketch: NSObject, PaperMarkupViewController.Delegate {
     let toolPicker = PKToolPicker()
     var onChange: (() -> Void)?
     var hasCentred = false
+    /// The stroke recogniser (iPadOS 27), kept for as long as the sketch is
+    private var strokeRecogniser: AnyObject?
 
     override init() {
         controller = PaperMarkupViewController(markup: PaperMarkup(bounds: Self.page), supportedFeatureSet: Self.features)
@@ -122,10 +124,30 @@ final class PaperSketch: NSObject, PaperMarkupViewController.Delegate {
         onChange?()
     }
 
+    /// The handwriting on a page that holds nothing but ink, read from its strokes. nil when the page has anything else on it.
+    @available(iOS 27.0, *)
+    private func strokeText(in markup: PaperMarkup) async -> String? {
+        let strokes = markup.subelements.strokes
+        guard !strokes.isEmpty, markup.subelements.ids.count == strokes.count else { return nil }
+        let recogniser: PKStrokeRecognizer
+        if let existing = strokeRecogniser as? PKStrokeRecognizer { recogniser = existing } else {
+            recogniser = PKStrokeRecognizer(preferredLanguages: [Locale.Language(identifier: "en")])
+            strokeRecogniser = recogniser
+        }
+        // Fresh strokes of the same ink and path: the ones PaperKit hands out cannot be placed in a drawing as they are
+        let copies = strokes.map { PKStroke(ink: $0.ink, path: $0.path, transform: $0.transform, mask: $0.mask) }
+        await recogniser.updateDrawing(PKDrawing(strokes: copies))
+        return await recogniser.recognizedText()?.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     /// The page is drawn as it looks (light ink on black), then inverted to the dark-on-white that text recognition reads.
     /// Reading the picture, not the stored objects, takes handwriting and text boxes alike, in the order they sit on the page.
     func recognisedText() async -> String {
         guard let markup = controller.markup, !isEmpty else { return "" }
+        // iPadOS 27 and later: a page of handwriting alone is read from its strokes by PencilKit's own recogniser, which
+        // knows the order and direction of every stroke. Anything else on the page (text boxes, shapes) or a result that
+        // comes back empty goes the way it always has, through the picture and Vision.
+        if #available(iOS 27.0, *), let words = await strokeText(in: markup), !words.isEmpty { return words }
         let area = markup.contentsRenderFrame.insetBy(dx: -48, dy: -48)
         // About 2000 pixels on the long side
         let scale = min(4, max(1, 2000 / max(area.width, area.height)))
