@@ -2,6 +2,8 @@
 
 **You understand something when you can explain it.** Litmus is a study app for iPad and iPhone where students learn by teaching the topic back.
 
+**[Visit the Litmus website](https://litmus.litmusapp-support.workers.dev/)**
+
 ![Litmus asks the student to explain Neutralisation Reaction by speaking, sketching or typing](docs/screenshots/explain.png)
 
 Pick a topic, focus for a lap, then explain it to your race engineer. Litmus shows which ideas you covered and what to go over again.
