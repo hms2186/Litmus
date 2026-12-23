@@ -166,25 +166,26 @@ enum CoachScript {
     /// Two focused steps on Explain: Speak via the mic dock, and Sketch (iPad) or Type (iPhone) via the mode control.
     private static var explainSteps: [CoachStep] {
         let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        let canSketch = DeviceKind.canSketch
         let speakFocus: [CoachTarget] = [.explainMic, .explainPrompt]
         let speakStep = CoachStep(
             tab: .explain,
             target: .explainMic,
             title: "3. Speak to explain",
-            text: isPhone
+            text: isPhone && !DeviceKind.isDuo
                 ? "Tap the microphone and explain the topic out loud in your own words. Prefer typing? Use the keyboard button in the dock."
                 : "Tap the microphone and explain the topic out loud in your own words. You can also sketch or type it from the Explain screen later.",
             action: nil,
             guide: "Tap the microphone to start speaking.",
             focus: speakFocus,
             follow: [
-                .explainSpeaking: CoachGuide(text: isPhone ? "Speaking active! Next up: Type…" : "Speaking active! Next up: Sketch or Type…", done: true, focus: speakFocus),
+                .explainSpeaking: CoachGuide(text: canSketch ? "Speaking active! Next up: Sketch or Type…" : "Speaking active! Next up: Type…", done: true, focus: speakFocus),
                 // Typing (or sketching on iPad) is the other way to explain; the step stays, the whole screen is theirs
                 .explainTyping: CoachGuide(text: "Typing works too. Write a line or two, then tap Next.", done: true),
                 .explainSketching: CoachGuide(text: "Sketching works too. Draw a little, then tap Next.", done: true),
                 .explainExitedMode: CoachGuide(text: "Tap the microphone to start speaking.", focus: speakFocus),
                 .explainChecking: CoachGuide(text: "Checking your explanation…"),
-                .explainChecked: CoachGuide(text: isPhone ? "Done! Next up: Type…" : "Done! Next up: Sketch or Type…", done: true)
+                .explainChecked: CoachGuide(text: canSketch ? "Done! Next up: Sketch or Type…" : "Done! Next up: Type…", done: true)
             ],
             advances: [.explainReviewClosed],
             autoNext: [.explainSpeaking: 1.5, .explainChecked: 1.5]
@@ -293,6 +294,13 @@ struct CoachTourView: View {
     private static var windowTopInset: CGFloat {
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
+    }
+
+    /// The strip an iPhone Duo keeps along one side for the clock, Wi-Fi and its bar; the card and guide bar stay out of it
+    private static var duoSideInsets: (leading: CGFloat, trailing: CGFloat) {
+        guard DeviceKind.isDuo, let insets = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets else { return (0, 0) }
+        return (insets.left, insets.right)
     }
 
     var body: some View {
@@ -564,9 +572,11 @@ struct CoachTourView: View {
     private func tryingBar(size: CGSize, top: CGFloat, entries: [CoachTarget: CoachTargetFrame]) -> some View {
         // On a wide screen (including iPad portrait) the bar sits in the top row between the back button and corner controls;
         // on narrow screens it takes a row of its own underneath, or sits above the mic dock on Explain when radioCard is on top.
-        let cornerRoom = size.width >= 900 ? Self.cornerRoom : 155
-        let sharesTopRow = size.width >= 760
-        let barWidth = sharesTopRow ? min(700, size.width - 2 * cornerRoom) : min(700, size.width - 32)
+        let sides = Self.duoSideInsets
+        let width = size.width - sides.leading - sides.trailing
+        let cornerRoom = width >= 900 ? Self.cornerRoom : 155
+        let sharesTopRow = width >= 760
+        let barWidth = sharesTopRow ? min(700, width - 2 * cornerRoom) : min(700, width - 32)
         // Before iOS 26, on Flashcards the deck's expand and speaker buttons sit right under the bar, so it rides higher (still under
         // the back button's row). iOS 26 and later have their own top bar there and keep the usual place.
         // On the Timer tab a phone's topic title and coin pill sit under the top row, so the bar drops below them (further once the timer runs, when a long title wraps to two lines)
@@ -586,7 +596,7 @@ struct CoachTourView: View {
         // On a phone the step's name shares the buttons' row, so the bar stays low enough to clear what is under it
         let nameBesideButtons = stacked && !largeText
         // A dragged bar stays on the screen
-        let limitX = max(0, (size.width - barWidth) / 2 - 8)
+        let limitX = max(0, (width - barWidth) / 2 - 8)
         let minDragY = min(0, top + Self.topRowInset - barTop)
         let limitY = max(0, size.height - barTop - barMeasured - 24)
         func kept(_ offset: CGSize) -> CGSize {
@@ -667,6 +677,7 @@ struct CoachTourView: View {
         )
         .padding(.top, barTop)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .offset(x: (sides.leading - sides.trailing) / 2)
         .opacity(guide?.hidesBar == true ? 0 : 1)
         .allowsHitTesting(guide?.hidesBar != true)
         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
@@ -687,7 +698,8 @@ struct CoachTourView: View {
         // On a phone the card is as wide as the screen's margins allow and centred, with him peeking over its top edge, so the
         // text keeps the full width and the card lines up with the rest of the app's cards
         let phoneCard = !wide && character != nil
-        let widest = size.width - (character == nil || phoneCard ? 32 : 2 * (edge + 8))
+        let sides = Self.duoSideInsets
+        let widest = size.width - sides.leading - sides.trailing - (character == nil || phoneCard ? 32 : 2 * (edge + 8))
         let peek = phoneCard ? characterHeight * 0.5 : 0
         // Larger text gets a wider card, so it does not grow tall enough to cover what it is about
         // On a phone the card takes all the width the engineer leaves (16 points of margin each side), so it sits against the
@@ -696,6 +708,9 @@ struct CoachTourView: View {
         var centre = cardCenter(size: size, rect: rect, top: top, bottom: bottom, cardWidth: cardWidth, phoneCard: phoneCard, entries: entries, height: effectiveHeight + peek)
         // The room he needs above the card is part of its place, so the card itself sits lower by that much
         centre.y += peek / 2
+        if sides.leading + sides.trailing > 0 {
+            centre.x = min(max(centre.x, sides.leading + cardWidth / 2 + 8), size.width - sides.trailing - cardWidth / 2 - 8)
+        }
         return card(leadingRoom: phoneCard ? 0 : reach)
             .frame(width: cardWidth)
             .fixedSize(horizontal: false, vertical: true)

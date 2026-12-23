@@ -391,6 +391,12 @@ expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration cannot se
        "its denial is not the wrong idea")
 expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration separates mud from water.") == nil, "another statement is left alone")
 
+// An answer cut off mid-sentence is noticed; a finished one is not
+expect(GradingCoordinator.unfinishedSentence(in: "They cancel each other and form salt and") != nil, "a trailing 'and' is unfinished")
+expect(GradingCoordinator.unfinishedSentence(in: "It happens because...") != nil, "a trailing 'because' is unfinished")
+expect(GradingCoordinator.unfinishedSentence(in: "They form salt and water.") == nil, "a finished answer is left alone")
+expect(GradingCoordinator.unfinishedSentence(in: "Night blindness comes from too little vitamin A.") == nil, "vitamin A ends a sentence")
+
 print("App-flow tests: \(checksRun) checks")
 
 if failures.isEmpty {

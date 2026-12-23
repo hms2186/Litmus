@@ -67,6 +67,9 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
    wording.
 7. **Proof (model + code).**
+   An answer that stops mid-sentence (it ends on "and", "or", "but", "because", "the", "a" or "an") does not get a core
+   idea from that sentence; the learner is asked a follow-up instead (`holdUnfinishedAnswer`).
+  
    When a student says a wrong idea almost word for word as the card writes it, the model sometimes "quotes" the card's
    wording, which is not in the answer. Code then takes the student's own matching sentence (most of the words shared both
    ways, negated or not alike) and confirms it like any other quote (`GradingCoordinator.restatement`).

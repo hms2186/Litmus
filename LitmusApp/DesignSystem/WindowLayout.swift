@@ -36,6 +36,19 @@ extension EnvironmentValues {
     }
 }
 
+private struct LitmusTextFitKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    /// Below 1 only on a closed iPhone Duo: other iPhones show the whole drawing at 85%, the Duo is not scaled (its side
+    /// bar must keep the system's size), so its narrow outer screen takes the app's text and drawn squares down instead
+    var litmusTextFit: CGFloat {
+        get { self[LitmusTextFitKey.self] }
+        set { self[LitmusTextFitKey.self] = newValue }
+    }
+}
+
 private struct DesignScaled: ViewModifier {
     /// The 11-inch iPad the screens are drawn for
     static let landscape = CGSize(width: 1194, height: 834)
@@ -51,7 +64,9 @@ private struct DesignScaled: ViewModifier {
                               height: geo.size.height + insets.top + insets.bottom)
             let reference = full.width >= full.height ? Self.landscape : CGSize(width: Self.landscape.height, height: Self.landscape.width)
             let raw = min(full.width / reference.width, full.height / reference.height)
-            let scale = abs(raw - 1) <= Self.tolerance ? 1 : min(max(raw, Self.limits.lowerBound), Self.limits.upperBound)
+            // iPhone Duo is never scaled: the shrunk drawing took the system's side bar with it, into the clock and Wi-Fi,
+            // and put its buttons under the 44 pt minimum
+            let scale = DeviceKind.isDuo || abs(raw - 1) <= Self.tolerance ? 1 : min(max(raw, Self.limits.lowerBound), Self.limits.upperBound)
             // One chain for every size, with values that do nothing at scale 1. Two branches (scaled and not) were two different
             // views to SwiftUI: rotating or resizing the window across them rebuilt the whole app and lost its state, which sent
             // the tour back to its first card.
@@ -60,6 +75,7 @@ private struct DesignScaled: ViewModifier {
             content
                 .environment(\.litmusCanvasWidth, canvasWidth > 0 ? canvasWidth : nil)
                 .environment(\.litmusScale, scale)
+                .environment(\.litmusTextFit, DeviceKind.isDuo && full.width < 600 ? Self.limits.lowerBound : 1)
                 .safeAreaPadding(scaled ? EdgeInsets(top: insets.top / scale, leading: insets.leading / scale, bottom: insets.bottom / scale, trailing: insets.trailing / scale) : EdgeInsets())
                 .frame(width: scaled ? full.width / scale : nil, height: scaled ? full.height / scale : nil)
                 .scaleEffect(scale, anchor: .topLeading)
@@ -79,4 +95,15 @@ extension View {
 enum DeviceKind {
     static var name: String { UIDevice.current.userInterfaceIdiom == .phone ? "iPhone" : "iPad" }
     static var osName: String { UIDevice.current.userInterfaceIdiom == .phone ? "iOS" : "iPadOS" }
+
+    /// iPhone Duo. Its narrower screen (the outer one) is 466 pt across; no other iPhone is wider than 440 pt
+    static var isDuo: Bool {
+        guard UIDevice.current.userInterfaceIdiom == .phone,
+              let size = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first?.screen.bounds.size
+        else { return false }
+        return min(size.width, size.height) > 445
+    }
+
+    /// Sketch is offered on iPad and on iPhone Duo; other iPhones offer Speak and Type only
+    static var canSketch: Bool { UIDevice.current.userInterfaceIdiom != .phone || isDuo }
 }

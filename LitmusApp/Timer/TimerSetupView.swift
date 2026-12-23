@@ -169,6 +169,11 @@ public struct TimerSetupView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     private var isCompact: Bool { sizeClass == .compact }
+    /// The Duo's screens are wide and short, so its tiles are square, with a smaller badge and tighter spacing
+    private var isDuo: Bool { DeviceKind.isDuo }
+    @State private var bodyWidth: CGFloat = .infinity
+    /// The open Duo held upright is too narrow for five squares in a row
+    private var usesGrid: Bool { isCompact || (isDuo && bodyWidth < 720) }
 
     public var body: some View {
         ScrollViewReader { proxy in
@@ -221,6 +226,8 @@ public struct TimerSetupView: View {
                 chevron
             }
         }
+        // The open Duo has room for one line; left to fit itself there, the pill stacks the words too tightly
+        .fixedSize(horizontal: isDuo && !isCompact, vertical: false)
         .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
         .foregroundStyle(Color(white: 0.75))
         .padding(.horizontal, 20)
@@ -320,10 +327,10 @@ public struct TimerSetupView: View {
                 }
 
                 // The four presets and Custom Timer
-                if isCompact {
+                if usesGrid {
                     // The same boxes as on iPad, in a grid: two across in portrait, four across in landscape
                     // (five choices, so the last row is only partly filled)
-                    let across = verticalSizeClass == .compact ? 4 : 2
+                    let across = !isCompact ? 3 : verticalSizeClass == .compact ? 4 : 2
                     let tiles: [AnyView] = presets.map { AnyView(presetCard($0)) } + [AnyView(customCard)]
                     Grid(horizontalSpacing: 14, verticalSpacing: 22) {
                         ForEach(Array(stride(from: 0, to: tiles.count, by: across)), id: \.self) { start in
@@ -340,7 +347,7 @@ public struct TimerSetupView: View {
                     }
                     .padding(.top, 8)
                 } else {
-                    HStack(spacing: 20) {
+                    HStack(spacing: isDuo ? 12 : 20) {
                         ForEach(presets) { preset in
                             presetCard(preset)
                         }
@@ -419,7 +426,8 @@ public struct TimerSetupView: View {
         // A phone's page starts under the top buttons and runs down, instead of floating in the middle
         .padding(.top, isCompact ? 8 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.horizontal, isCompact ? 4 : 24)
+        .padding(.horizontal, isCompact ? 4 : isDuo ? 12 : 24)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bodyWidth = $0 }
         .onAppear {
             if focusMinutes <= 0 {
                 focusMinutes = 45
@@ -609,14 +617,14 @@ public struct TimerSetupView: View {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { customTapped = true }
             if isCompact { showCustomSheet = true }
         } label: {
-            VStack(spacing: 14) {
+            VStack(spacing: isDuo ? 8 : 14) {
                 Image(systemName: "timer")
-                    .font(.system(size: 52, weight: .medium))
+                    .font(.system(size: isDuo ? 40 : 52, weight: .medium))
                     .foregroundStyle(AppTheme.focusGold)
-                    .frame(width: 80, height: 80)
+                    .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
                     .scaleEffect(isCustom && !reduceMotion ? 1.06 : 1.0)
                     .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isCustom)
-                    .padding(.top, 8)
+                    .padding(.top, isDuo ? 0 : 8)
                 VStack(spacing: 4) {
                     // One line at full size like the other tiles' minutes; two lines only where the tile is too narrow for
                     // that (portrait), rather than a shrunken or cut-off name
@@ -637,12 +645,13 @@ public struct TimerSetupView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, 6)
+                .padding(.bottom, isDuo ? 0 : 6)
             }
-            .padding(.vertical, 16)
-            .padding(.horizontal, 10)
+            .padding(.vertical, isDuo ? 8 : 16)
+            .padding(.horizontal, isDuo ? 6 : 10)
             // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(isCustom ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isCustom ? 3 : 0.75)
@@ -667,7 +676,7 @@ public struct TimerSetupView: View {
                 selectStrategy(preset)
             }
         } label: {
-            VStack(spacing: 14) {
+            VStack(spacing: isDuo ? 8 : 14) {
                 // Pirelli Tyre Icon Badge (matching Figma 589:4885)
                 ZStack {
                     Circle()
@@ -691,7 +700,9 @@ public struct TimerSetupView: View {
                 }
                 .scaleEffect(isSelected && !reduceMotion ? 1.06 : 1.0)
                 .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isSelected)
-                .padding(.top, 8)
+                .scaleEffect(isDuo ? 0.7 : 1)
+                .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
+                .padding(.top, isDuo ? 0 : 8)
 
                 // Duration & Subtitle
                 VStack(spacing: 4) {
@@ -707,12 +718,13 @@ public struct TimerSetupView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, 6)
+                .padding(.bottom, isDuo ? 0 : 6)
             }
-            .padding(.vertical, 16)
-            .padding(.horizontal, 10)
+            .padding(.vertical, isDuo ? 8 : 16)
+            .padding(.horizontal, isDuo ? 6 : 10)
             // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(
@@ -735,7 +747,7 @@ public struct TimerSetupView: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(AppTheme.focusGold, in: Capsule())
-                    .offset(y: -10)
+                    .offset(y: isDuo ? -14 : -10)   // a Duo tile is shorter: the label clears its tyre
                     .transition(.scale.combined(with: .opacity))
             }
         }
@@ -746,13 +758,27 @@ public struct TimerSetupView: View {
 }
 
 
+/// A tile as tall as it is wide. At accessibility text sizes the words need the extra height, so it grows instead.
+private struct SquareTile: ViewModifier {
+    let enabled: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    func body(content: Content) -> some View {
+        if enabled && !typeSize.isAccessibilitySize {
+            content.aspectRatio(1, contentMode: .fit)
+        } else {
+            content
+        }
+    }
+}
+
 /// The glass card around the timer choices on iPad. A phone has no card: the choices are the page, and it scrolls freely.
 private struct TimerCardChrome: ViewModifier {
     let enabled: Bool
     func body(content: Content) -> some View {
         if enabled {
             content
-                .padding(36)
+                .padding(DeviceKind.isDuo ? 20 : 36)
                 .litmusGlass(in: RoundedRectangle(cornerRadius: 32, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 32, style: .continuous)

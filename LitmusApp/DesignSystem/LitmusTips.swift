@@ -42,7 +42,10 @@ struct ReviewScrollTip: Tip {
 
 /// On a phone the keyboard beside the microphone is a bare icon. This says what it is.
 struct AnswerModeTip: Tip {
-    var title: Text { Text("Speak or type") }
-    var message: Text? { Text("Tap the microphone to speak your answer, or the keyboard to type it.") }
+    var title: Text { Text(DeviceKind.canSketch ? "Speak, sketch or type" : "Speak or type") }
+    var message: Text? {
+        Text(DeviceKind.canSketch ? "Tap the microphone to speak your answer, the pencil to sketch it, or the keyboard to type it."
+                                  : "Tap the microphone to speak your answer, or the keyboard to type it.")
+    }
     var image: Image? { Image(systemName: "keyboard") }
 }

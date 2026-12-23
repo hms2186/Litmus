@@ -278,7 +278,9 @@ struct MainTabView: View {
             )
             .zIndex(300)
         }
-        .frame(maxWidth: canvasWidth)
+        // The Duo is never scaled, and its safe width leaves out the side bar: capping to it left a black band down one edge
+        // until the bar had gone for first-time setup
+        .frame(maxWidth: DeviceKind.isDuo ? nil : canvasWidth)
         .background(AppTheme.trackAsphalt.ignoresSafeArea())
         .tint(.white)
         .preferredColorScheme(.dark)
@@ -628,7 +630,7 @@ struct MainTabView: View {
             // makes the system's scroll edge effect fade the page under them (Apple: custom bars with controls over
             // scrolling content register the effect with safeAreaBar). Other screens keep them floating.
             // The page also fades out under the floating tab bar, upright and sideways
-            .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && LitmusTopControlsBar.isSupported && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
+            .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
                     // Sideways there is no status bar, so the controls get a little more room from the top edge, and on Home
@@ -643,10 +645,12 @@ struct MainTabView: View {
             .toolbar {
                 if !LitmusTopControlsBar.isSupported {
                     ToolbarItem(placement: .topBarTrailing) { cornerControls }
+                } else if DeviceKind.isDuo && !showSettings {
+                    duoCornerControls
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if !usesControlsBar && LitmusTopControlsBar.isSupported {
+                if !usesControlsBar && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept
@@ -692,9 +696,39 @@ struct MainTabView: View {
         }
     }
 
+    /// The same controls on iPhone Duo, as the system's own toolbar items: the system stacks them in its side bar under the
+    /// clock and Wi-Fi, or lays them along the top when the Duo is open and upright (HIG, Designing for iPhone Duo)
+    @ToolbarContentBuilder private var duoCornerControls: some ToolbarContent {
+        if #available(iOS 26, *) {
+            if selectedTab == .home {
+                // The picture is already a round button, so it goes without the system's glass behind it
+                ToolbarItem(placement: .topBarTrailing) { ProfileSwitcherButton(inSideBar: true) }.sharedBackgroundVisibility(.hidden)
+            }
+            if selectedTab == .explain {
+                ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: progress.coins) }
+            }
+            // Each control keeps its own glass button instead of sharing one capsule with Settings
+            if selectedTab == .home || selectedTab == .explain {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Settings", systemImage: "gear") { openSettings() }.tint(.white)
+            }
+        }
+    }
+
+    /// The tab bar goes first, then Settings is pushed, so the page is laid out once and nothing shifts
+    private func openSettings() {
+        withAnimation(.smooth(duration: 0.25)) { settingsTabBarHidden = true }
+        Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            showSettings = true
+        }
+    }
+
     /// Home and Study Deck on an iPhone with iOS 26 or later: the controls sit in a safe-area bar
     private var usesControlsBar: Bool {
-        isPhone && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
+        isPhone && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
     }
 
     /// An iPhone on its side: wide, but only about 400 points tall
@@ -711,12 +745,7 @@ struct MainTabView: View {
     /// Settings: the standard gear symbol on a round glass button, 44 pt, the minimum touch target
     private var settingsButton: some View {
         Button {
-            // The tab bar goes first, then Settings is pushed, so the page is laid out once and nothing shifts
-            withAnimation(.smooth(duration: 0.25)) { settingsTabBarHidden = true }
-            Task {
-                try? await Task.sleep(for: .milliseconds(300))
-                showSettings = true
-            }
+            openSettings()
         } label: {
             Label("Settings", systemImage: "gear")
         }
@@ -1123,6 +1152,41 @@ private struct MinimumVisibleHeight: ViewModifier {
             Color.clear
                 .containerRelativeFrame(.vertical, alignment: .top) { length, _ in max(0, length - reserved) }
             content
+        }
+    }
+}
+
+/// The coin total as a side bar button: the symbol over the number, drawn together. The Duo's side bar takes only items
+/// that can be pressed, so a press says what coins are for
+private struct DuoCoinCount: View {
+    let coins: Int
+    @Environment(\.displayScale) private var displayScale
+    @State private var showsNote = false
+
+    var body: some View {
+        Button { showsNote = true } label: {
+          Label {
+            Text("\(coins) coins")
+          } icon: {
+            Image(uiImage: UIImage.toolbarIcon(
+                VStack(spacing: 1) {
+                    // A symbol, not the drawn coin: the side bar washed the drawing's "$" out
+                    Image(systemName: "dollarsign.circle.fill")
+                        .font(.system(size: 18, weight: .bold))
+                    Text("\(coins)")
+                        .font(.system(size: 12, weight: .bold, design: .rounded).monospacedDigit())
+                }
+                .foregroundStyle(AppTheme.focusGold),
+                scale: displayScale))
+          }
+        }
+        .popover(isPresented: $showsNote) {
+            Text("\(coins) coins. Finish focus sessions to earn more.")
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding()
+                .frame(maxWidth: 260)
+                .presentationCompactAdaptation(.popover)
         }
     }
 }

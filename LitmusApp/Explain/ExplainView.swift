@@ -864,7 +864,16 @@ struct ExplainView: View {
 
             // On an iPhone, typing is the one other way to answer. It is a secondary round glass button inside the same dock as the
             // microphone, level with the mic circle, instead of a separate control above it.
-            if isPhoneDevice {
+            // On an open iPhone Duo the Speak, Sketch and Type pill is beside the radio card, so the dock holds the mic alone
+            if isPhoneDevice && (isCompact || !DeviceKind.isDuo) {
+                if DeviceKind.canSketch {
+                    sketchInsteadButton
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, 18)
+                        .offset(y: -13)
+                        .opacity(isListeningStage ? 0 : 1)
+                        .allowsHitTesting(!isListeningStage)
+                }
                 typeInsteadButton
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.trailing, 18)
@@ -1043,7 +1052,7 @@ struct ExplainView: View {
         // Leading, so the three circles stay in one column when larger text makes the words different widths
         VStack(alignment: .leading, spacing: isCompact ? 8 : 10) {
             modeButton(.speak, icon: "mic.fill", label: "Speak", mode: .voice)
-            if !isPhoneDevice { modeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil) }
+            if DeviceKind.canSketch { modeButton(.write, icon: "pencil.and.ruler.fill", label: "Sketch", mode: .pencil) }
             modeButton(.type, icon: "keyboard", label: "Type", mode: .keyboard)
         }
         .padding(isCompact ? 8 : 10)
@@ -1053,7 +1062,7 @@ struct ExplainView: View {
         .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 0.75))
     }
 
-    /// An iPhone cannot take Apple Pencil, so it offers Speak and Type only
+    /// An iPhone's layout. What it can sketch is a separate question (DeviceKind.canSketch)
     private var isPhoneDevice: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
     private let answerModeTip = AnswerModeTip()
@@ -1085,6 +1094,22 @@ struct ExplainView: View {
         .buttonBorderShape(.circle)
         .coachTarget(.explainModes, capsule: true, active: isTabActive && activeInputMode == nil && !isListeningStage)
         .accessibilityLabel("Type your answer instead")
+    }
+
+    /// A closed iPhone Duo's way to the sketch page: the same round button as Type, on the other side of the mic
+    private var sketchInsteadButton: some View {
+        Button {
+            answerModeTip.invalidate(reason: .actionPerformed)
+            chooseMode(.write, mode: .pencil)
+        } label: {
+            Image(systemName: "pencil.and.ruler.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+        }
+        .litmusGlassStyle(prominent: false)
+        .buttonBorderShape(.circle)
+        .accessibilityLabel("Sketch your answer instead")
     }
 
     private func modeButton(_ target: ExplainInputMode, icon: String, label: String, mode: StudioInputMode) -> some View {
@@ -1180,7 +1205,10 @@ struct ExplainView: View {
         .hideTopScrollEdgeEffect()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Done") { submitWrittenAnswer() }
+                Button { submitWrittenAnswer() } label: {
+                    // A symbol goes into an iPhone Duo's side bar; a word would stay on top, apart from Back (HIG)
+                    if DeviceKind.isDuo { Label("Done", systemImage: "checkmark") } else { Text("Done") }
+                }
                     .fontWeight(.semibold)
                     .buttonStyle(.borderedProminent)
                     .tint(AppTheme.accent)
@@ -1245,7 +1273,7 @@ struct ExplainView: View {
                     }
             }
             .padding(.top, Self.canvasTopInset + (CoachDemo.isRunning ? 104 : 4))
-            .ignoresSafeArea(.container)
+            .ignoresSafeArea(.container, edges: Self.noteEdges)
         }
     }
 
@@ -1327,9 +1355,12 @@ struct ExplainView: View {
             .padding(.top, Self.canvasTopInset + 8)
             // On the Type screen the keyboard takes half the height, and the radio card needs the rest to show its line
             .padding(.bottom, inputMode == .keyboard ? 0 : 44)
-            .ignoresSafeArea(.container)
+            .ignoresSafeArea(.container, edges: Self.noteEdges)
         }
     }
+
+    /// The notes on the canvas run to every edge, except on iPhone Duo, where the system's side bar keeps its strip
+    private static var noteEdges: Edge.Set { DeviceKind.isDuo ? .vertical : .all }
 
     /// The status bar plus the navigation bar, measured once, so the notes never shift while the push settles.
     private static var canvasTopInset: CGFloat {

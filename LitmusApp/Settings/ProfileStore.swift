@@ -393,6 +393,9 @@ struct AvatarPicker: View {
 /// The learner's picture in the top corner, beside Settings. Tapping it opens the learners on this iPad as pictures
 /// with their names (a tick on the one in use) and Add Profile; choosing a picture switches to that learner.
 struct ProfileSwitcherButton: View {
+    /// iPhone Duo's side bar stacks only items with a title and an icon, so there the picture is handed over as an icon
+    var inSideBar = false
+    @Environment(\.displayScale) private var displayScale
     @ObservedObject private var store = ProfileStore.shared
     @State private var showsPicker = false
     @Environment(\.appReduceMotion) private var reduceMotion
@@ -404,11 +407,37 @@ struct ProfileSwitcherButton: View {
     /// Bumped on every double-tap switch, for the haptic tap that confirms it.
     @State private var switchCount = 0
 
-    var body: some View {
+    private var avatar: ProfileAvatar {
+        ProfileAvatar(index: activeAvatar, size: inSideBar ? 40 : 44, ring: .white.opacity(0.35), name: activeName,
+                      monogramSeed: activeMonogramSeed >= 0 ? activeMonogramSeed : ProfileAvatar.hashSeed(ProfileAvatar.initials(of: activeName)))
+    }
+
+    private var spokenLabel: String { "Profile: \(activeName.isEmpty ? "Driver" : activeName). Switch profile" }
+
+    @ViewBuilder var body: some View {
+        if inSideBar {
+            Button(action: openPicker) {
+                Label {
+                    Text(spokenLabel)
+                } icon: {
+                    Image(uiImage: UIImage.toolbarIcon(avatar, scale: displayScale))
+                }
+            }
+            .sensoryFeedback(.selection, trigger: switchCount)
+            .accessibilityAction(named: "Switch to next profile") { switchToNextProfile() }
+            .popover(isPresented: $showsPicker) {
+                ProfilePickerPanel { showsPicker = false }
+                    .presentationCompactAdaptation(.popover)
+            }
+        } else {
+            cornerPicture
+        }
+    }
+
+    private var cornerPicture: some View {
         // Tap: the picker of learners. Double-tap: straight to the next learner on this iPad.
         // (SwiftUI holds the single tap for a moment to tell the two apart.)
-        ProfileAvatar(index: activeAvatar, size: 44, ring: .white.opacity(0.35), name: activeName,
-                      monogramSeed: activeMonogramSeed >= 0 ? activeMonogramSeed : ProfileAvatar.hashSeed(ProfileAvatar.initials(of: activeName)))
+        avatar
             .frame(width: 44, height: 44)
             .scaleEffect(showsPicker && !reduceMotion ? 0.94 : 1.0)
             .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: showsPicker)
@@ -420,7 +449,7 @@ struct ProfileSwitcherButton: View {
             .sensoryFeedback(.selection, trigger: switchCount)
             .accessibilityElement(children: .ignore)
             .accessibilityAddTraits(.isButton)
-            .accessibilityLabel("Profile: \(activeName.isEmpty ? "Driver" : activeName). Switch profile")
+            .accessibilityLabel(spokenLabel)
             .accessibilityAction { openPicker() }
             .accessibilityAction(named: "Switch to next profile") { switchToNextProfile() }
         .popover(isPresented: $showsPicker, arrowEdge: .top) {
@@ -441,6 +470,15 @@ struct ProfileSwitcherButton: View {
         let next = store.profiles[(current + 1) % store.profiles.count]
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.smooth) { store.switchTo(next.id) }
         switchCount += 1
+    }
+}
+
+extension UIImage {
+    /// A small drawn view as a toolbar icon, in its own colours
+    @MainActor static func toolbarIcon(_ view: some View, scale: CGFloat) -> UIImage {
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = scale
+        return (renderer.uiImage ?? UIImage()).withRenderingMode(.alwaysOriginal)
     }
 }
 

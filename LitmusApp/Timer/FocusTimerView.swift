@@ -468,8 +468,10 @@ public struct FocusTimerView: View {
                     Spacer(minLength: 12)
 
                     // Floating Bottom Glass Panel: "Timer Control"
-                    timerControlPanel
-                        .padding(.bottom, max(geo.safeAreaInsets.bottom, 20) + 12)
+                    timerControlPanel(isShort: DeviceKind.isDuo && geo.size.width > geo.size.height)
+                        // Beside the Duo's side bar the card would otherwise run into the screen's left edge
+                        .padding(.horizontal, DeviceKind.isDuo ? 12 : 0)
+                        .padding(.bottom, DeviceKind.isDuo && geo.size.width > geo.size.height ? 12 : max(geo.safeAreaInsets.bottom, 20) + 12)
                 }
 
                 // The checkpoint coin pops up from below, shows +1 in the middle, then flies to the coin badge
@@ -576,7 +578,9 @@ public struct FocusTimerView: View {
     // MARK: - Clean, Minimal Track Canvas for Focus (Figma 679:3566 Parity)
     /// The circuit keeps the proportions it has in the design, as large as the screen allows.
     private func trackSize(in screen: CGSize) -> CGSize {
-        let height = max(0, min(screen.height * 0.54, (screen.width - 96) / circuitAspect))
+        // The open Duo is short: a smaller track keeps the control card off the checkpoint labels
+        let share = DeviceKind.isDuo && screen.width > screen.height ? 0.44 : 0.54
+        let height = max(0, min(screen.height * share, (screen.width - 96) / circuitAspect))
         return CGSize(width: height * circuitAspect, height: height)
     }
 
@@ -734,8 +738,9 @@ public struct FocusTimerView: View {
     }
 
     // MARK: - Floating Bottom Panel: Timer Control (Figma 679:3566)
-    private var timerControlPanel: some View {
-        VStack(spacing: 16) {
+    /// `isShort`: the open Duo, where the card is drawn tighter so it stays under the checkpoint labels
+    private func timerControlPanel(isShort: Bool) -> some View {
+        VStack(spacing: isShort ? 8 : 16) {
             Text("Timer Control")
                 .scaledFont(size: 28, weight: .bold)
                 .foregroundStyle(Color.white)
@@ -790,7 +795,7 @@ public struct FocusTimerView: View {
             }
         }
         .padding(.horizontal, 48)
-        .padding(.vertical, 22)
+        .padding(.vertical, isShort ? 12 : 22)
         .background(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(Color(red: 22/255, green: 22/255, blue: 26/255).opacity(0.92))

@@ -220,7 +220,8 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: isPhoneWidth ? 32 : d(28)) {
             // An iPhone turned sideways is as wide as the landscape iPad drawing, so it gets the same row: the greeting with Daily goal beside it
             // One set of views for both arrangements, so turning the device moves them instead of rebuilding them
-            let stacked = isPortrait && !isPhoneLandscape
+            // An open iPhone Duo on its side is wide and short, so the same row keeps the chapters on screen
+            let stacked = isPortrait && !isPhoneLandscape && !(DeviceKind.isDuo && screenWidth >= 750)
             let topRow = stacked
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)))
                 : AnyLayout(HStackLayout(alignment: isPhoneLandscape ? .center : .top, spacing: d(36)))
@@ -228,7 +229,7 @@ struct HomeView: View {
                 greetingHeader
                 if !stacked { Spacer(minLength: 0) }
                 dailyGoalCard
-                    .frame(width: stacked ? nil : d(480), height: stacked || isPhoneLandscape ? nil : d(140))
+                    .frame(width: stacked ? nil : d(DeviceKind.isDuo ? 320 : 480), height: stacked || isPhoneLandscape ? nil : d(140))
                     .frame(minHeight: stacked || isPhoneLandscape ? d(140) : nil)
                     .coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
             }
@@ -275,7 +276,7 @@ struct HomeView: View {
             Group {
             if revisePages.isEmpty {
                 studyAnalysisCard
-                    .frame(height: isPhoneWidth ? 420 : reviseSide)
+                    .frame(height: isDuoClosed ? 360 : isPhoneWidth ? 420 : reviseSide)
             } else if isPhoneWidth {
                 // A phone has no room for the two side by side: Revise as a full-width square, Study analysis under it
                 VStack(spacing: 24) {
@@ -309,6 +310,7 @@ struct HomeView: View {
 
     /// A phone-sized width (iPhone, or a very narrow iPad window): the bottom cards stack instead of sitting side by side.
     private var isPhoneWidth: Bool { screenWidth < 600 }
+    private var isDuoClosed: Bool { DeviceKind.isDuo && isPhoneWidth }
 
     /// An iPhone turned sideways is wide (so the iPad drawing is used) but only about 400 points tall. Its headings take the phone
     /// sizes too, so Home reads at the same size as every other screen instead of at the larger iPad size.
@@ -453,7 +455,8 @@ struct HomeView: View {
     /// Seven equal tiles run from the title's leading edge to the card's trailing edge. Each ring is that day's daily
     /// goal; once it is filled the day shows a flame. The line beside the title says what is left today.
     private var weeklyStreaksCard: some View {
-        let horizontalPad = isPhoneWidth ? d(32) : d(22)
+        // A closed iPhone Duo's page is narrow beside the system's side bar: seven 44 pt days need the card's slim margin
+        let horizontalPad = isDuoClosed ? 8 : isPhoneWidth ? d(32) : d(22)
         let topPad = isPhoneWidth ? d(38) : d(24)
         let bottomPad = isPhoneWidth ? d(38) : d(24)
         return VStack(alignment: .leading, spacing: isPhoneWidth ? d(32) : d(22)) {
@@ -468,7 +471,9 @@ struct HomeView: View {
                     streakHint
                 }
             }
-            HStack(spacing: isPhoneWidth ? 6 : d(16)) {
+            // The days need the slim margin; the words above keep the same one as the other cards
+            .padding(.horizontal, isDuoClosed ? 7 : 0)
+            HStack(spacing: isDuoClosed ? 4 : isPhoneWidth ? 6 : d(16)) {
                 ForEach(dayLabels.indices, id: \.self) { index in
                     streakTile(index)
                 }
@@ -483,7 +488,7 @@ struct HomeView: View {
 
     private var streakMarkerSize: CGFloat {
         let tileWidth = (screenWidth - 116 - d(40) - d(96)) / 7
-        return isPhoneWidth ? 42 : min(d(70), 70, tileWidth - 20)
+        return isDuoClosed ? 36 : isPhoneWidth ? 42 : min(d(70), 70, tileWidth - 20)
     }
 
     private var streakTitle: some View {
@@ -918,12 +923,12 @@ struct HomeView: View {
                     .minimumScaleFactor(0.7)
                 if let open {
                     Text(open.topic)
-                        .scaledFont(size: d(22), weight: .medium)
+                        .scaledFont(size: isDuoClosed ? 17 : d(22), weight: .medium)
                         .foregroundStyle(yellow)
                         // A long topic wraps in full instead of ending in an ellipsis
                         .fixedSize(horizontal: false, vertical: true)
                     Text(open.focusDone ? "Explain it to finish this session." : "The focus session was not finished.")
-                        .scaledFont(size: d(17))
+                        .scaledFont(size: isDuoClosed ? 14 : d(17))
                         .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(2)
                 }
@@ -932,7 +937,7 @@ struct HomeView: View {
 
             Button { continueSession() } label: {
                 Text("Start")
-                    .scaledFont(size: d(18), weight: .semibold)
+                    .scaledFont(size: isDuoClosed ? 17 : d(18), weight: .semibold)
                     .frame(minWidth: d(146) - 40, minHeight: d(70) - 28)
             }
             .litmusProminentGlassButton()

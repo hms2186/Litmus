@@ -152,7 +152,7 @@ struct DeckCarousel: View {
         .scaleEffect(scale)
         .frame(height: (size.height + 40) * scale)
         .frame(maxWidth: .infinity)
-        .overlay(alignment: .bottomTrailing) {
+        .overlay(alignment: .bottom) {
             if showsRate { rateControl.transition(.move(edge: .bottom).combined(with: .opacity)) }
         }
         .onChange(of: index) { _, _ in narrator.stop(); showsRate = false }
@@ -188,8 +188,7 @@ struct DeckCarousel: View {
         .padding(.vertical, 12)
         .frame(maxWidth: 440)
         .litmusGlass(in: Capsule())
-        .padding(.horizontal, sizeClass == .compact ? 16 : 0)
-        .padding(.trailing, sizeClass == .compact ? 0 : 28)
+        .padding(.horizontal, 16)
         .padding(.bottom, -56)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Reading speed")

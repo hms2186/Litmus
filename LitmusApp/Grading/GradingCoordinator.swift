@@ -132,6 +132,7 @@ nonisolated struct GradingLog: Sendable, Equatable {
     var misconceptionRuledOut: [String] = []
     /// Flagged misconceptions whose quote was the card's wording; the student's own matching sentence was confirmed instead.
     var misconceptionRestated: [String] = []
+    var heldAsUnfinished: [String] = []
     /// Checks a model "no" or "uncertain" on which the student's own words showed the textbook evidence (RubricMatrix).
     var rubricSupported: [String] = []
     /// Checks lifted from a model "no" because a statement of the answer was close in meaning to the criterion (NLEmbedding).
@@ -256,11 +257,37 @@ nonisolated struct GradingCoordinator: Sendable {
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: answer, deadline: deadline, log: &log)
         openNamedExamples(&results, concept: concept, context: context, transcript: answer, log: &log)
+        holdUnfinishedAnswer(&results, concept: concept, transcript: answer, log: &log)
         var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
         decision.report.disputed = await disputedSentences(in: answer, decision: decision, concept: concept, chapter: chapter,
                                                            results: results, deadline: deadline, log: &log)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: [answer], results: results, context: context, decision: decision, events: [], log: log))
+    }
+
+    /// An answer that stops mid-sentence ("... and form salt and") has not said what was coming, and the model fills it
+    /// in from what it knows. A core idea credited from that last sentence is left open, so the learner is asked for it.
+    private func holdUnfinishedAnswer(_ results: inout ResultSet, concept: CompiledConcept, transcript: String, log: inout GradingLog) {
+        guard let unfinished = Self.unfinishedSentence(in: transcript) else { return }
+        let tail = LexicalGrader.tokenize(unfinished).joined(separator: " ")
+        for check in concept.keyPoints.filter({ $0.role == .core }).flatMap(\.checks) {
+            guard let result = results[check.id], result.state == .yes, result.source != .code else { continue }
+            // Credit quoted from an earlier, finished sentence stays
+            let quote = LexicalGrader.tokenize(result.quote ?? "").joined(separator: " ")
+            let earlier = LexicalGrader.tokenize(String(transcript.dropLast(unfinished.count))).joined(separator: " ")
+            if !quote.isEmpty && earlier.contains(quote) && !tail.contains(quote) { continue }
+            results[check.id] = CheckResult(state: .uncertain, source: result.source, quote: result.quote)
+            log.heldAsUnfinished.append(check.id)
+        }
+    }
+
+    /// The last sentence, when it ends on a word no English sentence ends on.
+    static func unfinishedSentence(in transcript: String) -> String? {
+        let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".!?,;:…-–—")))
+        guard let last = text.split(whereSeparator: \.isWhitespace).last.map(String.init),
+              ["and", "or", "but", "because", "the", "an"].contains(last.lowercased()) || last == "a" else { return nil }
+        let start = text.lastIndex(where: { ".!?".contains($0) }).map { text.index(after: $0) } ?? text.startIndex
+        return String(transcript[start...])
     }
 
     // MARK: - Follow-up

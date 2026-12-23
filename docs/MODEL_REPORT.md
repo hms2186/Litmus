@@ -1738,3 +1738,13 @@ words shared in both directions, same negation) is used as the quote and confirm
 
 Re-run of the answers in earlier results where this rejection had happened, plus a denial of the filtration sentence: 24 of 24
 as labelled, no wrong-topic pass. The full benchmark and the 120 were not re-run.
+
+## Answer cut off mid-sentence (23 December 2026)
+
+"When an acid reacts with a base they cancel each other's effect and form salt and" was marked Mastered for the Class 10
+neutralisation concept: the on-device model completes the sentence from what it knows. `holdUnfinishedAnswer` now leaves a
+core idea open when the sentence it comes from ends on "and", "or", "but", "because", "the", "a" or "an". Four cut-off
+variants now get a follow-up. None of 1,419 expected-pass answers in the stored sets ends that way.
+
+Not fixed: "... and form salt." (finished, water left out) still passes. Requiring both words of every "X and Y" textbook
+phrase would have held 13 of 207 correct answers, so it was not added.

@@ -30,6 +30,7 @@ struct ActivityHeatmap: View {
     var onOpen: (Date) -> Void
 
     private let calendar = Calendar.current
+    @Environment(\.litmusTextFit) private var fit
 
     /// Every week from January to the end of this month, so a new month appears only once it has started.
     /// Days outside that stretch in the first and last weeks are left blank
@@ -71,7 +72,7 @@ struct ActivityHeatmap: View {
             let byHeight = (geo.size.height - monthRow - 8 - gap * 6) / 7
             // Squares are sized to fill the card's height, so they are easy to see and to tap. The grid opens on this
             // week, and the earlier months that don't fit across are a scroll away
-            let cell = max(8, min(byHeight, 36))
+            let cell = max(8, min(byHeight, 36 * fit))
             let gridWidth = cell * CGFloat(count) + gap * CGFloat(count - 1) + monthGap * CGFloat(starts.count)
             let room = max(0, geo.size.width - labelWidth - 8)
             HStack(alignment: .top, spacing: 8) {

@@ -76,9 +76,13 @@ private struct ScaledFontModifier: ViewModifier {
     var maxScale: CGFloat = .greatestFiniteMagnitude
     @Environment(\.appTextScale) private var scale
     @Environment(\.appBoldText) private var bold
+    @Environment(\.litmusTextFit) private var fit
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size * min(scale, maxScale), weight: bold ? weight.bolder : weight, design: design))
+        let wanted = size * min(scale, maxScale)
+        // Fitting a closed iPhone Duo never takes text under Apple's 11 pt minimum
+        let shown = max(wanted * fit, min(wanted, 11))
+        return content.font(.system(size: shown, weight: bold ? weight.bolder : weight, design: design))
     }
 }
 
