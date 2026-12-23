@@ -4,6 +4,12 @@ An on-device tutor for iPad and iPhone that helps students learn by explaining. 
 
 ![Platform](https://img.shields.io/badge/platform-iPadOS%20%7C%20iOS%2018%2B-blue) ![Language](https://img.shields.io/badge/Swift-SwiftUI-orange) ![Privacy](https://img.shields.io/badge/privacy-on--device-green)
 
+![Litmus on iPad: the race engineer asks the student to explain Neutralisation Reaction](docs/screenshots/explain.png)
+
+| Choose a chapter | Set a focus timer |
+|---|---|
+| ![Home screen with chapter cards](docs/screenshots/home.png) | ![Timer screen with session lengths](docs/screenshots/timer.png) |
+
 ## Overview
 
 Litmus is built on the Feynman technique: you understand an idea when you can explain it simply. The app turns that into a short loop.
@@ -17,7 +23,7 @@ Everything runs on the device. Speech recognition, handwriting recognition and g
 
 The app covers NCERT Science and Social Science (Civics, Economics, Geography and History) for Class 6 to Class 10.
 
-## Configure the sample code project
+## Set up the project
 
 To build and run Litmus you need:
 
