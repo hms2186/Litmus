@@ -1,7 +1,7 @@
 //
 //  ConceptDiagrams.swift
 //  The diagrams (images in the asset catalog) that go with the Class 10 Science concepts of chapters
-//  1 to 5 and the Class 9 Science concepts of chapters 2 to 6. A concept's flashcard shows its first diagram;
+//  1 to 5 and the Class 9 Science concepts of chapters 2 to 6 and 9. A concept's flashcard shows its first diagram;
 //  any others get a card of their own, so no diagram is lost when a chapter moves to the compiled curriculum.
 //
 
@@ -72,6 +72,18 @@ enum ConceptDiagrams {
         "phy9_force_effects_of_force", "phy9_force_slingshot", "phy9_force_shopping_trolley",
         "phy9_force_lifting_a_bag", "phy9_force_steering_wheel", "phy9_force_robot_tug_of_war",
         "phy9_force_airbag", "phy9_force_falling_apple",
+        "chem9_atom_water_molecule", "chem9_atom_hydrogen_chloride", "chem9_atom_oxygen_molecule",
+        "chem9_atom_chlorine_molecule", "chem9_atom_hydrogen_molecule", "chem9_atom_cinnabar",
+        "chem9_atom_sodium_chloride_transfer", "chem9_atom_chloride_anion", "chem9_atom_sodium_cation",
+        "chem9_atom_sealed_flask_mass", "chem9_atom_sealed_bottle_mass", "chem9_atom_open_glass_mass",
+        "chem9_atom_sugar_solution_mass", "chem9_atom_camphor_naphthalene", "chem9_atom_ionic_crystals",
+        "chem9_atom_conductivity_tester", "chem9_atom_sodium_ion_neighbours",
+        "chem9_inside_barc_campus",
+        "chem9_inside_model_timeline", "chem9_inside_stm_surface", "chem9_inside_cathode_ray_tube",
+        "chem9_inside_thomson_model", "chem9_inside_watermelon_model", "chem9_inside_gold_foil",
+        "chem9_inside_rutherford_model", "chem9_inside_collapsing_electron", "chem9_inside_bohr_shells",
+        "chem9_inside_dalton_symbols", "chem9_inside_lithium_nucleus", "chem9_inside_first_eighteen",
+        "chem9_inside_hydrogen_isotopes", "chem9_inside_carbon_isotopes", "chem9_inside_nuclear_power_plant",
     ]
 
     /// What VoiceOver says for a diagram: only a figure based on the textbook is called an NCERT diagram.
@@ -212,6 +224,52 @@ enum ConceptDiagrams {
         "sci9_ch6_t6_c1": [
             d("phy9_force_two_boxes", "Two Boxes Joined by a String", "F pulls the whole system. The tension T acts inside the system, so it does not change the motion of the two boxes together."),
             d("phy9_force_external_forces", "External Forces on a System", "Only forces from outside count. The normal force balances gravity, so F alone gives the acceleration.")],
+
+        // Class 9 Science, chapter 9: Atomic Foundations of Matter
+        "sci9_ch9_t1_c1": [
+            d("chem9_atom_sugar_solution_mass", "Dissolving Sugar in Water", "Dissolving is a physical change. The solution has the same mass as the sugar and water that went into it."),
+            d("chem9_atom_open_glass_mass", "A Fizzing Tablet in an Open Glass", "The tablet gives off carbon dioxide. The gas escapes from the open glass, so the reading on the scale goes down."),
+            d("chem9_atom_sealed_bottle_mass", "A Fizzing Tablet in a Closed Bottle", "The gas cannot get out, so the total mass stays the same. Do not try this yourself: the trapped gas can burst a closed bottle.")],
+        "sci9_ch9_t1_c2": [d("chem9_atom_sealed_flask_mass", "Mass Before and After a Reaction", "Tipping the flask mixes the two solutions and a white solid forms. Nothing enters or leaves the sealed flask, so the mass does not change.")],
+        "sci9_ch9_t1_c3": [d("chem9_atom_cinnabar", "Cinnabar, a Mercury Ore", "Cinnabar is mercury sulfide (HgS). It always contains mercury and sulfur in the same proportion by mass, wherever it is found.")],
+        "sci9_ch9_t3_c2": [
+            d("chem9_atom_hydrogen_molecule", "How a Hydrogen Molecule Forms", "Each hydrogen atom shares its one electron. The shared pair joins the two atoms with a single bond."),
+            d("chem9_atom_chlorine_molecule", "How a Chlorine Molecule Forms", "Each chlorine atom has seven outer electrons. By sharing one electron each, both atoms reach eight."),
+            d("chem9_atom_oxygen_molecule", "How an Oxygen Molecule Forms", "Each oxygen atom has six outer electrons. By sharing two electrons each, the atoms form a double bond.")],
+        "sci9_ch9_t3_c3": [
+            d("chem9_atom_hydrogen_chloride", "How Hydrogen Chloride Forms", "Hydrogen and chlorine share one pair of electrons. Hydrogen then has two outer electrons and chlorine has eight."),
+            d("chem9_atom_water_molecule", "How a Water Molecule Forms", "One oxygen atom shares a pair of electrons with each of two hydrogen atoms, so water has two single bonds.")],
+        "sci9_ch9_t3_c5": [
+            d("chem9_atom_sodium_cation", "How a Sodium Ion Forms", "A sodium atom loses its one outer electron. It then has 11 protons but only 10 electrons, so its charge is positive."),
+            d("chem9_atom_chloride_anion", "How a Chloride Ion Forms", "A chlorine atom gains one electron to fill its outer shell. It then has one more electron than protons, so its charge is negative."),
+            d("chem9_atom_sodium_chloride_transfer", "From Atoms to Sodium Chloride", "Sodium gives one electron to chlorine. The two ions have opposite charges and attract each other, forming an ionic bond.")],
+        "sci9_ch9_t3_c6": [d("chem9_atom_sodium_ion_neighbours", "One Sodium Ion and Its Neighbours", "In a sodium chloride crystal, each sodium ion has six chloride ions around it: one above, one below and four around the middle.")],
+        "sci9_ch9_t5_c1": [
+            d("chem9_atom_ionic_crystals", "Crystals of Two Ionic Compounds", "Sodium chloride and copper sulfate are ionic compounds. Both dissolve in water but not in kerosene or petrol."),
+            d("chem9_atom_camphor_naphthalene", "Two Covalent Compounds", "Camphor and naphthalene are covalent compounds. They do not dissolve in water, but they dissolve in kerosene and petrol."),
+            d("chem9_atom_conductivity_tester", "Testing a Solution for Conductivity", "The light glows when the solution conducts electricity. A solution of an ionic compound conducts because its ions are free to move.")],
+
+        // Class 9 Science, chapter 8: Journey Inside the Atom
+        "sci9_ch8_t1_c2": [
+            d("chem9_inside_model_timeline", "Models That Keep Improving", "Each atomic model was replaced or improved as new evidence appeared, and the story is still going on."),
+            d("chem9_inside_stm_surface", "Mapping Single Atoms", "A scanning tunnelling microscope moves a very sharp tip over a surface to map its individual atoms.")],
+        "sci9_ch8_t2_c1": [d("chem9_inside_cathode_ray_tube", "The Cathode Ray Tube", "Rays travel through the low-pressure gas from the cathode (−) to the anode (+). They are streams of electrons.")],
+        "sci9_ch8_t2_c2": [
+            d("chem9_inside_thomson_model", "Thomson’s Model", "A sphere of positive charge with negative electrons spread through it, so the atom is neutral."),
+            d("chem9_inside_watermelon_model", "The Watermelon Picture", "The red pulp stands for the positive charge, and the seeds stand for the electrons.")],
+        "sci9_ch8_t2_c3": [d("chem9_inside_gold_foil", "The Gold Foil Experiment", "Most alpha particles pass straight through, a few are deflected and very few bounce back.")],
+        "sci9_ch8_t2_c4": [d("chem9_inside_rutherford_model", "Rutherford’s Nuclear Model", "A tiny positive nucleus, electrons going round it, and mostly empty space. The sizes are not to scale.")],
+        "sci9_ch8_t2_c5": [d("chem9_inside_collapsing_electron", "Why the Atom Should Collapse", "A circling electron is accelerating, so it should lose energy and spiral into the nucleus. Real atoms do not.")],
+        "sci9_ch8_t2_c6": [d("chem9_inside_bohr_shells", "Bohr’s Shells", "Electrons stay in fixed shells K, L, M and N. Here 2 are in K, 8 in L and 2 in M.")],
+        "sci9_ch8_t3_c1": [d("chem9_inside_barc_campus", "Neutrons at Work in India", "The Bhabha Atomic Research Centre (BARC) in Mumbai uses reactors such as Dhruva to study materials by scattering neutrons off them.")],
+        "sci9_ch8_t4_c1": [d("chem9_inside_dalton_symbols", "Dalton’s Picture Symbols", "Before letter symbols, Dalton drew each element as its own circle sign.")],
+        "sci9_ch8_t4_c3": [d("chem9_inside_lithium_nucleus", "Inside a Lithium Atom", "3 protons and 4 neutrons give lithium a mass number of 7.")],
+        "sci9_ch8_t5_c1": [d("chem9_inside_first_eighteen", "Shells of the First 18 Elements", "Electrons fill K first (2), then L (up to 8), then M. Argon has 2, 8, 8.")],
+        "sci9_ch8_t6_c1": [
+            d("chem9_inside_hydrogen_isotopes", "Isotopes of Hydrogen", "Each has 1 proton and 1 electron. They have 0, 1 and 2 neutrons."),
+            d("chem9_inside_carbon_isotopes", "Isotopes of Carbon", "All three have 6 protons and 6 electrons. They have 6, 7 and 8 neutrons.")],
+        "sci9_ch8_t6_c2": [d("chem9_inside_nuclear_power_plant", "Uranium in a Power Plant", "Uranium fuel in the reactor core releases energy that makes steam to drive a generator.")],
+
         // Chapter 1: Chemical Reactions and Equations
         "sci10_ch1_t1_c1": [d("chem_rxn_hydrogen_apparatus", "Zinc and Dilute Acid", "Zinc granules in dilute sulphuric acid give off hydrogen gas, and the flask changes in temperature. A gas forming and a change in temperature show that a chemical reaction has taken place.")],
         "sci10_ch1_t3_c1": [d("chem_rxn_slaked_lime_formation", "Slaked Lime Formation", "Calcium oxide (quick lime) reacts vigorously with water to give calcium hydroxide (slaked lime), releasing a large amount of heat. Two substances combine into one product.")],
@@ -279,5 +337,71 @@ enum ConceptDiagrams {
         "sci10_ch5_t8_c2": [d("bio_life_transpiration_water_movement", "Water Movement in a Tree", "Evaporation from the leaves pulls water up the xylem from the roots, and this loss of water vapour is transpiration.")],
         "sci10_ch5_t9_c1": [d("bio_life_human_urinary_system", "Human Excretory System", "A pair of kidneys, a pair of ureters, a urinary bladder and a urethra.")],
         "sci10_ch5_t9_c2": [d("bio_life_nephron_structure", "Structure of a Nephron", "A capillary cluster with the cup-shaped Bowman's capsule of a coiled tube; useful substances are re-absorbed as the filtrate flows along the tube.")],
+        // Class 9 Science, chapter 10: Sound Waves
+        "sci9_ch10_t1_c1": [
+            d("phys9_sound_vocal_cords_throat", "Feel Your Voice", "While you hum, your vocal cords vibrate. Your fingertips can feel the vibration on your throat."),
+            d("phys9_sound_drum_beads", "A Vibrating Drum", "Striking the drum makes its skin vibrate, so the beads and grains on it jump."),
+            d("phys9_sound_drone_propellers", "Why a Drone Hums", "The spinning propellers disturb the air around them, and we hear this as a humming sound."),
+            d("phys9_sound_plucked_guitar_string", "A Plucked Guitar String", "The plucked string moves to and fro, and this vibration produces the sound.")],
+        "sci9_ch10_t1_c2": [
+            d("phys9_sound_vacuum_box_phone", "A Phone in a Vacuum Box", "As the air is pumped out, the ringing gets fainter. With no medium, sound cannot travel."),
+            d("phys9_sound_underwater_stones", "Hearing Under Water", "Sound from stones struck under water travels through the water to the swimmer."),
+            d("phys9_sound_string_telephone", "A String Telephone", "The vibrations travel along the tight string, a solid, from one cup to the other."),
+            d("phys9_sound_table_tapping", "Hearing Through a Table", "A gentle tap travels through the wood, a solid, to the ear resting on the table.")],
+        "sci9_ch10_t2_c1": [
+            d("phys9_sound_spring_compressions", "Compressions on a Spring", "The hand moves to and fro. Crowded and spread out turns travel along the spring, while each turn only moves back and forth."),
+            d("phys9_sound_loudspeaker_compressions", "Sound From a Loudspeaker", "The vibrating cone makes regions of higher and lower density that travel through the air.")],
+        "sci9_ch10_t2_c2": [
+            d("phys9_sound_longitudinal_wave", "A Longitudinal Wave", "In sound, air particles move to and fro along the same line that the wave travels."),
+            d("phys9_sound_transverse_wave", "A Transverse Wave, for Comparison", "Here the particles move at right angles to the direction of the wave. Sound in air is not this kind of wave."),
+            d("phys9_sound_spherical_wave", "Sound Spreads in All Directions", "From a small source, compressions and rarefactions travel outwards as spheres.")],
+        "sci9_ch10_t2_c3": [
+            d("phys9_sound_microphone_speaker", "Microphone and Loudspeaker", "A microphone turns sound energy into an electrical signal. A loudspeaker turns an electrical signal back into sound."),
+            d("phys9_sound_rice_on_membrane", "Rice That Jumps", "Sound from the struck pan travels through the air and makes the stretched sheet vibrate, so the rice jumps.")],
+        "sci9_ch10_t2_c4": [d("phys9_sound_density_graph", "From Spring to Graph", "A crest on the graph matches a compression, and a trough matches a rarefaction.")],
+        "sci9_ch10_t3_c1": [
+            d("phys9_sound_ripple_wavelengths", "Long and Short Wavelength", "Water ripples show the idea: when the source vibrates more often, the crests are closer together."),
+            d("phys9_sound_wavelength_graph", "Reading a Wave Graph", "Two neighbouring crests are 4 cm apart, so the wavelength is 4 cm.")],
+        "sci9_ch10_t3_c2": [
+            d("phys9_sound_intensity_spread", "Why Sound Gets Fainter With Distance", "Farther from the source, the same energy is spread over a larger area, so the intensity is lower."),
+            d("phys9_sound_amplitude_graph", "Amplitude on a Graph", "Amplitude is measured from the mean position to a crest or a trough. Here it is 5 m.")],
+        "sci9_ch10_t3_c3": [d("phys9_sound_supersonic_jet", "A Supersonic Aircraft", "It flies faster than sound travels in air. This produces a loud sound called a sonic boom.")],
+        "sci9_ch10_t4_c1": [d("phys9_sound_pitch_whistles", "Low Pitch and High Pitch", "The high-pitched whistle vibrates more times each second, so each vibration takes less time.")],
+        "sci9_ch10_t4_c2": [
+            d("phys9_sound_human_ear", "How the Ear Receives Sound", "Sound makes the ear drum vibrate. Three tiny bones amplify the vibrations, and the cochlea turns them into electrical signals."),
+            d("phys9_sound_quiet_loud_speakers", "Quiet Sound and Loud Sound", "A larger amplitude is heard as a louder sound.")],
+        "sci9_ch10_t4_c3": [
+            d("phys9_sound_tabla", "Tabla", "A black patch on the drum head, the syahi, changes how the skin vibrates and helps give the tabla its rich sound."),
+            d("phys9_sound_flute_violin_waves", "Same Note, Different Sound", "The two waves repeat equally often, so the note is the same. Their shapes differ, so the instruments sound different.")],
+        "sci9_ch10_t6_c2": [
+            d("phys9_sound_dolphin_echolocation", "How a Dolphin Finds Fish", "The dolphin sends out clicks and listens for the echoes that bounce back from the fish."),
+            d("phys9_sound_sonar_fishing_boat", "Sonar on a Fishing Boat", "A sound pulse goes down, and echoes return from the fish and the seabed. The time taken tells how far away they are.")],
+        // Class 9 Science, chapter 11: Reproduction
+        "sci9_ch11_t1_c2": [d("bio9_repro_bryophyllum", "Plantlets on Bryophyllum", "Small buds on the leaves grow into new plants with their own roots, without any seeds.")],
+        "sci9_ch11_t1_c3": [
+            d("bio9_repro_cutting", "A Stem Cutting", "A piece of stem planted in soil grows roots and new shoots. The new plant is identical to its parent."),
+            d("bio9_repro_grafting", "Grafting", "A shoot from one plant is fitted on to a rooted plant and wrapped until the two heal together."),
+            d("bio9_repro_tissue_culture", "Tissue Culture", "A small piece of plant tissue is grown on a sterile nutrient medium into plantlets, which are later planted out."),
+            d("bio9_repro_layering", "Layering", "A branch is pinned under soil while still joined to its parent. It is cut off once it has grown its own roots.")],
+        "sci9_ch11_t1_c4": [
+            d("bio9_repro_yeast_budding", "Budding in Yeast", "A small bud grows on the parent cell, receives a nucleus and separates. Buds may also stay joined in a chain."),
+            d("bio9_repro_hydra_budding", "Budding in Hydra", "A bud grows from one spot on the body, develops tentacles and then separates to live on its own.")],
+        "sci9_ch11_t1_c6": [d("bio9_repro_aspergillus", "Aspergillus", "Spores form in chains on a swollen vesicle at the tip of a stalk.")],
+        "sci9_ch11_t2_c1": [d("bio9_repro_gametes", "How Gametes Are Formed", "Meiosis halves the chromosome number. Each gamete gets one chromosome from every pair. In the mother, only one of the cells becomes an egg.")],
+        "sci9_ch11_t3_c1": [
+            d("bio9_repro_mustard_flower", "Parts of a Mustard Flower", "Sepals and petals surround six stamens, four long and two short, with the pistil in the centre."),
+            d("bio9_repro_pistil", "Inside a Pistil", "The stigma receives pollen. The style leads down to the ovary, which holds the ovules.")],
+        "sci9_ch11_t3_c2": [d("bio9_repro_pea_experiment", "Testing Pollination in Pea Flowers", "Pods form in every case except the bud whose stamens were removed and then bagged, because no pollen reached its stigma.")],
+        "sci9_ch11_t3_c3": [d("bio9_repro_maize_wind", "Wind Pollination in Maize", "Light pollen from the tassel is carried by the wind and caught on long, feathery silks.")],
+        "sci9_ch11_t3_c4": [
+            d("bio9_repro_pollen_tube", "Growth of the Pollen Tube", "Pollen germinates on the stigma and grows a tube down the style, carrying male germ cells to the ovule."),
+            d("bio9_repro_pea_pod", "From Pea Flower to Pod", "After fertilisation the petals wither, the ovary grows into the pod and the ovules become seeds."),
+            d("bio9_repro_seed_dispersal", "Seeds Carried by Wind", "Madar and dandelion seeds have fine hairs that help them float far from the parent plant.")],
+        "sci9_ch11_t4_c1": [d("bio9_repro_frog_cycle", "Life Cycle of a Frog", "Frog eggs are fertilised in water. They hatch into tadpoles, which slowly change into frogs.")],
+        "sci9_ch11_t5_c2": [d("bio9_repro_female_system", "Female Reproductive System", "Ovaries release eggs, which pass into the oviducts. The uterus is where a baby develops.")],
+        "sci9_ch11_t5_c4": [d("bio9_repro_sperm_egg", "Sperm Meeting an Egg", "Many sperm swim towards the much larger egg, but only one fuses with it.")],
+        "sci9_ch11_t5_c5": [d("bio9_repro_menstrual_cycle", "A 28-Day Menstrual Cycle", "After menstruation the lining rebuilds, an egg is released around day 14 and the lining thickens further. Cycle length varies.")],
+        "sci9_ch11_t5_c7": [d("bio9_repro_pregnancy", "Growth Before Birth", "Pregnancy has three trimesters. The embryo is called a foetus from about the ninth week.")],
+        "sci9_ch11_t5_c8": [d("bio9_repro_copper_t", "Copper-T in the Uterus", "An intra-uterine device helps prevent pregnancy. It does not protect against sexually transmitted infections.")]
     ]
 }

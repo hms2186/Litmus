@@ -88,8 +88,9 @@ public final class OnDeviceFlashcardGenerator {
     private func shorten(_ sentence: String) async -> String? {
         let session = LanguageModelSession(model: SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations),
                                            instructions: Self.instructions)
+        // Room for a note as long as its sentence: a fixed limit cut long notes off in mid-sentence, even inside a number
         guard let reply = try? await session.respond(to: "Sentence: \(sentence)\nNote:",
-                                                     options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 60)).content
+                                                     options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: max(60, sentence.count / 2))).content
         else { return nil }
         let line = reply.split(whereSeparator: \.isNewline).first.map(String.init) ?? ""
         let note = line.replacingOccurrences(of: "Note:", with: "")
@@ -126,9 +127,11 @@ nonisolated enum CardCheck {
     private static let fillers: Set<String> = ["a", "an", "the", "of", "in", "on", "at", "to", "and", "or", "is", "are", "was", "were",
                                                "be", "by", "for", "with", "as", "it", "its", "this", "that", "these", "their", "from"]
 
+    /// A decimal stays one word ("4.44" is "4_44"): split at the point, "4.4" would pass as part of it.
     static func tokens(_ text: String) -> [String] {
         text.lowercased().replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "n't", with: " not")
-            .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+            .replacingOccurrences(of: #"(?<=\d)\.(?=\d)"#, with: "_", options: .regularExpression)
+            .components(separatedBy: CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "_")).inverted).filter { !$0.isEmpty }
     }
 
     /// Plurals and endings count as the same word: "reacts", "reaction", "reacting"
