@@ -92,7 +92,7 @@ public struct TimerSetupView: View {
 
 
     public init(
-        selectedCircuit: Binding<Circuit> = .constant(.silverstone),
+        selectedCircuit: Binding<Circuit> = .constant(.litmus),
         focusMinutes: Binding<Double>,
         selectedTyre: Binding<TyreCompound>,
         onLightsOut: @escaping () -> Void,

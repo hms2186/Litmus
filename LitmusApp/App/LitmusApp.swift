@@ -48,13 +48,30 @@ struct LitmusApp: App {
     @MainActor static func eraseAllStudyData() {
         var stores = [container]
         stores.append(contentsOf: profileContainers.values)
-        for store in stores {
-            let context = ModelContext(store)
-            try? context.delete(model: ConceptProgress.self)
-            try? context.delete(model: AttemptRecord.self)
-            try? context.delete(model: ProvisionalRecord.self)
-            try? context.save()
+        stores.forEach(erase)
+    }
+
+    /// Delete Profile: one learner's answers and mastery are removed. The other learners' stores are not opened.
+    @MainActor static func eraseStudyData(for storageKey: String) { erase(container(for: storageKey)) }
+
+    /// Saved answers older than 30 days are removed from every learner's store, not only the one in use.
+    @MainActor static func pruneExpiredAnswers() {
+        for profile in ProfileStore.shared.profiles {
+            ProvisionalMaintenance.pruneExpired(in: container(for: profile.storageKey).mainContext)
         }
+    }
+
+    /// Delete My Study History: one learner's saved answers are removed. Mastery stays, and so do the other learners' answers.
+    @MainActor static func eraseSavedAnswers(for storageKey: String) {
+        ProvisionalMaintenance.deleteAll(in: container(for: storageKey).mainContext)
+    }
+
+    @MainActor private static func erase(_ store: ModelContainer) {
+        let context = ModelContext(store)
+        try? context.delete(model: ConceptProgress.self)
+        try? context.delete(model: AttemptRecord.self)
+        try? context.delete(model: ProvisionalRecord.self)
+        try? context.save()
     }
 
     @StateObject private var profiles = ProfileStore.shared
@@ -102,7 +119,10 @@ struct LitmusApp: App {
                 ScreenTimeManager.shared.reconcileShield(coldLaunch: false)
                 Task { await PushRegistration.registerIfAuthorized() }
                 if LaunchContainer.splashShown || ProcessInfo.processInfo.arguments.contains("-skipSplash") {
-                    Task { await AppMaintenance.shared.run(container: active, transport: Self.transport) }
+                    Task {
+                        Self.pruneExpiredAnswers()
+                        await AppMaintenance.shared.run(container: active, transport: Self.transport)
+                    }
                 }
             case .background:
                 CloudBackup.shared.backUpNow()
@@ -172,7 +192,10 @@ private struct LaunchScene: View {
                     showSplash = false
                     LaunchContainer.splashShown = true
                     let active = LitmusApp.container(for: profiles.activeStorageKey)
-                    Task { await AppMaintenance.shared.run(container: active, transport: LitmusApp.transport) }
+                    Task {
+                        LitmusApp.pruneExpiredAnswers()
+                        await AppMaintenance.shared.run(container: active, transport: LitmusApp.transport)
+                    }
                 }
                 .transition(.opacity.animation(.smooth(duration: 0.35)))
                 .zIndex(1)

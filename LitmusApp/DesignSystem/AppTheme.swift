@@ -365,169 +365,35 @@ public struct Circuit: Identifiable, Hashable {
     }
 
     public var shortCode: String {
-        switch id {
-        case "mexico_city": return "MEX"
-        case "silverstone": return "GBR"
-        case "spa": return "BEL"
-        case "monaco": return "MON"
-        default: return "GP"
-        }
+        "LIT"
     }
 
-    public static let autodromoHermanosRodriguez = Circuit(
-        id: "mexico_city",
-        name: "Autódromo Hermanos Rodríguez",
-        trackNameLine1: "Autódromo",
-        trackNameLine2: "Hermanos Rodríguez",
-        location: "Mexico City",
-        countryFlag: "🇲🇽",
-        lapLengthKm: 4.304,
-        cornersCount: 17,
-        speedTrapPosition: 0.22,
-        speedTrapLabel: "354 km/h Speed Trap",
-        lapRecordTime: "1:17.774",
-        grandPrixLaps: 71,
-        firstGrandPrixYear: 1963,
-        drsZonesCount: 3,
-        elevationDeltaMeters: 2.8,
-        topSpeedRecordKmh: 354,
-        cornerNodes: [
-            CornerNode(turnNumber: 1, name: "Moisés Solana Apex", gear: 3, apexSpeedKmh: 138, gForce: 4.2, cognitivePhase: "Concept Intake Prime", normalizedPosition: 0.24),
-            CornerNode(turnNumber: 4, name: "Nigel Mansell Turn", gear: 2, apexSpeedKmh: 85, gForce: 3.8, cognitivePhase: "Baseline Definitions", normalizedPosition: 0.38),
-            CornerNode(turnNumber: 8, name: "Technical Esses Flow", gear: 6, apexSpeedKmh: 240, gForce: 4.8, cognitivePhase: "Feynman Translation", normalizedPosition: 0.52),
-            CornerNode(turnNumber: 12, name: "Foro Sol Stadium Entry", gear: 1, apexSpeedKmh: 68, gForce: 2.9, cognitivePhase: "Application & Pressure", normalizedPosition: 0.78),
-            CornerNode(turnNumber: 17, name: "Peraltada High Velocity", gear: 7, apexSpeedKmh: 265, gForce: 4.1, cognitivePhase: "Race Pace Mastery", normalizedPosition: 0.94)
-        ],
-        sectors: [
-            TrackSector(
-                id: 1,
-                name: "Sector 1 (Main Straight & Turns 1-3)",
-                studyPhase: "Concept Intake & Core Mental Models",
-                description: "Absorb prime formulas, baseline definitions, and core intuition.",
-                normalizedRange: 0.0...0.33,
-                iconName: "bolt.fill",
-                colorHex: "E10600"
-            ),
-            TrackSector(
-                id: 2,
-                name: "Sector 2 (Technical Esses & Hairpin)",
-                studyPhase: "The Feynman Translation",
-                description: "Synthesize and explain concepts simply without technical jargon.",
-                normalizedRange: 0.33...0.66,
-                iconName: "waveform.path",
-                colorHex: "FF8000"
-            ),
-            TrackSector(
-                id: 3,
-                name: "Sector 3 (Foro Sol Stadium & Peraltada)",
-                studyPhase: "Application & Socratic Pressure",
-                description: "High-stress problem solving under race pace conditions.",
-                normalizedRange: 0.66...1.0,
-                iconName: "flag.checkered",
-                colorHex: "00D2BE"
-            )
-        ]
-    )
-
-    public static let silverstone = Circuit(
-        id: "silverstone",
-        name: "Silverstone Circuit",
-        trackNameLine1: "Silverstone",
+    /// The app's own fictional circuit. Not based on any real track.
+    public static let litmus = Circuit(
+        id: "litmus",
+        name: "Litmus Circuit",
+        trackNameLine1: "Litmus",
         trackNameLine2: "Circuit",
-        location: "Northamptonshire, UK",
-        countryFlag: "🇬🇧",
-        lapLengthKm: 5.891,
-        cornersCount: 18,
-        speedTrapPosition: 0.45,
-        speedTrapLabel: "328 km/h Hangar Straight",
-        lapRecordTime: "1:27.097",
-        grandPrixLaps: 52,
-        firstGrandPrixYear: 1950,
-        drsZonesCount: 2,
-        elevationDeltaMeters: 11.3,
-        topSpeedRecordKmh: 332,
-        cornerNodes: [
-            CornerNode(turnNumber: 1, name: "Abbey High-G Turn", gear: 7, apexSpeedKmh: 290, gForce: 4.9, cognitivePhase: "High Speed Intake", normalizedPosition: 0.12),
-            CornerNode(turnNumber: 9, name: "Copse Flat-Out Apex", gear: 7, apexSpeedKmh: 285, gForce: 5.1, cognitivePhase: "Rapid Priming", normalizedPosition: 0.48),
-            CornerNode(turnNumber: 11, name: "Maggotts & Becketts", gear: 6, apexSpeedKmh: 260, gForce: 5.4, cognitivePhase: "Technical Precision", normalizedPosition: 0.62),
-            CornerNode(turnNumber: 15, name: "Stowe Braking Zone", gear: 5, apexSpeedKmh: 205, gForce: 4.5, cognitivePhase: "Complex Synthesis", normalizedPosition: 0.78),
-            CornerNode(turnNumber: 16, name: "Vale Chicane Exit", gear: 2, apexSpeedKmh: 95, gForce: 3.2, cognitivePhase: "Tactical Execution", normalizedPosition: 0.88)
-        ],
+        location: "Litmus",
+        countryFlag: "🏁",
+        lapLengthKm: 5.0,
+        cornersCount: 12,
+        speedTrapPosition: 0.25,
+        speedTrapLabel: "",
+        lapRecordTime: "",
+        grandPrixLaps: 1,
+        firstGrandPrixYear: 0,
+        drsZonesCount: 0,
+        elevationDeltaMeters: 0,
+        topSpeedRecordKmh: 0,
         sectors: [
-            TrackSector(id: 1, name: "Sector 1 (Copse & Maggotts)", studyPhase: "High Speed Intake", description: "Rapid cognitive priming.", normalizedRange: 0.0...0.33),
-            TrackSector(id: 2, name: "Sector 2 (Becketts & Chapel)", studyPhase: "Technical Precision", description: "Complex concept chaining.", normalizedRange: 0.33...0.66),
-            TrackSector(id: 3, name: "Sector 3 (Stowe & Club)", studyPhase: "Tactical Execution", description: "Active recall and testing.", normalizedRange: 0.66...1.0)
+            TrackSector(id: 1, name: "Sector 1", studyPhase: "Concept Intake", description: "Take in the key definitions and ideas.", normalizedRange: 0.0...0.33),
+            TrackSector(id: 2, name: "Sector 2", studyPhase: "Explain Simply", description: "Put the ideas into your own words.", normalizedRange: 0.33...0.66),
+            TrackSector(id: 3, name: "Sector 3", studyPhase: "Apply", description: "Use the ideas to solve problems.", normalizedRange: 0.66...1.0)
         ]
     )
 
-    public static let spaFrancorchamps = Circuit(
-        id: "spa",
-        name: "Circuit de Spa-Francorchamps",
-        trackNameLine1: "Circuit de",
-        trackNameLine2: "Spa-Francorchamps",
-        location: "Stavelot, Belgium",
-        countryFlag: "🇧🇪",
-        lapLengthKm: 7.004,
-        cornersCount: 19,
-        speedTrapPosition: 0.28,
-        speedTrapLabel: "345 km/h Kemmel Straight",
-        lapRecordTime: "1:46.286",
-        grandPrixLaps: 44,
-        firstGrandPrixYear: 1950,
-        drsZonesCount: 2,
-        elevationDeltaMeters: 102.2,
-        topSpeedRecordKmh: 348,
-        cornerNodes: [
-            CornerNode(turnNumber: 1, name: "La Source Hairpin", gear: 1, apexSpeedKmh: 72, gForce: 3.1, cognitivePhase: "First Insight", normalizedPosition: 0.08),
-            CornerNode(turnNumber: 3, name: "Eau Rouge / Raidillon", gear: 7, apexSpeedKmh: 305, gForce: 5.2, cognitivePhase: "Vertical Cognitive Leap", normalizedPosition: 0.22),
-            CornerNode(turnNumber: 8, name: "Bruxelles Hairpin", gear: 2, apexSpeedKmh: 110, gForce: 3.6, cognitivePhase: "Conceptual Flow", normalizedPosition: 0.50),
-            CornerNode(turnNumber: 10, name: "Pouhon Double Apex", gear: 6, apexSpeedKmh: 290, gForce: 5.3, cognitivePhase: "High Endurance", normalizedPosition: 0.68),
-            CornerNode(turnNumber: 19, name: "Bus Stop Chicane", gear: 2, apexSpeedKmh: 80, gForce: 4.0, cognitivePhase: "Validation & Debrief", normalizedPosition: 0.95)
-        ],
-        sectors: [
-            TrackSector(id: 1, name: "Sector 1 (Eau Rouge & Raidillon)", studyPhase: "Vertical Cognitive Leap", description: "Tackling the hardest core insight first.", normalizedRange: 0.0...0.33),
-            TrackSector(id: 2, name: "Sector 2 (Bruxelles & Pouhon)", studyPhase: "Continuous Flow", description: "Deep conceptual endurance.", normalizedRange: 0.33...0.66),
-            TrackSector(id: 3, name: "Sector 3 (Blanchimont & Bus Stop)", studyPhase: "Final Sprint", description: "Feynman debrief and validation.", normalizedRange: 0.66...1.0)
-        ]
-    )
-
-    public static let monaco = Circuit(
-        id: "monaco",
-        name: "Circuit de Monaco",
-        trackNameLine1: "Circuit de",
-        trackNameLine2: "Monaco",
-        location: "Monte Carlo, Monaco",
-        countryFlag: "🇲🇨",
-        lapLengthKm: 3.337,
-        cornersCount: 19,
-        speedTrapPosition: 0.50,
-        speedTrapLabel: "290 km/h Tunnel Exit",
-        lapRecordTime: "1:12.909",
-        grandPrixLaps: 78,
-        firstGrandPrixYear: 1950,
-        drsZonesCount: 1,
-        elevationDeltaMeters: 42.0,
-        topSpeedRecordKmh: 292,
-        cornerNodes: [
-            CornerNode(turnNumber: 1, name: "Sainte Dévote Apex", gear: 2, apexSpeedKmh: 105, gForce: 3.8, cognitivePhase: "Precision Focus", normalizedPosition: 0.15),
-            CornerNode(turnNumber: 4, name: "Casino Square Apex", gear: 4, apexSpeedKmh: 160, gForce: 4.0, cognitivePhase: "Mental Model Mapping", normalizedPosition: 0.32),
-            CornerNode(turnNumber: 6, name: "Grand Hotel Hairpin", gear: 1, apexSpeedKmh: 48, gForce: 2.2, cognitivePhase: "Granular Decomposition", normalizedPosition: 0.44),
-            CornerNode(turnNumber: 10, name: "Nouvelle Chicane", gear: 2, apexSpeedKmh: 85, gForce: 4.4, cognitivePhase: "Deconstruct Problems", normalizedPosition: 0.65),
-            CornerNode(turnNumber: 15, name: "Swimming Pool Esses", gear: 5, apexSpeedKmh: 215, gForce: 4.7, cognitivePhase: "Socratic Agility", normalizedPosition: 0.85)
-        ],
-        sectors: [
-            TrackSector(id: 1, name: "Sector 1 (Sainte Dévote & Beau Rivage)", studyPhase: "Precision Focus", description: "Zero error margin initiation.", normalizedRange: 0.0...0.33),
-            TrackSector(id: 2, name: "Sector 2 (Mirabeau & Grand Hotel)", studyPhase: "Granular Decomposition", description: "Deconstruct tight problems step-by-step.", normalizedRange: 0.33...0.66),
-            TrackSector(id: 3, name: "Sector 3 (Swimming Pool & Rascasse)", studyPhase: "Socratic Precision", description: "High-speed mental agility.", normalizedRange: 0.66...1.0)
-        ]
-    )
-
-    public static let allCircuits: [Circuit] = [
-        .autodromoHermanosRodriguez,
-        .silverstone,
-        .spaFrancorchamps,
-        .monaco
-    ]
+    public static let allCircuits: [Circuit] = [.litmus]
 }
 
 public enum TyreCompound: String, CaseIterable, Identifiable {
@@ -580,14 +446,14 @@ public enum TyreCompound: String, CaseIterable, Identifiable {
         case .medium: return "25 MIN • CLASSIC POMODORO"
         case .hard: return "45 MIN • DEEP STUDY LAP"
         case .intermediate: return "60 MIN • ENDURANCE STINT"
-        case .wet: return "90 MIN • GRAND PRIX MARATHON"
+        case .wet: return "90 MIN • STUDY MARATHON"
         }
     }
 
     public var description: String {
         switch self {
         case .soft: return "High-grip sprint for quick formula review and flashcards."
-        case .medium: return "Standard Grand Prix qualifying stint for focused concept absorption."
+        case .medium: return "Standard stint for focused concept absorption."
         case .hard: return "Endurance compound for deep Feynman synthesis and translation."
         case .intermediate: return "Heavy technical problem solving under mixed conditions."
         case .wet: return "Ultimate cognitive stamina for comprehensive exam simulations."

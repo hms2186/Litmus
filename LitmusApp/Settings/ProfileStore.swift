@@ -139,16 +139,20 @@ final class ProfileStore: ObservableObject {
     func delete(_ profile: LearnerProfile, force: Bool = false) {
         guard force || canDelete(profile) else { return }
         profiles.removeAll { $0.id == profile.id }
-        // Its progress goes with it
-        let suffix = profile.storageKey.isEmpty ? "" : "_" + profile.storageKey
-        if !suffix.isEmpty {
+        // Its progress goes with it, the first profile's too: that one keeps its settings under the plain names (no suffix)
+        // and its answers in the main store. Every other learner has a storage key of their own, so nothing of theirs is touched.
+        if !profiles.contains(where: { $0.storageKey == profile.storageKey }) {
+            let suffix = profile.storageKey.isEmpty ? "" : "_" + profile.storageKey
             for base in ["f1_coin_balance_v3", "f1_weekly_streaks_v3", "f1_daily_study_minutes_v3", "f1_progress_week_start_v3", "f1_active_dates_v3", "f1_sessions_v3", "f1_focus_done_v1", "f1_explain_done_v1", "f1_day_log_v1", "f1_streak_freezes_v1", "f1_frozen_days_v1", "f1_freeze_milestone_v1", "f1_incomplete_session_v1"] {
                 defaults.removeObject(forKey: base + suffix)
             }
+            LitmusApp.eraseStudyData(for: profile.storageKey)
         }
         persist()
         // The iCloud copy of this learner goes too, or a restore would bring it back
         CloudBackup.shared.removeProfile(profile.id)
+        // The widgets and reminders may still show what this learner studied
+        WidgetSync.progressChanged()
     }
 
     /// Reset App: every profile, setting and bit of progress on this iPad is erased and the app returns to first-time setup.

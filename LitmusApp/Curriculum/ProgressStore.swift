@@ -185,17 +185,14 @@ enum ProvisionalMaintenance {
     static func run(context: ModelContext, store: CompiledCurriculumStore, coordinator: GradingCoordinator,
                     osBuild: String, now: Date = .now) async -> MaintenanceReport {
         var report = MaintenanceReport()
+        report.expired = pruneExpired(in: context, now: now)
         let records = (try? context.fetch(FetchDescriptor<ProvisionalRecord>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
-        let cutoff = now.addingTimeInterval(-Double(retentionDays) * 86_400)
 
         for record in records {
+            // A re-grade takes a while: the learner may have been deleted, or the app reset, since the records were read
+            let recordId = record.persistentModelID
+            guard exists(recordId, in: context) else { continue }
             let conceptId = record.conceptId
-            if record.createdAt < cutoff {
-                if record.regradeOutcome == nil { revisit(conceptId, in: context) }
-                report.expired.append(conceptId)
-                context.delete(record)
-                continue
-            }
             guard record.regradeOutcome == nil else { continue }  // a review card waiting to be shown
             guard let entry = store.entriesById[conceptId], entry.concept.conceptHash == record.conceptHash,
                   entry.chapter.schemaRevision == record.schemaRevision,
@@ -215,8 +212,10 @@ enum ProvisionalMaintenance {
                 continue
             }
 
-            guard case .graded(let regraded) = await coordinator.regrade(transcripts: record.transcripts, previous: previous,
-                                                                         concept: entry.concept, chapter: entry.chapter) else {
+            let regrade = await coordinator.regrade(transcripts: record.transcripts, previous: previous,
+                                                    concept: entry.concept, chapter: entry.chapter)
+            guard exists(recordId, in: context) else { continue }
+            guard case .graded(let regraded) = regrade else {
                 record.lastTriedBuild = osBuild  // refused by the guardrails: leave it provisional
                 report.stillProvisional.append(conceptId)
                 continue
@@ -250,6 +249,36 @@ enum ProvisionalMaintenance {
         }
         try? context.save()
         return report
+    }
+
+    /// Deletes the answers older than `retentionDays` from one learner's store, and returns their concepts. It needs no
+    /// model, so it also runs for the learners who are not using the app now (LitmusApp.pruneExpiredAnswers).
+    @MainActor
+    @discardableResult
+    static func pruneExpired(in context: ModelContext, now: Date = .now) -> [String] {
+        let cutoff = now.addingTimeInterval(-Double(retentionDays) * 86_400)
+        let old = (try? context.fetch(FetchDescriptor<ProvisionalRecord>(
+            predicate: #Predicate { $0.createdAt < cutoff }, sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+        guard !old.isEmpty else { return [] }
+        let concepts = old.map(\.conceptId)
+        for record in old {
+            if record.regradeOutcome == nil { revisit(record.conceptId, in: context) }
+            context.delete(record)
+        }
+        try? context.save()
+        return concepts
+    }
+
+    /// Delete My Study History: every saved answer in one learner's store is deleted. Results and mastery stay.
+    @MainActor
+    static func deleteAll(in context: ModelContext) {
+        ((try? context.fetch(FetchDescriptor<ProvisionalRecord>())) ?? []).forEach(context.delete)
+        try? context.save()
+    }
+
+    @MainActor
+    private static func exists(_ id: PersistentIdentifier, in context: ModelContext) -> Bool {
+        ((try? context.fetchCount(FetchDescriptor<ProvisionalRecord>(predicate: #Predicate { $0.persistentModelID == id }))) ?? 0) > 0
     }
 
     /// The review card waiting for a concept, if any.

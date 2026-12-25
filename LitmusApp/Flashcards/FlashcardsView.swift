@@ -374,7 +374,7 @@ private struct DeckCardFace: View, Equatable {
             // only the front one scrolls
             NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
                          imageName: card.imageName, imageMaxHeight: max(128, size.height * 0.27),
-                         imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption,
+                         imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
                          onZoom: card.imageName == nil || !selected ? nil : onZoom, scrolls: selected)
             ZStack {
                 Text("\(position + 1)/\(count)")
@@ -484,8 +484,17 @@ struct ReviseView: View {
         }
         // The coin counter and Settings sit where they do on the other screens: the same capsule and 44 pt round button,
         // in the same corner, rather than in the navigation bar
+        .toolbar {
+            if DeviceKind.isDuo {
+                ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: coins) }
+                if #available(iOS 26, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Settings", systemImage: "gear") { showSettings = true }.tint(.white)
+                }
+            }
+        }
         .overlay(alignment: .topTrailing) {
-            HStack(spacing: 12) {
+            if !DeviceKind.isDuo { HStack(spacing: 12) {
                 CoinCounter(count: coins)
                 Button { showSettings = true } label: { Label("Settings", systemImage: "gear") }
                     .litmusGlassButton()
@@ -500,6 +509,7 @@ struct ReviseView: View {
             .padding(.trailing, 24)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             .ignoresSafeArea(edges: .top)
+            }
         }
         }
         // Nothing here is typed. Opened after a typed answer, the screen was still laid out above a keyboard that had gone,
@@ -1089,7 +1099,7 @@ struct CardFullScreenView: View {
                     // The same highlighted keywords and read-along as on the deck card, set larger; the diagram scrolls with it
                     NarratedText(text: card.body, keywords: card.keywords, spokenRange: bodySpokenRange, fontSize: isPhone ? 20 : 34,
                                  imageName: card.imageName, imageMaxHeight: isPhone ? 240 : 300,
-                                 imageLabel: "NCERT diagram: \(card.title)", figureCaption: card.figureCaption,
+                                 imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
                                  onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) })
                         .frame(maxWidth: 900)
                     FlashcardAccuracyNote(card: card.title)

@@ -394,10 +394,6 @@ struct SettingsView: View {
                     Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
                 }
             }
-            Link(destination: AppLinks.supportMailto) {
-                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
-            }
-            .buttonStyle(SettingsRowButton())
             // Hidden while English is the only language; turn showsLanguage on when another is added
             if Self.showsLanguage {
                 LabeledContent {
@@ -408,9 +404,19 @@ struct SettingsView: View {
                 .settingsRow()
             }
         }
-        SettingsGroup(footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
+        SettingsGroup(inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
                 SettingsLabel(title: "Take the Tour", symbol: "sparkles", color: .indigo)
+            }
+            .buttonStyle(SettingsRowButton())
+        }
+        SettingsGroup(header: "Privacy & Support", footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
+            Link(destination: AppLinks.privacyPolicy) {
+                SettingsLabel(title: "Privacy Policy", symbol: "doc.text.fill", color: .gray)
+            }
+            .buttonStyle(SettingsRowButton())
+            Link(destination: AppLinks.supportMailto) {
+                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
             }
             .buttonStyle(SettingsRowButton())
         }
@@ -908,7 +914,9 @@ struct PrivacyView: View {
             SettingsGroup(inset: 58) {
                 note("mic", .red, "Your voice and speech", "Speech is turned into text on this \(DeviceKind.name) when your device supports it. If it doesn’t, Apple’s speech service processes the audio. Recordings aren’t kept after your explanation is checked.")
                 note("cpu", .indigo, "Answers are checked on the device", "Your explanations are checked on this \(DeviceKind.name). Litmus doesn’t send them to its own or anyone else’s grading server.")
-                note("internaldrive", .gray, "What is saved", "Your name, grade, coins, streaks, study minutes and a short list of recent sessions are saved on this \(DeviceKind.name). A summary of your progress (never your spoken answers) is also kept in your private iCloud, so it can come back if Litmus is deleted.")
+                note("internaldrive", .gray, "What is saved", "Your profile, coins, streaks, study minutes, recent sessions and results are saved on this \(DeviceKind.name). There are no Litmus servers.")
+                note("text.quote", .orange, "Saved explanations", "An explanation graded “Likely mastered” may be kept as text on this \(DeviceKind.name), with quotes and notes from checking, so it can be checked again. It’s removed after 30 days, the next time Litmus opens. It goes sooner if a new check confirms it, a newer answer replaces it, you review it, or you use Delete My Study History, Delete Profile or Reset App. Voice recordings aren’t kept.")
+                note("icloud", .blue, "Your iCloud backup", "If you’re signed in to iCloud, a progress summary is also kept in your own private iCloud, so it can come back if Litmus is deleted. It holds your name, grade and profile settings, coins, streaks, study days with their topics and minutes, and your result for each concept. It never holds recordings or what you said or wrote, and we can’t see it.")
             }
             SettingsGroup(inset: 58) {
                 Link(destination: AppLinks.privacyPolicy) {
@@ -916,7 +924,7 @@ struct PrivacyView: View {
                 }
                 .buttonStyle(SettingsRowButton())
             }
-            SettingsGroup(footer: "Streaks, study minutes and sessions are cleared, here and in your iCloud backup. Your coins stay.") {
+            SettingsGroup(footer: "Streaks, study minutes and sessions are cleared, here and in your iCloud backup. Saved explanations are deleted too. Your coins stay.") {
                 Button(role: .destructive) { confirmDelete = true } label: {
                     Text("Delete My Study History").foregroundStyle(.red).frame(maxWidth: .infinity)
                 }
@@ -925,10 +933,11 @@ struct PrivacyView: View {
                 .confirmationDialog("Delete your study history?", isPresented: $confirmDelete, titleVisibility: .visible) {
                     Button("Delete History", role: .destructive) {
                         progress.clearStudyData()
+                        LitmusApp.eraseSavedAnswers(for: ProfileStore.shared.activeStorageKey)
                         CloudBackup.shared.clearHistory(of: ProfileStore.shared.activeID)
                     }
                 } message: {
-                    Text("Streaks, study minutes and sessions will be cleared, here and in your iCloud backup. Your coins stay.")
+                    Text("Streaks, study minutes and sessions will be cleared, here and in your iCloud backup. Saved explanations will be deleted too. Your coins stay.")
                 }
             }
         }

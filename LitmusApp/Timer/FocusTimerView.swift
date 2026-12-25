@@ -188,7 +188,7 @@ public struct FocusTimerView: View {
         clock: LapClock,
         focusMinutes: Double,
         topicTitle: String = "",
-        circuit: Circuit = .silverstone,
+        circuit: Circuit = .litmus,
         tyreCompound: TyreCompound = .medium,
         isFocusTimerRunning: Binding<Bool> = .constant(true),
         onBoxBox: @escaping () -> Void,
@@ -492,6 +492,10 @@ public struct FocusTimerView: View {
                 .foregroundStyle(.white)
                 .disabled(blocker.isStrictLockActive)
             }
+            // The Duo keeps coins in its side bar, the same button as on Explain
+            if DeviceKind.isDuo {
+                ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: max(0, progressManager.coins - coinsInFlight)) }
+            }
         }
         }
         .haptic(.success, trigger: coinLanded)
@@ -553,25 +557,27 @@ public struct FocusTimerView: View {
 
             Spacer()
 
-            // Right coin badge: the same capsule as on every other screen (CoinBadge: a 30 pt coin, rounded bold count,
-            // 48 pt high, on glass), so it looks like the one on Home, Explain and Flashcards
-            HStack(spacing: 8) {
-                CoinIcon(size: 30)
-                    // The flying coin lands on this coin, so it is measured here, not the whole badge
-                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("cockpit")) } action: { badgeFrame = $0 }
-                Text("\(max(0, progressManager.coins - coinsInFlight))")
-                    .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(AppTheme.focusGold)
-                    .contentTransition(.numericText())
+            if !DeviceKind.isDuo {
+                // Right coin badge: the same capsule as on every other screen (CoinBadge: a 30 pt coin, rounded bold count,
+                // 48 pt high, on glass), so it looks like the one on Home, Explain and Flashcards
+                HStack(spacing: 8) {
+                    CoinIcon(size: 30)
+                        // The flying coin lands on this coin, so it is measured here, not the whole badge
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("cockpit")) } action: { badgeFrame = $0 }
+                    Text("\(max(0, progressManager.coins - coinsInFlight))")
+                        .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(AppTheme.focusGold)
+                        .contentTransition(.numericText())
+                }
+                .phaseAnimator([1.0, 1.14, 1.0], trigger: coinLanded) { view, scale in view.scaleEffect(scale) } animation: { _ in .snappy(duration: 0.18) }
+                .padding(.horizontal, 14)
+                .frame(height: 48)
+                .litmusGlass(in: Capsule())
+                .contentShape(Capsule())
+                .hoverEffect(.highlight)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(progressManager.coins) coins")
             }
-            .phaseAnimator([1.0, 1.14, 1.0], trigger: coinLanded) { view, scale in view.scaleEffect(scale) } animation: { _ in .snappy(duration: 0.18) }
-            .padding(.horizontal, 14)
-            .frame(height: 48)
-            .litmusGlass(in: Capsule())
-            .contentShape(Capsule())
-            .hoverEffect(.highlight)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(progressManager.coins) coins")
         }
     }
 
@@ -644,7 +650,8 @@ public struct FocusTimerView: View {
         let start = CGPoint(x: size.width / 2, y: size.height + 90)
         let middle = CGPoint(x: size.width / 2, y: size.height / 2 - 20)
         // The centre of the coin in the badge (measured), so the flying coin lands exactly on it
-        let badge = CGPoint(x: badgeFrame.midX, y: badgeFrame.midY)
+        // The Duo's coin is in the system's side bar, which cannot be measured: the coin flies to where it sits there
+        let badge = DeviceKind.isDuo ? CGPoint(x: size.width + 40, y: 130) : CGPoint(x: badgeFrame.midX, y: badgeFrame.midY)
         let position = coinStage == 1 ? start : (coinStage == 2 ? middle : badge)
         // The coin itself is what is positioned and scaled; "+1" hangs below it without moving its centre
         return ZStack {

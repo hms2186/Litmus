@@ -761,16 +761,19 @@ struct ExplainView: View {
                 } else {
                     HStack(alignment: .top, spacing: 20) {
                         ZStack(alignment: .topLeading) {
-                            modeSelectionButtons
-                                .coachTarget(.explainModes, cornerRadius: 36, active: isTabActive && activeInputMode == nil && !isListeningStage)
-                                .opacity(isListeningStage ? 0 : 1)
-                                .offset(x: isListeningStage ? -24 : 0)
-                                .allowsHitTesting(!isListeningStage)
-                            VStack(alignment: .leading, spacing: 24) {
-                                topicHeading()
-                                explainTimerTile(compact: false)
+                            // An iPhone Duo keeps Sketch and Type beside the mic, open or closed
+                            if !DeviceKind.isDuo {
+                                modeSelectionButtons
+                                    .coachTarget(.explainModes, cornerRadius: 36, active: isTabActive && activeInputMode == nil && !isListeningStage)
+                                    .opacity(isListeningStage ? 0 : 1)
+                                    .offset(x: isListeningStage ? -24 : 0)
+                                    .allowsHitTesting(!isListeningStage)
                             }
-                            .frame(maxWidth: 760, alignment: .leading)
+                            VStack(alignment: .leading, spacing: DeviceKind.isDuo ? 12 : 24) {
+                                topicHeading(size: DeviceKind.isDuo ? 24 : 34)
+                                explainTimerTile(compact: DeviceKind.isDuo)
+                            }
+                            .frame(maxWidth: DeviceKind.isDuo ? 300 : 760, alignment: .leading)
                             .padding(.top, -28)
                             .opacity(isListeningStage ? 1 : 0)
                             .offset(x: isListeningStage ? 0 : 24)
@@ -781,7 +784,7 @@ struct ExplainView: View {
                         .frame(maxWidth: .infinity, alignment: .topLeading)
                         VStack(alignment: .trailing, spacing: 14) {
                             radioCard(message: currentRadioMessage ?? "")
-                                .frame(width: 330)
+                                .frame(width: DeviceKind.isDuo ? 300 : 330)
                                 // It names the topic, so the tour keeps it readable while the learner starts explaining
                                 .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
                         }
@@ -789,7 +792,7 @@ struct ExplainView: View {
                     .padding(.horizontal, 28)
                     // Clear of the back button, coin counter and settings button the app keeps in the top corners; a little higher
                     // while listening, where the topic and the timer sit nearer the top edge
-                    .padding(.top, isListeningStage ? 70 : 100)
+                    .padding(.top, DeviceKind.isDuo ? (isListeningStage ? 16 : 24) : isListeningStage ? 70 : 100)
                 }
 
                 Spacer()
@@ -802,7 +805,7 @@ struct ExplainView: View {
                     }
                     micDock
                 }
-                .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : (isListeningStage ? 56 : 40))
+                .padding(.bottom, isCompact ? (isListeningStage ? 20 : 16) : DeviceKind.isDuo ? 18 : (isListeningStage ? 56 : 40))
             }
             // This screen has no text field: a keyboard still on screen from another tab (the Home search, a typed answer)
             // must not lift the mic dock off the bottom edge
@@ -816,10 +819,19 @@ struct ExplainView: View {
         // change, not a cut to another clip
         // Laid over a clear screen-sized frame, so the filled picture never widens the layout around it
         // (on a tall, narrow phone it would otherwise push the panels off both edges)
-        Color.clear
-            .overlay { EngineerAvatarView(pose: isListeningStage ? .listening : .idle, isSpeaking: voice.isSpeaking, layout: .fill) }
-            .clipped()
-            .ignoresSafeArea()
+        GeometryReader { geo in
+            // An iPhone Duo's side bar takes one edge: the character stands in the middle of what is left, over the dock,
+            // and the picture is drawn a little larger so it still reaches under the bar
+            let lean = DeviceKind.isDuo ? geo.safeAreaInsets.trailing - geo.safeAreaInsets.leading : 0
+            Color.clear
+                .overlay {
+                    EngineerAvatarView(pose: isListeningStage ? .listening : .idle, isSpeaking: voice.isSpeaking, layout: .fill)
+                        .scaleEffect(1 + abs(lean) / max(1, geo.size.width))
+                        .offset(x: -lean / 2, y: DeviceKind.isDuo && isCompact ? 55 : 0)
+                }
+                .clipped()
+                .ignoresSafeArea()
+        }
     }
 
     /// The glass dock. Before speaking it is a small panel around a white mic; on Tap to speak the glass grows out from the
@@ -827,7 +839,8 @@ struct ExplainView: View {
     private var micDock: some View {
         let shape = RoundedRectangle(cornerRadius: 36, style: .continuous)
         // Widths are limits, not fixed sizes, so the dock never asks for more room than the screen has (portrait included)
-        let dockMax: CGFloat = isListeningStage ? 1080 : (isCompact ? (isPhoneDevice ? 300 : 260) : 590)
+        // An open iPhone Duo: a narrow panel around the mic, so the character shows on both sides of it; it widens for the words
+        let dockMax: CGFloat = DeviceKind.isDuo && !isCompact ? (isListeningStage ? .infinity : 360) : isListeningStage ? 1080 : (isCompact ? (isPhoneDevice ? 300 : 260) : 590)
         return ZStack {
             // The words so far, in the part of the glass the mic has left
             HStack(spacing: 0) {
@@ -854,7 +867,7 @@ struct ExplainView: View {
                 Color.clear.frame(width: isCompact ? 120 : 220)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: isCompact ? 140 : 206)
+            .frame(height: isCompact ? 140 : DeviceKind.isDuo ? 166 : 206)
             .opacity(isListeningStage ? 1 : 0)
             .allowsHitTesting(isListeningStage)
 
@@ -864,8 +877,7 @@ struct ExplainView: View {
 
             // On an iPhone, typing is the one other way to answer. It is a secondary round glass button inside the same dock as the
             // microphone, level with the mic circle, instead of a separate control above it.
-            // On an open iPhone Duo the Speak, Sketch and Type pill is beside the radio card, so the dock holds the mic alone
-            if isPhoneDevice && (isCompact || !DeviceKind.isDuo) {
+            if isPhoneDevice {
                 if DeviceKind.canSketch {
                     sketchInsteadButton
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -883,18 +895,20 @@ struct ExplainView: View {
             }
         }
         .frame(maxWidth: dockMax)
-        .frame(height: isCompact ? (isListeningStage ? 140 : 156) : (isListeningStage ? 206 : 190))
+        .frame(height: isCompact ? (isListeningStage ? 140 : 156) : DeviceKind.isDuo ? (isListeningStage ? 166 : 176) : (isListeningStage ? 206 : 190))
         // Liquid Glass (HIG): the standard regular material, applied straight to the panel that holds the controls, no tint or extra stroke
         .litmusGlass(in: shape)
         // The tour lights the glass itself, not the margin beside it
         .coachTarget(.explainMic, cornerRadius: 36, active: isTabActive && activeInputMode == nil)
         .scaleEffect(micAppeared || reduceMotion ? 1 : 0.96)
         .opacity(micAppeared || reduceMotion ? 1 : 0)
-        .padding(.horizontal, isCompact ? 16 : 36)
+        .padding(.horizontal, isCompact ? 16 : DeviceKind.isDuo ? 28 : 36)
     }
 
     private var micButton: some View {
-        Button {
+        // An open Duo's listening tile is lower, so its mic and ring are smaller
+        let shortTile = DeviceKind.isDuo && !isCompact && isListeningStage
+        return Button {
             if speechRecorder.isRecording || isListeningStage && isRecording {
                 endListening()
             } else if isListeningStage {
@@ -906,11 +920,11 @@ struct ExplainView: View {
             VStack(spacing: 8) {
                 ZStack {
                     PulsingMicRing(isRecording: isRecording)
-                        .frame(width: isCompact ? 92 : 140, height: isCompact ? 92 : 140)
+                        .frame(width: isCompact ? 92 : shortTile ? 112 : 140, height: isCompact ? 92 : shortTile ? 112 : 140)
                         .opacity(isListeningStage ? 1 : 0)
                     Circle()
                         .fill(isListeningStage ? Color(red: 238/255, green: 0, blue: 0) : Color.white)
-                        .frame(width: isCompact ? (isListeningStage ? 84 : 92) : (isListeningStage ? 132 : 124), height: isCompact ? (isListeningStage ? 84 : 92) : (isListeningStage ? 132 : 124))
+                        .frame(width: isCompact ? (isListeningStage ? 84 : 92) : shortTile ? 106 : (isListeningStage ? 132 : 124), height: isCompact ? (isListeningStage ? 84 : 92) : shortTile ? 106 : (isListeningStage ? 132 : 124))
                     Image(systemName: "mic.fill")
                         .font(.system(size: isCompact ? (isListeningStage ? 36 : 40) : (isListeningStage ? 56 : 54), weight: .semibold))
                         .foregroundStyle(isListeningStage ? Color.white : Color(red: 238/255, green: 0, blue: 0))
@@ -1042,7 +1056,8 @@ struct ExplainView: View {
         (Text("Topic").foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
             + Text(" : \(activeTopicTitle)").foregroundStyle(.white))
             .scaledFont(size: size, weight: .regular)
-            .lineLimit(3)
+            // Three lines hold the longest name at full width; an open Duo's narrow column takes as many as it needs
+            .lineLimit(DeviceKind.isDuo ? nil : 3)
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
     }
@@ -1312,9 +1327,9 @@ struct ExplainView: View {
             canvasInteractiveContent
                 // Type starts right under the bar, and its lines stop short of the radio card on the right
                 .padding(.top, inputMode == .keyboard ? Self.canvasTopInset : 0)
-                .padding(.trailing, inputMode == .keyboard ? 400 : 0)
+                .padding(.trailing, inputMode == .keyboard ? (DeviceKind.isDuo ? 360 : 400) : 0)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .ignoresSafeArea(.container)
+                .ignoresSafeArea(.container, edges: Self.noteEdges)
 
             // The notes sit clear of the navigation bar by a fixed amount, so nothing moves when the bar settles in during the push
             ZStack(alignment: .topLeading) {
@@ -1348,7 +1363,7 @@ struct ExplainView: View {
             // The engineer's radio box is a note on the canvas, which can be dragged anywhere on it; it names the topic and is read aloud
             FreeformNote(alignment: .topTrailing) {
                 radioCard(message: currentRadioMessage ?? "“\(stageRadioMessage)”", compact: true)
-                    .frame(width: 340)
+                    .frame(width: DeviceKind.isDuo ? 300 : 340)
             }
             }
             .padding(.horizontal, 40)
@@ -1471,7 +1486,7 @@ struct ExplainView: View {
         VStack(alignment: .leading, spacing: 12) {
             // Row 1: name and "Radio"
             HStack(alignment: .top) {
-                if compact && isCompact {
+                if compact && isCompact || DeviceKind.isDuo {
                     // On a phone the name and "Radio" share one line to leave room for the page below
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(driverName.isEmpty ? "Aarushi" : driverName)
@@ -1502,7 +1517,7 @@ struct ExplainView: View {
             // The whole line is laid out from the start and the words appear in place as they are spoken, so the card never resizes
             let parts = voice.displayParts(for: message)
             let line = (Text(parts.shown).foregroundStyle(Color.white) + Text(parts.hidden).foregroundStyle(Color.clear))
-                .scaledFont(size: isCompact ? 17 : 19, weight: .medium)
+                .scaledFont(size: isCompact || DeviceKind.isDuo ? 17 : 19, weight: .medium)
             // The card is as tall as its line, up to about six lines. A longer one scrolls inside it, with the scroll bar
             // shown so that it is clear there is more to read; so does any line when there is less room than that
             RadioLine(maxHeight: (compact && isCompact ? 112 : 144) * max(1, textScale)) { line }
@@ -1610,10 +1625,10 @@ struct ExplainView: View {
     private func reviewContent(portrait: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             // A long title takes a second line instead of being cut off
-            topicHeading()
+            topicHeading(size: DeviceKind.isDuo && !portrait ? 28 : 34)
                 .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in portrait ? width : width * 0.62 }
                 .padding(.horizontal, 28)
-                .padding(.top, 42)
+                .padding(.top, DeviceKind.isDuo && !portrait ? 16 : 42)
 
             if portrait {
                 radioCard(message: debriefRadioMessage)
@@ -1658,7 +1673,7 @@ struct ExplainView: View {
                     Image("engineer_confused")
                         .resizable()
                         .scaledToFit()
-                        .frame(height: screen.size.height * 0.5)
+                        .frame(height: screen.size.height * (DeviceKind.isDuo ? 0.42 : 0.5))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 }
                 .ignoresSafeArea()
@@ -1975,14 +1990,16 @@ struct ExplainView: View {
     }
 
     private func summaryContent(portrait: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        // An open iPhone Duo in landscape is too short for the iPad's stacked column, which pushed the buttons off screen
+        let short = DeviceKind.isDuo && !portrait
+        return VStack(alignment: .leading, spacing: 0) {
             // The heading, then the status card on the left (the same big card as the review screen) and, on the right,
             // the radio line, the coins and the two time tiles stacked beneath them
             // A long title takes a second line instead of being cut off
-            topicHeading()
+            topicHeading(size: DeviceKind.isDuo && !portrait ? 28 : 34)
                 .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in portrait ? width : width * 0.62 }
                 .padding(.horizontal, 28)
-                .padding(.top, 42)
+                .padding(.top, DeviceKind.isDuo && !portrait ? 16 : 42)
 
             if portrait {
                 // Portrait: the radio line and the coins and times sit side by side above the status card, which takes the rest
@@ -2011,14 +2028,14 @@ struct ExplainView: View {
             HStack(alignment: .top, spacing: 20) {
                     perConceptPanel
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    VStack(alignment: .trailing, spacing: 14) {
+                    VStack(alignment: .trailing, spacing: short ? 10 : 14) {
                         radioCard(message: "“\(summaryRadioLine)”")
                             .frame(width: 330)
                             // Full height: this column is squeezed by the row, which used to cut the line off
                             .fixedSize(horizontal: false, vertical: true)
                         VStack(spacing: 2) {
                             (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
-                                .scaledFont(size: 26, weight: .regular)
+                                .scaledFont(size: short ? 22 : 26, weight: .regular)
                                 .contentTransition(.numericText())
                                 .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: coinsEarned)
                             Text(coinsEarned > 0 ? "1 coin for each timer checkpoint passed" : "Pass a timer checkpoint to earn coins")
@@ -2028,17 +2045,26 @@ struct ExplainView: View {
                         .frame(width: 330)
                         // One above the other, centred under the coins. 90 high rather than 110, so the column ends beside
                         // the Key Ideas panel and the buttons stay where they are
-                        timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", height: 90).frame(width: 330)
-                        timeTile(seconds: studySeconds, label: "FOCUS TIME", height: 90).frame(width: 330)
+                        if short {
+                            HStack(spacing: 10) {
+                                timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
+                                timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
+                            }
+                            .frame(width: 330)
+                            summaryStreakBadge.frame(width: 330)
+                        } else {
+                            timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", height: 90).frame(width: 330)
+                            timeTile(seconds: studySeconds, label: "FOCUS TIME", height: 90).frame(width: 330)
+                        }
                         // No spacer after this: its gap alone moved the buttons down
                     }
                 }
                 .padding(.horizontal, 28)
-                .padding(.top, 20)
+                .padding(.top, short ? 12 : 20)
     
             }
 
-            Spacer(minLength: 20)
+            Spacer(minLength: short ? 16 : 20)
 
             // One prominent button (Done, the usual way out); Revise is the quieter second choice
             HStack(spacing: 20) {
@@ -2073,13 +2099,16 @@ struct ExplainView: View {
             }
             // Centred on the screen
             .frame(maxWidth: .infinity)
-            .padding(.bottom, 40)
+            .padding(.bottom, short ? 20 : 40)
         }
         // The running streak, in the bottom-right corner (above the buttons when the page is narrow, so they never touch)
         .overlay(alignment: .bottomTrailing) {
-            summaryStreakBadge
+            // On a short page it sits in the column instead
+            if !short {
+                summaryStreakBadge
                 .padding(.trailing, 28)
                 .padding(.bottom, portrait ? 112 : 40)
+            }
         }
     }
 
@@ -2161,8 +2190,13 @@ struct ExplainView: View {
             .navigationTitle("Your Answer")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { showAnswerSheet = false }
+                // Nothing is saved or finished here, so the sheet closes with Close on the leading edge (HIG: Sheets)
+                ToolbarItem(placement: .cancellationAction) {
+                    if #available(iOS 26.0, *) {
+                        Button(role: .close) { showAnswerSheet = false }
+                    } else {
+                        Button("Close") { showAnswerSheet = false }
+                    }
                 }
             }
         }

@@ -6,11 +6,11 @@
 import Foundation
 
 enum AppLinks {
-    // TODO: replace with live GitHub Pages URL before submission
-    static let privacyPolicy = URL(string: "https://example.com/litmus/privacy")!
+    /// The website's Privacy section. If the site moves, change SITE_URL in the website project too
+    static let privacyPolicy = URL(string: "https://litmus.litmusapp-support.workers.dev/#privacy")!
 
-    // TODO: replace with final support email address before submission
-    static let supportEmail = "support@example.com"
+    /// The same address as on the website's Support and Privacy sections
+    static let supportEmail = "litmusapp.support@gmail.com"
 
     static let supportMailto = URL(string: "mailto:\(supportEmail)")!
 

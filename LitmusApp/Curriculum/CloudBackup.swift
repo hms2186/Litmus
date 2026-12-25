@@ -123,6 +123,11 @@ final class CloudBackup: ObservableObject {
 
     /// A learner was deleted: their copy leaves iCloud too.
     func removeProfile(_ id: UUID) {
+        // The last backup is also remembered on this device, with the learner in it, whether or not iCloud can be reached now
+        if var last = lastStamped() {
+            last.profiles.removeAll { $0.id == id }
+            saveLastStamped(last)
+        }
         guard var remote = fetchRemote() else { return }
         remote.profiles.removeAll { $0.id == id }
         if remote.activeProfileID == id { remote.activeProfileID = remote.profiles.first?.id }

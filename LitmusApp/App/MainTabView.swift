@@ -57,7 +57,7 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var finishScheduled = false
     @State private var lapEndDate: Date?
-    @State private var selectedCircuit: Circuit = .autodromoHermanosRodriguez
+    @State private var selectedCircuit: Circuit = .litmus
     @State private var selectedTyre: TyreCompound = .soft
 
     // Explain tab
@@ -1156,9 +1156,9 @@ private struct MinimumVisibleHeight: ViewModifier {
     }
 }
 
-/// The coin total as a side bar button: the symbol over the number, drawn together. The Duo's side bar takes only items
+/// The coin total as a side bar button: the coin over the number, drawn together. The Duo's side bar takes only items
 /// that can be pressed, so a press says what coins are for
-private struct DuoCoinCount: View {
+struct DuoCoinCount: View {
     let coins: Int
     @Environment(\.displayScale) private var displayScale
     @State private var showsNote = false
@@ -1170,13 +1170,12 @@ private struct DuoCoinCount: View {
           } icon: {
             Image(uiImage: UIImage.toolbarIcon(
                 VStack(spacing: 1) {
-                    // A symbol, not the drawn coin: the side bar washed the drawing's "$" out
-                    Image(systemName: "dollarsign.circle.fill")
-                        .font(.system(size: 18, weight: .bold))
+                    // The app's own drawn coin, as everywhere else; handed over as a picture so the bar keeps its colours
+                    CoinIcon(size: 24)
                     Text("\(coins)")
-                        .font(.system(size: 12, weight: .bold, design: .rounded).monospacedDigit())
-                }
-                .foregroundStyle(AppTheme.focusGold),
+                        .font(.system(size: 13, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(AppTheme.focusGold)
+                },
                 scale: displayScale))
           }
         }

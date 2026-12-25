@@ -494,7 +494,7 @@ public struct FlashcardMissedDetailView: View {
                 .controlSize(.large)
                 .contentShape(Capsule())
                 .tint(AppTheme.accent)
-                .accessibilityLabel("View Grand Prix Session Summary")
+                .accessibilityLabel("View Session Summary")
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)

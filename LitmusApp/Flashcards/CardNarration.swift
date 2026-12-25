@@ -199,7 +199,7 @@ struct ImageZoomView: View {
                         committedOffset = .zero
                     }
                 }
-                .accessibilityLabel("NCERT diagram: \(image.title)")
+                .accessibilityLabel(ConceptDiagrams.accessibilityLabel(for: image.name, title: image.title))
                 .accessibilityHint("Pinch to zoom, double-tap to zoom in or out")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 

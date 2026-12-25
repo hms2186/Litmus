@@ -1019,7 +1019,8 @@ struct HomeView: View {
                 reviseWord
                     .padding(.horizontal, d(18)).padding(.vertical, d(4))
                     .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.bottom, d(44))
+                    // Never lower than the page dots, which the system draws at one size however far the card is scaled down
+                    .padding(.bottom, max(d(44), 48))
                     .allowsHitTesting(false)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -71,6 +71,9 @@ struct DeckChapter: Identifiable, Hashable {
     /// The chapter's cover picture when it has one of its own, else the first diagram in the chapter.
     var coverImage: String? { Self.covers[title] ?? cards.first(where: { $0.imageName != nil })?.imageName }
 
+    /// The chapter's own cover picture, by the chapter's name. The Revise widget asks for it this way, without a deck.
+    static func cover(ofChapter title: String) -> String? { covers[title] }
+
     /// Which cover (in Assets, `cover_…`) belongs to which chapter, Classes 6 to 10.
     private static let covers: [String: String] = [
         "Exploration: Entering the World of Secondary Science": "cover_ch1",

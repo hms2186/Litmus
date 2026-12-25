@@ -447,6 +447,7 @@ public final class StudyProgressManager: ObservableObject {
     /// Clears the activity history (streaks, study minutes, sessions). Coins stay.
     public func clearStudyData() {
         // This device only: the caller also clears the iCloud copy (CloudBackup.clearHistory)
+        // and the saved answers (LitmusApp.eraseSavedAnswers)
         weeklyStreaks = Array(repeating: false, count: 7)
         dailyStudyMinutes = Array(repeating: 0, count: 7)
         sessions = []

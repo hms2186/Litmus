@@ -42,7 +42,9 @@ enum WidgetSync {
             guard seen.insert("\(record.subject)|\(record.chapter)").inserted,
                   let topic = CurriculumCatalog.shared.topic(withTitle: record.topic) else { continue }
             let cards = FlashcardLibrary.cards(for: topic)
-            let cover = cards.first(where: { $0.imageName != nil })?.imageName.flatMap(saveCover)
+            // The same picture as the Revise tile on Home: the chapter's cover, else the first diagram on its cards
+            let picture = DeckChapter.cover(ofChapter: topic.chapter) ?? cards.first(where: { $0.imageName != nil })?.imageName
+            let cover = picture.flatMap(saveCover)
             topics.append(LitmusRevisionTopic(id: topic.title, topic: topic.title, chapter: topic.chapter, subject: topic.subject, cover: cover, cardCount: cards.count))
             if topics.count == 6 { break }
         }
