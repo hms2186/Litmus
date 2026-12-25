@@ -477,6 +477,8 @@ Six topics, answers typed in the app (iPad Air 11-inch simulator). A small hand-
 
 **Flashcards:** the old model-written cards had invented figure citations (27 lines on 23 topics) and changed meanings. Now one sentence is summarised at a time and checked against it alone (`CardCheck`). Regenerated all 961 topics: 893 summarised, 68 textbook fallback; about 922 show two or more lines after the check. Open: 734 of 3,234 lines are over 20 words (203 over 30); some lose their subject ("In cutting, ..."); the check cannot prove meaning, and passages were not re-verified against the books. A teacher should review the cards.
 
+**Flashcards, 25 December 2026:** the cards copied textbook sentences (App Review guideline 5.2.1), so the 1,560 topics with copied lines were rewritten in own words and stored in `short_cards.json` as `rewritten`. Rewording on the device was tried first and rejected (most lines failed the checks, and some added facts), so the text was drafted by an AI assistant outside the app. No line is now a whole textbook sentence, but many still share runs of 7 or 8 words, mostly lists of terms. The cards are not teacher-reviewed, and rewording does not by itself settle 5.2.1 (diagrams, compiled passages and the quoted sentence on the review screen still come from the textbook).
+
 Backups: `ModelBackups/2026-11-30-before-unsaid-fix`, `-before-textbook-cards`, `-before-unbacked-guard`.
 
 ## 8p. Why natural answers failed; bracketed-reply fix; second vote rejected (2026-11-30)

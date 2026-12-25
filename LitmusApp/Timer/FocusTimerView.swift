@@ -468,10 +468,12 @@ public struct FocusTimerView: View {
                     Spacer(minLength: 12)
 
                     // Floating Bottom Glass Panel: "Timer Control"
-                    timerControlPanel(isShort: DeviceKind.isDuo && geo.size.width > geo.size.height)
+                    // The closed Duo held upright: the card is as wide as the header above it and sits at the foot
+                    let wide = DeviceKind.isDuo && sizeClass == .compact && geo.size.height > geo.size.width
+                    timerControlPanel(isShort: DeviceKind.isDuo && geo.size.width > geo.size.height, isWide: wide)
                         // Beside the Duo's side bar the card would otherwise run into the screen's left edge
-                        .padding(.horizontal, DeviceKind.isDuo ? 12 : 0)
-                        .padding(.bottom, DeviceKind.isDuo && geo.size.width > geo.size.height ? 12 : max(geo.safeAreaInsets.bottom, 20) + 12)
+                        .padding(.horizontal, wide ? geo.safeAreaInsets.leading + 32 : DeviceKind.isDuo ? 12 : 0)
+                        .padding(.bottom, wide || DeviceKind.isDuo && geo.size.width > geo.size.height ? 12 : max(geo.safeAreaInsets.bottom, 20) + 12)
                 }
 
                 // The checkpoint coin pops up from below, shows +1 in the middle, then flies to the coin badge
@@ -746,13 +748,13 @@ public struct FocusTimerView: View {
 
     // MARK: - Floating Bottom Panel: Timer Control (Figma 679:3566)
     /// `isShort`: the open Duo, where the card is drawn tighter so it stays under the checkpoint labels
-    private func timerControlPanel(isShort: Bool) -> some View {
+    private func timerControlPanel(isShort: Bool, isWide: Bool) -> some View {
         VStack(spacing: isShort ? 8 : 16) {
             Text("Timer Control")
                 .scaledFont(size: 28, weight: .bold)
                 .foregroundStyle(Color.white)
 
-            HStack(spacing: 24) {
+            HStack(spacing: isWide ? 16 : 24) {
                 let notStarted = focusSecondsRemaining >= Int(focusMinutes * 60)
                 let startLabel = isFocusTimerRunning ? "Pause" : (notStarted ? "Start" : "Resume")
                 Button {
@@ -769,7 +771,8 @@ public struct FocusTimerView: View {
                         .foregroundStyle(.white)
                         .contentTransition(.opacity)
                         .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: startLabel)
-                        .frame(width: 104, height: 42)
+                        .frame(width: isWide ? nil : 104, height: 42)
+                        .frame(maxWidth: isWide ? .infinity : nil)
                 }
                 .litmusProminentGlassButton()
                 .tint(AppTheme.accent)
@@ -785,7 +788,8 @@ public struct FocusTimerView: View {
                     }
                     .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(.white.opacity(0.9))
-                    .frame(width: 116, height: 42)
+                    .frame(width: isWide ? nil : 116, height: 42)
+                    .frame(maxWidth: isWide ? .infinity : nil)
                 }
                 .litmusGlassButton()
                 .disabled(sprintProgress != nil || blocker.isStrictLockActive)
@@ -801,8 +805,9 @@ public struct FocusTimerView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.horizontal, 48)
+        .padding(.horizontal, isWide ? 20 : 48)
         .padding(.vertical, isShort ? 12 : 22)
+        .frame(maxWidth: isWide ? .infinity : nil)
         .background(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(Color(red: 22/255, green: 22/255, blue: 26/255).opacity(0.92))

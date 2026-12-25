@@ -59,7 +59,8 @@ Add nothing new. Use the note's own words. Reply with the shorter note only, on 
 """
 var tried = 0, replaced = 0, why: [String: Int] = [:]
 for id in cards.keys.sorted() {
-    guard let entry = store.entriesById[id] else { continue }
+    // Rewritten cards are Litmus's own words; shortening them against the book would pull the book's wording back
+    guard cards[id]?.source != "rewritten", let entry = store.entriesById[id] else { continue }
     let sentences = NLTokenizerShim.sentences(entry.concept.cardText)
     for (index, bullet) in cards[id]!.bullets.enumerated() {
         let old = bullet.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t"))

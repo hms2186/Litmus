@@ -73,7 +73,6 @@ struct ExplainView: View {
     @State private var showWhatYouMissedView: Bool = false
     /// Short revision cards for the topic, made from its textbook passage before the sheet opens
     @State private var missedCards: [FlashcardItem] = []
-    @State private var preparingCards = false
     @State private var showAnswerSheet = false
     @State private var showHintsCarousel: Bool = false
     @State private var hintsDismissed: Bool = false
@@ -500,14 +499,6 @@ struct ExplainView: View {
         }
         .animation(.smooth(duration: 0.45), value: page)
         .animation(.smooth(duration: 0.35), value: isEvaluating)
-        .overlay {
-            if preparingCards {
-                ProgressView("Preparing your cards…")
-                    .padding(24)
-                    .litmusGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .transition(.opacity)
-            }
-        }
         .sheet(isPresented: $showAnswerSheet) { answerSheet }
         .sheet(isPresented: $showWhatYouMissedView) {
             NavigationStack {
@@ -1485,9 +1476,12 @@ struct ExplainView: View {
     // MARK: - Right Top Radio Card (Figma 1057:1533, 1057:6056)
     /// `evenHeight` gives the card one height whatever it says, for an open iPhone Duo's Explain, Sketch and Type screens
     private func radioCard(message: String, compact: Bool = false, evenHeight: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        // The closed Duo is short: the bars share the name's row and the card is tighter, so the whole character shows
+        // under it
+        let tight = compact && isCompact && DeviceKind.isDuo
+        return VStack(alignment: .leading, spacing: tight ? 8 : 12) {
             // Row 1: name and "Radio"
-            HStack(alignment: .top) {
+            HStack(alignment: tight ? .center : .top) {
                 if compact && isCompact || DeviceKind.isDuo {
                     // On a phone the name and "Radio" share one line to leave room for the page below
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -1509,11 +1503,18 @@ struct ExplainView: View {
                             .foregroundStyle(Color.white)
                     }
                 }
-                Spacer()
+                if tight {
+                    RadioEqualizerWaveformView(isRecording: isRecording || isActivelyExplaining, isActive: isRecording || voice.isSpeaking)
+                        .padding(.leading, 12)
+                } else {
+                    Spacer()
+                }
             }
             
             // Row 2: Live Animated Equalizer Waveform Bars across the card (Figma 1057:1533, 1057:6056); Sketch and Type show them too
-            RadioEqualizerWaveformView(isRecording: isRecording || isActivelyExplaining, isActive: isRecording || voice.isSpeaking)
+            if !tight {
+                RadioEqualizerWaveformView(isRecording: isRecording || isActivelyExplaining, isActive: isRecording || voice.isSpeaking)
+            }
             
             // Row 3: Radio Message Quote
             // The whole line is laid out from the start and the words appear in place as they are spoken, so the card never resizes
@@ -1532,7 +1533,8 @@ struct ExplainView: View {
                 RadioLine(maxHeight: (compact && isCompact ? 112 : 144) * max(1, textScale)) { line }
             }
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.vertical, tight ? 10 : 16)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
@@ -1602,7 +1604,7 @@ struct ExplainView: View {
         VStack(alignment: .leading, spacing: 0) {
             topicHeading(size: 22)
                 .padding(.horizontal, 20)
-                .padding(.top, Self.canvasTopInset - 66)
+                .padding(.top, DeviceKind.isDuo ? 24 : Self.canvasTopInset - 66)
             radioCard(message: debriefRadioMessage, compact: true)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16)
@@ -1620,14 +1622,15 @@ struct ExplainView: View {
             debriefButtons
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
-                .padding(.bottom, 24)
+                .padding(.bottom, DeviceKind.isDuo ? 12 : 24)
         }
+        // Nothing hides them on the way out: when the Duo opens or closes, the leaving layout goes after the new one has
+        // appeared, and that left the review blank
         .onAppear {
             debriefShown = false
             expandedRows = []
-            withAnimation(.smooth(duration: 0.5)) { debriefShown = true }
+            Task { @MainActor in withAnimation(.smooth(duration: 0.5)) { debriefShown = true } }
         }
-        .onDisappear { debriefShown = false }
     }
 
     /// Laid out as the session summary is, so the two read as one pair of screens: the topic heading, then the big card on
@@ -1691,12 +1694,13 @@ struct ExplainView: View {
                 .accessibilityHidden(true)
             }
         }
+        // Nothing hides them on the way out: when the Duo opens or closes, the leaving layout goes after the new one has
+        // appeared, and that left the review blank
         .onAppear {
             debriefShown = false
             expandedRows = []
-            withAnimation(.smooth(duration: 0.5)) { debriefShown = true }
+            Task { @MainActor in withAnimation(.smooth(duration: 0.5)) { debriefShown = true } }
         }
-        .onDisappear { debriefShown = false }
     }
 
     /// Try again and Get Hints (or Session Summary), below the card like the session summary's buttons, so the card's
@@ -1945,7 +1949,7 @@ struct ExplainView: View {
         return VStack(alignment: .leading, spacing: 0) {
             topicHeading(size: 22)
                 .padding(.horizontal, 20)
-                .padding(.top, Self.canvasTopInset - 66)
+                .padding(.top, DeviceKind.isDuo ? 24 : Self.canvasTopInset - 66)
             radioCard(message: "“\(summaryRadioLine)”", compact: true)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16)
@@ -2343,18 +2347,13 @@ struct ExplainView: View {
                 // "Accept" (Official Apple Bordered Prominent)
                 Button("Accept") {
                     showRewardActionSheet = false
-                    preparingCards = true
-                    Task {
-                        // The chapter's own passage is the context, so the cards hold textbook facts, not guesses
-                        let passage = engineConcept?.cardText ?? ""
-                        // ...and the ideas the engine found missing or wrong, so the cards target the gaps
-                        let report = feedback.decision?.report
-                        let gaps = (report?.missing ?? []) + (report?.corrections ?? [])
-                        missedCards = await OnDeviceFlashcardGenerator.shared.generateFlashcards(
-                            topic: activeTopicTitle, contextText: passage, subject: topic.subject, focus: gaps)
-                        preparingCards = false
-                        withAnimation { showWhatYouMissedView = true }
-                    }
+                    // The topic's own deck lines, those about the ideas the engine found missing or wrong first
+                    let report = feedback.decision?.report
+                    let gaps = (report?.missing ?? []) + (report?.corrections ?? [])
+                    missedCards = engineConcept.map {
+                        ShortCards.reviewCards(conceptId: $0.conceptId, topic: activeTopicTitle, passage: $0.cardText, focus: gaps)
+                    } ?? []
+                    withAnimation { showWhatYouMissedView = true }
                 }
                 .litmusProminentGlassButton()
                 .buttonBorderShape(.capsule)

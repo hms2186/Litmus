@@ -10,7 +10,7 @@ Written 11 December 2026 as a plan, before the content existed. The Class 6 to 8
 | Textbook quote check | Done: every evidence quote of all 149 chapters was found in the textbook text listed in `Curriculum/pdf_sources.json` |
 | Phrase rules (step 4) | Done: 1,209 derived rules passed the gate and were added |
 | Engine, grader, app-flow and maintenance tests (step 7) | Passed |
-| Study cards | No hand-made short cards yet: a card shows the textbook's own sentences, including every one needed to pass |
+| Study cards | Own-words cards in `short_cards.json`, as for Classes 9 and 10; not yet read by a teacher |
 | Grading prompt role line | Not changed: it still says "Class 9 and 10"; each topic's own instructions name its class |
 | Chapter covers and diagrams | Missing for Class 6 to 8: chapters show a plain book picture |
 | Held-out set per class (step 6) | Not written. Answers made for testing and answers from study sites were tried on 2026-12-12 (`MODEL_REPORT.md` 8zd); nothing yet measures real Class 6 to 8 student speech |

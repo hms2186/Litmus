@@ -27,7 +27,7 @@ Xcode builds a folder into the app **as a whole** (the folders `LitmusApp/`, `Li
 | `LitmusApp/Resources/Chapters/` | 149 authored chapters (`ncert_*.json`; Class 6 to 8 in `Class 6/` to `Class 8/`). The app reads them for topics and cards, and the compiler builds `Compiled/` from them. **This is where lessons are edited.** | Yes |
 | `LitmusApp/Resources/Evaluation/drift_set.json` | The 30 answers of the drift check | Yes |
 | `LitmusApp/Assets.xcassets`, `Logo_Litmus.icon` | Images, colours and the app icon (the bulk of the app) | Yes |
-| `LitmusApp/short_cards.json` | The short flashcard sentences. Built by `Tools/short_cards` | Yes |
+| `LitmusApp/short_cards.json` | The flashcard sentences, written in the app's own words. `Tools/short_cards` only fills missing topics | Yes |
 | `LitmusApp/LightsOut.mp3`, `f1_radio_notification.mp3` | Timer sounds | Yes |
 | `LitmusApp/redox_electrolysis.png` | Named in `short_cards.json` and `ncert_science_10_ch1.json`. No Swift file loads it by name | Check before touching |
 | `LitmusApp/Info.plist`, `PrivacyInfo.xcprivacy` | App settings and privacy declaration | Yes |

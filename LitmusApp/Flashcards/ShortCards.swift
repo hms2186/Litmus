@@ -1,9 +1,9 @@
 //
 //  ShortCards.swift
-//  The few-bullet text of each deck card. short_cards.json is made offline by Tools/short_cards/run.sh with the same
-//  on-device model the Explain screen uses. Each bullet is checked again here, with the same `CardCheck`, before it is
-//  shown. A concept with fewer than two bullets left shows whole sentences of its passage instead: the first ones, and
-//  any later one that holds something the learner needs to say to pass.
+//  The few-bullet text of each deck card, from short_cards.json. Cards marked "rewritten" are written in Litmus's own
+//  words, not the textbook's, and are shown as they are: they need a teacher's read, not a word-match check.
+//  Any other card was made offline by Tools/short_cards/run.sh with the on-device model. Its bullets are checked again
+//  here with `CardCheck`, and a concept with fewer than two bullets left shows whole sentences of its passage instead.
 //
 
 import Foundation
@@ -27,19 +27,39 @@ nonisolated enum ShortCards {
     static func text(conceptId: String, label: String, passage: String, mustHold: [String] = []) -> (body: String, terms: [String]) {
         let passage = withoutFigureReferences(passage)
         let sentences = NLTokenizerShim.sentences(passage)
-        var bullets = (all[conceptId]?.bullets ?? []).filter {
-            CardCheck.holds($0.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t")), in: sentences)
+        let card = all[conceptId]
+        var bullets = card?.bullets ?? []
+        if card?.source != "rewritten" {
+            bullets = bullets.filter { CardCheck.holds($0.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t")), in: sentences) }
+            if bullets.count < 2 {
+                bullets = passageSentences(sentences, mustHold: mustHold)
+            }
         }
-        let terms = all[conceptId]?.terms ?? []
-        if bullets.count < 2 {
-            bullets = passageSentences(sentences, mustHold: mustHold)
-        }
+        let terms = card?.terms ?? []
         let lines = bullets.map { line -> String in
             var text = line.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t"))
             if let last = text.last, !".!?…".contains(last) { text += "." }
             return text
         }
         return (lines.isEmpty ? passage : lines.joined(separator: " "), terms)
+    }
+
+    /// The review's "what you missed" cards: the deck card's lines, those nearest the missed ideas first, three to a card
+    static func reviewCards(conceptId: String, topic: String, passage: String, focus: [String]) -> [FlashcardItem] {
+        let body = text(conceptId: conceptId, label: topic, passage: passage).body
+        let wanted = Set(focus.flatMap(CardCheck.tokens).filter { $0.count >= 4 })
+        let lines = NLTokenizerShim.sentences(body).enumerated()
+            .map { (index: $0.offset, line: $0.element, shared: Set(CardCheck.tokens($0.element)).intersection(wanted).count) }
+            .sorted { ($0.shared, -$0.index) > ($1.shared, -$1.index) }
+            .map(\.line)
+        return stride(from: 0, to: lines.count, by: 3).enumerated().map { number, start in
+            FlashcardItem(
+                id: "review_\(conceptId)_\(number + 1)",
+                title: number == 0 ? topic.split(separator: " ").prefix(4).joined(separator: " ") : "Key points \(number + 1)",
+                content: lines[start..<min(start + 3, lines.count)].map { "• " + $0 }.joined(separator: "\n"),
+                promptQuestion: "Explain \(topic) in your own words."
+            )
+        }
     }
 
     /// The textbook's pointers to its own figures ("(Fig. 3.14)", "as shown in Fig. 6.14 a"), taken out: the figure is not
@@ -59,7 +79,7 @@ nonisolated enum ShortCards {
 
     /// The textbook's own sentences, whole, in the textbook's order: the first few that a card holds comfortably, then
     /// each later one that is needed for a phrase not yet on the card (a phrase may run over two sentences).
-    static func passageSentences(_ sentences: [String], mustHold: [String]) -> [String] {
+    private static func passageSentences(_ sentences: [String], mustHold: [String]) -> [String] {
         var chosen = IndexSet()
         var length = 0
         for (index, sentence) in sentences.enumerated().prefix(3) {
