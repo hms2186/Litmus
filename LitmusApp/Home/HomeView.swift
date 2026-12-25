@@ -280,9 +280,16 @@ struct HomeView: View {
             } else if isPhoneWidth {
                 // A phone has no room for the two side by side: Revise as a full-width square, Study analysis under it
                 VStack(spacing: 24) {
-                    reviseCard
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(1, contentMode: .fit)
+                    if isDuoSideways {
+                        // A full-width square is taller than the closed Duo's screen on its side
+                        reviseCard
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 300)
+                    } else {
+                        reviseCard
+                            .frame(maxWidth: .infinity)
+                            .aspectRatio(1, contentMode: .fit)
+                    }
                     studyAnalysisCard
                         .frame(height: 420)
                 }
@@ -311,6 +318,7 @@ struct HomeView: View {
     /// A phone-sized width (iPhone, or a very narrow iPad window): the bottom cards stack instead of sitting side by side.
     private var isPhoneWidth: Bool { screenWidth < 600 }
     private var isDuoClosed: Bool { DeviceKind.isDuo && isPhoneWidth }
+    private var isDuoSideways: Bool { isDuoClosed && isPhoneLandscape }
 
     /// An iPhone turned sideways is wide (so the iPad drawing is used) but only about 400 points tall. Its headings take the phone
     /// sizes too, so Home reads at the same size as every other screen instead of at the larger iPad size.
@@ -1022,6 +1030,8 @@ struct HomeView: View {
                     // Never lower than the page dots, which the system draws at one size however far the card is scaled down
                     .padding(.bottom, max(d(44), 48))
                     .allowsHitTesting(false)
+                    // Sideways on the Duo each page writes it beside the cover instead
+                    .opacity(isDuoSideways ? 0 : 1)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(red: 0.07, green: 0.07, blue: 0.08))
@@ -1044,7 +1054,27 @@ struct HomeView: View {
 
     private func revisePage(title: String, subtitle: String, image: String?) -> some View {
         Group {
-            if let image {
+            if isDuoSideways, let image {
+                // The closed Duo on its side: the whole cover, with the chapter and REVISE beside it
+                HStack(spacing: 20) {
+                    Image(image).resizable().scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(title)
+                            .scaledFont(size: 22, weight: .bold)
+                            .foregroundStyle(.white)
+                            .lineLimit(4)
+                            .minimumScaleFactor(0.7)
+                        reviseWord
+                            .padding(.horizontal, 16).padding(.vertical, 8)
+                            .background(Color.white.opacity(0.14), in: Capsule())
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                // The page dots run along the foot
+                .padding(EdgeInsets(top: 16, leading: 16, bottom: 44, trailing: 16))
+            } else if let image {
                 // The cover fills the whole banner
                 Color.clear.overlay(alignment: .bottom) { Image(image).resizable().scaledToFill() }
                     .clipped()
@@ -1140,24 +1170,31 @@ struct HomeView: View {
         let bar = GoalBar(fraction: fraction)
         // Headed like Study activity: the icon and title on the left, the time studied on the right, then the progress
         return VStack(alignment: .leading, spacing: isPhoneWidth ? 16 : d(10)) {
+            // The closed Duo on its side puts this card beside the greeting, too narrow for the title and the time on one
+            // line: there the time goes under the title
+            let narrow = DeviceKind.isDuo && isPhoneLandscape && screenWidth < 750
+            let heading = narrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 8))
             HStack(spacing: 12) {
                 Image(systemName: "target")
                     .font(.system(size: usesPhoneTextSizes ? 26 : d(28), weight: .bold))
                     .foregroundStyle(AppTheme.goalColor(fraction))
                 // On a phone the type follows the HIG scale: a 28 pt title, the 17 pt body size for the time studied, and the
                 // percentage as the figure of the tile
+                heading {
                 Text("Daily goal")
                     .scaledFont(size: usesPhoneTextSizes ? 28 : d(32), weight: .semibold)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
+                if !narrow { Spacer(minLength: 0) }
                 Text(summary)
                     .scaledFont(size: usesPhoneTextSizes ? 17 : 15, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                }
+                if narrow { Spacer(minLength: 0) }
             }
             HStack(spacing: 18) {
                 Text("\(percent)%")

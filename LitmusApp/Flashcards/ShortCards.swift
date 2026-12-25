@@ -59,7 +59,7 @@ nonisolated enum ShortCards {
 
     /// The textbook's own sentences, whole, in the textbook's order: the first few that a card holds comfortably, then
     /// each later one that is needed for a phrase not yet on the card (a phrase may run over two sentences).
-    private static func passageSentences(_ sentences: [String], mustHold: [String]) -> [String] {
+    static func passageSentences(_ sentences: [String], mustHold: [String]) -> [String] {
         var chosen = IndexSet()
         var length = 0
         for (index, sentence) in sentences.enumerated().prefix(3) {

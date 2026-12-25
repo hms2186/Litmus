@@ -338,12 +338,12 @@ struct AvatarPicker: View {
             .toolbar {
                 // Cancel leaves the picture as it was; Done keeps the one chosen
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    SheetCancelButton {
                         if let original { selection = original }
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.fontWeight(.semibold) }
+                ToolbarItem(placement: .confirmationAction) { SheetDoneButton { dismiss() } }
             }
         }
         // White, not the app's blue: Cancel and Done both read as white text on the system's glass
@@ -595,5 +595,31 @@ private struct ProfilePickerPanel: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.pressSpring)
+    }
+}
+
+/// A sheet's Cancel and Done. The iPhone Duo keeps text buttons in a horizontal bar and asks for symbols wherever one
+/// works (HIG: Designing for iPhone Duo), so there they are a cross and a tick that move to the side with the other controls
+struct SheetCancelButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        if DeviceKind.isDuo {
+            Button("Cancel", systemImage: "xmark", action: action).tint(.white)
+        } else {
+            Button("Cancel", action: action)
+        }
+    }
+}
+
+struct SheetDoneButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        if DeviceKind.isDuo {
+            Button("Done", systemImage: "checkmark", action: action).tint(AppTheme.accent)
+        } else {
+            Button("Done", action: action).fontWeight(.semibold)
+        }
     }
 }

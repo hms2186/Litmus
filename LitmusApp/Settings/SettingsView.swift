@@ -752,14 +752,21 @@ struct AboutYouView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Every recent session in a sheet: a plain list under a title, closed with Done
+    /// Every recent session in a sheet: a plain list under a title, closed with Close
     private var allSessionsSheet: some View {
         NavigationStack {
             List(progress.sessions.prefix(30)) { record in sessionRow(record).listRowBackground(Color.white.opacity(0.08)) }
                 .scrollContentBackground(.hidden)
                 .navigationTitle("Recent Sessions")
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showAllSessions = false } } }
+                // Only a list to read, so it closes with Close on the leading edge (HIG: Sheets)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .cancel) { showAllSessions = false } label: { Image(systemName: "xmark") }
+                            .tint(.white)
+                            .accessibilityLabel("Close")
+                    }
+                }
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
@@ -805,9 +812,12 @@ struct AboutYouView: View {
                 Text("How much time do you want to study every day?")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("A day counts toward your streak once you reach it.")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.7))
+                    // Whole, on as many lines as it needs: the closed Duo cut it off with "…"
+                    .fixedSize(horizontal: false, vertical: true)
                 Picker("Daily Study Time", selection: $dailyGoal) {
                     ForEach(DailyGoalChoices.choices(including: goalAtOpen ?? dailyGoal), id: \.self) { minutes in
                         Text(DailyGoalChoices.label(minutes)).tag(minutes)
@@ -825,12 +835,12 @@ struct AboutYouView: View {
                 // Cancel on the left puts the goal back as it was when the sheet opened; Done on the right keeps the one chosen
                 // (the wheel changes it as it turns, so Cancel has something to undo)
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    SheetCancelButton {
                         if let goalAtOpen { dailyGoal = goalAtOpen }
                         editingGoal = false
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { editingGoal = false } }
+                ToolbarItem(placement: .confirmationAction) { SheetDoneButton { editingGoal = false } }
             }
             .onAppear { goalAtOpen = dailyGoal }
         }

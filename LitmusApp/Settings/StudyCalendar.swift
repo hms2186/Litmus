@@ -112,6 +112,9 @@ struct StudyCalendarSheet: View {
         return calendar.date(byAdding: .month, value: monthOffset, to: thisMonth) ?? thisMonth
     }
 
+    /// The closed Duo on its side: the column beside the month is narrower there, so the days keep room for their names
+    private var shortDuo: Bool { DeviceKind.isDuo && verticalSizeClass == .compact }
+
     private var weekdaySymbols: [String] {
         let symbols = calendar.shortWeekdaySymbols
         let first = calendar.firstWeekday - 1
@@ -155,10 +158,10 @@ struct StudyCalendarSheet: View {
                                 dayDetail.fixedSize(horizontal: false, vertical: true)
                             }
                         }
-                        .frame(width: 300)
+                        .frame(width: shortDuo ? 224 : 300)
                         monthGrid.frame(maxHeight: .infinity)
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, shortDuo ? 12 : 20)
                 } else {
                     // In a scroll view, so the month starts under the title bar whatever height the sheet first offers:
                     // a page sheet opened on an iPad on its side offered too little and pushed the month up behind the bar.
@@ -169,7 +172,9 @@ struct StudyCalendarSheet: View {
                                 header.padding(.horizontal, 20)
                                 FreezeBadge(count: progress.freezesAvailable, streak: progress.streakDays).padding(.horizontal, 20)
                                 // The month grid fills the sheet's width, as in Apple's Calendar
-                                monthGrid.padding(.horizontal, 12)
+                                // On the Duo and iPad it keeps the same margins as the cards above and below it; a narrow
+                                // phone gives the days the extra width
+                                monthGrid.padding(.horizontal, UIDevice.current.userInterfaceIdiom == .phone && !DeviceKind.isDuo ? 12 : 20)
                                 dayDetail.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20)
                             }
                             .frame(height: max(sheet.size.height, roomNeeded), alignment: .top)
@@ -178,7 +183,8 @@ struct StudyCalendarSheet: View {
                     }
                 }
             }
-            .padding(.bottom, 16)
+            // The closed Duo's sheet scrolls, so it runs to the bottom edge instead of cutting the day's card short of it
+            .padding(.bottom, DeviceKind.isDuo ? 0 : 16)
             .navigationTitle("Calendar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -260,7 +266,7 @@ struct StudyCalendarSheet: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.trailing, 10)
+                    .padding(.trailing, shortDuo ? 4 : 10)
                     .padding(.vertical, 6)
             }
         }
@@ -301,10 +307,12 @@ struct StudyCalendarSheet: View {
 
     /// One dot for each topic studied (up to three), drawn just below the day number
     @ViewBuilder
-    private func topicDots(count: Int, show: Bool) -> some View {
+    private func topicDots(count: Int, show: Bool, flame: Bool = false) -> some View {
         if show {
             HStack(spacing: 3) {
-                ForEach(0..<min(count, 3), id: \.self) { _ in
+                if flame { goalFlame.scaleEffect(0.8).frame(width: 11, height: 8) }
+                // Two dots beside the flame: with three the row ran to the edge of a phone's day
+                ForEach(0..<min(count, flame ? 2 : 3), id: \.self) { _ in
                     Circle().fill(topicChip).frame(width: 6, height: 6)
                 }
             }
@@ -323,7 +331,8 @@ struct StudyCalendarSheet: View {
         let reached = !isFuture && progress.goalProgress(on: day).met
         let beyondRange = day < oldestAllowed
         // The 1st of a month (and the first cell) carry the month too: "1 Nov", "1 Dec"
-        let showsMonth = isFirstCell || calendar.component(.day, from: day) == 1
+        // A narrow day on the Duo shows the number alone: "29 Nov" was cut to "29..."
+        let showsMonth = (isFirstCell || calendar.component(.day, from: day) == 1) && !(DeviceKind.isDuo && cellWidth < 56)
         let number = showsMonth ? day.formatted(.dateTime.day().month(.abbreviated)) : day.formatted(.dateTime.day())
         return Button {
             guard !isFuture, !beyondRange else { return }
@@ -348,7 +357,7 @@ struct StudyCalendarSheet: View {
                             else if isSelected { Circle().fill(Color.white.opacity(0.22)) }
                         }
                         // The dots sit centred under the day number (as in Apple's Calendar), not at the cell's edge
-                        .overlay(alignment: .bottom) { topicDots(count: topics.count, show: cellWidth < 90) }
+                        .overlay(alignment: .bottom) { topicDots(count: topics.count, show: cellWidth < 90, flame: reached && cellWidth < 60) }
                     if circled && showsMonth {
                         Text(day.formatted(.dateTime.month(.abbreviated)))
                             .scaledFont(size: 17, weight: isToday ? .semibold : .regular)
@@ -380,9 +389,10 @@ struct StudyCalendarSheet: View {
             }
             .padding(.top, 5)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            // In the corner on its own, level with the number, so it never changes how wide a day is
+            // In the corner on its own, level with the number, so it never changes how wide a day is. A phone's cells are
+            // too narrow for that (it ran into today's circle), so there the flame sits under the number with the dots
             .overlay(alignment: .topLeading) {
-                if reached { goalFlame.padding(.leading, 7).padding(.top, 5 + 8) }
+                if reached && cellWidth >= 60 { goalFlame.padding(.leading, 7).padding(.top, 5 + 8) }
             }
             .clipped()
             .contentShape(Rectangle())
@@ -418,10 +428,12 @@ struct StudyCalendarSheet: View {
         let record = progress.record(for: day)
         let concepts = record?.explained.count ?? 0
         return VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            // In the narrow column the count goes under the date
+            let heading = shortDuo ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout())
+            heading {
                 Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                     .scaledFont(size: 18, weight: .semibold).foregroundStyle(.white)
-                Spacer()
+                if !shortDuo { Spacer() }
                 if concepts > 0 {
                     Text("\(concepts) \(concepts == 1 ? "concept" : "concepts") explained")
                         .scaledFont(size: 14).foregroundStyle(.white.opacity(0.7))
@@ -439,7 +451,7 @@ struct StudyCalendarSheet: View {
                         ForEach(topics, id: \.self) { topic in
                             HStack(spacing: 8) {
                                 Circle().fill(topicChip).frame(width: 8, height: 8)
-                                Text(topic).scaledFont(size: 16).foregroundStyle(.white).lineLimit(1)
+                                Text(topic).scaledFont(size: 16).foregroundStyle(.white).lineLimit(shortDuo ? 2 : 1)
                             }
                         }
                     }
@@ -467,6 +479,12 @@ struct WeekStudySheet: View {
     @Environment(\.appReduceMotion) private var reduceMotion
 
     private let calendar = Calendar.current
+    /// The sheet's size now, and its height at rest (half), which tell how far it has been pulled up
+    @State private var sheetSize = CGSize.zero
+    @State private var restHeight: CGFloat = 0
+
+    /// 0 at half height, 1 once pulled up by 120 pt: how much of the right-hand column the week has to leave free
+    private var pulledUp: CGFloat { min(1, max(0, (sheetSize.height - restHeight) / 120)) }
 
     private var week: [Date] {
         let start = Calendar(identifier: .gregorian).dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
@@ -475,14 +493,26 @@ struct WeekStudySheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 4) {
-                    ForEach(week, id: \.self) { day in dayCell(day) }
+            GeometryReader { sheet in
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 4) {
+                        ForEach(week, id: \.self) { day in dayCell(day) }
+                    }
+                    ScrollView(showsIndicators: false) { detail }
                 }
-                ScrollView(showsIndicators: false) { detail }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                // The closed Duo keeps a column free on the right. At half height only Close is up there, so the week is
+                // centred on the whole sheet; pulled up, Close and the status bar run down that side, so the week draws
+                // in from them, in step with the finger rather than jumping when the drag ends
+                .padding(.trailing, DeviceKind.isDuo ? sheet.safeAreaInsets.trailing * pulledUp : 0)
+                .ignoresSafeArea(.container, edges: DeviceKind.isDuo ? .horizontal : [])
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                // A new width (folded or unfolded) starts again from the height it has then
+                restHeight = size.width == sheetSize.width ? min(restHeight, size.height) : size.height
+                sheetSize = size
+            }
             .navigationTitle("This Week")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

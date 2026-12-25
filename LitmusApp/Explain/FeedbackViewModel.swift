@@ -211,10 +211,9 @@ final class FeedbackViewModel: ObservableObject {
     /// The Radio Box line before the first answer when there is earlier work to revisit.
     func reviewPrompt(for topic: NCERTTopic) -> String? {
         guard let entry = CompiledCurriculumStore.shared.entry(forLabel: topic.title) else { return nil }
-        if let reviewCard {
-            return "Let's revisit \(reviewCard.conceptLabel). Here's what you said on \(reviewCard.answeredOn.formatted(date: .abbreviated, time: .omitted))."
-        }
-        if revisitPending {
+        // An earlier answer is not on screen yet (the review screen offers it if this one is not right), so the line
+        // does not say it is
+        if reviewCard != nil || revisitPending {
             return "Let's quickly revisit \(entry.concept.label). \(entry.concept.probe)"
         }
         return nil
@@ -234,10 +233,7 @@ final class FeedbackViewModel: ObservableObject {
         let concept = activeEntry?.concept
         switch machine.state {
         case .ready:
-            if let reviewCard {
-                return "Let's revisit \(reviewCard.conceptLabel). Here's what you said on \(reviewCard.answeredOn.formatted(date: .abbreviated, time: .omitted))."
-            }
-            if revisitPending {
+            if reviewCard != nil || revisitPending {
                 return "Let's quickly revisit \(concept?.label ?? "this concept"). \(concept?.probe ?? "")"
             }
             return concept?.probe ?? ""

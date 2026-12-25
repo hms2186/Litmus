@@ -783,7 +783,7 @@ struct ExplainView: View {
                         // pushing the card off the edge
                         .frame(maxWidth: .infinity, alignment: .topLeading)
                         VStack(alignment: .trailing, spacing: 14) {
-                            radioCard(message: currentRadioMessage ?? "")
+                            radioCard(message: currentRadioMessage ?? "", evenHeight: DeviceKind.isDuo && !isListeningStage)
                                 .frame(width: DeviceKind.isDuo ? 300 : 330)
                                 // It names the topic, so the tour keeps it readable while the learner starts explaining
                                 .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
@@ -820,9 +820,10 @@ struct ExplainView: View {
         // Laid over a clear screen-sized frame, so the filled picture never widens the layout around it
         // (on a tall, narrow phone it would otherwise push the panels off both edges)
         GeometryReader { geo in
-            // An iPhone Duo's side bar takes one edge: the character stands in the middle of what is left, over the dock,
-            // and the picture is drawn a little larger so it still reaches under the bar
-            let lean = DeviceKind.isDuo ? geo.safeAreaInsets.trailing - geo.safeAreaInsets.leading : 0
+            // An open iPhone Duo's side bar takes one edge: the character stands in the middle of what is left, over the
+            // dock, and the picture is drawn a little larger so it still reaches under the bar. Closed, it keeps its own size,
+            // as on an iPhone, and only stands lower so the radio card clears its face
+            let lean = DeviceKind.isDuo && !isCompact ? geo.safeAreaInsets.trailing - geo.safeAreaInsets.leading : 0
             Color.clear
                 .overlay {
                     EngineerAvatarView(pose: isListeningStage ? .listening : .idle, isSpeaking: voice.isSpeaking, layout: .fill)
@@ -1362,7 +1363,7 @@ struct ExplainView: View {
 
             // The engineer's radio box is a note on the canvas, which can be dragged anywhere on it; it names the topic and is read aloud
             FreeformNote(alignment: .topTrailing) {
-                radioCard(message: currentRadioMessage ?? "“\(stageRadioMessage)”", compact: true)
+                radioCard(message: currentRadioMessage ?? "“\(stageRadioMessage)”", compact: true, evenHeight: DeviceKind.isDuo)
                     .frame(width: DeviceKind.isDuo ? 300 : 340)
             }
             }
@@ -1482,7 +1483,8 @@ struct ExplainView: View {
     }
     
     // MARK: - Right Top Radio Card (Figma 1057:1533, 1057:6056)
-    private func radioCard(message: String, compact: Bool = false) -> some View {
+    /// `evenHeight` gives the card one height whatever it says, for an open iPhone Duo's Explain, Sketch and Type screens
+    private func radioCard(message: String, compact: Bool = false, evenHeight: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             // Row 1: name and "Radio"
             HStack(alignment: .top) {
@@ -1520,7 +1522,15 @@ struct ExplainView: View {
                 .scaledFont(size: isCompact || DeviceKind.isDuo ? 17 : 19, weight: .medium)
             // The card is as tall as its line, up to about six lines. A longer one scrolls inside it, with the scroll bar
             // shown so that it is clear there is more to read; so does any line when there is less room than that
-            RadioLine(maxHeight: (compact && isCompact ? 112 : 144) * max(1, textScale)) { line }
+            if evenHeight {
+                // Four lines' room; a longer line is set a little smaller instead of making the card taller
+                line.lineLimit(6)
+                    .minimumScaleFactor(0.75)
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    .frame(height: 86 * max(1, textScale), alignment: .topLeading)
+            } else {
+                RadioLine(maxHeight: (compact && isCompact ? 112 : 144) * max(1, textScale)) { line }
+            }
         }
         .padding(16)
         .litmusGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -1930,7 +1940,9 @@ struct ExplainView: View {
     /// The session summary on an iPhone: heading, radio card, the two times side by side, coins and streak on one line,
     /// the Key Ideas card taking the rest, and three buttons that share the width.
     private var phoneSummaryContent: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        // The closed iPhone Duo is shorter than an iPhone, so the tiles and margins give their height to Key Ideas
+        let tileHeight: CGFloat = DeviceKind.isDuo ? 64 : 76
+        return VStack(alignment: .leading, spacing: 0) {
             topicHeading(size: 22)
                 .padding(.horizontal, 20)
                 .padding(.top, Self.canvasTopInset - 66)
@@ -1939,8 +1951,8 @@ struct ExplainView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
             HStack(spacing: 10) {
-                timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
-                timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: 76, timeSize: 26, labelSize: 13)
+                timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
+                timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
@@ -1969,8 +1981,8 @@ struct ExplainView: View {
                 phoneSummaryButton("Done", style: .main) { onDone() }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 14)
-            .padding(.bottom, 24)
+            .padding(.top, DeviceKind.isDuo ? 12 : 14)
+            .padding(.bottom, DeviceKind.isDuo ? 12 : 24)
         }
     }
 
@@ -1983,7 +1995,8 @@ struct ExplainView: View {
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: 48)
+                // The Duo's glass button adds its own padding round the label: 36 makes it the usual 50 pt large button
+                .frame(maxWidth: .infinity, minHeight: DeviceKind.isDuo ? 36 : 48)
         }
         .litmusGlassStyle(prominent: style == .main)
         .buttonBorderShape(.capsule)

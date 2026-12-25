@@ -133,6 +133,8 @@ struct DeckCarousel: View {
     /// The key pitfall is open: the bulb is filled and glows.
     var bulbOn = false
     var onBulb: () -> Void = {}
+    /// A short screen has no room under the card, so the speed slider sits over its foot
+    var sliderOnCard = false
 
     @StateObject private var narrator = CardNarrator()
     @State private var zoomed: ZoomImage?
@@ -186,10 +188,11 @@ struct DeckCarousel: View {
         .scaledFont(size: 19)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .frame(maxWidth: 440)
+        // On the Duo the slider is as wide as the card, so their sides line up, and sits midway to the note under it
+        .frame(maxWidth: DeviceKind.isDuo ? size.width * scale - (sliderOnCard ? 24 : 0) : 440)
         .litmusGlass(in: Capsule())
-        .padding(.horizontal, 16)
-        .padding(.bottom, -56)
+        .padding(.horizontal, DeviceKind.isDuo ? 0 : 16)
+        .padding(.bottom, sliderOnCard ? 30 : (DeviceKind.isDuo ? -44 : -56))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Reading speed")
     }
@@ -219,7 +222,9 @@ struct DeckCarousel: View {
             },
             onEnlarge: { narrator.stop(); showsRate = false; enlarged = card },
             onZoom: { if let name = card.imageName { zoomed = ZoomImage(name: name, title: card.title) } },
-            onBulb: onBulb
+            onBulb: onBulb,
+            covered: sliderOnCard && selected && showsRate,
+            short: sliderOnCard
         )
         .equatable()
         // Only the card itself is the zoom's source; on the whole strip it would clip the cards beside the front one
@@ -301,10 +306,14 @@ private struct DeckCardFace: View, Equatable {
     let onEnlarge: () -> Void
     let onZoom: () -> Void
     let onBulb: () -> Void
+    /// The speed slider is lying over the foot of this card
+    var covered = false
+    /// The closed Duo on its side: the card fills a wide, short screen
+    var short = false
 
     nonisolated static func == (a: DeckCardFace, b: DeckCardFace) -> Bool {
         a.card.id == b.card.id && a.position == b.position && a.count == b.count && a.selected == b.selected && a.size == b.size
-            && a.showsBulb == b.showsBulb && a.bulbOn == b.bulbOn && a.showsEnlarge == b.showsEnlarge && a.reading == b.reading && a.spokenRange == b.spokenRange
+            && a.covered == b.covered && a.short == b.short && a.showsBulb == b.showsBulb && a.bulbOn == b.bulbOn && a.showsEnlarge == b.showsEnlarge && a.reading == b.reading && a.spokenRange == b.spokenRange
     }
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 34, style: .continuous) }
@@ -321,19 +330,27 @@ private struct DeckCardFace: View, Equatable {
             .clipShape(shape)
     }
 
+    /// Under the corner buttons on a phone's tall card; beside them where the card is wide, as on the Duo on its side
+    private var titleUnderButtons: Bool { sizeClass == .compact && !short }
+    private var titleSize: CGFloat {
+        if short { return 22 }
+        return sizeClass == .compact || DeviceKind.isDuo ? 26 : 32
+    }
+
     private var content: some View {
         VStack(spacing: 14) {
             ZStack(alignment: .topTrailing) {
                 Text(card.title)
-                    .scaledFont(size: sizeClass == .compact ? 26 : 32, weight: .medium)
+                    .scaledFont(size: titleSize, weight: .medium)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
                     .minimumScaleFactor(0.7)
-                    // Clear of the two round buttons in the corner: beside them on iPad, under them on a phone
-                    .padding(.leading, sizeClass == .compact ? 8 : (showsEnlarge ? 44 : 62))
-                    .padding(.trailing, sizeClass == .compact ? 8 : (showsEnlarge ? 132 : 62))
-                    .padding(.top, sizeClass == .compact ? 56 : 0)
+                    // Clear of the two round buttons in the corner: beside them on iPad, under them on a phone. The open
+                    // Duo's card is narrower than an iPad's, so there the title keeps equal margins and stays centred
+                    .padding(.leading, titleUnderButtons ? 8 : (showsEnlarge ? (DeviceKind.isDuo ? 122 : 44) : 62))
+                    .padding(.trailing, titleUnderButtons ? 8 : (showsEnlarge ? (DeviceKind.isDuo ? 122 : 132) : 62))
+                    .padding(.top, titleUnderButtons ? 56 : 0)
                     .frame(maxWidth: .infinity)
                 // Laid out on every card (so a card moving to the front does not shift), but only the front one shows them
                 Group {
@@ -361,7 +378,8 @@ private struct DeckCardFace: View, Equatable {
                         .buttonBorderShape(.circle)
                         .accessibilityLabel(reading ? "Stop reading this card" : "Read this card aloud")
                     }
-                    .offset(x: 6, y: -8)
+                    // On the Duo the buttons sit as far from the card's side as from its top
+                    .offset(x: DeviceKind.isDuo ? 0 : 6, y: -8)
                     .opacity(selected ? 1 : 0)
                     .allowsHitTesting(selected)
                     .accessibilityHidden(!selected)
@@ -373,32 +391,37 @@ private struct DeckCardFace: View, Equatable {
             // The same text view on every card, so a card coming to the front keeps its wrapping, its gold words and its place;
             // only the front one scrolls
             NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
-                         imageName: card.imageName, imageMaxHeight: max(128, size.height * 0.27),
+                         imageName: card.imageName, imageMaxHeight: short ? size.height * 0.17 : max(128, size.height * 0.27),
                          imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
                          onZoom: card.imageName == nil || !selected ? nil : onZoom, scrolls: selected)
-            ZStack {
-                Text("\(position + 1)/\(count)")
-                    .scaledFont(size: 18)
-                    .foregroundStyle(.white.opacity(0.7))
-                if selected && showsBulb && card.pitfall != nil {
-                    HStack {
-                        Spacer()
-                        Button(action: onBulb) {
-                            Image(systemName: bulbOn ? "lightbulb.fill" : "lightbulb")
-                                .font(.system(size: 26))
-                                .foregroundStyle(AppTheme.focusGold)
-                                .shadow(color: AppTheme.focusGold.opacity(bulbOn ? 0.95 : 0), radius: 10)
-                                .shadow(color: Color(red: 255/255, green: 160/255, blue: 40/255).opacity(bulbOn ? 0.7 : 0), radius: 22)
-                                .frame(width: 44, height: 44)
-                                .contentTransition(.symbolEffect(.replace))
-                                .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35), value: bulbOn)
+            if covered {
+                // The text stops above the slider rather than running under it
+                Color.clear.frame(height: 68)
+            } else {
+                ZStack {
+                    Text("\(position + 1)/\(count)")
+                        .scaledFont(size: 18)
+                        .foregroundStyle(.white.opacity(0.7))
+                    if selected && showsBulb && card.pitfall != nil {
+                        HStack {
+                            Spacer()
+                            Button(action: onBulb) {
+                                Image(systemName: bulbOn ? "lightbulb.fill" : "lightbulb")
+                                    .font(.system(size: 26))
+                                    .foregroundStyle(AppTheme.focusGold)
+                                    .shadow(color: AppTheme.focusGold.opacity(bulbOn ? 0.95 : 0), radius: 10)
+                                    .shadow(color: Color(red: 255/255, green: 160/255, blue: 40/255).opacity(bulbOn ? 0.7 : 0), radius: 22)
+                                    .frame(width: 44, height: 44)
+                                    .contentTransition(.symbolEffect(.replace))
+                                    .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.35), value: bulbOn)
+                            }
+                            .accessibilityLabel("Show key pitfall to avoid")
                         }
-                        .accessibilityLabel("Show key pitfall to avoid")
                     }
                 }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 12)
             }
-            .padding(.horizontal, 18)
-            .padding(.bottom, 12)
         }
     }
 }
@@ -820,6 +843,9 @@ struct DeckView: View {
     private let sideInset: CGFloat = 56
     private let topInset: CGFloat = 48
 
+    /// The closed Duo on its side is wide and very short: there the card fills everything under the title
+    private var shortDuo: Bool { DeviceKind.isDuo && screen.width > screen.height && screen.height < 500 }
+
     /// The card takes the area under the header: about two thirds of the width in landscape (the neighbouring cards peek out
     /// either side) and all the height that is left, with room under it for the reading-speed slider.
     private var cardSize: CGSize {
@@ -837,15 +863,25 @@ struct DeckView: View {
         ZStack {
             AppBackground()
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
-            VStack(spacing: 0) {
-                Spacer(minLength: 0)
-                DeckCarousel(cards: chapter.cards, index: $index, size: cardSize)
-                Spacer(minLength: 0)
-                Color.clear.frame(height: 56)   // the reading-speed slider hangs below the card
-                if let card = chapter.cards[safe: index] {
-                    FlashcardAccuracyNote(chapter: chapter.title, card: card.title)
+            GeometryReader { area in
+                // Filling the screen, the card's text comes first: the note and its report link stay on the full-screen card
+                let short = shortDuo
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    DeckCarousel(cards: chapter.cards, index: $index,
+                                 size: short ? CGSize(width: area.size.width - 32, height: max(220, area.size.height - 24)) : cardSize,
+                                 sliderOnCard: short)
+                    Spacer(minLength: 0)
+                    if !short {
+                        Color.clear.frame(height: 56)   // the reading-speed slider hangs below the card
+                        if let card = chapter.cards[safe: index] {
+                            FlashcardAccuracyNote(chapter: chapter.title, card: card.title)
+                        }
+                    }
                 }
+                .frame(width: area.size.width, height: area.size.height)
             }
+            .ignoresSafeArea(.container, edges: shortDuo ? .bottom : [])
         }
         // Under the title, so the gold words in the card below stay in view while the tip is read
         .overlay(alignment: .top) {
@@ -1102,12 +1138,16 @@ struct CardFullScreenView: View {
                                  imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
                                  onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) })
                         .frame(maxWidth: 900)
-                    FlashcardAccuracyNote(card: card.title)
+                    // On the Duo the card's text matters more: while the slider is up the note drops away and gives it the room
+                    if !(DeviceKind.isDuo && showsRate) {
+                        FlashcardAccuracyNote(card: card.title).transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
                 }
                 // An iPhone is narrow: smaller margins, so the text runs the width of the screen at about the system's text size
                 .padding(.horizontal, isPhone ? 8 : 48)
                 .padding(.top, isPhone ? 96 : 88)
-                .padding(.bottom, 24)
+                // While the speed slider is up, the text and the note make room for it rather than running underneath
+                .padding(.bottom, showsRate ? 92 : 24)
                 .frame(maxWidth: .infinity)
             }
             // The slider is glass and floats over the text
@@ -1117,7 +1157,11 @@ struct CardFullScreenView: View {
             // Buttons sit inside the corners, clear of the bezel, and the zoom never carries them past the display edge
             .overlay(alignment: .top) {
                 ZStack {
-                    Text(card.title).font(.headline).foregroundStyle(.white).lineLimit(1).padding(.horizontal, 96)
+                    // A phone has little room between the two buttons, so a long title runs to more lines, shown whole
+                    Text(card.title).font(isPhone ? .subheadline.weight(.semibold) : .headline).foregroundStyle(.white)
+                        .multilineTextAlignment(.center).lineLimit(isPhone ? 3 : 1)
+                        .fixedSize(horizontal: false, vertical: isPhone)
+                        .padding(.horizontal, isPhone ? 68 : 96)
                     HStack {
                         cornerButton(symbol: "arrow.down.right.and.arrow.up.left", label: "Exit full screen") { narrator.stop(); dismiss() }
                         Spacer()

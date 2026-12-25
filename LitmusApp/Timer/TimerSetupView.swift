@@ -269,7 +269,11 @@ public struct TimerSetupView: View {
                 if !topicTitle.isEmpty {
                     // The topic stays a label; changing it is its own standard button beside it (HIG: a control looks
                     // like a control and is not mixed into a label).
-                    HStack(spacing: 12) {
+                    // The closed Duo held upright is too narrow for both on one line (the topic broke into six), so Change
+                    // goes under it there
+                    let topicRow = isDuo && isCompact && verticalSizeClass != .compact
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 12))
+                    topicRow {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Image(systemName: "book.fill")
                                 .foregroundStyle(AppTheme.focusGold)
@@ -278,10 +282,11 @@ public struct TimerSetupView: View {
                             // off with dots, and the pill grows with it.
                             (Text("Studying  ").foregroundStyle(Color(white: 0.75))
                                 + Text(topicTitle).foregroundStyle(AppTheme.focusGold))
-                                .lineLimit(isCompact ? nil : 1)
-                                .minimumScaleFactor(isCompact ? 1 : 0.7)
+                                // The Duo wraps too: open, one line still cut a long topic off
+                                .lineLimit(isCompact || isDuo ? nil : 1)
+                                .minimumScaleFactor(isCompact || isDuo ? 1 : 0.7)
                                 .truncationMode(.tail)
-                                .fixedSize(horizontal: false, vertical: isCompact)
+                                .fixedSize(horizontal: false, vertical: isCompact || isDuo)
                                 .multilineTextAlignment(.leading)
                         }
                         .accessibilityElement(children: .ignore)
@@ -332,7 +337,8 @@ public struct TimerSetupView: View {
                     // (five choices, so the last row is only partly filled)
                     let across = !isCompact ? 3 : verticalSizeClass == .compact ? 4 : 2
                     let tiles: [AnyView] = presets.map { AnyView(presetCard($0)) } + [AnyView(customCard)]
-                    Grid(horizontalSpacing: 14, verticalSpacing: 22) {
+                    // The Duo keeps one gap both ways between its boxes
+                    Grid(horizontalSpacing: 14, verticalSpacing: isDuo ? 14 : 22) {
                         ForEach(Array(stride(from: 0, to: tiles.count, by: across)), id: \.self) { start in
                             GridRow {
                                 ForEach(0..<across, id: \.self) { column in
@@ -455,7 +461,8 @@ public struct TimerSetupView: View {
                     Text("Begin")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 38)
+                        // The Duo's glass button adds its own padding: 22 makes it a 50 pt button, not 66
+                        .frame(height: isDuo ? 22 : 38)
                 }
                 .litmusProminentGlassButton()
                 .buttonBorderShape(.capsule)
@@ -465,6 +472,9 @@ public struct TimerSetupView: View {
                 .padding(.horizontal, 24)
             }
             .padding(.top, 8)
+            // The closed Duo keeps a column free on the right of the sheet; the wheels and Begin sit under the close
+            // button, so they are centred on the whole sheet instead of leaning left
+            .ignoresSafeArea(.container, edges: isDuo ? .horizontal : [])
             .navigationTitle("Custom Timer")
             .navigationBarTitleDisplayMode(.inline)
             .containerBackground(for: .navigation) { AppBackground(showsLaunchBackdrop: false) }
@@ -654,6 +664,8 @@ public struct TimerSetupView: View {
             .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    // On the Duo the ring is drawn inside, so a chosen box is no larger than the others
+                    .inset(by: isDuo ? (isCustom ? 1.5 : 0.375) : 0)
                     .stroke(isCustom ? AppTheme.accent : Color.white.opacity(0.18), lineWidth: isCustom ? 3 : 0.75)
             )
         }
@@ -727,6 +739,7 @@ public struct TimerSetupView: View {
             .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .inset(by: isDuo ? (isSelected ? 1.5 : 0.375) : 0)
                     .stroke(
                         isSelected ?
                         AppTheme.accent :
