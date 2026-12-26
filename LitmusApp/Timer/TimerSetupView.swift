@@ -171,6 +171,9 @@ public struct TimerSetupView: View {
     private var isCompact: Bool { sizeClass == .compact }
     /// The Duo's screens are wide and short, so its tiles are square, with a smaller badge and tighter spacing
     private var isDuo: Bool { DeviceKind.isDuo }
+    /// An iPad held upright, where five boxes in one row are too narrow to be squarish
+    @State private var isTallPad = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var bodyWidth: CGFloat = .infinity
     /// The open Duo held upright is too narrow for five squares in a row
     private var usesGrid: Bool { isCompact || (isDuo && bodyWidth < 720) }
@@ -352,6 +355,22 @@ public struct TimerSetupView: View {
                         }
                     }
                     .padding(.top, 8)
+                } else if isTallPad && !isDuo {
+                    // Three over two, each box the shape it is in landscape
+                    let tiles: [AnyView] = presets.map { AnyView(presetCard($0)) } + [AnyView(customCard)]
+                    VStack(spacing: 20) {
+                        ForEach([0..<3, 3..<tiles.count], id: \.lowerBound) { row in
+                            HStack(spacing: 20) {
+                                ForEach(row, id: \.self) { index in
+                                    tiles[index]
+                                        .frame(maxWidth: 190)
+                                        .frame(height: typeSize.isAccessibilitySize ? nil : 200)
+                                }
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
                 } else {
                     HStack(spacing: isDuo ? 12 : 20) {
                         ForEach(presets) { preset in
@@ -434,6 +453,7 @@ public struct TimerSetupView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(.horizontal, isCompact ? 4 : isDuo ? 12 : 24)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bodyWidth = $0 }
+        .onGeometryChange(for: Bool.self) { $0.size.height > $0.size.width } action: { isTallPad = $0 && !isCompact }
         .onAppear {
             if focusMinutes <= 0 {
                 focusMinutes = 45

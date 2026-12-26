@@ -172,10 +172,11 @@ nonisolated enum DebriefComposer {
             // The student stated a wrong idea: show their own sentence, then the stored correction
             let fixes = report.corrections.map { fix -> String in
                 let wrong = concept?.misconceptions.first { $0.fix == fix }?.wrong
+                let shown = OwnWords.shownFix(fix, of: concept)
                 if let wrong, let said = quote(matching: [wrong], in: answers) {
-                    return "You said “\(said)”. Remember: \(fix)"
+                    return "You said “\(said)”. Remember: \(shown)"
                 }
-                return "Remember: \(fix)"
+                return "Remember: \(shown)"
             }
             return fixes.count == 1 ? fixes[0] : list("", fixes)
         }
@@ -188,14 +189,14 @@ nonisolated enum DebriefComposer {
     // MARK: Vague
 
     private static func vagueLine(_ report: EvaluationReport, firstGap: String?, passing: Bool, concept: CompiledConcept?) -> String {
-        if let question = report.followUp { return "Think about this: \(question)" }
+        if let question = report.followUp { return "Think about this: \(OwnWords.shown(question))" }
         if report.vague.count == 1 { return improvement(report.vague[0]) }
         if !report.vague.isEmpty { return list("", report.vague.map(improvement)) }
         if passing { return "Nothing vague: your explanation was clear." }
         // Not finished and nothing vague to point at: ask about the first idea listed as missing. The topic's own hint
         // can be about a different idea, so it is only used when no idea is listed
-        if let question = gapQuestion(firstGap, concept: concept) { return "Think about this: \(question)" }
-        if let hint = concept?.hint, !hint.isEmpty { return "Think about this: \(hint)" }
+        if let question = gapQuestion(firstGap, concept: concept) { return "Think about this: \(OwnWords.shown(question))" }
+        if let hint = concept?.hint, !hint.isEmpty { return "Think about this: \(OwnWords.shown(hint))" }
         return "Say it in your own words, step by step."
     }
 

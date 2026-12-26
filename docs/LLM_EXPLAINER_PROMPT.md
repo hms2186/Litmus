@@ -61,7 +61,8 @@ tips (`DesignSystem/LitmusTips.swift`) guide new learners.
    `VNRecognizeTextRequest`) or type. The answer goes to the grading engine; the review screen shows right, missing and
    vague ideas composed from stored data (`DebriefComposer`), not free model text (a wrong sentence no stored mistake covers is quoted back beside the textbook's sentence). One clarification round is allowed.
 4. **Flashcards** (`Flashcards/`): decks per chapter with NCERT diagrams. Bullets come from `short_cards.json`, written in
-   the app's own words ahead of time (AI-drafted, not teacher-reviewed), not generated on the device.
+   the app's own words ahead of time (AI-drafted, not teacher-reviewed), not generated on the device. The same file holds own-words corrections for the lightbulb tip and review screen, and `own_points.json` holds own-words
+   versions of the key points, questions and hints that copied the textbook.
 5. **Profiles** (`Settings/ProfileStore.swift`): two learners can share a device; each profile after the first has its own
    SwiftData container (`LitmusApp.container(for:)`) and its own progress namespace in `StudyProgressManager`.
 

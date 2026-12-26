@@ -242,14 +242,14 @@ final class FeedbackViewModel: ObservableObject {
             switch reason {
             case .empty: line = "I didn't catch that. Please speak up."
             case .unintelligible: line = "Could you repeat that clearly?"
-            case .dontKnow: line = "That's okay. Here's a hint: \(concept?.hint ?? "")"
+            case .dontKnow: line = "That's okay. Here's a hint: \(OwnWords.shown(concept?.hint ?? ""))"
             case .tooShort: line = "Can you say a bit more?"
             }
             return machine.offerKeyboard ? line + " You can also type your answer." : line
         case .grading:
             return "Checking your explanation…"
         case .awaitingFollowUp:
-            return decision?.report.followUp ?? concept?.hint ?? ""
+            return OwnWords.shown(decision?.report.followUp ?? concept?.hint ?? "")
         case .correcting:
             return "Let's fix one idea. Try explaining it again."
         case .offTopic:

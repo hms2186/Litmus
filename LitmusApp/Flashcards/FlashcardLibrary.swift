@@ -287,7 +287,7 @@ enum FlashcardLibrary {
         if let concept = CompiledCurriculumStore.shared.entry(forLabel: topic.title)?.concept {
             // Every topic has a key pitfall: the curriculum's own misconception, else the question the topic is checked on
             // The wrong idea is always labelled as wrong: run together with its correction, it read as a fact
-            let pitfall = ShortCards.withoutFigureReferences(concept.misconceptions.first.map { "Not true: \($0.wrong)\n\nCorrect: \($0.fix)" }
+            let pitfall = ShortCards.withoutFigureReferences(concept.misconceptions.first.map { "Not true: \($0.wrong)\n\nCorrect: \(OwnWords.shownFix($0.fix, of: concept))" }
                 ?? "Don't just repeat the card: explain it in your own words with an example. \(concept.probe)")
             // The textbook diagrams of the concept: the first on its own card, each other on a card of its own
             let diagrams = ConceptDiagrams.diagrams(for: concept.conceptId)

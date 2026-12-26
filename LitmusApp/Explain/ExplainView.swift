@@ -735,17 +735,20 @@ struct ExplainView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, Self.canvasTopInset - 38)
                 } else if isCompact {
-                    // Listening on a phone: the radio card spans the top, with the topic and the timer under it
+                    // Listening on a phone: the topic and the timer head the screen, with the radio card under them; a long
+                    // topic wraps and pushes the card down. An iPhone Duo keeps the card on top
+                    let heading = HStack(alignment: .center, spacing: 12) {
+                        topicHeading(size: 22)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        explainTimerTile(compact: true)
+                    }
+                    .allowsHitTesting(false)
                     VStack(alignment: .leading, spacing: 14) {
+                        if !DeviceKind.isDuo { heading }
                         radioCard(message: currentRadioMessage ?? "", compact: true)
                             .frame(maxWidth: .infinity)
                             .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil)
-                        HStack(alignment: .center, spacing: 12) {
-                            topicHeading(size: 22)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            explainTimerTile(compact: true)
-                        }
-                        .allowsHitTesting(false)
+                        if DeviceKind.isDuo { heading }
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, Self.canvasTopInset - 38)
@@ -937,6 +940,7 @@ struct ExplainView: View {
     /// and count the time with no way forward
     private func beginListening() {
         guard !askingForMicrophone else { return }
+        answerModeTip.invalidate(reason: .actionPerformed)
         askingForMicrophone = true
         Task { @MainActor in
             defer { askingForMicrophone = false }
@@ -1049,7 +1053,7 @@ struct ExplainView: View {
             + Text(" : \(activeTopicTitle)").foregroundStyle(.white))
             .scaledFont(size: size, weight: .regular)
             // Three lines hold the longest name at full width; an open Duo's narrow column takes as many as it needs
-            .lineLimit(DeviceKind.isDuo ? nil : 3)
+            .lineLimit(isCompact || DeviceKind.isDuo ? nil : 3)
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
     }

@@ -34,18 +34,21 @@ nonisolated enum FeedbackPhrasing {
 
     /// "States that force is a push" -> "Try to state that force is a push."
     static func missing(_ criterion: String) -> String {
+        let criterion = OwnWords.shown(criterion)
         guard let (verb, rest) = split(criterion) else { return sentence(criterion) }
         return "Try to \(baseForm(of: verb)) \(rest)."
     }
 
     /// "States that force is a push" -> "You stated that force is a push."
     static func right(_ criterion: String) -> String {
+        let criterion = OwnWords.shown(criterion)
         guard let (verb, rest) = split(criterion), let done = past[verb.lowercased()] else { return sentence(criterion) }
         return "You \(done) \(rest)."
     }
 
     /// The idea as a plain statement for a status row: "States that force is a push." -> "Force is a push." Whole, never cut.
     static func idea(_ criterion: String) -> String {
+        let criterion = OwnWords.shown(criterion)
         // "Connects A to B" and "Compares A to B" are not sentences without their verb, so the verb stays.
         // "Defines A as B" and "Distinguishes A from B" are reworded, as "A as B" alone is broken English
         let parts = split(criterion)
@@ -91,6 +94,7 @@ nonisolated enum FeedbackPhrasing {
     /// The note for the review line: the idea without its leading verb. Kept whole, because the screen that shows it
     /// wraps it, and a line ending in "…" has nothing behind it to open.
     static func shortNote(_ criterion: String) -> String {
+        let criterion = OwnWords.shown(criterion)
         let text = split(criterion)?.rest ?? criterion
         let cleaned = text.trimmingCharacters(in: CharacterSet(charactersIn: ". "))
         let note = cleaned.hasPrefix("that ") ? String(cleaned.dropFirst(5)) : cleaned

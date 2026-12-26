@@ -895,6 +895,11 @@ struct DeckView: View {
         }
         // The system's back button returns to the study deck; the tab bar steps aside while a deck is open
         // In the tour the guide bar has this spot, and a title would only show through it
+        // Closing the popup by tapping outside it does not retire the tip, so moving to another card does. Only once it has
+        // been offered: one still held back for the day is left to show later
+        .onChange(of: index) { _, _ in
+            if !CoachDemo.isRunning && keyTermsTip.shouldDisplay { keyTermsTip.invalidate(reason: .actionPerformed) }
+        }
         .centeredTitle(CoachDemo.isRunning ? "" : "Flashcards")
         .toolbarVisibility(.hidden, for: .tabBar)
         .preference(key: HidesTabBarKey.self, value: true)

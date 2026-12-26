@@ -270,7 +270,7 @@ enum ConceptDiagrams {
         "sci9_ch4_t1_c2": [
             d("phy9_motion_distance_displacement", "Distance and Displacement", "The runner goes 100 m from O to A, then 60 m back to B. The distance is 160 m, but the displacement is 40 m."),
             d("phy9_motion_ball_thrown_up", "A Ball Thrown Straight Up", "The ball slows down as it rises and speeds up as it falls. The two paths are drawn side by side only to keep them clear.")],
-        "sci9_ch4_t2_c2": [d("phy9_motion_swimming_pool", "Lengths of a Swimming Pool", "A swimmer who goes to the far end and back covers 50 m. The displacement is zero, so the average velocity is zero.")],
+        "sci9_ch4_t2_c2": [d("phy9_motion_swimming_pool", "Lengths of a Swimming Pool", "Swimming up the pool and back is 50 m of distance, but no displacement, so average velocity is zero.")],
         "sci9_ch4_t2_c3": [d("phy9_motion_bus_acceleration", "Speeding Up and Slowing Down", "In equal times, a bus that speeds up covers more distance each time. A bus that slows down covers less each time.")],
         "sci9_ch4_t5_c1": [
             d("phy9_motion_in_a_plane", "Motion in Two Dimensions", "A car on a curved road, a kicked ball and a satellite in orbit all move in two dimensions."),
@@ -524,7 +524,7 @@ enum ConceptDiagrams {
         "sci9_ch1_t4_c3": [d("sci9_explore_teamwork", "Science Is a Human Activity", "Ask questions, work together and learn from mistakes.")],
         // Chapter 1: Chemical Reactions and Equations
         "sci10_ch1_t1_c1": [d("chem_rxn_hydrogen_apparatus", "Zinc and Dilute Acid", "Zinc granules in dilute sulphuric acid give off hydrogen gas, and the flask changes in temperature. A gas forming and a change in temperature show that a chemical reaction has taken place.")],
-        "sci10_ch1_t3_c1": [d("chem_rxn_slaked_lime_formation", "Slaked Lime Formation", "Calcium oxide (quick lime) reacts vigorously with water to give calcium hydroxide (slaked lime), releasing a large amount of heat. Two substances combine into one product.")],
+        "sci10_ch1_t3_c1": [d("chem_rxn_slaked_lime_formation", "Slaked Lime Formation", "Water and quick lime (calcium oxide) combine into one product, slaked lime (calcium hydroxide), and give out much heat.")],
         "sci10_ch1_t5_c1": [d("chem_rxn_lead_nitrate_decomposition", "Heating Lead Nitrate", "Heating lead nitrate powder in a boiling tube gives off brown fumes of nitrogen dioxide, a thermal decomposition.")],
         "sci10_ch1_t5_c2": [
             d("chem_rxn_electrolysis_water", "Electrolysis of Water", "Passing current through acidified water gives gas at both electrodes, with twice as much hydrogen at the cathode as oxygen at the anode."),
@@ -555,16 +555,16 @@ enum ConceptDiagrams {
         "sci10_ch3_t5_c1": [d("chem_metal_reactivity_displacement_test", "Reaction of Metals with Salt Solutions", "Zinc displaces copper from copper sulphate solution, so zinc is the more reactive of the two.")],
         "sci10_ch3_t7_c1": [
             d("chem_metal_ionic_salt_heating_spatula", "Heating a Salt Sample", "Ionic compounds are heated directly on a spatula to see whether they melt: they have high melting points."),
-            d("chem_metal_ionic_solution_conductivity", "Conductivity of a Salt Solution", "A solution of an ionic compound in water conducts electricity because it contains ions that move to the electrodes.")],
+            d("chem_metal_ionic_solution_conductivity", "Conductivity of a Salt Solution", "Dissolved ionic compounds carry current, as their ions are free to travel to the electrodes.")],
         "sci10_ch3_t9_c1": [d("chem_metal_electrolytic_refining_copper", "Electrolytic Refining of Copper", "The anode is impure copper, the cathode a strip of pure copper and the electrolyte acidified copper sulphate; pure copper deposits on the cathode.")],
         "sci10_ch3_t10_c1": [d("chem_metal_iron_rusting_conditions", "Conditions for Rusting", "The bolt rusts in jar 1 with air and water, but not in jar 2 (no dissolved air) or jar 3 (dry air).")],
 
         // Chapter 4: Carbon and its Compounds
         "sci10_ch4_t1_c2": [
-            d("chem_carbon_h2_molecule", "A Molecule of Hydrogen", "Two hydrogen atoms share their electrons to form H2."),
+            d("chem_carbon_h2_molecule", "A Molecule of Hydrogen", "H2 forms when a pair of hydrogen atoms share electrons."),
             d("chem_carbon_h2_single_bond", "Single Bond Between Two Hydrogen Atoms", "The shared pair of electrons is a single covalent bond, shown as a line."),
             d("chem_carbon_o2_double_bond", "Double Bond Between Two Oxygen Atoms", "Each oxygen atom shares two electrons, giving two shared pairs and a double bond."),
-            d("chem_carbon_n2_triple_bond", "Triple Bond Between Two Nitrogen Atoms", "Each nitrogen atom contributes three electrons, giving three shared pairs and a triple bond."),
+            d("chem_carbon_n2_triple_bond", "Triple Bond Between Two Nitrogen Atoms", "A triple bond joins the atoms, since each nitrogen puts in three electrons to make three shared pairs."),
             d("chem_carbon_methane_dot_structure", "Electron Dot Structure of Methane", "Carbon shares its four valence electrons with four hydrogen atoms in CH4.")],
         "sci10_ch4_t4_c1": [
             d("chem_carbon_ethane_dot_structure", "Electron Dot Structure of Ethane", "In ethane, C2H6, all the valencies are satisfied by single bonds, so it is saturated."),
@@ -587,7 +587,7 @@ enum ConceptDiagrams {
             d("bio_life_human_heart_cross_section", "Sectional View of the Human Heart", "The heart has a left and a right atrium and ventricle, kept apart so that oxygen-rich and carbon dioxide-rich blood do not mix."),
             d("bio_life_double_circulation_scheme", "Transport of Oxygen and Carbon Dioxide", "Blood passes through the heart twice in each cycle: once on its way to the lungs and once on its way to the body.")],
         "sci10_ch5_t8_c2": [d("bio_life_transpiration_water_movement", "Water Movement in a Tree", "Evaporation from the leaves pulls water up the xylem from the roots, and this loss of water vapour is transpiration.")],
-        "sci10_ch5_t9_c1": [d("bio_life_human_urinary_system", "Human Excretory System", "A pair of kidneys, a pair of ureters, a urinary bladder and a urethra.")],
+        "sci10_ch5_t9_c1": [d("bio_life_human_urinary_system", "Human Excretory System", "Two kidneys drain through two ureters into the bladder, which empties by the urethra.")],
         "sci10_ch5_t9_c2": [d("bio_life_nephron_structure", "Structure of a Nephron", "A capillary cluster with the cup-shaped Bowman's capsule of a coiled tube; useful substances are re-absorbed as the filtrate flows along the tube.")],
         // Class 10 Science, chapter 6: Control and Coordination
         "sci10_ch6_t1_c1": [d("bio10_control_catching_ball", "Sense, Decide, Respond", "Seeing the ball is the stimulus. The brain coordinates, and the hands respond.")],

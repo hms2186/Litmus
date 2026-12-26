@@ -51,7 +51,7 @@ enum HintCardBuilder {
         let texts = hints.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         let final = texts.isEmpty ? [concept.probe] : texts
         return final.prefix(5).enumerated().map { index, text in
-            HintCard(id: index, title: "Hint \(index + 1)", bodyText: text, indexLabel: "\(index + 1)/\(min(final.count, 5))", keywords: keywords)
+            HintCard(id: index, title: "Hint \(index + 1)", bodyText: OwnWords.shown(text), indexLabel: "\(index + 1)/\(min(final.count, 5))", keywords: keywords)
         }
     }
 }

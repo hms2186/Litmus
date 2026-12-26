@@ -180,3 +180,32 @@ nonisolated struct CompiledBatches: Codable, Sendable, Equatable {
     /// Supporting and extra keyPoint checks, then cause links.
     let b: [[String]]
 }
+
+/// Litmus's own wording of each topic's first correction (the "fix" entries of short_cards.json), shown in place of the
+/// textbook sentence. Display only: grading still reads the curriculum's sentence.
+nonisolated enum OwnWords {
+    private struct Entry: Decodable { var fix: String? }
+
+    private static let fixes: [String: String] = {
+        guard let url = Bundle.main.url(forResource: "short_cards", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let entries = try? JSONDecoder().decode([String: Entry].self, from: data) else { return [:] }
+        return entries.compactMapValues(\.fix)
+    }()
+
+    /// Litmus's own wording for a key point whose stored criterion repeats a long run of the textbook. The criterion
+    /// itself, which grading reads, is unchanged
+    private static let points: [String: String] = {
+        guard let url = Bundle.main.url(forResource: "own_points", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let map = try? JSONDecoder().decode([String: String].self, from: data) else { return [:] }
+        return map
+    }()
+
+    static func shown(_ criterion: String) -> String { points[criterion] ?? criterion }
+
+    static func shownFix(_ fix: String, of concept: CompiledConcept?) -> String {
+        guard let concept, concept.misconceptions.first?.fix == fix else { return fix }
+        return fixes[concept.conceptId] ?? fix
+    }
+}

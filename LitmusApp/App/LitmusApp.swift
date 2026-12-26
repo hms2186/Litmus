@@ -81,7 +81,8 @@ struct LitmusApp: App {
 
     init() {
         // Tips are loaded once, before any screen that shows one
-        try? Tips.configure()
+        // Not a pile of hints at once: one new tip a day
+        try? Tips.configure([.displayFrequency(.daily)])
         AppMaintenance.registerBackgroundTask(container: Self.container, transport: Self.transport)
         // Grading reads word classes and names from the system's language data; ask for it before the first answer is graded
         for scheme in [NLTagScheme.lexicalClass, .nameType, .lemma] {

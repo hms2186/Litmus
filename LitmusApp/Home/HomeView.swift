@@ -31,6 +31,11 @@ struct HomeView: View {
     @State private var calendarDay: CalendarDay?
     private let calendarTip = StudyCalendarTip()
     private let scrollTip = HomeScrollTip()
+    /// One Home tip at a time, in the order the page is read
+    @State private var homeTips = TipGroup(.ordered) {
+        HomeScrollTip()
+        StudyCalendarTip()
+    }
     private struct CalendarDay: Identifiable { let id: Date }
     @AppStorage("learner_daily_goal_minutes") private var dailyGoal = 120
     @State private var subject: Subject = .science
@@ -239,8 +244,8 @@ struct HomeView: View {
                 .padding(.top, d(24))
 
             // At the foot of the first screen, pointing down at what is still out of sight
-            if !tourState.isShowing {
-                TipView(scrollTip, arrowEdge: .bottom)
+            if !tourState.isShowing, let tip = homeTips.currentTip as? HomeScrollTip {
+                TipView(tip, arrowEdge: .bottom)
                     .transition(.opacity)
             }
 
@@ -266,15 +271,10 @@ struct HomeView: View {
                 // Set here, not on the tip: a tip that is not eligible yet is not drawn, so its own task would never run
                 .task(id: progressManager.hasFinishedSession) { StudyCalendarTip.hasStudied = progressManager.hasFinishedSession }
 
-            // Inline, so it covers nothing: it sits just above Study activity and points down at it
-            if !tourState.isShowing {
-                TipView(calendarTip, arrowEdge: .bottom)
-                    .transition(.opacity)
-            }
-
             // Revise arrives once a session has been finished; until then Study activity has the whole row
             Group {
             if revisePages.isEmpty {
+                studyCalendarTip
                 studyAnalysisCard
                     .frame(height: isDuoClosed ? 360 : isPhoneWidth ? 420 : reviseSide)
             } else if isPhoneWidth {
@@ -290,10 +290,14 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                             .aspectRatio(1, contentMode: .fit)
                     }
+                    studyCalendarTip
                     studyAnalysisCard
                         .frame(height: 420)
                 }
             } else {
+                // Over Study activity's half of the row only, so it points at that card and not at the gap beside it
+                studyCalendarTip
+                    .padding(.leading, reviseSide + d(24))
                 HStack(alignment: .top, spacing: d(24)) {
                     reviseCard
                         .frame(width: reviseSide, height: reviseSide)
@@ -316,6 +320,15 @@ struct HomeView: View {
     private var sectionTitleSize: CGFloat { usesPhoneTextSizes ? 22 : d(32) }
 
     /// A phone-sized width (iPhone, or a very narrow iPad window): the bottom cards stack instead of sitting side by side.
+    /// Inline, so it covers nothing: it goes directly above Study activity and points down at it
+    @ViewBuilder
+    private var studyCalendarTip: some View {
+        if !tourState.isShowing, let tip = homeTips.currentTip as? StudyCalendarTip {
+            TipView(tip, arrowEdge: .bottom)
+                .transition(.opacity)
+        }
+    }
+
     private var isPhoneWidth: Bool { screenWidth < 600 }
     private var isDuoClosed: Bool { DeviceKind.isDuo && isPhoneWidth }
     private var isDuoSideways: Bool { isDuoClosed && isPhoneLandscape }
@@ -1167,7 +1180,9 @@ struct HomeView: View {
         let fraction = min(1, studied / Double(goal))
         let percent = Int((fraction * 100).rounded())
         let summary = "\(GoalText.duration(Int(studied.rounded()))) of \(GoalText.duration(goal))"
-        let bar = GoalBar(fraction: fraction)
+        // A landscape iPad has the width of a half column here, where the phone-sized figures looked slight
+        let roomy = !usesPhoneTextSizes && !isPortrait && !DeviceKind.isDuo
+        let bar = GoalBar(fraction: fraction, height: roomy ? 16 : 12)
         // Headed like Study activity: the icon and title on the left, the time studied on the right, then the progress
         return VStack(alignment: .leading, spacing: isPhoneWidth ? 16 : d(10)) {
             // The closed Duo on its side puts this card beside the greeting, too narrow for the title and the time on one
@@ -1189,7 +1204,7 @@ struct HomeView: View {
                     .accessibilityAddTraits(.isHeader)
                 if !narrow { Spacer(minLength: 0) }
                 Text(summary)
-                    .scaledFont(size: usesPhoneTextSizes ? 17 : 15, weight: .medium)
+                    .scaledFont(size: usesPhoneTextSizes ? 17 : roomy ? 20 : 15, weight: .medium)
                     .foregroundStyle(.white.opacity(0.75))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -1198,7 +1213,7 @@ struct HomeView: View {
             }
             HStack(spacing: 18) {
                 Text("\(percent)%")
-                    .scaledFont(size: usesPhoneTextSizes ? 44 : d(36), weight: .bold)
+                    .scaledFont(size: usesPhoneTextSizes ? 44 : d(roomy ? 46 : 36), weight: .bold)
                     .foregroundStyle(.white)
                     .contentTransition(.numericText())
                     .fixedSize()

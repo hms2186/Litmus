@@ -11,6 +11,7 @@
 
 import SwiftUI
 import Combine
+import TipKit
 
 /// The parts of the app the tour can highlight.
 enum CoachTarget: Hashable {
@@ -160,6 +161,8 @@ struct CoachStep {
     /// Once the step has been done right, the tour moves on by itself this many seconds after the event (long enough to see
     /// the result); Next in the bar goes at once
     var autoNext: [CoachEvent: Double] = [:]
+    /// TipKit tips that say what this step says. Once the tour has shown it, they are not shown again
+    var teaches: [any Tip] = []
 }
 
 enum CoachScript {
@@ -188,7 +191,8 @@ enum CoachScript {
                 .explainChecked: CoachGuide(text: canSketch ? "Done! Next up: Sketch or Type…" : "Done! Next up: Type…", done: true)
             ],
             advances: [.explainReviewClosed],
-            autoNext: [.explainSpeaking: 1.5, .explainChecked: 1.5]
+            autoNext: [.explainSpeaking: 1.5, .explainChecked: 1.5],
+            teaches: [AnswerModeTip()]
         )
 
         return [speakStep]
@@ -218,9 +222,11 @@ enum CoachScript {
                       guide: "Tap any chapter to open its deck.",
                       focus: [.decks],
                       follow: [.deckOpened: CoachGuide(text: "Swipe through a few cards, then go back or tap Next.", done: true)],
-                      advances: [.deckClosed]),
+                      advances: [.deckClosed],
+                      teaches: [KeyTermsTip()]),
             CoachStep(tab: .home, target: .dailyGoal, character: .down, title: "5. Fill your daily goal",
-                      text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics."),
+                      text: "Your study time fills this bar. Fill it and today earns a flame in Weekly Streaks, further down. Tap a day there to see its goal and topics.",
+                      teaches: [HomeScrollTip()]),
             CoachStep(tab: .home, title: "You are ready",
                       text: "Fill your goal each day to keep your streak. Change the goal or set reminders in Settings, where you can also replay this tour."),
         ]
@@ -350,6 +356,9 @@ struct CoachTourView: View {
                 }
                 onStep(step.tab)
             }
+        }
+        .onChange(of: index, initial: true) { _, shown in
+            for tip in CoachScript.steps[shown].teaches { tip.invalidate(reason: .actionPerformed) }
         }
         .ignoresSafeArea()
         .transition(.opacity)
