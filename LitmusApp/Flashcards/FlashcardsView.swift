@@ -391,7 +391,9 @@ private struct DeckCardFace: View, Equatable {
             // The same text view on every card, so a card coming to the front keeps its wrapping, its gold words and its place;
             // only the front one scrolls
             NarratedText(text: card.body, keywords: card.keywords, spokenRange: spokenRange, fontSize: sizeClass == .compact ? 20 : 25,
-                         imageName: card.imageName, imageMaxHeight: short ? size.height * 0.17 : max(128, size.height * 0.27),
+                         imageName: card.imageName,
+                         // A phone's card is narrow, so the picture needs more of its height to fill the width
+                         imageMaxHeight: short ? size.height * 0.17 : max(128, size.height * (sizeClass == .compact && !DeviceKind.isDuo ? 0.36 : 0.27)),
                          imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
                          onZoom: card.imageName == nil || !selected ? nil : onZoom, scrolls: selected)
             if covered {
@@ -855,7 +857,7 @@ struct DeckView: View {
         // What is left once the carousel's own margin (40), the slider's room (56) and the note under it (72) are taken
         var height = min(max(screen.height - 200, 440), 880)
         // A phone's card keeps the proportions of a card (about 5 by 7), not the whole screen's height, so it reads as a flashcard
-        if sizeClass == .compact && screen.height > screen.width { height = min(height, (width * 1.4).rounded()) }
+        if sizeClass == .compact && screen.height > screen.width { height = min(height, (width * (DeviceKind.isDuo ? 1.4 : 1.55)).rounded()) }
         return CGSize(width: width, height: height)
     }
 
