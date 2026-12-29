@@ -482,6 +482,46 @@ nonisolated struct ModelGrader: Sendable {
         return second.uppercased().split(whereSeparator: { !$0.isLetter }).first == "A"
     }
 
+    /// True only when the model says, in both orders, that the sentence and the correct idea can both be true.
+    func fitsWith(_ sentence: String, correct: String) async throws -> Bool {
+        for (first, second) in [(sentence, correct), (correct, sentence)] {
+            let reply = try await transport.respond(instructions: GradingPrompts.disputeBothInstructions,
+                                                    prompt: "Statement 1: \(first)\nStatement 2: \(second)", maximumTokens: 4)
+            guard reply.uppercased().split(whereSeparator: { !$0.isLetter }).first == "YES" else { return false }
+        }
+        return true
+    }
+
+    /// True when the sentence cannot be true together with the textbook sentence nearest to it, and is also false
+    /// against the whole passage.
+    func denies(_ sentence: String, book: [String], passage: String) async throws -> Bool {
+        // A denial is a "not" the textbook does not have, put on something it does say. So the textbook sentence must
+        // cover at least half of the clause holding the "not", and must not say "not" of the same word itself
+        let clause = CodeGrader.deniedClause(of: sentence)
+        let said = CodeGrader.contentStems(clause)
+        let whole = CodeGrader.contentStems(sentence)
+        func closeness(_ line: String) -> (Int, Int) {
+            let stems = CodeGrader.contentStems(line)
+            return (said.intersection(stems).count, whole.intersection(stems).count)
+        }
+        guard let nearest = book.max(by: { closeness($0) < closeness($1) }),
+              closeness(nearest).0 * 2 >= said.count,
+              !CodeGrader.deniedWords(clause).isSubset(of: CodeGrader.deniedWords(nearest)) else { return false }
+        // One "not" stacked on a textbook "not" turns the statement round, and needs no model to see. "If there is no
+        // force there is no work" has two because of its condition, so a conditional is left to the model
+        let stacked = CodeGrader.denialCount(clause)
+        let conditional = clause.range(of: #"(?i)\b(if|when|unless|without|where)\b|\bthere (is|are) no\b"#, options: .regularExpression) != nil
+        if !conditional && stacked >= 2 && stacked == CodeGrader.denialCount(CodeGrader.nearestPart(of: nearest, to: clause)) + 1 { return true }
+        func firstWord(_ reply: String) -> String {
+            String(reply.uppercased().split(whereSeparator: { !$0.isLetter }).first ?? "")
+        }
+        guard firstWord(try await transport.respond(instructions: GradingPrompts.disputeBothInstructions,
+                                                    prompt: "Statement 1: \(nearest)\nStatement 2: \(sentence)", maximumTokens: 4)) == "NO"
+        else { return false }
+        return firstWord(try await transport.respond(instructions: GradingPrompts.disputeFalseInstructions,
+                                                     prompt: "Passage:\n\(passage)\n\nStudent sentence: \(sentence)", maximumTokens: 4)) == "FALSE"
+    }
+
     /// The textbook sentence a student's sentence goes against, or nil. Each question narrows the one before and any other
     /// reply ends it: which textbook sentence shows it false; can the two both be true; does the textbook one support it;
     /// and is it false against the whole passage.
@@ -559,17 +599,23 @@ nonisolated struct ModelGrader: Sendable {
 
     /// The share of the criterion's content words (4+ letters or any number, not filler, lightly stemmed) that also appear in `text`.
     static func contentOverlap(of criterion: String, in text: String) -> Double {
+        let wanted = contentStems(criterion)
+        guard !wanted.isEmpty else { return 0 }
+        return Double(wanted.intersection(contentStems(text)).count) / Double(wanted.count)
+    }
+
+    /// True when `text` uses a content word that `criterion` has and `other` does not.
+    static func saysSomethingOnly(of criterion: String, not other: String, in text: String) -> Bool {
+        !contentStems(criterion).subtracting(contentStems(other)).isDisjoint(with: contentStems(text))
+    }
+
+    private static func contentStems(_ value: String) -> Set<String> {
         func stem(_ word: String) -> String {
             for suffix in ["ing", "ed", "es", "s", "ly"] where word.hasSuffix(suffix) && word.count > suffix.count + 3 { return String(word.dropLast(suffix.count)) }
             return word
         }
-        func words(_ value: String) -> Set<String> {
-            Set(value.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted)
-                .filter { ($0.count > 3 || $0.contains(where: \.isNumber)) && !overlapStopwords.contains($0) }.map(stem))
-        }
-        let wanted = words(criterion)
-        guard !wanted.isEmpty else { return 0 }
-        return Double(wanted.intersection(words(text)).count) / Double(wanted.count)
+        return Set(value.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { ($0.count > 3 || $0.contains(where: \.isNumber)) && !overlapStopwords.contains($0) }.map(stem))
     }
 
     /// The one or two neighbouring pieces of the answer that share the most content words with the criterion; the whole answer when it has
@@ -929,6 +975,12 @@ nonisolated enum CodeGrader {
     /// A list of terms rather than an explanation: no verbs, or nouns outnumber verbs about 4 to 1.
     static func isKeywordStuffing(_ transcript: String) -> Bool {
         if isPlainSentence(transcript) || isPassage(transcript) { return false }
+        // Sentences that each say something are not a keyword list, however many names they hold: "Iron has displaced
+        // copper from copper sulphate solution. Zinc and lead displace copper too." was turned away for its nouns
+        if isWrittenInSentences(transcript) && !isCommaList(transcript) { return false }
+        // The tagger misses plain verbs ("zones offer", "laws let firms hire"). Sentences that close with a full stop, hold
+        // a helping verb and are tied together by small words are still not a list
+        if readsAsExplanation(transcript) { return false }
         let tagger = NLTagger(tagSchemes: [.lexicalClass])
         tagger.string = transcript
         var nouns = 0
@@ -941,6 +993,15 @@ nonisolated enum CodeGrader {
         }
         guard nouns + verbs >= 5 else { return false }
         return verbs == 0 || Double(nouns) >= 3.8 * Double(verbs)
+    }
+
+    static func readsAsExplanation(_ transcript: String) -> Bool {
+        let trimmed = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let last = trimmed.last, ".!?".contains(last), !isCommaList(trimmed) else { return false }
+        let words = trimmed.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init)
+        guard words.count >= 12, words.contains(where: helpingVerbs.contains) else { return false }
+        return Double(words.filter { joiningWords.contains($0) || helpingVerbs.contains($0) || $0 == "of" || $0 == "and" }.count)
+            >= 0.25 * Double(words.count)
     }
 
     /// Two or more full sentences held together by small words. A passage about maps or dynasties names so many things
@@ -1055,6 +1116,60 @@ nonisolated enum CodeGrader {
         let words = text.lowercased().replacingOccurrences(of: "’", with: "'")
             .components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "'")).inverted).filter { !$0.isEmpty }
         return words.filter { denials.contains($0) || $0.hasSuffix("n't") }.count % 2 == 1
+    }
+
+    /// The first letters of each word a "not", "no" or "never" is put on: the word that follows it.
+    static func deniedWords(_ text: String) -> Set<String> {
+        let fillers: Set<String> = ["a", "an", "the", "be", "been", "being", "any", "even", "yet", "only"]
+        let words = plainWords(text)
+        // "Without them" denies nothing of its own: the pronoun points back at what was already said
+        let pronouns: Set<String> = ["it", "them", "this", "these", "those", "that", "they", "which", "him", "her"]
+        return Set(words.indices.filter { isDenial(words[$0]) }
+            .map { index in words[(index + 1)...].first { !fillers.contains($0) } ?? words[index] }
+            .filter { !pronouns.contains($0) }.map { String($0.prefix(5)) })
+    }
+
+    static func denialCount(_ text: String) -> Int { plainWords(text).filter(isDenial).count }
+
+    private static func isDenial(_ word: String) -> Bool {
+        ["not", "no", "never", "cannot", "neither", "nor", "without", "none", "nothing", "nobody"].contains(word) || word.hasSuffix("n't")
+    }
+
+    private static func plainWords(_ text: String) -> [String] {
+        text.lowercased().replacingOccurrences(of: "’", with: "'")
+            .components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "'")).inverted).filter { !$0.isEmpty }
+    }
+
+    /// The part of a textbook sentence, between commas and joining words, that shares most with a student's clause.
+    static func nearestPart(of sentence: String, to clause: String) -> String {
+        let wanted = contentStems(clause)
+        return sentence.replacingOccurrences(of: #"(?i)[,;:]| (and|as|because|since|but|so|while|although|to ensure) "#,
+                                             with: "\n", options: .regularExpression).components(separatedBy: "\n")
+            .max { wanted.intersection(contentStems($0)).count < wanted.intersection(contentStems($1)).count } ?? sentence
+    }
+
+    /// The part of a sentence, between commas and joining words, that holds its first "not"; the whole sentence when
+    /// that part, with the one before it, is too short to be matched.
+    static func deniedClause(of sentence: String) -> String {
+        let parts = sentence.replacingOccurrences(of: #"(?i)[,;:]| (as|because|since|but|so|while|although) "#,
+                                                  with: "\n", options: .regularExpression).components(separatedBy: "\n")
+        guard let index = parts.firstIndex(where: { !deniedWords($0).isEmpty }) else { return sentence }
+        // "Held vertically, not tilted": a part too short to be matched is read with the one before it
+        var part = parts[index]
+        if contentStems(part).count < 2 && index > 0 { part = parts[index - 1] + "," + part }
+        return contentStems(part).count >= 2 ? part : sentence
+    }
+
+    /// Of two or more sentences, the one sharing most content words with the criterion; nil when there is only one.
+    static func nearestSentence(in text: String, to criterion: String) -> String? {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = text
+        let sentences = tokenizer.tokens(for: text.startIndex..<text.endIndex)
+            .map { String(text[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        guard sentences.count > 1 else { return nil }
+        let wanted = contentStems(criterion)
+        let best = sentences.max { wanted.intersection(contentStems($0)).count < wanted.intersection(contentStems($1)).count }
+        return best.flatMap { wanted.isDisjoint(with: contentStems($0)) ? nil : $0 }
     }
 
     /// The content words of a text, cut to their first five letters, with the small joining words left out.
@@ -1211,6 +1326,9 @@ nonisolated enum CodeGrader {
             let range = sentence.index(sentence.startIndex, offsetBy: 5)..<sentence.index(sentence.startIndex, offsetBy: 5 + words[index].word.count)
             if probe.tag(at: range.lowerBound, unit: .word, scheme: .lexicalClass).0 == .verb { return true }
         }
+        // Even a short plain sentence comes back with no verb: "a hygrometer measures humidity", "temperature decreases
+        // as altitude increases". The word is then read again after "It", with the rest of the sentence behind it.
+        if readsAsThirdPersonVerb(text, words: words.map(\.word), tags: words.map(\.tag), ranges: ranges) { return true }
         // It also reads the verb as a noun in "humidity refers to water vapour" and "living beings need food". In a
         // sentence that ends like one, subject and verb show it: one of the two ends in -s and the other does not.
         // Headings and term lists have no full stop, so they are judged as before.
@@ -1231,6 +1349,34 @@ nonisolated enum CodeGrader {
         }
         return false
     }
+
+    /// A word the tagger calls a noun that ends in -s, in a sentence of four words or more with a full stop, and that is
+    /// a verb when read as "It <word> ...". Words that would make it a plural noun ("main seeds such as", "wastes of")
+    /// rule it out, so that a bare noun phrase is still not a statement.
+    private static func readsAsThirdPersonVerb(_ text: String, words: [String], tags: [NLTag?], ranges: [Range<String.Index>]) -> Bool {
+        let trimmed = text.trimmingCharacters(in: CharacterSet(charactersIn: " \n\t\"'”’)]"))
+        guard [".", "!", "?"].contains(trimmed.suffix(1)), trimmed.split(whereSeparator: \.isWhitespace).count >= 4 else { return false }
+        for index in words.indices.dropFirst().dropLast() where tags[index] == .noun {
+            let word = words[index], before = words[index - 1], after = words[index + 1]
+            guard word.count > 3, word.hasSuffix("s"), !word.hasSuffix("ss"),
+                  !nounOpeners.contains(before), before.allSatisfy({ $0.isLetter || $0 == "-" }), tags[index - 1] != .number,
+                  !before.hasSuffix("s") || before == "this", !nounClosers.contains(after),
+                  text[ranges[index - 1].upperBound..<ranges[index].lowerBound].allSatisfy(\.isWhitespace) else { continue }
+            // The word before must be able to do it: a name or a thing ("temperature decreases"), or a word after an
+            // article that the tagger took for a describing word ("a hygrometer measures"). "Equal angles" is neither.
+            guard tags[index - 1] == .noun || tags[index - 1] == .pronoun || tags[index - 1] == .determiner
+                    || (tags[index - 1] == .adjective && index >= 2 && ["a", "an", "the"].contains(words[index - 2])) else { continue }
+            let probe = "It " + text[ranges[index].lowerBound...]
+            let tagger = NLTagger(tagSchemes: [.lexicalClass])
+            tagger.string = probe
+            if tagger.tag(at: probe.index(probe.startIndex, offsetBy: 3), unit: .word, scheme: .lexicalClass).0 == .verb { return true }
+        }
+        return false
+    }
+
+    private static let nounOpeners: Set<String> = ["a", "an", "the", "of", "and", "or", "its", "their", "these", "those", "some",
+        "many", "two", "three", "million", "billion", "thousand", "hundred", "main", "major", "other", "important"]
+    private static let nounClosers: Set<String> = ["of", "and", "or", "such", "like", "every"]
 
     /// Six words or more, closed by a full stop, question mark or exclamation mark.
     private static func endsAsSentence(_ text: String) -> Bool {

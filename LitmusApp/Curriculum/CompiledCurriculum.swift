@@ -182,16 +182,29 @@ nonisolated struct CompiledBatches: Codable, Sendable, Equatable {
 }
 
 /// Litmus's own wording of each topic's first correction (the "fix" entries of short_cards.json), shown in place of the
-/// textbook sentence. Display only: grading still reads the curriculum's sentence.
+/// textbook sentence. The wording is for display: grading still reads the curriculum's sentence.
 nonisolated enum OwnWords {
-    private struct Entry: Decodable { var fix: String? }
+    private struct Entry: Decodable {
+        var fix: String?
+        var bullets: [String]?
+    }
 
-    private static let fixes: [String: String] = {
+    private static let entries: [String: Entry] = {
         guard let url = Bundle.main.url(forResource: "short_cards", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let entries = try? JSONDecoder().decode([String: Entry].self, from: data) else { return [:] }
-        return entries.compactMapValues(\.fix)
+        return entries
     }()
+
+    private static let fixes = entries.compactMapValues(\.fix)
+
+    static func flashcardBullets(_ conceptId: String) -> [String] { entries[conceptId]?.bullets ?? [] }
+
+    /// The flashcard a learner studies this topic from, as running text. Grading takes a sentence of it, said back word
+    /// for word, as right: it is never a wrong idea or a denial.
+    static func flashcard(_ conceptId: String) -> String {
+        (entries[conceptId]?.bullets ?? []).map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t")) }.joined(separator: " ")
+    }
 
     /// Litmus's own wording for a key point whose stored criterion repeats a long run of the textbook. The criterion
     /// itself, which grading reads, is unchanged

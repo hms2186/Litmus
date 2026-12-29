@@ -67,6 +67,12 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 6. **Re-check (model).** A "no" that is all that stands between the answer and mastery is asked again, alone, in a lenient
    wording.
 7. **Proof (model + code).**
+   A second look at a refused point cannot succeed by borrowing the sentence that already proved a different point.
+   An answer about to pass is checked once more for a "not" the textbook does not have: a sentence that denies
+   something the nearest textbook sentence says is put to the model, and the core idea it is about is left open for a
+   follow-up (`holdDeniedFact`). A sentence copied exactly from the topic's flashcard is never treated this way, and is
+   never counted as a wrong idea either. A flagged wrong idea is also dropped when the quote and the correction can both
+   be true (`ModelGrader.fitsWith`).
    An answer that stops mid-sentence (it ends on "and", "or", "but", "because", "the", "a" or "an") does not get a core
    idea from that sentence; the learner is asked a follow-up instead (`holdUnfinishedAnswer`).
   
@@ -278,3 +284,5 @@ the model (all numbers are from the OS 27 model on a Mac).
 - It will not give the top result when the model is unavailable or has not passed the drift check, and a phrase rule
   can never give more than "Likely mastered".
 - It never sends audio or answers off the device.
+
+**The flashcard said back.** An answer made of every sentence of the topic's flashcard, word for word, is credited in code without the model (`saysWholeCard`). A card sentence with a "not" added or removed cannot pass (`flippedSentence`). Both are checked in `GradingCoordinator`; anything else is graded as described above.

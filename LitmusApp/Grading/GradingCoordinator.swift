@@ -109,6 +109,7 @@ nonisolated struct GradingLog: Sendable, Equatable {
     var keptOnTextbookPhrases: [String] = []
     /// Sentences shown as going against the textbook, each with the textbook's sentence.
     var disputed: [String] = []
+    var heldAsDenied: [String] = []
     /// Those points read three more ways, and the ones every reading accepted.
     var reread: [String] = []
     var rereadAccepted: [String] = []
@@ -151,6 +152,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Model yeses turned to uncertain because the answer has none of the check's figures or own words.
     var unbacked: [String] = []
     var keywordStuffing = false
+    /// The answer was the whole flashcard, word for word, and was credited without the model.
+    var wholeCard = false
     /// Partial yeses dropped because their quote also backs another key point (`scoredSharedQuoteGuard`).
     var partialSharedQuote: [String] = []
     var seconds = 0.0
@@ -202,6 +205,18 @@ nonisolated struct GradingCoordinator: Sendable {
         var results = CodeGrader.articulation(chapter.articulationChecks, transcript: answer, vocabulary: chapter.chapterVocabulary)
         let overlap = CodeGrader.keywordOverlap(answer, concept: concept, vocabulary: chapter.chapterVocabulary)
 
+        // The whole flashcard said back word for word is every idea the card teaches: no model is needed, or asked
+        let card = OwnWords.flashcardBullets(concept.conceptId)
+        if Self.saysWholeCard(answer, bullets: card) {
+            creditCard(&results, concept: concept, bullets: card)
+            let context = AttemptContext(clarificationRoundsLeft: settings.clarificationRounds, keywordOverlap: overlap,
+                                         provisionalOnly: settings.provisionalOnly)
+            let decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+            log.wholeCard = true
+            log.seconds = Self.seconds(since: start)
+            return .graded(GradingOutcome(answers: [answer], results: results, context: context, decision: decision, events: [], log: log))
+        }
+
         let groupA = jobs(concept.batches.topic, style: .topic, label: "topic", catalog: catalog)
             + jobs(concept.batches.a, style: .screening, label: "a", catalog: catalog)
         let groupB = jobs(concept.batches.b, style: .screening, label: "b", catalog: catalog)
@@ -232,6 +247,7 @@ nonisolated struct GradingCoordinator: Sendable {
         await recheckFocused(&results, concept: concept, catalog: catalog, transcript: answer, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: answer, deadline: deadline, log: &log, proveShown: true)
+        dropReusedQuotes(&results, concept: concept, log: &log)
         await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: answer, deadline: deadline, log: &log)
 
         if settings.scoredSharedQuoteGuard {
@@ -259,10 +275,78 @@ nonisolated struct GradingCoordinator: Sendable {
         openNamedExamples(&results, concept: concept, context: context, transcript: answer, log: &log)
         holdUnfinishedAnswer(&results, concept: concept, transcript: answer, log: &log)
         var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        if decision.outcome == .mastered || decision.outcome == .likelyMastered,
+           await holdDeniedFact(&results, concept: concept, transcript: answer, deadline: deadline, log: &log) {
+            decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        }
         decision.report.disputed = await disputedSentences(in: answer, decision: decision, concept: concept, chapter: chapter,
                                                            results: results, deadline: deadline, log: &log)
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: [answer], results: results, context: context, decision: decision, events: [], log: log))
+    }
+
+    /// An answer about to pass may still deny one of its facts ("Protecting the oceans is not everyone's shared
+    /// responsibility"): the model reads past the "not". Each denying sentence is checked against the textbook, and the
+    /// core idea it is about is then left open, so the learner is asked for it.
+    private func holdDeniedFact(_ results: inout ResultSet, concept: CompiledConcept, transcript: String,
+                                deadline: ContinuousClock.Instant, log: inout GradingLog) async -> Bool {
+        // A card sentence said with a "not" put in or taken out is the opposite of what was taught: no model is asked
+        if let flipped = Self.flippedSentence(of: transcript, bullets: OwnWords.flashcardBullets(concept.conceptId)),
+           Self.leaveOpen(flipped, in: &results, concept: concept, log: &log) {
+            return true
+        }
+        guard transport.isReady else { return false }
+        let denying = CodeGrader.sentencesToCheck(transcript, cardText: concept.cardText)
+            .filter { !CodeGrader.deniedWords($0).isEmpty && !Self.isFromBook($0, passage: OwnWords.flashcard(concept.conceptId)) }
+        let grader = ModelGrader(transport: transport, context: self.context)
+        let book = CodeGrader.textbookSentences(concept.cardText)
+        for sentence in denying.prefix(3) {
+            let remaining = Self.seconds(until: deadline)
+            guard remaining > 0 else { break }
+            log.modelCalls += 1
+            guard (try? await Self.withTimeout(remaining, {
+                try await grader.denies(sentence, book: book, passage: concept.cardText)
+            })) == true else { continue }
+            if Self.leaveOpen(sentence, in: &results, concept: concept, log: &log) { return true }
+        }
+        return false
+    }
+
+    /// Leaves open the passed core idea the sentence is about, so the learner is asked for it.
+    private static func leaveOpen(_ sentence: String, in results: inout ResultSet, concept: CompiledConcept, log: inout GradingLog) -> Bool {
+        let said = CodeGrader.contentStems(sentence)
+        let checks = concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks)
+            .filter { $0.isRequired && results[$0.id]?.state == .yes }   // an optional one left open changes nothing
+        guard let nearest = checks.max(by: {
+            said.intersection(CodeGrader.contentStems($0.criterion)).count < said.intersection(CodeGrader.contentStems($1.criterion)).count
+        }) else { return false }
+        results[nearest.id]?.state = .uncertain
+        log.heldAsDenied.append(nearest.id)
+        return true
+    }
+
+    /// The first sentence of the answer that is a card sentence with only its "not"s changed.
+    static func flippedSentence(of answer: String, bullets: [String]) -> String? {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        func sentences(_ text: String) -> [String] {
+            tokenizer.string = text
+            return tokenizer.tokens(for: text.startIndex..<text.endIndex).map { String(text[$0]) }
+        }
+        func split(_ sentence: String) -> (rest: String, nots: Int) {
+            let words = ModelGrader.normalise(sentence.lowercased().replacingOccurrences(of: "cannot", with: "can not")
+                .replacingOccurrences(of: "n’t", with: " not").replacingOccurrences(of: "n't", with: " not")).split(separator: " ")
+            let kept = words.filter { $0 != "not" && $0 != "never" }
+            return (kept.joined(separator: " "), words.count - kept.count)
+        }
+        var card: [String: Set<Int>] = [:]
+        for sentence in bullets.flatMap(sentences) {
+            let parts = split(sentence)
+            card[parts.rest, default: []].insert(parts.nots)
+        }
+        return sentences(answer).first { sentence in
+            let parts = split(sentence)
+            return !parts.rest.isEmpty && card[parts.rest].map { !$0.contains(parts.nots) } == true
+        }
     }
 
     /// An answer that stops mid-sentence ("... and form salt and") has not said what was coming, and the model fills it
@@ -390,12 +474,17 @@ nonisolated struct GradingCoordinator: Sendable {
                                  transcript: combined, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: combined, deadline: deadline, log: &log, proveShown: true)
+        dropReusedQuotes(&results, concept: concept, log: &log)
         await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: combined, deadline: deadline, log: &log)
 
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: combined, deadline: deadline, log: &log)
         var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        if decision.outcome == .mastered || decision.outcome == .likelyMastered,
+           await holdDeniedFact(&results, concept: concept, transcript: answer, deadline: deadline, log: &log) {
+            decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
+        }
         decision.report.disputed = await disputedSentences(in: answer, decision: decision, concept: concept, chapter: chapter,
                                                            results: results, deadline: deadline, log: &log)
         log.seconds = Self.seconds(since: start)
@@ -460,6 +549,7 @@ nonisolated struct GradingCoordinator: Sendable {
                                  transcript: combined, deadline: deadline, log: &log)
         await proveDecisiveYeses(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                  transcript: combined, deadline: deadline, log: &log)
+        dropReusedQuotes(&results, concept: concept, log: &log)
         await lookAtTextbookSentences(&results, concept: concept, catalog: catalog, transcript: combined, deadline: deadline, log: &log)
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
@@ -916,6 +1006,30 @@ nonisolated struct GradingCoordinator: Sendable {
         }
     }
 
+    /// Turns a re-checked yes back to no when its quote is another key point's proof (the same words, or one inside the other)
+    /// and has no word that belongs to this point alone. A lenient re-check has given "high melting points" a sentence about
+    /// conductivity and "strengthened federalism" a sentence about state parties, each already proving a different point.
+    /// Runs after the proof pass, because only then do the other points carry their quotes.
+    private func dropReusedQuotes(_ results: inout ResultSet, concept: CompiledConcept, log: inout GradingLog) {
+        let checks = concept.keyPoints.flatMap { keyPoint in keyPoint.checks.map { (keyPoint: keyPoint.id, check: $0) } }
+        for id in log.recheckFlipped {
+            guard results[id]?.state == .yes, let quote = results[id]?.quote,
+                  let mine = checks.first(where: { $0.check.id == id }) else { continue }
+            let words = " " + ModelGrader.normalise(quote) + " "
+            let reused = checks.contains { other in
+                guard other.keyPoint != mine.keyPoint, results[other.check.id]?.state == .yes,
+                      let theirs = results[other.check.id]?.quote else { return false }
+                let proof = " " + ModelGrader.normalise(theirs) + " "
+                guard proof.contains(words) || words.contains(proof) else { return false }
+                return !ModelGrader.saysSomethingOnly(of: mine.check.criterion, not: other.check.criterion, in: quote)
+            }
+            if reused {
+                results[id]?.state = .no
+                log.recheckStages.append("\(id): quote already proves another point and adds nothing about this one")
+            }
+        }
+    }
+
     // MARK: - Focused recheck of "no" results
 
     /// A model "no" often comes from reading a long answer for many checks at once ("6 infant deaths per 1000 compared to 28 in Haryana" was
@@ -1050,7 +1164,9 @@ nonisolated struct GradingCoordinator: Sendable {
                 let wrong = concept.misconceptions.first { $0.checkId == id }?.wrong ?? ""
                 // The book's own sentence, read back, is not a wrong idea ("An iron bar can rest along any direction")
                 guard !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: self.context?.passage ?? ""),
-                      !CodeGrader.isBooksRun(quote, cardText: concept.cardText) else { return nil }
+                      !CodeGrader.isBooksRun(quote, cardText: concept.cardText),
+                      !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: OwnWords.flashcard(concept.conceptId))
+                else { return nil }
                 let fix = concept.misconceptions.first { $0.checkId == id }?.fix ?? ""
                 return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.couldStateWrongIdea(quote, wrong: wrong, fix: fix) ? (check, quote, .topic) : nil
             }
@@ -1178,6 +1294,43 @@ nonisolated struct GradingCoordinator: Sendable {
         }.map(\.id)
         for id in dropped { results[id]?.state = .uncertain }
         return dropped
+    }
+
+    /// True when the answer is the whole card: every sentence of it, word for word, with nothing but joining words
+    /// besides. A changed, added or left out word anywhere means the answer is graded as usual.
+    static func saysWholeCard(_ answer: String, bullets: [String]) -> Bool {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        let sentences = bullets.flatMap { bullet -> [String] in
+            tokenizer.string = bullet
+            return tokenizer.tokens(for: bullet.startIndex..<bullet.endIndex).map { ModelGrader.normalise(String(bullet[$0])) }
+        }.filter { !$0.isEmpty }
+        guard !sentences.isEmpty else { return false }
+        var rest = " " + ModelGrader.normalise(answer) + " "
+        // Longest first, so a sentence that is part of another does not break it up
+        for sentence in sentences.sorted(by: { $0.count > $1.count }) {
+            if let found = rest.range(of: " \(sentence) ") {
+                rest.replaceSubrange(found, with: " ")
+            } else if !sentences.contains(where: { $0 != sentence && " \($0) ".contains(" \(sentence) ") }) {
+                return false
+            }
+        }
+        let joining: Set<String> = ["and", "also", "so", "then", "um", "uh"]
+        return rest.split(separator: " ").allSatisfy { joining.contains(String($0)) }
+    }
+
+    /// Every key point and cause link said, each quoting the card sentence nearest to it; no wrong idea stated.
+    private func creditCard(_ results: inout ResultSet, concept: CompiledConcept, bullets: [String]) {
+        let lines = bullets.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "•- \t")) }
+        func nearest(_ criterion: String) -> String? {
+            let wanted = CodeGrader.contentStems(criterion)
+            return lines.max { wanted.intersection(CodeGrader.contentStems($0)).count < wanted.intersection(CodeGrader.contentStems($1)).count }
+        }
+        for check in concept.keyPoints.flatMap(\.checks) {
+            results[check.id] = CheckResult(state: .yes, source: .code, quote: nearest(check.criterion))
+        }
+        for link in concept.causeLinks { results[link.id] = CheckResult(state: .yes, source: .code, quote: nil) }
+        for wrong in concept.misconceptions { results[wrong.checkId] = CheckResult(state: .no, source: .code, quote: nil) }
+        results[concept.relevanceCheck.id] = CheckResult(state: .yes, source: .code, quote: nil)
     }
 
     /// True when every sentence of `words` is, word for word, a whole sentence of the card.
@@ -1332,12 +1485,28 @@ nonisolated struct GradingCoordinator: Sendable {
                         guard remaining > 0, let wrongSide = try? await Self.withTimeout(remaining, {
                             try await grader.takesWrongSide(quote, wrong: side.wrong, fix: side.fix, bothOrders: bothOrders)
                         }), wrongSide else { return nil }
+                        // Choosing between two statements leans to the one with the answer's words in it: "the lens
+                        // provides finer focusing" was taken for "the lens does most of the refraction". A quote that can
+                        // be true together with the correct idea, asked in both orders, is not the wrong idea. A question
+                        // that fails leaves the flag standing.
+                        if (try? await Self.withTimeout(max(1, Self.seconds(until: deadline)), {
+                            try await grader.fitsWith(quote, correct: side.fix)
+                        })) == true { return nil }
                         return check.id
                     }
                     guard remaining > 0, let result = try? await Self.withTimeout(remaining, {
                         try await grader.grade([check], style: style, answers: [quote])
                     }) else { return nil }
-                    return result[check.id]?.state == .yes ? check.id : nil
+                    if result[check.id]?.state == .yes { return check.id }
+                    // Given several sentences at once the model says no to what one of them states outright ("There are
+                    // three cropping seasons, called kharif, rabi and zaid" for "names rabi"). The sentence nearest the
+                    // criterion is asked alone; the same yes is needed.
+                    guard let nearest = CodeGrader.nearestSentence(in: quote, to: check.criterion),
+                          Self.seconds(until: deadline) > 0,
+                          let again = try? await Self.withTimeout(Self.seconds(until: deadline), {
+                              try await grader.grade([check], style: style, answers: [nearest])
+                          }) else { return nil }
+                    return again[check.id]?.state == .yes ? check.id : nil
                 }
             }
             for await id in group { if let id { confirmed.insert(id) } }

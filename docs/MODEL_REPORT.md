@@ -483,6 +483,29 @@ Six topics, answers typed in the app (iPad Air 11-inch simulator). A small hand-
 
 **Full card audit, 26 December 2026 (evening):** all 1,569 cards were read and broken sentences, gaps, factual slips and repeats fixed, and lines sharing a run of 8 or more words with a compiled passage were reworded. In the final text 2 of about 4,700 lines still share such a run (both mostly lists of names or terms). The 690 first corrections that shared one now have an own-words version (`fix` in `short_cards.json`), shown on the lightbulb tip and the review screen; grading reads the curriculum's sentence as before. Changed cards were regraded on the on-device model: 1,153 of 1,569 cards pass, against 1,134 for the text before this audit (70 newly pass, 51 that passed no longer do). Still textbook wording on screen: many key-point criteria shown on the review screen, the sentence quoted as "The textbook says", and NCERT figures. Not teacher-reviewed; none of this settles guideline 5.2.1.
 
+**Review screen wording, 27 December 2026:** 2,653 key points, cause links, questions and hints that shared a run of 8 or more words with the textbook were rewritten for display (`own_points.json`); grading reads the original sentences and no grading or curriculum file changed. Check: for the 1,024 topics with rewritten required criteria, the shown criteria were typed back as a student's answer on the on-device model. The first wording passed 625. Of the 399 failures, 279 passed on the original sentences; fuller wording recovered 223 of them, and the other 56 keep the textbook sentence for their required criteria (132 lines). The remaining 120 failed with both wordings. The result is 904 of 1,024, the same count as on the original sentences as measured here (topics passing the first wording were not regraded on the original). Non-required lines, questions and hints were not graded. 2,521 entries remain. The app still bundles the full textbook passages for grading.
+
+**Grading fixes, 27 December 2026.**
+
+- *A "not" slipped into a sentence passed.* Of 40 flashcards with one "not" inserted, 11 passed before and after the other changes of this day. New check before a pass (`holdDeniedFact`). On the final build the set of those 40 and 50 wrong-idea statements has 0 passes; 80 correct flashcard answers that contain "not" were 80 of 80 with the check before the flashcard exemption was added.
+- *False "wrong idea" flags.* A flag whose quote can be true together with the correction is dropped, and a sentence copied from the topic's flashcard is never flagged. Five flashcards flagged when typed back are no longer flagged.
+- *Fewer false refusals.* Verbs that the tagger read as nouns, explanations in full sentences counted as keyword stuffing, and a quote refused when read with its neighbours.
+- *Flashcards that did not state a graded fact.* Of 416 cards that failed when typed back, 388 still failed after the code changes. 264 short own-words sentences were added to 215 of them, from the required criteria they did not state; 132 of those 215 now pass. The other 173 were not edited. This changes study content and is not teacher-reviewed. Typing a card back measures the card against its own criteria, not how students word answers.
+- *Standing benchmark* (185 answers, final build): correct 62/64, misconception passes 0/34, wrong-topic passes 0, core-omission 1/72 (4 before). The one left states Ohm's law as a linear relation without naming it, the temperature condition or resistance.
+- *Core points credited from another point's sentence.* Three of the four core-omission passes came from the lenient re-check giving a missing point the sentence that already proved a different one. Such a "yes" is now turned back to "no" (`dropReusedQuotes`). In the stored runs no correct answer relied on one.
+- *Conditional double negatives.* "If there is no force there is no work" was held as a reversal without asking the model. Conditionals now go to the model. Trap set of 90: 0 passes; 80 correct answers containing "not": 80 pass.
+- *Answers in a student's own words.* 48 answers written for this check (by the developer's assistant, not by students) for a random 48 of the edited flashcards: 39 pass. Of the 9 refused, 2 left out something the card requires; the rest are correct paraphrases the model did not confirm. No change was made for those.
+- *Flashcard proofreading.* The 264 added sentences were read against their passages; broken or vague ones were rewritten and repeats merged on 28 cards. Many cards still restate a point in different words. In `eco8_ch14_t4_c1` the passage read "The city has a Concept Plan", which referred to Singapore; it now says Singapore.
+
+**Whole card and flipped card sentences, 28 December 2026.**
+
+- *The whole flashcard typed or spoken back* is now credited without the model: every card sentence word for word, in any order, with only joining words besides (`saysWholeCard`). All 1,569 cards come out "mastered" with 0 model calls. A changed, added or missing word sends the answer to the model as before. It trusts that the card states what its topic requires; that was not checked card by card by a teacher.
+- *A card sentence with a "not" put in or taken out* (`flippedSentence`) now holds a pass without asking the model. Of 40 whole cards with one "not" inserted, 7 passed before and 0 after.
+- *Repeats.* 21 added sentences that only restated their card were removed from 19 cards.
+- Grader tests: 259 checks pass.
+
+**Second model for refused points: tried and rejected (29 December 2026).** `cross-encoder/nli-MiniLM2-L6-H768` (entailment model) was asked only about core points Apple's model had refused. On the stored sets, at entailment 0.95 it recovered 12 of 37 refused right answers and passed none of 307 wrong ones. On statements the threshold was not picked on, at 0.98 it still took 2 of 462 wrong ideas as stating a core point (for example "In an exothermic reaction heat is taken in from the surroundings" for "gives out heat", 0.982). Not added: nothing went into the app, and the download and tools were deleted. Measured in Python on the model alone, not through the full grader.
+
 Backups: `ModelBackups/2026-11-30-before-unsaid-fix`, `-before-textbook-cards`, `-before-unbacked-guard`.
 
 ## 8p. Why natural answers failed; bracketed-reply fix; second vote rejected (2026-11-30)
@@ -1754,3 +1777,19 @@ variants now get a follow-up. None of 1,419 expected-pass answers in the stored 
 
 Not fixed: "... and form salt." (finished, water left out) still passes. Requiring both words of every "X and Y" textbook
 phrase would have held 13 of 207 correct answers, so it was not added.
+
+## Refused own-words answers: five rules tried with Apple's model, none kept (29 December 2026)
+
+Labelled sets (dev, holdout, speech holdout, stress, own-words, trap, augmented, benchmark) were graded through the app path. 73 of 301 answers that should pass did not: 38 ended in a follow-up question, 30 in partial, 5 in not yet. In 37 of them every missing point had been quoted and then turned down on confirmation.
+
+Each turned-down point was tried again with five rules: the sentence with the one before it; one clause at a time; pronouns and left-out words filled in from the answer; "the whole point, part of it, or not at all?" on the full answer; and the sentence graded alone a second time. An answer counts only if all its missing points pass. Wrong passes are out of 22 answers that should fail.
+
+| Rule | Right answers recovered (of 37) | Wrong answers passed (of 22) |
+|---|---|---|
+| Previous sentence | 1 | 2 |
+| One clause at a time | 0 | 0 |
+| Filled-in sentence | 0 | 1 |
+| Whole point on the full answer | 3 | 0 |
+| Sentence alone again | 3 | 1 |
+
+Only the whole-point question looked safe, so it was tried on 36 new half answers, each leaving out part of a two-part point. It said yes to 6, at least 4 of them clearly missing a part (for example, drought resistant crops without dry farming). It was not added. No grading code changed.

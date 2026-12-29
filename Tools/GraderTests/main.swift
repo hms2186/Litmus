@@ -1187,6 +1187,25 @@ do {
     expect(CodeGrader.sentencesToCheck("Barter is good.", cardText: card).isEmpty, "W9 a few words are not asked about")
 }
 
+// MARK: - Whole flashcard said back
+
+do {
+    let bullets = ["• Barter is an exchange of goods without money.", "• Both sides must want what the other has. It is slow."]
+    let whole = "Barter is an exchange of goods without money and both sides must want what the other has. It is slow"
+    func said(_ answer: String) -> Bool { GradingCoordinator.saysWholeCard(answer, bullets: bullets) }
+    expect(said(whole), "C1 every sentence word for word, joined by and")
+    expect(said("It is slow. Barter is an exchange of goods without money. Both sides must want what the other has."), "C2 in another order")
+    expect(!said(whole.replacingOccurrences(of: "It is slow", with: "It is not slow")), "C3 an added not")
+    expect(!said("Barter is an exchange of goods without money. It is slow."), "C4 a sentence left out")
+    expect(!said(whole + ". This is all false."), "C5 words besides the card")
+    expect(!said(whole.replacingOccurrences(of: "without money", with: "with money")), "C6 a changed word")
+    expect(!GradingCoordinator.saysWholeCard("anything", bullets: []), "C7 no card")
+    func flipped(_ answer: String) -> Bool { GradingCoordinator.flippedSentence(of: answer, bullets: bullets) != nil }
+    expect(flipped("Barter is not an exchange of goods without money."), "C8 a not put in")
+    expect(flipped("It isn't slow."), "C9 the short form of not")
+    expect(!flipped(whole) && !flipped("It is slow.") && !flipped("Trade is not slow."), "C10 the card as it is, or other words")
+}
+
 // MARK: - Result
 
 print("Grader tests: \(testsRun) checks")

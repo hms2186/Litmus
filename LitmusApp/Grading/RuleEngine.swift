@@ -323,7 +323,7 @@ nonisolated enum RuleEngine {
         }
         for misconception in concept.misconceptions where misconception.isRequired {
             let result = results[misconception.checkId]
-            let ruledOut = result?.corrected == true || (result?.state == .no && result?.source == .model)
+            let ruledOut = result?.corrected == true || (result?.state == .no && (result?.source == .model || result?.source == .code))
             if !ruledOut {
                 gaps.append("\(misconception.checkId) not ruled out by the model")
             }
