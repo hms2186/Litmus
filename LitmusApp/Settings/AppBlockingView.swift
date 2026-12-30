@@ -90,6 +90,7 @@ public struct AppBlockingView: View {
         if !manager.isAppBlockingEnabled { return "Blocking is off. Turn on Block Apps During Focus." }
         if !manager.isAuthorized { return "Not blocking yet: allow Screen Time access above." }
         if !manager.hasSelection { return "Not blocking yet: choose at least one app or category." }
+        if manager.isOverShieldLimit { return "Only \(ScreenTimeManager.shieldLimit) apps and \(ScreenTimeManager.shieldLimit) websites can be blocked at once. Choose whole categories to block more." }
         return "Ready: \(selectionSummary) will be blocked while a timer runs."
     }
 

@@ -182,7 +182,8 @@ public final class ScreenTimeManager: ObservableObject {
             return false
         } catch {
             print("[ScreenTimeManager] Authorization error: \(error.localizedDescription)")
-            statusMessage = "Authorization failed: \(error.localizedDescription)"
+            // The system's own wording here is about its internals ("Couldn’t communicate with a helper application")
+            statusMessage = "App blocking isn’t available on this \(DeviceKind.name) right now."
             return false
         }
     }
@@ -207,9 +208,12 @@ public final class ScreenTimeManager: ObservableObject {
         let categories = selection.categoryTokens
         let webDomains = selection.webDomainTokens
 
-        store.shield.applications = applications.isEmpty ? nil : applications
-        store.shield.applicationCategories = categories.isEmpty ? nil : .specific(categories)
-        store.shield.webDomains = webDomains.isEmpty ? nil : webDomains
+        // The system takes at most 50 of each at once (AppBlockingView says so when more are chosen)
+        store.shield.applications = applications.isEmpty ? nil : Set(applications.prefix(Self.shieldLimit))
+        store.shield.applicationCategories = categories.isEmpty ? nil : .specific(Set(categories.prefix(Self.shieldLimit)))
+        // A chosen category covers its websites too, or a blocked app is simply opened in Safari instead
+        store.shield.webDomainCategories = categories.isEmpty ? nil : .specific(Set(categories.prefix(Self.shieldLimit)))
+        store.shield.webDomains = webDomains.isEmpty ? nil : Set(webDomains.prefix(Self.shieldLimit))
         isShieldActive = true
     }
 
@@ -222,9 +226,6 @@ public final class ScreenTimeManager: ObservableObject {
         UserDefaults.standard.removeObject(forKey: shieldEndKey)
         DeviceActivityCenter().stopMonitoring([unblockActivity])
         store.clearAllSettings()
-        store.shield.applications = nil
-        store.shield.applicationCategories = nil
-        store.shield.webDomains = nil
         isShieldActive = false
     }
 
@@ -262,6 +263,20 @@ public final class ScreenTimeManager: ObservableObject {
             stopBlocking()
         }
     }
+
+    /// Reset App: lifts any shield, a Strict Mode hold included, and forgets the chosen apps.
+    func eraseForReset() {
+        strictHoldEnd = nil
+        stopBlocking()
+        selection = FamilyActivitySelection()
+    }
+
+    /// Whether more apps or websites are chosen than the system can block at once.
+    var isOverShieldLimit: Bool {
+        selection.applicationTokens.count > Self.shieldLimit || selection.webDomainTokens.count > Self.shieldLimit
+    }
+
+    static let shieldLimit = 50
 
     /// Opens the Settings app to allow user to adjust Screen Time permissions.
     public func openSystemSettings() {

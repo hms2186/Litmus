@@ -383,10 +383,6 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-        }
-        SettingsGroup(inset: 58) {
-            navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
-            navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
             navRow(.iCloud, split: split) {
                 HStack {
                     SettingsLabel(title: "iCloud Backup", symbol: "icloud.fill", color: .blue)
@@ -394,6 +390,15 @@ struct SettingsView: View {
                     Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
                 }
             }
+            // Privacy Policy is inside Privacy & Data
+            Link(destination: AppLinks.supportMailto) {
+                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
+            }
+            .buttonStyle(SettingsRowButton())
+        }
+        SettingsGroup(inset: 58) {
+            navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
+            navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
             // Hidden while English is the only language; turn showsLanguage on when another is added
             if Self.showsLanguage {
                 LabeledContent {
@@ -404,19 +409,9 @@ struct SettingsView: View {
                 .settingsRow()
             }
         }
-        SettingsGroup(inset: 58) {
+        SettingsGroup(footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
             Button { NotificationCenter.default.post(name: .litmusReplayTour, object: nil) } label: {
                 SettingsLabel(title: "Take the Tour", symbol: "sparkles", color: .indigo)
-            }
-            .buttonStyle(SettingsRowButton())
-        }
-        SettingsGroup(header: "Privacy & Support", footer: "Independent study aid. Not affiliated with or endorsed by NCERT.", inset: 58) {
-            Link(destination: AppLinks.privacyPolicy) {
-                SettingsLabel(title: "Privacy Policy", symbol: "doc.text.fill", color: .gray)
-            }
-            .buttonStyle(SettingsRowButton())
-            Link(destination: AppLinks.supportMailto) {
-                SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
             }
             .buttonStyle(SettingsRowButton())
         }
@@ -873,7 +868,7 @@ struct ICloudBackupView: View {
             // What is happening now: one fact to a row, the value on the trailing edge (the standard list layout)
             SettingsGroup(footer: isOn
                           ? "Your progress is backed up automatically. Only a summary is kept, never your spoken answers."
-                          : "Sign in to iCloud and allow it for Litmus in the Settings app to back up your progress.", inset: 58) {
+                          : "To back up your progress, sign in to iCloud in the Settings app and turn on iCloud Drive.", inset: 58) {
                 LabeledContent {
                     Text(isOn ? "On" : "Off")
                 } label: {
@@ -910,6 +905,8 @@ struct ICloudBackupView: View {
             }
         }
         .settingsScreen("iCloud Backup")
+        // The account may have been signed in or out since launch
+        .onAppear { backup.refresh() }
     }
 }
 

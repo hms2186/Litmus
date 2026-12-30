@@ -251,8 +251,7 @@ public struct TimerSetupView: View {
             VStack(alignment: .leading, spacing: 32) {
                 // Header: Choose Your Timer
                 if isCompact {
-                    (Text("Choose Your ").foregroundStyle(Color.white)
-                     + Text("Timer").foregroundStyle(AppTheme.focusGold))
+                    Text("\(Text("Choose Your ").foregroundStyle(Color.white))\(Text("Timer").foregroundStyle(AppTheme.focusGold))")
                         .scaledFont(size: 40, weight: .bold)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
@@ -283,8 +282,7 @@ public struct TimerSetupView: View {
                             // One line on iPad, like the "No topic chosen" pill, so the page does not move when a topic is chosen (a long
                             // topic shrinks a little first). On a phone a long topic wraps onto as many lines as it needs, never cut
                             // off with dots, and the pill grows with it.
-                            (Text("Studying  ").foregroundStyle(Color(white: 0.75))
-                                + Text(topicTitle).foregroundStyle(AppTheme.focusGold))
+                            Text("\(Text("Studying  ").foregroundStyle(Color(white: 0.75)))\(Text(topicTitle).foregroundStyle(AppTheme.focusGold))")
                                 // The Duo wraps too: open, one line still cut a long topic off
                                 .lineLimit(isCompact || isDuo ? nil : 1)
                                 .minimumScaleFactor(isCompact || isDuo ? 1 : 0.7)

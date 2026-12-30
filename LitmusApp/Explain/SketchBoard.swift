@@ -1,8 +1,7 @@
 //
 //  SketchBoard.swift
-//  The page behind Sketch mode. On iPadOS 26 and later it is PaperKit: handwriting and drawing, plus shapes, arrows and
-//  text boxes from the + button in the tool picker, for labelled diagrams. Earlier systems keep the PencilKit canvas.
-//  Either way the answer is read on the device from what is on the page.
+//  The page behind Sketch mode, in PaperKit: handwriting and drawing, plus shapes, arrows and text boxes from the +
+//  button in the tool picker, for labelled diagrams. The answer is read on the device from what is on the page.
 //
 
 import Combine
@@ -15,43 +14,31 @@ import UIKit
 /// Holds the sketch while the learner moves between ways of answering, and hands its words to the grader.
 @MainActor
 final class SketchBoard: ObservableObject {
-    /// The canvas used before iPadOS 26
-    let pencilCanvas = PKCanvasView()
     /// Called whenever something on the page changes
     var onChange: (() -> Void)?
 
-    private var paperStorage: AnyObject?
+    private var paperStorage: PaperSketch?
 
-    @available(iOS 26.0, *)
     var paper: PaperSketch {
-        if let existing = paperStorage as? PaperSketch { return existing }
+        if let paperStorage { return paperStorage }
         let sketch = PaperSketch()
         sketch.onChange = { [weak self] in self?.onChange?() }
         paperStorage = sketch
         return sketch
     }
 
-    var isEmpty: Bool {
-        if #available(iOS 26.0, *) { return paper.isEmpty }
-        return pencilCanvas.drawing.bounds.isEmpty
-    }
+    var isEmpty: Bool { paper.isEmpty }
 
-    func clear() {
-        if #available(iOS 26.0, *) { paper.clear() } else { pencilCanvas.drawing = PKDrawing() }
-    }
+    func clear() { paper.clear() }
 
     /// The words on the page, handwritten or typed. "" when there is nothing legible.
-    func recognisedText() async -> String {
-        if #available(iOS 26.0, *) { return await paper.recognisedText() }
-        return await PencilTextExtractor.extractText(from: pencilCanvas)
-    }
+    func recognisedText() async -> String { await paper.recognisedText() }
 }
 
 /// One PaperKit page with its tool picker and its insert menu.
-@available(iOS 26.0, *)
 @MainActor
 final class PaperSketch: NSObject, PaperMarkupViewController.Delegate {
-    /// Large enough to scroll about on, as the earlier canvas was
+    /// Large enough to scroll about on, so the learner never runs out of room
     private static let page = CGRect(x: 0, y: 0, width: 3000, height: 3000)
 
     /// Shapes, arrows, text and ink are what an explanation needs; photos, stickers, links and loupes are left out
@@ -171,7 +158,6 @@ final class PaperSketch: NSObject, PaperMarkupViewController.Delegate {
 }
 
 /// The PaperKit page in SwiftUI. The controller belongs to the board, so the sketch stays when the view is rebuilt.
-@available(iOS 26.0, *)
 struct PaperSketchView: UIViewControllerRepresentable {
     let sketch: PaperSketch
 
@@ -180,7 +166,7 @@ struct PaperSketchView: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: PaperMarkupViewController, context: Context) {
-        // First-responder and geometry changes run after SwiftUI's update pass, as for the PencilKit canvas
+        // First-responder and geometry changes run after SwiftUI's update pass
         DispatchQueue.main.async { [weak sketch] in
             guard let sketch, controller.view.window != nil else { return }
             sketch.setToolsVisible(true)

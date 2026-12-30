@@ -32,8 +32,8 @@ weak.
   Idea: the Feynman method. The student runs a focus timer, then *explains* the topic by voice, handwriting (Apple
   Pencil) or typing. An **on-device** model, wrapped in deterministic code, grades the explanation against a compiled
   curriculum and gives feedback. Nothing leaves the device.
-- Deployment target **iOS/iPadOS 18.0**. The grading model (Apple Foundation Models) and `SpeechAnalyzer` need 26 or
-  later and Apple Intelligence; on older systems or a simulator without the model, a keyword/phrase fallback grades and
+- Deployment target **iOS/iPadOS 26.0**. The grading model (Apple Foundation Models) also needs Apple Intelligence; on
+  devices or a simulator without the model, a keyword/phrase fallback grades and
   the best possible result is "Likely mastered". Liquid Glass comes through helper modifiers in `Shared/Compat.swift`
   (`litmusGlass`, `litmusGlassButton`, `litmusProminentGlassButton`, `litmusSoftScrollEdge`, ...) that use the real
   API on 26+ and a material/bordered fallback before.

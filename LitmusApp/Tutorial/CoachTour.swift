@@ -586,10 +586,8 @@ struct CoachTourView: View {
         let cornerRoom = width >= 900 ? Self.cornerRoom : 155
         let sharesTopRow = width >= 760
         let barWidth = sharesTopRow ? min(700, width - 2 * cornerRoom) : min(700, width - 32)
-        // Before iOS 26, on Flashcards the deck's expand and speaker buttons sit right under the bar, so it rides higher (still under
-        // the back button's row). iOS 26 and later have their own top bar there and keep the usual place.
         // On the Timer tab a phone's topic title and coin pill sit under the top row, so the bar drops below them (further once the timer runs, when a long title wraps to two lines)
-        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : (step.tab == .timer ? (guide?.done == true ? 140 : 118) : (step.tab == .flashcards && !LitmusTopControlsBar.isSupported ? 36 : 68)))
+        let defaultBarTop = top + Self.topRowInset + (sharesTopRow ? 0 : (step.tab == .timer ? (guide?.done == true ? 140 : 118) : 68))
         let barTop: CGFloat = {
             if !sharesTopRow, step.tab == .explain, !tourState.explainCanvasActive, guide?.done != true,
                let micRect = entries[.explainMic]?.frame {
@@ -932,10 +930,8 @@ struct CoachTourView: View {
         // The chapter shelf is read top-down: the card sits above it, with the greeting and goal, so the shelf stays clear to tap.
         let above = step.target == .chapters ? roomAbove || !roomBelow : !roomBelow
         let y = above ? rect.minY - 20 - half : rect.maxY + 20 + half
-        // The timer's highlight fills the phone, so the card sits at the very top, over the heading. Before iOS 26 a little higher
-        // also clears the "Recommended" badge on the first row of tiles instead of clipping it.
-        let lift: CGFloat = step.target == .timerCard && !roomBelow && !roomAbove && !LitmusTopControlsBar.isSupported ? 12 : 0
-        return min(max(y, top + half + 8 - lift), size.height - bottom - half - 16)
+        // The timer's highlight fills the phone, so the card sits at the very top, over the heading
+        return min(max(y, top + half + 8), size.height - bottom - half - 16)
     }
 
     // MARK: Positions

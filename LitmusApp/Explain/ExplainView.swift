@@ -15,7 +15,6 @@
 
 import SwiftUI
 import SwiftData
-import PencilKit
 import AVFoundation
 import TipKit
 
@@ -1049,8 +1048,7 @@ struct ExplainView: View {
     /// "Topic : <title>", the same size and weight wherever it appears. A long title wraps and is never cut off with
     /// dots: three lines hold the longest topic name, and the screen below gives way instead of squeezing it.
     private func topicHeading(size: CGFloat = 34) -> some View {
-        (Text("Topic").foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255))
-            + Text(" : \(activeTopicTitle)").foregroundStyle(.white))
+        Text("\(Text("Topic").foregroundStyle(Color(red: 255/255, green: 24/255, blue: 36/255)))\(Text(" : \(activeTopicTitle)").foregroundStyle(.white))")
             .scaledFont(size: size, weight: .regular)
             // Three lines hold the longest name at full width; an open Duo's narrow column takes as many as it needs
             .lineLimit(isCompact || DeviceKind.isDuo ? nil : 3)
@@ -1422,7 +1420,7 @@ struct ExplainView: View {
                 }
             }
             
-            // The sketch page: PaperKit on iPadOS 26 and later, the PencilKit canvas before that
+            // The sketch page (PaperKit)
             if inputMode == .pencil {
                 sketchPage
                     .padding(10)
@@ -1438,12 +1436,8 @@ struct ExplainView: View {
             inputNotice = nil
             scheduleSketchRecognition()
         }
-        if #available(iOS 26.0, *) {
-            PaperSketchView(sketch: sketch.paper)
-                .onAppear { sketch.onChange = changed }
-        } else {
-            PencilDrawingCanvasView(canvasView: .constant(sketch.pencilCanvas), isPencilMode: true, onDrawingChanged: changed)
-        }
+        PaperSketchView(sketch: sketch.paper)
+            .onAppear { sketch.onChange = changed }
     }
 
     // MARK: - Left Card: Race Engineer (Used for Passed / Failed States)
@@ -1523,7 +1517,7 @@ struct ExplainView: View {
             // Row 3: Radio Message Quote
             // The whole line is laid out from the start and the words appear in place as they are spoken, so the card never resizes
             let parts = voice.displayParts(for: message)
-            let line = (Text(parts.shown).foregroundStyle(Color.white) + Text(parts.hidden).foregroundStyle(Color.clear))
+            let line = Text("\(Text(parts.shown).foregroundStyle(Color.white))\(Text(parts.hidden).foregroundStyle(Color.clear))")
                 .scaledFont(size: isCompact || DeviceKind.isDuo ? 17 : 19, weight: .medium)
             // The card is as tall as its line, up to about six lines. A longer one scrolls inside it, with the scroll bar
             // shown so that it is clear there is more to read; so does any line when there is less room than that
@@ -1965,7 +1959,7 @@ struct ExplainView: View {
             .padding(.horizontal, 16)
             .padding(.top, 12)
             HStack {
-                (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
+                Text("\(Text("Coins Gained: ").foregroundStyle(.white))\(Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))")
                     .scaledFont(size: 17, weight: .regular)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -2029,7 +2023,7 @@ struct ExplainView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         timeTile(seconds: explainSeconds, label: "EXPLAIN TIME")
                         timeTile(seconds: studySeconds, label: "FOCUS TIME")
-                        (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
+                        Text("\(Text("Coins Gained: ").foregroundStyle(.white))\(Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))")
                             .scaledFont(size: 24, weight: .regular)
                             .frame(width: 257)
                     }
@@ -2055,7 +2049,7 @@ struct ExplainView: View {
                             // Full height: this column is squeezed by the row, which used to cut the line off
                             .fixedSize(horizontal: false, vertical: true)
                         VStack(spacing: 2) {
-                            (Text("Coins Gained: ").foregroundStyle(.white) + Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))
+                            Text("\(Text("Coins Gained: ").foregroundStyle(.white))\(Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))")
                                 .scaledFont(size: short ? 22 : 26, weight: .regular)
                                 .contentTransition(.numericText())
                                 .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: coinsEarned)
@@ -2213,11 +2207,7 @@ struct ExplainView: View {
             .toolbar {
                 // Nothing is saved or finished here, so the sheet closes with Close on the leading edge (HIG: Sheets)
                 ToolbarItem(placement: .cancellationAction) {
-                    if #available(iOS 26.0, *) {
-                        Button(role: .close) { showAnswerSheet = false }
-                    } else {
-                        Button("Close") { showAnswerSheet = false }
-                    }
+                    Button(role: .close) { showAnswerSheet = false }
                 }
             }
         }
@@ -2519,163 +2509,6 @@ struct ExplainView: View {
     }
 }
 
-// MARK: - PencilKit Representable for Interactive Apple Pencil Drawing (Figma 1057:1560)
-/// The faint dot grid of a Freeform board, drawn for the part of the page on screen. It lives inside the canvas's scroll view and
-/// is redrawn with the scroll position and zoom, so the dots move and scale with the drawing exactly as they do in Freeform.
-final class DotGridView: UIView {
-    var offset: CGPoint = .zero
-    var zoom: CGFloat = 1
-    private let spacing: CGFloat = 28
-
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        isOpaque = false
-        backgroundColor = .clear
-        isUserInteractionEnabled = false
-        contentMode = .redraw
-    }
-    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-
-    override func draw(_ rect: CGRect) {
-        guard let context = UIGraphicsGetCurrentContext() else { return }
-        let step = spacing * zoom
-        guard step > 6 else { return }                       // zoomed far out: the dots would be a haze
-        let radius = max(0.8, 1.2 * zoom)
-        context.setFillColor(UIColor(white: 1, alpha: 0.16).cgColor)
-        // Page position of the left and top edges of what is on screen, then the first dot at or after it
-        let startX = (floor(offset.x / zoom / spacing) * spacing) * zoom - offset.x
-        let startY = (floor(offset.y / zoom / spacing) * spacing) * zoom - offset.y
-        var y = startY
-        while y < bounds.height + step {
-            var x = startX
-            while x < bounds.width + step {
-                context.fillEllipse(in: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
-                x += step
-            }
-            y += step
-        }
-    }
-}
-
-// MARK: - PencilKit Representable for Interactive Apple Pencil Drawing (Figma 1057:1560)
-struct PencilDrawingCanvasView: UIViewRepresentable {
-    @Binding var canvasView: PKCanvasView
-    var isPencilMode: Bool = true
-    var onDrawingChanged: (() -> Void)? = nil
-
-    func makeUIView(context: Context) -> PKCanvasView {
-        canvasView.tool = PKInkingTool(.pen, color: .white, width: 3)
-        canvasView.backgroundColor = .clear
-        canvasView.isOpaque = false
-        // The tool picker's "Draw with Finger" switch decides: off, only the Pencil draws and a finger scrolls (as in Freeform)
-        canvasView.drawingPolicy = .default
-        canvasView.delegate = context.coordinator
-        // PKCanvasView is a scroll view: it scrolls across the page and pinch zooms, like a Freeform board
-        canvasView.isScrollEnabled = true
-        canvasView.alwaysBounceVertical = true
-        canvasView.alwaysBounceHorizontal = true
-        canvasView.showsVerticalScrollIndicator = false
-        canvasView.showsHorizontalScrollIndicator = false
-        // No soft blur under the navigation bar: the page runs right up to the top
-        if #available(iOS 26.0, *) { canvasView.topEdgeEffect.isHidden = true; canvasView.bottomEdgeEffect.isHidden = true }
-        canvasView.minimumZoomScale = 0.4
-        canvasView.maximumZoomScale = 4
-        canvasView.bouncesZoom = true
-        canvasView.decelerationRate = .normal
-
-        // The dots, behind the drawing, inside the scroll view
-        let grid = DotGridView()
-        canvasView.insertSubview(grid, at: 0)
-        context.coordinator.grid = grid
-
-        if isPencilMode {
-            context.coordinator.toolPicker.setVisible(true, forFirstResponder: canvasView)
-            context.coordinator.toolPicker.addObserver(canvasView)
-            context.coordinator.pickerShown = true
-            canvasView.becomeFirstResponder()
-        }
-        
-        return canvasView
-    }
-
-    func updateUIView(_ uiView: PKCanvasView, context: Context) {
-        // Everything here changes UIKit geometry or the first responder. Done during SwiftUI's own update pass that
-        // feeds back into SwiftUI (safe area, size) and makes an attribute-graph cycle that freezes the app on the
-        // 13-inch iPad, so it runs right after the update instead, and only when something actually changed.
-        let coordinator = context.coordinator
-        let pencil = isPencilMode
-        DispatchQueue.main.async { [weak uiView, weak coordinator] in
-            guard let uiView, let coordinator else { return }
-            let bounds = uiView.bounds.size
-            if bounds.width > 0 {
-                let page = CGSize(width: max(bounds.width * 6, 6000), height: max(bounds.height * 6, 6000))
-                if uiView.contentSize.width < page.width || uiView.contentSize.height < page.height {
-                    uiView.contentSize = page
-                }
-                if !coordinator.hasCentred {
-                    coordinator.hasCentred = true
-                    uiView.contentOffset = CGPoint(x: (uiView.contentSize.width - bounds.width) / 2, y: (uiView.contentSize.height - bounds.height) / 2)
-                }
-                coordinator.syncGrid(uiView)
-            }
-            if pencil {
-                if !coordinator.pickerShown {
-                    coordinator.pickerShown = true
-                    coordinator.toolPicker.setVisible(true, forFirstResponder: uiView)
-                    coordinator.toolPicker.addObserver(uiView)
-                }
-                if !uiView.isFirstResponder { uiView.becomeFirstResponder() }
-            } else {
-                if coordinator.pickerShown {
-                    coordinator.pickerShown = false
-                    coordinator.toolPicker.setVisible(false, forFirstResponder: uiView)
-                }
-                if uiView.isFirstResponder { uiView.resignFirstResponder() }
-            }
-        }
-    }
-
-    static func dismantleUIView(_ uiView: PKCanvasView, coordinator: Coordinator) {
-        coordinator.toolPicker.setVisible(false, forFirstResponder: uiView)
-        coordinator.toolPicker.removeObserver(uiView)
-        if uiView.isFirstResponder {
-            uiView.resignFirstResponder()
-        }
-    }
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(self)
-    }
-
-    class Coordinator: NSObject, PKCanvasViewDelegate {
-        var parent: PencilDrawingCanvasView
-        let toolPicker = PKToolPicker()
-        var grid: DotGridView?
-        var hasCentred = false
-        var pickerShown = false
-
-        init(_ parent: PencilDrawingCanvasView) {
-            self.parent = parent
-        }
-
-        /// Keeps the grid over the visible part of the page and tells it where the page is and how far it is zoomed.
-        func syncGrid(_ scrollView: UIScrollView) {
-            guard let grid else { return }
-            grid.frame = CGRect(origin: scrollView.contentOffset, size: scrollView.bounds.size)
-            grid.offset = scrollView.contentOffset
-            grid.zoom = scrollView.zoomScale
-            grid.setNeedsDisplay()
-        }
-
-        func scrollViewDidScroll(_ scrollView: UIScrollView) { syncGrid(scrollView) }
-        func scrollViewDidZoom(_ scrollView: UIScrollView) { syncGrid(scrollView) }
-
-        func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            parent.onDrawingChanged?()
-        }
-    }
-}
-
 // MARK: - Radio Equalizer Waveform View (Live 60fps Animation - Figma 1057:1533, 1057:6056)
 struct RadioEqualizerWaveformView: View {
     var isRecording: Bool
@@ -2785,8 +2618,6 @@ private struct FreeformNote<Content: View>: View {
 
 
 private extension View {
-    /// No soft blur under the navigation bar (iOS 26 and later).
-    @ViewBuilder func hideTopScrollEdgeEffect() -> some View {
-        if #available(iOS 26.0, *) { self.scrollEdgeEffectHidden(true, for: .top) } else { self }
-    }
+    /// No soft blur under the navigation bar.
+    func hideTopScrollEdgeEffect() -> some View { scrollEdgeEffectHidden(true, for: .top) }
 }

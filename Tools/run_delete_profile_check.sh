@@ -17,7 +17,7 @@ PLIST
 FILES=()
 while IFS= read -r f; do FILES+=("$f"); done < <(find "$SRC/LitmusApp" "$SRC/Shared" -name '*.swift' ! -name LitmusApp.swift ! -name CloudBackup.swift)
 xcrun --sdk iphonesimulator swiftc -swift-version 5 -Onone -default-isolation MainActor -module-name DeleteProfileCheck -D DEBUG \
-  -suppress-warnings -target arm64-apple-ios18.0-simulator "${FILES[@]}" "$BUILD/LitmusApp.swift" "$BUILD/CloudBackup.swift" \
+  -suppress-warnings -target arm64-apple-ios26.0-simulator "${FILES[@]}" "$BUILD/LitmusApp.swift" "$BUILD/CloudBackup.swift" \
   "$ROOT/Tools/DeleteProfileCheck/FakeCloud.swift" "$ROOT/Tools/DeleteProfileCheck/main.swift" \
   -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$BUILD/Info.plist" -o "$BUILD/check"
 status=0

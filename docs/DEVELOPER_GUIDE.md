@@ -55,7 +55,7 @@ Rules for adding code:
 | | |
 |---|---|
 | Xcode | 26.6 or later |
-| Deployment target | iPadOS and iOS 18 or later (iPad and iPhone), tested up to 27; the on-device model needs 26 or later |
+| Deployment target | iPadOS and iOS 26 or later (iPad and iPhone), tested up to 27; the on-device model also needs a device with Apple Intelligence |
 | Language | Swift 5 language mode, SwiftUI throughout |
 | Default isolation | `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`) |
 | Frameworks | SwiftUI, SwiftData, FoundationModels, Speech, AVFoundation, AVKit, PencilKit, Vision, NaturalLanguage, ActivityKit, WidgetKit, UserNotifications, BackgroundTasks |
@@ -136,7 +136,7 @@ The Explain tab has three ways to answer, in `ExplainInputMode`:
 | Mode | Input | Code |
 |---|---|---|
 | Speak | On-device speech recognition | `LiveSpeechRecorder` |
-| Sketch (`.write`) | Apple Pencil, read with Vision text recognition | `PencilDrawingCanvasView` (in `ExplainView.swift`), `PencilTextExtractor` |
+| Sketch (`.write`) | Apple Pencil or finger, read with Vision text recognition | `PaperSketch` (in `SketchBoard.swift`), `PencilTextExtractor` |
 | Type | The keyboard | `ExplainView` |
 
 The engineer asks the question differently for each mode (`modeLine(_:)`), and the line is read aloud by `EngineerVoice`, which wraps `VoiceEngineService` (`AVSpeechSynthesizer`).
@@ -277,18 +277,18 @@ Home measures the width with a spacer that the content cannot widen. The content
 
 Sizes on Home come from `d(_:)`, which scales the Figma design's points by the screen width (1312 points wide in landscape, 820 in portrait). Below 1100 points wide, Home switches to a one-column portrait layout.
 
-## Supporting iPadOS 18 to 27
+## Supporting iPadOS 26 and later
 
-The deployment target is iPadOS 18. Liquid Glass, the glass button styles, the scroll edge effect, `SpeechAnalyzer` and Foundation Models arrive in iPadOS 26, so none of them may be called directly.
+The deployment target is iPadOS 26 (raised from 18 on 30 December 2026, because Apple's Foundation Models, which grades, needs 26). The code written only for 18 to 25 was removed: material fallbacks in `Shared/Compat.swift`, the PencilKit sketch canvas, and the version checks. `LiveSpeechRecorder` still has the `SFSpeechRecognizer` path, for devices and locales `SpeechTranscriber` does not support. Only APIs newer than 26 need `#available`.
 
-- **Glass and controls.** Use the helpers in `Shared/Compat.swift`: `litmusGlass(interactive:clear:tint:in:)`, `litmusGlassBackdrop(in:)`, `litmusGlassButton()`, `litmusProminentGlassButton()`, `litmusDestructiveGlassButton()` and `litmusSoftScrollEdge(for:)` (the glass helpers also follow Reduce Transparency and Increase Contrast). On iPadOS 26 and later they draw the real thing; before that, a system material or bordered style.
-- **Grading model.** `makeDefaultModelTransport()` returns the on-device model on iPadOS 26 and later and `UnavailableTransport` before that, so grading uses the keyword fallback and the best outcome is **Likely mastered**.
-- **Speech.** `LiveSpeechRecorder` uses `SpeechAnalyzer` on iPadOS 26 and later and the `SFSpeechRecognizer` path before that. The iPadOS 26 types are held type-erased because a stored property cannot be available only from a later system.
-- Any new use of an API newer than iPadOS 18 needs `#available(iOS 26.0, *)` and a fallback. Test on an iPadOS 18 simulator as well as the newest.
+- **Grading model.** iOS 26 does not mean the model is there: it also needs a device with Apple Intelligence, switched on and downloaded. Without it grading uses the keyword fallback, and Aarushi says why.
+- **Glass and controls.** The helpers in `Shared/Compat.swift` also follow Reduce Transparency and Increase Contrast, so keep using them.
 
 ## App blocking (Screen Time)
 
-`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). **Check the entitlements before a device or TestFlight build.** The checked-in `Litmus.entitlements` holds only the App Group `group.dev.Mohith.Litmus`. The iCloud key-value entry (`com.apple.developer.ubiquity-kvstore-identifier`, used by `CloudBackup`; the app does not use CloudKit) is switched off for now because a personal team cannot sign it. **Before a TestFlight build with the paid developer account:** set the Team on both targets (Litmus and LitmusWidgets), then add the iCloud capability to the Litmus target with Key-value storage ticked (CloudKit unticked); Xcode writes the key back into `Litmus.entitlements` for Debug and Release, so nothing else is needed; `LitmusWidgets.entitlements` holds the same App Group. `Shared/LitmusWidgetData.swift` uses it to share the streak, daily goal and Revise topics with the Home Screen widgets, and both privacy manifests declare the reason for it (`1C8F.1`). Neither file lists `com.apple.developer.family-controls`: add that capability in Xcode (Signing & Capabilities) when you need app blocking. Family Controls works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.** An older copy of the release entitlements (Family Controls plus the App Group) is in `Litmus.release.entitlements` and `LitmusWidgets.release.entitlements` in the repository root; the Xcode project does not use them.
+`ScreenTimeManager` shields the apps chosen in Settings while a lap runs (`FamilyControls`, `ManagedSettings`). **Check the entitlements before a device or TestFlight build.** The full list of steps is in [TESTFLIGHT_CHECKLIST.md](TESTFLIGHT_CHECKLIST.md). The checked-in `Litmus.entitlements` holds only the App Group `group.dev.Mohith.Litmus`. The iCloud key-value entry (`com.apple.developer.ubiquity-kvstore-identifier`, used by `CloudBackup`; the app does not use CloudKit) is switched off for now because a personal team cannot sign it. **Before a TestFlight build with the paid developer account:** set the Team on both targets (Litmus and LitmusWidgets), then add the iCloud capability to the Litmus target with Key-value storage ticked (CloudKit unticked); Xcode writes the key back into `Litmus.entitlements` for Debug and Release, so nothing else is needed; `LitmusWidgets.entitlements` holds the same App Group. `Shared/LitmusWidgetData.swift` uses it to share the streak, daily goal and Revise topics with the Home Screen widgets, and both privacy manifests declare the reason for it (`1C8F.1`). Neither file lists `com.apple.developer.family-controls`: add that capability in Xcode (Signing & Capabilities) when you need app blocking. Family Controls works in development with the Family Controls (Development) capability; **TestFlight and the App Store need Apple's approval of the Family Controls (Distribution) request for `dev.Mohith.Litmus`.** An older copy of the release entitlements (Family Controls plus the App Group) is in `Litmus.release.entitlements` and `LitmusWidgets.release.entitlements` in the repository root; the Xcode project does not use them.
+
+The system blocks at most 50 apps, 50 websites and 50 categories at once; `startBlocking` keeps within that and the App Blocking screen says so. The `LitmusShieldMonitor` extension is what lifts a shield when a lap ends while Litmus is closed, and it needs its own Family Controls approval.
 
 A shield lives in the system, not in the app. `startBlocking(for:)` records when it must end, and `reconcileShield(coldLaunch:)` lifts a shield the app left behind: at every launch, and when the app becomes active after the lap's time has passed.
 

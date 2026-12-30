@@ -21,7 +21,7 @@ written from the chapter) can overrule it, but only up to "Likely mastered".
 - So the model is only asked narrow questions, never to invent facts, and every "yes" has to be backed by words the
   student actually said.
 - Everything runs on the device with Apple's Foundation Models framework. Nothing the student says leaves the iPad.
-- If the model is unavailable (iOS 18 to 25, no Apple Intelligence, a simulator), a non-AI fallback (keyword and
+- If the model is unavailable (no Apple Intelligence on the device, or it is off or still downloading), a non-AI fallback (keyword and
   phrase matching) still works, and it never gives the top result.
 
 ## What the curriculum looks like

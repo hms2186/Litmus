@@ -231,10 +231,13 @@ struct HomeView: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: isPhoneWidth ? 20 : d(20)))
                 : AnyLayout(HStackLayout(alignment: isPhoneLandscape ? .center : .top, spacing: d(36)))
             topRow {
+                // Sideways on an iPhone the greeting gets two fifths of the width and Daily goal takes the rest: a fixed
+                // card width there left too little for "Good morning", which was cut off. A long name still shrinks to fit
                 greetingHeader
-                if !stacked { Spacer(minLength: 0) }
+                    .frame(width: isPhoneLandscape ? screenWidth * 0.4 : nil, alignment: .leading)
+                if !stacked && !isPhoneLandscape { Spacer(minLength: 0) }
                 dailyGoalCard
-                    .frame(width: stacked ? nil : d(DeviceKind.isDuo ? 320 : 480), height: stacked || isPhoneLandscape ? nil : d(140))
+                    .frame(width: stacked || isPhoneLandscape ? nil : d(DeviceKind.isDuo ? 320 : 480), height: stacked || isPhoneLandscape ? nil : d(140))
                     .frame(minHeight: stacked || isPhoneLandscape ? d(140) : nil)
                     .coachTarget(.dailyGoal, cornerRadius: homeCardCornerRadius)
             }
@@ -513,7 +516,7 @@ struct HomeView: View {
     }
 
     private var streakTitle: some View {
-        (Text("Weekly ").foregroundStyle(.white) + Text("Streaks").foregroundStyle(yellow))
+        Text("\(Text("Weekly ").foregroundStyle(.white))\(Text("Streaks").foregroundStyle(yellow))")
             .scaledFont(size: sectionTitleSize, weight: .semibold)
             .lineLimit(1)
             .fixedSize()

@@ -620,9 +620,6 @@ struct MainTabView: View {
             .navigationBarTitleDisplayMode(showSettings ? .large : .inline)
             // Hidden under Settings too, so its large title arrives with its own bar instead of growing out of this one
             .toolbarVisibility(showSettings || usesControlsBar ? .hidden : .visible, for: .navigationBar)
-            // Before iOS 26 the empty bar stays (taking it away moves every page up), but its blur is switched off: it drew over
-            // the profile picture and Settings when the page scrolled
-            .toolbarBackground(LitmusTopControlsBar.isSupported ? .automatic : .hidden, for: .navigationBar)
             // The profile picture and Settings, a little way down from the top edge. They are drawn over the tab's content (not
             // in the navigation bar, whose items are rebuilt each time a screen is pushed and popped, which made them flicker).
             // Liquid Glass is around Settings alone.
@@ -630,7 +627,7 @@ struct MainTabView: View {
             // makes the system's scroll edge effect fade the page under them (Apple: custom bars with controls over
             // scrolling content register the effect with safeAreaBar). Other screens keep them floating.
             // The page also fades out under the floating tab bar, upright and sideways
-            .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
+            .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && !DeviceKind.isDuo && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
                     // Sideways there is no status bar, so the controls get a little more room from the top edge, and on Home
@@ -640,17 +637,13 @@ struct MainTabView: View {
                     .padding(.trailing, isPhoneLandscape && selectedTab == .home ? 42 : 16)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            // Before iOS 26 the controls are the navigation bar's own trailing items (SwiftUI toolbar): the bar is there anyway,
-            // so they are never under it, and they take touches like any bar button
             .toolbar {
-                if !LitmusTopControlsBar.isSupported {
-                    ToolbarItem(placement: .topBarTrailing) { cornerControls }
-                } else if DeviceKind.isDuo && !showSettings {
+                if DeviceKind.isDuo && !showSettings {
                     duoCornerControls
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if !usesControlsBar && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported {
+                if !usesControlsBar && !DeviceKind.isDuo {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
                         // (HIG: keep controls clear of the island); on iPad the original corner position is kept
@@ -699,21 +692,19 @@ struct MainTabView: View {
     /// The same controls on iPhone Duo, as the system's own toolbar items: the system stacks them in its side bar under the
     /// clock and Wi-Fi, or lays them along the top when the Duo is open and upright (HIG, Designing for iPhone Duo)
     @ToolbarContentBuilder private var duoCornerControls: some ToolbarContent {
-        if #available(iOS 26, *) {
-            if selectedTab == .home {
-                // The picture is already a round button, so it goes without the system's glass behind it
-                ToolbarItem(placement: .topBarTrailing) { ProfileSwitcherButton(inSideBar: true) }.sharedBackgroundVisibility(.hidden)
-            }
-            if selectedTab == .explain {
-                ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: progress.coins) }
-            }
-            // Each control keeps its own glass button instead of sharing one capsule with Settings
-            if selectedTab == .home || selectedTab == .explain {
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gear") { openSettings() }.tint(.white)
-            }
+        if selectedTab == .home {
+            // The picture is already a round button, so it goes without the system's glass behind it
+            ToolbarItem(placement: .topBarTrailing) { ProfileSwitcherButton(inSideBar: true) }.sharedBackgroundVisibility(.hidden)
+        }
+        if selectedTab == .explain {
+            ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: progress.coins) }
+        }
+        // Each control keeps its own glass button instead of sharing one capsule with Settings
+        if selectedTab == .home || selectedTab == .explain {
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button("Settings", systemImage: "gear") { openSettings() }.tint(.white)
         }
     }
 
@@ -728,7 +719,7 @@ struct MainTabView: View {
 
     /// Home and Study Deck on an iPhone with iOS 26 or later: the controls sit in a safe-area bar
     private var usesControlsBar: Bool {
-        isPhone && !DeviceKind.isDuo && LitmusTopControlsBar.isSupported && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
+        isPhone && !DeviceKind.isDuo && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
     }
 
     /// An iPhone on its side: wide, but only about 400 points tall

@@ -5,7 +5,7 @@ import AVFoundation
 
 /// Captures the microphone and transcribes it live.
 ///
-/// The transcription runs on `SpeechAnalyzer` with a `SpeechTranscriber` module (iOS 26): audio is converted to
+/// The transcription runs on `SpeechAnalyzer` with a `SpeechTranscriber` module: audio is converted to
 /// the analyzer's format and streamed in as one continuous `AsyncStream`, so a pause never ends or restarts the
 /// session and the words already spoken stay put. Volatile results show the words as they are heard; a final
 /// result replaces them once the analyzer is sure. The older `SFSpeechRecognizer` is used only on a device or
@@ -32,24 +32,11 @@ final class LiveSpeechRecorder: ObservableObject {
     // MARK: SpeechAnalyzer state
 
     private let audioEngine = AVAudioEngine()
-    // The iOS 26 types are held type-erased: a stored property cannot be available only from iOS 26.
-    private var analyzerStorage: Any?
+    private var analyzer: SpeechAnalyzer?
     private var resultsTask: Task<Void, Never>?
     private var startTask: Task<Void, Never>?
     private var finishTask: Task<Void, Never>?
-    private var inputContinuationStorage: Any?
-
-    @available(iOS 26.0, *)
-    private var analyzer: SpeechAnalyzer? {
-        get { analyzerStorage as? SpeechAnalyzer }
-        set { analyzerStorage = newValue }
-    }
-
-    @available(iOS 26.0, *)
-    private var inputContinuation: AsyncStream<AnalyzerInput>.Continuation? {
-        get { inputContinuationStorage as? AsyncStream<AnalyzerInput>.Continuation }
-        set { inputContinuationStorage = newValue }
-    }
+    private var inputContinuation: AsyncStream<AnalyzerInput>.Continuation?
     private var activeCallback: ((String) -> Void)?
 
     /// Text the analyzer has finalised, and the words it is still working on.
@@ -70,8 +57,6 @@ final class LiveSpeechRecorder: ObservableObject {
 
     /// Finds the locale and installs its speech model ahead of the first recording, so Speak starts at once.
     func prepare() async {
-        // Before iOS 26 there is no SpeechAnalyzer: nothing to prepare, the dictation fallback is used
-        guard #available(iOS 26.0, *) else { return }
         guard SpeechTranscriber.isAvailable, !assetsReady, let locale = await preferredLocale() else { return }
         let transcriber = makeTranscriber(locale: locale)
         do {
@@ -100,13 +85,12 @@ final class LiveSpeechRecorder: ObservableObject {
             defer { self.startTask = nil }
             guard await self.microphoneAllowed() else { return }
             do {
-                guard #available(iOS 26.0, *) else { throw RecorderError.unsupported }
                 try await self.startAnalyzer()
             } catch {
                 #if DEBUG
                 print("🎙️ SpeechAnalyzer unavailable (\(error)); using the dictation fallback")
                 #endif
-                self.teardownAnalyzerIfNeeded()
+                self.teardownAnalyzer()
                 self.startFallback()
             }
         }
@@ -126,12 +110,11 @@ final class LiveSpeechRecorder: ObservableObject {
         }
         guard isRecording else { return }
         isRecording = false
-        if #available(iOS 26.0, *) { stopAnalyzer() }
+        stopAnalyzer()
         AppAudioSession.invalidateIfRecording()
         Task { if !self.isRecording { try? await AppAudioSession.apply(.playback) } }
     }
 
-    @available(iOS 26.0, *)
     private func stopAnalyzer() {
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
@@ -154,7 +137,6 @@ final class LiveSpeechRecorder: ObservableObject {
 
     // MARK: - SpeechAnalyzer
 
-    @available(iOS 26.0, *)
     private func startAnalyzer() async throws {
         guard SpeechTranscriber.isAvailable, let locale = await preferredLocale() else { throw RecorderError.unsupported }
         let transcriber = makeTranscriber(locale: locale)
@@ -210,7 +192,6 @@ final class LiveSpeechRecorder: ObservableObject {
     }
 
     /// The tap runs on the audio thread, so it is built outside the main actor.
-    @available(iOS 26.0, *)
     nonisolated private static func makeTap(converter: AudioBufferConverter,
                                             continuation: AsyncStream<AnalyzerInput>.Continuation) -> AVAudioNodeTapBlock {
         return { buffer, _ in
@@ -220,7 +201,6 @@ final class LiveSpeechRecorder: ObservableObject {
         }
     }
 
-    @available(iOS 26.0, *)
     private func handle(_ result: SpeechTranscriber.Result) {
         let text = String(result.text.characters).trimmingCharacters(in: .whitespacesAndNewlines)
         if result.isFinal {
@@ -257,11 +237,6 @@ final class LiveSpeechRecorder: ObservableObject {
         return head + " " + tail
     }
 
-    private func teardownAnalyzerIfNeeded() {
-        if #available(iOS 26.0, *) { teardownAnalyzer() }
-    }
-
-    @available(iOS 26.0, *)
     private func teardownAnalyzer() {
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
@@ -274,7 +249,6 @@ final class LiveSpeechRecorder: ObservableObject {
     }
 
     /// Ends the analyzer's session once the input is closed, giving the last words up to two seconds to arrive.
-    @available(iOS 26.0, *)
     nonisolated private static func finish(analyzer: SpeechAnalyzer?, results: Task<Void, Never>?) async {
         guard let analyzer else { return }
         await withTaskGroup(of: Void.self) { group in
@@ -295,7 +269,6 @@ final class LiveSpeechRecorder: ObservableObject {
 
     // MARK: - Locale and assets
 
-    @available(iOS 26.0, *)
     private func preferredLocale() async -> Locale? {
         if let cachedLocale { return cachedLocale }
         for identifier in ["en-IN", "en-US"] {
@@ -307,13 +280,11 @@ final class LiveSpeechRecorder: ObservableObject {
         return nil
     }
 
-    @available(iOS 26.0, *)
     private func makeTranscriber(locale: Locale) -> SpeechTranscriber {
         // Volatile results show the words as they are heard; confidence feeds the "unintelligible" check.
         SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [.volatileResults], attributeOptions: [.transcriptionConfidence])
     }
 
-    @available(iOS 26.0, *)
     private func installAssets(for transcriber: SpeechTranscriber) async throws {
         if await AssetInventory.status(forModules: [transcriber]) == .installed { return }
         if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {

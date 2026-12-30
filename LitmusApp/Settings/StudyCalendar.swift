@@ -221,7 +221,7 @@ struct StudyCalendarSheet: View {
     }
 
     private var monthTitle: some View {
-        (Text(monthStart.formatted(.dateTime.month(.wide))).fontWeight(.bold) + Text(" " + monthStart.formatted(.dateTime.year())).fontWeight(.regular))
+        Text("\(Text(monthStart.formatted(.dateTime.month(.wide))).fontWeight(.bold))\(Text(" " + monthStart.formatted(.dateTime.year())).fontWeight(.regular))")
             .scaledFont(size: sizeClass == .compact ? 28 : 34)
             .foregroundStyle(.white)
             .lineLimit(1)

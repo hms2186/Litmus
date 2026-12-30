@@ -41,21 +41,24 @@ final class CloudBackup: ObservableObject {
         started = true
         NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
                                                object: store, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.refresh() }
+            // Delivered on the main queue
+            MainActor.assumeIsolated { self?.refresh() }
         }
         // Signing in to or out of iCloud
         NotificationCenter.default.addObserver(forName: .NSUbiquityIdentityDidChange, object: nil, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.refresh() }
+            MainActor.assumeIsolated { self?.refresh() }
         }
         store.synchronize()
         refresh()
     }
 
     /// iCloud counts as available only with an account signed in AND the iCloud key-value entitlement in this build
-    /// (a free developer team cannot sign it): without the entitlement the store refuses to sync, so backup stays off.
+    /// (a free developer team cannot sign it): without the entitlement `synchronize` returns false, so backup stays off.
+    /// Nothing is written to find this out. A write here would reach the learner's other devices, which would check in
+    /// turn and write back, round and round. The identity token is iCloud Drive's, so with iCloud Drive off this reads
+    /// as unavailable; the key-value store itself offers no way to ask whether an account is signed in.
     private func probe() -> Availability {
         guard FileManager.default.ubiquityIdentityToken != nil else { return .noAccount }
-        store.set(Date().timeIntervalSince1970, forKey: "availability_probe")
         return store.synchronize() ? .available : .noAccount
     }
 

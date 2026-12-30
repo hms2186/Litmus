@@ -106,7 +106,7 @@ private struct SessionInfo: View {
             if state.isPaused {
                 Text("Paused")
             } else {
-                Text("ends") + Text(" ") + Text(state.endTime, style: .time)
+                Text("ends \(state.endTime, style: .time)")
             }
         }
         .font(.system(size: 13, weight: .medium))

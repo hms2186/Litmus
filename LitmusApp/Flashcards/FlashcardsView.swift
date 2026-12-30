@@ -66,12 +66,8 @@ struct CoinBadge: View {
 struct CoinToolbarItem: ToolbarContent {
     let count: Int
     var body: some ToolbarContent {
-        if #available(iOS 26, *) {
-            ToolbarItem(placement: .topBarTrailing) { CoinBadge(count: count, inToolbar: false, height: 48) }
-                .sharedBackgroundVisibility(.hidden)
-        } else {
-            ToolbarItem(placement: .topBarTrailing) { CoinBadge(count: count, inToolbar: false, height: 48) }
-        }
+        ToolbarItem(placement: .topBarTrailing) { CoinBadge(count: count, inToolbar: false, height: 48) }
+            .sharedBackgroundVisibility(.hidden)
     }
 }
 
@@ -98,11 +94,7 @@ struct RoundToolbarItem: ToolbarContent {
         .litmusGlassButton().buttonBorderShape(.circle).tint(.white)
     }
     var body: some ToolbarContent {
-        if #available(iOS 26, *) {
-            ToolbarItem(placement: placement) { button }.sharedBackgroundVisibility(.hidden)
-        } else {
-            ToolbarItem(placement: placement) { button }
-        }
+        ToolbarItem(placement: placement) { button }.sharedBackgroundVisibility(.hidden)
     }
 }
 
@@ -512,7 +504,7 @@ struct ReviseView: View {
         .toolbar {
             if DeviceKind.isDuo {
                 ToolbarItem(placement: .topBarTrailing) { DuoCoinCount(coins: coins) }
-                if #available(iOS 26, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "gear") { showSettings = true }.tint(.white)
                 }

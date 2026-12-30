@@ -76,7 +76,7 @@ struct LitmusApp: App {
 
     @StateObject private var profiles = ProfileStore.shared
 
-    /// The on-device model on iPadOS 26 and later; keyword grading on iPadOS 18 to 25.
+    /// The on-device model; keyword grading on a device without Apple Intelligence.
     static let transport: any ModelTransport = makeDefaultModelTransport()
 
     init() {

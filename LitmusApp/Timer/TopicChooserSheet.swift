@@ -255,12 +255,8 @@ private struct TopBar<Bar: View>: ViewModifier {
     @ViewBuilder var bar: () -> Bar
 
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            // Bright covers pass under this bar, so it takes the firm edge, not the soft fade (HIG, Scroll views)
-            content.safeAreaBar(edge: .top, spacing: 0) { bar() }
-                .scrollEdgeEffectStyle(.hard, for: .top)
-        } else {
-            content.safeAreaInset(edge: .top, spacing: 0) { bar().background(.ultraThinMaterial) }
-        }
+        // Bright covers pass under this bar, so it takes the firm edge, not the soft fade (HIG, Scroll views)
+        content.safeAreaBar(edge: .top, spacing: 0) { bar() }
+            .scrollEdgeEffectStyle(.hard, for: .top)
     }
 }

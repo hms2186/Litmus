@@ -67,10 +67,8 @@ final class FeedbackViewModel: ObservableObject {
     private func warmModel() {
         guard !Self.warmed, transport.isReady else { return }
         Self.warmed = true
-        if #available(iOS 26.0, *) {
-            let model = SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)
-            LanguageModelSession(model: model, instructions: GradingPrompts.roleLine).prewarm()
-        }
+        let model = SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)
+        LanguageModelSession(model: model, instructions: GradingPrompts.roleLine).prewarm()
     }
 
     func prepare(topic: NCERTTopic) {
@@ -157,7 +155,7 @@ final class FeedbackViewModel: ObservableObject {
         #if DEBUG
         print("🗣️ [Answer] \(confidence == nil ? "typed" : "spoken, confidence \(String(format: "%.2f", confidence ?? 0))") | \(heard.split(whereSeparator: { $0.isWhitespace }).count) words")
         print("🗣️ [Answer] model ready: \(transport.isReady)")
-        if #available(iOS 26.0, *) { print("🗣️ [Answer] model availability: \(SystemLanguageModel.default.availability)") }
+        print("🗣️ [Answer] model availability: \(SystemLanguageModel.default.availability)")
         print("🗣️ [Answer] heard:   \(heard)")
         if text != heard { print("🗣️ [Answer] cleaned: \(text)") }
         #endif
@@ -228,8 +226,35 @@ final class FeedbackViewModel: ObservableObject {
         return false
     }
 
-    /// The Radio Box line for the engine path.
+    /// Why this device cannot check answers in the student's own words, in Aarushi's voice (nil: it can). Without the on-device
+    /// model only the textbook's own wording passes, so the student is told instead of just being marked short.
+    var modelUnavailableNote: String? {
+        guard !transport.isReady else { return nil }
+        #if canImport(FoundationModels)
+        guard case .unavailable(let reason) = SystemLanguageModel.default.availability else { return nil }
+        switch reason {
+        case .appleIntelligenceNotEnabled: return "Turn on Apple Intelligence in Settings so I can check your own words."
+        case .modelNotReady: return "Apple Intelligence is still downloading, so I can't check your own words yet."
+        default: return "This device doesn't support Apple Intelligence, so I can't check your own words."
+        }
+        #else
+        return nil
+        #endif
+    }
+
+    /// The Radio Box line for the engine path. Before an answer and after one that did not pass, a device that cannot
+    /// check free wording says so.
     var radioPrompt: String {
+        switch machine.state {
+        case .ready, .finished, .awaitingFollowUp:
+            // After the line itself, so the question to answer is never the part that has to be scrolled to
+            if !isSuccess, let note = modelUnavailableNote { return enginePrompt + " " + note }
+        default: break
+        }
+        return enginePrompt
+    }
+
+    private var enginePrompt: String {
         let concept = activeEntry?.concept
         switch machine.state {
         case .ready:

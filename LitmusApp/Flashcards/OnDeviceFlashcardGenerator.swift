@@ -52,7 +52,7 @@ public final class OnDeviceFlashcardGenerator {
 
         var bullets: [String] = []
         var summarised = false
-        if #available(iOS 26.0, macOS 26.0, *), SystemLanguageModel.default.isAvailable {
+        if SystemLanguageModel.default.isAvailable {
             for sentence in Self.chosenSentences(passage, focus: focus) {
                 if let note = await shorten(sentence), CardCheck.holds(note, in: [sentence]), note.count < sentence.count {
                     bullets.append(note)
@@ -84,7 +84,6 @@ public final class OnDeviceFlashcardGenerator {
     }
 
     /// One sentence as one note, or nil when the model refuses or fails
-    @available(iOS 26.0, macOS 26.0, *)
     private func shorten(_ sentence: String) async -> String? {
         let session = LanguageModelSession(model: SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations),
                                            instructions: Self.instructions)

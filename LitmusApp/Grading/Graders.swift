@@ -43,16 +43,17 @@ nonisolated struct UnavailableTransport: ModelTransport {
     }
 }
 
-/// The transport for this system: the on-device model on iOS and macOS 26 and later, the keyword fallback otherwise.
+/// The transport for this system: the on-device model where the framework exists. Without Apple Intelligence it
+/// reports not ready, and grading uses the keyword fallback.
 nonisolated func makeDefaultModelTransport() -> any ModelTransport {
     #if canImport(FoundationModels)
-    if #available(iOS 26.0, macOS 26.0, *) { return FoundationModelsTransport() }
-    #endif
+    return FoundationModelsTransport()
+    #else
     return UnavailableTransport()
+    #endif
 }
 
 #if canImport(FoundationModels)
-@available(iOS 26.0, macOS 26.0, *)
 nonisolated struct FoundationModelsTransport: ModelTransport {
     var isReady: Bool { SystemLanguageModel.default.isAvailable }
 

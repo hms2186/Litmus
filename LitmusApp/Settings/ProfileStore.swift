@@ -160,6 +160,7 @@ final class ProfileStore: ObservableObject {
         for profile in profiles where !profile.storageKey.isEmpty { _ = LitmusApp.container(for: profile.storageKey) }
         LitmusApp.eraseAllStudyData()
         CloudBackup.shared.eraseCloudCopy()
+        ScreenTimeManager.shared.eraseForReset()
         if let domain = Bundle.main.bundleIdentifier { defaults.removePersistentDomain(forName: domain) }
         let blank = LearnerProfile()
         profiles = [blank]
