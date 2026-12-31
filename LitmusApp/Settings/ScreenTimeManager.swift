@@ -101,6 +101,16 @@ public final class ScreenTimeManager: ObservableObject {
 
         observeAuthorizationStatus()
 
+        // Access removed while Litmus was closed can read as "not asked" rather than "denied". A Strict Mode hold
+        // left from then is released once the status has had time to arrive and still is not approved
+        if strictHoldEnd != nil {
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(10))
+                guard let self, self.strictHoldEnd != nil, !self.isAuthorized else { return }
+                self.releaseStrictHold()
+            }
+        }
+
         // Closing Litmus ends an ordinary lap, so its shield is lifted with it (a Strict Mode shield stays: stopBlocking
         // refuses). iOS does not send this to a suspended app: the monitor extension and reconcileShield cover that
         NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)
@@ -120,8 +130,10 @@ public final class ScreenTimeManager: ObservableObject {
     }
 
     private func handleStatusUpdate(_ newStatus: AuthorizationStatus) {
-
+        // Access taken away is the way out of Strict Mode. It does not always read as "denied"
+        let removed = Self.isApproved(status) && !Self.isApproved(newStatus)
         self.status = newStatus
+        if removed { releaseStrictHold() }
         // Matched through isApproved, because `approvedWithDataAccess` exists only from iOS 26.4
         if Self.isApproved(newStatus) {
             self.statusMessage = "Screen Time access authorized."
@@ -135,6 +147,12 @@ public final class ScreenTimeManager: ObservableObject {
         default:
             self.statusMessage = "Screen Time status unknown."
         }
+    }
+
+    /// Ends a Strict Mode hold early and lifts the shield.
+    private func releaseStrictHold() {
+        strictHoldEnd = nil
+        stopBlocking()
     }
 
     /// Approved, including the variant that also allows data access (iOS 26.4 and later).
@@ -158,13 +176,13 @@ public final class ScreenTimeManager: ObservableObject {
         } catch let authError as FamilyControlsError {
             switch authError {
             case .restricted:
-                statusMessage = "Screen Time access is restricted on this \(DeviceKind.name)."
+                statusMessage = "Screen Time access is restricted on this \(DeviceKind.name). On a child’s account, a parent can limit apps in Settings, under Screen Time."
             case .unavailable:
                 statusMessage = "Screen Time is unavailable on this \(DeviceKind.name)."
             case .invalidArgument:
                 statusMessage = "Invalid Screen Time configuration."
             case .invalidAccountType:
-                statusMessage = "Screen Time requires a supported Apple account."
+                statusMessage = "This Apple Account can’t allow app blocking. On a child’s account, a parent can limit apps in Settings, under Screen Time."
             case .authorizationConflict:
                 statusMessage = "Screen Time authorization conflict detected."
             case .authorizationCanceled:
@@ -172,7 +190,7 @@ public final class ScreenTimeManager: ObservableObject {
             case .networkError:
                 statusMessage = "Network error during Screen Time verification."
             case .authenticationMethodUnavailable:
-                statusMessage = "Biometric authentication is currently unavailable."
+                statusMessage = "Set a passcode on this \(DeviceKind.name), then try again."
             case .unauthorized:
                 statusMessage = "Screen Time access was not approved."
             @unknown default:
@@ -183,7 +201,7 @@ public final class ScreenTimeManager: ObservableObject {
         } catch {
             print("[ScreenTimeManager] Authorization error: \(error.localizedDescription)")
             // The system's own wording here is about its internals ("Couldn’t communicate with a helper application")
-            statusMessage = "App blocking isn’t available on this \(DeviceKind.name) right now."
+            statusMessage = "App blocking isn’t available on this \(DeviceKind.name) right now. On a child’s account, a parent can limit apps in Settings, under Screen Time."
             return false
         }
     }

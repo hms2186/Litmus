@@ -117,6 +117,11 @@ and `TranscriptCleaner` (misspelt chapter words); typed answers are not touched.
 - **Decision (`RuleEngine.decide`)**: pure, no I/O, no clock, no model. Pass (mastered or likelyMastered) needs every core
   key point to pass, no stated misconception, and the weighted bar (70%). Supporting key points left out are listed, not
   held against the student, so an omission of a supporting fact can pass by design. One clarification round is allowed.
+  A follow-up reply of 25 words or fewer (`shortReplyWords`) is first judged by the model as an answer or not (`isAnswer`);
+  a non-answer re-grades nothing, and an answer that adds words to the question is graded with the question in front of it,
+  where a yes quoting only the question becomes uncertain (`dropQuestionQuotes`). If the asked point still fails, the reply
+  alone goes through first-answer grading and a yes for that point counts (`reading`). Longer replies are graded alone.
+  A correction of a stated wrong idea counts only if the new answer alone also states the right idea (`confirmCorrections`).
   Outcomes: notGradable, offTopic, needsCorrection, mastered, likelyMastered, needsClarification, partial, notYet.
   PARAKH mapping (the app's own, `RubricMatrix.swift`): Advanced = mastered, Proficient = likelyMastered, Basic = partial/not yet.
   PARAKH defines levels, not a scoring recipe for spoken answers.

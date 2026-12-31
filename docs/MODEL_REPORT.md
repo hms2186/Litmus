@@ -1793,3 +1793,135 @@ Each turned-down point was tried again with five rules: the sentence with the on
 | Sentence alone again | 3 | 1 |
 
 Only the whole-point question looked safe, so it was tried on 36 new half answers, each leaving out part of a two-part point. It said yes to 6, at least 4 of them clearly missing a part (for example, drought resistant crops without dry farming). It was not added. No grading code changed.
+
+## Words cut out of a sentence read as a wrong idea: two fixes tried, neither kept (30 December 2026)
+
+Standing benchmark on the current code (`docs/benchmarks/heldout_2026-12-30_current.jsonl`): 62 of 64 correct answers
+passed, 0 of 34 wrong ideas, 1 of 72 core omissions, 0 wrong-topic.
+
+A fresh set (`Tools/model_experiments/heldout_set_2.json`, 38 developer-written answers on 15 unused Class 6 to 8 topics;
+result `docs/benchmarks/heldout2_2026-12-30_current.jsonl`): 12 of 15 correct answers passed, 0 of 23 that should fail.
+
+**Open:** one correct answer is corrected as wrong. From "A wide base means a young growing population and a wide top means an
+ageing one", the words "a wide top means an ageing one" are taken for "a wide base means an ageing population".
+
+Tried, when the quoted words are only part of a sentence:
+- Require the whole sentence to be read as the wrong idea too. Fixed the case and passed 176 older must-fail answers, but two
+  unpunctuated answers saying chlorine forms at the cathode then passed: the longer sentence hid the wrong claim.
+- Drop the flag when the whole sentence can be true with the correct idea (`fitsWith`). No new wrong pass in 288 answers, but
+  the model did not say so for the pyramid sentence, so it fixed nothing.
+
+Both were removed. No grading code changed.
+
+**Also open (not caused by either trial):** an unpunctuated answer that states a right fact and then "the path of a light beam
+is just as visible in a true solution as in a colloid" is marked Mastered. Test wrong ideas without punctuation as well.
+
+`heldout_set_3.json` (24 answers on topics that contrast two ideas) was run with the first trial in place: no wrong pass, no
+wrong correction.
+
+## Real student speech: self-corrections (30 December 2026)
+
+`Tools/model_experiments/spoken_set_2.json`: 31 developer-written spoken answers with Indian-English grammar, fillers and
+self-corrections, on the topics of sets 2 and 3 (run with `SPEECH=1`; result `docs/benchmarks/spoken2_2026-12-30_fixed.jsonl`).
+21 of 31 came out as labelled; no wrong or wrong-topic answer passed.
+
+Changes in `SpeechNormalizer`:
+- A phrase said again after "sorry", "I mean" or "no wait" replaces the first ("from low to high, sorry, from high to low",
+  `applyRestarts`). Before, the marker could go and the wrong half stay, and the student was corrected for it.
+- "I mean" followed by a clause of its own ("very kind, I mean the teacher helps us") no longer takes a word out.
+
+Across the 1,528 answers of the stored sets, these change only four answers of the new set, all self-corrections.
+
+Tried and removed: a model rewrite of spoken grammar, used only when code found no meaningful word changed. It gained one
+answer of 31, and one benchmark wrong idea passed because the rewrite's punctuation made the model miss it.
+
+Open: most remaining failures are correct answers in loose wording that the model does not accept, and the pyramid
+correction above. The 31 answers are not real student speech.
+
+## Replies to a follow-up question (30 December 2026)
+
+A short reply to a follow-up was graded without the question, so "the earthworm uses its skin" did not say what the skin was
+for. And when the first answer had nearly passed, "yes", "that one" or "it is explained in our textbook chapter" could pass it.
+
+Now a reply of up to 25 words is first judged by the model as an answer or not. A non-answer changes nothing. An answer is
+graded with the question in front of it. Longer replies are graded as before.
+
+`studentreply` mode, `followup_reply_set.json` and `followup_reply_set_2.json` (developer-written; 128 replies, 23 correct):
+
+| | Before | After |
+|---|---|---|
+| Correct replies accepted | 5 | 10 |
+| Wrong or vague replies passed | 3 | 0 |
+
+In 8 of the 23 the app would ask no follow-up (the first answer came out partial or not yet), so a student could not send
+that reply. Of the 15 a student could send, 10 are accepted.
+
+Tried first: giving the question to replies of any length. On 238 pairs of full-length follow-up answers (`followup` mode,
+`heldout_set.json`) two complete replies stopped passing and one off-topic reply passed, hence the 25-word limit. The answers
+in those changed pairs all had 36 words or more; shorter ones gave the same result with and without the question.
+
+## A wrong idea counted as corrected when it was not (30 December 2026)
+
+After "needs correction", one comparison of both answers decided whether the new one stated the right idea. It could take
+that from the first answer's right facts, or accept the wrong idea typed again ("Ohm's law holds whatever its temperature"
+was Mastered). Now the correct idea must also be found in the new answer read alone (`confirmCorrections`).
+
+Follow-ups after a stated wrong idea, `heldout_set.json`, 147 pairs run before and after:
+
+| | Before | After |
+|---|---|---|
+| The same wrong answer again passed | 1 | 0 |
+| Follow-ups leaving a core idea out that passed | 11 | 8 |
+| Complete follow-ups passed | 23 | 21 |
+
+Of the two complete ones now refused, one never mentions the wrong idea (true solutions and light). The other does correct it
+("some contest independently"), so that one is a loss: the stored correction is one long sentence.
+
+Tried and removed: reading the first answer and the reply together for the point asked about (no reply changed), and a
+separate quote-and-choose check for wrong ideas in unpunctuated answers (the model still read the light-beam sentence as
+the correct idea).
+
+## Follow-up questions that asked for something other than what was graded (31 December 2026)
+
+One follow-up question serves a whole key point, so when another of its checks was the open one, the student could be asked
+one thing and graded on another (asked who hosted a poet, graded on which temples another dynasty built). Code flagged 490
+core checks whose question shared no key word with the criterion, or with only part of it. Two read-throughs of those 490
+found 76 where a sensible answer to the question would not clearly meet the check. Each now has its own `followUp` in the
+chapter file. Criteria, checks and pass rules are unchanged. Checks that code did not flag have not been read.
+
+**Tested with the model** (`run.sh questions`, `Tools/model_experiments/question_set.json`): for each of the 76, one right
+and one wrong reply in a student's words, written for this test.
+
+- Wrong replies counted correct: **0 of 76** (they are mostly plainly wrong, so this is not a hard test of false passes).
+- Right replies counted correct on the first wording: **64 of 76** (two were rerun after their answers were found swapped).
+- Of the other 12, 11 were retried as a full sentence, closer to the textbook's wording: 7 then passed. Still refused:
+  the passage of culture along pilgrimage routes, the starch test, the courtyard and Indo-Saracenic point, and the two
+  groups in the Congress. The 12th (leaf veins and roots of a dicot) was not retried.
+- One refusal (the Congress groups) is the short-reply gate deciding a correct reply was not an answer. It is not graded.
+- The app itself chose to ask the question in 20 cases after the other ideas were given; in the other 56 the test set the
+  question as asked. The old questions were not run for comparison.
+
+## Right short replies refused because of the question in front of them (31 December 2026)
+
+Of the right replies refused in the question test above, several passed when graded on their own: with "The question was:
+…" in front, the model turned them down, in the first screening or in a later confirmation step. The Congress reply was
+judged not to be an answer at all. A first try (screening the reply alone) recovered only that one.
+
+**Change.** When the asked check is not met with the question in front, the reply is graded once by itself through the whole
+first-answer pipeline, and a yes for that check only is taken. A reply with at least 5 words the question did not have,
+turned down by the "is it an answer" step, is let through the same way if that grading meets the check.
+
+| | Before | After |
+|---|---|---|
+| Right replies accepted (76 questions) | 64 | 68 |
+| Wrong replies accepted (76, plainly wrong) | 0 | 0 |
+| Wrong replies accepted (48 near-misses, `question_negatives.json`) | 0 | 0 |
+| Reply set 1: right / missed / wrong passes | 68 / 4 / 0 | 68 / 4 / 0 |
+| Reply set 2: right / missed / wrong passes | 47 / 9 / 0 | 48 / 8 / 0 |
+
+**Cost.** The slowest tenth of replies now takes 9.9 s or more to grade, against 3.8 s before; the longest took 15.0 s
+against 5.8 s (48 near-miss replies on a Mac; a phone was not timed). The middle reply is unchanged at 0.2 s.
+
+Still refused on the first wording, 8 of 76: wards, dicot leaves and roots, irrigation (left unsure), candle wax, the
+courtyard and Indo-Saracenic point, the Congress groups, liquid volume and shape, and the two types of cell division. Most of
+these passed earlier when written as a full sentence; the courtyard point did not.

@@ -732,7 +732,9 @@ if let only, only.contains("followup") {
     for a in sset.answers {
         guard let e = store.entriesById[a.conceptId] else { continue }
         guard case .graded(let first) = await old.grade(answer: a.text, concept: e.concept, chapter: e.chapter, spoken: a.spoken) else { continue }
-        switch first.decision.outcome { case .needsClarification, .needsCorrection: break; default: continue }
+        // CORRECTIONS=1: only first answers told of a wrong idea, graded under the current rule alone
+        let correctionsOnly = ProcessInfo.processInfo.environment["CORRECTIONS"] == "1"
+        switch first.decision.outcome { case .needsCorrection: break; case .needsClarification where !correctionsOnly: break; default: continue }
         firsts += 1
         var seconds: [(kind: String, answer: SA, expect: Bool)] = []
         for b in sset.answers where b.conceptId == a.conceptId {
@@ -744,8 +746,13 @@ if let only, only.contains("followup") {
             seconds.append(("wrongTopic", other, false))
         }
         for s in seconds {
-            guard case .graded(let o) = await old.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken),
-                  case .graded(let n) = await new.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken) else { continue }
+            guard case .graded(let n) = await new.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken)
+            else { continue }
+            var o = n
+            if !correctionsOnly {
+                guard case .graded(let graded) = await old.gradeFollowUp(answer: s.answer.text, previous: first, concept: e.concept, chapter: e.chapter, spoken: s.answer.spoken) else { continue }
+                o = graded
+            }
             pairs += 1
             let added = n.decision.report.right.filter { !o.decision.report.right.contains($0) }
             emit(["first": a.id, "firstCategory": a.category, "firstExpect": a.expectPass, "second": s.answer.id, "kind": s.kind, "expect": s.expect,
@@ -760,6 +767,96 @@ if let only, only.contains("followup") {
     }
     print("PART followup: first answers asking a follow-up \(firsts) | pairs \(pairs)")
     handle.closeFile()
+    exit(0)
+}
+
+if let only, only.contains("questions") {
+    // One check's own follow-up question: the other ideas are given first, then a right and a wrong reply to the question.
+    // STRESS_SET: {"cases": [{id (check), conceptId, question, first, right, wrong}]}. When the first answer does not lead the
+    // app to ask this question, the previous grade is rebuilt so that it did.
+    struct Case: Decodable { let id: String; let conceptId: String; let question: String; let first: String; let right: String; let wrong: String }
+    struct Cases: Decodable { let cases: [Case] }
+    let cases = try JSONDecoder().decode(Cases.self, from: Data(contentsOf: root.appending(path: ProcessInfo.processInfo.environment["STRESS_SET"]!))).cases
+    var settings = GradingSettings(); settings.phrasingSupport = true
+    let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
+    let outPath = ProcessInfo.processInfo.environment["STRESS_OUT"]!
+    FileManager.default.createFile(atPath: outPath, contents: nil)
+    let handle = FileHandle(forWritingAtPath: outPath)!
+    for c in cases {
+        guard let e = store.entriesById[c.conceptId] else { print("unknown \(c.conceptId)"); continue }
+        func tidy(_ text: String) -> String {
+            TranscriptCleaner.clean(SpeechNormalizer.normalize(text, concept: e.concept, vocabulary: e.chapter.chapterVocabulary),
+                                    concept: e.concept, vocabulary: e.chapter.chapterVocabulary)
+        }
+        guard case .graded(let first) = await coordinator.grade(answer: tidy(c.first), concept: e.concept, chapter: e.chapter, spoken: true) else { continue }
+        var asked = false
+        if case .needsClarification = first.decision.outcome, first.decision.report.followUp == c.question { asked = true }
+        var previous = first
+        if !asked {
+            var results = first.results
+            results[c.id] = nil
+            var report = first.decision.report; report.followUp = c.question
+            let d = first.decision
+            previous = GradingOutcome(answers: first.answers, results: results, context: first.context,
+                                      decision: Decision(outcome: .needsClarification(targetCheckId: c.id), report: report,
+                                                         keyPointOutcomes: d.keyPointOutcomes, passedWeight: d.passedWeight,
+                                                         scoredWeight: d.scoredWeight, revisitLater: d.revisitLater, trace: d.trace),
+                                      events: first.events, log: first.log)
+        }
+        var row: [String: Any] = ["id": c.id, "asked": asked, "firstHad": first.results[c.id]?.state == .yes, "firstOutcome": "\(first.decision.outcome)"]
+        for (kind, text) in [("right", c.right), ("wrong", c.wrong)] {
+            guard case .graded(let o) = await coordinator.gradeFollowUp(answer: tidy(text), previous: previous, concept: e.concept,
+                                                                          chapter: e.chapter, spoken: true) else { continue }
+            row[kind] = o.results[c.id]?.state.rawValue ?? "-"
+            row[kind + "Outcome"] = "\(o.decision.outcome)"
+            row[kind + "Seconds"] = o.log.seconds; row[kind + "Calls"] = o.log.modelCalls; row[kind + "Failed"] = o.log.failedBatches
+            if ProcessInfo.processInfo.environment["WHY"] == "1" {
+                print("  \(c.id) | \(text)\n     followUp \(o.results[c.id]?.state.rawValue ?? "-") quote [\(o.results[c.id]?.quote ?? "")] calls \(o.log.modelCalls) rejected \(o.log.proofRejected.filter { $0.contains(c.id) }) unconfirmed \(o.log.quoteNotConfirmed.filter { "\($0)".contains(c.id) })")
+                if case .graded(let alone) = await coordinator.grade(answer: tidy(text), concept: e.concept, chapter: e.chapter, spoken: true) {
+                    print("     alone \(alone.results[c.id]?.state.rawValue ?? "-") rejected \(alone.log.proofRejected.filter { $0.contains(c.id) }) unconfirmed \(alone.log.quoteNotConfirmed.filter { "\($0)".contains(c.id) })")
+                }
+            }
+        }
+        if let data = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]) { handle.write(data); handle.write(Data("\n".utf8)) }
+        print("\(c.id) asked \(asked) right \(row["right"] ?? "?") wrong \(row["wrong"] ?? "?") calls \(row["rightCalls"] ?? "?") failed \(row["rightFailed"] ?? "?")")
+    }
+    handle.closeFile()
+    exit(0)
+}
+
+if let only, only.contains("studentreply") {
+    // A first answer, then what a student says to the follow-up question. STRESS_SET: {"cases": [{id, conceptId, first,
+    // replies: [{text, expectPass}]}]}. Spoken, so both answers are tidied the way the app tidies speech.
+    struct Reply: Decodable { let text: String; let expectPass: Bool }
+    struct Case: Decodable { let id: String; let conceptId: String; let first: String; let replies: [Reply] }
+    struct Cases: Decodable { let cases: [Case] }
+    let cases = try JSONDecoder().decode(Cases.self, from: Data(contentsOf: root.appending(path: ProcessInfo.processInfo.environment["STRESS_SET"]!))).cases
+    var settings = GradingSettings(); settings.phrasingSupport = true
+    let coordinator = GradingCoordinator(transport: FoundationModelsTransport(), settings: settings)
+    func passed(_ o: EvaluationOutcome) -> Bool { switch o { case .mastered, .likelyMastered: return true; default: return false } }
+    func tidy(_ text: String, _ concept: CompiledConcept, _ chapter: CompiledChapter) -> String {
+        TranscriptCleaner.clean(SpeechNormalizer.normalize(text, concept: concept, vocabulary: chapter.chapterVocabulary),
+                                concept: concept, vocabulary: chapter.chapterVocabulary)
+    }
+    for c in cases {
+        guard let e = store.entriesById[c.conceptId],
+              case .graded(let first) = await coordinator.grade(answer: tidy(c.first, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: true) else { continue }
+        print("\(c.id) first: \(first.decision.outcome)")
+        for reply in c.replies {
+            guard case .graded(let o) = await coordinator.gradeFollowUp(answer: tidy(reply.text, e.concept, e.chapter), previous: first,
+                                                                          concept: e.concept, chapter: e.chapter, spoken: true) else { continue }
+            let mark = passed(o.decision.outcome) == reply.expectPass ? "ok    " : passed(o.decision.outcome) ? "FALSE PASS" : "missed"
+            print("  \(mark) \(o.decision.outcome) | \(reply.text)")
+            if mark != "ok    " {
+                let open = e.concept.keyPoints.flatMap(\.checks).filter { o.results[$0.id]?.state != .yes }
+                for check in open {
+                    let r = o.results[check.id]
+                    print("        open \(check.id.suffix(16)) \(r.map { "\($0.state)" } ?? "-") round \(r?.round ?? 0) | \(r?.quote?.prefix(60) ?? "")")
+                }
+                print("        rejected \(o.log.proofRejected) unconfirmed \(o.log.quoteNotConfirmed)")
+            }
+        }
+    }
     exit(0)
 }
 

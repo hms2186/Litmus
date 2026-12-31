@@ -14,7 +14,7 @@ State on 30 December 2026, checked with Xcode 27.3. The project signs with a per
 
 ## Steps after moving to the paid account, in order
 
-1. **Ask Apple for Family Controls (Distribution) first.** It can take days or weeks. Request it for both `dev.Mohith.Litmus` and `dev.Mohith.Litmus.LitmusShieldMonitor`; each bundle ID is approved separately.
+1. **Ask Apple for Family Controls (Distribution) first.** It can take days or weeks. Request it for both `dev.Mohith.Litmus` and `dev.Mohith.Litmus.LitmusShieldMonitor`; each bundle ID is approved separately. The text to paste is in [APP_BLOCKING_APPROVAL.md](APP_BLOCKING_APPROVAL.md).
 2. In Xcode, set the new team on all three targets (Litmus, LitmusWidgets, LitmusShieldMonitorExtension). If Xcode says a bundle ID or the App Group `group.dev.Mohith.Litmus` is not available, the personal team may still hold it.
 3. **iCloud:** add the iCloud capability to the Litmus target and tick **Key-value storage** only. The app does not use CloudKit, so there is no container or schema to set up or deploy.
 4. **Screen Time**, once approved: add Family Controls to the Litmus target and to LitmusShieldMonitorExtension. The monitor extension has no entitlements file today, so without this step apps stay blocked after a timer ends until Litmus is opened again. `Litmus.release.entitlements` and `LitmusShieldMonitor.release.entitlements` show the expected keys; the project does not use them.
@@ -42,6 +42,8 @@ State on 30 December 2026, checked with Xcode 27.3. The project signs with a per
 
 - Block an app and a category, start a short timer, close Litmus: the shield should lift when the time is up (this is the monitor extension).
 - Strict Mode: close and reopen during a timer; apps stay blocked until the time is up.
+- Strict Mode: remove Litmus's Screen Time access during a timer; the hold should release (within about 10 seconds of reopening).
+- A child's account in Family Sharing: see whether Allow Screen Time Access works. If not, the screen shows a message pointing to a parent.
 - A chosen category is also blocked in Safari.
 - Reset App lifts any shield.
 - iCloud: back up, delete the app, reinstall, restore. The restore offer can arrive a little after first launch.

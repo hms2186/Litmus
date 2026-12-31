@@ -120,6 +120,12 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
 10. **Decision.** `RuleEngine` turns the check results into an outcome. No model involved. A pass needs every core key
     point to pass and no stated misconception; supporting points left out are listed, not held against the student.
     One clarification round is allowed when something is unclear.
+    **The reply to a follow-up (model).** A reply of up to 25 words is first checked for being an answer at all. "I don't
+    know", "that one" or "it is in our textbook" changes nothing. A real answer that adds to the question is read together
+    with it ("The question was: … My answer: …"), so "its moist skin" is understood. A point resting on a quote found only
+    in the question is left uncertain. If the asked point still fails, the reply is also graded by itself like a first
+    answer, and a pass there counts. Longer replies are graded alone.
+    **Correcting a wrong idea (model).** It counts only if the new answer, read by itself, states the right idea.
 11. **Feedback.** The review screen shows what was missing, vague and right, using the student's own quoted words.
     **A wrong idea no stored mistake covers (model, `ModelGrader.textbookAgainst`).** When an answer does not pass, no stored
     misconception fits it, and its words are about this topic (no other topic of the chapter matches them clearly better), each of its sentences (up to eight, leaving out the textbook's own) is asked about in

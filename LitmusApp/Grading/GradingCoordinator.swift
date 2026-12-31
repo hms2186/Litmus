@@ -404,9 +404,40 @@ nonisolated struct GradingCoordinator: Sendable {
         let deadline = start.advanced(by: .seconds(settings.totalSeconds))
         let catalog = Self.catalog(concept)
         let answers = previous.answers + [answer]
-        let combined = answers.joined(separator: "\n")
         let prior = previous.results
         var log = GradingLog()
+
+        // A reply to a question leans on it: "its moist skin" says nothing until it is known what was asked. The model first
+        // says whether the reply answers at all: "that one" or "it is in our textbook" leaves everything as it was (an answer
+        // that already came close used to be passed on such a reply). The graders read the question with a reply that does.
+        var question: String?
+        var ownReading: CheckResult?  // the asked point, if the reply meets it graded like a first answer
+        if case .needsClarification = previous.decision.outcome, transport.isReady, let asked = previous.decision.report.followUp,
+           answer.split(whereSeparator: \.isWhitespace).count <= Self.shortReplyWords {
+            var verdict = await isAnswer(answer, question: asked, deadline: deadline)
+            // A full reply that meets the asked point by itself is an answer, whatever the first look said
+            if verdict == false, Self.newWords(answer, question: asked).count >= Self.fullReplyWords {
+                ownReading = await reading(of: answer, meeting: target, concept: concept, chapter: chapter, deadline: deadline, log: &log)
+                if ownReading != nil { verdict = true }
+            }
+            switch verdict {
+            case false?:
+                let unchanged = RuleEngine.merge(prior, context: startingContext,
+                                                 followUp: RuleEngine.FollowUpGrading(resolved: [:], fixes: [:], contradictions: [:]), concept: concept)
+                let decision = RuleEngine.decide(concept, results: unchanged.results, context: unchanged.context,
+                                                 articulationChecks: chapter.articulationChecks)
+                log.modelCalls += 1
+                log.seconds = Self.seconds(since: start)
+                return .graded(GradingOutcome(answers: answers, results: unchanged.results, context: unchanged.context, decision: decision,
+                                              events: previous.events + unchanged.events, log: log))
+            case true?:
+                if Self.addsToQuestion(answer, question: asked) { question = asked }
+            case nil:
+                break  // no verdict: the reply is graded alone, as it is
+            }
+        }
+        let read = question.map { "The question was: \($0) My answer: \(answer)" } ?? answer
+        let combined = (previous.answers + [read]).joined(separator: "\n")
 
         let targeted = target == concept.relevanceCheck.id
             ? concept.keyPoints
@@ -444,21 +475,24 @@ nonisolated struct GradingCoordinator: Sendable {
         var fixes: [String: CheckState] = [:]
         var contradictions: [String: CheckState] = [:]
         if transport.isReady {
-            let resolveJobs = chunked(topicStyle, style: .topic, label: "topic") + chunked(screeningStyle, style: .screening, label: "resolve")
-            let resolveRun = await run(resolveJobs, answers: [answer], deadline: deadline)
+            // A wrong idea and relevance are judged on the student's words alone
+            let topicRun = await run(chunked(topicStyle, style: .topic, label: "topic"), answers: [answer], deadline: deadline)
+            let resolveRun = await run(chunked(screeningStyle, style: .screening, label: "resolve"), answers: [read], deadline: deadline)
             let compareRun = await run(chunked(comparisonChecks, style: .comparison, label: "compare"), answers: answers,
                                        deadline: deadline, fallback: false)
-            let attempted = resolveRun.attempted + compareRun.attempted
-            if attempted > 0 && resolveRun.guardrails + compareRun.guardrails == attempted {
+            let attempted = topicRun.attempted + resolveRun.attempted + compareRun.attempted
+            if attempted > 0 && topicRun.guardrails + resolveRun.guardrails + compareRun.guardrails == attempted {
                 return .blocked
             }
+            absorb(topicRun, into: &resolved, log: &log)
             absorb(resolveRun, into: &resolved, log: &log)
-            await secondTry(&resolved, catalog: catalog, answers: [answer], deadline: deadline, log: &log)
+            await secondTry(&resolved, catalog: catalog, answers: [read], deadline: deadline, log: &log)
             log.modelCalls += compareRun.calls
             log.failedBatches += compareRun.failures
             for (id, result) in compareRun.results where result.source == .model {
                 if id.hasPrefix("ctr_") { contradictions[id] = result.state } else { fixes[id] = result.state }
             }
+            await confirmCorrections(&fixes, concept: concept, answer: read, deadline: deadline, log: &log)
         } else {
             resolved = LexicalGrader.grade(resolveChecks, transcript: answer)
             log.fallbackChecks += resolveChecks.map(\.id)
@@ -480,6 +514,16 @@ nonisolated struct GradingCoordinator: Sendable {
         dropUnbackedYeses(&results, concept: concept, transcript: combined, log: &log)
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: combined, deadline: deadline, log: &log)
+        if let question {
+            dropQuestionQuotes(&results, question: question, said: answers, log: &log)
+            // With the question in front, the model can turn down a reply it accepts on its own
+            if results[target] != nil, results[target]?.state != .yes {
+                if ownReading == nil {
+                    ownReading = await reading(of: answer, meeting: target, concept: concept, chapter: chapter, deadline: deadline, log: &log)
+                }
+                if let ownReading { results[target] = ownReading }
+            }
+        }
         var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
         if decision.outcome == .mastered || decision.outcome == .likelyMastered,
            await holdDeniedFact(&results, concept: concept, transcript: answer, deadline: deadline, log: &log) {
@@ -490,6 +534,83 @@ nonisolated struct GradingCoordinator: Sendable {
         log.seconds = Self.seconds(since: start)
         return .graded(GradingOutcome(answers: answers, results: results, context: context, decision: decision,
                                       events: previous.events + events, log: log))
+    }
+
+    /// The comparison reads both answers, and has counted the first answer's right facts, or the wrong idea typed again, as
+    /// the correction. A wrong idea is corrected only when the new answer states the right one by itself.
+    private func confirmCorrections(_ fixes: inout [String: CheckState], concept: CompiledConcept, answer: String,
+                                    deadline: ContinuousClock.Instant, log: inout GradingLog) async {
+        let claimed = concept.misconceptions.filter { fixes[$0.fixCheckId] == .yes }
+        guard !claimed.isEmpty else { return }
+        let alone = claimed.map { GradableCheck(id: $0.fixCheckId, criterion: $0.fix, kind: .keyPoint, lexical: .never, evidence: []) }
+        let confirmation = await run(chunked(alone, style: .screening, label: "fix"), answers: [answer], deadline: deadline, fallback: false)
+        log.modelCalls += confirmation.calls
+        log.failedBatches += confirmation.failures
+        for misconception in claimed where confirmation.results[misconception.fixCheckId]?.state != .yes {
+            fixes[misconception.fixCheckId] = confirmation.results[misconception.fixCheckId]?.state ?? .uncertain
+        }
+    }
+
+    /// The result for one check when the reply, graded like a first answer, meets it; nil otherwise.
+    private func reading(of answer: String, meeting target: String, concept: CompiledConcept, chapter: CompiledChapter,
+                         deadline: ContinuousClock.Instant, log: inout GradingLog) async -> CheckResult? {
+        var rest = self
+        rest.settings.totalSeconds = .init(max(1, Self.seconds(until: deadline)))  // within the reply's own time limit
+        guard case .graded(let alone) = await rest.grade(answer: answer, concept: concept, chapter: chapter, spoken: context?.spoken ?? false),
+              let result = alone.results[target] else { return nil }
+        log.modelCalls += alone.log.modelCalls
+        log.failedBatches += alone.log.failedBatches
+        return result.state == .yes ? result : nil
+    }
+
+    /// A reply with this many words the question did not have says something.
+    static let fullReplyWords = 5
+
+    /// Longer replies restate the topic themselves and are graded alone. Given the question, they did a little worse.
+    static let shortReplyWords = 25
+
+    static let replyInstructions = """
+    A teacher asked a question and a student replied. Decide whether the reply gives an actual answer: it names or states something that answers the question, right or wrong.
+    Replies such as "I don't know", "yes", "that one", or words that could be said about any question are not an answer.
+    Reply YES or NO only.
+    """
+
+    /// Whether the reply answers the question at all; nil when the model gives no verdict in time.
+    private func isAnswer(_ reply: String, question: String, deadline: ContinuousClock.Instant) async -> Bool? {
+        let transport = transport
+        guard let said = try? await Self.withTimeout(max(1, Self.seconds(until: deadline)), {
+            try await transport.respond(instructions: Self.replyInstructions, prompt: "QUESTION: \(question)\nREPLY: \(reply)", maximumTokens: 4)
+        }) else { return nil }
+        switch said.uppercased().split(whereSeparator: { !$0.isLetter }).first {
+        case "YES": return true
+        case "NO": return false
+        default: return nil
+        }
+    }
+
+    /// Words that answer nothing on their own.
+    private static let emptyReplies: Set<String> = ["yes", "don", "know", "sure", "idea", "dont", "remem", "think", "maybe", "forgo", "one",
+                                                    "thing", "same", "sorry", "answe", "reaso", "got", "sir", "mam"]
+
+    /// The reply brings a word the question did not have: "I don't know", "yes" and the question said back do not.
+    static func addsToQuestion(_ reply: String, question: String) -> Bool { !newWords(reply, question: question).isEmpty }
+
+    static func newWords(_ reply: String, question: String) -> Set<String> {
+        CodeGrader.contentStems(reply).subtracting(CodeGrader.contentStems(question)).subtracting(emptyReplies)
+    }
+
+    /// The question's own words prove nothing: a yes resting on a quote found only in the question is taken back.
+    private func dropQuestionQuotes(_ results: inout ResultSet, question: String, said: [String], log: inout GradingLog) {
+        let asked = " " + ModelGrader.normalise(question) + " "
+        let own = " " + ModelGrader.normalise(said.joined(separator: " ")) + " "
+        for (id, result) in results where result.state == .yes {
+            guard let quote = result.quote else { continue }
+            let words = " " + ModelGrader.normalise(quote) + " "
+            if words.count > 2, asked.contains(words), !own.contains(words) {
+                results[id]?.state = .uncertain
+                log.proofRejected.append("\(id): fromQuestion")
+            }
+        }
     }
 
     // MARK: - Background re-grade (provisional records)

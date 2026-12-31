@@ -642,7 +642,7 @@ if let previous = corrected15 {
         switch style {
         case .comparison: return json(ids.map { ($0, $0 == mfix ? "true" : "false") })
         case .proof: return ids.map { "\($0): \($0 == dcw ? "both people must want each other's goods" : "Money is useful because it is a medium of exchange")" }.joined(separator: "\n")
-        default: return json(ids.map { ($0, ($0 == moe || $0 == link || $0 == dcw || $0 == "chk_relevance") ? "true" : "false") })
+        default: return json(ids.map { ($0, ($0 == moe || $0 == link || $0 == dcw || $0 == "chk_relevance" || $0 == mfix) ? "true" : "false") })
         }
     }), settings: fast)
     let followed = outcome(await coordinator.gradeFollowUp(answer: retry, previous: previous, concept: money, chapter: economics3))
@@ -651,6 +651,18 @@ if let previous = corrected15 {
            && followed?.events.contains { $0.kind == .correction && $0.checkId == mchk } == true
            && followed?.context.clarificationRoundsLeft == 1,
            "M1 correction retry", show(followed))
+
+    // M1b the comparison counts a correction that the new answer does not state by itself: the wrong idea stays.
+    let unconfirmed = GradingCoordinator(transport: FixtureTransport(handler: { style, ids, prompt in
+        switch style {
+        case .comparison: return json(ids.map { ($0, $0 == mfix ? "true" : "false") })
+        case .proof: return ids.map { "\($0): Money is useful because it is a medium of exchange" }.joined(separator: "\n")
+        default: return json(ids.map { ($0, ($0 == moe || $0 == "chk_relevance") ? "true" : "false") })
+        }
+    }), settings: fast)
+    let again = outcome(await unconfirmed.gradeFollowUp(answer: retry, previous: previous, concept: money, chapter: economics3))
+    expect(again?.results[mchk]?.corrected != true && again?.decision.outcome != .mastered,
+           "M1b an unconfirmed correction is not counted", show(again))
 } else {
     expect(false, "M1 correction retry", "F15 did not produce an outcome")
 }
@@ -1111,6 +1123,13 @@ do {
     stays("The Sarpanch is the head. The Patwari keeps land records.", "N20 two sentences stay two")
     becomes("Gram Sabha. Um. Sarpanch. Um. Patwari.", "Gram Sabha. Sarpanch. Patwari.", "N21 a list of terms is never glued into a sentence")
     stays("Plants and animals live on the planet.", "N22 an ordinary word is not turned into a chapter word", plants)
+
+    becomes("Water moves from the low end to the high end, sorry, from the high end to the low end.", "Water moves from the high end to the low end.", "N28 a phrase said again replaces the first")
+    becomes("In the pot cold water rises, I mean hot water rises.", "In the pot hot water rises.", "N29 the changed word can come first")
+    becomes("It is the number of males, no no sorry, the number of females.", "It is the number of females.", "N30 a restart after no sorry")
+    stays("The teacher is very kind, I mean the teacher helps us.", "N31 one repeated word and no second one is not a restart")
+    stays("The head of the village is chosen. No, the head of the village is elected.", "N32 a bare no is not a restart")
+    stays("The teacher sits with the children, I mean the teacher reads to them.", "N33 I mean before a new sentence takes nothing out")
 
     func cleaned(_ said: String, _ topic: (CompiledConcept, [String])) -> String {
         TranscriptCleaner.clean(said, concept: topic.0, vocabulary: topic.1)

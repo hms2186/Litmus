@@ -150,7 +150,9 @@ answer ──▶ AnswerSorter ──▶ AttemptMachine ──▶ GradingCoordina
            (is it gradable?)  (fixed states)    (model + code layers)   (fixed rules)   (SwiftData)
 ```
 
-A spoken answer is tidied first, in `FeedbackViewModel.evaluate`: `SpeechNormalizer.normalize` (hesitation sounds, repeated and half-said words, self-corrections, chapter words heard wrongly, a sentence cut by a pause), then `TranscriptCleaner.clean` (close misspellings of chapter words). Typed answers are graded as typed. Neither step adds an idea or removes a negation.
+A reply to a follow-up of `shortReplyWords` (25) words or fewer takes one more step, in `gradeFollowUpScoped`: the model says whether it answers at all (`isAnswer`, `replyInstructions`). A non-answer leaves the results as they were. An answer that adds words of its own to the question (`addsToQuestion`) is graded as "The question was: … My answer: …", while topic and wrong-idea checks still read the reply alone, and a yes whose quote is only in the question becomes uncertain (`dropQuestionQuotes`). If the asked check still is not yes, `reading(of:meeting:)` grades the reply alone with `grade()`, inside the same time limit, and takes a yes for that check only; a full reply (`fullReplyWords`, 5 new words) that `isAnswer` turned down is let through the same way. Longer replies are graded alone. A correction the comparison finds is kept only if the correct idea is also found in the new answer by itself (`confirmCorrections`). Measure with the `studentreply` mode of `Tools/model_experiments` (docs/MODEL_REPORT.md, 30 December 2026).
+
+A spoken answer is tidied first, in `FeedbackViewModel.evaluate`: `SpeechNormalizer.normalize` (hesitation sounds, repeated and half-said words, self-corrections, chapter words heard wrongly, a sentence cut by a pause), then `TranscriptCleaner.clean` (close misspellings of chapter words). Typed answers are graded as typed. Neither step adds an idea. A self-correction takes out what the student took back: a swapped chapter word, or, after "sorry", "I mean" or "no wait", a phrase that is then said again (`applyRestarts`). Only there can a negation go, as part of the retracted phrase.
 
 1. **`AnswerSorter`** (in `AttemptMachine.swift`) decides whether an answer can be graded at all: empty, unintelligible, "I don't know" and off-topic answers never reach grading.
 2. **`AttemptMachine`** is a pure state machine: `ready`, `grading`, `awaitingFollowUp`, `correcting`, `finished` and the re-prompt states. The view model feeds events in and reads the state out.
@@ -214,6 +216,8 @@ To add or change a chapter:
 python3 -I Tools/compile_curriculum.py migrate
 python3 -I Tools/compile_curriculum.py      # checks everything; writes nothing if it finds an error
 ```
+
+A follow-up is written once per key point (`Curriculum/followups`). When a key point has checks that question would not lead a student to, give that check its own `followUp` in the chapter JSON.
 
 Lessons are edited in the chapter JSON itself. `Tools/chapters/dsl.py` can build a new chapter from a short description and checks every quote against the extracted textbook text. A chapter cannot contain a quote that is not in the book. The compile step uses the same check. [`Curriculum/README.md`](../Curriculum/README.md) describes the folders, the follow-up question files and the review report (`Curriculum/review_report.html`, rewritten by every compile). After a content change, run the engine tests, the `phrasecheck` mode and the benchmark (next section).
 

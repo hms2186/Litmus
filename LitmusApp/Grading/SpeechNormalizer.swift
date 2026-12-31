@@ -21,7 +21,7 @@ nonisolated enum SpeechNormalizer {
         let isList = [text, render(tidied)].contains { CodeGrader.isKeywordStuffing($0) || CodeGrader.isTermList($0) }
         tidied = collapseRepeats(tidied)
         tidied = collapseStutters(tidied, terms: terms)
-        tidied = applySelfCorrections(tidied, terms: terms)
+        tidied = applySelfCorrections(applyRestarts(tidied), terms: terms)
         tidied = repairTerms(tidied, terms: terms)
         if !isList { tidied = rejoinFragments(tidied) }
         return render(tidied) == render(original) ? text : render(tidied)
@@ -227,6 +227,67 @@ nonisolated enum SpeechNormalizer {
         keptWords.contains(word.lower) || word.lower.hasSuffix("n't") || word.lower.hasSuffix("n’t")
     }
 
+    /// "moves from low to high pressure, sorry, from high to low pressure" becomes "moves from high to low pressure": the
+    /// words after an explicit correction start a phrase again, so what was said from the first time they began it goes.
+    /// Two words in a row must be the same, so "conductors let current pass, I mean conductors like copper" stays.
+    static func applyRestarts(_ words: [Word]) -> [Word] {
+        var result = words
+        var index = 1
+        while index < result.count {
+            guard let cue = restartCue(at: index, in: result), let start = restartStart(cue: cue, in: result) else {
+                index += 1
+                continue
+            }
+            let startsSentence = start == 0 || result[start - 1].endsSentence
+            let pausedBefore = result[start].pausedBefore
+            result.removeSubrange(start..<cue.upperBound)
+            if startsSentence { result[start].core = capitalised(result[start].core) }
+            result[start].pausedBefore = result[start].pausedBefore || pausedBefore
+            index = max(1, start)
+        }
+        return result
+    }
+
+    /// "sorry", "I mean", "no sorry", "no wait", "wait no", with any "no" before them. A bare "no" is not one.
+    private static func restartCue(at index: Int, in words: [Word]) -> Range<Int>? {
+        func lower(_ i: Int) -> String { words.indices.contains(i) ? words[i].lower : "" }
+        var end = index
+        while ["no", "wait", "sorry"].contains(lower(end)) { end += 1 }
+        var strong = (index..<end).contains { ["sorry", "wait"].contains(lower($0)) }
+        if lower(end) == "i", lower(end + 1) == "mean" { end += 2; strong = true }
+        return strong && end < words.count ? index..<end : nil
+    }
+
+    /// Where the phrase being said again first began: in this sentence or the one before, at most 16 words back.
+    private static func restartStart(cue: Range<Int>, in words: [Word]) -> Int? {
+        var earliest = cue.lowerBound - 1, boundaries = 0
+        while earliest > 0, cue.lowerBound - earliest < 16 {
+            if words[earliest - 1].endsSentence { boundaries += 1 }
+            if boundaries == 2 { break }
+            earliest -= 1
+        }
+        // The same two words, at the start of the new phrase or one or two words into it ("hot water rises" for "cold water rises")
+        var found: [Int] = []
+        for offset in 0...2 where cue.upperBound + offset + 1 < words.count {
+            let first = words[cue.upperBound + offset].lower, second = words[cue.upperBound + offset + 1].lower
+            var j = cue.lowerBound - 2
+            while j - offset >= earliest {
+                if words[j].lower == first, words[j + 1].lower == second {
+                    let start = j - offset
+                    // It is the same thing said again: about as long, and mostly the same words. "The Sarpanch is the head,
+                    // I mean the Sarpanch leads" adds to what was said and takes nothing back.
+                    let taken = words[start..<cue.lowerBound].map(\.lower)
+                    let again = Set(words[cue.upperBound...].prefix(taken.count).map(\.lower))
+                    let same = taken.filter(again.contains).count
+                    if words.count - cue.upperBound >= taken.count - 1, same * 5 >= taken.count * 3 { found.append(start) }
+                }
+                j -= 1
+            }
+        }
+        // The furthest back that fits: "from low to high, sorry, from high to low" starts again at "from", not at "to high"
+        return found.min()
+    }
+
     /// "elected by the MLA, I mean the gram sabha" becomes "elected by the gram sabha". Only when a chapter term follows the
     /// marker, and only the one to three words just before it go.
     static func applySelfCorrections(_ words: [Word], terms: Terms) -> [Word] {
@@ -279,6 +340,13 @@ nonisolated enum SpeechNormalizer {
         var termLength = terms.length(at: next, in: words)
         if termLength == nil, openers.contains(words[next].lower) { termLength = terms.length(at: next + 1, in: words) }
         guard let termLength else { return nil }
+        // "very kind, I mean the teacher helps us" goes on to a sentence of its own: it explains, and takes nothing back
+        if length == 2 {
+            var after = next + (openers.contains(words[next].lower) ? 1 : 0) + termLength
+            var clause: [Word] = [words[after - 1]]
+            while after < words.count, clause.last?.mark.isEmpty == true { clause.append(words[after]); after += 1 }
+            if clause.count > 1, CodeGrader.hasFiniteVerb(render(Array(words[next..<after]))) { return nil }
+        }
 
         // "by the MLA, I mean the gram sabha": the replacement opens with the word the mistake opened with
         let opener = words[next].lower
