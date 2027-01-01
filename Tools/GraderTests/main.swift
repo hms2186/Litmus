@@ -91,11 +91,20 @@ nonisolated func standard(_ truth: [String: Bool], quotes: [String: String] = [:
 }
 
 func loadChapter(_ name: String) throws -> CompiledChapter {
-    let url = URL(fileURLWithPath: CommandLine.arguments[1]).appending(path: name)
+    // Chapters sit in class folders, so a bare file name is looked up in each
+    let folder = URL(fileURLWithPath: CommandLine.arguments[1])
+    let places = [folder] + (6...10).map { folder.appending(path: "Class \($0)") }
+    let url = places.map { $0.appending(path: name) }.first { FileManager.default.fileExists(atPath: $0.path) } ?? folder.appending(path: name)
     return try JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: url))
 }
 
-let fast = GradingSettings(perBatchSeconds: 0.5, totalSeconds: 2.0)
+/// The last look at a long answer (`nearestStretch`) is off here: the stand-in model would say yes there to what a test has just had it
+/// refuse. Its own tests (N1 to N5) switch it on.
+let fast = {
+    var settings = GradingSettings(perBatchSeconds: 0.5, totalSeconds: 2.0)
+    settings.nearestStretch = false
+    return settings
+}()
 
 func grade(_ answer: String, _ concept: CompiledConcept, _ chapter: CompiledChapter, _ handler: @escaping Handler,
            ready: Bool = true, settings: GradingSettings = fast) async -> GradingResult {
@@ -468,10 +477,56 @@ o = outcome(await grade(goodAnswer, money, economics3, standard(goodTruth, quote
 expect(o?.results[moe]?.state == .uncertain && o?.decision.outcome == .needsClarification(targetCheckId: moe)
        && o?.log.proofRejected == ["\(moe): invented"], "F11 invented quote", show(o))
 
-// F12 a quote copied from the criterion is rejected.
-o = outcome(await grade(goodAnswer, money, economics3, standard(goodTruth, quotes: [moe: goodQuotes[moe]!, link: goodQuotes[link]!,
-    dcw: "both parties must want to sell and buy each other's goods"])))
-expect(o?.results[dcw]?.state == .uncertain && o?.log.proofRejected == ["\(dcw): copiedCriterion"], "F12 copied criterion", show(o))
+// F12 a quote copied from the criterion is never accepted itself: the student's own nearest words take its place, and count only if
+// the confirmation, reading those words alone, agrees.
+let copied12 = standard(goodTruth, quotes: [moe: goodQuotes[moe]!, link: goodQuotes[link]!,
+                                            dcw: "both parties must want to sell and buy each other's goods"])
+o = outcome(await grade(goodAnswer, money, economics3, copied12))
+expect(o?.results[dcw]?.state == .yes && o?.log.masteryRestated == [dcw]
+       && ModelGrader.quoteIsGenuine(o?.results[dcw]?.quote ?? "", in: goodAnswer, minimumWords: 4), "F12 the student's own words replace a copied criterion", show(o))
+o = outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in
+    style != .proof && ids == [dcw] ? json([(dcw, "false")]) : try await copied12(style, ids, prompt)
+}))
+expect(o?.results[dcw]?.state != .yes && o?.log.masteryRestated == [dcw] && o?.decision.outcome != .mastered && o?.decision.outcome != .likelyMastered,
+       "F12b words that do not state the point are still refused", show(o))
+
+// T1-T8 a quote copied from an answer full of typing slips is found in it, whatever the model tidied
+let slips = "nehru called dams temples of modern india beecause they would bring togehter agriculture n village economy wid rapid industry"
+let tidied = "Nehru called dams the temples of modern India because they would bring together agriculture and village economy with rapid industry."
+expect(ModelGrader.typedWords(for: tidied, in: slips, minimumWords: 4) == slips, "T1 tidied quote found", ModelGrader.typedWords(for: tidied, in: slips, minimumWords: 4) ?? "nil")
+expect(ModelGrader.typedWords(for: "because they would bring together agriculture", in: slips, minimumWords: 4) == "beecause they would bring togehter agriculture", "T2 the student's own spelling is kept")
+expect(ModelGrader.typedWords(for: "they would bring together culture and village economy", in: slips, minimumWords: 4) == nil, "T3 another word is not a typing slip")
+expect(ModelGrader.typedWords(for: "Nehru never called dams temples of modern India", in: slips, minimumWords: 4) == nil, "T4 a word the student did not write")
+expect(ModelGrader.typedWords(for: "the force does increase with the distance", in: "the force does decrease with the distance", minimumWords: 4) == nil, "T5 opposite words")
+expect(ModelGrader.typedWords(for: "the metal is a good conductor", in: "the metal is not a good conductor", minimumWords: 4) == nil, "T6 a dropped not")
+expect(ModelGrader.typedWords(for: "sodium sulphate forms in the tube", in: "sodium sulphite forms in the tube", minimumWords: 4) == nil, "T7 another substance")
+expect(ModelGrader.typedWords(for: "it was passed in 1986 by parliament", in: "it was passed in 1968 by parliament", minimumWords: 4) == nil, "T8 another year")
+
+expect(ModelGrader.typedWords(for: "conductors let the electricity pass easily like metals", in: "conductors means which let the electricity pass easily like metals", minimumWords: 4) != nil, "T9 speech fillers left out")
+expect(ModelGrader.widened("stranded by a strike", in: "they left but they never reached stranded by a strike and were beaten", reach: 3) == "but they never reached stranded by a strike and were beaten"
+       .replacingOccurrences(of: "but ", with: ""), "T10 a few words on each side")
+expect(ModelGrader.widened("they left home", in: "they left home") == nil, "T11 nothing to add")
+
+// W1-W8 a point said almost in the check's own words
+let beaten = "States that they never reached their destination: stranded by a railway and steamer strike, they were caught by the police and brutally beaten."
+expect(CodeGrader.saysInItsWords(beaten, in: "land in their villages but they never reached stranded by a railway and steamer strike they were caught by the police and brutally beaten they understood"), "W1 one word missing")
+expect(!CodeGrader.saysInItsWords(beaten, in: "they reached stranded by a railway and steamer strike they were caught by the police and brutally beaten"), "W2 the never is gone")
+let valence = "States that an atom with more than four valence electrons tends to gain electrons to complete the octet."
+expect(CodeGrader.saysInItsWords(valence, in: "an atom with more than four valence electrons tends to gain electrons to complete octet"), "W3 word for word")
+expect(!CodeGrader.saysInItsWords(valence, in: "an atom with more than four valence electrons tends to lose electrons to complete the octet"), "W4 another word in its place")
+expect(!CodeGrader.saysInItsWords(valence, in: "an atom with less than four valence electrons tends to gain electrons to complete the octet"), "W5 less for more")
+expect(!CodeGrader.saysInItsWords("Says that acid turns blue litmus paper red.", in: "acid turns red litmus paper blue"), "W6 the other way round")
+expect(!CodeGrader.saysInItsWords("States that the Act was passed by Parliament in 1986.", in: "the act was passed by parliament in 1968"), "W7 another year")
+expect(!CodeGrader.saysInItsWords("States that the current in the circuit flows to the negative terminal.", in: "the current in the circuit flows to the positive terminal"), "W8 another word near the end")
+
+// Spoken answers leave a noun out the second time; the model puts it back when it copies
+let chana = "chana breaks in two parts those parts are called cotyledons so chana has two so it is dicot and maize has only one so it is monocot"
+expect(ModelGrader.typedWords(for: "maize has only one cotyledon so it is monocot", in: chana, minimumWords: 4) == "maize has only one so it is monocot", "T12 a noun named just before")
+expect(ModelGrader.typedWords(for: "maize has only one stem so it is monocot", in: chana, minimumWords: 4) == nil, "T13 a noun never said stays invented")
+expect(ModelGrader.typedWords(for: "maize seeds has only one cotyledon so it is monocot", in: chana, minimumWords: 4) == nil, "T14 one noun at most")
+expect(CodeGrader.shareAWord("It is the star closest to us.", "the sun is a planet and stars are small"), "T15 star and stars")
+expect(CodeGrader.shareAWord("India changed the voting age.", "adults who pay tax can vote"), "T16 vote and voting")
+expect(!CodeGrader.shareAWord("Water boils at a hundred degrees.", "the sun is a planet and stars are small"), "T17 nothing in common")
 
 // K1 a model that says yes to everything cannot pass a list of keywords: the answer states nothing, so the guard overrules the yes
 let keywordList = "money, barter, medium, exchange, double coincidence, wants, buyers, sellers"
@@ -572,6 +627,30 @@ o = await threeWay(sentence: true, degree: "A", settings: twoReadings)
 expect(o?.results[dcw]?.state == .uncertain && o?.log.reread.isEmpty == true, "RR4 the step can be switched off", show(o))
 o = await threeWay(sentence: true, degree: "A", truth: goodTruth.merging([moe: false]) { $1 })
 expect(o?.log.reread.isEmpty == true && o?.results[dcw]?.state == .uncertain, "RR5 not asked when another point is missing anyway", show(o))
+
+// The nearest stretch: a point missed in a long answer is asked about on the nearest 24 words
+let runOn = "so like in old days people gave things for things and there was no money and it was a big problem because both the people must want the thing which the other one has and then only they can exchange and money solved this because it is in the middle of every trade"
+let near = ModelGrader.nearestStretch(in: runOn, to: "States that both people must want what the other has", words: 24)
+expect(near?.contains("both the people must want the thing which the other one has") == true && near?.split(separator: " ").count == 24, "N1 the words nearest the point", near ?? "nil")
+expect(ModelGrader.nearestStretch(in: "both people must want it", to: "both people must want it", words: 24) == nil
+       && ModelGrader.nearestStretch(in: runOn, to: "Volcanoes erupt magma", words: 24) == nil, "N2 none in a short answer or one about something else")
+func stretch(says: Bool, truth: [String: Bool] = goodTruth, on: Bool = true) async -> GradingOutcome? {
+    var settings = fast
+    settings.nearestStretch = on
+    return outcome(await grade(goodAnswer, money, economics3, { style, ids, prompt in
+        if style == .screening && ids.contains(dcw) {
+            let whole = prompt.contains(goodAnswer)
+            return json(ids.map { ($0, $0 == dcw ? (!whole && ids == [dcw] && says ? "true" : "false") : (truth[$0] == true ? "true" : "false")) })
+        }
+        return try await standard(truth, quotes: goodQuotes.filter { $0.key != dcw })(style, ids, prompt)
+    }, settings: settings))
+}
+o = await stretch(says: true)
+expect(o?.log.stretchAccepted == [dcw] && o?.decision.outcome == .likelyMastered, "N3 said there, it counts, at Likely mastered at most", show(o))
+o = await stretch(says: false)
+expect(o?.log.stretchAccepted.isEmpty == true && o?.results[dcw]?.state != .yes, "N4 not said there, it stays open", show(o))
+o = await stretch(says: true, on: false)
+expect(o?.log.stretchAccepted.isEmpty == true && o?.results[dcw]?.state != .yes, "N5 the step can be switched off", show(o))
 
 // A flag that cannot be backed is ruled out only when the student's own words explicitly reject or
 // correct the wrong idea: a genuine quote that, read on its own, states the correct idea.
@@ -1145,12 +1224,51 @@ do {
     expect(SpeechNormalizer.hints(vocabulary: (1...140).map { "term\($0)" }, evidence: [], examples: []).count == 100, "N27 at most 100 hints")
 }
 
+// MARK: - Short IDs and the other half of a contrast
+
+func shortIDTests() {
+    let listed = "CRITERIA (ID: criterion)\nchk_g7s9_t3c1_1: States that breathing is a physical process.\nchk_geo3_sediment: States that dams hold silt.\nlnk_g7s9_t3: Connects breathing to energy release.\n\nSTUDENT TRANSCRIPT\nNote: chk_sediment is mud."
+    let ids = ShortIDs(listed)
+    expect(ids.prompt == "CRITERIA (ID: criterion)\nchk_physical_process: States that breathing is a physical process.\nchk_sediment: States that dams hold silt.\nlnk_energy_release: Connects breathing to energy release.\n\nSTUDENT TRANSCRIPT\nNote: chk_sediment is mud.",
+           "P1 only the list lines change, to words that say what the check is about", ids.prompt)
+    expect(ids.restore("{\"chk_physical_process\": true, \"chk_sediment\": false, \"lnk_energy_release\": true}") == "{\"chk_g7s9_t3c1_1\": true, \"chk_geo3_sediment\": false, \"lnk_g7s9_t3\": true}",
+           "P2 a JSON reply gets its IDs back")
+    expect(ids.restore("chk_sediment: the chk_physical_process: is\n- chk_physical_process: NONE") == "chk_geo3_sediment: the chk_physical_process: is\n- chk_g7s9_t3c1_1: NONE",
+           "P3 only the label of a line is changed, never the words after it")
+    let topic = "chk_relevance: About tides.\nmchk_misc_x: The answer states X."
+    expect(ShortIDs(topic).prompt == topic, "P4 relevance and wrong-idea lists are kept", ShortIDs(topic).prompt)
+    expect(ShortIDs("Statement 1: a\nStatement 2: b").prompt == "Statement 1: a\nStatement 2: b", "P5 a prompt without IDs is untouched")
+    let twins = ShortIDs("chk_a1_same: States x.\nchk_b2_same: States y.")
+    expect(twins.restore("{\"chk_same\": true, \"chk_same_2\": false}") == "{\"chk_a1_same\": true, \"chk_b2_same\": false}", "P6 two checks never share a name", twins.prompt)
+
+    let alone = "CRITERIA (ID: criterion)\nchk_sci9c9_pr_covalent: States that covalent compounds do not conduct electricity."
+    expect(ShortIDs(alone).prompt == alone, "P13 a check asked about alone keeps its ID", ShortIDs(alone).prompt)
+    let melting = "States that ionic compounds have high melting and boiling points, whereas covalent compounds have low ones."
+    let conduct = "States that covalent compounds do not conduct electricity: sugar gives no ions."
+    expect(!ModelGrader.fitsBest("covalent compounds usually have low melting points", criterion: conduct, others: [melting]), "P14 words about another point get no second question")
+    expect(ModelGrader.fitsBest("covalent compounds cannot conduct electricity", criterion: conduct, others: [melting]), "P15 words about this point do")
+    expect(!ModelGrader.fitsBest("covalent compounds cannot conduct electricity", criterion: conduct, others: []), "P16 nor on a card with one point, where nothing can be compared")
+    expect(!ModelGrader.fitsBest("they are like that", criterion: conduct, others: [melting]), "P17 nor words that share nothing with the point")
+
+    let card = "A population pyramid shows people by age. If the base is wide, it means many children are being born and the country has a young and growing population. If the top is wide, it means there are more older people and the country has an ageing population."
+    func half(_ quote: String) -> Bool {
+        CodeGrader.isBooksOtherHalf(quote, wrong: "A wide base on a pyramid means an ageing population.", fix: "A wide base means many children are being born.", cardText: card)
+    }
+    expect(half("a wide top means an ageing one"), "P7 the book's point about the other half is no wrong idea")
+    expect(half("wide base means young population and wide top means ageing"), "P8 both halves said right")
+    expect(!half("a wide base means an ageing population"), "P9 the wrong idea itself stays")
+    expect(!half("a wide top means ageing and a wide base means ageing"), "P10 a right half does not excuse a wrong one")
+    expect(!half("it means an ageing population"), "P11 a quote that names no other half stays")
+    expect(!half("a wide top does not mean an ageing population"), "P12 a denial stays")
+}
+
 // MARK: - Wrong ideas the catalogue does not list
 
 /// The four dispute questions answered from a script; everything else goes to the usual fixture.
 nonisolated struct DisputingTransport: ModelTransport {
     let base: FixtureTransport
     let verdict: String
+    var kind = "A"
     let asked = Counter()
     var isReady: Bool { true }
     func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
@@ -1158,6 +1276,7 @@ nonisolated struct DisputingTransport: ModelTransport {
         case GradingPrompts.disputePickInstructions: _ = asked.bump("pick"); return prompt.contains("shopkeepers") ? "1" : "0"
         case GradingPrompts.disputeBothInstructions, GradingPrompts.disputeSupportInstructions: return "NO"
         case GradingPrompts.disputeFalseInstructions: return verdict
+        case GradingPrompts.disputeKindInstructions: return kind
         default: return try await base.respond(instructions: instructions, prompt: prompt, maximumTokens: maximumTokens)
         }
     }
@@ -1167,8 +1286,8 @@ do {
     let wrong = "Money is printed only by the shopkeepers of each village."
     let weak = "People exchange goods through barter in a market. " + wrong
     let weakTruth: [String: Bool] = ["chk_relevance": true]
-    func run(_ answer: String, truth: [String: Bool], verdict: String, on: Bool = true, quotes: [String: String] = [:]) async -> (GradingOutcome?, DisputingTransport) {
-        let transport = DisputingTransport(base: FixtureTransport(handler: standard(truth, quotes: quotes)), verdict: verdict)
+    func run(_ answer: String, truth: [String: Bool], verdict: String, kind: String = "A", on: Bool = true, quotes: [String: String] = [:]) async -> (GradingOutcome?, DisputingTransport) {
+        let transport = DisputingTransport(base: FixtureTransport(handler: standard(truth, quotes: quotes)), verdict: verdict, kind: kind)
         var settings = fast
         settings.nameUnlistedWrongIdeas = on
         let result = await GradingCoordinator(transport: transport, settings: settings).grade(answer: answer, concept: money, chapter: economics3)
@@ -1182,6 +1301,8 @@ do {
            "W3 naming it changes no check and no result", show(off) + " / " + show(named))
     let doubted = await run(weak, truth: weakTruth, verdict: "TRUE").0
     expect(doubted?.decision.report.disputed.isEmpty == true, "W4 one reply the other way and nothing is named")
+    let simpler = await run(weak, truth: weakTruth, verdict: "FALSE", kind: "B").0
+    expect(simpler?.decision.report.disputed.isEmpty == true, "W4b nor a sentence that only says it more simply")
     let passed = await run(goodAnswer, truth: goodTruth, verdict: "FALSE", quotes: [dcw: "Both must want what the other has",
         moe: "Money sits in the middle of every trade", link: "With money, the shoe maker sells shoes to anyone for money"])
     expect(passed.0?.decision.report.disputed.isEmpty == true && passed.1.asked.bump("pick") == 1, "W5 a passing answer is not asked about", show(passed.0))
@@ -1190,7 +1311,7 @@ do {
     let neighbour = economics3.concepts.first { $0.conceptId != money.conceptId }!
     expect(CodeGrader.isAbout(weak + " " + goodAnswer, cardText: money.cardText, chapterTexts: others), "W10 an answer on the topic is checked")
     expect(!CodeGrader.isAbout(neighbour.cardText, cardText: money.cardText, chapterTexts: others), "W11 one about a neighbouring topic is not")
-    let elsewhere = await run("Volcanoes erupt when molten rock pushes up through the crust of the earth. " + wrong, truth: weakTruth, verdict: "FALSE")
+    let elsewhere = await run("Volcanoes erupt when molten rock pushes up through the crust of the earth. " + wrong, truth: ["chk_relevance": false], verdict: "FALSE")
     expect(elsewhere.0?.decision.report.disputed.isEmpty == true && elsewhere.1.asked.bump("pick") == 1, "W12 and nothing is asked about another subject", show(elsewhere.0))
 
     let book = "He sent his navy, which defeated the Śrīvijaya forces and captured their capital. He did not try to occupy the defeated empire."
@@ -1205,6 +1326,8 @@ do {
     expect(CodeGrader.sentencesToCheck("Money does need that in trade.", cardText: card).count == 1, "W8 a dropped not is asked about")
     expect(CodeGrader.sentencesToCheck("Barter is good.", cardText: card).isEmpty, "W9 a few words are not asked about")
 }
+
+shortIDTests()
 
 // MARK: - Whole flashcard said back
 

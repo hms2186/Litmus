@@ -36,6 +36,9 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     var partsSecondLook = true
     /// A point the model said yes to and then turned down on its own quote is read three more ways; it counts only if all agree.
     var threeWaySecondReading = true
+    /// In a long answer, the last points between it and a pass are asked about on the nearest 24 words alone. 3 of 14 points said but
+    /// missed in running speech were found; none of 170 points that incomplete and wrong answers left open.
+    var nearestStretch = true
     /// PARAKH rubric: textbook evidence in the student's own words may overrule a model "no" (see RubricMatrix).
     var rubricEvidence = true
     /// Experimental, off: lets a statement close in meaning to a criterion (NLEmbedding) support a model "no". On the labelled answers its distances did not separate right from wrong statements (see docs/MODEL_REPORT.md).
@@ -68,6 +71,8 @@ nonisolated struct GradingSettings: Sendable, Equatable {
     var scoredPartialCounts = true
     /// With scored screening: a "partly stated" yes does not count when its quote is also the evidence for another key point.
     var scoredSharedQuoteGuard = true
+    /// A turned-down quote that fits its own point best is asked about once more under a telling name (`confirm`).
+    var askAgainByName = true
     var focusedMinimumOverlap = 0.35
     var maxFocusedRechecks = 4
     /// Every model yes on a key point or cause link must be backed by a verbatim quote of the student's words that is confirmed in
@@ -113,6 +118,8 @@ nonisolated struct GradingLog: Sendable, Equatable {
     /// Those points read three more ways, and the ones every reading accepted.
     var reread: [String] = []
     var rereadAccepted: [String] = []
+    /// Core points accepted on the nearest stretch of a long answer (`readNearestStretch`)
+    var stretchAccepted: [String] = []
     /// Points where a word rule fitted and the model was asked before it could tick them.
     var ruleAsked: [String] = []
     /// Blocking model "no" results asked again, and the ones that became yes after surviving the quote checks.
@@ -145,6 +152,10 @@ nonisolated struct GradingLog: Sendable, Equatable {
     var quoteRetried: [String] = []
     var quoteRecovered: [String] = []
     var misconceptionHeldOnSharedQuote: [String] = []
+    /// Key points whose "quote" was the criterion; the student's own nearest words were confirmed instead.
+    var masteryRestated: [String] = []
+    /// Key points whose quote the confirming question refused although the answer says them almost in the check's own words.
+    var keptInItsWords: [String] = []
     /// Why a failing answer was not given a recheck (empty when one was run or nothing was failing).
     var recheckSkipped: String = ""
     /// Key-point checks the model said yes to on an answer that was only a list of terms; the guard turned them into no.
@@ -272,6 +283,8 @@ nonisolated struct GradingCoordinator: Sendable {
         log.itemsConfirmed = RubricMatrix.confirmNamedItems(&results, concept: concept, transcript: answer)
         await rereadTurnedDownQuotes(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
                                      transcript: answer, deadline: deadline, log: &log)
+        await readNearestStretch(&results, concept: concept, chapter: chapter, catalog: catalog, context: context,
+                                 transcript: answer, deadline: deadline, log: &log)
         openNamedExamples(&results, concept: concept, context: context, transcript: answer, log: &log)
         holdUnfinishedAnswer(&results, concept: concept, transcript: answer, log: &log)
         var decision = RuleEngine.decide(concept, results: results, context: context, articulationChecks: chapter.articulationChecks)
@@ -556,7 +569,9 @@ nonisolated struct GradingCoordinator: Sendable {
                          deadline: ContinuousClock.Instant, log: inout GradingLog) async -> CheckResult? {
         var rest = self
         rest.settings.totalSeconds = .init(max(1, Self.seconds(until: deadline)))  // within the reply's own time limit
-        guard case .graded(let alone) = await rest.grade(answer: answer, concept: concept, chapter: chapter, spoken: context?.spoken ?? false),
+        rest.settings.nameUnlistedWrongIdeas = false  // the reply's own report does that
+        guard case .graded(let alone) = await rest.grade(answer: answer, concept: concept.only(target), chapter: chapter,
+                                                         spoken: context?.spoken ?? false),
               let result = alone.results[target] else { return nil }
         log.modelCalls += alone.log.modelCalls
         log.failedBatches += alone.log.failedBatches
@@ -824,9 +839,11 @@ nonisolated struct GradingCoordinator: Sendable {
                                    results: ResultSet, deadline: ContinuousClock.Instant, log: inout GradingLog) async -> [DisputedSentence] {
         guard settings.nameUnlistedWrongIdeas, transport.isReady,
               RuleEngine.statedMisconceptions(concept, results: results).isEmpty,
-              CodeGrader.isAbout(transcript, cardText: concept.cardText, chapterTexts: chapter.concepts.map(\.cardText)) else { return [] }
+              results[concept.relevanceCheck.id]?.state == .yes
+                || CodeGrader.isAbout(transcript, cardText: concept.cardText, chapterTexts: chapter.concepts.map(\.cardText)) else { return [] }
         switch decision.outcome {
-        case .needsClarification, .partial, .notYet: break
+        // Not before a follow-up: of 68 answers this named something in, the one waiting for a follow-up was a right answer
+        case .partial, .notYet: break
         default: return []
         }
         let sentences = CodeGrader.sentencesToCheck(transcript, cardText: concept.cardText)
@@ -1022,6 +1039,62 @@ nonisolated struct GradingCoordinator: Sendable {
             accepted.remove(id)
         }
         log.rereadAccepted += accepted.sorted()
+    }
+
+    // MARK: - The nearest stretch of a long answer
+
+    /// Words in a stretch. At 34 a wrong answer's point was accepted.
+    static let stretchWords = 24
+
+    /// Speech runs on without full stops, and the model misses an idea that sits in the middle of it. When core points it said no to, or
+    /// was unsure of, are all that stands between the answer and a pass, each is asked about once more on the 24 words nearest to it.
+    /// A yes is left unproven, so the result is at most Likely mastered.
+    private func readNearestStretch(_ results: inout ResultSet, concept: CompiledConcept, chapter: CompiledChapter,
+                                    catalog: [String: GradableCheck], context: AttemptContext, transcript: String,
+                                    deadline: ContinuousClock.Instant, log: inout GradingLog) async {
+        guard settings.nearestStretch, transport.isReady, !log.keywordStuffing, !CodeGrader.isTermList(transcript) else { return }
+        func passes(_ set: ResultSet) -> Bool {
+            let outcome = RuleEngine.decide(concept, results: set, context: context, articulationChecks: chapter.articulationChecks).outcome
+            return outcome == .mastered || outcome == .likelyMastered
+        }
+        guard !passes(results) else { return }
+        let open = concept.keyPoints.filter { $0.role == .core }.flatMap(\.checks).filter { check in
+            check.isRequired && results[check.id]?.source == .model && (results[check.id]?.state == .no || results[check.id]?.state == .uncertain)
+        }
+        guard (1...GradingSettings.maxRereads).contains(open.count) else { return }
+        var assumed = results
+        for check in open { assumed[check.id]?.state = .yes; assumed[check.id]?.quoteCheck = .timedOut }
+        guard passes(assumed) else { return }
+
+        let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
+        var accepted: [String: String] = [:]
+        for check in open {
+            guard let gradable = catalog[check.id],
+                  let stretch = ModelGrader.nearestStretch(in: transcript, to: check.criterion, words: Self.stretchWords) else { return }
+            func ask(strict: Bool) async -> CheckState? {
+                let left = Self.seconds(until: deadline)
+                guard left > 0 else { return nil }
+                log.modelCalls += 1
+                return (try? await Self.withTimeout(left) {
+                    try await grader.grade([gradable], style: .screening, answers: [stretch], strictFormat: strict)
+                })?[check.id]?.state
+            }
+            var state = await ask(strict: false)
+            if state == nil { state = await ask(strict: true) }
+            guard state == .yes else { return }  // one point still open decides it: nothing else would change the result
+            accepted[check.id] = stretch
+        }
+        for (id, stretch) in accepted {
+            results[id]?.state = .yes
+            results[id]?.quote = stretch
+            results[id]?.quoteCheck = .timedOut
+        }
+        // A figure the answer never gave still keeps a point open, as everywhere else
+        for id in CodeGrader.unbackedChecks(results, concept: concept, transcript: transcript) where accepted[id] != nil {
+            results[id]?.state = .uncertain
+            accepted[id] = nil
+        }
+        log.stretchAccepted += accepted.keys.sorted()
     }
 
     // MARK: - Examples the answer named
@@ -1269,14 +1342,40 @@ nonisolated struct GradingCoordinator: Sendable {
         // A student who says a wrong idea almost in the card's own words is often "quoted" with the card's wording, which is not in the
         // answer. Their own matching sentence takes its place and is confirmed like any other quote.
         for misconception in concept.misconceptions where misconceptionSet.contains(misconception.checkId) {
-            guard case .copiedCriterion? = verdicts[misconception.checkId],
-                  let said = Self.restatement(of: misconception.wrong, in: transcript) else { continue }
+            let said: String?
+            switch verdicts[misconception.checkId] {
+            case .copiedCriterion?: said = Self.restatement(of: misconception.wrong, in: transcript) ?? Self.statement(of: misconception.wrong, in: transcript)
+            // The quote was garbled, but the answer may still say the wrong idea outright
+            case .invented?: said = Self.statement(of: misconception.wrong, in: transcript)
+            default: said = nil
+            }
+            guard let said else { continue }
             verdicts[misconception.checkId] = .genuine(said)
             log.misconceptionRestated.append(misconception.checkId)
         }
         // A genuine quote only proves the words exist. Each quote is read on its own: a misconception is held
         // against the student, and a mastery check counts, only if that quote alone states it.
         let contextSentences = settings.confirmContextSentences
+        let points = concept.keyPoints.flatMap(\.checks)
+        func fitsBest(_ quote: String, _ point: CompiledCheck) -> Bool {
+            ModelGrader.fitsBest(quote, criterion: point.criterion, others: points.filter { $0.id != point.id }.map(\.criterion))
+        }
+        let askByName = Set(points.filter { point in
+            guard settings.askAgainByName, case .genuine(let quote)? = verdicts[point.id] else { return false }
+            return fitsBest(quote, point)
+        }.map(\.id))
+        // The same slip on a key point: the model said yes, then "quoted" the criterion. The student's own nearest words take its
+        // place if they fit no other point better, and must pass the strict confirmation (never the second question by name).
+        for point in points where masteryIds.contains(point.id) {
+            switch verdicts[point.id] {
+            case .copiedCriterion?, .invented?: break  // or a few words of its own ("cotyledon one")
+            default: continue
+            }
+            let said = ModelGrader.focus(of: transcript, for: point.criterion)
+            guard ModelGrader.quoteIsGenuine(said, in: transcript, minimumWords: settings.minimumQuoteWords), fitsBest(said, point) else { continue }
+            verdicts[point.id] = .genuine(said)
+            log.masteryRestated.append(point.id)
+        }
         let confirmed = await confirm(ids.compactMap { id -> (GradableCheck, String, BatchStyle)? in
             guard case .genuine(let quote)? = verdicts[id], let check = catalog[id] else { return nil }
             if misconceptionSet.contains(id) {
@@ -1289,13 +1388,15 @@ nonisolated struct GradingCoordinator: Sendable {
                       !Self.isFromBook(ModelGrader.sentence(of: quote, in: transcript), passage: OwnWords.flashcard(concept.conceptId))
                 else { return nil }
                 let fix = concept.misconceptions.first { $0.checkId == id }?.fix ?? ""
+                guard !CodeGrader.isBooksOtherHalf(quote, wrong: wrong, fix: fix, cardText: concept.cardText) else { return nil }
                 return Self.mentionsNames(of: wrong, in: transcript) && CodeGrader.couldStateWrongIdea(quote, wrong: wrong, fix: fix) ? (check, quote, .topic) : nil
             }
             // The words quoted must make a statement: "reactants, products, coefficients" does not state any idea
             guard CodeGrader.hasFiniteVerb(ModelGrader.sentence(of: quote, in: transcript)) else { return nil }
             return (check, ModelGrader.excerpt(around: quote, in: transcript, contextSentences: contextSentences), .screening)
         }, sides: Dictionary(concept.misconceptions.map { ($0.checkId, (wrong: $0.wrong, fix: $0.fix)) }, uniquingKeysWith: { first, _ in first }),
-           deadline: deadline, log: &log)
+           quoted: verdicts.compactMapValues { if case .genuine(let quote) = $0 { quote } else { nil } },
+           askByName: askByName, deadline: deadline, log: &log)
 
         for id in ids {
             switch verdicts[id] {
@@ -1316,6 +1417,12 @@ nonisolated struct GradingCoordinator: Sendable {
             case .genuine(let quote)? where !confirmed.contains(id) && settings.keepYesOnTextbookPhrasesInQuote
                 && Self.quoteHoldsTextbookPhrases(quote, check: catalog[id], transcript: transcript):
                 log.keptOnTextbookPhrases.append(id)
+                results[id]?.quoteCheck = .timedOut
+                results[id]?.quote = quote
+            case .genuine(let quote)? where !confirmed.contains(id) && catalog[id]?.kind == .keyPoint
+                && CodeGrader.saysInItsWords(catalog[id]?.criterion ?? "", in: ModelGrader.widened(quote, in: transcript, reach: 10) ?? transcript):
+                // Said almost word for word, and only the confirming question refused it: kept, capped at Likely mastered
+                log.keptInItsWords.append(id)
                 results[id]?.quoteCheck = .timedOut
                 results[id]?.quote = quote
             case .genuine(let quote)? where !confirmed.contains(id):
@@ -1387,6 +1494,28 @@ nonisolated struct GradingCoordinator: Sendable {
         return tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex)
             .map { String(transcript[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
             .first { ModelGrader.quoteIsClose($0, in: wrong) && ModelGrader.quoteIsClose(wrong, in: $0) && negations($0) == negations(wrong) }
+    }
+
+    /// The answer's sentence that holds every word of `wrong` in the same order, whatever else it adds ("Chemical signals between cells
+    /// are faster than electrical impulses because …"). The order matters: "electrical impulses are faster than chemical signals" has the
+    /// same words and is right. Both must be negated or neither. Nil when no sentence does.
+    static func statement(of wrong: String, in transcript: String) -> String? {
+        let links: Set<String> = ["a", "an", "the", "is", "are", "was", "were", "be", "been", "it", "its", "that", "of", "to", "in", "on", "and", "so"]
+        func words(_ text: String) -> [String] {
+            ModelGrader.normalise(text).split(separator: " ").map(String.init).filter { !links.contains($0) }.map { String($0.prefix(5)) }
+        }
+        func negations(_ text: String) -> Int { LexicalGrader.tokenize(text).filter(LexicalGrader.negations.contains).count }
+        let wanted = words(wrong)
+        guard wanted.count >= 3 else { return nil }
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = transcript
+        return tokenizer.tokens(for: transcript.startIndex..<transcript.endIndex)
+            .map { String(transcript[$0]).trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { sentence in
+                var next = wanted[...]
+                for word in words(sentence) where word == next.first { next.removeFirst() }
+                return next.isEmpty && negations(sentence) == negations(wrong)
+            }
     }
 
     /// The student's quoted statement holds every textbook phrase of a key-point check (word for word, not negated). A phrase in a list of
@@ -1588,11 +1717,17 @@ nonisolated struct GradingCoordinator: Sendable {
         return verdicts
     }
 
+    /// A sentence with more words than this is speech that never stopped, not one statement.
+    static let longSentenceWords = 35
+
     /// Reads each text on its own (a misconception's bare quote, or a mastery quote with its neighbouring
     /// sentences) and keeps the checks that text alone states. A check listed in `sides` is a misconception: it is kept
     /// only if the model, choosing between the wrong idea and the correct one, picks the wrong one.
+    /// A check in `askByName` that is turned down is asked once more under a name that says what it is about ("chk_hooke_cork"
+    /// instead of "chk_g8s2_t1c1_1_1"). Asked so, the model accepts right quotes it had refused, but also sentences about a
+    /// neighbouring point, so the caller lists only quotes that fit no other point of the card better.
     private func confirm(_ pairs: [(GradableCheck, String, BatchStyle)], sides: [String: (wrong: String, fix: String)] = [:],
-                         deadline: ContinuousClock.Instant, log: inout GradingLog) async -> Set<String> {
+                         quoted: [String: String] = [:], askByName: Set<String> = [], deadline: ContinuousClock.Instant, log: inout GradingLog) async -> Set<String> {
         guard !pairs.isEmpty else { return [] }
         let grader = ModelGrader(transport: transport, context: self.context, scored: settings.scoredScreening, partialCounts: settings.scoredPartialCounts)
         var confirmed: Set<String> = []
@@ -1622,12 +1757,32 @@ nonisolated struct GradingCoordinator: Sendable {
                     // Given several sentences at once the model says no to what one of them states outright ("There are
                     // three cropping seasons, called kharif, rabi and zaid" for "names rabi"). The sentence nearest the
                     // criterion is asked alone; the same yes is needed.
-                    guard let nearest = CodeGrader.nearestSentence(in: quote, to: check.criterion),
-                          Self.seconds(until: deadline) > 0,
-                          let again = try? await Self.withTimeout(Self.seconds(until: deadline), {
-                              try await grader.grade([check], style: style, answers: [nearest])
-                          }) else { return nil }
-                    return again[check.id]?.state == .yes ? check.id : nil
+                    // An answer typed without full stops is one long sentence, so the words the model copied are asked alone instead,
+                    // then with a few words on each side.
+                    let bySentence = CodeGrader.nearestSentence(in: quote, to: check.criterion)
+                    // The same when the nearest sentence is a run of speech as long as a whole answer.
+                    let isOneRun = (bySentence?.split(separator: " ").count ?? .max) > Self.longSentenceWords
+                    let copied = isOneRun ? quoted[check.id].flatMap {
+                        CodeGrader.hasFiniteVerb($0) && ModelGrader.normalise($0) != ModelGrader.normalise(quote) ? $0 : nil
+                    } : nil
+                    let nearest = bySentence ?? copied
+                    let around = copied.flatMap { ModelGrader.widened($0, in: quote) }
+                    func states(_ asked: GradableCheck, _ text: String) async -> Bool {
+                        let left = Self.seconds(until: deadline)
+                        guard left > 0 else { return false }
+                        return (try? await Self.withTimeout(left) {
+                            try await grader.grade([asked], style: style, answers: [text])
+                        })?[asked.id]?.state == .yes
+                    }
+                    if let nearest, await states(check, nearest) { return check.id }
+                    if bySentence != nil, let copied, await states(check, copied) { return check.id }
+                    if let around, await states(check, around) { return check.id }
+                    guard askByName.contains(check.id) else { return nil }
+                    let named = GradableCheck(id: ShortIDs.name(for: check.id, criterion: check.criterion), criterion: check.criterion,
+                                              kind: check.kind, lexical: check.lexical, evidence: check.evidence)
+                    if await states(named, quote) { return check.id }
+                    if let nearest, await states(named, nearest) { return check.id }
+                    return nil
                 }
             }
             for await id in group { if let id { confirmed.insert(id) } }

@@ -68,6 +68,46 @@ struct RecordingTransport: ModelTransport {
     }
 }
 
+/// Times every call, for the `trace` mode: what kind it was, when it started, how long it took, how much went in and out.
+final class CallTimes: @unchecked Sendable {
+    struct Call { let kind: String; let start: Double; let seconds: Double; let sent: Int; let got: Int }
+    private let lock = NSLock()
+    private var calls: [Call] = []
+    private var origin = Date()
+    func begin() { lock.lock(); calls = []; origin = Date(); lock.unlock() }
+    func add(_ kind: String, from start: Date, sent: Int, got: Int) {
+        lock.lock(); calls.append(Call(kind: kind, start: start.timeIntervalSince(origin), seconds: Date().timeIntervalSince(start), sent: sent, got: got)); lock.unlock()
+    }
+    func all() -> [Call] { lock.lock(); defer { lock.unlock() }; return calls.sorted { $0.start < $1.start } }
+}
+
+struct TimedTransport: ModelTransport {
+    let inner: any ModelTransport
+    let times: CallTimes
+    var isReady: Bool { inner.isReady }
+    static func kind(_ i: String, _ p: String) -> String {
+        if i.contains("contains a given idea") { return "lenient" }
+        if i.contains("against a fixed list of criteria") { return "screen" }
+        if p.hasPrefix("IDEAS TO LOOK FOR") { return "topic" }
+        if p.hasPrefix("STUDENT ANSWER, IN NUMBERED") { return "segment" }
+        if p.contains("never copy words from this list") { return "proof" }
+        if i.contains(GradingPrompts.disputePickInstructions) || i == GradingPrompts.disputeBothInstructions
+            || i == GradingPrompts.disputeSupportInstructions || i == GradingPrompts.disputeFalseInstructions { return "dispute" }
+        return "other"
+    }
+    func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
+        let start = Date()
+        let out: String
+        do { out = try await inner.respond(instructions: instructions, prompt: prompt, maximumTokens: maximumTokens) } catch {
+            if ProcessInfo.processInfo.environment["RAW"] != nil { print("RAW FAILED \(Self.kind(instructions, prompt)) \(error)<<\(prompt.suffix(700))\n==") }
+            throw error
+        }
+        if ProcessInfo.processInfo.environment["RAW"] == Self.kind(instructions, prompt) { print("RAW<<\(prompt.suffix(1500))\n>>\n\(out)\n==") }
+        times.add(Self.kind(instructions, prompt), from: start, sent: instructions.count + prompt.count, got: out.count)
+        return out
+    }
+}
+
 func chapterInstructions(_ variant: Variant, base: String, _ c: ConceptContext) -> String {
     let area = c.subject == "Civics" ? "Civics (Political Science)" : c.subject
     var head = """
@@ -636,6 +676,31 @@ if let only, only.contains("phrasecheck") {
     exit(0)
 }
 
+if let only, only.contains("trace") {
+    // Where the seconds of a first answer go: every Nth answer of STRESS_SET (EVERY=N), one line per call to STRESS_OUT.
+    struct TA: Decodable { let id: String; let conceptId: String; let category: String; let spoken: Bool; let text: String }
+    struct TS: Decodable { let answers: [TA] }
+    let env = ProcessInfo.processInfo.environment
+    let set = try JSONDecoder().decode(TS.self, from: Data(contentsOf: root.appending(path: env["STRESS_SET"] ?? "Tools/model_experiments/heldout_set.json")))
+    let every = Int(env["EVERY"] ?? "") ?? 6
+    let times = CallTimes()
+    let coordinator = GradingCoordinator(transport: TimedTransport(inner: FoundationModelsTransport(shortIDs: env["LONG_IDS"] != "1"), times: times), settings: GradingSettings())
+    var lines: [String] = []
+    for (index, a) in set.answers.enumerated() where index % every == 0 {
+        guard let e = store.entriesById[a.conceptId] else { continue }
+        times.begin()
+        guard case .graded(let o) = await coordinator.grade(answer: a.text, concept: e.concept, chapter: e.chapter, spoken: a.spoken) else { continue }
+        let calls = times.all()
+        let row: [String: Any] = ["id": a.id, "category": a.category, "outcome": "\(o.decision.outcome)", "seconds": o.log.seconds,
+                                  "states": o.results.mapValues { $0.state.rawValue },
+                                  "calls": calls.map { ["kind": $0.kind, "start": $0.start, "seconds": $0.seconds, "sent": $0.sent, "got": $0.got] as [String: Any] }]
+        lines.append(String(decoding: try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]), as: UTF8.self))
+        print("\(a.id) \(o.decision.outcome) \(String(format: "%.1f", o.log.seconds)) s, \(calls.count) calls")
+    }
+    try lines.joined(separator: "\n").write(toFile: env["STRESS_OUT"] ?? "/private/tmp/claude-502/trace.jsonl", atomically: true, encoding: .utf8)
+    exit(0)
+}
+
 if let only, only.contains("stress") {
     // Simulated Class 9-10 student answers (written by the developer, NOT real students) over 10 concepts and 8 categories
     // (P full paraphrase, S spoken style, X partial, M misconception, R reversed/swapped, L keyword list, V vague, O off topic).
@@ -654,7 +719,9 @@ if let only, only.contains("stress") {
     st.scoredSharedQuoteGuard = ProcessInfo.processInfo.environment["NOGUARD"] != "1"
     st.holdMisconceptionOnSharedQuote = ProcessInfo.processInfo.environment["HOLD"] == "1"
     st.confirmMisconceptionBothOrders = ProcessInfo.processInfo.environment["SIDE2"] != "0"
-    let coord = GradingCoordinator(transport: FoundationModelsTransport(), settings: st)
+    let plainTransport = FoundationModelsTransport(shortIDs: ProcessInfo.processInfo.environment["LONG_IDS"] != "1")
+    // RAW=proof (or screen, topic, segment) also prints every such prompt and reply
+    let coord = GradingCoordinator(transport: ProcessInfo.processInfo.environment["RAW"] == nil ? plainTransport : TimedTransport(inner: plainTransport, times: CallTimes()), settings: st)
     let outPath = ProcessInfo.processInfo.environment["STRESS_OUT"] ?? "/private/tmp/claude-502/stress.jsonl"
     FileManager.default.createFile(atPath: outPath, contents: nil)
     let handle = FileHandle(forWritingAtPath: outPath)!
@@ -670,7 +737,8 @@ if let only, only.contains("stress") {
     var falsePass = 0, missed = 0, ok = 0, total = 0
     var secs: [Double] = []
     let conceptOrder = Array(Set(sset.answers.map(\.conceptId))).sorted()
-    for a in sset.answers {
+    // WRONG_ONLY=1 runs only the wrong-topic part
+    for a in sset.answers where ProcessInfo.processInfo.environment["WRONG_ONLY"] != "1" {
         guard let e = store.entriesById[a.conceptId] else { continue }
         let t0 = ContinuousClock.now
         let res = await coord.grade(answer: heard(a, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: a.spoken)
@@ -687,13 +755,14 @@ if let only, only.contains("stress") {
         emit(["run": "own", "id": a.id, "concept": e.concept.label, "category": a.category, "expectPass": a.expectPass, "passed": passed, "outcome": "\(o.decision.outcome)",
               "seconds": (wall * 10).rounded() / 10, "heard": heard(a, e.concept, e.chapter), "green": o.decision.report.right.count, "missing": o.decision.report.missing.count, "vague": o.decision.report.vague.count,
               "corrections": o.decision.report.corrections.count, "rightRows": o.decision.report.right, "missingRows": o.decision.report.missing, "vagueRows": o.decision.report.vague, "correctionRows": o.decision.report.corrections, "phrasingLifted": o.log.phrasingSupported, "evidenceLifted": o.log.rubricSupported,
-              "keywordStuffing": o.log.keywordStuffing, "termListOverruled": o.log.termListOverruled, "proofRejected": o.log.proofRejected, "quoteNotConfirmed": o.log.quoteNotConfirmed, "keptOnTextbookPhrases": o.log.keptOnTextbookPhrases, "disputed": o.log.disputed, "proofNotChecked": o.log.proofNotChecked, "rechecked": o.log.rechecked, "focusedRechecked": o.log.focusedRechecked, "focusedFlipped": o.log.focusedFlipped,
-              "recheckFlipped": o.log.recheckFlipped, "reread": o.log.reread, "rereadAccepted": o.log.rereadAccepted, "calls": o.log.modelCalls, "checks": checks])
+              "keywordStuffing": o.log.keywordStuffing, "termListOverruled": o.log.termListOverruled, "masteryRestated": o.log.masteryRestated, "keptInItsWords": o.log.keptInItsWords, "proofRejected": o.log.proofRejected, "quoteNotConfirmed": o.log.quoteNotConfirmed, "keptOnTextbookPhrases": o.log.keptOnTextbookPhrases, "disputed": o.log.disputed, "proofNotChecked": o.log.proofNotChecked, "rechecked": o.log.rechecked, "focusedRechecked": o.log.focusedRechecked, "focusedFlipped": o.log.focusedFlipped,
+              "recheckFlipped": o.log.recheckFlipped, "reread": o.log.reread, "rereadAccepted": o.log.rereadAccepted, "stretchAccepted": o.log.stretchAccepted, "calls": o.log.modelCalls, "checks": checks])
         print("\(tag.padding(toLength: 10, withPad: " ", startingAt: 0)) \(a.id.padding(toLength: 10, withPad: " ", startingAt: 0)) \("\(o.decision.outcome)".prefix(34).padding(toLength: 34, withPad: " ", startingAt: 0)) green \(o.decision.report.right.count) | \(String(format: "%.1f", wall)) s | lifted \(o.log.phrasingSupported)")
     }
     print("PART 1 (own topic): \(ok)/\(total) as labelled | false passes \(falsePass) | missed passes \(missed) | mean \(String(format: "%.1f", secs.reduce(0, +) / Double(max(secs.count, 1)))) s | max \(String(format: "%.1f", secs.max() ?? 0)) s")
     var wrongPass = 0, wrongGreen = 0, wrongRows = 0, wrongTotal = 0
-    for a in sset.answers where a.category == "P" || a.category == "S" {
+    // OWN_ONLY=1 leaves the wrong-topic part out, for a quick rerun of a few answers
+    for a in sset.answers where (a.category == "P" || a.category == "S") && ProcessInfo.processInfo.environment["OWN_ONLY"] != "1" {
         guard let idx = conceptOrder.firstIndex(of: a.conceptId), let e = store.entriesById[conceptOrder[(idx + 1) % conceptOrder.count]] else { continue }
         let res = await coord.grade(answer: heard(a, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: a.spoken)
         guard case .graded(let o) = res else { emit(["run": "wrongTopic", "id": a.id, "blocked": true]); continue }
@@ -702,7 +771,7 @@ if let only, only.contains("stress") {
         let rows = GradingCoordinator.catalog(e.concept).values.filter { $0.kind == .keyPoint || $0.kind == .causeLink }.count
         wrongGreen += n; wrongRows += rows
         if isPass(o.decision.outcome) { wrongPass += 1 }
-        emit(["run": "wrongTopic", "id": a.id, "askedConcept": e.concept.label, "outcome": "\(o.decision.outcome)", "green": n, "rows": rows, "greenCriteria": o.decision.report.right])
+        emit(["run": "wrongTopic", "id": a.id, "askedConcept": e.concept.label, "outcome": "\(o.decision.outcome)", "green": n, "rows": rows, "greenCriteria": o.decision.report.right, "passed": isPass(o.decision.outcome), "disputed": o.log.disputed])
         if n > 0 || isPass(o.decision.outcome) { print("WRONG TOPIC \(a.id) under [\(e.concept.label)] -> \(o.decision.outcome) | green \(n)/\(rows)") }
     }
     print("PART 2 (wrong topic): \(wrongTotal) answers | passes \(wrongPass) | green rows \(wrongGreen) of \(wrongRows)")
@@ -842,6 +911,7 @@ if let only, only.contains("studentreply") {
         guard let e = store.entriesById[c.conceptId],
               case .graded(let first) = await coordinator.grade(answer: tidy(c.first, e.concept, e.chapter), concept: e.concept, chapter: e.chapter, spoken: true) else { continue }
         print("\(c.id) first: \(first.decision.outcome)")
+        if passed(first.decision.outcome) { continue }  // the app asks nothing after an answer that passed
         for reply in c.replies {
             guard case .graded(let o) = await coordinator.gradeFollowUp(answer: tidy(reply.text, e.concept, e.chapter), previous: first,
                                                                           concept: e.concept, chapter: e.chapter, spoken: true) else { continue }

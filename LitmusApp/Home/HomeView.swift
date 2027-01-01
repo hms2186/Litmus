@@ -389,7 +389,7 @@ struct HomeView: View {
         }
         .sheet(item: $openChapter) { chapter in
             chapterSheet(named: chapter.id)
-                .navigationTransition(.zoom(sourceID: chapter.id, in: chapterZoom))
+                .zoomsOpen(from: chapter.id, in: chapterZoom)
                 .presentationSizing(.page)
                 .presentationCornerRadius(36)
         }
@@ -1092,7 +1092,7 @@ struct HomeView: View {
                 .padding(EdgeInsets(top: 16, leading: 16, bottom: 44, trailing: 16))
             } else if let image {
                 // The cover fills the whole banner
-                Color.clear.overlay(alignment: .bottom) { Image(image).resizable().scaledToFill() }
+                Color.clear.overlay(alignment: .bottom) { ChapterCoverFill(name: image) }
                     .clipped()
                     .accessibilityHidden(true)
             } else {

@@ -244,6 +244,8 @@ struct MainTabView: View {
                         CoachDemo.send(.timerCompleted)
                     }
                 )
+                .hidesStatusBarOnPad()
+                .coversScreenForVoiceOver()
                 // Arrives with a fade over the start lights, which stay under it until it is fully there
                 .screenChangeTransition(fadesIn: true)
                 .zIndex(200)
@@ -253,6 +255,8 @@ struct MainTabView: View {
             // The start lights run between choosing the timer and the lap; the clock starts when the fifth one is on
             if showStartLights {
                 StartLightsView(topic: customTopicText) { startLap() }
+                    .hidesStatusBarOnPad(afterFade: true)
+                    .coversScreenForVoiceOver()
                     // Fades in; on leaving it is simply removed once the timer screen is fully opaque above it
                     .transition(.asymmetric(insertion: .opacity, removal: .identity))
                     .zIndex(190)
@@ -260,6 +264,8 @@ struct MainTabView: View {
 
             if showCongratulations && !isPhone {
                 congratulationsView(asSheet: false)
+                .hidesStatusBarOnPad()
+                .coversScreenForVoiceOver()
                 .screenChangeTransition()
                 .zIndex(250)
                 .ignoresSafeArea()
@@ -630,11 +636,10 @@ struct MainTabView: View {
             .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && !DeviceKind.isDuo && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
             .litmusTopControlsBar(enabled: usesControlsBar) {
                 cornerControls
-                    // Sideways there is no status bar, so the controls get a little more room from the top edge, and on Home
-                    // their right edge lines up with the right edge of the cards (the page keeps a wider right margin there)
+                    // Sideways there is no status bar, so the controls get a little more room from the top edge
                     .padding(.top, isPhoneLandscape ? 10 : 4)
                     .padding(.bottom, 8)
-                    .padding(.trailing, isPhoneLandscape && selectedTab == .home ? 42 : 16)
+                    .padding(.trailing, 16)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .toolbar {
@@ -646,9 +651,9 @@ struct MainTabView: View {
                 if !usesControlsBar && !DeviceKind.isDuo {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
-                        // (HIG: keep controls clear of the island); on iPad the original corner position is kept
+                        // (HIG: keep controls clear of the island); on iPad they sit under the battery, level with the tab bar
                         // Sideways there is no top inset: known at once, so the controls turn with the screen instead of moving after it
-                        .padding(.top, isPhone ? (isPhoneLandscape ? 0 : topInset) + 6 : 24)
+                        .padding(.top, isPhone ? (isPhoneLandscape ? 0 : topInset) + 6 : 32)
                         .padding(.trailing, isPhone ? 16 : 24)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                         .ignoresSafeArea(edges: .top)

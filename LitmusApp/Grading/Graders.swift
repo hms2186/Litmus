@@ -53,8 +53,95 @@ nonisolated func makeDefaultModelTransport() -> any ModelTransport {
     #endif
 }
 
+/// Swaps the long check IDs of a prompt for a word or two that say what the check is about, and puts them back in the reply.
+/// The model writes an ID once for every check it answers, and "chk_g8s7_t2c1_2_1" takes longer to write than the answer
+/// itself. The name has to mean something: with "c1, c2, c3" the model mixed the checks up (docs/MODEL_REPORT.md).
+/// Only the list lines ("ID: criterion") are changed, never the student's words, and a reply is changed only where a name
+/// stands as a label. Relevance and wrong-idea lists are short and named in their instructions, so they stay as they are.
+nonisolated struct ShortIDs: Sendable {
+    let prompt: String
+    private let long: [String: String]
+
+    init(_ original: String) {
+        let lines = original.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        var listed: [(line: Int, id: String, criterion: String)] = []
+        for (index, line) in lines.enumerated() {
+            guard let colon = line.firstIndex(of: ":") else { continue }
+            let id = String(line[..<colon])
+            guard Self.isID(id), !listed.contains(where: { $0.id == id }) else { continue }
+            listed.append((index, id, String(line[line.index(after: colon)...])))
+        }
+        if listed.count < 2 { listed = [] }
+        var long: [String: String] = [:]
+        var changed = lines
+        for item in listed {
+            let others = listed.filter { $0.id != item.id }.map(\.criterion)
+            let name = Self.name(for: item.id, criterion: item.criterion, unlike: others)
+            var free = name, count = 2
+            while long[free] != nil { free = "\(name)_\(count)"; count += 1 }
+            long[free] = item.id
+            changed[item.line] = free + lines[item.line].dropFirst(item.id.count)
+        }
+        self.long = long
+        prompt = long.isEmpty ? original : changed.joined(separator: "\n")
+    }
+
+    /// The prompt speaks of IDs starting with "lnk_", so a cause link keeps that start.
+    static func name(for id: String, criterion: String, unlike others: [String] = []) -> String {
+        id.prefix(4) + (ownWords(id) ?? words(of: criterion, unlike: others) ?? "point")
+    }
+
+    private static func isID(_ text: String) -> Bool {
+        text != "chk_relevance" && (text.hasPrefix("chk_") || text.hasPrefix("lnk_"))
+            && text.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }
+    }
+
+    /// The words an ID ends in, after its chapter code: "sediment" for "chk_geo3_sediment"; nil for "chk_g8s7_t2c1_2_1".
+    private static func ownWords(_ id: String) -> String? {
+        let parts = id.split(separator: "_").dropFirst()
+        let tail = parts.suffix(from: parts.lastIndex { $0.contains(where: \.isNumber) }.map { $0 + 1 } ?? parts.startIndex)
+        let name = tail.joined(separator: "_")
+        return name.count >= 4 ? name : nil
+    }
+
+    /// Two words of the criterion that the other criteria of the list do not have (or its first two, when they share them all).
+    private static func words(of criterion: String, unlike others: [String]) -> String? {
+        let opening: Set<String> = ["states", "state", "says", "mentions", "explains", "names", "gives", "defines", "describes", "connects",
+                                    "identifies", "notes", "example", "examples"]
+        func plain(_ text: String) -> [String] {
+            text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+                .components(separatedBy: CharacterSet.letters.inverted).filter { $0.allSatisfy(\.isASCII) }
+        }
+        var seen: Set<String> = []
+        let own = plain(criterion).filter { $0.count >= 4 && !opening.contains($0) && !CodeGrader.contentStems($0).isEmpty && seen.insert($0).inserted }
+        let elsewhere = Set(others.flatMap(plain))
+        let distinct = own.filter { !elsewhere.contains($0) }
+        let chosen = (distinct.count >= 2 ? distinct : distinct + own.filter { !distinct.contains($0) }).prefix(2)
+        return chosen.isEmpty ? nil : chosen.joined(separator: "_")
+    }
+
+    /// The reply with every name that is a JSON string or starts a line written out as its ID again.
+    func restore(_ reply: String) -> String {
+        guard !long.isEmpty else { return reply }
+        let names = long.keys.sorted { $0.count > $1.count }.map(NSRegularExpression.escapedPattern).joined(separator: "|")
+        guard let label = try? NSRegularExpression(pattern: "\"(\(names))\"|^([^A-Za-z0-9_\\n]*)(\(names))(?=[^A-Za-z0-9_:\\n]*:)",
+                                                   options: [.anchorsMatchLines]) else { return reply }
+        var restored = reply
+        for match in label.matches(in: reply, range: NSRange(reply.startIndex..., in: reply)).reversed() {
+            for group in [1, 3] {
+                guard let range = Range(match.range(at: group), in: restored), let id = long[String(restored[range])] else { continue }
+                restored.replaceSubrange(range, with: id)
+            }
+        }
+        return restored
+    }
+}
+
 #if canImport(FoundationModels)
 nonisolated struct FoundationModelsTransport: ModelTransport {
+    /// Off only to measure what the short IDs change (Tools/model_experiments).
+    var shortIDs = true
+
     var isReady: Bool { SystemLanguageModel.default.isAvailable }
 
     func respond(instructions: String, prompt: String, maximumTokens: Int) async throws -> String {
@@ -65,12 +152,15 @@ nonisolated struct FoundationModelsTransport: ModelTransport {
         // instructions come from the app, never from the student. Free-text feedback keeps the default guardrails.
         let model = SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)
         let session = LanguageModelSession(model: model, instructions: instructions)
+        // Only where several checks are read at once. Finding and confirming the words behind a check keep the full IDs:
+        // asked about one check called "chk_covalent", the model takes any sentence on covalent compounds for it.
+        let short = shortIDs && !instructions.contains(GradingPrompts.proofInstructions) ? ShortIDs(prompt) : nil
         do {
             let response = try await session.respond(
-                to: Prompt(prompt),
+                to: Prompt(short?.prompt ?? prompt),
                 options: GenerationOptions(samplingMode: .greedy, maximumResponseTokens: maximumTokens)
             )
-            return response.content
+            return short?.restore(response.content) ?? response.content
         } catch {
             throw Self.transportError(error)
         }
@@ -287,6 +377,7 @@ nonisolated enum GradingPrompts {
     static let disputeBothInstructions = disputeRole + "You are given two statements. Decide whether they can both be true at the same time. Reply YES or NO only."
     static let disputeSupportInstructions = disputeRole + "Does statement 1 support statement 2, even partly or in other words? Reply YES or NO only."
     static let disputeFalseInstructions = disputeRole + "You are given a textbook passage and one sentence a student wrote. According to the passage, is the sentence TRUE or FALSE? Missing detail does not make it false. Reply TRUE or FALSE only."
+    static let disputeKindInstructions = disputeRole + "A student explained something aloud in everyday words. Compare the student with the textbook line. Reply with one letter.\nA: the student says something that the textbook line shows to be wrong.\nB: the student says the same thing in simpler words, or only part of it.\nC: the student talks about other facts."
 
     static let sideInstructions = """
     You are given a student's sentence and two statements, A and B. The two statements disagree with each other.
@@ -525,7 +616,8 @@ nonisolated struct ModelGrader: Sendable {
 
     /// The textbook sentence a student's sentence goes against, or nil. Each question narrows the one before and any other
     /// reply ends it: which textbook sentence shows it false; can the two both be true; does the textbook one support it;
-    /// and is it false against the whole passage.
+    /// is it false against the whole passage; and is it wrong, or only said more simply or about something else ("cheque is
+    /// like a paper from the bank" was doubted until that was asked).
     func textbookAgainst(_ sentence: String, book: [String], passage: String) async throws -> String? {
         func firstWord(_ reply: String) -> String {
             String(reply.uppercased().split(whereSeparator: { !$0.isLetter }).first ?? "")
@@ -536,13 +628,15 @@ nonisolated struct ModelGrader: Sendable {
         // The line quoted back has to be about something the student said, or it corrects nothing
         guard let number = Int(pick.trimmingCharacters(in: CharacterSet.decimalDigits.inverted)),
               book.indices.contains(number - 1),
-              !CodeGrader.contentStems(book[number - 1]).isDisjoint(with: CodeGrader.contentStems(sentence)) else { return nil }
+              CodeGrader.shareAWord(book[number - 1], sentence) else { return nil }
         let textbook = book[number - 1]
         let pair = "Statement 1: \(textbook)\nStatement 2: \(sentence)"
         guard firstWord(try await transport.respond(instructions: GradingPrompts.disputeBothInstructions, prompt: pair, maximumTokens: 4)) == "NO",
               firstWord(try await transport.respond(instructions: GradingPrompts.disputeSupportInstructions, prompt: pair, maximumTokens: 4)) == "NO",
               firstWord(try await transport.respond(instructions: GradingPrompts.disputeFalseInstructions,
-                                                    prompt: "Passage:\n\(passage)\n\nStudent sentence: \(sentence)", maximumTokens: 4)) == "FALSE"
+                                                    prompt: "Passage:\n\(passage)\n\nStudent sentence: \(sentence)", maximumTokens: 4)) == "FALSE",
+              firstWord(try await transport.respond(instructions: GradingPrompts.disputeKindInstructions,
+                                                    prompt: "Textbook line: \(textbook)\n\nStudent: \(sentence)", maximumTokens: 4)) == "A"
         else { return nil }
         return textbook
     }
@@ -605,9 +699,30 @@ nonisolated struct ModelGrader: Sendable {
         return Double(wanted.intersection(contentStems(text)).count) / Double(wanted.count)
     }
 
+    /// The run of `words` words of a longer answer that shares the most content words with the criterion (the middle one of equals, so that the
+    /// words around the match come with it). Nil when the
+    /// answer is no longer than that or shares no word with it.
+    static func nearestStretch(in transcript: String, to criterion: String, words size: Int) -> String? {
+        let words = transcript.split(whereSeparator: \.isWhitespace)
+        guard words.count > size else { return nil }
+        let runs = (0...(words.count - size)).map { String(transcript[words[$0].startIndex..<words[$0 + size - 1].endIndex]) }
+        let overlaps = runs.map { contentOverlap(of: criterion, in: $0) }
+        guard let most = overlaps.max(), most > 0, let first = overlaps.firstIndex(of: most) else { return nil }
+        let equals = overlaps[first...].prefix { $0 == most }.count
+        return runs[first + equals / 2]
+    }
+
     /// True when `text` uses a content word that `criterion` has and `other` does not.
     static func saysSomethingOnly(of criterion: String, not other: String, in text: String) -> Bool {
         !contentStems(criterion).subtracting(contentStems(other)).isDisjoint(with: contentStems(text))
+    }
+
+    /// True when `quote` shares content words with `criterion`, and with none of the card's other criteria more. False on a card
+    /// with a single point, where there is nothing to compare with.
+    static func fitsBest(_ quote: String, criterion: String, others: [String]) -> Bool {
+        let said = contentStems(quote)
+        let own = said.intersection(contentStems(criterion)).count
+        return own > 0 && !others.isEmpty && others.allSatisfy { said.intersection(contentStems($0)).count <= own }
     }
 
     private static func contentStems(_ value: String) -> Set<String> {
@@ -767,6 +882,8 @@ nonisolated struct ModelGrader: Sendable {
                 verdicts[check.id] = QuoteVerdict.none
             } else if quoteIsGenuine(quote, in: transcript, minimumWords: minimumWords) {
                 verdicts[check.id] = .genuine(quote)
+            } else if let typed = typedWords(for: quote, in: transcript, minimumWords: minimumWords) {
+                verdicts[check.id] = .genuine(typed)
             } else if quoteIsClose(quote, in: check.criterion) {
                 verdicts[check.id] = .copiedCriterion
             } else {
@@ -785,6 +902,74 @@ nonisolated struct ModelGrader: Sendable {
         return !q.isEmpty && q.split(separator: " ").count >= needed && t.contains(q)
     }
 
+    /// Texting short forms, as the words they stand for.
+    private static let shortForms: [String: String] = [
+        "n": "and", "nd": "and", "r": "are", "u": "you", "ur": "your", "wid": "with", "wth": "with", "widout": "without", "bcoz": "because",
+        "bcz": "because", "bcause": "because", "becoz": "because", "becos": "because", "coz": "because", "cuz": "because", "cos": "because",
+        "ppl": "people", "thru": "through", "dat": "that", "dis": "this", "govt": "government", "smthing": "something", "b4": "before",
+        "diff": "different", "imp": "important", "eg": "example"]
+    /// Small words the model adds or drops when it copies a sentence written without them. None of them can turn a statement round.
+    private static let fillers: Set<String> = ["a", "an", "the", "is", "are", "was", "were", "am", "be", "been", "has", "have", "had", "of", "to", "and", "that", "it", "they", "which"]
+
+    /// Words of speech that carry nothing ("conductors means which let the electricity pass"), which the model leaves out when it copies.
+    private static let speechFillers: Set<String> = fillers.union(["means", "na", "like", "okay", "ok", "so", "basically", "actually", "yeah", "um", "uh"])
+
+    /// The student's own words behind a quote the model tidied while copying: "beecause they would bring togehter" is "quoted" with the
+    /// spelling put right, and was thrown away as invented. Every word of the quote must be in the answer, in the same order: the same
+    /// word, its short form, or a misspelling of it (not a word of its own in the dictionary, and a letter or two apart). Only small
+    /// joining words may be added or missing, and one noun the student named just before and then left out ("those parts are called
+    /// cotyledons ... maize has only one" quoted as "maize has only one cotyledon"). Nil when the quote is not in the answer even so.
+    static func typedWords(for quote: String, in transcript: String, minimumWords: Int) -> String? {
+        func plain(_ word: Substring) -> String {
+            word.lowercased().filter { $0.isLetter || $0.isNumber }
+        }
+        let wanted = quote.split(whereSeparator: { $0.isWhitespace || $0 == "-" || $0 == "/" }).map(plain).filter { !$0.isEmpty }
+        let typed = transcript.split(whereSeparator: { $0.isWhitespace || $0 == "-" || $0 == "/" }).map { (raw: $0, word: plain($0)) }.filter { !$0.word.isEmpty }
+        guard wanted.count >= minimumWords, typed.count >= minimumWords else { return nil }
+        let english = NLEmbedding.wordEmbedding(for: .english)
+        func same(_ copy: String, _ own: String) -> Bool {
+            copy == own || shortForms[own] == copy || isMisspelling(own, of: copy, english: english)
+        }
+        for start in typed.indices where same(wanted[0], typed[start].word) {
+            var own = start, matched = 0, lastMatch = start, named = 0
+            var copy = 0
+            while copy < wanted.count, own < typed.count {
+                if same(wanted[copy], typed[own].word) { matched += 1; lastMatch = own; copy += 1; own += 1 }
+                else if fillers.contains(wanted[copy]) { copy += 1 }
+                else if named == 0, copy > 0, wanted[copy].count > 3, typed[..<start].contains(where: { Self.sameThing($0.word, wanted[copy]) }),
+                        !typed[own...].prefix(3).contains(where: { same(wanted[copy], $0.word) }) { named += 1; copy += 1 }
+                else if speechFillers.contains(shortForms[typed[own].word] ?? typed[own].word) { own += 1 }
+                else { break }
+            }
+            while copy < wanted.count, fillers.contains(wanted[copy]) { copy += 1 }
+            guard copy == wanted.count, matched >= minimumWords else { continue }
+            return String(transcript[typed[start].raw.startIndex..<typed[lastMatch].raw.endIndex])
+        }
+        return nil
+    }
+
+    /// The same noun, one or many ("cotyledon", "cotyledons").
+    private static func sameThing(_ a: String, _ b: String) -> Bool { a == b || a == b + "s" || b == a + "s" }
+
+    /// Whether `typed` is `word` with a slip of the keys: same first letter, one letter wrong, missing, doubled or swapped with its
+    /// neighbour (two in a long word). A dictionary word is what the student meant ("increase" is not "decrease").
+    static func isMisspelling(_ typed: String, of word: String, english: NLEmbedding?) -> Bool {
+        guard let english, typed.count >= 4, word.count >= 4, typed.first == word.first, abs(typed.count - word.count) <= 2,
+              !typed.contains(where: \.isNumber), !word.contains(where: \.isNumber),
+              !english.contains(typed), !TranscriptCleaner.differsInMeaning(typed, word) else { return false }
+        let a = Array(typed), b = Array(word)
+        var rows = Array(repeating: Array(repeating: 0, count: b.count + 1), count: a.count + 1)
+        for i in 0...a.count { rows[i][0] = i }
+        for j in 0...b.count { rows[0][j] = j }
+        for i in 1...a.count {
+            for j in 1...b.count {
+                rows[i][j] = min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] { rows[i][j] = min(rows[i][j], rows[i - 2][j - 2] + 1) }
+            }
+        }
+        return rows[a.count][b.count] <= (word.count >= 7 ? 2 : 1)
+    }
+
     /// The quote with its neighbouring sentences from the answer: the sentences the quote touches, plus
     /// `contextSentences` before and after. A sentence lifted out of its surroundings often loses what it
     /// refers to ("both must want what the other has"), so mastery quotes are confirmed with this context.
@@ -792,6 +977,22 @@ nonisolated struct ModelGrader: Sendable {
     static func excerpt(around quote: String, in transcript: String, contextSentences: Int) -> String {
         guard contextSentences > 0 else { return quote }
         return window(around: quote, in: transcript, context: contextSentences)
+    }
+
+    /// The quote with up to `reach` words of the answer on each side: what stands in for its sentence when the answer has no full stops
+    /// ("but they never reached" comes just before "stranded by a railway and steamer strike"). Nil when that adds nothing.
+    static func widened(_ quote: String, in transcript: String, reach: Int = 8) -> String? {
+        let quoteWords = normalise(quote).split(separator: " ").map(String.init)
+        let pieces = transcript.split(whereSeparator: \.isWhitespace)
+        // One written word can be two normalised ones ("don't"), so each keeps the number of the written word it came from
+        let words = pieces.enumerated().flatMap { index, piece in normalise(String(piece)).split(separator: " ").map { (word: String($0), index: index) } }
+        guard !quoteWords.isEmpty, words.count > quoteWords.count,
+              let start = (0...(words.count - quoteWords.count)).first(where: { s in quoteWords.indices.allSatisfy { words[s + $0].word == quoteWords[$0] } })
+        else { return nil }
+        let first = words[start].index, last = words[start + quoteWords.count - 1].index
+        let from = max(0, first - reach), to = min(pieces.count - 1, last + reach)
+        guard from < first || to > last else { return nil }
+        return String(transcript[pieces[from].startIndex..<pieces[to].endIndex])
     }
 
     /// The whole sentence or sentences the quote was taken from, as the student wrote them (the quote itself when it cannot be located).
@@ -1111,6 +1312,33 @@ nonisolated enum CodeGrader {
         return !(isNegated(quote) && isNegated(fix) && !isNegated(wrong))
     }
 
+    /// True when the quote is the textbook's own point about the other half of a contrast. "A wide top means an ageing
+    /// population" is what the book says of the top; held against "a wide base means an ageing population" it accused a
+    /// correct answer. Every clause must be covered by one textbook sentence, with nothing denied, and at least one of those
+    /// sentences must leave out a word that the wrong idea and its correction are both about ("base").
+    static func isBooksOtherHalf(_ quote: String, wrong: String, fix: String, cardText: String) -> Bool {
+        let links: Set<String> = ["mean", "means", "meani", "shows", "show", "calle", "one", "ones"]
+        let about = contentStems(wrong).intersection(contentStems(fix)).subtracting(links)
+        let book = textbookSentences(cardText).filter { deniedWords($0).isEmpty }.map(contentStems)
+        let clauses = quote.replacingOccurrences(of: #"(?i)[,;:.]| (and|but|while|whereas) "#, with: "\n", options: .regularExpression)
+            .components(separatedBy: "\n").filter { !contentStems($0).isEmpty }
+        guard about.count >= 2, !clauses.isEmpty, denialCount(quote) == 0 else { return false }
+        var speaksOfAnother = false
+        for clause in clauses {
+            let said = contentStems(clause).subtracting(links)
+            guard said.count >= 2 else { return false }
+            let covering = book.filter { said.isSubset(of: $0) }
+            guard !covering.isEmpty else { return false }
+            // The clause names something of its own that the idea is not about, in a sentence that is not about the idea
+            let missing = about.subtracting(said)
+            if !missing.isEmpty, !said.isDisjoint(with: about), covering.allSatisfy({ !missing.isDisjoint(with: about.subtracting($0)) }),
+               !said.subtracting(contentStems(wrong)).subtracting(contentStems(fix)).isEmpty {
+                speaksOfAnother = true
+            }
+        }
+        return speaksOfAnother
+    }
+
     /// True when the text has an odd number of denials ("not", "no", "never", "cannot", "n't" and the like).
     static func isNegated(_ text: String) -> Bool {
         let denials: Set<String> = ["not", "no", "never", "cannot", "neither", "nor", "without", "none", "nothing", "nobody"]
@@ -1161,6 +1389,55 @@ nonisolated enum CodeGrader {
         return contentStems(part).count >= 2 ? part : sentence
     }
 
+    /// Whether the answer says a key point in nearly the check's own words: at least four fifths of its content words, in the same order,
+    /// with the same numbers and as many denials. A word may be missing, but never have another in its place ("lose electrons" for
+    /// "gain electrons"). Used only on a quote the model gave and then turned down, which it does to word-for-word statements in an
+    /// answer typed without commas.
+    static func saysInItsWords(_ criterion: String, in text: String) -> Bool {
+        let stop: Set<String> = ["a", "an", "the", "is", "are", "was", "were", "be", "been", "being", "of", "to", "in", "on", "at", "by", "for", "with",
+            "from", "into", "and", "or", "but", "as", "that", "this", "these", "those", "it", "its", "they", "their", "them", "he", "his", "she", "her",
+            "we", "our", "you", "your", "which", "who", "whom", "whose", "what", "when", "where", "how", "why", "than", "then", "so", "if", "because",
+            "also", "such", "very", "can", "could", "will", "would", "should", "may", "might", "has", "have", "had", "do", "does", "did", "there", "here"]
+        func words(_ value: String) -> [String] {
+            value.lowercased().replacingOccurrences(of: "\u{2019}", with: "'").components(separatedBy: CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "'")).inverted)
+                .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "'")) }.filter { !$0.isEmpty }
+        }
+        func content(_ value: [String]) -> [String] { value.filter { !stop.contains($0) && !isDenial($0) }.map { String($0.prefix(5)) } }
+        func numbers(_ value: [String]) -> Set<String> { Set(value.filter { $0.contains(where: \.isNumber) }) }
+        // "States that ...", and the examples in brackets, are not part of what the student has to say
+        var point = criterion.replacingOccurrences(of: #"\([^)]*\)"#, with: " ", options: .regularExpression)
+        point = point.replacingOccurrences(of: #"^(States|Says|Explains|Defines|Describes|Names|Mentions|Gives|Notes)\b\s*(that|how|why)?\s*"#, with: "", options: .regularExpression)
+        let pointWords = words(point), wanted = content(pointWords)
+        guard wanted.count >= 4 else { return false }
+        let denials = pointWords.filter(isDenial).count, figures = numbers(pointWords)
+        let said = words(text)
+        let size = pointWords.count * 9 / 5 + 4
+        return stride(from: 0, to: max(1, said.count - size / 2), by: 1).contains { start in
+            let part = Array(said[start..<min(said.count, start + size)])
+            guard part.filter(isDenial).count == denials, figures.isSubset(of: numbers(part)) else { return false }
+            return matched(wanted, in: content(part)) * 5 >= wanted.count * 4
+        }
+    }
+
+    /// How many of `wanted` are in `said` in the same order; 0 when one that is missing has other words in its place.
+    private static func matched(_ wanted: [String], in said: [String]) -> Int {
+        var table = Array(repeating: Array(repeating: 0, count: said.count + 1), count: wanted.count + 1)
+        for i in wanted.indices.reversed() {
+            for j in said.indices.reversed() {
+                table[i][j] = wanted[i] == said[j] ? table[i + 1][j + 1] + 1 : max(table[i + 1][j], table[i][j + 1])
+            }
+        }
+        var i = 0, j = 0, count = 0, missing = false, extra = false
+        while i < wanted.count, j < said.count {
+            if wanted[i] == said[j] {
+                if missing, extra, count > 0 { return 0 }
+                count += 1; i += 1; j += 1; missing = false; extra = false
+            } else if table[i + 1][j] >= table[i][j + 1] { missing = true; i += 1 } else { extra = true; j += 1 }
+        }
+        // A word missing at the very end, with others after the last match, may have been replaced too
+        return i < wanted.count && (j < said.count || extra) ? 0 : count
+    }
+
     /// Of two or more sentences, the one sharing most content words with the criterion; nil when there is only one.
     static func nearestSentence(in text: String, to criterion: String) -> String? {
         let tokenizer = NLTokenizer(unit: .sentence)
@@ -1181,6 +1458,17 @@ nonisolated enum CodeGrader {
             "our", "your", "because", "also", "very", "much", "many", "other", "each", "both", "such", "just", "own", "same", "all", "once"]
         return Set(text.lowercased().components(separatedBy: CharacterSet.letters.inverted)
             .filter { $0.count > 2 && !stop.contains($0) }.map { String($0.prefix(5)) })
+    }
+
+    /// Whether two texts have a content word in common, in any of its forms ("star" and "stars", "vote" and "voting").
+    static func shareAWord(_ a: String, _ b: String) -> Bool {
+        let first = contentStems(a), second = contentStems(b)
+        return !first.isDisjoint(with: second) || first.contains { x in
+            second.contains { y in
+                let shared = zip(x, y).prefix { $0 == $1 }.count
+                return shared >= 3 && shared >= min(x.count, y.count) - 1
+            }
+        }
     }
 
     /// The sentences of `transcript` that hold `phrases`, joined. Nil unless every phrase is there, not negated, and each

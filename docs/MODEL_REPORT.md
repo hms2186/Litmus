@@ -122,7 +122,7 @@ Proof: "Copy words exactly... never add, change or reorder... Copy a full statem
 | Keyword-only answers that passed | 0 / 24 |
 | Model calls | 187 for 30 answers |
 | Mean time | 5.4 s per answer on the Mac; 8-20 s on an iPad Pro 11" (3rd gen) |
-| Recorded check-level agreement baseline | 0.9173 (drift set) |
+| Recorded check-level agreement baseline | 0.9000 (drift set, 1 January 2027; 0.9173 before) |
 
 Limits: 30 answers, labelled by the developer, not real students. The model's wording of borderline answers changes between runs
 and between simulator, iPad and Mac models.
@@ -1802,7 +1802,7 @@ passed, 0 of 34 wrong ideas, 1 of 72 core omissions, 0 wrong-topic.
 A fresh set (`Tools/model_experiments/heldout_set_2.json`, 38 developer-written answers on 15 unused Class 6 to 8 topics;
 result `docs/benchmarks/heldout2_2026-12-30_current.jsonl`): 12 of 15 correct answers passed, 0 of 23 that should fail.
 
-**Open:** one correct answer is corrected as wrong. From "A wide base means a young growing population and a wide top means an
+**Open then, fixed on 1 January 2027 (last section):** one correct answer is corrected as wrong. From "A wide base means a young growing population and a wide top means an
 ageing one", the words "a wide top means an ageing one" are taken for "a wide base means an ageing population".
 
 Tried, when the quoted words are only part of a sentence:
@@ -1919,9 +1919,182 @@ turned down by the "is it an answer" step, is let through the same way if that g
 | Reply set 1: right / missed / wrong passes | 68 / 4 / 0 | 68 / 4 / 0 |
 | Reply set 2: right / missed / wrong passes | 47 / 9 / 0 | 48 / 8 / 0 |
 
-**Cost.** The slowest tenth of replies now takes 9.9 s or more to grade, against 3.8 s before; the longest took 15.0 s
+**Cost (then; 6.2 s since 1 January 2027, see the last section).** The slowest tenth of replies now takes 9.9 s or more to grade, against 3.8 s before; the longest took 15.0 s
 against 5.8 s (48 near-miss replies on a Mac; a phone was not timed). The middle reply is unchanged at 0.2 s.
 
 Still refused on the first wording, 8 of 76: wards, dicot leaves and roots, irrigation (left unsure), candle wax, the
 courtyard and Indo-Saracenic point, the Congress groups, liquid volume and shape, and the two types of cell division. Most of
 these passed earlier when written as a full sentence; the courtyard point did not.
+
+## Right quotes refused on confirmation, and speed (1 January 2027)
+
+**The problem.** The commonest reason a right answer failed: the model said yes, quoted the right words, then said no when it
+read the quote alone. Five rules for this had been tried on 29 December and none kept.
+
+**What was found.** While shortening the check IDs for speed, two versions of the grader quoted the same words and differed only
+in the confirming question. Asked about "chk_g8s2_t1c1_1_1" the model refused "he drew what he saw and he named those small
+spaces as cells"; asked about a check named in words ("chk_hooke_cork" in style) it accepted. It also accepted sentences about
+a neighbouring point: "covalent compounds usually have low [melting points]" for "covalent compounds do not conduct".
+
+**Change 1, a second question by name** (`confirm`, `askAgainByName`, `ModelGrader.fitsBest`). The confirming question is as
+strict as before. A key-point quote it refuses is asked once more under the telling name, only if the quote shares at least as
+many content words with its own criterion as with any other criterion of the card. A card with one point gets no second question.
+The rule came from 184 recorded refusals: the named question alone accepted 7 right
+key-point refusals and 4 wrong ones; the word comparison kept the 7 and dropped the 4.
+
+**Change 2, short names while reading** (`ShortIDs`). Several checks read at once are listed under short names, because the model
+writes each ID in its reply. Quoting and confirming keep the full IDs.
+
+**Change 3, a follow-up read on its own is graded only for the point asked about** (`CompiledConcept.only`), not the whole card.
+
+**Change 4, a false accusation removed** (`CodeGrader.isBooksOtherHalf`). "A wide top means an ageing one" was taken for "a wide
+base means ageing". A flag is dropped when every clause of the quote is covered by one sentence of the textbook that denies
+nothing, and a clause speaks of something the wrong idea is not about. On 206 recorded flags it released only wrong ones.
+
+**Change 5, data.** `chk_g7s12_t2c1_1_2` asked for "a year and a quarter of a day"; it now says about 365 days and 6 hours, as the card does.
+
+| Real model, Mac | Before | After |
+|---|---|---|
+| Standing benchmark: correct answers passed | 62 of 64 | 63 of 64 |
+| wrong ideas / core omissions / wrong topic passed | 0 / 1 / 0 | 0 / 1 / 0 |
+| mean seconds per answer | 9.0 | 8.7 |
+| Spoken set 2 (regression, looked at): correct passed | 11 of 21 | 17 of 21 |
+| Held-out set 2 (regression) | 12 of 15 | 13 of 15 |
+| Held-out set 3 (regression) | 13 of 16 | 14 of 16 |
+| Right follow-up replies accepted | 68 of 76 | 69 of 76 |
+| Wrong follow-up replies accepted (76 plain, 48 near-misses) | 0 | 0 |
+| Follow-up reply sets 1 and 2: wrong passes | 0 | 0 |
+| 48 near-miss replies: slowest tenth takes at least / longest | 9.9 s / 15.0 s | 6.2 s / 8.6 s |
+
+Two of the six gains in spoken set 2 are the same pyramid answer, and one is the Earth criterion.
+
+**Fresh answers.** `heldout_set_4.json`: 36 answers on 9 unused Class 6 to 8 topics, written from the flashcard before the
+criteria were read and run once. 15 of 18 correct answers passed; 0 of 18 half or wrong ones did. The 3 misses were right quotes
+refused by both questions; the student gets a follow-up question. `spoken_set_3.json` (36 answers, 12 topics, written with the
+criteria in view, so easier): 12 of 12 correct passed, 0 of 24 others. The old grader was not run on set 4.
+
+**One wrong-topic pass, seen on held-out set 3.** An answer about Harappan wells and drains, graded under "Harappan
+Architecture", reached Likely mastered (it was refused before). The topics overlap. The standing benchmark's 64 wrong-topic answers had none.
+
+**Change 6, a copied criterion is replaced by the student's own words** (`GradingLog.masteryRestated`). Found on the iPhone: a right
+answer in lowercase on "Olfactory Indicators" got a follow-up question, because the model said yes but "quoted" the check's wording
+instead of the answer. The student's nearest words now take its place, if they fit no other point of the card better, and count only if
+the strict confirming question accepts them. In the lowercase benchmark run it was never needed; in the run without punctuation, once.
+
+**Change 7, a wrong idea is no longer lost when the model garbles its quote** (`GradingCoordinator.statement`). "chemical signals between
+cells are faster than electrical impulses because ..." reached Likely mastered in lowercase: the model noticed the wrong idea, but its
+quote was not in the answer, so the flag was dropped. Now the student's sentence stands in when it holds every word of the wrong idea in
+the same order, both negated or neither, and it is confirmed like any quote. In the recorded runs only wrong answers match this.
+
+**Typed the way students type.** The standing benchmark's answers again, changed by a script:
+
+| Real model, Mac | As written | All lowercase | Lowercase, no punctuation |
+|---|---|---|---|
+| Correct answers passed | 63 of 64 | 63 of 64 | 60 of 64 |
+| Wrong ideas passed | 0 of 34 | 0 of 34 (1 before change 7) | 0 of 34 |
+| Core omissions passed | 1 of 72 | 1 of 72 | not run |
+| Wrong topic passed | 0 of 64 | 0 of 64 | 0 of 64 |
+
+The 4 misses without punctuation are right quotes refused on confirmation. The "as written" column was measured before changes 6
+and 7. For change 6, the 7 answers it could touch were run again and their results did not change. The lowercase column was measured with change 6 but
+before change 7; only the one failing answer was run again after it, and it now gets Needs correction.
+The follow-up sets were repeated with change 6: 69 of 76 right replies accepted, no wrong one.
+
+**Tried and removed.**
+- Numbered names ("c1", "c2"): 7.5 s an answer, but agreement on the drift set fell to 0.84 against 0.90, because the model mixed the checks up.
+- Named checks everywhere: 8.1 s, 63 of 64, but 3 of 72 core omissions passed instead of 1.
+- Preparing model sessions in advance: the system keeps one ready, so at most 0.35 s could be saved.
+
+**Drift baseline rerun:** 0.9000 (234 of 260 checks), stored in `drift_set.json`. With full IDs the same 260 checks give 235; the older
+0.9173 was over 254 checks.
+
+All answers were written by the developer or an assistant, not by students.
+
+## Answers typed without punctuation, with slips and broken grammar (1 January 2027)
+
+**How it was tested.** The benchmark's answers changed by a script: lowercase, no full stops or commas, "is/are/the" dropped at random,
+about one long word in seven misspelled, texting forms ("bcoz", "n", "ppl"). Also `messy_set.json`: 27 new answers on 9 unused Class 6
+to 8 topics, written by hand from the flashcards before the criteria were read.
+
+**What was wrong, and the change for each.**
+1. *The model corrects a slip while copying* ("beecause" becomes "because"), and the quote was thrown away as invented.
+   `ModelGrader.typedWords` finds the student's own words behind it: every word in order, the same, a texting form or a misspelling
+   (one or two letters apart, not a dictionary word), with only small joining words added or dropped. "increase" never matches
+   "decrease", and a dropped "not" or another number never matches.
+2. *Without full stops the "sentence around the quote" is the whole answer*, and the quote was never read alone. It now is, then with
+   eight words on each side (`ModelGrader.widened`), by the same strict question.
+3. *The model refuses word-for-word statements that have no commas.* A key-point quote it gave and then refused is kept, capped at
+   Likely mastered, when the answer has at least four fifths of the check's content words in order, with the same numbers and "not"s,
+   and no other word in place of a missing one (`CodeGrader.saysInItsWords`, `GradingLog.keptInItsWords`). On 3,202 recorded checks that
+   were not accepted, every key point matched at this level was really stated; false matches began at about three quarters.
+4. *Checks that asked for more than the idea.* Nine criteria reworded, for example "at least six large reservoirs" to "large
+   reservoirs", and "hundreds of brick wells" to "brick wells". A tenth rewording lost a right answer and was put back.
+
+| Real model, Mac | Before | After |
+|---|---|---|
+| Benchmark as written: correct answers passed | 63 of 64 | 64 of 64 |
+| No punctuation: correct answers passed | 60 of 64 | 63 of 64 |
+| Messy typing: correct answers passed | 57 of 64 | 61 of 64 |
+| Wrong ideas passed, in all three | 0 of 34 | 0 of 34 |
+| Core omissions passed: as written / messy | 1 of 72 / not run | 1 of 72 / 1 of 72 |
+| Wrong topic passed (as written) | 0 of 64 | 0 of 64 |
+| Held-out sets 2, 3 and 4 (regression) | 13 of 15, 14 of 16, 15 of 18 | 14 of 15, 15 of 16, 16 of 18 |
+| Spoken set 2 (regression) | 17 of 21 | 18 of 21 |
+| `messy_set.json` (new): correct / half or wrong answers passed | not run | 7 of 9 / 0 of 18 |
+
+"As written" was not rerun whole: the model always gives the same reply, so only the answers with a refused or unreadable quote, and
+those on the reworded checks, were graded again (100 answers over all sets). The two misses in the new set are right quotes the model
+refused; the student gets a follow-up question. The Harappan wrong-topic pass on set 3 is still there; sets 2 and 4 have none.
+
+**Tried and removed: correcting misspelled chapter words in typed answers.** Messy answers passed went from 61 to 62 of 64, but core
+omissions from 1 to 2 of 72: a budget answer that never says what a budget is for passed once one word in it was corrected.
+
+**Still open.** A paraphrase the model refuses every time ("sudden falling of rocks" for "sudden collapse of rock"; "their dates change
+every year"), and a cause link the answer leaves unsaid (the consumer movement and COPRA).
+
+## Everyday speech, long lists and wrong ideas (1 January 2027, later the same day)
+
+**How it was tested.** Spoken-style answers written from the flashcards before reading the checks: fillers, restarts, Hindi words,
+self-corrections, no full stops, two or three examples where the book gives eight. All are developer-written, not real students.
+`real_speech_set.json` (14 topics) and `unseen_speech_set.json` (12) guided the changes; `final_speech_set.json` (15 topics no earlier
+set used) was graded once, after them.
+
+**What was wrong, and the change for each.**
+1. *Checks that wanted the whole list.* Naming three features of a seven-item list failed. About 90 core checks now give the list as
+   examples ("such as"); the idea itself is still required ([LIST_CHECK_AUDIT.md](LIST_CHECK_AUDIT.md)). Rewording the purpose of a
+   budget this way let an incomplete answer pass, so that one was put back.
+2. *An idea in the middle of one long run of speech.* When core points are all that stands between an answer of more than 24 words and
+   a pass, each is asked about once more on the 24 words nearest to it (`readNearestStretch`, `GradingSettings.nearestStretch`,
+   `GradingLog.stretchAccepted`), at most Likely mastered. Trial: 3 of 14 missed points found, 0 of 170 points accepted that incomplete
+   and wrong answers had left open. At 34 words one was, so 24 was kept.
+3. *A quote in a very long sentence.* A nearest sentence of more than 35 words no longer stands for the quote: the copied words are also
+   read alone. A few words the model made up ("cotyledon one") are replaced by the student's nearest words if they fit no other point
+   better, and a noun named just before may be put back ("maize has only one [cotyledon]").
+4. *Wrong ideas named too seldom, right sentences doubted.* Naming a wrong idea now has a fifth question, "wrong, or the same thing in
+   simpler words?" (`disputeKindInstructions`); the shared-word test matches word forms (`CodeGrader.shareAWord`: star and stars); it
+   also runs when the model finds the answer on topic; and it is left out while a follow-up is waiting, where its only hit was on a
+   right answer.
+
+| Real model, Mac | Before | After |
+|---|---|---|
+| Benchmark: correct answers passed | 64 of 64 | 64 of 64 |
+| Benchmark: wrong ideas / core omissions / wrong topic passed | 0 of 34 / 1 of 72 / 0 of 64 | the same |
+| `real_speech_set.json`: right answers passed | 10 of 15 | 14 of 15 |
+| `unseen_speech_set.json`: right answers passed | 6 of 12 (after changes 1, 3 and most of 4) | 7 of 12 (one more check reworded) |
+| `final_speech_set.json`, graded once: right answers passed | not run | 11 of 15 |
+| The same three sets: incomplete or wrong answers passed | 0 of 28 / 0 of 24 / not run | 0 of 28 / 0 of 24 / 0 of 30 |
+| Wrong answers with the wrong idea named (real speech, messy, spoken 3) | not measured together | 29 of 35 |
+| The same, `final_speech_set.json` | not run | 11 of 15 |
+
+The benchmark was run whole after changes 1 and 3 (`docs/benchmarks/heldout_2027-01-01.jsonl`). Change 2 acts only on answers that have
+not passed, so after it all 258 incomplete and wrong answers of nine sets that had not passed were graded again: none passed.
+
+**What this means.** On topics it was not tuned on, about three in four right spoken answers pass at the first try. Most of the others
+get a follow-up question; some are marked incomplete although they are right.
+
+**Still open.** A check worded more abstractly than students talk ("the border is a symbol of shared heritage"); an idea said through
+"it" or "they" ("they took three years to write the constitution"); and one incomplete answer whose true sentence (Thomson and the
+watermelon) is still doubted on the review screen.
+
+**Tried and not used.** Asking the model in plain words whether a teacher would tick the point: it ticked 50 of 73 points that
+incomplete answers had left out.

@@ -183,7 +183,7 @@ public struct TimerSetupView: View {
             timerBody
                 .sheet(isPresented: $showCustomSheet) {
                     customSheet
-                        .navigationTransition(.zoom(sourceID: "customTimer", in: customZoom))
+                        .zoomsOpen(from: "customTimer", in: customZoom)
                         .presentationDetents([.height(400)])
                         .presentationCornerRadius(36)
                 }
@@ -639,20 +639,21 @@ public struct TimerSetupView: View {
         .accessibilityAddTraits(isCustom ? .isSelected : [])
     }
 
-    /// The fifth tile: a time of the learner's own, with the timer symbol where the others have a tyre
+    /// The fifth tile: a time of the learner's own, with the timer symbol where the others have a tyre.
+    /// Tiles are a little tighter on a phone, so Begin shows above the tab bar without scrolling
     private var customCard: some View {
         Button {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.18) : AppMotionSystem.snappy) { customTapped = true }
             if isCompact { showCustomSheet = true }
         } label: {
-            VStack(spacing: isDuo ? 8 : 14) {
+            VStack(spacing: isDuo ? 8 : isCompact ? 12 : 14) {
                 Image(systemName: "timer")
                     .font(.system(size: isDuo ? 40 : 52, weight: .medium))
                     .foregroundStyle(AppTheme.focusGold)
                     .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
                     .scaleEffect(isCustom && !reduceMotion ? 1.06 : 1.0)
                     .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isCustom)
-                    .padding(.top, isDuo ? 0 : 8)
+                    .padding(.top, isDuo ? 0 : isCompact ? 4 : 8)
                 VStack(spacing: 4) {
                     // One line at full size like the other tiles' minutes; two lines only where the tile is too narrow for
                     // that (portrait), rather than a shrunken or cut-off name
@@ -673,12 +674,13 @@ public struct TimerSetupView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, isDuo ? 0 : 6)
+                .padding(.bottom, isDuo ? 0 : isCompact ? 2 : 6)
             }
-            .padding(.vertical, isDuo ? 8 : 16)
+            .padding(.vertical, isDuo ? 8 : isCompact ? 12 : 16)
             .padding(.horizontal, isDuo ? 6 : 10)
-            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven, and starts at the top, so
+            // the tyres and minutes line up across it
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isDuo || isTallPad ? .center : .top)
             .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -706,7 +708,7 @@ public struct TimerSetupView: View {
                 selectStrategy(preset)
             }
         } label: {
-            VStack(spacing: isDuo ? 8 : 14) {
+            VStack(spacing: isDuo ? 8 : isCompact ? 12 : 14) {
                 // Pirelli Tyre Icon Badge (matching Figma 589:4885)
                 ZStack {
                     Circle()
@@ -732,7 +734,7 @@ public struct TimerSetupView: View {
                 .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isSelected)
                 .scaleEffect(isDuo ? 0.7 : 1)
                 .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
-                .padding(.top, isDuo ? 0 : 8)
+                .padding(.top, isDuo ? 0 : isCompact ? 4 : 8)
 
                 // Duration & Subtitle
                 VStack(spacing: 4) {
@@ -748,12 +750,13 @@ public struct TimerSetupView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, isDuo ? 0 : 6)
+                .padding(.bottom, isDuo ? 0 : isCompact ? 2 : 6)
             }
-            .padding(.vertical, isDuo ? 8 : 16)
+            .padding(.vertical, isDuo ? 8 : isCompact ? 12 : 16)
             .padding(.horizontal, isDuo ? 6 : 10)
-            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Every tile is as tall as the tallest, so a two-line caption doesn't leave the row uneven, and starts at the top, so
+            // the tyres and minutes line up across it
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isDuo || isTallPad ? .center : .top)
             .modifier(SquareTile(enabled: isDuo))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -778,7 +781,8 @@ public struct TimerSetupView: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(AppTheme.focusGold, in: Capsule())
-                    .offset(y: isDuo ? -14 : -10)   // a Duo tile is shorter: the label clears its tyre
+                    .offset(y: isDuo || isCompact ? -14 : -10)   // Duo and phone tiles are shorter: the label clears the tyre
+                    .accessibilityHidden(true)   // the tile's own label says it
                     .transition(.scale.combined(with: .opacity))
             }
         }

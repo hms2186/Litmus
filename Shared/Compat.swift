@@ -108,8 +108,8 @@ extension View {
             .navigationBarTitleDisplayMode(.large)
     }
 
-    /// A pushed screen that sets its own title elsewhere: the system's back button, untouched.
-    func minimalBackButton() -> some View { self }
+    /// A pushed screen that sets its own title elsewhere: the system's back button, kept in place.
+    func minimalBackButton() -> some View { background(KeepsNavigationBar().accessibilityHidden(true)) }
 }
 
 
@@ -137,5 +137,39 @@ private struct AdaptiveGlass<S: Shape>: ViewModifier {
 
     private func glass(_ content: Content) -> some View {
         content.glassEffect(makeGlass(clear: clear, tint: tint, interactive: interactive), in: shape)
+    }
+}
+
+/// Brings the navigation bar back after a swipe back that the student let go of half-way. The page behind hides the bar on an
+/// iPhone; the swipe hides it as it starts, and when it is given up the system leaves it hidden, taking the back button with it.
+private struct KeepsNavigationBar: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Keeper { Keeper() }
+    func updateUIViewController(_ keeper: Keeper, context: Context) {}
+
+    final class Keeper: UIViewController {
+        private var opened = false
+
+        override func viewDidLoad() {
+            super.viewDidLoad()
+            view.isUserInteractionEnabled = false
+            view.backgroundColor = .clear
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            // The first time, the push itself brings the bar in
+            if opened { showBar(animated: animated) }
+        }
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            if opened { showBar(animated: true) }
+            opened = true
+        }
+
+        private func showBar(animated: Bool) {
+            guard let navigationController, navigationController.isNavigationBarHidden else { return }
+            navigationController.setNavigationBarHidden(false, animated: animated)
+        }
     }
 }

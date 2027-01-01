@@ -133,6 +133,7 @@ struct DeckCarousel: View {
     @State private var enlarged: FlashcardCard?
     /// The card grows into full screen and shrinks back into place (a zoom navigation transition)
     @Namespace private var enlargeNamespace
+    @Namespace private var diagramNamespace
     @State private var showsRate = false
     @AppStorage(CardNarrator.rateKey) private var speechRate = Double(AVSpeechUtteranceDefaultSpeechRate)
     @Environment(\.appReduceMotion) private var reduceMotion
@@ -151,10 +152,13 @@ struct DeckCarousel: View {
         }
         .onChange(of: index) { _, _ in narrator.stop(); showsRate = false }
         .onDisappear { narrator.stop(); showsRate = false }
-        .fullScreenCover(item: $zoomed) { ImageZoomView(image: $0) }
+        .environment(\.diagramZoom, diagramNamespace)
+        .fullScreenCover(item: $zoomed) {
+            ImageZoomView(image: $0).zoomsOpen(from: $0.id, in: diagramNamespace)
+        }
         .fullScreenCover(item: $enlarged) {
             CardFullScreenView(card: $0)
-                .navigationTransition(.zoom(sourceID: $0.id, in: enlargeNamespace))
+                .zoomsOpen(from: $0.id, in: enlargeNamespace)
         }
         .haptic(.selection, trigger: index)
         .accessibilityElement(children: .contain)
@@ -532,6 +536,7 @@ struct ReviseView: View {
         // Nothing here is typed. Opened after a typed answer, the screen was still laid out above a keyboard that had gone,
         // which squeezed the card up under the title and left the space below Done empty
         .ignoresSafeArea(.keyboard)
+        .hidesStatusBarOnPad()
         .onChange(of: index) { _, _ in showPitfall = false }
         .fullScreenCover(isPresented: $showSettings) { SettingsView() }
     }
@@ -580,7 +585,31 @@ struct DeckRequest: Equatable {
     let subject: String
 }
 
+extension EnvironmentValues {
+    /// Where a card's diagram grows from when it is opened full screen.
+    @Entry var diagramZoom: Namespace.ID?
+}
+
+private struct DiagramZoomSource: ViewModifier {
+    let id: String
+    @Environment(\.diagramZoom) private var namespace
+    func body(content: Content) -> some View {
+        if let namespace {
+            content.matchedTransitionSource(id: id, in: namespace) { $0.clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)) }
+        } else {
+            content
+        }
+    }
+}
+
+/// Tells an open deck that it is on its way out. The deck is a pushed screen, which is no longer updated from here once its
+/// item is cleared, so it watches this instead.
+@Observable final class DeckClosing {
+    var isClosing = false
+}
+
 struct FlashcardsView: View {
+    @State private var closing = DeckClosing()
     @Namespace private var zoomNamespace
     let grade: String
     @Binding var request: DeckRequest?
@@ -683,11 +712,14 @@ struct FlashcardsView: View {
         .onChange(of: topic?.id) { _, id in
             if id == nil { highlighted = nil; shownTopic = nil }
         }
+        // Said here and not by the deck: the closing deck is only removed once its zoom has ended, and the tab bar would wait
+        // for that and then pop in on its own
+        .preference(key: HidesTabBarKey.self, value: selected != nil)
         .navigationDestination(item: $selected) { chapter in
-            DeckView(chapter: chapter, coins: coins)
+            DeckView(chapter: chapter, coins: coins, closing: closing)
                 .minimalBackButton()
                 // The tile you tapped grows into the deck, and shrinks back into place on return
-                .navigationTransition(.zoom(sourceID: chapter.id, in: zoomNamespace))
+                .zoomsOpen(from: chapter.id, in: zoomNamespace)
         }
         .onAppear {
             // `onAppear` runs again on every return from a deck: follow the Home topic only when it is a new one
@@ -704,6 +736,8 @@ struct FlashcardsView: View {
         }
         .onChange(of: request) { _, _ in openRequestedDeck() }
         .onChange(of: selected) { old, deck in
+            // Only for the zoom: with Reduce Motion the whole screen slides away, and clearing it would leave a black strip
+            closing.isClosing = deck == nil && !reduceMotion
             if deck != nil { CoachDemo.send(.deckOpened) }
             else if old != nil { CoachDemo.send(.deckClosed) }
         }
@@ -778,7 +812,7 @@ struct FlashcardsView: View {
                 .overlay {
                     ZStack(alignment: .top) {
                         if chapter.coverHasTitle, let cover = chapter.coverImage {
-                            Color.clear.overlay { Image(cover).resizable().scaledToFill() }
+                            Color.clear.overlay { ChapterCoverFill(name: cover) }
                                 .accessibilityHidden(true)
                         } else if let cover = chapter.coverImage {
                             Image(cover)
@@ -809,10 +843,14 @@ struct FlashcardsView: View {
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: tileCorner, style: .continuous))
-            .shadow(color: .black.opacity(0.3), radius: 12, y: 6)
+                // The cover alone is what lifts and grows. Its shadow stays outside: taken along, it showed as a grey block
+                // around the cover in the middle of the zoom
+                .matchedTransitionSource(id: chapter.id, in: zoomNamespace) {
+                    $0.clipShape(RoundedRectangle(cornerRadius: tileCorner, style: .continuous))
+                }
+                .shadow(color: .black.opacity(0.3), radius: 12, y: 6)
         }
         .buttonStyle(.cardPressSpring)
-        .matchedTransitionSource(id: chapter.id, in: zoomNamespace)
         .scrollTransition(.interactive, axis: .vertical) { content, phase in
             content
                 .opacity(reduce || phase.isIdentity ? 1 : 0.55)
@@ -827,6 +865,7 @@ struct FlashcardsView: View {
 struct DeckView: View {
     let chapter: DeckChapter
     let coins: Int
+    let closing: DeckClosing
     @State private var index = 0
     @State private var screen = CGSize(width: 1210, height: 834)
     private let keyTermsTip = KeyTermsTip()
@@ -837,8 +876,8 @@ struct DeckView: View {
     private let sideInset: CGFloat = 56
     private let topInset: CGFloat = 48
 
-    /// The closed Duo on its side is wide and very short: there the card fills everything under the title
-    private var shortDuo: Bool { DeviceKind.isDuo && screen.width > screen.height && screen.height < 500 }
+    /// A phone on its side, or the closed Duo, is wide and very short: there the card fills everything under the title
+    private var isShort: Bool { screen.width > screen.height && screen.height < 500 }
 
     /// The card takes the area under the header: about two thirds of the width in landscape (the neighbouring cards peek out
     /// either side) and all the height that is left, with room under it for the reading-speed slider.
@@ -859,7 +898,7 @@ struct DeckView: View {
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
             GeometryReader { area in
                 // Filling the screen, the card's text comes first: the note and its report link stay on the full-screen card
-                let short = shortDuo
+                let short = isShort
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
                     DeckCarousel(cards: chapter.cards, index: $index,
@@ -875,7 +914,7 @@ struct DeckView: View {
                 }
                 .frame(width: area.size.width, height: area.size.height)
             }
-            .ignoresSafeArea(.container, edges: shortDuo ? .bottom : [])
+            .ignoresSafeArea(.container, edges: isShort ? .bottom : [])
         }
         // Under the title, so the gold words in the card below stay in view while the tip is read
         .overlay(alignment: .top) {
@@ -893,8 +932,13 @@ struct DeckView: View {
             if !CoachDemo.isRunning && keyTermsTip.shouldDisplay { keyTermsTip.invalidate(reason: .actionPerformed) }
         }
         .centeredTitle(CoachDemo.isRunning ? "" : "Flashcards")
-        .toolbarVisibility(.hidden, for: .tabBar)
-        .preference(key: HidesTabBarKey.self, value: true)
+        .hidesStatusBarOnPad()
+        // Going back, the screen clears quickly so that only the chapter's cover flies home. The screen is wider than the square
+        // cover, and what was left of it trailed beside the cover as a grey strip
+        .opacity(closing.isClosing ? 0 : 1)
+        .animation(.easeOut(duration: 0.08), value: closing.isClosing)
+        // `AppBackground` already fills the screen; the system's own black backing behind it would stay when the rest fades
+        .containerBackground(.clear, for: .navigation)
         // No coin counter here: an open deck is for reading the cards, so the study deck's own coin badge is not repeated over it
     }
 }
@@ -921,7 +965,12 @@ struct NarratedText: View {
     var onZoom: (() -> Void)?
     /// False on the cards beside the front one: same layout, but nothing to scroll or tap
     var scrolls = true
+    /// The card's title, when the accuracy note and its report link follow the text, at the end of the scroll
+    var noteFor: String?
     @Environment(\.appReduceMotion) private var reduceMotion
+    /// The bottom of the text fades out over this share of its height
+    private static let fade = 0.08
+    @State private var height: CGFloat = 0
 
     private struct Sentence: Identifiable {
         let id: Int
@@ -935,8 +984,9 @@ struct NarratedText: View {
 
     init(text: String, keywords: [String], spokenRange: NSRange?, fontSize: CGFloat = 25,
          imageName: String? = nil, imageMaxHeight: CGFloat = 160, imageLabel: String = "", figureCaption: String? = nil, onZoom: (() -> Void)? = nil,
-         scrolls: Bool = true) {
+         scrolls: Bool = true, noteFor: String? = nil) {
         self.scrolls = scrolls
+        self.noteFor = noteFor
         self.fontSize = fontSize
         self.figureCaption = figureCaption
         self.imageName = imageName
@@ -1013,10 +1063,14 @@ struct NarratedText: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id(sentence.id)
                     }
+                    if let noteFor {
+                        FlashcardAccuracyNote(card: noteFor).frame(maxWidth: .infinity).padding(.top, 28)
+                    }
                 }
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, 30)
-                .padding(.bottom, 8)
+                // Scrolled to the end, the last line stands clear of the fade
+                .padding(.bottom, max(8, height * Self.fade))
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDisabled(!scrolls)
@@ -1026,8 +1080,9 @@ struct NarratedText: View {
                 withAnimation(reduceMotion ? nil : .smooth(duration: 0.6)) { proxy.scrollTo(sentence, anchor: .center) }
             }
         }
-        .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.92), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+        .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 1 - Self.fade), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
         .frame(maxHeight: .infinity)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
     }
 
     private func diagram(_ name: String) -> some View {
@@ -1039,6 +1094,8 @@ struct NarratedText: View {
                     .frame(maxHeight: imageMaxHeight)
                     .padding(6)
                     .background(ConceptDiagrams.backdrop(for: name), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    // Only the front card's picture can be opened, and a neighbour may show the same one
+                    .modifier(DiagramZoomSource(id: onZoom == nil ? "waiting \(name)" : name))
                     .accessibilityLabel(imageLabel)
                 if let onZoom {
                     Button(action: onZoom) {
@@ -1080,10 +1137,14 @@ struct CardFullScreenView: View {
     @StateObject private var narrator = CardNarrator()
     @State private var showsRate = false
     @State private var zoomedImage: ZoomImage?
+    @Namespace private var diagramNamespace
     @AppStorage(CardNarrator.rateKey) private var speechRate = Double(AVSpeechUtteranceDefaultSpeechRate)
 
     private var reading: Bool { narrator.narratingCardID == card.id }
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    /// A phone on its side has little height: smaller margins and picture, so the text shows without scrolling
+    private var isSideways: Bool { verticalSizeClass == .compact }
 
     /// The word being read, relative to the card's text (the narration starts with the title).
     private var bodySpokenRange: NSRange? {
@@ -1130,23 +1191,19 @@ struct CardFullScreenView: View {
                 AppBackground().ignoresSafeArea()
                 // Dimmed to the same dark scene as the deck behind it
                 Color.black.opacity(0.55).ignoresSafeArea()
-                VStack(spacing: 20) {
-                    // The same highlighted keywords and read-along as on the deck card, set larger; the diagram scrolls with it
-                    NarratedText(text: card.body, keywords: card.keywords, spokenRange: bodySpokenRange, fontSize: isPhone ? 20 : 34,
-                                 imageName: card.imageName, imageMaxHeight: isPhone ? 240 : 300,
-                                 imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
-                                 onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) })
-                        .frame(maxWidth: 900)
-                    // On the Duo the card's text matters more: while the slider is up the note drops away and gives it the room
-                    if !(DeviceKind.isDuo && showsRate) {
-                        FlashcardAccuracyNote(card: card.title).transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-                }
+                // The same highlighted keywords and read-along as on the deck card, set larger; the diagram scrolls with it, and so
+                // does the accuracy note, after the last line: the card itself has the whole screen
+                NarratedText(text: card.body, keywords: card.keywords, spokenRange: bodySpokenRange, fontSize: isPhone ? 20 : 34,
+                             imageName: card.imageName, imageMaxHeight: isSideways ? 150 : isPhone ? 240 : 300,
+                             imageLabel: ConceptDiagrams.accessibilityLabel(for: card.imageName, title: card.title), figureCaption: card.figureCaption,
+                             onZoom: card.imageName == nil ? nil : { zoomedImage = ZoomImage(name: card.imageName ?? "", title: card.title) },
+                             noteFor: card.title)
+                .frame(maxWidth: 900)
                 // An iPhone is narrow: smaller margins, so the text runs the width of the screen at about the system's text size
                 .padding(.horizontal, isPhone ? 8 : 48)
-                .padding(.top, isPhone ? 96 : 88)
-                // While the speed slider is up, the text and the note make room for it rather than running underneath
-                .padding(.bottom, showsRate ? 92 : 24)
+                .padding(.top, isSideways ? 72 : isPhone ? 96 : 88)
+                // While the speed slider is up, the text makes room for it rather than running underneath
+                .padding(.bottom, showsRate ? 92 : isSideways ? 0 : 24)
                 .frame(maxWidth: .infinity)
             }
             // The slider is glass and floats over the text
@@ -1171,12 +1228,16 @@ struct CardFullScreenView: View {
                     }
                 }
                 .padding(.horizontal, 28)
-                .padding(.top, 28)
+                .padding(.top, isSideways ? 12 : 28)
             }
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
-        .fullScreenCover(item: $zoomedImage) { ImageZoomView(image: $0) }
+        .environment(\.diagramZoom, diagramNamespace)
+        .fullScreenCover(item: $zoomedImage) {
+            ImageZoomView(image: $0).zoomsOpen(from: $0.id, in: diagramNamespace)
+        }
         .onDisappear { narrator.stop() }
+        .hidesStatusBarOnPad()
         .preferredColorScheme(.dark)
     }
 }

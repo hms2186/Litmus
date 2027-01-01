@@ -160,3 +160,35 @@ struct AccessibilityHost<Content: View>: View {
             .environment(\.legibilityWeight, bold ? .bold : systemWeight)
     }
 }
+
+extension View {
+    /// A layer that fills the screen over the tabs: VoiceOver reads only what is in it, not the page it hides.
+    func coversScreenForVoiceOver() -> some View {
+        accessibilityElement(children: .contain).accessibilityAddTraits(.isModal)
+    }
+}
+
+/// A page that grows out of what was tapped and shrinks back into it. With Reduce Motion on, the system's or the app's own, it
+/// fades in instead; the fade is new in iOS 27, and iOS 26 has its ordinary transition there.
+private struct ZoomOpening<ID: Hashable>: ViewModifier {
+    let id: ID
+    let namespace: Namespace.ID
+    @Environment(\.appReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        if !reduceMotion {
+            content.navigationTransition(.zoom(sourceID: id, in: namespace))
+        } else if #available(iOS 27.0, *) {
+            content.navigationTransition(.crossFade)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    /// Opens from the view marked `matchedTransitionSource` with the same id.
+    func zoomsOpen<ID: Hashable>(from id: ID, in namespace: Namespace.ID) -> some View {
+        modifier(ZoomOpening(id: id, namespace: namespace))
+    }
+}

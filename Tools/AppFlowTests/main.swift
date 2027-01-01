@@ -391,6 +391,16 @@ expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration cannot se
        "its denial is not the wrong idea")
 expect(GradingCoordinator.restatement(of: filterWrong, in: "Filtration separates mud from water.") == nil, "another statement is left alone")
 
+// A wrong idea stated outright inside a longer sentence, when the model garbled its quote
+let fasterWrong = "Chemical signals are faster than electrical impulses."
+let fasterSaid = "chemical signals between cells are faster than electrical impulses because the chemical just spreads everywhere."
+expect(GradingCoordinator.statement(of: fasterWrong, in: "cells talk to each other. " + fasterSaid)?.contains("faster than electrical impulses") == true,
+       "the wrong idea is found inside a longer sentence")
+expect(GradingCoordinator.statement(of: fasterWrong, in: "electrical impulses are faster than chemical signals between cells.") == nil,
+       "the same words the other way round are right")
+expect(GradingCoordinator.statement(of: fasterWrong, in: "chemical signals are not faster than electrical impulses.") == nil, "its denial is not the wrong idea")
+expect(GradingCoordinator.statement(of: fasterWrong, in: "chemical signals are slower than electrical impulses.") == nil, "the right idea is left alone")
+
 // An answer cut off mid-sentence is noticed; a finished one is not
 expect(GradingCoordinator.unfinishedSentence(in: "They cancel each other and form salt and") != nil, "a trailing 'and' is unfinished")
 expect(GradingCoordinator.unfinishedSentence(in: "It happens because...") != nil, "a trailing 'because' is unfinished")

@@ -29,7 +29,7 @@ struct ChapterCoverArt: View {
         let shape = Self.shape(side: side)
         ZStack(alignment: .bottomLeading) {
             if let cover, titled {
-                Image(cover).resizable().scaledToFill()
+                ChapterCoverFill(name: cover)
             } else if let cover {
                 // A textbook diagram, shown whole on a light page
                 Color(red: 238/255, green: 242/255, blue: 250/255)
@@ -71,5 +71,16 @@ struct ChapterCoverArt: View {
             .shadow(color: .black.opacity(0.6), radius: 4)
         }
         .overlay(shape.stroke(Color.white.opacity(0.12), lineWidth: 1))
+    }
+}
+
+/// A chapter's cover filling its card. The Class 6 to 8 covers have a thin dark frame with white corners drawn into the picture,
+/// which showed around the card; drawn slightly larger, the frame falls outside the card's own edge.
+struct ChapterCoverFill: View {
+    let name: String
+    private var framed: Bool { ["cover_c6_", "cover_c7_", "cover_c8_"].contains { name.hasPrefix($0) } }
+
+    var body: some View {
+        Image(name).resizable().scaledToFill().scaleEffect(framed ? 1.04 : 1)
     }
 }

@@ -346,3 +346,104 @@ These state something about the things they mention (a process, a comparison, a 
 | `chk_ss9a9_dy_moving` | 9 ss ch9 | core | States that in theory equilibrium is where demand and supply intersect, but real markets are dynamic: technology, wages, interest rates, wars, pandemics, weather and disasters keep changing demand and supply, so equilibrium is never stable and the market is always adjusting to a new one. |
 | `chk_ss9a9_dy_examples` | 9 ss ch9 | supporting | Gives examples of dynamic markets: face-mask demand surged in 2020 while supply lagged so prices rose, then suppliers adjusted and prices fell; hotel tariffs change with demand, season and special situations. |
 | `chk_ss9a9_gv_regulation` | 9 ss ch9 | core | States that governments regulate unfair practices: price ceilings (maximum prices for essentials like medicines), price floors (a minimum wage) and controls on monopolies that raise prices, lower quality and restrict supply. |
+
+## Reworded on 1 January 2027
+
+The checks above that read like a list were mostly left as they were. Students talking naturally name two or three things, and answers
+written that way failed on them, so 91 core checks were reworded: the idea stays required, the list became examples ("such as"), and side
+details (dates, second examples) were dropped. Lists whose order or completeness is the point (the eight planets, levels of
+classification, budgeting steps, lens images) stay whole. Measurements: last section of [MODEL_REPORT.md](MODEL_REPORT.md).
+
+| Check | Class | Now |
+|---|---|---|
+| `chk_ch5_mixed_record` | 10 | Describes the mixed record: success in things such as regular and free elections and open debate, but shortfalls in things such as fair chances for everyone, public debate on every decision, or sharing information. |
+| `chk_eco2_farmer_support` | 10 | Mentions the support small and marginal farmers need, such as timely seeds, inputs, credit, storage or marketing. |
+| `chk_eco4_consumers_benefit` | 10 | States that greater competition has benefited consumers, especially the well-off in urban areas, for example with more choice, better quality or lower prices. |
+| `chk_geo1_black_where` | 10 | States that black soil is typical of the Deccan trap (basalt) region, made of lava flows, in states such as Maharashtra, Madhya Pradesh and Chhattisgarh. |
+| `chk_geo1_land_importance` | 10 | States that land is a very important natural resource that supports things such as vegetation, wildlife, human life, economic activities and transport. |
+| `chk_geo1_laterite_properties` | 10 | Describes laterite soil as acidic and poor in plant nutrients, found in places such as the southern states, the Western Ghats region, Odisha or the North-east. |
+| `chk_geo1_nsa_varies` | 10 | States that net sown area varies greatly between states: over 80 per cent in states such as Punjab and Haryana, but under 10 per cent in places such as Arunachal Pradesh, Mizoram or Manipur. |
+| `chk_geo5_cu_uses` | 10 | States that copper, being a good conductor that is easily shaped (malleable and ductile), is used in things such as electrical cables, electronics and chemical industries. |
+| `chk_geo6_air_effects` | 10 | States that air pollution harms living things such as people, animals and plants, and also things such as buildings or the atmosphere as a whole. |
+| `chk_geo6_chem_organic` | 10 | States that organic chemicals include petrochemicals, used to make things such as synthetic fibres, synthetic rubber, plastics, dyes or medicines. |
+| `chk_geo6_cot_location` | 10 | Names factors that localised it, such as availability of raw cotton, market, transport including ports, labour or moist climate. |
+| `chk_geo6_ctrl_air` | 10 | Names steps to reduce air pollution, such as fitting smoke stacks with precipitators, filters or scrubbers, or using oil or gas instead of coal. |
+| `chk_geo7_air_northeast` | 10 | States that air travel has made access easier in the north-east, where the land is difficult to cross, with things such as big rivers, hills, dense forests, frequent floods or international borders. |
+| `chk_geo7_mass_media` | 10 | Names media of mass communication, such as radio, television, newspapers, magazines, books or films. |
+| `chk_hist2_nc_stages` | 10 | States that the movement was to begin with surrender of titles and a boycott of things such as government services, courts, councils, schools and foreign goods. |
+| `chk_hist2_women_role` | 10 | States that women took part on a large scale, for example by joining protest marches, making salt, picketing foreign cloth and liquor shops or going to jail. |
+| `chk_hist3_dep_when` | 10 | States that the Great Depression began around 1929 and lasted till the mid-1930s, with a very large fall in things such as production, employment, incomes or trade. |
+| `chk_hist3_end_debt` | 10 | States that from the mid-1970s developing countries were forced to borrow from Western commercial banks and private lenders, which led to debt crises and to lower incomes or more poverty, in places such as Africa and Latin America. |
+| `chk_hist3_glob_carried` | 10 | States that they carried not only goods but also things such as money, values, skills, ideas, inventions or even germs and diseases. |
+| `chk_hist3_indent_agents` | 10 | States that agents paid a small commission tempted migrants with false information about things such as where they were going, the travel, the work or the living conditions, and sometimes took away the unwilling by force. |
+| `chk_hist3_war_industrial` | 10 | States that the First World War was the first modern industrial war, using weapons such as machine guns, tanks, aircraft or chemical weapons on a massive scale. |
+| `chk_hist4_pec_agencies` | 10 | States that European Managing Agencies focused on products needed mainly for export rather than for sale in India, such as tea, coffee, mining, indigo or jute. |
+| `chk_hist5_ms_tradition` | 10 | States that India had a very rich and old tradition of handwritten manuscripts in languages such as Sanskrit, Arabic, Persian or vernacular languages, copied on palm leaves or handmade paper. |
+| `chk_sci10c4_fg_hetero` | 10 | States that one or more hydrogens of a hydrocarbon chain can be replaced by another element such as a halogen, oxygen, nitrogen or sulphur, and the replacing element is called a heteroatom. |
+| `chk_sci10c4_tv_valency` | 10 | States that carbon has a valency of four so it can bond with four other atoms, including atoms of other elements such as oxygen, hydrogen, nitrogen, sulphur or chlorine. |
+| `chk_sci10c5_hs_parasite` | 10 | States that parasites get their nutrition from plants or animals without killing them, for example cuscuta (amar-bel), ticks, lice, leeches or tape-worms. |
+| `chk_g6s12_comet_def` | 6 | States that comets are objects with long tails, made of things such as dust, gases, rocks and ice. |
+| `chk_g6s2_habitat_provides` | 6 | States that the habitat provides what living things need, such as food, water, air or shelter. |
+| `chk_g6s3_fats` | 6 | States that fat is a source of stored energy and is found in foods such as ghee, oils, nuts or seeds. |
+| `chk_g6s3_millets` | 6 | States that grains such as jowar, bajra, ragi or sanwa are millets, nutritious grains native to India that grow in different climates. |
+| `chk_g6s3_needs_vary` | 6 | States that nutritional requirements vary with things such as age, gender, physical activity, health or lifestyle. |
+| `chk_g7ch14_t5c1_3_2` | 7 | States that Dhivehi borrows words from Indian languages such as Sanskrit, Prakrit, Tamil, Malayalam or Hindi. |
+| `chk_g7ch16_t1c2_2_2` | 7 | States that he learned Sanskrit and wrote a very wide survey of India, covering subjects such as religion, philosophy, literature, geography or sciences. |
+| `chk_g7ch16_t3c1_3_2` | 7 | States that he wrote Samarāṅgaṇa Sūtradhāra, on subjects such as architecture, town planning, temple construction, sculpture or mechanical devices. |
+| `chk_g7ch19_t2c2_3_1` | 7 | States that communication infrastructure includes things such as cables, wireless devices, towers, satellites or data centres. |
+| `chk_g7ch19_t3c1_1_1` | 7 | States that places such as schools, colleges, hospitals, police stations, courts, parks or libraries are known as social infrastructure. |
+| `chk_g7ch6_chera_trade` | 7 | States that the Cheras traded with the Roman Empire and West Asia, exporting goods such as spices, timber, ivory or pearls. |
+| `chk_g7ch7_strategies` | 7 | States that Gupta rulers used not only military conquest but also means such as diplomacy and alliances, including marriages, to expand and strengthen their empire. |
+| `chk_g7s2_t1c2_2_1` | 7 | Says that bases (basic substances) feel slippery and taste bitter. |
+| `chk_g8c2_t2c2_1_1` | 8 | Says that Aurangzeb's many wars used up the treasury. |
+| `chk_sci9c10_rv_control` | 9 | States that soft, porous surfaces such as sound absorbing panels, cushioned chairs or curtains reduce unwanted reverberation, which could otherwise lead to a garbled sound. |
+| `chk_sci9c11_sm_sti` | 9 | States that sexually transmitted infections include ones such as gonorrhoea, herpes, syphilis, genital warts or HIV, and that using condoms can help prevent them. |
+| `chk_sci9c1_lang_symbols` | 9 | Gives examples of quantities with their symbols, such as mass m, velocity v, force F or electric current I, each with a defined unit. |
+| `chk_sci9c1_sci_how` | 9 | States that science is not only about what we know but also how we know it, through things such as observations, measurements, models and ideas that are tested and then revised or discarded. |
+| `chk_sci9c2_div_uses` | 9 | States that mitosis is important for things such as growth, repair and asexual reproduction, while meiosis is important for sexual reproduction and genetic diversity. |
+| `chk_sci9c2_lyso_role` | 9 | States that lysosomes are sacs filled with enzymes that break down unwanted material, such as proteins, carbohydrates, fats or damaged parts, keeping the cell clean and healthy. |
+| `chk_sci9c3_ms_parts` | 9 | States that the musculoskeletal system is made of parts such as bones, muscles, joints and tendons, and helps us stand, move and protect organs. |
+| `chk_ss9a1_di_four_3` | 9 | Says that one of the core disciplines is Political Science, which studies things such as governance, power, rights and responsibilities. |
+| `chk_ss9a1_dl_chance` | 9 | States that society does not function by chance but is shaped by factors such as history, geography, institutions, resources or human choices, which Social Science explores through evidence and reasoning. |
+| `chk_ss9a1_fs_change` | 9 | States that rapid change from things such as new technologies, growing cities, environmental concerns, migration or global connections makes Social Science more important. |
+| `chk_ss9a1_gh_geo` | 9 | States that Geography studies where places, objects and people are and why, and how people and the environment affect each other, using tools such as maps, globes, atlases or GIS. |
+| `chk_ss9a1_kt_methods` | 9 | States that social scientists use methods such as observing, interviewing, surveys, examining documents or comparing times and places, drawing on multiple sources to build explanations based on evidence. |
+| `chk_ss9a1_pe_econ` | 9 | States that Economics studies how people and societies use limited resources to meet needs, including how goods and services are produced, exchanged and distributed. |
+| `chk_ss9a1_wy_diversity` | 9 | States that Social Science explains differences in things such as languages, customs or occupations as outcomes of factors such as geography, history, culture or the economy, which builds respect and cooperation. |
+| `chk_ss9a2_al_coast` | 9 | Describes coastal landforms: beaches made by wave deposition, and ones made by erosion, such as cliffs, wave-cut platforms, caves, arches or stacks. |
+| `chk_ss9a2_er_def` | 9 | Defines erosion as the wearing away and carrying of soil and rock by agents such as water, wind, ice or waves. |
+| `chk_ss9a2_er_impact` | 9 | States how erosion affects people's lives, for example by stripping fertile topsoil so crops are poorer, washing away land, houses and roads, making land unsafe to build on, or damaging tourism and fishing. |
+| `chk_ss9a2_gd_glof` | 9 | States that GLOFs result when melting glaciers raise glacial lake levels and the natural ice or moraine dam collapses, set off by something such as heavy rain, an earthquake, an avalanche or a landslide, flooding the areas downstream. |
+| `chk_ss9a2_rf_surface` | 9 | States that plate movement forms features of the Earth's surface such as mountains, valleys, ocean basins, volcanoes or earthquakes, and explains where continents and oceans are. |
+| `chk_ss9a3_at_comp` | 9 | States that the atmosphere is a mixture of gases, mainly nitrogen and oxygen, with smaller amounts of others such as carbon dioxide, argon or water vapour. |
+| `chk_ss9a3_cc_effect` | 9 | States effects of climate change, such as more frequent floods and droughts, melting glaciers, rising sea levels or loss of biodiversity, which threaten living things and people's lives, such as health, farming or livelihoods. |
+| `chk_ss9a3_mm_agri` | 9 | States that most of India's agriculture depends on monsoon rain, so a good monsoon ensures food and water supply, and that the monsoon also affects things such as daily life, transport, festivals or rural jobs. |
+| `chk_ss9a3_wc_elements` | 9 | Names elements of weather and climate, such as temperature, precipitation, humidity, wind or pressure, and explains that temperature falls from the equator to the poles. |
+| `chk_ss9a4_eh_crafts` | 9 | States that Early Harappan sites show crafts such as pottery, beads, shell bangles, terracotta or copper working, and that things such as perimeter walls, seals or the script probably began in this stage. |
+| `chk_ss9a4_mg_village` | 9 | States that Mehrgarh is the oldest Neolithic site and earliest agricultural village (about 7000 BCE), whose people did things such as build brick houses, grow wheat and barley, or raise sheep, goats and cattle. |
+| `chk_ss9a6_ac_account` | 9 | States that democratic governments are accountable to citizens, who judge them through means such as elections, debates or civil society, and that the RTI Act lets citizens seek information from government agencies. |
+| `chk_ss9a6_dt_def` | 9 | Defines democracy as government in which power rests with citizens, who elect representatives through free and fair elections, founded on values such as freedom, equality, justice, rights and duties. |
+| `chk_ss9a7_al_challenges` | 9 | States that running elections for such a huge number of voters is challenging, with problems such as misinformation, fake news or intimidation, which the Election Commission addresses through means such as the Model Code of Conduct, EVMs, VVPAT or awareness campaigns. |
+| `chk_ss9a7_ec_functions` | 9 | Describes functions of the Election Commission, such as preparing and revising electoral rolls, fixing election schedules, registering parties, allotting symbols or settling disputes. |
+| `chk_ss9a7_pp_role` | 9 | States that most candidates belong to parties, and that parties help voters in ways such as telling them about candidates and issues, organising opinion, campaigning or offering choices, so they can decide with information. |
+| `chk_ss9a8_pm_market` | 9 | Describes a market economy: demand and supply decide what, how and how much to produce with little government intervention, private ownership dominates, and competition brings benefits such as better quality, lower prices or innovation. |
+| `chk_ss9a8_wp_whom` | 9 | States that 'for whom to produce' means deciding which group of consumers to serve, according to things such as their needs, income, tastes or demand. |
+| `chk_ss9a9_dd_other` | 9 | Explains other things that change demand besides price, such as rising income, tastes and preferences, population, season, or expected future prices. |
+| `chk_ss9a9_dy_moving` | 9 | States that in theory equilibrium is where demand and supply meet, but real markets keep changing because of things such as technology, wages, wars, pandemics, weather or disasters, so equilibrium is never stable. |
+| `chk_ss9b1_mr_kinds` | 9 | Defines marine resources as useful or valuable things of the ocean, classified into living and non-living resources, such as fish, coral reefs, oil and gas, minerals, sand, or tidal and wave energy. |
+| `chk_ss9b1_mr_signif` | 9 | States that marine resources are vital to people for things such as food, livelihoods (fishing, trade, tourism), energy or materials, but must be used responsibly without harming the ocean. |
+| `chk_ss9b1_mrule_what` | 9 | States that international maritime law keeps the sea safe, fair and peaceful by doing things such as regulating ships, protecting the marine environment, safeguarding trade routes or settling disputes. |
+| `chk_ss9b1_or_features` | 9 | Describes key features of the ocean floor, such as seamounts, trenches (deepest parts), the volcanic Mid-Ocean Ridge, the flat abyssal plain, the shallow continental shelf or the steep continental slope. |
+| `chk_ss9b1_wv_coast` | 9 | States that waves shape the coast: by erosion they form features such as sea caves, arches, stacks or stumps, and by deposition they form beaches. |
+| `chk_ss9b2_dt_desert` | 9 | States that deserts are the driest biomes, hot or cold, with little vegetation, where living things such as cacti, camels, lizards or snakes survive by storing water or withstanding heat and dryness. |
+| `chk_ss9b2_fc_challenges` | 9 | States the challenges of forest dwellers, such as poor access to healthcare, education or clean water, limits on taking forest produce, lack of a steady income, natural disasters, or crop damage by wild animals. |
+| `chk_ss9b2_fg_forest` | 9 | States that tropical rainforests lie near the Equator, are hot and wet all year, and have dense forests with a very rich variety of life. |
+| `chk_ss9b2_fl_livelihood` | 9 | States that tribal and rural communities depend on forests for daily needs such as food, fuel, fodder, medicine or timber, and for forest products they use or sell, such as honey, fruits or resins. |
+| `chk_ss9b2_ml_practice` | 9 | States that Mendha Lekha protects its forest in ways such as regulating tree cutting, preventing fires and harvesting bamboo carefully, and uses the income for the village, such as for education or infrastructure. |
+| `chk_ss9b3_ah_victories` | 9 | States that the Ahoms kept their independence from the Mughals, with Lachit Borphukan defeating the Mughal fleet at Saraighat, and that they endured through means such as alliances, guerrilla tactics, geography, the Paik system or river boats. |
+| `chk_ss9b3_bk_features` | 9 | States that Bhakti was personal devotion expressed in hymns in local languages, spreading from the south of India to the north, and stressing values such as equality, inclusivity or simplicity. |
+| `chk_ss9b3_tr_merchants` | 9 | States that powerful merchant groups controlled wealth and trade, funded states and acted in roles such as traders, bankers, brokers, interpreters or diplomats, and that the strong economy helped people to resist. |
+| `chk_ss9b3_vj_peak` | 9 | States that Vijayanagara grew rich and encouraged literature in languages such as Kannada, Telugu, Tamil and Sanskrit, was at its peak under Kṛiṣhṇadevarāya, and was defeated at Talikota by an alliance of the Deccan sultanates. |
+| `chk_ss9b4_gg_features` | 9 | States that good governance needs everyone to do their part, not only the government but also groups such as citizens, the media, civil society and the private sector, and that it has features such as transparency, accountability, participation, the rule of law or inclusiveness. |
+| `chk_ss9b4_gv_def` | 9 | States that democratic governance puts citizens at the centre, rests on principles such as transparency, accountability, participation and the rule of law, and is the process by which institutions and citizens work together to decide and act. |
+| `chk_ss9b4_pp_def` | 9 | Defines public policy as a course of action adopted by the government to solve public problems, meet people's needs or promote welfare. |

@@ -1,7 +1,7 @@
 //
 //  ActivityHeatmap.swift
-//  A GitHub-style heatmap of this year so far, January to the current month: one square per day, weeks as columns
-//  (Sunday on top), a new month appears once it starts, and the square gets brighter with every concept explained that day; five concepts is the brightest. Also the flame
+//  A GitHub-style heatmap of the last twelve months, ending with the current one: one square per day, weeks as columns
+//  (the week's first day on top), a new month appears once it starts, and the square gets brighter with every concept explained that day; five concepts is the brightest. Also the flame
 //  shape used for completed days in Weekly Streaks.
 //
 
@@ -32,16 +32,18 @@ struct ActivityHeatmap: View {
     private let calendar = Calendar.current
     @Environment(\.litmusTextFit) private var fit
 
-    /// Every week from January to the end of this month, so a new month appears only once it has started.
+    /// Every week of the last twelve months, up to the end of this one, so a new month appears only once it has started and
+    /// the months before it stay when a new year begins.
     /// Days outside that stretch in the first and last weeks are left blank
     private var weeks: [[Date?]] {
-        guard let year = calendar.dateInterval(of: .year, for: Date()),
-              let end = calendar.dateInterval(of: .month, for: Date())?.end,
-              var cursor = calendar.dateInterval(of: .weekOfYear, for: year.start)?.start else { return [] }
+        guard let month = calendar.dateInterval(of: .month, for: Date()),
+              let start = calendar.date(byAdding: .month, value: -11, to: month.start),
+              var cursor = calendar.dateInterval(of: .weekOfYear, for: start)?.start else { return [] }
+        let end = month.end
         var result: [[Date?]] = []
         while cursor < end {
             let week: [Date?] = (0..<7).map { offset in
-                guard let day = calendar.date(byAdding: .day, value: offset, to: cursor), day >= year.start, day < end else { return nil }
+                guard let day = calendar.date(byAdding: .day, value: offset, to: cursor), day >= start, day < end else { return nil }
                 return day
             }
             // A week that runs over a month end is drawn as two columns, one for the days in each month, so every day
@@ -79,7 +81,7 @@ struct ActivityHeatmap: View {
                 // The weekday letters stay put while the weeks scroll
                 VStack(alignment: .trailing, spacing: gap) {
                     ForEach(0..<7, id: \.self) { row in
-                        Text(["S", "M", "T", "W", "T", "F", "S"][row])
+                        Text(calendar.veryShortWeekdaySymbols[(calendar.firstWeekday - 1 + row) % 7])
                             // The day and month names are tied to the size of the squares they label, so they hardly grow
                             .scaledFont(size: 11, weight: .medium, maxScale: 1.1)
                             .foregroundStyle(.white.opacity(0.65))

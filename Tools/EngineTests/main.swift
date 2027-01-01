@@ -197,6 +197,11 @@ for file in files {
     concepts += try JSONDecoder().decode(CompiledChapter.self, from: Data(contentsOf: file)).concepts
 }
 
+// "engine-tests FOLDER 2 4" takes the second quarter of the concepts, so the script can run the quarters side by side
+if CommandLine.arguments.count > 3, let part = Int(CommandLine.arguments[2]), let parts = Int(CommandLine.arguments[3]) {
+    concepts = concepts.enumerated().filter { $0.offset % parts == part - 1 }.map(\.element)
+}
+
 let exhaustiveLimit = 9
 let sampleSize = 20_000
 var rng = SplitMix64(state: 2026_10_23)

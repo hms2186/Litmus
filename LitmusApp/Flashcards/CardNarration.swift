@@ -172,6 +172,8 @@ struct ImageZoomView: View {
                 .padding(24)
                 .background(ConceptDiagrams.backdrop(for: image.name), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .padding(40)
+                // Room for the hint under the picture
+                .padding(.bottom, 24)
                 .scaleEffect(scale)
                 .offset(offset)
                 .gesture(
@@ -207,6 +209,9 @@ struct ImageZoomView: View {
                 .scaledFont(size: 14)
                 .foregroundStyle(.white.opacity(0.6))
                 .padding(24)
+                // A magnified picture runs under it, and by then it has been read
+                .opacity(scale > 1 ? 0 : 1)
+                .animation(.easeOut(duration: 0.2), value: scale > 1)
         }
         // A full-screen cover closes with the standard Close button
         .navigationTitle("Diagram")
@@ -218,6 +223,9 @@ struct ImageZoomView: View {
             }
         }
         }
+        .hidesStatusBarOnPad()
+        // Opened by a zoom, the page can also be dragged or pinched shut; while the picture is magnified a drag moves it instead
+        .interactiveDismissDisabled(scale > 1)
         .preferredColorScheme(.dark)
     }
 }

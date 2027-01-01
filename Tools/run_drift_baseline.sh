@@ -8,7 +8,7 @@ xcrun swiftc -swift-version 5 -default-isolation MainActor -module-name DriftBas
   -target arm64-apple-macos26.0 \
   "$ROOT/LitmusApp/Curriculum/CompiledCurriculum.swift" \
   "$ROOT/LitmusApp/Grading/RuleEngine.swift" "$ROOT/LitmusApp/Grading/RubricMatrix.swift" \
-  "$ROOT/LitmusApp/Grading/Graders.swift" \
+  "$ROOT/LitmusApp/Grading/Graders.swift" "$ROOT/LitmusApp/Grading/TranscriptCleaner.swift" "$ROOT/LitmusApp/Grading/SpeechNormalizer.swift" \
   "$ROOT/LitmusApp/Grading/GradingCoordinator.swift" \
   "$ROOT/LitmusApp/Curriculum/CompiledCurriculumStore.swift" \
   "$ROOT/LitmusApp/Grading/DriftCheck.swift" \

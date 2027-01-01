@@ -113,6 +113,24 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
    item, an item said in the same breath ("the Pacific and Atlantic oceans") is ticked too, and so is an item the model
    left "not sure" that a statement of the answer names. With no accepted item, or for a bare list of words, nothing is
    ticked.
+   **A copied or garbled quote (code, then model).** Sometimes the model "quotes" the check's wording, or words that are not in the
+   answer. For a key point, the student's nearest words take its place if they fit no other point better. For a
+   wrong idea, the student's own sentence does, if it says the wrong idea nearly word for word or holds all its words in the same order.
+   Either way the replacement must pass the confirming question like any other quote.
+
+   **Slips and missing full stops (code).** When the model tidies a misspelled sentence while copying it, the student's own words are
+   found again (`ModelGrader.typedWords`). When an answer has no full stops, or the sentence is over 35 words, the copied words are read alone, then with a few words on
+   each side. A key point said almost word for word, which the model quoted and then refused, is kept as Likely mastered
+   (`CodeGrader.saysInItsWords`): a word may be missing, but not replaced, and numbers and "not"s must match.
+
+   **The nearest stretch of a long answer (model).** Speech runs on, and the model can miss an idea in the middle of it. If core points
+   are all that is left between an answer of more than 24 words and a pass, each is asked about once more on the 24 words nearest to
+   it. A yes counts as Likely mastered at most (`readNearestStretch`).
+
+   **A second question by name (model).** When the model refuses a quote it was asked to confirm, it is asked once more with the
+   check named in words, but only if the quote fits this point at least as well as every other point of the card
+   (`ModelGrader.fitsBest`). The first question alone turned down many right quotes; the second alone let in sentences about
+   a neighbouring point.
    **Three more readings (model).** Sometimes the model says yes, quotes the right words, then says no when it reads the
    quote by itself. If such points are all that stands between the answer and a pass, each is read three more ways: the
    quoted sentence alone, that point alone against the whole answer, and "the whole point, part of it, or not at all?".
@@ -124,13 +142,13 @@ phrase rules described below. Check kinds: key point (`chk_`), cause link (`lnk_
     know", "that one" or "it is in our textbook" changes nothing. A real answer that adds to the question is read together
     with it ("The question was: … My answer: …"), so "its moist skin" is understood. A point resting on a quote found only
     in the question is left uncertain. If the asked point still fails, the reply is also graded by itself like a first
-    answer, and a pass there counts. Longer replies are graded alone.
+    answer, for that point only, and a pass there counts. Longer replies are graded alone.
     **Correcting a wrong idea (model).** It counts only if the new answer, read by itself, states the right idea.
 11. **Feedback.** The review screen shows what was missing, vague and right, using the student's own quoted words.
-    **A wrong idea no stored mistake covers (model, `ModelGrader.textbookAgainst`).** When an answer does not pass, no stored
-    misconception fits it, and its words are about this topic (no other topic of the chapter matches them clearly better), each of its sentences (up to eight, leaving out the textbook's own) is asked about in
-    turn: which textbook sentence shows it false, can the two both be true, does the textbook one support it, and is it
-    false against the whole passage. The textbook sentence must also share a word with the student's. Only when all the answers point the same way does the review say "You said …. The
+    **A wrong idea no stored mistake covers (model, `ModelGrader.textbookAgainst`).** When an answer does not pass, no follow-up is waiting, no stored
+    misconception fits it, and it is about this topic (the model says so, or no other topic of the chapter matches its words clearly better), each of its sentences (up to eight, leaving out the textbook's own) is asked about in
+    turn: which textbook sentence shows it false, can the two both be true, does the textbook one support it, is it
+    false against the whole passage, and is it really wrong or only the same thing said more simply. The textbook sentence must also share a word with the student's. Only when all the answers point the same way does the review say "You said …. The
     textbook says …" (two sentences at most). It changes no check, result or score (`nameUnlistedWrongIdeas`, at most
     10 seconds inside the 30).
 12. **Saving.** `ProgressRecorder` stores the result per profile, on the device only.

@@ -773,9 +773,37 @@ private struct ScreenChangeModifier: ViewModifier {
     }
 }
 
+private struct HiddenStatusBar: ViewModifier {
+    let afterFade: Bool
+    @State private var covered = false
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if afterFade {
+            // Laid out on the whole display, so the screen itself does not move when the bar goes
+            content
+                .ignoresSafeArea()
+                .statusBarHidden(covered)
+                .task {
+                    try? await Task.sleep(for: .seconds(0.5))
+                    covered = true
+                }
+        } else {
+            content.statusBarHidden(true)
+        }
+    }
+}
+
 extension View {
     /// How one full screen gives way to the next; a plain fade with Reduce Motion on.
     func screenChangeTransition(fadesIn: Bool = false) -> some View { modifier(ScreenChangeModifier(fadesIn: fadesIn)) }
+
+    /// For screens that take over the whole display (the running timer, a diagram or card at full size): an iPad hides the
+    /// time and battery while one is up, and shows them again when it closes (HIG: hide the status bar only for a while).
+    /// An iPhone is left to the system. `afterFade` waits for a screen that fades in to cover the page under it: that page
+    /// moves up when the bar goes, which would otherwise show through the fade as a jump.
+    @ViewBuilder func hidesStatusBarOnPad(afterFade: Bool = false) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad { modifier(HiddenStatusBar(afterFade: afterFade)) } else { self }
+    }
 }
 
 public struct AppMotionSystem {

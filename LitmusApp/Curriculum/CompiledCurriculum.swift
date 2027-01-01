@@ -53,6 +53,21 @@ nonisolated struct CompiledConcept: Codable, Sendable, Equatable {
     let batches: CompiledBatches
 }
 
+nonisolated extension CompiledConcept {
+    /// The concept cut down to the key point that holds this check, so a second look at one point does not grade the rest.
+    /// The whole concept when no key point holds it.
+    func only(_ checkId: String) -> CompiledConcept {
+        guard let keyPoint = keyPoints.first(where: { $0.checks.contains { $0.id == checkId } }) else { return self }
+        let kept = Set(keyPoint.checks.map(\.id) + [relevanceCheck.id])
+        func cut(_ batches: [[String]]) -> [[String]] { batches.map { $0.filter(kept.contains) }.filter { !$0.isEmpty } }
+        return CompiledConcept(conceptId: conceptId, topicId: topicId, topicTitle: topicTitle, label: label, headingType: headingType,
+                               sourcePages: sourcePages, conceptHash: conceptHash, cardText: cardText, hint: hint, probe: probe,
+                               relevanceCheck: relevanceCheck, keyPoints: [keyPoint], causeLinks: [], misconceptions: [],
+                               weights: weights,
+                               batches: CompiledBatches(topic: cut(batches.topic), a: cut(batches.a), b: cut(batches.b)))
+    }
+}
+
 nonisolated struct CompiledCriterion: Codable, Sendable, Equatable {
     let id: String
     let criterion: String

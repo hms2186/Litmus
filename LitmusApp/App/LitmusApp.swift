@@ -107,9 +107,8 @@ struct LitmusApp: App {
                 ContentView()
                 #endif
             }
-            // Apply status bar visibility at the root outside GeometryReader so iPad hides it from frame 1 without flicker,
-            // while iPhone portrait keeps its status bar visible continuously.
-            .statusBarHidden(UIDevice.current.userInterfaceIdiom == .pad)
+            // The status bar (time, battery) shows on ordinary screens; an iPad hides it on the full-screen ones, each of
+            // which asks for that itself (see hidesStatusBarOnPad). The iPad's home indicator fades away everywhere.
             .persistentSystemOverlays(UIDevice.current.userInterfaceIdiom == .pad ? .hidden : .automatic)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -198,6 +197,8 @@ private struct LaunchScene: View {
                         await AppMaintenance.shared.run(container: active, transport: LitmusApp.transport)
                     }
                 }
+                // The status bar stays up through the launch: hidden here, it would come back as Home appears and push the
+                // whole page down
                 .transition(.opacity.animation(.smooth(duration: 0.35)))
                 .zIndex(1)
             }
