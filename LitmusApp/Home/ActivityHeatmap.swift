@@ -24,13 +24,22 @@ enum HeatPalette {
     }
 }
 
-struct ActivityHeatmap: View {
+///
+/// Equatable, and used with `.equatable()`: its squares are about 390 buttons, and all of them were built again whenever
+/// anything else on Home changed (choosing a topic, switching tabs). They now follow the study data and the date alone.
+struct ActivityHeatmap: View, Equatable {
     @ObservedObject var progress: StudyProgressManager
+    /// A new day moves the highlighted square
+    var today = Calendar.current.startOfDay(for: Date())
     /// A square was tapped: Home opens the calendar on that day
     var onOpen: (Date) -> Void
 
     private let calendar = Calendar.current
     @Environment(\.litmusTextFit) private var fit
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        MainActor.assumeIsolated { a.progress === b.progress && a.today == b.today }
+    }
 
     /// Every week of the last twelve months, up to the end of this one, so a new month appears only once it has started and
     /// the months before it stay when a new year begins.

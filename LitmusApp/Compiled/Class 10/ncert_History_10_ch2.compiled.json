@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_10_ch2.json",
-  "sourceSha256": "960afc4bb9526cd117749747aca974f41866e7b036109150338cb739ccc3a0e5",
+  "sourceSha256": "d55a60d731288d4a57bc3cc71cbb8039cce37b3aa1932d1e2b2fa1e8be3eeafe",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -52,7 +52,7 @@
       "sourcePages": [
         29
       ],
-      "conceptHash": "c066ea10ba3a6898c210e260a881e8ad37ccd9aeea383646724590d1fffff968",
+      "conceptHash": "60f51f314ce30e7c2a06ba9b284355cb0cf9f61ec354b0cdb630998ae374d1d4",
       "cardText": "In India, as in many other colonies, the growth of modern nationalism is intimately connected to the anti-colonial movement. People began discovering their unity in the process of their struggle with colonialism, and the sense of being oppressed under colonialism provided a shared bond that tied many different groups together. But each class and group felt the effects of colonialism differently, their experiences were varied and their notions of freedom were not always the same. The Congress under Mahatma Gandhi tried to forge these groups together within one movement, but the unity did not emerge without conflict.",
       "hint": "Why is nationalism in the colonies tied to the anti-colonial movement, and why did unity not come easily?",
       "probe": "Why is the growth of nationalism in the colonies linked to an anti-colonial movement?",
@@ -79,14 +79,37 @@
           "checks": [
             {
               "id": "chk_hist2_col_linked",
-              "criterion": "States that the growth of modern nationalism in colonies like India is intimately connected to the anti-colonial movement.",
+              "criterion": "States that nationalism in India grew out of the fight against colonial rule.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did people in colonies come to find a sense of unity, and what tied different groups together?"
+              "followUp": "How did people in colonies come to find a sense of unity, and what tied different groups together?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fight"
+                    ],
+                    [
+                      "grew"
+                    ],
+                    [
+                      "coloni*"
+                    ],
+                    [
+                      "agains*"
+                    ],
+                    [
+                      "rule"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_col_bond",
-              "criterion": "States that the sense of being oppressed under colonialism provided a shared bond that tied different groups together.",
+              "criterion": "States that being oppressed by colonial rule joined different groups together.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did people in colonies come to find a sense of unity, and what tied different groups together?",
@@ -104,6 +127,27 @@
                     ],
                     [
                       "sense"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "oppres*"
+                    ],
+                    [
+                      "joined*"
+                    ],
+                    [
+                      "coloni*"
+                    ],
+                    [
+                      "togeth*"
+                    ],
+                    [
+                      "rule"
                     ]
                   ],
                   "lemma": true,
@@ -132,7 +176,7 @@
           "checks": [
             {
               "id": "chk_hist2_col_differ",
-              "criterion": "States that each class and group felt colonialism differently and their notions of freedom were not always the same.",
+              "criterion": "States that each group felt colonial rule in a different way, so freedom did not mean the same to all.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Did every group see colonial rule and freedom in the same way, and what did the Congress try to do about it?",
@@ -232,7 +276,7 @@
       "sourcePages": [
         30
       ],
-      "conceptHash": "d8bfeb6ebd325a2a5e10d109a834001343170f76183916829a0d7c8e72d24a30",
+      "conceptHash": "b9ea522fdd55941abc5c562bb92a5cf6b1cb3ca6d96ae01ad9a6bac9b9d318f1",
       "cardText": "The First World War created a new economic and political situation. A huge increase in defence expenditure was financed by war loans and increasing taxes: customs duties were raised and income tax introduced. Prices doubled between 1913 and 1918, causing extreme hardship for the common people. Villages were called upon to supply soldiers, and forced recruitment in rural areas caused widespread anger. In 1918-19 and 1920-21 crops failed, resulting in acute food shortages, accompanied by an influenza epidemic; according to the 1921 census, 12 to 13 million people perished. People hoped their hardships would end after the war, but that did not happen.",
       "hint": "How did the war change taxes, prices and village life?",
       "probe": "How did the First World War help in the growth of the national movement in India?",
@@ -260,7 +304,7 @@
           "checks": [
             {
               "id": "chk_hist2_war_spend",
-              "criterion": "States that the war led to a huge increase in defence expenditure financed by war loans and increasing taxes, with customs duties raised and income tax introduced.",
+              "criterion": "States that the war raised defence spending, which was paid for by loans and higher taxes.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How was the huge rise in military spending paid for, and what new burdens did people face?",
@@ -278,6 +322,28 @@
                     ],
                     [
                       "defenc*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "higher*"
+                    ],
+                    [
+                      "spendi*"
+                    ],
+                    [
+                      "paid"
+                    ],
+                    [
+                      "tax",
+                      "taxe"
+                    ],
+                    [
+                      "raised*"
                     ]
                   ],
                   "lemma": true,
@@ -307,7 +373,7 @@
           "checks": [
             {
               "id": "chk_hist2_war_prices",
-              "criterion": "States that prices doubled between 1913 and 1918, causing extreme hardship for the common people.",
+              "criterion": "States that prices doubled during the war, which was very hard for common people.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to prices during the war years, and why were villagers angry?",
@@ -325,6 +391,27 @@
                     ],
                     [
                       "extrem*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "double*"
+                    ],
+                    [
+                      "hard"
+                    ],
+                    [
+                      "war"
+                    ],
+                    [
+                      "price"
+                    ],
+                    [
+                      "common*"
                     ]
                   ],
                   "lemma": true,
@@ -425,7 +512,7 @@
         30,
         31
       ],
-      "conceptHash": "ba8c3377b1309efed68aae05aed213c9ec9a0e2c0da9928a3de514668699a6eb",
+      "conceptHash": "d535384194f8b2eb976478d7342ce1a8dc0bf783e696a25e6380c2dcfeba1d56",
       "cardText": "Mahatma Gandhi returned to India in January 1915 from South Africa, where he had successfully fought the racist regime with a novel method of mass agitation which he called satyagraha. The idea of satyagraha emphasised the power of truth and the need to search for truth. If the cause was true and the struggle was against injustice, physical force was not necessary to fight the oppressor. Without seeking vengeance or being aggressive, a satyagrahi could win the battle through non-violence by appealing to the conscience of the oppressor. Gandhi believed this dharma of non-violence could unite all Indians. In India he organised satyagraha in Champaran in 1917 against the oppressive plantation system, in Ahmedabad in 1918 among cotton mill workers, and in Kheda in 1918 to support peasants who could not pay revenue after crop failure and plague.",
       "hint": "What does a satyagrahi rely on instead of physical force, and where did Gandhi first use it in India?",
       "probe": "What is meant by the idea of satyagraha?",
@@ -453,7 +540,7 @@
           "checks": [
             {
               "id": "chk_hist2_sat_origin",
-              "criterion": "States that Gandhi returned to India in January 1915 from South Africa, where he had fought a racist regime with a novel method of mass agitation he called satyagraha.",
+              "criterion": "States that Gandhi came back from South Africa, where he had already used satyagraha against a racist government.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From where and when did Gandhi return to India, and what new method had he used there against unjust rule?",
@@ -471,6 +558,27 @@
                     ],
                     [
                       "novel"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "racist*"
+                    ],
+                    [
+                      "satyag*"
+                    ],
+                    [
+                      "alread*"
+                    ],
+                    [
+                      "gandhi*"
                     ]
                   ],
                   "lemma": true,
@@ -500,7 +608,7 @@
           "checks": [
             {
               "id": "chk_hist2_sat_idea",
-              "criterion": "States that satyagraha emphasised the power of truth and that, if the cause was true and against injustice, physical force was not necessary to fight the oppressor.",
+              "criterion": "States that satyagraha relies on truth, and that no physical force is needed if the cause is just.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the idea stress, and why was force unnecessary against an oppressor?"
@@ -529,7 +637,7 @@
           "checks": [
             {
               "id": "chk_hist2_sat_nonviolence",
-              "criterion": "States that a satyagrahi could win through non-violence by appealing to the conscience of the oppressor, without vengeance or aggression.",
+              "criterion": "States that a satyagrahi wins without violence by touching the conscience of the oppressor.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How could a satyagrahi win without aggression, and what did Gandhi hope this principle would do for Indians?"
@@ -568,14 +676,54 @@
               "criterion": "States that in 1917 Gandhi went to Champaran in Bihar to inspire peasants against the oppressive plantation system.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What does a satyagrahi rely on instead of physical force, and where did Gandhi first use it in India?"
+              "followUp": "What does a satyagrahi rely on instead of physical force, and where did Gandhi first use it in India?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1917"
+                    ],
+                    [
+                      "champa*"
+                    ],
+                    [
+                      "inspir*"
+                    ],
+                    [
+                      "oppres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_sat_ahmedabad",
               "criterion": "States that in 1918 he organised a satyagraha among cotton mill workers in Ahmedabad.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What does a satyagrahi rely on instead of physical force, and where did Gandhi first use it in India?"
+              "followUp": "What does a satyagrahi rely on instead of physical force, and where did Gandhi first use it in India?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1918"
+                    ],
+                    [
+                      "ahmeda*"
+                    ],
+                    [
+                      "satyag*"
+                    ],
+                    [
+                      "mill"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_sat_kheda",
@@ -653,7 +801,7 @@
         31,
         32
       ],
-      "conceptHash": "05d5ad3d1225a3c98148f16097f9a1db1fa72e81cb90d40af1a73853393ba25e",
+      "conceptHash": "d4aafd95121490c39264939d66b0fe64e5724a43a504d8077c5b4acaff08b571",
       "cardText": "In 1919 Gandhi decided to launch a nationwide satyagraha against the proposed Rowlatt Act, hurriedly passed through the Imperial Legislative Council despite the united opposition of Indian members. It gave the government enormous powers to repress political activities and allowed detention of political prisoners without trial for two years. Gandhi wanted non-violent civil disobedience, starting with a hartal on 6 April. On 10 April the police in Amritsar fired on a peaceful procession, provoking attacks on banks, post offices and railway stations; martial law was imposed and General Dyer took command. On 13 April at Jallianwalla Bagh, Dyer blocked the exit points of an enclosed ground and opened fire on a crowd, killing hundreds, to produce a moral effect. The government responded with brutal repression, and seeing violence spread, Gandhi called off the movement. On 13 April the infamous Jallianwala Bagh incident took place. His object, as he declared later, was to ‘produce a moral effect’, to create in the minds of satyagrahis a feeling of terror and awe.",
       "hint": "What powers did the Rowlatt Act give the government, and what happened on 13 April 1919?",
       "probe": "Why were Indians outraged by the Rowlatt Act, and what happened at Jallianwala Bagh?",
@@ -681,7 +829,7 @@
           "checks": [
             {
               "id": "chk_hist2_row_act",
-              "criterion": "States that the Rowlatt Act gave the government enormous powers to repress political activities and detain political prisoners without trial for two years.",
+              "criterion": "States that the Rowlatt Act let the government jail political prisoners without trial for two years.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What powers did the law give the government, and how was it passed despite what opposition?"
@@ -718,14 +866,60 @@
               "criterion": "States that Gandhi planned non-violent civil disobedience starting with a hartal on 6 April.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What powers did the Rowlatt Act give the government, and what happened on 13 April 1919?"
+              "followUp": "What powers did the Rowlatt Act give the government, and what happened on 13 April 1919?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "6"
+                    ],
+                    [
+                      "hartal*"
+                    ],
+                    [
+                      "planne*"
+                    ],
+                    [
+                      "april"
+                    ],
+                    [
+                      "disobe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_row_amritsar",
               "criterion": "States that on 10 April police in Amritsar fired on a peaceful procession, martial law was imposed and General Dyer took command.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What powers did the Rowlatt Act give the government, and what happened on 13 April 1919?"
+              "followUp": "What powers did the Rowlatt Act give the government, and what happened on 13 April 1919?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "10"
+                    ],
+                    [
+                      "fired"
+                    ],
+                    [
+                      "martia*"
+                    ],
+                    [
+                      "dyer"
+                    ],
+                    [
+                      "amrits*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -750,7 +944,7 @@
           "checks": [
             {
               "id": "chk_hist2_row_jallianwala",
-              "criterion": "States that on 13 April at Jallianwala Bagh Dyer blocked the exit points and opened fire on the crowd, killing hundreds.",
+              "criterion": "States that at Jallianwala Bagh Dyer blocked the exits and fired on the crowd, killing hundreds.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did General Dyer do to the crowd in the enclosed ground that day, and what did he say he wanted to achieve?",
@@ -773,12 +967,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "jallia*"
+                    ],
+                    [
+                      "fired"
+                    ],
+                    [
+                      "killin*"
+                    ],
+                    [
+                      "dyer"
+                    ],
+                    [
+                      "blocke*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_hist2_row_object",
-              "criterion": "States that Dyer's object was to produce a moral effect, creating a feeling of terror and awe among satyagrahis.",
+              "criterion": "States that Dyer wanted to create terror among the people.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did General Dyer do to the crowd in the enclosed ground that day, and what did he say he wanted to achieve?",
@@ -801,6 +1017,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "dyer"
+                    ],
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "create*"
+                    ],
+                    [
+                      "terror*"
+                    ],
+                    [
+                      "among"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -928,7 +1166,7 @@
       "sourcePages": [
         32
       ],
-      "conceptHash": "58cbba9595cee0299ef885b15070e24cc0d985dc08f8467ffbfaa9bd4d4378a7",
+      "conceptHash": "0f611e863deb72be0fb833c9c21b1fe9b6dd7fabf2fccbdc760473f506a67fb0",
       "cardText": "The Rowlatt satyagraha had been widespread but was limited mostly to cities and towns. Gandhi now felt the need to launch a more broad-based movement, but was certain it could not be organised without bringing Hindus and Muslims closer together. One way of doing this was to take up the Khilafat issue. The First World War had ended with the defeat of Ottoman Turkey, and there were rumours that a harsh peace treaty would be imposed on the Ottoman emperor, the Khalifa, the spiritual head of the Islamic world. To defend the Khalifa's temporal powers, a Khilafat Committee was formed in Bombay in March 1919. Gandhi saw this as an opportunity to bring Muslims under the umbrella of a unified national movement, and at the Calcutta session of the Congress in September 1920 he convinced other leaders to start a non-cooperation movement in support of Khilafat as well as for swaraj.",
       "hint": "Why did Gandhi take up the Khilafat issue?",
       "probe": "Why did Gandhi support the Khilafat issue, and what did he hope to achieve?",
@@ -955,7 +1193,7 @@
           "checks": [
             {
               "id": "chk_hist2_khil_broad",
-              "criterion": "States that the Rowlatt satyagraha was limited mostly to cities and towns, so Gandhi wanted a more broad-based movement.",
+              "criterion": "States that the Rowlatt satyagraha was mostly in cities and towns, so Gandhi wanted a bigger movement.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did Gandhi look for a wider movement after the Rowlatt agitation, and what did he think was needed to organise it?",
@@ -982,10 +1220,33 @@
             },
             {
               "id": "chk_hist2_khil_unity",
-              "criterion": "States that Gandhi believed such a movement needed Hindus and Muslims closer together and took up the Khilafat issue as a way to do this.",
+              "criterion": "States that Gandhi took up the Khilafat issue to bring Hindus and Muslims together.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did Gandhi look for a wider movement after the Rowlatt agitation, and what did he think was needed to organise it?"
+              "followUp": "Why did Gandhi look for a wider movement after the Rowlatt agitation, and what did he think was needed to organise it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "khilaf*"
+                    ],
+                    [
+                      "muslim*"
+                    ],
+                    [
+                      "hindu"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "bring"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1009,7 +1270,7 @@
           "checks": [
             {
               "id": "chk_hist2_khil_cause",
-              "criterion": "States that after the defeat of Ottoman Turkey there were rumours of a harsh peace treaty on the Ottoman emperor, the Khalifa, the spiritual head of the Islamic world.",
+              "criterion": "States that after Turkey lost the war people feared a harsh treaty would be forced on the Khalifa, the head of the Islamic world.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What rumours alarmed Muslims after the war, and what body was formed in Bombay in 1919?",
@@ -1027,6 +1288,29 @@
                     ],
                     [
                       "ottoma*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "khalif*"
+                    ],
+                    [
+                      "islami*"
+                    ],
+                    [
+                      "turkey*",
+                      "turkeie"
+                    ],
+                    [
+                      "harsh",
+                      "harshe"
                     ]
                   ],
                   "lemma": true,
@@ -1139,7 +1423,7 @@
         32,
         33
       ],
-      "conceptHash": "b524e4911fd12aff91e84e33bac04854283a4c72af6e639f50020573dad08d37",
+      "conceptHash": "529efb184f7424a21189d0da9e5cb79ccf3ccc19b761aa5f5b5bc160431ae6ef",
       "cardText": "In his book Hind Swaraj (1909) Gandhi declared that British rule was established in India with the cooperation of Indians and had survived only because of this cooperation. If Indians refused to cooperate, British rule would collapse within a year and swaraj would come. He proposed that the movement unfold in stages: first the surrender of titles awarded by the government and a boycott of civil services, army, police, courts, legislative councils, schools and foreign goods, and then, if the government used repression, a full civil disobedience campaign. Many in the Congress were reluctant to boycott the council elections of November 1920 and feared popular violence; after an intense tussle, a compromise at the Nagpur session in December 1920 adopted the Non-Cooperation programme.",
       "hint": "Why did Gandhi think refusing cooperation could end British rule, and in what stages?",
       "probe": "Why did Gandhi propose non-cooperation, and how was it to unfold?",
@@ -1167,7 +1451,7 @@
           "checks": [
             {
               "id": "chk_hist2_nc_idea",
-              "criterion": "States that Gandhi declared in Hind Swaraj that British rule survived only because of Indians' cooperation, so refusal would make it collapse and bring swaraj.",
+              "criterion": "States that Gandhi said British rule lasted only because Indians cooperated, and would end if they refused.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did Gandhi say about how British rule had been established and kept going, and what would happen if Indians refused?",
@@ -1185,6 +1469,28 @@
                     ],
                     [
                       "cooper*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "lasted*"
+                    ],
+                    [
+                      "cooper*"
+                    ],
+                    [
+                      "refuse*"
+                    ],
+                    [
+                      "said"
                     ]
                   ],
                   "lemma": true,
@@ -1215,7 +1521,7 @@
           "checks": [
             {
               "id": "chk_hist2_nc_stages",
-              "criterion": "States that the movement was to begin with surrender of titles and a boycott of things such as government services, courts, councils, schools and foreign goods.",
+              "criterion": "States that people were to give up titles and boycott things such as government schools, courts, councils or foreign goods.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How was the movement to unfold step by step, and what would follow if the government used repression?",
@@ -1370,7 +1676,7 @@
       "sourcePages": [
         34
       ],
-      "conceptHash": "4af411c39aba48c2d5785ad91b73c8684b0c7f74e49b23bb59c03abad41a5c8f",
+      "conceptHash": "073ce53c95423112433fb10afe2c32f0e9b138e30defa317ef598293f661546e",
       "cardText": "The Non-Cooperation-Khilafat Movement began in January 1921, and various social groups participated, each with its own aspiration; all responded to the call of Swaraj, but the term meant different things to different people. In the towns the movement started with middle-class participation: thousands of students left government schools and colleges, headmasters and teachers resigned, lawyers gave up legal practice, and the council elections were boycotted in most provinces except Madras, where the Justice Party entered the council to gain some power. Foreign goods were boycotted, liquor shops picketed and foreign cloth burnt; the import of foreign cloth halved between 1921 and 1922. The movement in the cities gradually slowed down because khadi cloth was more expensive than mill cloth and alternative Indian institutions were slow to come up, so students, teachers and lawyers trickled back. Khadi cloth was often more expensive than mass-produced mill cloth and poor people could not afford to buy it. For the movement to be successful, alternative Indian institutions had to be set up so that they could be used in place of the British ones. So students and teachers began trickling back to government schools and lawyers joined back work in government courts.",
       "hint": "What did the middle class give up, and why did the movement in the cities slow down?",
       "probe": "Describe the Non-Cooperation Movement in the towns and why it slowed down.",
@@ -1397,7 +1703,7 @@
           "checks": [
             {
               "id": "chk_hist2_town_began",
-              "criterion": "States that the Non-Cooperation-Khilafat Movement began in January 1921 with various social groups, each with its own aspirations.",
+              "criterion": "States that different social groups joined the movement, each with its own hopes.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "When did the movement begin, who took part, and did swaraj mean the same to all?",
@@ -1415,6 +1721,27 @@
                     ],
                     [
                       "cooper*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "joined*"
+                    ],
+                    [
+                      "hope"
+                    ],
+                    [
+                      "social*"
+                    ],
+                    [
+                      "group"
+                    ],
+                    [
+                      "moveme*"
                     ]
                   ],
                   "lemma": true,
@@ -1451,7 +1778,7 @@
           "checks": [
             {
               "id": "chk_hist2_town_middle",
-              "criterion": "States that the movement started with middle-class participation, with students leaving government schools, teachers resigning and lawyers giving up practice.",
+              "criterion": "States that in towns students left government schools, teachers resigned or lawyers stopped going to court.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who took part first in the cities, and what did they give up or refuse to do?",
@@ -1552,14 +1879,14 @@
           "checks": [
             {
               "id": "chk_hist2_town_khadi",
-              "criterion": "States that khadi cloth was often more expensive than mill cloth and poor people could not afford it.",
+              "criterion": "States that khadi cost more than mill cloth, so poor people could not buy it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the movement in the cities lose strength, and what happened to those who had left schools and courts?"
             },
             {
               "id": "chk_hist2_town_slow",
-              "criterion": "States that alternative Indian institutions were slow to come up, so students, teachers and lawyers trickled back to government schools and courts.",
+              "criterion": "States that there were not enough Indian schools and courts, so people slowly went back to the government ones.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the movement in the cities lose strength, and what happened to those who had left schools and courts?",
@@ -1637,7 +1964,7 @@
         34,
         35
       ],
-      "conceptHash": "13d8ced7d254d2e5fef97951d7f3b82c4890d3d38fd9a3e67669891ad4a88cd0",
+      "conceptHash": "a637a7ac728b27d1b76ba11220e8d155889a97fd08fc2222656d10557f5e182c",
       "cardText": "From the cities, the Non-Cooperation Movement spread to the countryside, drawing in the struggles of peasants and tribals. In Awadh, peasants were led by Baba Ramchandra, a sanyasi who had been to Fiji as an indentured labourer. The movement was against talukdars and landlords who demanded exorbitantly high rents and cesses, and forced peasants to do begar. The peasants demanded reduction of revenue, abolition of begar and social boycott of oppressive landlords; panchayats organised nai-dhobi bandhs to deprive landlords of barbers and washermen. The Oudh Kisan Sabha was set up in October 1920 headed by Jawaharlal Nehru and Baba Ramchandra. The Congress wanted to integrate the Awadh struggle into the wider movement, but the peasant movement developed in forms the leadership disliked: houses of talukdars were attacked, bazaars looted, and local leaders claimed Gandhi had said no taxes were to be paid and land redistributed.",
       "hint": "What were the Awadh peasants fighting against, and why was the Congress uneasy?",
       "probe": "Describe the peasant movement in Awadh and the Congress's attitude to it.",
@@ -1663,7 +1990,7 @@
           "checks": [
             {
               "id": "chk_hist2_awadh_spread",
-              "criterion": "States that the Non-Cooperation Movement spread from the cities to the countryside, drawing in the struggles of peasants and tribals.",
+              "criterion": "States that the Non-Cooperation movement spread from cities to villages, with peasants and tribals joining.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where did the movement spread after the cities, and whose struggles did it draw in?",
@@ -1678,6 +2005,27 @@
                     ],
                     [
                       "peasan*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "cooper*"
+                    ],
+                    [
+                      "peasan*"
+                    ],
+                    [
+                      "joinin*"
+                    ],
+                    [
+                      "tribal*"
+                    ],
+                    [
+                      "spread*"
                     ]
                   ],
                   "lemma": true,
@@ -1714,7 +2062,7 @@
             },
             {
               "id": "chk_hist2_awadh_cause",
-              "criterion": "States that the movement was against talukdars and landlords who demanded exorbitantly high rents and cesses and forced peasants to do begar.",
+              "criterion": "States that the peasants of Awadh were against landlords who took very high rents and made them work without pay.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who led the peasants, whom did the movement oppose, and what unfair demands did peasants face?",
@@ -1762,7 +2110,7 @@
           "checks": [
             {
               "id": "chk_hist2_awadh_demands",
-              "criterion": "States that the peasants demanded reduction of revenue, abolition of begar and social boycott of oppressive landlords.",
+              "criterion": "States that the peasants wanted lower revenue, an end to begar or a boycott of cruel landlords.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the peasant movement demand, and how did panchayats pressure landlords through services?",
@@ -1780,6 +2128,28 @@
                     ],
                     [
                       "reduct*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "lower"
+                    ],
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "cruel"
+                    ],
+                    [
+                      "begar",
+                      "a"
+                    ],
+                    [
+                      "landlo*"
                     ]
                   ],
                   "lemma": true,
@@ -1818,7 +2188,30 @@
               "criterion": "States that the Oudh Kisan Sabha was set up headed by Nehru and Baba Ramchandra and the Congress tried to integrate the Awadh struggle into the wider movement.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What were the Awadh peasants fighting against, and why was the Congress uneasy?"
+              "followUp": "What were the Awadh peasants fighting against, and why was the Congress uneasy?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "oudh"
+                    ],
+                    [
+                      "ramcha*"
+                    ],
+                    [
+                      "awadh"
+                    ],
+                    [
+                      "kisan"
+                    ],
+                    [
+                      "headed*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1842,7 +2235,7 @@
           "checks": [
             {
               "id": "chk_hist2_awadh_unhappy",
-              "criterion": "States that the peasant movement developed in forms the Congress leadership was unhappy with, with houses of talukdars and merchants attacked, bazaars looted and grain hoards taken over.",
+              "criterion": "States that the peasant movement turned violent, for example houses were attacked or bazaars looted, which the Congress did not like.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why was the Congress uneasy with how the peasant movement developed, and what did local leaders claim Gandhi had said?",
@@ -1948,7 +2341,7 @@
       "sourcePages": [
         36
       ],
-      "conceptHash": "1a494ec9cb038510e2b73ad475a8cbde751e85d4dfb74b249ae199b3dad641aa",
+      "conceptHash": "323f8f36caf453b7ee704d8256d489c4b5a16bb7997048b70d316d3c68f7e156",
       "cardText": "Tribal peasants interpreted Gandhi's message and the idea of swaraj in yet another way. In the Gudem Hills of Andhra Pradesh a militant guerrilla movement spread in the early 1920s, which the Congress could not approve. The colonial government had closed large forest areas, preventing people from entering the forests to graze cattle or collect fuelwood and fruits, which enraged the hill people because their livelihoods and traditional rights were denied; when the government forced them to contribute begar for road building, they revolted. Alluri Sitaram Raju led them. He claimed special powers, talked of Gandhi's greatness and urged khadi and giving up drinking, yet asserted that India could be liberated only by force, not non-violence. The rebels attacked police stations and carried on guerrilla warfare for swaraj; Raju was captured and executed in 1924 and became a folk hero.",
       "hint": "Why did the hill people of the Gudem Hills revolt, and how did Raju's view differ from Gandhi's?",
       "probe": "Describe the Gudem Hills movement led by Alluri Sitaram Raju.",
@@ -1976,7 +2369,7 @@
           "checks": [
             {
               "id": "chk_hist2_gudem_guerrilla",
-              "criterion": "States that in the Gudem Hills of Andhra Pradesh a militant guerrilla movement spread in the early 1920s, which the Congress could not approve.",
+              "criterion": "States that in the Gudem Hills people fought a guerrilla war, which the Congress did not approve.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What kind of struggle spread there in the early 1920s, and what had the government done to the forests?",
@@ -2003,7 +2396,7 @@
             },
             {
               "id": "chk_hist2_gudem_forests",
-              "criterion": "States that the colonial government had closed large forest areas, preventing people from grazing cattle or collecting fuelwood and fruits.",
+              "criterion": "States that the government closed the forests, so people could not graze cattle or collect wood and fruit.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What kind of struggle spread there in the early 1920s, and what had the government done to the forests?",
@@ -2050,10 +2443,33 @@
           "checks": [
             {
               "id": "chk_hist2_gudem_cause",
-              "criterion": "States that livelihoods were affected and traditional rights denied, and that forced begar for road building made the hill people revolt.",
+              "criterion": "States that the hill people revolted because they lost their livelihood and rights, or were forced to do begar on roads.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did the hill people revolt?"
+              "followUp": "Why did the hill people revolt?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "revolt*"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "begar"
+                    ],
+                    [
+                      "forced*"
+                    ],
+                    [
+                      "hill"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2084,10 +2500,35 @@
             },
             {
               "id": "chk_hist2_gudem_force",
-              "criterion": "States that Raju asserted India could be liberated only by the use of force, not non-violence.",
+              "criterion": "States that Raju said India could be free only by using force.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did the leader of the revolt relate to Gandhi's ideas, and where did he differ?"
+              "followUp": "How did the leader of the revolt relate to Gandhi's ideas, and where did he differ?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "raju"
+                    ],
+                    [
+                      "said"
+                    ],
+                    [
+                      "free"
+                    ],
+                    [
+                      "could"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2185,7 +2626,7 @@
         36,
         37
       ],
-      "conceptHash": "0046cc994e15804c202c6ba1962c5ff54d6d61c487d054d54326d3d5b7977b58",
+      "conceptHash": "72a41d3ff6b9acfa5f6fe5d584aba1e16e41520079345f8f82ed8cab951db062",
       "cardText": "For plantation workers in Assam, freedom meant the right to move freely in and out of the confined space in which they were enclosed, and retaining a link with the village from which they had come. Under the Inland Emigration Act of 1859 workers were not permitted to leave the tea gardens without permission, which was rarely given. When they heard of the Non-Cooperation Movement, thousands defied the authorities, left the plantations and headed home, believing Gandhi Raj was coming and everyone would be given land in their own villages. They never reached their destination: stranded by a railway and steamer strike, they were caught by the police and brutally beaten up. These groups interpreted swaraj in their own ways, but by acting in Gandhi's name they identified with an all-India movement.",
       "hint": "What did swaraj mean to Assam's plantation workers, and what happened to them?",
       "probe": "What did swaraj mean to the plantation workers of Assam?",
@@ -2212,7 +2653,7 @@
           "checks": [
             {
               "id": "chk_hist2_plant_meaning",
-              "criterion": "States that for plantation workers in Assam freedom meant the right to move freely in and out of the confined space and keep a link with their villages.",
+              "criterion": "States that for plantation workers in Assam freedom meant being able to move in and out freely and stay in touch with their villages.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did freedom mean to tea workers in Assam?",
@@ -2230,6 +2671,30 @@
                     ],
                     [
                       "assam"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "assam"
+                    ],
+                    [
+                      "freely*",
+                      "freelie"
+                    ],
+                    [
+                      "touch",
+                      "touche"
+                    ],
+                    [
+                      "stay",
+                      "staie"
+                    ],
+                    [
+                      "meant"
                     ]
                   ],
                   "lemma": true,
@@ -2258,7 +2723,7 @@
           "checks": [
             {
               "id": "chk_hist2_plant_act",
-              "criterion": "States that under the Inland Emigration Act of 1859 workers could not leave the tea gardens without permission, which was rarely given.",
+              "criterion": "States that plantation workers could not leave the tea gardens without permission.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the 1859 law say about leaving the gardens, and how often was permission given?",
@@ -2306,14 +2771,39 @@
           "checks": [
             {
               "id": "chk_hist2_plant_left",
-              "criterion": "States that thousands of workers defied the authorities and left the plantations for home, believing Gandhi Raj was coming and they would get land in their villages.",
+              "criterion": "States that thousands of workers left the plantations for home, believing Gandhi Raj was coming or they would get land.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did thousands of workers do on hearing of the movement, what did they expect, and what happened to them?"
+              "followUp": "What did thousands of workers do on hearing of the movement, what did they expect, and what happened to them?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "planta*"
+                    ],
+                    [
+                      "coming*",
+                      "they",
+                      "theie"
+                    ],
+                    [
+                      "raj"
+                    ],
+                    [
+                      "believ*"
+                    ],
+                    [
+                      "thousa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_plant_beaten",
-              "criterion": "States that they never reached their destination: stranded by a railway and steamer strike, they were caught by the police and brutally beaten.",
+              "criterion": "States that the plantation workers never reached home: they were stuck because of a strike and were beaten by the police.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did thousands of workers do on hearing of the movement, what did they expect, and what happened to them?"
@@ -2416,7 +2906,7 @@
         37,
         38
       ],
-      "conceptHash": "40f0fd01c1d0549f0af2d5bcdb93c343834b1d1278ef4fe035267e3dbcc15040",
+      "conceptHash": "950f982068e5c5897b3925e5a298c8541e84aacfd8a17f338b1cd0329e13323c",
       "cardText": "At Chauri Chaura in Gorakhpur, a peaceful demonstration in a bazaar turned into a violent clash with the police. Hearing of the incident, Mahatma Gandhi called a halt to the Non-Cooperation Movement. In February 1922 Gandhi decided to withdraw the movement because he felt it was turning violent in many places and satyagrahis needed to be properly trained before they would be ready for mass struggles. Within the Congress, some leaders tired of mass struggles wanted to participate in elections to the provincial councils to oppose British policies from within, so C. R. Das and Motilal Nehru formed the Swaraj Party; younger leaders like Jawaharlal Nehru and Subhas Chandra Bose pressed for more radical mass agitation and full independence.",
       "hint": "Why did Gandhi withdraw Non-Cooperation, and how did the Congress divide afterwards?",
       "probe": "Why did Gandhiji decide to withdraw the Non-Cooperation Movement?",
@@ -2443,10 +2933,34 @@
           "checks": [
             {
               "id": "chk_hist2_cc_incident",
-              "criterion": "States that at Chauri Chaura a peaceful demonstration turned into a violent clash with the police and Gandhi called a halt to the movement.",
+              "criterion": "States that at Chauri Chaura the protest turned into a violent clash with the police, so Gandhi stopped the movement.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What began as a peaceful demonstration at a bazaar there, and how did Gandhi respond?"
+              "followUp": "What began as a peaceful demonstration at a bazaar there, and how did Gandhi respond?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "chauri*"
+                    ],
+                    [
+                      "stoppe*"
+                    ],
+                    [
+                      "chaura*"
+                    ],
+                    [
+                      "clash",
+                      "clashe"
+                    ],
+                    [
+                      "protes*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2470,7 +2984,7 @@
           "checks": [
             {
               "id": "chk_hist2_cc_withdraw",
-              "criterion": "States that in February 1922 Gandhi withdrew the movement because it was turning violent in many places and satyagrahis needed proper training before mass struggles.",
+              "criterion": "States that Gandhi stopped the movement because it was becoming violent and people needed more training first.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did Gandhi decide to end the movement, and what did he feel satyagrahis needed first?",
@@ -2493,6 +3007,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "first"
+                    ],
+                    [
+                      "stoppe*"
+                    ],
+                    [
+                      "becomi*"
+                    ],
+                    [
+                      "traini*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -2525,7 +3061,31 @@
               "criterion": "States that C. R. Das and Motilal Nehru formed the Swaraj Party to argue for a return to council politics.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did Gandhi withdraw Non-Cooperation, and how did the Congress divide afterwards?"
+              "followUp": "Why did Gandhi withdraw Non-Cooperation, and how did the Congress divide afterwards?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "das",
+                      "dase"
+                    ],
+                    [
+                      "argue"
+                    ],
+                    [
+                      "motila*"
+                    ],
+                    [
+                      "nehru"
+                    ],
+                    [
+                      "swaraj*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_cc_radicals",
@@ -2539,7 +3099,30 @@
               "criterion": "States that some Congress leaders tired of mass struggles wanted to participate in provincial council elections under the Government of India Act of 1919.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did Gandhi withdraw Non-Cooperation, and how did the Congress divide afterwards?"
+              "followUp": "Why did Gandhi withdraw Non-Cooperation, and how did the Congress divide afterwards?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1919"
+                    ],
+                    [
+                      "tired"
+                    ],
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "provin*"
+                    ],
+                    [
+                      "counci*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2607,7 +3190,7 @@
         38,
         39
       ],
-      "conceptHash": "68448391cbfdfdaa0fdc2b14bb2ba1ede9702d91dcff36ad91bc7b2c1dacc865",
+      "conceptHash": "62ba0e74391763280ff94e27ae624a44508ef269d4740bcfb814fac07be2e762",
       "cardText": "Two factors shaped Indian politics towards the late 1920s. The worldwide economic depression made agricultural prices fall from 1926 and collapse after 1930; peasants found it difficult to sell their harvests and pay revenue, and by 1930 the countryside was in turmoil. The new Tory government in Britain constituted a Statutory Commission under Sir John Simon to look into the constitutional system in India, but it had no Indian member. When it arrived in 1928 it was greeted with the slogan 'Go back Simon', with all parties including the Congress and the Muslim League taking part. In October 1929 Lord Irwin announced a vague offer of dominion status and a Round Table Conference, which did not satisfy the Congress. In December 1929 under Jawaharlal Nehru the Lahore Congress formalised the demand of Purna Swaraj or full independence and declared that 26 January 1930 would be celebrated as Independence Day, but the celebrations attracted very little attention.",
       "hint": "Why was the Simon Commission opposed, and what did the Lahore Congress demand?",
       "probe": "Why did Indians oppose the Simon Commission, and what happened at the Lahore Congress?",
@@ -2635,7 +3218,7 @@
           "checks": [
             {
               "id": "chk_hist2_dep_prices",
-              "criterion": "States that the worldwide economic depression made agricultural prices fall from 1926 and collapse after 1930.",
+              "criterion": "States that the Depression made the prices of crops fall sharply.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to farm prices in the late 1920s and after, and how did peasants fare?",
@@ -2657,12 +3240,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "depres*"
+                    ],
+                    [
+                      "price"
+                    ],
+                    [
+                      "crop"
+                    ],
+                    [
+                      "fall"
+                    ],
+                    [
+                      "sharpl*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist2_dep_turmoil",
-              "criterion": "States that peasants found it difficult to sell harvests and pay revenue, and by 1930 the countryside was in turmoil.",
+              "criterion": "States that peasants could not sell their crops and pay the revenue, so there was unrest in villages.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to farm prices in the late 1920s and after, and how did peasants fare?"
@@ -2696,10 +3300,34 @@
             },
             {
               "id": "chk_hist2_simon_protest",
-              "criterion": "States that it was greeted in 1928 with the slogan 'Go back Simon' and all parties including the Congress and Muslim League took part in the demonstrations.",
+              "criterion": "States that the Simon Commission was met with 'Go back Simon' protests, in which all the parties took part.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why was the commission set up under Simon unacceptable to Indians, and who took part in demonstrations against it in 1928?"
+              "followUp": "Why was the commission set up under Simon unacceptable to Indians, and who took part in demonstrations against it in 1928?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "simon"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "met"
+                    ],
+                    [
+                      "protes*"
+                    ],
+                    [
+                      "commis*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2753,7 +3381,7 @@
           "checks": [
             {
               "id": "chk_hist2_lahore_demand",
-              "criterion": "States that in December 1929 the Lahore Congress under Jawaharlal Nehru formalised the demand of Purna Swaraj or full independence.",
+              "criterion": "States that in December 1929 the Lahore Congress demanded Purna Swaraj, or full independence.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What demand was formalised at the Lahore session under Nehru, and what day was fixed for celebration with a pledge?",
@@ -2771,6 +3399,28 @@
                     ],
                     [
                       "jawaha*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "1929"
+                    ],
+                    [
+                      "purna"
+                    ],
+                    [
+                      "lahore*"
+                    ],
+                    [
+                      "decemb*"
+                    ],
+                    [
+                      "swaraj*",
+                      "full"
                     ]
                   ],
                   "lemma": true,
@@ -2863,7 +3513,7 @@
       "sourcePages": [
         39
       ],
-      "conceptHash": "a84c4da565c1d0ad69e9a47c6f9efe306c8267a85377cfca110499cd2048ff3b",
+      "conceptHash": "52e5412662240bd9d7575fbfb38f96810d4144330bdbab2b0327a4d4f722f092",
       "cardText": "Mahatma Gandhi found in salt a powerful symbol that could unite the nation. On 31 January 1930 he sent Viceroy Irwin a letter stating eleven demands, some of general interest and some specific to different classes, so that all classes could identify with them. The most stirring was the demand to abolish the salt tax. Salt was consumed by the rich and poor alike and was one of the most essential items of food; the tax and the government monopoly over its production revealed the most oppressive face of British rule. The letter was an ultimatum: if the demands were not met by 11 March, the Congress would launch civil disobedience. Irwin was unwilling to negotiate, so Gandhi started the salt march with 78 volunteers over 240 miles from Sabarmati to Dandi, walking for 24 days. On 6 April he reached Dandi and ceremonially violated the law by manufacturing salt from boiling sea water.",
       "hint": "Why was salt such a powerful symbol, and what did Gandhi do at Dandi?",
       "probe": "Why was the Salt March an effective symbol of resistance against colonialism?",
@@ -2974,7 +3624,7 @@
             },
             {
               "id": "chk_hist2_salt_oppressive",
-              "criterion": "States that the tax on salt and the government monopoly over its production revealed the most oppressive face of British rule.",
+              "criterion": "States that the salt tax and the government's control of salt showed how cruel British rule was.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the most stirring demand, and why did it affect everyone in society?",
@@ -2997,6 +3647,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "tax",
+                      "taxe"
+                    ],
+                    [
+                      "cruel"
+                    ],
+                    [
+                      "showed*"
+                    ],
+                    [
+                      "salt"
+                    ],
+                    [
+                      "britis*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -3024,14 +3697,14 @@
           "checks": [
             {
               "id": "chk_hist2_salt_ultimatum",
-              "criterion": "States that the letter was an ultimatum: if the demands were not fulfilled by 11 March, the Congress would launch a civil disobedience campaign.",
+              "criterion": "States that Gandhi's letter was a warning: if the demands were not met the Congress would start civil disobedience.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did Gandhi's letter warn would happen if the demands were not met, and how did he proceed when the Viceroy would not talk?"
             },
             {
               "id": "chk_hist2_salt_march",
-              "criterion": "States that because Irwin was unwilling to negotiate, Gandhi started the salt march with 78 trusted volunteers.",
+              "criterion": "States that the Viceroy did not agree, so Gandhi started the salt march with 78 volunteers.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did Gandhi's letter warn would happen if the demands were not met, and how did he proceed when the Viceroy would not talk?",
@@ -3194,7 +3867,7 @@
         40,
         41
       ],
-      "conceptHash": "843fd4374fd9fa70944a53b2bcd5c1c98ca5579d0a1d6d817f16e94d6b1851c6",
+      "conceptHash": "2d16c41058a6be216c1b69f15de14301c04a0cdec0b7e9fb3479bddbcd3282e8",
       "cardText": "The Civil Disobedience Movement differed from Non-Cooperation: people were now asked not only to refuse cooperation but also to break colonial laws. Thousands broke the salt law and demonstrated at government salt factories, foreign cloth was boycotted, liquor shops picketed, peasants refused to pay revenue and chaukidari taxes, village officials resigned and forest people violated forest laws. The government arrested Congress leaders one by one; after Abdul Ghaffar Khan's arrest in April 1930 angry crowds in Peshawar faced police firing, and when Gandhi was arrested industrial workers in Sholapur attacked symbols of British rule. About 100,000 people were arrested. Gandhi again called off the movement and entered into the Gandhi-Irwin Pact on 5 March 1931, agreeing to attend the Round Table Conference while the government agreed to release political prisoners. The negotiations in London broke down, repression resumed, Gandhi relaunched the movement, but by 1934 it lost its momentum.",
       "hint": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?",
       "probe": "How was the Civil Disobedience Movement different from the Non-Cooperation Movement, and how did it end?",
@@ -3221,7 +3894,7 @@
           "checks": [
             {
               "id": "chk_hist2_cd_diff",
-              "criterion": "States that in Civil Disobedience people were asked not only to refuse cooperation, as in 1921-22, but also to break colonial laws.",
+              "criterion": "States that in Civil Disobedience people were asked to break colonial laws and not only to refuse cooperation.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How was this movement different in what people were asked to do?"
@@ -3251,24 +3924,91 @@
           "checks": [
             {
               "id": "chk_hist2_cd_forms",
-              "criterion": "States that thousands broke the salt law, manufactured salt and demonstrated at government salt factories.",
+              "criterion": "States that people broke the salt law and made salt.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?"
+              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "broke"
+                    ],
+                    [
+                      "salt"
+                    ],
+                    [
+                      "law"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_cd_boycott",
-              "criterion": "States that foreign cloth was boycotted and liquor shops picketed.",
+              "criterion": "States that people boycotted foreign cloth or protested at liquor shops.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?"
+              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "boycot*"
+                    ],
+                    [
+                      "foreig*"
+                    ],
+                    [
+                      "cloth",
+                      "protes*"
+                    ],
+                    [
+                      "liquor*"
+                    ],
+                    [
+                      "shop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_cd_taxes",
-              "criterion": "States that peasants refused to pay revenue and chaukidari taxes, village officials resigned and forest people violated forest laws.",
+              "criterion": "States that peasants refused to pay taxes, or forest people broke forest laws.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?"
+              "followUp": "What forms did the movement take: what laws were defied, and what was boycotted or picketed?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "broke"
+                    ],
+                    [
+                      "refuse*"
+                    ],
+                    [
+                      "pay",
+                      "paie"
+                    ],
+                    [
+                      "tax",
+                      "taxe",
+                      "forest*"
+                    ],
+                    [
+                      "peasan*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3295,14 +4035,58 @@
               "criterion": "States that the government arrested Congress leaders one by one, leading to clashes at Peshawar after Abdul Ghaffar Khan's arrest and attacks by workers at Sholapur after Gandhi's arrest.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?"
+              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "after"
+                    ],
+                    [
+                      "arrest*"
+                    ],
+                    [
+                      "peshaw*"
+                    ],
+                    [
+                      "sholap*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_cd_repression",
               "criterion": "States that a frightened government responded with brutal repression and about 100,000 people were arrested.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?"
+              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "100"
+                    ],
+                    [
+                      "000"
+                    ],
+                    [
+                      "fright*"
+                    ],
+                    [
+                      "arrest*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3326,7 +4110,7 @@
           "checks": [
             {
               "id": "chk_hist2_cd_pact",
-              "criterion": "States that in the Gandhi-Irwin Pact of 5 March 1931 Gandhi agreed to attend the Round Table Conference in London and the government agreed to release political prisoners.",
+              "criterion": "States that Gandhi agreed to go to the Round Table Conference and the government agreed to release political prisoners.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did Gandhi agree to in the pact, and what did the government agree to?",
@@ -3344,6 +4128,27 @@
                     ],
                     [
                       "london*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "agreed*"
+                    ],
+                    [
+                      "prison*"
+                    ],
+                    [
+                      "confer*"
+                    ],
+                    [
+                      "round"
+                    ],
+                    [
+                      "table"
                     ]
                   ],
                   "lemma": true,
@@ -3384,7 +4189,30 @@
               "criterion": "States that Gandhi relaunched the movement, which continued for over a year but lost momentum by 1934.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?"
+              "followUp": "How did Civil Disobedience differ from Non-Cooperation, and what did the Gandhi-Irwin Pact settle?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1934"
+                    ],
+                    [
+                      "relaun*"
+                    ],
+                    [
+                      "contin*"
+                    ],
+                    [
+                      "moment*"
+                    ],
+                    [
+                      "lost"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3456,7 +4284,7 @@
       "sourcePages": [
         41
       ],
-      "conceptHash": "3419047e1de87cd11515fd7d54d592f0ff51439483f2ad4f4d57ed4f6caaf962",
+      "conceptHash": "09e390159eedde903244699f5459a4f524dc6e91d2ba04bfa2ad8bd00da364e4",
       "cardText": "In the countryside, rich peasant communities like the Patidars of Gujarat and the Jats of Uttar Pradesh were active in the movement. As producers of commercial crops they were very hard hit by the trade depression and falling prices, and could not pay the government's revenue demand when their cash income disappeared; the government refused to reduce the demand. For them the fight for swaraj was a struggle against high revenues, and they were deeply disappointed when the movement was called off in 1931 without the revenue rates being revised, so many refused to participate when it restarted in 1932. The poorer peasantry, many of them small tenants, wanted unpaid rent remitted and joined radical movements led by Socialists and Communists. The Congress, wary of upsetting rich peasants and landlords, was unwilling to support 'no rent' campaigns, so its relationship with poor peasants remained uncertain.",
       "hint": "Why did rich peasants join Civil Disobedience, and why did the poor peasantry's relationship with the Congress stay uncertain?",
       "probe": "Why did rich and poor peasants join the Civil Disobedience Movement, and what did swaraj mean to them?",
@@ -3491,7 +4319,7 @@
             },
             {
               "id": "chk_hist2_rich_hit",
-              "criterion": "States that as producers of commercial crops they were hard hit by the trade depression and falling prices and could not pay the government's revenue demand.",
+              "criterion": "States that rich peasants were hurt by falling prices and could not pay the revenue.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which prosperous farming communities were active, and why were they hard hit?"
@@ -3545,7 +4373,7 @@
             },
             {
               "id": "chk_hist2_rich_disappointed",
-              "criterion": "States that they were disappointed when the movement was called off in 1931 without the revenue rates being revised, so many refused to participate when it restarted in 1932.",
+              "criterion": "States that rich peasants were disappointed because the movement was called off without lowering the revenue, so many did not join again.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the fight for swaraj mean to them, and why did many hold back when the movement restarted?"
@@ -3572,7 +4400,7 @@
           "checks": [
             {
               "id": "chk_hist2_poor_rent",
-              "criterion": "States that the poorer peasantry were small tenants who wanted the unpaid rent to landlords remitted.",
+              "criterion": "States that poor peasants wanted their unpaid rent to be cancelled.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did poorer peasants want, and why did the Congress hesitate to back their campaigns?",
@@ -3594,12 +4422,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "unpaid*"
+                    ],
+                    [
+                      "cancel*"
+                    ],
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "rent"
+                    ],
+                    [
+                      "peasan*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist2_poor_congress",
-              "criterion": "States that the Congress, apprehensive of upsetting rich peasants and landlords, was unwilling to support 'no rent' campaigns in most places.",
+              "criterion": "States that the Congress did not support no rent campaigns because rich peasants and landlords would be upset.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did poorer peasants want, and why did the Congress hesitate to back their campaigns?"
@@ -3665,7 +4514,7 @@
       "sourcePages": [
         42
       ],
-      "conceptHash": "18d2070f0e7ae1cfe01eec1081a51caaa9a82b16a888e293ae3ed8148f0f49e0",
+      "conceptHash": "1aeee76d047a2e2e47f00f32792e3aa102fb7a2e88e8771c7d543cad260afea1",
       "cardText": "During the First World War Indian merchants and industrialists made huge profits and became powerful. Keen on expanding business, they reacted against colonial policies that restricted business activities, wanting protection against imports and a rupee-sterling exchange ratio that would discourage imports. They formed the Indian Industrial and Commercial Congress in 1920 and the FICCI in 1927, led by Purshottamdas Thakurdas and G. D. Birla, and supported Civil Disobedience at first with financial assistance and refusing to trade in imported goods. Most saw swaraj as a time when colonial restrictions on business would end. After the failure of the Round Table Conference they were no longer uniformly enthusiastic, fearing militant activities, prolonged disruption of business and the influence of socialism. Industrial workers took part in large numbers only in the Nagpur region; as industrialists came closer to the Congress, workers stayed aloof, though some adopted boycott in their own struggles. The Congress was reluctant to include workers' demands, feeling it would alienate industrialists and divide the anti-imperial forces.",
       "hint": "Why did businessmen support Civil Disobedience at first, and why did workers mostly stay aloof?",
       "probe": "How did business groups and industrial workers relate to the Civil Disobedience Movement?",
@@ -3699,7 +4548,7 @@
             },
             {
               "id": "chk_hist2_biz_aims",
-              "criterion": "States that they reacted against colonial policies restricting business and wanted protection against imports and a rupee-sterling ratio discouraging imports.",
+              "criterion": "States that businessmen wanted protection from imports and were against colonial rules on business.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How had businessmen fared during the war, and what did they want from colonial policy?",
@@ -3717,6 +4566,27 @@
                     ],
                     [
                       "rupee"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "coloni*"
+                    ],
+                    [
+                      "busine*"
+                    ],
+                    [
+                      "agains*"
+                    ],
+                    [
+                      "rule"
                     ]
                   ],
                   "lemma": true,
@@ -3756,7 +4626,30 @@
               "criterion": "States that industrialists attacked colonial control over the economy and supported Civil Disobedience when it was first launched.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did businessmen support Civil Disobedience at first, and why did workers mostly stay aloof?"
+              "followUp": "Why did businessmen support Civil Disobedience at first, and why did workers mostly stay aloof?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "first"
+                    ],
+                    [
+                      "attack*"
+                    ],
+                    [
+                      "disobe*"
+                    ],
+                    [
+                      "launch*"
+                    ],
+                    [
+                      "civil"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3807,7 +4700,7 @@
             },
             {
               "id": "chk_hist2_biz_fear",
-              "criterion": "States that after the failure of the Round Table Conference businessmen feared militant activities, prolonged disruption of business and the growing influence of socialism.",
+              "criterion": "States that businessmen stopped supporting it because they feared violence, loss of business or the spread of socialism.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did most businessmen think swaraj would bring, and what made them less enthusiastic later?",
@@ -3825,6 +4718,28 @@
                     ],
                     [
                       "milita*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "stoppe*"
+                    ],
+                    [
+                      "feared*"
+                    ],
+                    [
+                      "loss",
+                      "losse"
+                    ],
+                    [
+                      "violen*"
+                    ],
+                    [
+                      "busine*"
                     ]
                   ],
                   "lemma": true,
@@ -3854,7 +4769,7 @@
           "checks": [
             {
               "id": "chk_hist2_work_aloof",
-              "criterion": "States that industrial workers did not participate in large numbers except in the Nagpur region, staying aloof as industrialists came closer to the Congress.",
+              "criterion": "States that most industrial workers did not join the movement, except in Nagpur.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did industrial workers take part, and why was the Congress unwilling to take up their demands?",
@@ -3971,7 +4886,7 @@
         42,
         43
       ],
-      "conceptHash": "10cec585622d959878caf986f76561cce7bf087283dca75b0d2c7861e580f312",
+      "conceptHash": "2b53da1f4d591e83f38fe8e0ee98346256c3a5965e64d1edcd73862ae6221680",
       "cardText": "Another important feature of the Civil Disobedience Movement was the large-scale participation of women. During the salt march thousands of women came out of their homes to listen to Gandhi. They participated in protest marches, manufactured salt, picketed foreign cloth and liquor shops, and many went to jail. In urban areas these women were from high-caste families; in rural areas they came from rich peasant households. Moved by Gandhi's call, they began to see service to the nation as a sacred duty of women. Yet this increased public role did not mean a radical change in how the position of women was visualised: Gandhi was convinced it was the duty of women to look after home and hearth, be good mothers and good wives, and for a long time the Congress was reluctant to let women hold any position of authority, keen only on their symbolic presence.",
       "hint": "What did women do in the movement, and what limits remained on their role?",
       "probe": "What did participation in the Civil Disobedience Movement mean for women?",
@@ -4000,7 +4915,7 @@
           "checks": [
             {
               "id": "chk_hist2_women_role",
-              "criterion": "States that women took part on a large scale, for example by joining protest marches, making salt, picketing foreign cloth and liquor shops or going to jail.",
+              "criterion": "States that many women took part, for example by marching, making salt, picketing shops or going to jail.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did women do in the movement?"
@@ -4103,7 +5018,7 @@
             },
             {
               "id": "chk_hist2_women_symbolic",
-              "criterion": "States that the Congress was reluctant to let women hold positions of authority and wanted only their symbolic presence.",
+              "criterion": "States that the Congress did not want to give women positions of power.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Did women's public role change how their place was seen, and what role did the Congress allow them?"
@@ -4176,7 +5091,7 @@
         43,
         44
       ],
-      "conceptHash": "a646f08dbb2308eff8b1b937a3e1d3ce98f47fdeb7383c21228f9696b17ccf78",
+      "conceptHash": "d98cfaeecfc0e003ac59d6102ca328676d14bca815e1bfbfeb104b76f4fda01d",
       "cardText": "Not all social groups were moved by the abstract concept of swaraj. The 'untouchables', who from around the 1930s began to call themselves dalit, had long been ignored by the Congress for fear of offending conservative high-caste sanatanis. Gandhi declared that swaraj would not come for a hundred years if untouchability was not eliminated; he called them harijan, organised satyagraha for their entry into temples and access to public wells, tanks, roads and schools, and cleaned toilets himself. But many dalit leaders wanted a different political solution: reserved seats in educational institutions and separate electorates, believing political empowerment would resolve their social disabilities. Dr B.R. Ambedkar, who organised the Depressed Classes Association in 1930, demanded separate electorates at the second Round Table Conference. When the British conceded, Gandhi began a fast unto death, believing separate electorates would slow their integration into society. Ambedkar accepted his position, and the Poona Pact of September 1932 gave the Depressed Classes reserved seats in provincial and central legislative councils, to be voted in by the general electorate.",
       "hint": "Why did Ambedkar and Gandhi clash, and what did the Poona Pact settle?",
       "probe": "Why did political leaders differ sharply over the question of separate electorates?",
@@ -4204,7 +5119,7 @@
           "checks": [
             {
               "id": "chk_hist2_dalit_ignored",
-              "criterion": "States that the Congress had long ignored the dalits for fear of offending the sanatanis, the conservative high-caste Hindus.",
+              "criterion": "States that the Congress ignored the dalits because it did not want to offend high-caste Hindus.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the Congress long neglect a group that was not moved by the idea of swaraj, and what did that group begin to call itself?",
@@ -4278,7 +5193,7 @@
           "checks": [
             {
               "id": "chk_hist2_dalit_demand",
-              "criterion": "States that many dalit leaders demanded reserved seats in educational institutions and a separate electorate, believing political empowerment would resolve their social disabilities.",
+              "criterion": "States that many dalit leaders wanted reserved seats or separate electorates, because they believed political power would solve their problems.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did many dalit leaders demand, what did they believe it would solve, and how did that affect their part in the movement?",
@@ -4333,7 +5248,7 @@
           "checks": [
             {
               "id": "chk_hist2_dalit_ambedkar",
-              "criterion": "States that Ambedkar, who organised the Depressed Classes Association in 1930, clashed with Gandhi at the second Round Table Conference by demanding separate electorates for dalits.",
+              "criterion": "States that Ambedkar wanted separate electorates for dalits and clashed with Gandhi over it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who organised dalits in 1930, what did he demand in London, and how did Gandhi react when it was conceded?",
@@ -4355,12 +5270,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "clashe*"
+                    ],
+                    [
+                      "dalit"
+                    ],
+                    [
+                      "ambedk*"
+                    ],
+                    [
+                      "electo*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist2_dalit_fast",
-              "criterion": "States that when the British conceded, Gandhi began a fast unto death, believing separate electorates would slow down dalits' integration into society.",
+              "criterion": "States that Gandhi fasted because he thought separate electorates would keep dalits apart from society.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who organised dalits in 1930, what did he demand in London, and how did Gandhi react when it was conceded?",
@@ -4378,6 +5314,27 @@
                     ],
                     [
                       "integr*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "fasted*"
+                    ],
+                    [
+                      "dalit"
+                    ],
+                    [
+                      "electo*"
+                    ],
+                    [
+                      "apart"
+                    ],
+                    [
+                      "keep"
                     ]
                   ],
                   "lemma": true,
@@ -4407,7 +5364,7 @@
           "checks": [
             {
               "id": "chk_hist2_dalit_poona",
-              "criterion": "States that the Poona Pact of September 1932 gave the Depressed Classes reserved seats in provincial and central legislative councils but to be voted in by the general electorate.",
+              "criterion": "States that the Poona Pact gave the Depressed Classes reserved seats, but everyone in the general electorate would vote for them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What agreement ended the dispute, and what did it give the Depressed Classes?",
@@ -4430,6 +5387,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "poona"
+                    ],
+                    [
+                      "electo*"
+                    ],
+                    [
+                      "pact"
+                    ],
+                    [
+                      "depres*"
+                    ],
+                    [
+                      "seat"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -4504,7 +5483,7 @@
         44,
         45
       ],
-      "conceptHash": "36c07f652952cfba920e9219893dc3bebd4b96c10d8a833c4cb7762ee1b46cef",
+      "conceptHash": "8c6c650ce6619057426dce16c88df632a3e15a71801b827de619874d3324582d",
       "cardText": "Some Muslim political organisations were lukewarm in their response to Civil Disobedience. After the decline of the Non-Cooperation-Khilafat Movement a large section of Muslims felt alienated from the Congress. From the mid-1920s the Congress came to be more visibly associated with openly Hindu religious nationalist groups like the Hindu Mahasabha. As relations worsened, each community organised religious processions with militant fervour, provoking communal clashes and riots, and every riot deepened the distance between the communities. The Congress and the Muslim League tried to renegotiate an alliance in 1927, with the main differences over representation in future assemblies; Jinnah was willing to give up separate electorates if Muslims were assured reserved seats in the Central Assembly and proportional representation in Bengal and Punjab. All hope disappeared at the All Parties Conference in 1928 when M.R. Jayakar of the Hindu Mahasabha opposed compromise. By the time Civil Disobedience started there was suspicion and distrust, and many Muslims feared the culture and identity of minorities would be submerged under a Hindu majority.",
       "hint": "Why did many Muslims hold back from Civil Disobedience?",
       "probe": "Why did large sections of Muslims not respond to the call of Civil Disobedience?",
@@ -4531,7 +5510,7 @@
           "checks": [
             {
               "id": "chk_hist2_mus_alienated",
-              "criterion": "States that after the decline of the Non-Cooperation-Khilafat Movement a large section of Muslims felt alienated from the Congress.",
+              "criterion": "States that many Muslims began to feel that the Congress was not for them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did some Muslim organisations respond, and why did many Muslims feel distant from the Congress?",
@@ -4584,7 +5563,7 @@
           "checks": [
             {
               "id": "chk_hist2_mus_riots",
-              "criterion": "States that religious processions with militant fervour provoked communal clashes and riots, and every riot deepened the distance between the communities.",
+              "criterion": "States that religious processions led to riots, and each riot pushed the two communities further apart.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did worsening Hindu-Muslim relations show up in cities, and what did each riot do?",
@@ -4603,6 +5582,28 @@
                     [
                       "clash",
                       "clashe"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "two",
+                      "2"
+                    ],
+                    [
+                      "riot"
+                    ],
+                    [
+                      "pushed*"
+                    ],
+                    [
+                      "apart"
+                    ],
+                    [
+                      "furthe*"
                     ]
                   ],
                   "lemma": true,
@@ -4680,14 +5681,60 @@
               "criterion": "States that Jinnah was willing to give up separate electorates if Muslims were assured reserved seats in the Central Assembly and proportional representation in Bengal and Punjab.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did many Muslims hold back from Civil Disobedience?"
+              "followUp": "Why did many Muslims hold back from Civil Disobedience?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "jinnah*"
+                    ],
+                    [
+                      "propor*"
+                    ],
+                    [
+                      "punjab*"
+                    ],
+                    [
+                      "assure*"
+                    ],
+                    [
+                      "willin*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_mus_jayakar",
               "criterion": "States that hope of resolving the issue disappeared at the 1928 All Parties Conference when M.R. Jayakar of the Hindu Mahasabha opposed compromise.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did many Muslims hold back from Civil Disobedience?"
+              "followUp": "Why did many Muslims hold back from Civil Disobedience?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1928"
+                    ],
+                    [
+                      "jayaka*"
+                    ],
+                    [
+                      "mahasa*"
+                    ],
+                    [
+                      "compro*"
+                    ],
+                    [
+                      "hope"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4710,7 +5757,7 @@
           "checks": [
             {
               "id": "chk_hist2_mus_distrust",
-              "criterion": "States that when Civil Disobedience started there was suspicion and distrust between communities, so large sections of Muslims could not respond to the call for a united struggle.",
+              "criterion": "States that Hindus and Muslims did not trust each other, so many Muslims did not join the united struggle.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the atmosphere between communities when the movement began, and what did Muslim leaders fear for minorities?",
@@ -4737,7 +5784,7 @@
             },
             {
               "id": "chk_hist2_mus_fear",
-              "criterion": "States that many Muslims feared the culture and identity of minorities would be submerged under the domination of a Hindu majority.",
+              "criterion": "States that many Muslims feared their culture and identity would be lost under a Hindu majority.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the atmosphere between communities when the movement began, and what did Muslim leaders fear for minorities?",
@@ -4752,6 +5799,27 @@
                     ],
                     [
                       "minori*"
+                    ],
+                    [
+                      "hindu"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "feared*"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "muslim*"
+                    ],
+                    [
+                      "majori*"
                     ],
                     [
                       "hindu"
@@ -4816,7 +5884,7 @@
       "sourcePages": [
         46
       ],
-      "conceptHash": "ad4076dfc1db6743e7f185f3327667ccbd43ecd245e3102a400e276350d58002",
+      "conceptHash": "25fcc925bf84ca22406ebc7ace1329b233289c2c911881ead3b406065fa7a854",
       "cardText": "Nationalism spreads when people begin to believe that they are all part of the same nation and discover some unity that binds them together. This sense of collective belonging came partly through the experience of united struggles, but there were also a variety of cultural processes through which nationalism captured people's imagination. History and fiction, folklore and songs, popular prints and symbols all played a part in the making of nationalism.",
       "hint": "Besides united struggle, what helped people feel part of one nation?",
       "probe": "How did a sense of collective belonging develop among people of different communities, regions and languages?",
@@ -4841,7 +5909,7 @@
           "checks": [
             {
               "id": "chk_hist2_belong_belief",
-              "criterion": "States that nationalism spreads when people believe they are all part of the same nation and discover some unity that binds them together.",
+              "criterion": "States that nationalism spreads when people feel they all belong to one nation.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "When does nationalism spread among people?",
@@ -4860,6 +5928,28 @@
                     ],
                     [
                       "discov*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "nation*"
+                    ],
+                    [
+                      "spread*"
+                    ],
+                    [
+                      "feel"
+                    ],
+                    [
+                      "belong*"
+                    ],
+                    [
+                      "one",
+                      "1"
                     ]
                   ],
                   "lemma": true,
@@ -4886,7 +5976,7 @@
           "checks": [
             {
               "id": "chk_hist2_belong_struggle",
-              "criterion": "States that the sense of collective belonging came partly through the experience of united struggles.",
+              "criterion": "States that people began to feel they were one nation partly by struggling together.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
@@ -4904,6 +5994,29 @@
                     ],
                     [
                       "united*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "partly*",
+                      "partlie"
+                    ],
+                    [
+                      "feel"
+                    ],
+                    [
+                      "strugg*"
+                    ],
+                    [
+                      "began"
                     ]
                   ],
                   "lemma": true,
@@ -4932,24 +6045,97 @@
           "checks": [
             {
               "id": "chk_hist2_belong_culture_1",
-              "criterion": "Names history and fiction as a cultural process that built a sense of belonging.",
+              "criterion": "Names history and stories as things that made people feel one nation.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "histor*"
+                    ],
+                    [
+                      "story",
+                      "storie"
+                    ],
+                    [
+                      "feel"
+                    ],
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "nation*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_belong_culture_2",
-              "criterion": "Names folklore and songs as a cultural process that built a sense of belonging.",
+              "criterion": "Names folk tales and songs as things that made people feel one nation.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "tale"
+                    ],
+                    [
+                      "song"
+                    ],
+                    [
+                      "feel"
+                    ],
+                    [
+                      "folk"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_belong_culture_3",
-              "criterion": "Names popular prints and symbols as a cultural process that built a sense of belonging.",
+              "criterion": "Names pictures, prints and symbols as things that made people feel one nation.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?"
+              "followUp": "Apart from shared struggles, what helped nationalism capture people's imagination?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "pictur*"
+                    ],
+                    [
+                      "print"
+                    ],
+                    [
+                      "feel"
+                    ],
+                    [
+                      "symbol*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4988,7 +6174,7 @@
       "sourcePages": [
         47
       ],
-      "conceptHash": "c78d26991c38ddc810083466214b9e546f0136dbcd5942011ec04818caca3f0c",
+      "conceptHash": "02760497d996fa55ddbc48aa67102489f407eef07f318939e309be12aee52122",
       "cardText": "The identity of the nation is most often symbolised in a figure or image. It was in the twentieth century, with the growth of nationalism, that the identity of India came to be visually associated with the image of Bharat Mata. The image was first created by Bankim Chandra Chattopadhyay, who in the 1870s wrote Vande Mataram as a hymn to the motherland; it was later included in his novel Anandamath and widely sung during the Swadeshi movement in Bengal. Moved by the Swadeshi movement, Abanindranath Tagore painted his famous image of Bharat Mata as an ascetic figure, calm, composed, divine and spiritual. The image later acquired many forms in popular prints, and devotion to this mother figure came to be seen as evidence of one's nationalism.",
       "hint": "Who first created the image of Bharat Mata, and how did Abanindranath Tagore portray her?",
       "probe": "How did the image of Bharat Mata develop as a symbol of Indian nationalism?",
@@ -5015,7 +6201,7 @@
           "checks": [
             {
               "id": "chk_hist2_bm_symbol",
-              "criterion": "States that the identity of the nation is most often symbolised in a figure or image that helps people identify with it, and India came to be visually associated with Bharat Mata in the twentieth century.",
+              "criterion": "States that a nation is often shown as a figure people can identify with, and India was shown as Bharat Mata.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How is the identity of a nation often shown, and when did India come to be associated with a mother figure?",
@@ -5033,6 +6219,27 @@
                     ],
                     [
                       "bharat*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "figure*"
+                    ],
+                    [
+                      "mata"
+                    ],
+                    [
+                      "bharat*"
+                    ],
+                    [
+                      "shown"
+                    ],
+                    [
+                      "often"
                     ]
                   ],
                   "lemma": true,
@@ -5063,7 +6270,7 @@
           "checks": [
             {
               "id": "chk_hist2_bm_bankim",
-              "criterion": "States that Bankim Chandra Chattopadhyay first created the image, writing Vande Mataram as a hymn to the motherland in the 1870s.",
+              "criterion": "States that Bankim Chandra first created the image of the motherland and wrote Vande Mataram.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who first created the image through a hymn, and where was it later included and sung?",
@@ -5081,6 +6288,27 @@
                     ],
                     [
                       "image"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "first"
+                    ],
+                    [
+                      "bankim*"
+                    ],
+                    [
+                      "vande"
+                    ],
+                    [
+                      "matara*"
+                    ],
+                    [
+                      "wrote"
                     ]
                   ],
                   "lemma": true,
@@ -5116,7 +6344,7 @@
           "checks": [
             {
               "id": "chk_hist2_bm_tagore",
-              "criterion": "States that Abanindranath Tagore painted his famous image of Bharat Mata as an ascetic figure, calm, composed, divine and spiritual.",
+              "criterion": "States that Abanindranath Tagore painted Bharat Mata as calm and holy.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who painted the famous image, and how was Bharat Mata portrayed?",
@@ -5134,6 +6362,28 @@
                     ],
                     [
                       "compos*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "abanin*"
+                    ],
+                    [
+                      "holy",
+                      "holie"
+                    ],
+                    [
+                      "calm"
+                    ],
+                    [
+                      "tagore*"
+                    ],
+                    [
+                      "mata"
                     ]
                   ],
                   "lemma": true,
@@ -5228,7 +6478,7 @@
         47,
         48
       ],
-      "conceptHash": "5f8664c30351f4f371b87201330680cf8251ad0c05fc0c42e884b69014606280",
+      "conceptHash": "d055b2515aa0796902a7d79fe359faba26b8ba783338008974765bdb034eb55e",
       "cardText": "Ideas of nationalism also developed through a movement to revive Indian folklore. In the late nineteenth century nationalists began recording folk tales sung by bards and toured villages to gather folk songs and legends, believing they gave a true picture of traditional culture that outside forces had damaged; preserving the folk tradition was essential to discover one's national identity and restore pride in the past. Rabindranath Tagore collected ballads, nursery rhymes and myths in Bengal, and Natesa Sastri published a four-volume collection of Tamil folk tales in Madras. Leaders became aware of icons and symbols: during the Swadeshi movement a tricolour flag with eight lotuses and a crescent moon was designed, and by 1921 Gandhi had designed the Swaraj flag, a tricolour with a spinning wheel representing self-help. Indians also reinterpreted history to counter the British view that they were backward and primitive, looking to the glorious achievements of ancient times followed by decline under colonisation. But glorifying a Hindu past and Hindu iconography left people of other communities feeling left out. By the end of the nineteenth century many Indians began feeling that to instill a sense of pride in the nation, Indian history had to be thought about differently. The British saw Indians as backward and primitive, incapable of governing themselves. In response, Indians began looking into the past to discover India’s great achievements.",
       "hint": "How did folklore, flags and history help build national pride, and what was the problem with Hindu imagery?",
       "probe": "How did folklore, flags and reinterpreted history create a feeling of nationalism, and what problems did they carry?",
@@ -5256,7 +6506,7 @@
           "checks": [
             {
               "id": "chk_hist2_folk_revive",
-              "criterion": "States that nationalists recorded folk tales and gathered folk songs and legends, believing they gave a true picture of traditional culture damaged by outside forces.",
+              "criterion": "States that nationalists collected folk tales and songs because they showed the true culture of the country.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did nationalists in the late nineteenth century do with tales and songs of the people, and why?",
@@ -5274,6 +6524,27 @@
                     ],
                     [
                       "folk"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "tale"
+                    ],
+                    [
+                      "song"
+                    ],
+                    [
+                      "showed*"
+                    ],
+                    [
+                      "folk"
+                    ],
+                    [
+                      "true"
                     ]
                   ],
                   "lemma": true,
@@ -5332,7 +6603,31 @@
               "criterion": "States that Rabindranath Tagore collected ballads, nursery rhymes and myths in Bengal, or that Natesa Sastri published a four-volume collection of Tamil folk tales in Madras.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How did folklore, flags and history help build national pride, and what was the problem with Hindu imagery?"
+              "followUp": "How did folklore, flags and history help build national pride, and what was the problem with Hindu imagery?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "four",
+                      "4"
+                    ],
+                    [
+                      "rabind*"
+                    ],
+                    [
+                      "nurser*"
+                    ],
+                    [
+                      "natesa*"
+                    ],
+                    [
+                      "rhyme"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5365,7 +6660,7 @@
             },
             {
               "id": "chk_hist2_flag_swaraj",
-              "criterion": "States that by 1921 Gandhi had designed the Swaraj flag, a tricolour with a spinning wheel representing self-help.",
+              "criterion": "States that Gandhi designed the Swaraj flag with a spinning wheel, which stands for self-help.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Describe the flags designed during the national movement and what their symbols stood for.",
@@ -5383,6 +6678,27 @@
                     ],
                     [
                       "self"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "flag"
+                    ],
+                    [
+                      "stand"
+                    ],
+                    [
+                      "wheel"
+                    ],
+                    [
+                      "spinni*"
+                    ],
+                    [
+                      "swaraj*"
                     ]
                   ],
                   "lemma": true,
@@ -5418,7 +6734,7 @@
           "checks": [
             {
               "id": "chk_hist2_hist_british",
-              "criterion": "States that the British saw Indians as backward and primitive, incapable of governing themselves.",
+              "criterion": "States that the British thought Indians were backward and could not rule themselves.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did the British view Indians, and how did Indians respond by looking at their past?",
@@ -5588,7 +6904,7 @@
       "sourcePages": [
         49
       ],
-      "conceptHash": "45922fa5791b8b52ad9a86ccd665eb4c2ab71aaf7c49bf4748642a310dfd3ee5",
+      "conceptHash": "78b81628c8ec5819f8727f6ad777c2bc580b557bb5b192645fac09545df4cfbc",
       "cardText": "A growing anger against the colonial government was bringing together various groups and classes of Indians into a common struggle for freedom in the first half of the twentieth century. The Congress under Mahatma Gandhi tried to channel people's grievances into organised movements for independence and to forge national unity. But diverse groups participated with varied aspirations and expectations, and as their grievances were wide-ranging, freedom from colonial rule meant different things to different people. The Congress continuously attempted to resolve differences and ensure that the demands of one group did not alienate another, which is precisely why the unity within the movement often broke down. The high points of nationalist unity were followed by phases of disunity and inner conflict; what was emerging was a nation with many voices wanting freedom from colonial rule.",
       "hint": "Why did the unity of the national movement often break down?",
       "probe": "Why did the unity within the national movement often break down, and what kind of nation was emerging?",
@@ -5615,7 +6931,7 @@
           "checks": [
             {
               "id": "chk_hist2_conc_anger",
-              "criterion": "States that growing anger against the colonial government brought various groups and classes of Indians into a common struggle for freedom.",
+              "criterion": "States that anger against colonial rule brought different groups of Indians together to fight for freedom.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What brought different groups of Indians together, and what did the Congress under Gandhi try to do with their grievances?",
@@ -5634,6 +6950,27 @@
                     [
                       "class",
                       "classe"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "anger"
+                    ],
+                    [
+                      "fight"
+                    ],
+                    [
+                      "brough*"
+                    ],
+                    [
+                      "freedo*"
+                    ],
+                    [
+                      "coloni*"
                     ]
                   ],
                   "lemma": true,
@@ -5669,10 +7006,33 @@
           "checks": [
             {
               "id": "chk_hist2_conc_varied",
-              "criterion": "States that diverse groups and classes participated with varied aspirations, and as their grievances were wide-ranging freedom meant different things to different people.",
+              "criterion": "States that different groups joined the movement with different hopes, so freedom meant different things to them.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did the idea of freedom not mean the same to every group that joined?"
+              "followUp": "Why did the idea of freedom not mean the same to every group that joined?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "hope"
+                    ],
+                    [
+                      "meant"
+                    ],
+                    [
+                      "joined*"
+                    ],
+                    [
+                      "freedo*"
+                    ],
+                    [
+                      "group"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5696,14 +7056,39 @@
           "checks": [
             {
               "id": "chk_hist2_conc_breakdown",
-              "criterion": "States that the Congress tried to resolve differences without alienating any group, yet the unity within the movement often broke down.",
+              "criterion": "States that the Congress tried to keep all groups happy, but the unity often broke down.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did the Congress continuously try to do about differences, and what kind of nation was emerging?"
+              "followUp": "What did the Congress continuously try to do about differences, and what kind of nation was emerging?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "happy",
+                      "happie"
+                    ],
+                    [
+                      "broke"
+                    ],
+                    [
+                      "tried"
+                    ],
+                    [
+                      "unity",
+                      "unitie"
+                    ],
+                    [
+                      "congre*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist2_conc_voices",
-              "criterion": "States that what was emerging was a nation with many voices wanting freedom from colonial rule.",
+              "criterion": "States that India was becoming a nation with many voices that all wanted freedom.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the Congress continuously try to do about differences, and what kind of nation was emerging?",
@@ -5721,6 +7106,27 @@
                     ],
                     [
                       "freedo*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "voice"
+                    ],
+                    [
+                      "becomi*"
+                    ],
+                    [
+                      "freedo*"
+                    ],
+                    [
+                      "nation*"
                     ]
                   ],
                   "lemma": true,
@@ -5779,7 +7185,7 @@
       "sourcePages": [
         49
       ],
-      "conceptHash": "e5995355da5210f076fdf708ae99133df98228234d7ab758d46907a907bbd19e",
+      "conceptHash": "417256ec0229533668bc93561657429d8f7ab56030ff2bf802060c2cf1593a0f",
       "cardText": "The failure of the Cripps Mission and the effects of World War II created widespread discontentment in India. This led Gandhi to launch a movement calling for complete withdrawal of the British from India. The Congress Working Committee, meeting in Wardha on 14 July 1942, passed the historic Quit India resolution demanding the immediate transfer of power to Indians. On 8 August 1942 in Bombay, the All India Congress Committee endorsed the resolution, which called for a non-violent mass struggle on the widest possible scale, and Gandhi delivered the famous Do or Die speech. The movement almost brought the state machinery to a standstill in large parts of the country, with students, workers and peasants and leaders and women participating. The British responded with much force, yet it took more than a year to suppress the movement.",
       "hint": "What caused the Quit India Movement and what did the resolution demand?",
       "probe": "What was the Quit India Movement?",
@@ -5806,7 +7212,7 @@
           "checks": [
             {
               "id": "chk_hist2_quit_cause",
-              "criterion": "States that the failure of the Cripps Mission and the effects of World War II created widespread discontentment, leading Gandhi to call for complete withdrawal of the British.",
+              "criterion": "States that the Cripps Mission failed and the war caused anger, so Gandhi asked the British to leave India.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What led Gandhi to launch a new movement in the Second World War period, and what did it demand?",
@@ -5824,6 +7230,27 @@
                     ],
                     [
                       "widesp*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "cripp"
+                    ],
+                    [
+                      "anger"
+                    ],
+                    [
+                      "asked"
+                    ],
+                    [
+                      "failed*"
+                    ],
+                    [
+                      "missio*"
                     ]
                   ],
                   "lemma": true,
@@ -5854,7 +7281,7 @@
           "checks": [
             {
               "id": "chk_hist2_quit_resolution",
-              "criterion": "States that the Congress Working Committee passed the Quit India resolution at Wardha on 14 July 1942 demanding the immediate transfer of power to Indians.",
+              "criterion": "States that the Quit India resolution asked the British to hand over power to Indians at once.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where did the Working Committee pass the resolution, what did it demand, and what famous speech did Gandhi give when the All India Congress Committee endorsed it?",
@@ -5873,6 +7300,27 @@
                     [
                       "july",
                       "julie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "quit"
+                    ],
+                    [
+                      "asked"
+                    ],
+                    [
+                      "resolu*"
+                    ],
+                    [
+                      "once"
+                    ],
+                    [
+                      "britis*"
                     ]
                   ],
                   "lemma": true,

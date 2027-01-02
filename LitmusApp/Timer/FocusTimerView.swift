@@ -51,6 +51,9 @@ public struct FocusTimerView: View {
     @Environment(\.appReduceMotion) private var reduceMotion
     /// On a phone the topic is set smaller so a long one wraps in full beside the coin badge instead of ending in an ellipsis.
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    /// An iPhone on its side is too short for the track and the control card one above the other: the card goes beside the track
+    private var isSideways: Bool { verticalSizeClass == .compact && !DeviceKind.isDuo }
 
     /// The checkpoint coin: 0 none, 1 below the screen, 2 in the middle, 3 on its way to the badge.
     @State private var coinStage = 0
@@ -426,54 +429,31 @@ public struct FocusTimerView: View {
                 VStack(spacing: 0) {
                     // Top Bar Row: Header Info & Coin Balance
                     topHeaderRow
-                        .padding(.horizontal, geo.safeAreaInsets.leading + 32)
-                        .padding(.top, 8)
+                        .padding(.horizontal, isSideways ? 16 : geo.safeAreaInsets.leading + 32)
+                        .padding(.top, isSideways ? 0 : 8)
 
-                    Spacer(minLength: 8)
-
-                    // Track Canvas with Car, Progress Trail, and Center Digital Timer
-                    ZStack {
-                        // 1. Circuit Track Rendering
-                        circuitTrackView(size: trackSize(in: geo.size))
-                            .frame(width: trackSize(in: geo.size).width, height: trackSize(in: geo.size).height)
-
-                        // 2. Lap Progress Text (Upper Right)
-                        VStack {
-                            HStack {
-                                Spacer()
-                                Text("Lap 1/1 · \(Int(displayProgress * 100))% complete")
-                                    .scaledFont(size: 13, weight: .bold)
-                                    .foregroundStyle(Color(white: 0.55))
-                                    .contentTransition(.numericText())
-                                    .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: Int(displayProgress * 100))
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .padding(.trailing, 24)
-                                    .padding(.top, 12)
-                            }
-                            Spacer()
+                    if isSideways {
+                        HStack(spacing: 0) {
+                            trackArea(in: geo.size)
+                            timerControlPanel(isShort: true, isWide: false)
                         }
+                        .padding(.horizontal, 16)
+                        .frame(maxHeight: .infinity)
+                    } else {
+                        Spacer(minLength: 8)
 
-                        // 3. Center Digital Countdown Timer (Figma 679:3566)
-                        VStack(spacing: 6) {
-                            Text(timeRemainingFormatted)
-                                .font(.system(size: 76, weight: .regular).monospacedDigit())
-                                .foregroundStyle(Color.white)
-                                .contentTransition(.numericText(countsDown: true))
-                                .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: focusSecondsRemaining)
-                        }
+                        trackArea(in: geo.size)
+
+                        Spacer(minLength: 12)
+
+                        // Floating Bottom Glass Panel: "Timer Control"
+                        // The closed Duo held upright: the card is as wide as the header above it and sits at the foot
+                        let wide = DeviceKind.isDuo && sizeClass == .compact && geo.size.height > geo.size.width
+                        timerControlPanel(isShort: DeviceKind.isDuo && geo.size.width > geo.size.height, isWide: wide)
+                            // Beside the Duo's side bar the card would otherwise run into the screen's left edge
+                            .padding(.horizontal, wide ? geo.safeAreaInsets.leading + 32 : DeviceKind.isDuo ? 12 : 0)
+                            .padding(.bottom, wide || DeviceKind.isDuo && geo.size.width > geo.size.height ? 12 : max(geo.safeAreaInsets.bottom, 20) + 12)
                     }
-                    .frame(maxWidth: .infinity)
-
-                    Spacer(minLength: 12)
-
-                    // Floating Bottom Glass Panel: "Timer Control"
-                    // The closed Duo held upright: the card is as wide as the header above it and sits at the foot
-                    let wide = DeviceKind.isDuo && sizeClass == .compact && geo.size.height > geo.size.width
-                    timerControlPanel(isShort: DeviceKind.isDuo && geo.size.width > geo.size.height, isWide: wide)
-                        // Beside the Duo's side bar the card would otherwise run into the screen's left edge
-                        .padding(.horizontal, wide ? geo.safeAreaInsets.leading + 32 : DeviceKind.isDuo ? 12 : 0)
-                        .padding(.bottom, wide || DeviceKind.isDuo && geo.size.width > geo.size.height ? 12 : max(geo.safeAreaInsets.bottom, 20) + 12)
                 }
 
                 // The checkpoint coin pops up from below, shows +1 in the middle, then flies to the coin badge
@@ -527,6 +507,43 @@ public struct FocusTimerView: View {
                 onFinishLap()
             }
         }
+    }
+
+    /// The circuit with the car, the lap's progress and the time left
+    private func trackArea(in screen: CGSize) -> some View {
+        // Track Canvas with Car, Progress Trail, and Center Digital Timer
+        ZStack {
+            // 1. Circuit Track Rendering
+            circuitTrackView(size: trackSize(in: screen))
+                .frame(width: trackSize(in: screen).width, height: trackSize(in: screen).height)
+
+            // 2. Lap Progress Text (Upper Right)
+            VStack {
+                HStack {
+                    Spacer()
+                    Text("Lap 1/1 · \(Int(displayProgress * 100))% complete")
+                        .scaledFont(size: 13, weight: .bold)
+                        .foregroundStyle(Color(white: 0.55))
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: Int(displayProgress * 100))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .padding(.trailing, 24)
+                        .padding(.top, 12)
+                }
+                Spacer()
+            }
+
+            // 3. Center Digital Countdown Timer (Figma 679:3566)
+            VStack(spacing: 6) {
+                Text(timeRemainingFormatted)
+                    .font(.system(size: isSideways ? 56 : 76, weight: .regular).monospacedDigit())
+                    .foregroundStyle(Color.white)
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: focusSecondsRemaining)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Top Header Row (Figma 679:3566)
@@ -586,6 +603,11 @@ public struct FocusTimerView: View {
     // MARK: - Clean, Minimal Track Canvas for Focus (Figma 679:3566 Parity)
     /// The circuit keeps the proportions it has in the design, as large as the screen allows.
     private func trackSize(in screen: CGSize) -> CGSize {
+        // Beside the track stands the control card
+        if isSideways {
+            let height = max(0, min(screen.height * 0.56, (screen.width - 440) / circuitAspect))
+            return CGSize(width: height * circuitAspect, height: height)
+        }
         // The open Duo is short: a smaller track keeps the control card off the checkpoint labels
         let share = DeviceKind.isDuo && screen.width > screen.height ? 0.44 : 0.54
         let height = max(0, min(screen.height * share, (screen.width - 96) / circuitAspect))
@@ -805,7 +827,7 @@ public struct FocusTimerView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.horizontal, isWide ? 20 : 48)
+        .padding(.horizontal, isWide ? 20 : isSideways ? 24 : 48)
         .padding(.vertical, isShort ? 12 : 22)
         .frame(maxWidth: isWide ? .infinity : nil)
         .background(

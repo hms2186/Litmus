@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Economics_10_ch3.json",
-  "sourceSha256": "b4574f6260e442cf75f756822bed6c6cd073553fd6d124ca9e46b4e9b3f601e4",
+  "sourceSha256": "89d9fadff28a0445adcfa62bac14fde782a6e2869301456405c99f1fe36307c0",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -56,7 +56,7 @@
         39,
         40
       ],
-      "conceptHash": "66c36648a31f8485fd4646728a278480bfa8fc123e29aa5d809c10fb85ea65fe",
+      "conceptHash": "48ff24c58faca824f8055fe3c86ac7c415bba1854c1037ab37c296ef37278756",
       "cardText": "A person holding money can easily exchange it for any commodity or service. Without money, a shoe manufacturer who wants wheat would have to find a farmer who both sells wheat and wants to buy shoes: both parties must agree to sell and buy each other's commodities. This is the double coincidence of wants, an essential feature of a barter system. Money provides the crucial intermediate step and eliminates the need for it: the shoe manufacturer only needs a buyer for his shoes. Since money acts as an intermediate in exchange, it is called a medium of exchange.",
       "hint": "What does the shoe manufacturer need to find if there is no money? What changes with money?",
       "probe": "How does money solve the problem of double coincidence of wants? Explain with an example.",
@@ -83,7 +83,7 @@
           "checks": [
             {
               "id": "chk_eco3_double_coincidence",
-              "criterion": "Explains double coincidence of wants: both parties must want to sell and buy each other's goods, which is an essential feature of barter.",
+              "criterion": "States that double coincidence of wants means each person must have what the other wants, as in barter.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What problem would a shoe maker who wants wheat face if there were no money?",
@@ -128,7 +128,7 @@
           "checks": [
             {
               "id": "chk_eco3_medium_of_exchange",
-              "criterion": "Explains that money acts as an intermediate in the exchange process, eliminating the need for double coincidence of wants, and so is called a medium of exchange.",
+              "criterion": "Explains that money stands in between in an exchange, so people do not need a double coincidence of wants.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does money get rid of that problem?",
@@ -220,7 +220,7 @@
       "sourcePages": [
         40
       ],
-      "conceptHash": "cc3bf0ae212a2ac8f804768aceadf94dc89552b5a60996ae1178371f74d0b972",
+      "conceptHash": "b07bfd28b72feff1369236cb15d84af76a565a248c236b7127d1285896b6b8e0",
       "cardText": "Before coins, Indians used grains and cattle as money, then gold, silver and copper coins. Modern currency, paper notes and coins, is not made of precious metal and has no use of its own. It is accepted as a medium of exchange because it is authorised by the government. In India, the Reserve Bank of India issues currency notes on behalf of the central government, and no other individual or organisation may issue currency. The law makes the rupee a medium of payment that cannot be refused in India, so the rupee is widely accepted.",
       "hint": "A paper note has no use of its own. Why does everyone accept it?",
       "probe": "Why is modern paper currency accepted as a medium of exchange?",
@@ -325,10 +325,34 @@
           "checks": [
             {
               "id": "chk_eco3_rbi_issues",
-              "criterion": "States that the Reserve Bank of India issues currency notes on behalf of the central government, and no one else may issue currency.",
+              "criterion": "States that only the Reserve Bank of India issues currency notes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who issues currency notes in India, and can anyone refuse to accept the rupee?"
+              "followUp": "Who issues currency notes in India, and can anyone refuse to accept the rupee?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "issue"
+                    ],
+                    [
+                      "reserv*"
+                    ],
+                    [
+                      "bank"
+                    ],
+                    [
+                      "curren*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco3_cannot_refuse",
@@ -405,7 +429,7 @@
         41,
         42
       ],
-      "conceptHash": "5abfb908a6ae84b5bbac02a596234703cf7ab902286c3f2e8ada467cd6256872",
+      "conceptHash": "c67d86fb86004e6c8076543eaae216930690518f1dc6b7d5cefb37f7ad9d1aa6",
       "cardText": "People deposit extra cash with banks, which keep it safe and pay interest. Since these deposits can be withdrawn on demand, they are called demand deposits. A cheque is a paper instructing the bank to pay a specific amount from the person's account to the person named on it, so payments can be settled without cash, as when M. Salim pays his leather supplier. Since demand deposits are widely accepted as a means of payment, along with currency, they constitute money in the modern economy. Modern forms of money are closely linked to the banking system.",
       "hint": "How can Salim pay his leather supplier without handing over any cash?",
       "probe": "What are demand deposits, and why are they considered money?",
@@ -432,7 +456,7 @@
           "checks": [
             {
               "id": "chk_eco3_demand_deposit_def",
-              "criterion": "Explains demand deposits: money deposited in bank accounts that earns interest and can be withdrawn on demand.",
+              "criterion": "States that demand deposits are money kept in a bank that can be taken out when needed.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do people put money in banks, and when can they take it out?",
@@ -447,6 +471,27 @@
                     ],
                     [
                       "withdr*"
+                    ],
+                    [
+                      "bank"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "kept"
+                    ],
+                    [
+                      "needed*"
+                    ],
+                    [
+                      "deposi*"
+                    ],
+                    [
+                      "taken"
                     ],
                     [
                       "bank"
@@ -477,7 +522,7 @@
           "checks": [
             {
               "id": "chk_eco3_cheque_def",
-              "criterion": "Defines a cheque as a paper instructing the bank to pay a specific amount from the person's account to the person named, allowing payment without cash.",
+              "criterion": "Defines a cheque as a paper telling the bank to pay a certain amount from one person's account to another person.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is a cheque, and how does it let people pay without cash?",
@@ -492,6 +537,29 @@
                     ],
                     [
                       "paper"
+                    ],
+                    [
+                      "accoun*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "tellin*"
+                    ],
+                    [
+                      "cheque*"
+                    ],
+                    [
+                      "pay",
+                      "paie"
                     ],
                     [
                       "accoun*"
@@ -623,7 +691,7 @@
       "sourcePages": [
         42
       ],
-      "conceptHash": "a0ba23462adcc0d8c10b6661df674feb02f2ac5bb39b8475e7b4772dbdadf475",
+      "conceptHash": "bfa433b3620b38fcbd10fc358095ff1e23fbb4c282c5a687921b35c7fff5b2cc",
       "cardText": "Banks keep only a small proportion of their deposits as cash, about 5 per cent in India these days, to pay depositors who withdraw money on any day; since only some depositors come on a given day, this is enough. Banks use the major portion of deposits to extend loans. In this way, banks mediate between those who have surplus funds (depositors) and those who need funds (borrowers). Banks charge a higher interest rate on loans than they pay on deposits, and this difference is their main source of income.",
       "hint": "Where does most of the money you deposit in a bank go? How does the bank earn?",
       "probe": "How do banks mediate between those who have surplus money and those who need money?",
@@ -650,7 +718,7 @@
           "checks": [
             {
               "id": "chk_eco3_small_cash",
-              "criterion": "States that banks keep only a small proportion of deposits as cash (about 5 per cent) because only some depositors withdraw money on any day.",
+              "criterion": "States that banks keep only a small part of the deposits as cash, because not everyone takes out money on the same day.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What share of their deposits do banks keep in hand, and why?",
@@ -701,7 +769,7 @@
           "checks": [
             {
               "id": "chk_eco3_extend_loans",
-              "criterion": "States that banks use the major portion of deposits to give loans, mediating between depositors with surplus funds and borrowers who need funds.",
+              "criterion": "States that banks use most of the deposits to give loans to people who need money.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do banks do with most of the money people deposit?",
@@ -719,6 +787,28 @@
                     ],
                     [
                       "borrow*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "loan"
+                    ],
+                    [
+                      "deposi*"
+                    ],
+                    [
+                      "bank"
+                    ],
+                    [
+                      "money",
+                      "moneie"
                     ]
                   ],
                   "lemma": true,
@@ -746,7 +836,7 @@
           "checks": [
             {
               "id": "chk_eco3_interest_difference",
-              "criterion": "Explains that banks charge higher interest on loans than they pay on deposits, and this difference is their main source of income.",
+              "criterion": "States that banks take more interest on loans than they pay on deposits, and this is their income.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do banks earn their income from deposits and loans?",
@@ -764,6 +854,28 @@
                     ],
                     [
                       "income*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "pay",
+                      "paie"
+                    ],
+                    [
+                      "income*"
+                    ],
+                    [
+                      "loan"
+                    ],
+                    [
+                      "deposi*"
                     ]
                   ],
                   "lemma": true,
@@ -836,7 +948,7 @@
         43,
         44
       ],
-      "conceptHash": "841353a92234030a07fe9aeea5db7fd343edba2db2a8df894c15551677aacca8",
+      "conceptHash": "313833161c1f2cc796b0ef73637cf5012dc0bb63096ee9f39f0bf944db841b06",
       "cardText": "Credit (loan) is an agreement in which the lender supplies the borrower with money, goods or services in return for the promise of future payment. Salim, a shoe manufacturer, borrows to meet the working capital needs of a festival order, delivers on time, makes a profit and repays: credit plays a vital and positive role. Swapna, a small farmer, borrows from a moneylender for groundnut, but pests destroy her crop; the debt grows and she must sell part of her land. This is a debt-trap. Whether credit is useful depends on the risks in the situation and whether there is support in case of loss.",
       "hint": "Both Salim and Swapna borrowed. Why did one gain and the other lose land?",
       "probe": "How can credit help one borrower but push another into a debt-trap?",
@@ -907,10 +1019,33 @@
           "checks": [
             {
               "id": "chk_eco3_positive_credit",
-              "criterion": "Explains how credit helped Salim meet working capital needs, complete production on time and increase earnings: a positive role.",
+              "criterion": "States that credit helped Salim finish his work on time and earn more.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did credit help Salim's business?"
+              "followUp": "How did credit help Salim's business?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "salim"
+                    ],
+                    [
+                      "earn"
+                    ],
+                    [
+                      "finish*"
+                    ],
+                    [
+                      "credit*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -933,7 +1068,7 @@
           "checks": [
             {
               "id": "chk_eco3_debt_trap",
-              "criterion": "Explains a debt-trap, for example Swapna's crop failing so she cannot repay, the debt grows and she sells part of her land, leaving her worse off.",
+              "criterion": "Explains a debt-trap: a person cannot repay a loan, the debt grows, and they end up worse off than before.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to Swapna after she took a loan, and why?"
@@ -960,7 +1095,7 @@
           "checks": [
             {
               "id": "chk_eco3_depends_on_risk",
-              "criterion": "Concludes that whether credit is useful depends on the risks in the situation and whether there is support in case of loss.",
+              "criterion": "States that whether credit is useful depends on the risk and whether there is help if there is a loss.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What decides whether credit will help a rural borrower or harm them?",
@@ -1051,7 +1186,7 @@
         44,
         45
       ],
-      "conceptHash": "557c194f28974c5262c23a5dfdfad787e3c8bb9b2f414c17dfcdddaaa11141b5",
+      "conceptHash": "7e96c75528f969c5f07d5331f7e05625183d5abf74968e3f6fdb7d5988aa7cf7",
       "cardText": "Every loan agreement specifies an interest rate that the borrower pays along with repaying the principal. Lenders may also demand collateral: an asset the borrower owns, such as land, a building, a vehicle, livestock or bank deposits, used as a guarantee until the loan is repaid. If the borrower fails to repay, the lender can sell the collateral. Megha's Rs 5 lakh housing loan at 12 per cent, repaid in monthly instalments over 10 years, needed salary documents and the house papers as collateral. Interest rate, collateral and documentation, and the mode of repayment together are the terms of credit, which vary between lenders and borrowers.",
       "hint": "What did the bank ask Megha for before it gave her the loan?",
       "probe": "What are the terms of credit, and why do lenders ask for collateral?",
@@ -1122,7 +1257,7 @@
           "checks": [
             {
               "id": "chk_eco3_collateral_def",
-              "criterion": "Defines collateral as an asset the borrower owns (land, building, vehicle, livestock, bank deposits) used as a guarantee until the loan is repaid.",
+              "criterion": "Defines collateral as something the borrower owns, such as land or a house, kept as a guarantee until the loan is repaid.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is collateral, and what can the lender do with it?",
@@ -1175,7 +1310,7 @@
           "checks": [
             {
               "id": "chk_eco3_terms_def",
-              "criterion": "Explains that the terms of credit are the interest rate, collateral and documentation requirements, and the mode of repayment.",
+              "criterion": "States that the terms of credit are things such as the interest rate, collateral, documents and how to repay.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What makes up the 'terms of credit'? Are they the same for every loan?",
@@ -1259,7 +1394,7 @@
         46,
         47
       ],
-      "conceptHash": "b583f458f7be795f7a705a0c1fcdf24233cd1dd7cb8c148b0274e4d71e991abf",
+      "conceptHash": "53295de5d1bf250acf97a1f937c960e992ddb57f25f2c1cb361ff3147f50b3f8",
       "cardText": "In Sonpur, Shyamal, a small farmer, once borrowed from a moneylender at 5 per cent a month (60 per cent a year) and now borrows from a trader at 3 per cent a month, but must sell his crop to the trader, who buys it cheaply after harvest. Arun, with seven acres, gets a bank loan at 8.5 per cent a year. Rama, a landless labourer, borrows from her employer at 5 per cent a month and repays by working for him; the only source of credit for the landless is the landowner-employers. Cooperatives, like the Krishak Cooperative, are the other major source of cheap rural credit: members pool resources, and their deposits serve as collateral for a large bank loan.",
       "hint": "Compare who gets cheap credit in Sonpur and who pays the most, and why.",
       "probe": "Compare the terms of credit for the small farmer, the medium farmer and the landless worker in Sonpur.",
@@ -1286,10 +1421,33 @@
           "checks": [
             {
               "id": "chk_eco3_shyamal_terms",
-              "criterion": "Describes Shyamal's terms of credit: high interest from the moneylender or trader, and the trader making him promise to sell his crop.",
+              "criterion": "States that Shyamal borrows at high interest and has to sell his crop to the trader.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where did Shyamal borrow from, and what conditions did he have to accept?"
+              "followUp": "Where did Shyamal borrow from, and what conditions did he have to accept?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "shyama*"
+                    ],
+                    [
+                      "sell"
+                    ],
+                    [
+                      "borrow*"
+                    ],
+                    [
+                      "trader*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1311,7 +1469,7 @@
           "checks": [
             {
               "id": "chk_eco3_arun_bank",
-              "criterion": "Describes Arun getting a cheap bank loan (8.5 per cent a year) as one of the few in Sonpur who can.",
+              "criterion": "States that Arun gets a cheap loan from the bank.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where did Arun get his loan, and how were his terms different from the others?",
@@ -1323,6 +1481,24 @@
                     ],
                     [
                       "sonpur*"
+                    ],
+                    [
+                      "loan"
+                    ],
+                    [
+                      "bank"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "arun"
+                    ],
+                    [
+                      "cheap"
                     ],
                     [
                       "loan"
@@ -1357,7 +1533,7 @@
           "checks": [
             {
               "id": "chk_eco3_rama_landowner",
-              "criterion": "Describes Rama, a landless labourer, borrowing from her landowner-employer at high interest and repaying by working for him.",
+              "criterion": "States that Rama, a landless labourer, borrows from her employer at high interest and repays by working for him.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who does Rama borrow from, and how does she repay?",
@@ -1375,6 +1551,28 @@
                     ],
                     [
                       "labour*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "rama"
+                    ],
+                    [
+                      "landle*"
+                    ],
+                    [
+                      "her"
+                    ],
+                    [
+                      "repay",
+                      "repaie"
                     ]
                   ],
                   "lemma": true,
@@ -1479,7 +1677,7 @@
         48,
         49
       ],
-      "conceptHash": "d8dbdde0e0e1707c0f0738a1a88201214691d3ccfb64cab50aad7cafb8495cd3",
+      "conceptHash": "72af0768f81090679351dabf881ccaff6a9df94bb3fd9d98ba02f08b0829d9f0",
       "cardText": "Loans can be grouped as formal sector loans (from banks and cooperatives) and informal sector loans (from moneylenders, traders, employers, relatives and friends). The Reserve Bank of India supervises formal lenders: it checks that banks maintain a minimum cash balance and lend not just to profit-making businesses but also to small cultivators and small borrowers, and banks report their lending to it. No organisation supervises informal lenders: they can charge any interest and use unfair means to recover money. Their much higher interest takes a larger part of borrowers' earnings and can lead to a debt-trap. Cheap and affordable credit is crucial for the country's development.",
       "hint": "Who supervises banks? Who supervises the village moneylender?",
       "probe": "What are the differences between formal and informal sources of credit, and why is supervision by the RBI important?",
@@ -1506,10 +1704,35 @@
           "checks": [
             {
               "id": "chk_eco3_formal_informal_def",
-              "criterion": "Distinguishes formal sources of credit (banks and cooperatives) from informal sources (moneylenders, traders, employers, relatives and friends).",
+              "criterion": "States that formal sources of credit are banks and cooperatives, and informal ones are people such as moneylenders, traders or relatives.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which lenders give formal loans, and which give informal loans?"
+              "followUp": "Which lenders give formal loans, and which give informal loans?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "formal*"
+                    ],
+                    [
+                      "cooper*"
+                    ],
+                    [
+                      "inform*"
+                    ],
+                    [
+                      "credit*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1534,7 +1757,7 @@
           "checks": [
             {
               "id": "chk_eco3_rbi_supervises",
-              "criterion": "Explains how the RBI supervises formal lenders: monitoring cash balances, ensuring loans to small cultivators and small borrowers, or requiring banks to report their lending.",
+              "criterion": "States that the RBI checks the work of banks, for example the cash they keep or whom they lend to.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who supervises formal lenders, and what does it check?",
@@ -1552,6 +1775,24 @@
                     ],
                     [
                       "formal*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "rbi"
+                    ],
+                    [
+                      "check"
+                    ],
+                    [
+                      "work"
+                    ],
+                    [
+                      "bank"
                     ]
                   ],
                   "lemma": true,
@@ -1580,7 +1821,7 @@
           "checks": [
             {
               "id": "chk_eco3_informal_unsupervised",
-              "criterion": "States that no organisation supervises informal lenders, so they can charge any interest rate and use unfair means to recover money.",
+              "criterion": "States that no one controls informal lenders, so they can charge any interest.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happens because nobody supervises informal lenders?",
@@ -1636,7 +1877,30 @@
               "criterion": "States that cheap and affordable credit is crucial for the country's development, so banks and cooperatives need to lend more.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who supervises banks? Who supervises the village moneylender?"
+              "followUp": "Who supervises banks? Who supervises the village moneylender?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "cheap"
+                    ],
+                    [
+                      "afford*"
+                    ],
+                    [
+                      "bank"
+                    ],
+                    [
+                      "lend"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1705,7 +1969,7 @@
         49,
         50
       ],
-      "conceptHash": "f38fd43155ba1bc6fd553cfd25bc2cb1c1ad0a12b1c273692fa27c7d707e1506",
+      "conceptHash": "5c22cca51e61d729e0ea51878da8a12d7b0b1a6c72f7ca7a61088f1d77e8582a",
       "cardText": "In urban areas, 54 per cent of loans taken by poor households come from informal sources, while rich households take only 17 per cent from informal and 83 per cent from formal sources; the pattern is similar in rural areas. The rich get cheap formal credit while the poor pay a lot to borrow. The formal sector still meets only about half of rural people's credit needs. So banks and cooperatives must increase their lending, especially in rural areas, and formal credit must be distributed more equally so the poor can benefit from cheaper loans.",
       "hint": "Who borrows mostly from banks, and who mostly from moneylenders?",
       "probe": "Why do we need to expand formal sources of credit in India, and why should they reach the poor?",
@@ -1733,7 +1997,7 @@
           "checks": [
             {
               "id": "chk_eco3_poor_informal",
-              "criterion": "States that poor households depend mostly on informal sources while rich households get most of their credit from cheap formal sources (for example 54 per cent versus 17 per cent informal in urban areas).",
+              "criterion": "States that poor families mostly borrow from informal sources, and rich families from cheap formal ones.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do poorer and better-off households differ in where they get their loans?",
@@ -1751,6 +2015,29 @@
                     ],
                     [
                       "cheap"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "mostly*",
+                      "mostlie"
+                    ],
+                    [
+                      "formal*"
+                    ],
+                    [
+                      "cheap"
+                    ],
+                    [
+                      "borrow*"
                     ]
                   ],
                   "lemma": true,
@@ -1786,7 +2073,7 @@
             },
             {
               "id": "chk_eco3_expand_equal",
-              "criterion": "States that banks and cooperatives must increase lending, especially in rural areas, and that formal credit must be distributed more equally so the poor benefit.",
+              "criterion": "States that banks and cooperatives should give more loans in villages so that the poor also get cheap credit.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How much of rural people's credit needs does the formal sector meet, and what should change?",
@@ -1804,6 +2091,27 @@
                     ],
                     [
                       "cooper*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "bank"
+                    ],
+                    [
+                      "loan"
+                    ],
+                    [
+                      "credit*"
+                    ],
+                    [
+                      "cheap"
                     ]
                   ],
                   "lemma": true,
@@ -1862,7 +2170,7 @@
         51,
         52
       ],
-      "conceptHash": "0f99715f2d421be8b324d279798ce4dfd26ec15bc2a43b01d523d8fd099595ae",
+      "conceptHash": "4e7cc990b561698a900781d73bb3c445cf98eabf94628e0c4dd83cf9f7945986",
       "cardText": "Banks are not present everywhere, and bank loans need documents and collateral; absence of collateral is a major reason the poor cannot get bank loans. Moneylenders lend without collateral but charge very high interest, keep no records and harass borrowers. Self Help Groups organise the rural poor, especially women, into groups of 15-20 who save regularly (Rs 25 to Rs 100 or more) and take small loans from the group at less than moneylenders' rates. After a year or two of regular saving, the group can get a bank loan in its name. The group decides on loans and is responsible for repayment, so banks lend without collateral. SHGs help women become financially self-reliant and discuss social issues.",
       "hint": "Why will a bank lend to a group of poor women when it would not lend to any one of them alone?",
       "probe": "What is the basic idea behind Self Help Groups, and how do they help the poor overcome the problem of collateral?",
@@ -1889,7 +2197,7 @@
           "checks": [
             {
               "id": "chk_eco3_poor_no_collateral",
-              "criterion": "Explains that the poor cannot get bank loans mainly because they lack collateral (and documents), so they depend on moneylenders who charge very high interest.",
+              "criterion": "States that the poor cannot get bank loans because they have no collateral, so they borrow from moneylenders at high interest.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is it hard for poor people to get loans from banks?"
@@ -1916,10 +2224,34 @@
           "checks": [
             {
               "id": "chk_eco3_shg_idea",
-              "criterion": "Explains the basic idea of SHGs: organising the rural poor, especially women, into small groups that pool their savings and lend to members.",
+              "criterion": "States that a self-help group is a small group of poor people, mostly women, who save together and lend to each other.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is a Self Help Group organised, and how does it work?"
+              "followUp": "How is a Self Help Group organised, and how does it work?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "self"
+                    ],
+                    [
+                      "mostly*",
+                      "mostlie"
+                    ],
+                    [
+                      "save"
+                    ],
+                    [
+                      "lend"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco3_shg_bank_loan",
@@ -1949,7 +2281,7 @@
           "checks": [
             {
               "id": "chk_eco3_group_repays",
-              "criterion": "States that the group members take the decisions and the group is responsible for repayment of the loan.",
+              "criterion": "States that the self-help group itself takes the decisions and is responsible for paying back the loan.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who takes decisions in a Self Help Group, and how does that solve the problem of security for loans?",
@@ -1972,12 +2304,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "itself*"
+                    ],
+                    [
+                      "paying*"
+                    ],
+                    [
+                      "self"
+                    ],
+                    [
+                      "loan"
+                    ],
+                    [
+                      "back"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_eco3_overcome_collateral",
-              "criterion": "Explains that SHGs help borrowers overcome the lack of collateral, since banks lend to the group without it.",
+              "criterion": "States that banks lend to the group without collateral.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who takes decisions in a Self Help Group, and how does that solve the problem of security for loans?",

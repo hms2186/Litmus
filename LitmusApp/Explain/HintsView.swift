@@ -69,7 +69,10 @@ public struct HintsView: View {
     @State private var bulbLit = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     private var isPhone: Bool { sizeClass == .compact }
+    /// An iPhone on its side, too low for a column
+    private var isSideways: Bool { verticalSizeClass == .compact && UIDevice.current.userInterfaceIdiom == .phone && !DeviceKind.isDuo }
 
     public init(
         hintCards: [HintCard],
@@ -86,7 +89,7 @@ public struct HintsView: View {
     
     public var body: some View {
         Group {
-            if isPhone { phoneBody } else { tabletBody }
+            if isSideways { sidewaysBody } else if isPhone { phoneBody } else { tabletBody }
         }
         .onAppear { bulbLit = true }
     }
@@ -98,14 +101,7 @@ public struct HintsView: View {
             AppBackground().ignoresSafeArea()
             VStack(spacing: 0) {
                 HStack(alignment: .center, spacing: 10) {
-                    Text("Hints")
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(.white)
-                    Image(systemName: "lightbulb.fill")
-                        .font(.system(size: 26, weight: .bold))
-                        .foregroundStyle(AppTheme.focusGold)
-                        .shadow(color: AppTheme.focusGold.opacity(0.6), radius: 10)
-                        .symbolEffect(.bounce, value: bulbLit && !reduceMotion)
+                    phoneTitle
                     Spacer(minLength: 0)
                     Image("engineer_hints")
                         .resizable()
@@ -118,47 +114,84 @@ public struct HintsView: View {
 
                 Spacer(minLength: 12)
 
-                GeometryReader { geo in
-                    DeckCarousel(
-                        cards: hintCards.map { FlashcardCard(id: "\($0.id)", title: $0.title, body: $0.bodyText, imageName: nil, pitfall: nil, keywords: $0.keywords) },
-                        index: $activeIndex,
-                        size: CGSize(width: min(geo.size.width - 64, 340), height: min(geo.size.height, 400)),
-                        showsEnlarge: false
-                    )
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
+                phoneCards(width: 340)
                 .frame(maxHeight: 420)
 
                 Spacer(minLength: 12)
 
-                HStack(spacing: 12) {
-                    Button(action: onTryAgain) {
-                        Text("Try again")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 38)
-                    }
-                    .litmusProminentGlassButton()
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
-                    .tint(AppTheme.accent)
-
-                    Button(action: onSessionSummary) {
-                        Text("Summary")
-                            .font(.headline)
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 38)
-                    }
-                    .litmusGlassButton()
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
-                    .accessibilityLabel("Session Summary")
-                }
+                HStack(spacing: 12) { phoneButtons }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 96)
             }
         }
+    }
+
+    /// An iPhone on its side: the title and the two choices on the left, the cards taking the height beside them
+    private var sidewaysBody: some View {
+        ZStack {
+            AppBackground().ignoresSafeArea()
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 10) { phoneTitle }
+                    Spacer(minLength: 0)
+                    phoneButtons
+                }
+                .frame(width: 180)
+                phoneCards(width: 440)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 12)
+        }
+    }
+
+    @ViewBuilder
+    private var phoneTitle: some View {
+        Text("Hints")
+            .font(.largeTitle.weight(.bold))
+            .foregroundStyle(.white)
+        Image(systemName: "lightbulb.fill")
+            .font(.system(size: 26, weight: .bold))
+            .foregroundStyle(AppTheme.focusGold)
+            .shadow(color: AppTheme.focusGold.opacity(0.6), radius: 10)
+            .symbolEffect(.bounce, value: bulbLit && !reduceMotion)
+    }
+
+    private func phoneCards(width: CGFloat) -> some View {
+        GeometryReader { geo in
+            DeckCarousel(
+                cards: hintCards.map { FlashcardCard(id: "\($0.id)", title: $0.title, body: $0.bodyText, imageName: nil, pitfall: nil, keywords: $0.keywords) },
+                index: $activeIndex,
+                size: CGSize(width: min(geo.size.width - 64, width), height: min(geo.size.height, 400)),
+                showsEnlarge: false
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    @ViewBuilder
+    private var phoneButtons: some View {
+        Button(action: onTryAgain) {
+            Text("Try again")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .frame(height: 38)
+        }
+        .litmusProminentGlassButton()
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(AppTheme.accent)
+
+        Button(action: onSessionSummary) {
+            Text("Summary")
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .frame(height: 38)
+        }
+        .litmusGlassButton()
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .accessibilityLabel("Session Summary")
     }
 
     private var tabletBody: some View {

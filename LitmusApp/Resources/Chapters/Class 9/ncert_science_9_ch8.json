@@ -85,9 +85,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_anc_kanada",
-                    "criterion": "States that Acharya Kanada suggested that repeatedly dividing matter leads to the smallest, indivisible particles, which he called parmanus.",
+                    "criterion": "States that Kanada said matter can be divided into the smallest particles, called parmanus.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "kanada*"
+                          ],
+                          [
+                            "parman*"
+                          ],
+                          [
+                            "said"
+                          ],
+                          [
+                            "smalle*"
+                          ],
+                          [
+                            "matter*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -111,7 +134,30 @@
                     "id": "chk_sci9c8_anc_parmanu",
                     "criterion": "States that a parmanu is infinitely small and imperceptible, and combinations of parmanus form dyads and triads.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "parman*"
+                          ],
+                          [
+                            "imperc*"
+                          ],
+                          [
+                            "triad"
+                          ],
+                          [
+                            "dyad"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -134,9 +180,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_anc_greek",
-                    "criterion": "States that the Greek philosophers Leucippus and Democritus proposed a similar idea and called the indivisible particles atomos, meaning indivisible.",
+                    "criterion": "States that the Greeks Leucippus and Democritus had a similar idea and called the particles atomos.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "leucip*"
+                          ],
+                          [
+                            "simila*"
+                          ],
+                          [
+                            "atomo"
+                          ],
+                          [
+                            "greek"
+                          ],
+                          [
+                            "idea"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -157,7 +226,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_anc_imag",
-                    "criterion": "States that the concept of the atom originated as an imaginary idea rather than from experimental observations.",
+                    "criterion": "States that the idea of the atom first came from thinking and not from experiments.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -268,7 +337,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_dal_theory",
-                    "criterion": "States that in 1808 John Dalton proposed an atomic theory based on scientific experiments, that all matter is composed of indivisible particles called atoms.",
+                    "criterion": "States that Dalton said all matter is made of tiny particles called atoms that cannot be divided.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -316,7 +385,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_dal_first",
-                    "criterion": "States that Dalton's theory was the first scientific description of how matter is made and became the starting point for the current understanding of atomic structure.",
+                    "criterion": "States that Dalton's theory was the first scientific idea of what matter is made of, and later atomic models began from it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -333,6 +402,28 @@
                           ],
                           [
                             "descri*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "first"
+                          ],
+                          [
+                            "dalton*"
+                          ],
+                          [
+                            "atomic*"
+                          ],
+                          [
+                            "theory*",
+                            "theorie"
+                          ],
+                          [
+                            "model"
                           ]
                         ],
                         "lemma": true,
@@ -485,9 +576,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_el_setup",
-                    "criterion": "Describes the experiment: in 1897 J. J. Thomson applied a high voltage to a glass tube with two electrodes at very low pressure and observed cathode rays moving from the cathode to the anode.",
+                    "criterion": "States that Thomson applied a high voltage across a glass tube with little gas and saw rays going from the cathode to the anode.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "voltag*"
+                          ],
+                          [
+                            "going"
+                          ],
+                          [
+                            "anode"
+                          ],
+                          [
+                            "thomso*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -511,7 +625,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_el_rays",
-                    "criterion": "States that studying the rays in electric and magnetic fields showed they are streams of negatively charged particles with a much smaller mass than atoms, later called electrons, emitted from atoms.",
+                    "criterion": "States that the rays are made of tiny negative particles, much lighter than atoms, called electrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -533,6 +647,30 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "ray",
+                            "raie"
+                          ],
+                          [
+                            "lighte*"
+                          ],
+                          [
+                            "electr*"
+                          ],
+                          [
+                            "tiny",
+                            "tinie"
+                          ],
+                          [
+                            "negati*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -561,7 +699,31 @@
                     "id": "chk_sci9c8_el_all",
                     "criterion": "States that the cathode rays were independent of the cathode material and the gas, showing that electrons are a fundamental component of all atoms, present in every element.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "cathod*"
+                          ],
+                          [
+                            "gas",
+                            "gase"
+                          ],
+                          [
+                            "showin*"
+                          ],
+                          [
+                            "elemen*"
+                          ],
+                          [
+                            "fundam*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -628,7 +790,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_th_puzzle",
-                    "criterion": "States the puzzle Thomson faced: atoms are neutral, so where is the positive charge present once electrons were found?",
+                    "criterion": "States the question: atoms are neutral, so where is the positive charge?",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -645,6 +807,27 @@
                           ],
                           [
                             "faced"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "questi*"
+                          ],
+                          [
+                            "atom"
+                          ],
+                          [
+                            "neutra*"
+                          ],
+                          [
+                            "positi*"
+                          ],
+                          [
+                            "charge*"
                           ]
                         ],
                         "lemma": true,
@@ -673,7 +856,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_th_model",
-                    "criterion": "States that Thomson proposed the atom as a sphere of positive charge with electrons distributed throughout it, called the plum pudding model.",
+                    "criterion": "States that in Thomson's model the atom is a ball of positive charge with electrons spread in it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -695,6 +878,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "thomso*"
+                          ],
+                          [
+                            "ball"
+                          ],
+                          [
+                            "model"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "spread*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -722,7 +927,30 @@
                     "id": "chk_sci9c8_th_melon",
                     "criterion": "Gives the watermelon picture: the red pulp is the positively charged matter and the seeds are the electrons distributed throughout the atom.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "waterm*"
+                          ],
+                          [
+                            "pulp"
+                          ],
+                          [
+                            "seed"
+                          ],
+                          [
+                            "pictur*"
+                          ],
+                          [
+                            "red"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -834,7 +1062,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_gf_setup",
-                    "criterion": "Describes the gold foil experiment: in 1911 Geiger and Marsden, under Rutherford, aimed a narrow beam of alpha particles at an extremely thin sheet of gold foil.",
+                    "criterion": "States that in the gold foil experiment alpha particles were fired at a very thin sheet of gold.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -851,6 +1079,27 @@
                           ],
                           [
                             "1911"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "fired"
+                          ],
+                          [
+                            "alpha"
+                          ],
+                          [
+                            "foil"
+                          ],
+                          [
+                            "sheet"
+                          ],
+                          [
+                            "gold"
                           ]
                         ],
                         "lemma": true,
@@ -923,7 +1172,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_gf_expect",
-                    "criterion": "States that Thomson's model, with the positive charge spread evenly, led them to expect alpha particles to pass straight through or be deflected only slightly.",
+                    "criterion": "States that the scientists expected the alpha particles to go straight through or bend only a little.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -940,6 +1189,28 @@
                           ],
                           [
                             "charge*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "alpha"
+                          ],
+                          [
+                            "little*"
+                          ],
+                          [
+                            "expect*"
+                          ],
+                          [
+                            "straig*"
                           ]
                         ],
                         "lemma": true,
@@ -968,9 +1239,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_gf_obs",
-                    "criterion": "States the observations: most particles passed through undeflected, some were sharply deflected and a few even bounced back; this deflection is called scattering.",
+                    "criterion": "States that most particles went straight through, some were turned aside and a few bounced back.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "few"
+                          ],
+                          [
+                            "went"
+                          ],
+                          [
+                            "aside"
+                          ],
+                          [
+                            "bounce*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -995,7 +1290,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_gf_fail",
-                    "criterion": "States that Thomson's model failed to explain the results, particularly the large-angle deflection of some alpha particles and the passage of most undeflected.",
+                    "criterion": "States that Thomson's model could not explain why some alpha particles turned sharply or bounced back.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1087,7 +1382,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ru_conc",
-                    "criterion": "States that Rutherford concluded the positive charge of an atom is concentrated in an extremely small region called the nucleus, not spread throughout.",
+                    "criterion": "States that Rutherford concluded that the positive charge is in a very small centre of the atom called the nucleus.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1104,6 +1399,27 @@
                           ],
                           [
                             "nucleu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "ruther*"
+                          ],
+                          [
+                            "conclu*"
+                          ],
+                          [
+                            "nucleu*"
+                          ],
+                          [
+                            "charge*"
                           ]
                         ],
                         "lemma": true,
@@ -1131,9 +1447,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ru_empty",
-                    "criterion": "States that most of an atom is empty space, as most alpha particles passed through the gold foil without any deflection.",
+                    "criterion": "States that most of the atom is empty, because most alpha particles passed straight through.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "empty",
+                            "emptie"
+                          ],
+                          [
+                            "alpha"
+                          ],
+                          [
+                            "straig*"
+                          ],
+                          [
+                            "passed*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1155,7 +1495,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ru_nucleus",
-                    "criterion": "States that the nucleus is dense and contains all the positive charge and most of the mass of an atom.",
+                    "criterion": "States that the nucleus has all the positive charge and most of the mass.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1173,6 +1513,28 @@
                           ],
                           [
                             "nucleu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "nucleu*"
+                          ],
+                          [
+                            "positi*"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "most"
+                          ],
+                          [
+                            "mass",
+                            "masse"
                           ]
                         ],
                         "lemma": true,
@@ -1200,7 +1562,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ru_planetary",
-                    "criterion": "States that electrons revolve around the nucleus somewhat like planets orbiting the Sun, so the model is called the planetary model.",
+                    "criterion": "States that electrons go around the nucleus like planets around the Sun.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1344,7 +1706,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_rl_spiral",
-                    "criterion": "Explains that an electron moving in a circle is accelerating, so it should lose energy, spiral inward and fall into the nucleus.",
+                    "criterion": "States that an electron going round should lose energy and fall into the nucleus.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1366,6 +1728,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "fall"
+                          ],
+                          [
+                            "going"
+                          ],
+                          [
+                            "nucleu*"
+                          ],
+                          [
+                            "round"
+                          ],
+                          [
+                            "lose"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1434,7 +1818,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_rl_proton",
-                    "criterion": "States that the positive charge of the nucleus comes from protons, which are much heavier than electrons and carry a charge equal and opposite to that of electrons.",
+                    "criterion": "States that the nucleus is positive because of protons, which are much heavier than electrons and have the opposite charge.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1479,9 +1863,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_rl_neutral",
-                    "criterion": "States that for an atom to be electrically neutral the number of protons equals the number of electrons, e.g. helium has 2 and 2 and sodium 11 and 11.",
+                    "criterion": "States that an atom is neutral because it has the same number of protons and electrons.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "neutra*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "electr*"
+                          ],
+                          [
+                            "atom"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1553,7 +1960,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_bo_who",
-                    "criterion": "States that Niels Bohr proposed a new model of the atom in 1913 to explain why atoms are stable.",
+                    "criterion": "States that Bohr gave a new model to explain why atoms are stable.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1570,6 +1977,27 @@
                           ],
                           [
                             "propos*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "bohr"
+                          ],
+                          [
+                            "stable*"
+                          ],
+                          [
+                            "gave"
+                          ],
+                          [
+                            "model"
+                          ],
+                          [
+                            "atom"
                           ]
                         ],
                         "lemma": true,
@@ -1682,7 +2110,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_bo_stable",
-                    "criterion": "States that electrons revolve only in the allowed shells, not in between, and do not lose energy while moving in a fixed shell.",
+                    "criterion": "States that electrons stay only in their shells and do not lose energy while moving in them.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1710,7 +2138,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_bo_energy",
-                    "criterion": "States that the K shell (n = 1) is closest to the nucleus with the least energy, and the energy of the levels increases as we move away from the nucleus.",
+                    "criterion": "States that the K shell is nearest the nucleus and has the least energy, and energy increases in the shells farther out.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1727,6 +2155,24 @@
                           ],
                           [
                             "level"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "least"
+                          ],
+                          [
+                            "increa*"
+                          ],
+                          [
+                            "neares*"
+                          ],
+                          [
+                            "farthe*"
                           ]
                         ],
                         "lemma": true,
@@ -1754,7 +2200,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_bo_jump",
-                    "criterion": "States that an electron moves to another shell by absorbing or releasing a fixed amount of energy equal to the difference between the energies of the two levels.",
+                    "criterion": "States that an electron jumps to another shell by taking in or giving out a fixed amount of energy.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1882,9 +2328,31 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_nt_puzzle",
-                    "criterion": "States the puzzle: a helium atom has two protons to hydrogen's one, yet its mass is about four times that of hydrogen, not double.",
+                    "criterion": "States that helium has two protons but about four times the mass of hydrogen.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "four",
+                            "4"
+                          ],
+                          [
+                            "helium*"
+                          ],
+                          [
+                            "proton*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1908,7 +2376,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_nt_discover",
-                    "criterion": "States that in 1932 James Chadwick discovered the neutron, a subatomic particle with a mass nearly equal to a proton's but no electrical charge.",
+                    "criterion": "States that Chadwick discovered the neutron, which has no charge and about the same mass as a proton.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1975,7 +2443,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_nt_mass",
-                    "criterion": "States that the mass of an atom comes mainly from the protons and neutrons packed in the nucleus.",
+                    "criterion": "States that the mass of an atom comes mostly from its protons and neutrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1992,6 +2460,29 @@
                           ],
                           [
                             "mainly*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "neutro*"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "come"
+                          ],
+                          [
+                            "mass",
+                            "masse"
                           ]
                         ],
                         "lemma": true,
@@ -2112,7 +2603,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_hv_more",
-                    "criterion": "States that lighter atoms often have equal numbers of protons and neutrons, but heavier atoms have many more neutrons than protons, e.g. iron 26 and 30, uranium 92 and 146.",
+                    "criterion": "States that heavy atoms have more neutrons than protons, while light atoms often have equal numbers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2134,6 +2625,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "neutro*"
+                          ],
+                          [
+                            "light"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "heavy",
+                            "heavie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2161,7 +2675,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_hv_repel",
-                    "criterion": "Explains that protons repel one another, and neutrons being neutral reduce this repulsion by increasing the distance between protons and strengthening the nuclear force that binds the particles.",
+                    "criterion": "States that protons repel each other, and neutrons reduce this repulsion and help hold the nucleus together.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2178,6 +2692,27 @@
                           ],
                           [
                             "nuclea*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "repel"
+                          ],
+                          [
+                            "repuls*"
+                          ],
+                          [
+                            "hold"
+                          ],
+                          [
+                            "neutro*"
+                          ],
+                          [
+                            "proton*"
                           ]
                         ],
                         "lemma": true,
@@ -2340,7 +2875,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_sy_history",
-                    "criterion": "States that Dalton introduced pictorial symbols in 1803 and Berzelius suggested in 1813 that symbols be derived from Latin names, giving alphabetic symbols.",
+                    "criterion": "States that Dalton used picture symbols, and Berzelius suggested using letters from the names.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2357,6 +2892,27 @@
                           ],
                           [
                             "latin"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "dalton*"
+                          ],
+                          [
+                            "berzel*"
+                          ],
+                          [
+                            "pictur*"
+                          ],
+                          [
+                            "letter*"
+                          ],
+                          [
+                            "sugges*"
                           ]
                         ],
                         "lemma": true,
@@ -2429,7 +2985,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_sy_case",
-                    "criterion": "States that the first letter of a symbol is a capital and the second a small letter, e.g. Al (not AL) and Co (not CO).",
+                    "criterion": "States that the first letter of a symbol is a capital and the second is small.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2641,9 +3197,30 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_an_def",
-                    "criterion": "Defines the atomic number (Z) as the number of protons in the nucleus, which determines the identity of an element and its chemical behaviour.",
+                    "criterion": "Defines the atomic number as the number of protons in the nucleus.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "atomic*"
+                          ],
+                          [
+                            "number*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "nucleu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2670,7 +3247,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_an_neutral",
-                    "criterion": "States that since an atom is neutral the number of protons equals the number of electrons, e.g. hydrogen has 1 and helium 2.",
+                    "criterion": "States that an atom is neutral, so the number of electrons is the same as the number of protons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2687,6 +3264,27 @@
                           ],
                           [
                             "since"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "neutra*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "atom"
+                          ],
+                          [
+                            "number*"
                           ]
                         ],
                         "lemma": true,
@@ -2715,7 +3313,30 @@
                     "id": "chk_sci9c8_an_alike",
                     "criterion": "States that the atoms of an element are all alike but differ from the atoms of other elements in the number of electrons and protons.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "alike"
+                          ],
+                          [
+                            "elemen*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "atom"
+                          ],
+                          [
+                            "number*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2826,9 +3447,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_mn_formula",
-                    "criterion": "States that the mass number equals the number of protons plus the number of neutrons.",
+                    "criterion": "States that mass number is protons plus neutrons.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mass",
+                            "masse"
+                          ],
+                          [
+                            "number*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "plu"
+                          ],
+                          [
+                            "neutro*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2893,7 +3538,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_mn_electron",
-                    "criterion": "States that the electron has almost negligible mass compared with protons and neutrons and can be ignored in calculations.",
+                    "criterion": "States that the electron is so light that its mass can be ignored.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2910,6 +3555,25 @@
                           ],
                           [
                             "almost*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "electr*"
+                          ],
+                          [
+                            "light"
+                          ],
+                          [
+                            "mass",
+                            "masse"
+                          ],
+                          [
+                            "ignore*"
                           ]
                         ],
                         "lemma": true,
@@ -3016,7 +3680,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ed_max",
-                    "criterion": "States that the maximum number of electrons in a shell is 2n squared, so the K shell holds 2, the L shell 8 and the M shell 18.",
+                    "criterion": "States that a shell can hold at most 2n squared electrons, so K holds 2, L 8 and M 18.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3059,7 +3723,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ed_outer",
-                    "criterion": "States that the outermost shell can hold a maximum of 8 electrons (the first shell a maximum of two).",
+                    "criterion": "States that the outermost shell can have at most 8 electrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3076,6 +3740,27 @@
                           ],
                           [
                             "8"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "outerm*"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "most"
+                          ],
+                          [
+                            "8"
+                          ],
+                          [
+                            "electr*"
                           ]
                         ],
                         "lemma": true,
@@ -3105,7 +3790,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ed_order",
-                    "criterion": "States that electrons fill the shells stepwise from the one closest to the nucleus outward in the order K, L, M, N, and the L shell fills only after the K shell is complete.",
+                    "criterion": "States that electrons fill the shells in order from the one nearest the nucleus, K then L then M.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3127,6 +3812,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "neares*"
+                          ],
+                          [
+                            "fill"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "nucleu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3196,7 +3904,31 @@
                     "id": "chk_sci9c8_ed_hydrogen",
                     "criterion": "States that the only electron of hydrogen (atomic number 1) is in the K shell.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "1"
+                          ],
+                          [
+                            "atomic*"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "hydrog*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3309,7 +4041,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_val_shell",
-                    "criterion": "Defines the valence shell as the outermost shell containing electrons of an atom and valence electrons as the electrons in it.",
+                    "criterion": "States that the valence shell is the outermost shell and the electrons in it are valence electrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3326,6 +4058,24 @@
                           ],
                           [
                             "contai*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "valenc*"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "outerm*"
+                          ],
+                          [
+                            "electr*"
                           ]
                         ],
                         "lemma": true,
@@ -3355,7 +4105,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_val_octet",
-                    "criterion": "States that an outermost shell with 8 electrons is an octet, and elements with a complete octet (or 2 electrons for helium) are largely unreactive and more stable.",
+                    "criterion": "States that atoms with 8 electrons in the outer shell, an octet, are stable and hardly react.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3403,7 +4153,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_val_def",
-                    "criterion": "States that atoms with incomplete valence shells are more reactive and lose, gain or share electrons to complete their octet; the number of electrons gained, lost or shared is the valency.",
+                    "criterion": "States that atoms lose, gain or share electrons to complete the outer shell, and the number is the valency.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3425,6 +4175,30 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "outer"
+                          ],
+                          [
+                            "valenc*"
+                          ],
+                          [
+                            "lose",
+                            "gain",
+                            "share"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "atom"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3451,7 +4225,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_val_rule",
-                    "criterion": "States that an element with fewer than four valence electrons tends to lose electrons, and one with more than four tends to gain electrons, to complete the octet.",
+                    "criterion": "States that atoms with fewer than four outer electrons usually lose them, and those with more than four gain some.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3468,6 +4242,28 @@
                           ],
                           [
                             "valenc*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "four",
+                            "4"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "fewer"
+                          ],
+                          [
+                            "gain"
+                          ],
+                          [
+                            "outer"
                           ]
                         ],
                         "lemma": true,
@@ -3499,7 +4295,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_val_examples",
-                    "criterion": "Works examples: sodium (2, 8, 1) loses one electron so its valency is 1, and oxygen (2, 6) gains two electrons so its valency is 2.",
+                    "criterion": "States how valency is found, for example sodium loses one electron so its valency is 1, or oxygen gains two so its valency is 2.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3632,7 +4428,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_iso_diff",
-                    "criterion": "States that atoms of the same element can have the same number of protons (atomic number) but different numbers of neutrons and so different mass numbers.",
+                    "criterion": "States that isotopes have the same number of protons but different numbers of neutrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3655,6 +4451,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "isotop*"
+                          ],
+                          [
+                            "neutro*"
+                          ],
+                          [
+                            "proton*"
+                          ],
+                          [
+                            "number*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3770,7 +4588,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_iso_chem",
-                    "criterion": "Explains that isotopes have similar chemical properties because they have the same number of electrons and electronic configuration (valence electrons), but differ in physical properties such as boiling and melting points.",
+                    "criterion": "States that isotopes have similar chemical properties because they have the same number of electrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3784,6 +4602,24 @@
                           ],
                           [
                             "chemic*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "isotop*"
+                          ],
+                          [
+                            "simila*"
+                          ],
+                          [
+                            "proper*"
                           ]
                         ],
                         "lemma": true,
@@ -3870,7 +4706,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ap_uranium",
-                    "criterion": "States that an isotope of uranium is used as a fuel in a nuclear reactor to generate electricity.",
+                    "criterion": "States that an isotope of uranium is used as fuel to make electricity.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3887,6 +4723,24 @@
                           ],
                           [
                             "isotop*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "isotop*"
+                          ],
+                          [
+                            "uraniu*"
+                          ],
+                          [
+                            "fuel"
+                          ],
+                          [
+                            "electr*"
                           ]
                         ],
                         "lemma": true,
@@ -3915,7 +4769,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ap_medicine",
-                    "criterion": "States that a radioactive isotope of cobalt is used in radiation treatment for cancer and an isotope of iodine to treat goitre and thyroid cancer.",
+                    "criterion": "States that isotopes are used in medicine, such as cobalt for cancer or iodine for goitre.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4035,7 +4889,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_am_chlorine",
-                    "criterion": "States that chlorine occurs as two isotopes of mass 35 u and 37 u in the ratio 3:1.",
+                    "criterion": "States that chlorine has two isotopes, of mass 35 and 37, in the ratio 3:1.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4078,7 +4932,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_am_unequal",
-                    "criterion": "States that the simple average does not accurately reflect nature, since isotopes do not occur in equal ratios.",
+                    "criterion": "States that the simple average of isotope masses is not right, because the isotopes are not present in equal amounts.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -4103,7 +4957,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_am_weighted",
-                    "criterion": "States that the accurate average atomic mass is the weighted average, found by multiplying each isotope's mass by its percent relative abundance and adding the values.",
+                    "criterion": "States that average atomic mass is found by using each isotope's mass and how common it is.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4120,6 +4974,27 @@
                           ],
                           [
                             "abunda*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "isotop*"
+                          ],
+                          [
+                            "common*"
+                          ],
+                          [
+                            "atomic*"
+                          ],
+                          [
+                            "averag*"
+                          ],
+                          [
+                            "found"
                           ]
                         ],
                         "lemma": true,
@@ -4259,7 +5134,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ib_example",
-                    "criterion": "Gives the example of calcium (20), potassium (19) and argon (18), which have different numbers of protons yet each has a mass number of 40.",
+                    "criterion": "States that calcium, potassium and argon have different numbers of protons but the same mass number, 40.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -4284,7 +5159,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ib_def",
-                    "criterion": "Defines isobars as atoms of different elements with the same mass number but different atomic numbers.",
+                    "criterion": "Defines isobars as atoms of different elements with the same mass number.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4307,6 +5182,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "isobar*"
+                          ],
+                          [
+                            "elemen*"
+                          ],
+                          [
+                            "mass",
+                            "masse"
+                          ],
+                          [
+                            "atom"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -4333,7 +5231,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c8_ib_cloud",
-                    "criterion": "States that electrons do not follow well-defined paths like fixed Bohr orbits; they exist as electron clouds, and we can predict regions where they are most likely to be, not exactly where.",
+                    "criterion": "States that electrons do not move in fixed paths; they are in a cloud and we can only say where they are likely to be.",
                     "isRequired": true,
                     "lexical": "never"
                   }

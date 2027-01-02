@@ -94,7 +94,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_gender_not_biology",
-                    "criterion": "States that the gender division is not based on biology but on social expectations and stereotypes.",
+                    "criterion": "States that the gender division comes from what society expects, not from biology.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -196,7 +196,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_minimal_public_role",
-                    "criterion": "States that women's role in public life, especially politics, is minimal in most societies.",
+                    "criterion": "States that women have only a small role in public life, such as politics.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -213,6 +213,28 @@
                           ],
                           [
                             "women"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "small"
+                          ],
+                          [
+                            "role"
+                          ],
+                          [
+                            "women"
+                          ],
+                          [
+                            "public*"
                           ]
                         ],
                         "lemma": true,
@@ -289,7 +311,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_agitation_demands",
-                    "criterion": "States that women organised and agitated for equal rights, such as voting rights, better political and legal status, or educational and career opportunities.",
+                    "criterion": "States that women organised and fought for equal rights, such as the right to vote or education.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -306,6 +328,27 @@
                           ],
                           [
                             "equal"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "women"
+                          ],
+                          [
+                            "organi*"
+                          ],
+                          [
+                            "fought*"
+                          ],
+                          [
+                            "equal"
+                          ],
+                          [
+                            "right"
                           ]
                         ],
                         "lemma": true,
@@ -379,7 +422,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_role_improved",
-                    "criterion": "States that political mobilisation on gender helped improve women's role in public life (for example women as scientists, doctors, engineers or managers).",
+                    "criterion": "States that the women's movements helped women enter public life, for example as doctors, engineers or managers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -396,6 +439,27 @@
                           ],
                           [
                             "role"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "women"
+                          ],
+                          [
+                            "moveme*"
+                          ],
+                          [
+                            "enter"
+                          ],
+                          [
+                            "public*"
+                          ],
+                          [
+                            "life"
                           ]
                         ],
                         "lemma": true,
@@ -512,7 +576,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_literacy_gap",
-                    "criterion": "Mentions the gap in literacy (54 per cent among women against 76 per cent among men) or that fewer girls go for higher studies.",
+                    "criterion": "States that fewer women than men can read and write, or that fewer girls go for higher studies.",
                     "isRequired": true,
                     "lexical": "evidence",
                     "acceptedPhrasings": [
@@ -529,6 +593,28 @@
                           ],
                           [
                             "women"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "fewer"
+                          ],
+                          [
+                            "write",
+                            "that"
+                          ],
+                          [
+                            "men"
+                          ],
+                          [
+                            "girl"
                           ]
                         ],
                         "lemma": true,
@@ -571,7 +657,29 @@
                     "id": "chk_ch3_unequal_wages",
                     "criterion": "States that although the Equal Remuneration Act, 1976 provides equal wages for equal work, women are paid less than men in almost all areas of work.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1976"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "remune*"
+                          ],
+                          [
+                            "men"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -598,7 +706,31 @@
                     "id": "chk_ch3_sex_selective_abortion",
                     "criterion": "Mentions that parents prefer sons and sex-selective abortion takes place.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "son"
+                          ],
+                          [
+                            "aborti*"
+                          ],
+                          [
+                            "sex",
+                            "sexe"
+                          ],
+                          [
+                            "select*"
+                          ],
+                          [
+                            "prefer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch3_child_sex_ratio",
@@ -714,7 +846,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_women_control_power",
-                    "criterion": "Explains that unless women control power their problems will not get adequate attention, so more women are needed as elected representatives.",
+                    "criterion": "States that women's problems will not get attention unless women have power, so more women should be elected.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -741,7 +873,30 @@
                     "id": "chk_ch3_low_representation",
                     "criterion": "States that women's representation in Indian legislatures is very low (for example 14.36 per cent of the Lok Sabha in 2019, under 5 per cent in State Assemblies).",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "women"
+                          ],
+                          [
+                            "repres*"
+                          ],
+                          [
+                            "indian*"
+                          ],
+                          [
+                            "legisl*"
+                          ],
+                          [
+                            "low"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -946,7 +1101,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_gandhi_moral_values",
-                    "criterion": "States that by religion Gandhiji meant the moral values that all religions share.",
+                    "criterion": "States that by religion Gandhiji meant good moral values found in all religions.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -991,13 +1146,60 @@
                     "id": "chk_ch3_protect_minorities",
                     "criterion": "Mentions human rights groups demanding special steps to prevent communal riots and protect religious minorities.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "riot"
+                          ],
+                          [
+                            "minori*"
+                          ],
+                          [
+                            "step"
+                          ],
+                          [
+                            "preven*"
+                          ],
+                          [
+                            "religi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch3_family_laws",
                     "criterion": "Mentions the women's movement demanding that family laws of all religions be made more equitable.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "equita*"
+                          ],
+                          [
+                            "family*",
+                            "familie"
+                          ],
+                          [
+                            "women"
+                          ],
+                          [
+                            "religi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1019,7 +1221,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_religion_ok_if_equal",
-                    "criterion": "States that religion playing a role in politics is not wrong as long as every religion is treated equally.",
+                    "criterion": "States that religion in politics is not wrong if all religions are treated equally.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1087,7 +1289,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_communal_politics_def",
-                    "criterion": "Explains communal politics as using religion in politics in exclusive and partisan terms: one religion presented as superior, demands made in opposition to another group, or state power used to dominate.",
+                    "criterion": "Explains communal politics as using religion in politics in a one-sided way, for example treating one religion as superior, setting it against another, or using state power to dominate.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1131,7 +1333,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_communal_belief",
-                    "criterion": "States that communal politics treats religion as the principal basis of social community, so the followers of one religion are one community with the same interests.",
+                    "criterion": "States that communal politics treats all followers of one religion as one community with the same interests.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1148,6 +1350,28 @@
                           ],
                           [
                             "social*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "treat"
+                          ],
+                          [
+                            "intere*"
+                          ],
+                          [
+                            "religi*"
                           ]
                         ],
                         "lemma": true,
@@ -1181,7 +1405,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_belief_flawed",
-                    "criterion": "Explains that the communal belief is flawed because people of one religion have different interests, roles and identities, and there are many voices inside every community.",
+                    "criterion": "Explains that the communal belief is wrong because people of one religion do not all have the same interests or views.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1283,7 +1507,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_form_dominance",
-                    "criterion": "Names the quest for political dominance as a form of communalism: majoritarian dominance for a majority, or a separate political unit for a minority.",
+                    "criterion": "States that communalism can mean one religious community wanting political power over others, or its own separate political unit.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1305,6 +1529,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "wantin*"
+                          ],
+                          [
+                            "religi*"
+                          ],
+                          [
+                            "separa*"
+                          ],
+                          [
+                            "unit"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1332,7 +1579,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_form_mobilisation",
-                    "criterion": "Names political mobilisation on religious lines (sacred symbols, religious leaders, emotional appeal or fear) as a form of communalism.",
+                    "criterion": "States that using religion to get votes, such as sacred symbols, religious leaders or fear, is a form of communalism.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1500,7 +1747,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_no_official_religion",
-                    "criterion": "States that the Indian state has no official religion and the Constitution gives no special status to any religion.",
+                    "criterion": "States that India has no official religion.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1534,7 +1781,30 @@
                     "id": "chk_ch3_no_religious_discrimination",
                     "criterion": "Mentions that the Constitution prohibits discrimination on grounds of religion.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "consti*"
+                          ],
+                          [
+                            "prohib*"
+                          ],
+                          [
+                            "discri*"
+                          ],
+                          [
+                            "ground*"
+                          ],
+                          [
+                            "religi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1599,7 +1869,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_constitution_not_sufficient",
-                    "criterion": "States that a secular Constitution is necessary but not sufficient; communal prejudice must be countered in everyday life and religion-based mobilisation in politics.",
+                    "criterion": "States that a secular Constitution alone is not enough; communal ideas must be fought in daily life and in politics.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1675,7 +1945,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_special",
-                    "criterion": "States that caste division is special to India and that hereditary occupational division was sanctioned by rituals.",
+                    "criterion": "States that in the caste system jobs were passed down in families and this was supported by rituals.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1692,6 +1962,28 @@
                           ],
                           [
                             "ritual*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "caste"
+                          ],
+                          [
+                            "ritual*"
+                          ],
+                          [
+                            "job"
+                          ],
+                          [
+                            "passed*"
+                          ],
+                          [
+                            "family*",
+                            "familie"
                           ]
                         ],
                         "lemma": true,
@@ -1728,13 +2020,59 @@
                     "id": "chk_ch3_untouchability",
                     "criterion": "Mentions exclusion of and discrimination against 'outcaste' groups through untouchability.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "exclus*"
+                          ],
+                          [
+                            "outcas*"
+                          ],
+                          [
+                            "untouc*"
+                          ],
+                          [
+                            "discri*"
+                          ],
+                          [
+                            "agains*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch3_reformers",
                     "criterion": "Names reformers who worked against caste inequality, such as Jotiba Phule, Gandhiji, B.R. Ambedkar or Periyar Ramaswami Naicker.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "reform*"
+                          ],
+                          [
+                            "worked*"
+                          ],
+                          [
+                            "agains*"
+                          ],
+                          [
+                            "caste"
+                          ],
+                          [
+                            "inequa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1759,11 +2097,28 @@
                     "id": "chk_ch3_socioeconomic_changes",
                     "criterion": "Names socio-economic changes such as economic development, urbanisation, literacy and education, occupational mobility or the weakening of landlords.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "socio"
+                          ],
+                          [
+                            "econom*"
+                          ],
+                          [
+                            "change*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch3_hierarchy_breaking",
-                    "criterion": "States that the old notions of caste hierarchy are breaking down.",
+                    "criterion": "States that old ideas about high and low castes are breaking down.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1774,6 +2129,27 @@
                           ],
                           [
                             "hierar*"
+                          ],
+                          [
+                            "breaki*"
+                          ],
+                          [
+                            "caste"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "low"
+                          ],
+                          [
+                            "old"
                           ],
                           [
                             "breaki*"
@@ -1844,7 +2220,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_persists",
-                    "criterion": "States that caste persists: most people still marry within their own caste or tribe, or untouchability has not ended completely.",
+                    "criterion": "States that caste is still there, for example people marry within their caste or untouchability has not fully ended.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1893,7 +2269,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_accumulated_advantage",
-                    "criterion": "Explains that effects of centuries of advantages and disadvantages continue, for example groups with past access to education did well in modern education.",
+                    "criterion": "States that groups that had advantages in the past, such as education, still do better today.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1914,12 +2290,27 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "group"
+                          ],
+                          [
+                            "advant*"
+                          ],
+                          [
+                            "past"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_ch3_caste_economic_link",
-                    "criterion": "States that caste continues to be closely linked to economic status.",
+                    "criterion": "States that caste is still linked to how rich or poor people are.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1936,6 +2327,23 @@
                           ],
                           [
                             "caste"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "caste"
+                          ],
+                          [
+                            "linked*"
+                          ],
+                          [
+                            "rich",
+                            "riche",
+                            "poor"
                           ]
                         ],
                         "lemma": true,
@@ -2053,7 +2461,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_casteism_def",
-                    "criterion": "Defines casteism as the belief that caste is the sole basis of social community, and notes that this belief is not borne out by experience.",
+                    "criterion": "States that casteism is the belief that only caste makes a community, and this is not true in real life.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2098,7 +2506,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_candidates",
-                    "criterion": "Explains that parties choose candidates keeping in mind the caste composition of the electorate, include different castes in governments, or appeal to caste sentiment.",
+                    "criterion": "States that parties think about caste when they choose candidates, form governments or ask for votes.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2115,6 +2523,27 @@
                           ],
                           [
                             "candid*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "think"
+                          ],
+                          [
+                            "vote"
+                          ],
+                          [
+                            "candid*"
+                          ],
+                          [
+                            "choose*"
+                          ],
+                          [
+                            "caste"
                           ]
                         ],
                         "lemma": true,
@@ -2143,7 +2572,30 @@
                     "id": "chk_ch3_adult_franchise",
                     "criterion": "Mentions that universal adult franchise made leaders mobilise political support and brought new consciousness among castes treated as inferior.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "franch*"
+                          ],
+                          [
+                            "inferi*"
+                          ],
+                          [
+                            "consci*"
+                          ],
+                          [
+                            "treate*"
+                          ],
+                          [
+                            "mobili*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2199,7 +2651,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_no_caste_majority",
-                    "criterion": "States that no parliamentary constituency has a clear majority of one caste, so candidates need support from more than one caste and community.",
+                    "criterion": "States that no constituency has a majority of only one caste, so candidates need votes from many castes.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2226,13 +2678,13 @@
                 "checks": [
                   {
                     "id": "chk_ch3_vote_bank_meaning",
-                    "criterion": "Explains that no party wins all the votes of a caste; a 'vote bank' only means a large proportion of that caste votes for a party.",
+                    "criterion": "States that no party gets all the votes of a caste.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch3_incumbents_lose",
-                    "criterion": "Mentions that ruling parties and sitting MPs or MLAs frequently lose, which could not happen if castes were frozen in their political preferences.",
+                    "criterion": "States that ruling parties, MPs or MLAs often lose, so people do not vote only by caste.",
                     "isRequired": false,
                     "lexical": "never"
                   },
@@ -2240,7 +2692,31 @@
                     "id": "chk_ch3_same_caste_candidates",
                     "criterion": "Mentions that many parties may put up candidates from the same caste.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "put"
+                          ],
+                          [
+                            "candid*"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "caste"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2263,7 +2739,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_other_factors",
-                    "criterion": "Names other factors that decide elections, such as attachment to parties, economic interests, or people's assessment of the government's performance and of leaders.",
+                    "criterion": "Names other things that decide elections, such as loyalty to a party, economic interests or how well the government worked.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2329,9 +2805,26 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_politicised",
-                    "criterion": "States that it is caste that gets politicised, for example caste groups grow by incorporating sub-castes, form coalitions with other castes, or new 'backward' and 'forward' groups emerge.",
+                    "criterion": "States that politics also changes caste, for example castes join together into bigger groups or new groups are formed.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "politi*"
+                          ],
+                          [
+                            "change*"
+                          ],
+                          [
+                            "caste"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2354,7 +2847,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_positive",
-                    "criterion": "States that caste politics gives disadvantaged communities space to demand their share of power, helping Dalits and OBCs gain better access to decision making.",
+                    "criterion": "States that caste politics has helped Dalits and OBCs to ask for their share of power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2376,6 +2869,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "dalit"
+                          ],
+                          [
+                            "obc"
+                          ],
+                          [
+                            "ask"
+                          ],
+                          [
+                            "caste"
+                          ],
+                          [
+                            "share"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2401,7 +2916,7 @@
                 "checks": [
                   {
                     "id": "chk_ch3_caste_negative",
-                    "criterion": "States that politics based on caste alone can divert attention from issues like poverty, development and corruption, or lead to tension, conflict and violence.",
+                    "criterion": "States that politics based only on caste takes attention away from problems such as poverty, or can cause conflict.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2418,6 +2933,29 @@
                           ],
                           [
                             "politi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "attent*"
+                          ],
+                          [
+                            "caste"
+                          ],
+                          [
+                            "away",
+                            "awaie"
+                          ],
+                          [
+                            "proble*"
                           ]
                         ],
                         "lemma": true,

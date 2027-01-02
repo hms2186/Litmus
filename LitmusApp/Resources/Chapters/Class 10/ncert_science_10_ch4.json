@@ -106,7 +106,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cb_props",
-                    "criterion": "States that carbon compounds have low melting and boiling points and are largely non-conductors of electricity, so the bonding in them does not give rise to ions.",
+                    "criterion": "States that carbon compounds have low melting points and do not conduct electricity, so they are not made of ions.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -181,7 +181,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cb_share",
-                    "criterion": "States that carbon overcomes the problem by sharing its valence electrons with other carbon atoms or atoms of other elements, so both atoms attain noble gas configuration.",
+                    "criterion": "States that carbon shares its outer electrons with other atoms, so both get a full shell.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -198,6 +198,27 @@
                           ],
                           [
                             "proble*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "both"
+                          ],
+                          [
+                            "outer"
+                          ],
+                          [
+                            "full"
+                          ],
+                          [
+                            "shell"
+                          ],
+                          [
+                            "share"
                           ]
                         ],
                         "lemma": true,
@@ -271,7 +292,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cv_def",
-                    "criterion": "Defines covalent bonds as bonds formed by the sharing of an electron pair between two atoms, as two hydrogen atoms share a pair to form H2 with a single bond.",
+                    "criterion": "Defines a covalent bond as one made when two atoms share a pair of electrons.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -318,7 +339,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cv_multi",
-                    "criterion": "States that oxygen forms a double bond (two shared pairs) and nitrogen a triple bond (three shared pairs) so each atom completes its octet.",
+                    "criterion": "States that oxygen atoms share two pairs of electrons, a double bond, and nitrogen atoms three pairs, a triple bond.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -388,7 +409,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cv_props",
-                    "criterion": "States that covalent compounds have strong bonds within molecules but weak inter-molecular forces, giving low melting and boiling points, and no charged particles so they are poor conductors.",
+                    "criterion": "States that covalent compounds have low melting points because the forces between molecules are weak, and do not conduct because they have no charged particles.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -469,9 +490,34 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_al_same",
-                    "criterion": "States that diamond and graphite are both formed only by carbon atoms and differ in the manner in which the carbon atoms are bonded to one another.",
+                    "criterion": "States that diamond and graphite are both made only of carbon but their atoms are joined in different ways.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "both"
+                          ],
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "diamon*"
+                          ],
+                          [
+                            "graphi*"
+                          ],
+                          [
+                            "joined*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -498,7 +544,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_al_struct",
-                    "criterion": "States that in diamond each carbon is bonded to four others in a rigid three-dimensional structure, and in graphite each is bonded to three others in a hexagonal array arranged in layers.",
+                    "criterion": "States that in diamond each carbon joins four others in a rigid structure, and in graphite each joins three others in layers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -515,6 +561,29 @@
                           ],
                           [
                             "rigid"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "four",
+                            "4"
+                          ],
+                          [
+                            "three",
+                            "3"
+                          ],
+                          [
+                            "join"
+                          ],
+                          [
+                            "graphi*"
+                          ],
+                          [
+                            "diamon*"
                           ]
                         ],
                         "lemma": true,
@@ -544,7 +613,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_al_props",
-                    "criterion": "States that diamond is the hardest substance known while graphite is smooth, slippery and a very good conductor of electricity, though their chemical properties are the same.",
+                    "criterion": "States that diamond is very hard, while graphite is soft or slippery and conducts electricity.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -561,6 +630,28 @@
                           ],
                           [
                             "diamon*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "diamon*"
+                          ],
+                          [
+                            "graphi*"
+                          ],
+                          [
+                            "conduc*"
+                          ],
+                          [
+                            "soft",
+                            "slippe*"
+                          ],
+                          [
+                            "hard"
                           ]
                         ],
                         "lemma": true,
@@ -668,7 +759,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ca_def",
-                    "criterion": "Defines catenation as carbon's unique ability to form bonds with other carbon atoms giving large molecules in long chains, branched chains or rings.",
+                    "criterion": "Defines catenation as the ability of carbon atoms to join with each other into long chains, branches or rings.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -685,6 +776,29 @@
                           ],
                           [
                             "giving*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "catena*"
+                          ],
+                          [
+                            "join"
+                          ],
+                          [
+                            "abilit*"
+                          ],
+                          [
+                            "chain",
+                            "branch*",
+                            "ring"
+                          ],
+                          [
+                            "atom"
                           ]
                         ],
                         "lemma": true,
@@ -715,9 +829,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ca_strong",
-                    "criterion": "States that no other element shows catenation as carbon does (silicon's hydrogen compounds have short, very reactive chains) because the carbon-carbon bond is very strong and stable.",
+                    "criterion": "States that carbon makes long chains better than any other element, because the carbon-carbon bond is very strong.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "chain"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "strong*"
+                          ],
+                          [
+                            "better*"
+                          ],
+                          [
+                            "elemen*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -743,7 +881,30 @@
                     "id": "chk_sci10c4_ca_millions",
                     "criterion": "States that carbon compounds number in millions, outnumbering those of all other elements put together, because of the nature of the covalent bond.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "millio*"
+                          ],
+                          [
+                            "outnum*"
+                          ],
+                          [
+                            "covale*"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "put"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -810,7 +971,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_tv_valency",
-                    "criterion": "States that carbon has a valency of four so it can bond with four other atoms, including atoms of other elements such as oxygen, hydrogen, nitrogen, sulphur or chlorine.",
+                    "criterion": "States that carbon has a valency of four, so it can bond with four other atoms.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -827,6 +988,28 @@
                           ],
                           [
                             "chlori*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "carbon*"
+                          ],
+                          [
+                            "valenc*"
+                          ],
+                          [
+                            "four",
+                            "4"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "atom"
                           ]
                         ],
                         "lemma": true,
@@ -856,7 +1039,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_tv_size",
-                    "criterion": "States that carbon's bonds with most elements are very strong because its small size lets the nucleus hold the shared electron pairs strongly, unlike bigger atoms.",
+                    "criterion": "States that carbon makes strong bonds because its atom is small and holds the shared electrons tightly.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -878,6 +1061,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "atom"
+                          ],
+                          [
+                            "tightl*"
+                          ],
+                          [
+                            "hold"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -999,9 +1204,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_su_sat",
-                    "criterion": "Defines saturated compounds as those with only single bonds between the carbon atoms, such as ethane and propane, which are normally not very reactive.",
+                    "criterion": "Defines saturated compounds as those with only single bonds between carbon atoms.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "satura*"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "single*"
+                          ],
+                          [
+                            "compou*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1027,9 +1256,34 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_su_unsat",
-                    "criterion": "Defines unsaturated compounds as those with double or triple bonds between carbon atoms, such as ethene and ethyne, and says they are more reactive than saturated ones.",
+                    "criterion": "States that unsaturated compounds have double or triple bonds between carbon atoms and are more reactive.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "unsatu*"
+                          ],
+                          [
+                            "reacti*"
+                          ],
+                          [
+                            "bond"
+                          ],
+                          [
+                            "double*",
+                            "triple*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1055,7 +1309,30 @@
                     "id": "chk_sci10c4_su_steps",
                     "criterion": "States how structures are built: link carbon atoms by a single bond and satisfy the remaining valencies with hydrogen, with a double bond needed in ethene.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "built"
+                          ],
+                          [
+                            "link"
+                          ],
+                          [
+                            "satisf*"
+                          ],
+                          [
+                            "ethene*"
+                          ],
+                          [
+                            "bond"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1166,7 +1443,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hc_shapes",
-                    "criterion": "States that carbon compounds can have straight chains, branched chains or rings (like cyclohexane and benzene), each of which may be saturated or unsaturated.",
+                    "criterion": "States that carbon compounds can be straight chains, branched chains or rings.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1183,6 +1460,28 @@
                           ],
                           [
                             "straig*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "carbon*"
+                          ],
+                          [
+                            "compou*"
+                          ],
+                          [
+                            "straig*"
+                          ],
+                          [
+                            "chain",
+                            "ring"
+                          ],
+                          [
+                            "branch*"
                           ]
                         ],
                         "lemma": true,
@@ -1214,7 +1513,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hc_types",
-                    "criterion": "States that compounds with only carbon and hydrogen are hydrocarbons: saturated ones are alkanes, those with double bonds alkenes and those with triple bonds alkynes.",
+                    "criterion": "States that hydrocarbons have only carbon and hydrogen: alkanes have single bonds, alkenes double and alkynes triple.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1308,7 +1607,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_is_def",
-                    "criterion": "Defines structural isomers as compounds with identical molecular formula but different structures, such as the two forms of C4H10.",
+                    "criterion": "Defines structural isomers as compounds with the same formula but different structures.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1330,6 +1629,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "isomer*"
+                          ],
+                          [
+                            "differ*"
+                          ],
+                          [
+                            "formul*"
+                          ],
+                          [
+                            "struct*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1402,7 +1723,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_fg_hetero",
-                    "criterion": "States that one or more hydrogens of a hydrocarbon chain can be replaced by another element such as a halogen, oxygen, nitrogen or sulphur, and the replacing element is called a heteroatom.",
+                    "criterion": "States that another element such as oxygen, nitrogen or a halogen can take the place of hydrogen in a carbon chain; it is called a heteroatom.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1426,7 +1747,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_fg_def",
-                    "criterion": "Defines functional groups as heteroatoms and the groups containing them that confer specific properties to a compound regardless of the length and nature of the carbon chain.",
+                    "criterion": "States that a functional group gives a compound its properties, whatever the length of the carbon chain.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1448,6 +1769,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "proper*"
+                          ],
+                          [
+                            "whatev*"
+                          ],
+                          [
+                            "chain"
+                          ],
+                          [
+                            "length*"
+                          ],
+                          [
+                            "compou*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1543,7 +1886,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hs_def",
-                    "criterion": "Defines a homologous series as a series of compounds in which the same functional group substitutes for hydrogen in a carbon chain, such as CH3OH, C2H5OH, C3H7OH and C4H9OH with very similar chemical properties.",
+                    "criterion": "Defines a homologous series as compounds with the same functional group but longer and longer carbon chains.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1554,6 +1897,28 @@
                           ],
                           [
                             "substi*"
+                          ],
+                          [
+                            "chain"
+                          ],
+                          [
+                            "sery",
+                            "serie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "homolo*"
+                          ],
+                          [
+                            "longer*"
                           ],
                           [
                             "chain"
@@ -1613,9 +1978,34 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hs_props",
-                    "criterion": "States that along a homologous series physical properties like melting and boiling points change gradually with molecular mass, while chemical properties stay similar because they depend only on the functional group.",
+                    "criterion": "States that in a homologous series melting and boiling points change step by step, while chemical properties stay similar.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "homolo*"
+                          ],
+                          [
+                            "boilin*"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "meltin*"
+                          ],
+                          [
+                            "step"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1641,7 +2031,30 @@
                     "id": "chk_sci10c4_hs_summary",
                     "criterion": "States that carbon's ability to form chains gives a homologous series with the same functional group attached to chains of different lengths.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "homolo*"
+                          ],
+                          [
+                            "attach*"
+                          ],
+                          [
+                            "abilit*"
+                          ],
+                          [
+                            "chain"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1711,7 +2124,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_nm_base",
-                    "criterion": "States that the name of a carbon compound is based on the number of carbon atoms in the basic chain (three gives propane), modified by a prefix or suffix for the functional group.",
+                    "criterion": "States that a carbon compound is named from the number of carbon atoms in its chain, with a prefix or suffix for the functional group.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1732,6 +2145,28 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "chain"
+                          ],
+                          [
+                            "prefix*",
+                            "suffix*"
+                          ],
+                          [
+                            "compou*"
+                          ],
+                          [
+                            "functi*"
+                          ],
+                          [
+                            "atom"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   }
@@ -1744,7 +2179,7 @@
               "weight": 2,
               "role": "core",
               "text": "If the functional group is given as a suffix beginning with a vowel a, e, i, o or u, the final e of the chain name is deleted and the suffix added, so propane gives propanone. Table 4.4 gives suffix ol for alcohol, al for aldehyde, one for ketone, oic acid for carboxylic acid, and prefix chloro or bromo for halo alkanes.",
-              "followUp": "How are the names for the ketone with three carbons and for the alkene with three carbons built?",
+              "followUp": "How does the name of a carbon compound tell you which functional group it has?",
               "assessment": {
                 "requiredEvidence": [
                   "deleting the final 'e'",
@@ -1903,9 +2338,32 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cm_burn",
-                    "criterion": "States that carbon and most carbon compounds burn in oxygen giving carbon dioxide with a large release of heat and light, which are oxidation reactions.",
+                    "criterion": "States that carbon compounds burn in oxygen to give carbon dioxide, heat and light.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "burn"
+                          ],
+                          [
+                            "heat"
+                          ],
+                          [
+                            "light"
+                          ],
+                          [
+                            "dioxid*"
+                          ],
+                          [
+                            "compou*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1931,7 +2389,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cm_flame",
-                    "criterion": "States that saturated hydrocarbons burn with a clean flame and unsaturated compounds with a yellow, sooty flame, and that limited air gives incomplete combustion and a sooty flame even for saturated ones.",
+                    "criterion": "States that saturated hydrocarbons burn with a clean flame and unsaturated ones with a yellow, sooty flame.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1949,6 +2407,29 @@
                           ],
                           [
                             "combus*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "flame"
+                          ],
+                          [
+                            "unsatu*"
+                          ],
+                          [
+                            "sooty",
+                            "sootie"
+                          ],
+                          [
+                            "yellow*"
                           ]
                         ],
                         "lemma": true,
@@ -1980,9 +2461,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_cm_stove",
-                    "criterion": "States that stoves have air inlets so an oxygen-rich mixture burns with a clean blue flame, and blackened vessel bottoms mean the air holes are blocked and fuel is wasted.",
+                    "criterion": "States that stoves need air holes for a clean blue flame, and black vessels mean the holes are blocked and fuel is wasted.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "stove"
+                          ],
+                          [
+                            "blocke*"
+                          ],
+                          [
+                            "wasted*"
+                          ],
+                          [
+                            "hole"
+                          ],
+                          [
+                            "flame"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2009,7 +2514,30 @@
                     "id": "chk_sci10c4_cm_pollute",
                     "criterion": "States that coal and petroleum contain some nitrogen and sulphur, so burning them forms oxides of sulphur and nitrogen, major pollutants.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coal"
+                          ],
+                          [
+                            "petrol*"
+                          ],
+                          [
+                            "sulphu*"
+                          ],
+                          [
+                            "nitrog*"
+                          ],
+                          [
+                            "pollut*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2126,7 +2654,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ox_agent",
-                    "criterion": "Defines oxidising agents as substances that add oxygen to others, such as alkaline potassium permanganate or acidified potassium dichromate that oxidise alcohols to acids.",
+                    "criterion": "Defines oxidising agents as substances that give oxygen to others.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2218,9 +2746,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ad_react",
-                    "criterion": "States that unsaturated hydrocarbons add hydrogen in the presence of a catalyst such as nickel or palladium to give saturated hydrocarbons, and that a catalyst changes the rate without being affected itself.",
+                    "criterion": "States that unsaturated hydrocarbons take up hydrogen with a catalyst such as nickel and become saturated.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "unsatu*"
+                          ],
+                          [
+                            "hydroc*"
+                          ],
+                          [
+                            "take"
+                          ],
+                          [
+                            "hydrog*"
+                          ],
+                          [
+                            "cataly*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2246,7 +2798,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ad_oil",
-                    "criterion": "States that hydrogenation of vegetable oils uses a nickel catalyst, since vegetable oils have long unsaturated chains while animal fats have saturated chains.",
+                    "criterion": "States that vegetable oils are changed by adding hydrogen with a nickel catalyst, because they are unsaturated.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2263,6 +2815,27 @@
                           ],
                           [
                             "chain"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "nickel*"
+                          ],
+                          [
+                            "unsatu*"
+                          ],
+                          [
+                            "cataly*"
+                          ],
+                          [
+                            "adding*"
+                          ],
+                          [
+                            "vegeta*"
                           ]
                         ],
                         "lemma": true,
@@ -2293,7 +2866,31 @@
                     "id": "chk_sci10c4_ad_health",
                     "criterion": "States that animal fats contain saturated fatty acids said to be harmful, and oils with unsaturated fatty acids should be chosen for cooking.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fatty",
+                            "fattie"
+                          ],
+                          [
+                            "unsatu*"
+                          ],
+                          [
+                            "cookin*"
+                          ],
+                          [
+                            "chosen*"
+                          ],
+                          [
+                            "satura*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2361,7 +2958,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_sb_inert",
-                    "criterion": "States that saturated hydrocarbons are fairly unreactive, but in the presence of sunlight chlorine reacts with them in a very fast reaction.",
+                    "criterion": "States that saturated hydrocarbons do not react much, but chlorine reacts with them fast in sunlight.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2409,7 +3006,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_sb_def",
-                    "criterion": "Defines a substitution reaction as one in which one type of atom or group of atoms takes the place of another, as chlorine replaces hydrogen atoms one by one in methane.",
+                    "criterion": "Defines a substitution reaction as one atom taking the place of another, as chlorine replaces hydrogen in methane.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2426,6 +3023,28 @@
                           ],
                           [
                             "place"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "substi*"
+                          ],
+                          [
+                            "methan*"
+                          ],
+                          [
+                            "replac*"
+                          ],
+                          [
+                            "taking*"
                           ]
                         ],
                         "lemma": true,
@@ -2501,9 +3120,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_et_props",
-                    "criterion": "States that ethanol is a liquid at room temperature, soluble in water in all proportions and a good solvent used in medicines such as tincture iodine and cough syrups.",
+                    "criterion": "States that ethanol is a liquid that mixes with water and is a good solvent, used for example in medicines.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mix",
+                            "mixe"
+                          ],
+                          [
+                            "solven*"
+                          ],
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "liquid*"
+                          ],
+                          [
+                            "good"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2527,7 +3170,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_et_harm",
-                    "criterion": "States that even a small quantity of pure ethanol (absolute alcohol) can be lethal and long-term consumption of alcohol leads to many health problems.",
+                    "criterion": "States that even a little pure alcohol can kill, or that drinking for a long time harms health.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2549,6 +3192,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "kill",
+                            "that"
+                          ],
+                          [
+                            "harm"
+                          ],
+                          [
+                            "drinki*"
+                          ],
+                          [
+                            "alcoho*"
+                          ],
+                          [
+                            "pure"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2576,7 +3242,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_et_denature",
-                    "criterion": "States that industrial ethanol is made unfit for drinking by adding poisonous substances like methanol and a blue dye, called denatured alcohol.",
+                    "criterion": "States that poisonous methanol and a blue dye are added to industrial alcohol so that people do not drink it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2622,7 +3288,31 @@
                     "id": "chk_sci10c4_et_fuel",
                     "criterion": "States that alcohol is used as an additive in petrol because it is a cleaner fuel giving only carbon dioxide and water on burning in sufficient air.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "alcoho*"
+                          ],
+                          [
+                            "cleane*"
+                          ],
+                          [
+                            "suffic*"
+                          ],
+                          [
+                            "burnin*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2689,9 +3379,32 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_er_sodium",
-                    "criterion": "States that ethanol reacts with sodium to evolve hydrogen gas and form sodium ethoxide.",
+                    "criterion": "States that ethanol reacts with sodium to give hydrogen gas and sodium ethoxide.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "ethoxi*"
+                          ],
+                          [
+                            "react"
+                          ],
+                          [
+                            "sodium*"
+                          ],
+                          [
+                            "hydrog*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2716,7 +3429,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_er_dehydrate",
-                    "criterion": "States that heating ethanol at 443 K with excess concentrated sulphuric acid dehydrates it to ethene, the acid acting as a dehydrating agent that removes water.",
+                    "criterion": "States that hot concentrated sulphuric acid removes water from ethanol and gives ethene.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2738,6 +3451,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "sulphu*"
+                          ],
+                          [
+                            "ethene*"
+                          ],
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "remove*"
+                          ],
+                          [
+                            "hot"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2812,7 +3547,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ea_vinegar",
-                    "criterion": "States that ethanoic acid is acetic acid, a carboxylic acid, and a 5-8% solution of it in water is vinegar used as a preservative in pickles.",
+                    "criterion": "States that ethanoic acid is acetic acid, and its weak solution in water is vinegar.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2829,6 +3564,27 @@
                           ],
                           [
                             "preser*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "acetic*"
+                          ],
+                          [
+                            "vinega*"
+                          ],
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "weak"
+                          ],
+                          [
+                            "soluti*"
                           ]
                         ],
                         "lemma": true,
@@ -2856,7 +3612,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ea_glacial",
-                    "criterion": "States that pure ethanoic acid has a melting point of 290 K so it often freezes in winter, giving it the name glacial acetic acid.",
+                    "criterion": "States that pure ethanoic acid freezes in cold weather, so it is called glacial acetic acid.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2874,6 +3630,28 @@
                           ],
                           [
                             "ethano*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "freez",
+                            "freeze"
+                          ],
+                          [
+                            "glacia*"
+                          ],
+                          [
+                            "acetic*"
+                          ],
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "pure"
                           ]
                         ],
                         "lemma": true,
@@ -2902,7 +3680,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ea_weak",
-                    "criterion": "States that carboxylic acids are weak acids, unlike mineral acids like HCl, which are completely ionised.",
+                    "criterion": "States that carboxylic acids are weak acids, unlike HCl, which splits into ions completely.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2930,7 +3708,27 @@
                     "id": "chk_sci10c4_ea_base",
                     "criterion": "States that ethanoic acid reacts with a base such as sodium hydroxide to give sodium ethanoate (sodium acetate) and water.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ethano*"
+                          ],
+                          [
+                            "acid"
+                          ],
+                          [
+                            "react"
+                          ],
+                          [
+                            "base"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3042,7 +3840,31 @@
                     "id": "chk_sci10c4_es_smell",
                     "criterion": "States that esters are generally sweet-smelling and are used in perfumes and as flavouring agents.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "smelli*"
+                          ],
+                          [
+                            "perfum*"
+                          ],
+                          [
+                            "flavou*"
+                          ],
+                          [
+                            "ester"
+                          ],
+                          [
+                            "sweet"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -3068,7 +3890,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_es_saponify",
-                    "criterion": "States that treating an ester with sodium hydroxide gives back the alcohol and the sodium salt of the carboxylic acid, called saponification, used to prepare soap.",
+                    "criterion": "States that an ester with sodium hydroxide gives back the alcohol and a sodium salt; this is saponification, used to make soap.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3082,6 +3904,27 @@
                           ],
                           [
                             "ester"
+                          ],
+                          [
+                            "hydrox*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "ester"
+                          ],
+                          [
+                            "sodium*"
+                          ],
+                          [
+                            "saponi*"
+                          ],
+                          [
+                            "soap"
                           ],
                           [
                             "hydrox*"
@@ -3161,7 +4004,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_ec_products",
-                    "criterion": "States that ethanoic acid reacts with carbonates and hydrogencarbonates to give a salt (commonly sodium acetate), carbon dioxide and water.",
+                    "criterion": "States that ethanoic acid reacts with carbonates to give a salt, carbon dioxide and water.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3302,9 +4145,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_mi_ends",
-                    "criterion": "States that dirt is oily and does not dissolve in water, and a soap molecule has an ionic end that interacts with water and a carbon chain that interacts with oil.",
+                    "criterion": "States that a soap molecule has one end that goes to water and a carbon chain that goes to oil.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "goe"
+                          ],
+                          [
+                            "soap"
+                          ],
+                          [
+                            "chain"
+                          ],
+                          [
+                            "oil"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3329,7 +4196,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_mi_micelle",
-                    "criterion": "States that soap forms micelles with the hydrophobic tails inside, around the oil droplet, and the ionic ends outside facing the water, forming an emulsion that carries the dirt away.",
+                    "criterion": "States that soap makes micelles with the tails inside around the oily dirt and the ionic ends outside in the water, so the dirt is washed away.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3351,6 +4218,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "micell*"
+                          ],
+                          [
+                            "ionic"
+                          ],
+                          [
+                            "dirt"
+                          ],
+                          [
+                            "oily",
+                            "oilie"
+                          ],
+                          [
+                            "washed*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3422,7 +4312,31 @@
                     "id": "chk_sci10c4_mi_colloid",
                     "criterion": "States that micelles stay in solution as a colloid because of ion-ion repulsion and scatter light, so a soap solution appears cloudy.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "micell*"
+                          ],
+                          [
+                            "repuls*"
+                          ],
+                          [
+                            "scatte*"
+                          ],
+                          [
+                            "cloudy*",
+                            "cloudie"
+                          ],
+                          [
+                            "colloi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3495,7 +4409,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hw_scum",
-                    "criterion": "States that soap reacts with the calcium and magnesium salts that cause hardness of water, forming an insoluble scum and little foam so more soap is needed.",
+                    "criterion": "States that soap makes scum and little foam in hard water, because it reacts with calcium and magnesium salts.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3512,6 +4426,27 @@
                           ],
                           [
                             "calciu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "scum"
+                          ],
+                          [
+                            "foam"
+                          ],
+                          [
+                            "calciu*"
+                          ],
+                          [
+                            "magnes*"
+                          ],
+                          [
+                            "soap"
                           ]
                         ],
                         "lemma": true,
@@ -3542,7 +4477,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c4_hw_detergent",
-                    "criterion": "States that detergents (sodium salts of sulphonic acids or ammonium salts with a long hydrocarbon chain) have charged ends that do not form insoluble precipitates with calcium and magnesium ions, so they remain effective in hard water.",
+                    "criterion": "States that detergents work in hard water because they do not form scum with calcium and magnesium.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3570,7 +4505,30 @@
                     "id": "chk_sci10c4_hw_uses",
                     "criterion": "States that detergents are used for shampoos and cleaning clothes, and that soaps and detergents work through hydrophobic and hydrophilic groups that emulsify oily dirt.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "shampo*"
+                          ],
+                          [
+                            "cleani*"
+                          ],
+                          [
+                            "soap"
+                          ],
+                          [
+                            "deterg*"
+                          ],
+                          [
+                            "dirt"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

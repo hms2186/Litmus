@@ -99,9 +99,32 @@
                 "checks": [
                   {
                     "id": "chk_geo5_min_def",
-                    "criterion": "Defines a mineral as a homogenous, naturally occurring substance with a definable internal structure.",
+                    "criterion": "Defines a mineral as a natural substance that is the same throughout and has a fixed inner structure.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "inner"
+                          ],
+                          [
+                            "fixed"
+                          ],
+                          [
+                            "struct*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_min_range",
@@ -131,7 +154,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_rock_combo",
-                    "criterion": "States that rocks are combinations of minerals.",
+                    "criterion": "States that rocks are made of minerals.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -185,7 +208,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_min_conditions",
-                    "criterion": "Explains that the mineral formed depends on the physical and chemical conditions under which the material forms.",
+                    "criterion": "States that which mineral forms depends on physical and chemical conditions.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -202,6 +225,27 @@
                           ],
                           [
                             "minera*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "physic*"
+                          ],
+                          [
+                            "condit*"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "chemic*"
+                          ],
+                          [
+                            "depend*"
                           ]
                         ],
                         "lemma": true,
@@ -270,7 +314,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_geog_study",
-                    "criterion": "States that geographers study minerals as part of the earth's crust and are interested in their distribution and associated economic activities.",
+                    "criterion": "States that geographers study where minerals are found and how they are used in the economy.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -287,6 +331,28 @@
                           ],
                           [
                             "distri*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "geogra*"
+                          ],
+                          [
+                            "study",
+                            "studie"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "found"
+                          ],
+                          [
+                            "econom*"
                           ]
                         ],
                         "lemma": true,
@@ -314,7 +380,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_geol_study",
-                    "criterion": "States that a geologist is interested in the formation of minerals, their age and their physical and chemical composition.",
+                    "criterion": "States that a geologist studies how minerals form, how old they are and what they are made of.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -331,6 +397,28 @@
                           ],
                           [
                             "format*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "geolog*"
+                          ],
+                          [
+                            "old"
+                          ],
+                          [
+                            "what"
+                          ],
+                          [
+                            "study",
+                            "studie"
+                          ],
+                          [
+                            "minera*"
                           ]
                         ],
                         "lemma": true,
@@ -390,7 +478,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_ore_def",
-                    "criterion": "Defines an ore as an accumulation of a mineral mixed with other elements.",
+                    "criterion": "Defines an ore as a mineral mixed with other elements.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -411,12 +499,30 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "ore"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "mixed"
+                          ],
+                          [
+                            "elemen*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_ore_viable",
-                    "criterion": "States that the mineral content of the ore must be in sufficient concentration to make extraction commercially viable.",
+                    "criterion": "States that an ore must have enough of the mineral to make a profit from taking it out.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -433,6 +539,27 @@
                           ],
                           [
                             "extrac*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "profit*"
+                          ],
+                          [
+                            "taking*"
+                          ],
+                          [
+                            "ore"
+                          ],
+                          [
+                            "enough*"
+                          ],
+                          [
+                            "minera*"
                           ]
                         ],
                         "lemma": true,
@@ -462,7 +589,31 @@
                     "id": "chk_geo5_ore_formation",
                     "criterion": "States that the type of formation in which a mineral is found decides how easily it can be mined and the cost of extraction.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "format*"
+                          ],
+                          [
+                            "mined"
+                          ],
+                          [
+                            "extrac*"
+                          ],
+                          [
+                            "easily*",
+                            "easilie"
+                          ],
+                          [
+                            "decide*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -517,7 +668,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_vein_where",
-                    "criterion": "States that in igneous and metamorphic rocks minerals occur in cracks, crevices, faults or joints.",
+                    "criterion": "States that in igneous and metamorphic rocks minerals are found in cracks, faults or joints.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -534,6 +685,29 @@
                           ],
                           [
                             "crack"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "igneou*"
+                          ],
+                          [
+                            "metamo*"
+                          ],
+                          [
+                            "crack",
+                            "fault",
+                            "joint"
+                          ],
+                          [
+                            "rock"
+                          ],
+                          [
+                            "minera*"
                           ]
                         ],
                         "lemma": true,
@@ -589,9 +763,32 @@
                 "checks": [
                   {
                     "id": "chk_geo5_vein_formed",
-                    "criterion": "Explains that minerals in liquid, molten or gaseous form are forced upward through cavities and cool and solidify as they rise.",
+                    "criterion": "States that hot liquid or gas minerals are pushed up through gaps and become solid as they cool.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "pushed*"
+                          ],
+                          [
+                            "cool"
+                          ],
+                          [
+                            "gap"
+                          ],
+                          [
+                            "hot"
+                          ],
+                          [
+                            "solid"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -615,7 +812,30 @@
                     "id": "chk_geo5_vein_minerals",
                     "criterion": "Names metallic minerals obtained from veins and lodes, such as tin, copper, zinc or lead.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "metall*"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "obtain*"
+                          ],
+                          [
+                            "vein"
+                          ],
+                          [
+                            "lode"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -666,7 +886,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_sed_beds",
-                    "criterion": "States that in sedimentary rocks minerals occur in beds or layers formed by deposition, accumulation and concentration in horizontal strata.",
+                    "criterion": "States that in sedimentary rocks minerals are found in layers that were deposited one over another.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -683,6 +903,28 @@
                           ],
                           [
                             "deposi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "sedime*"
+                          ],
+                          [
+                            "layer"
+                          ],
+                          [
+                            "deposi*"
+                          ],
+                          [
+                            "rock"
                           ]
                         ],
                         "lemma": true,
@@ -763,7 +1005,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_weather_form",
-                    "criterion": "Explains that decomposition of surface rocks and removal of soluble constituents leaves a residual mass of weathered material containing ores.",
+                    "criterion": "States that when surface rocks break down and the soluble part is carried away, the part left behind has the ore.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -785,6 +1027,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "break"
+                          ],
+                          [
+                            "solubl*"
+                          ],
+                          [
+                            "behind*"
+                          ],
+                          [
+                            "ore"
+                          ],
+                          [
+                            "carrie*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
@@ -792,7 +1056,28 @@
                     "id": "chk_geo5_weather_bauxite",
                     "criterion": "Names bauxite as the mineral formed this way.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bauxit*"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "formed*"
+                          ],
+                          [
+                            "thi"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -858,7 +1143,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_placer_def",
-                    "criterion": "States that placer deposits are alluvial deposits in the sands of valley floors and the base of hills.",
+                    "criterion": "States that placer deposits are minerals found in the sand of valley floors or at the base of hills.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -875,6 +1160,29 @@
                           ],
                           [
                             "sand"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "placer*"
+                          ],
+                          [
+                            "floor",
+                            "at"
+                          ],
+                          [
+                            "sand"
+                          ],
+                          [
+                            "hill"
+                          ],
+                          [
+                            "valley*",
+                            "valleie"
                           ]
                         ],
                         "lemma": true,
@@ -917,13 +1225,62 @@
                     "id": "chk_geo5_ocean_diffused",
                     "criterion": "States that most ocean minerals are too widely diffused to be of economic significance.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "diffus*"
+                          ],
+                          [
+                            "widely*",
+                            "widelie"
+                          ],
+                          [
+                            "signif*"
+                          ],
+                          [
+                            "too"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_ocean_derived",
                     "criterion": "Names common salt, magnesium or bromine as derived from ocean waters, or manganese nodules from the ocean beds.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "nodule*"
+                          ],
+                          [
+                            "bed"
+                          ],
+                          [
+                            "derive*"
+                          ],
+                          [
+                            "salt",
+                            "magnes*",
+                            "bromin*"
+                          ],
+                          [
+                            "ocean"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -971,7 +1328,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_nationalised",
-                    "criterion": "States that most minerals in India are nationalised and can be extracted only with the government's permission.",
+                    "criterion": "States that in India most minerals belong to the nation and need the government's permission to be mined.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -989,12 +1346,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "belong*"
+                          ],
+                          [
+                            "permis*"
+                          ],
+                          [
+                            "mined"
+                          ],
+                          [
+                            "minera*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_tribal_owned",
-                    "criterion": "States that in most tribal areas of the north-east, minerals are owned by individuals or communities.",
+                    "criterion": "States that in the tribal areas of the north-east people or communities own the minerals.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1011,6 +1389,27 @@
                           ],
                           [
                             "north"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "tribal*"
+                          ],
+                          [
+                            "area"
+                          ],
+                          [
+                            "north"
+                          ],
+                          [
+                            "east"
+                          ],
+                          [
+                            "minera*"
                           ]
                         ],
                         "lemma": true,
@@ -1041,7 +1440,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_rathole_def",
-                    "criterion": "Describes rat-hole mining as coal mining by family members in a long narrow tunnel, as in Jowai and Cherapunjee.",
+                    "criterion": "States that rat-hole mining is family members digging coal through a long narrow tunnel.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1062,12 +1461,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "rat"
+                          ],
+                          [
+                            "diggin*"
+                          ],
+                          [
+                            "tunnel*"
+                          ],
+                          [
+                            "hole"
+                          ],
+                          [
+                            "mining*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_rathole_ngt",
-                    "criterion": "States that the National Green Tribunal has declared such mining illegal and recommended that it be stopped.",
+                    "criterion": "States that the National Green Tribunal made this mining illegal.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1084,6 +1504,27 @@
                           ],
                           [
                             "recomm*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "tribun*"
+                          ],
+                          [
+                            "illega*"
+                          ],
+                          [
+                            "mining*"
+                          ],
+                          [
+                            "green"
+                          ],
+                          [
+                            "nation*"
                           ]
                         ],
                         "lemma": true,
@@ -1146,13 +1587,13 @@
                 "checks": [
                   {
                     "id": "chk_geo5_dist_uneven",
-                    "criterion": "States that India's mineral resources are rich and varied but unevenly distributed.",
+                    "criterion": "States that India has many minerals but they are not spread evenly.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_geo5_dist_peninsula",
-                    "criterion": "States that peninsular rocks contain most of the reserves of coal, metallic minerals, mica and other non-metallic minerals.",
+                    "criterion": "States that most minerals, such as coal and metals, are in the peninsular rocks.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1253,7 +1694,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_dist_why",
-                    "criterion": "Explains that the variations exist because of differences in the geological structure, processes and time involved in the formation of minerals.",
+                    "criterion": "States that minerals are spread unevenly because the rocks formed in different ways and over different times.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1270,6 +1711,27 @@
                           ],
                           [
                             "exist"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "uneven*"
+                          ],
+                          [
+                            "rock"
+                          ],
+                          [
+                            "time"
+                          ],
+                          [
+                            "spread*"
+                          ],
+                          [
+                            "minera*"
                           ]
                         ],
                         "lemma": true,
@@ -1341,7 +1803,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_ferrous_share",
-                    "criterion": "States that ferrous minerals account for about three-fourths of the total value of the production of metallic minerals.",
+                    "criterion": "States that iron-type or ferrous minerals are about three-fourths of the value of metallic minerals.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1362,12 +1824,34 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "three",
+                            "3"
+                          ],
+                          [
+                            "fourth*"
+                          ],
+                          [
+                            "metall*"
+                          ],
+                          [
+                            "value"
+                          ],
+                          [
+                            "minera*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_ferrous_base",
-                    "criterion": "States that they provide a strong base for the development of metallurgical industries.",
+                    "criterion": "States that ferrous minerals are the base for metal industries.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1381,6 +1865,27 @@
                           ],
                           [
                             "strong*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "ferrou*"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "base"
+                          ],
+                          [
+                            "metal"
+                          ],
+                          [
+                            "indust*"
                           ]
                         ],
                         "lemma": true,
@@ -1474,7 +1979,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_iron_backbone",
-                    "criterion": "States that iron ore is the basic mineral and the backbone of industrial development.",
+                    "criterion": "States that iron ore is the base of industrial development.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1491,6 +1996,27 @@
                           ],
                           [
                             "minera*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "iron"
+                          ],
+                          [
+                            "ore"
+                          ],
+                          [
+                            "base"
+                          ],
+                          [
+                            "indust*"
+                          ],
+                          [
+                            "develo*"
                           ]
                         ],
                         "lemma": true,
@@ -1521,7 +2047,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_magnetite",
-                    "criterion": "States that magnetite is the finest iron ore, with iron content up to 70 per cent and excellent magnetic qualities.",
+                    "criterion": "States that magnetite is the best iron ore, with the most iron, and is magnetic.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1543,12 +2069,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "magnet*"
+                          ],
+                          [
+                            "best"
+                          ],
+                          [
+                            "iron"
+                          ],
+                          [
+                            "ore"
+                          ],
+                          [
+                            "most"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_hematite",
-                    "criterion": "States that hematite is the most important industrial iron ore by quantity used, with a slightly lower iron content than magnetite.",
+                    "criterion": "States that hematite is the iron ore used the most, with a little less iron than magnetite.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1570,6 +2118,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "hemati*"
+                          ],
+                          [
+                            "little*"
+                          ],
+                          [
+                            "ore"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1598,7 +2169,30 @@
                     "id": "chk_geo5_iron_states",
                     "criterion": "Names states that produce almost all of India's iron ore: Odisha, Chhattisgarh, Karnataka and Jharkhand.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ore"
+                          ],
+                          [
+                            "odisha*"
+                          ],
+                          [
+                            "chhatt*"
+                          ],
+                          [
+                            "karnat*"
+                          ],
+                          [
+                            "jharkh*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1658,9 +2252,32 @@
                 "checks": [
                   {
                     "id": "chk_geo5_belt_odisha",
-                    "criterion": "Describes the Odisha-Jharkhand belt: high grade hematite at Badampahar in Mayurbhanj and Kendujhar, and at Gua and Noamundi in Singbhum.",
+                    "criterion": "States that the Odisha-Jharkhand belt has high grade hematite iron ore.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "hemati*"
+                          ],
+                          [
+                            "jharkh*"
+                          ],
+                          [
+                            "grade"
+                          ],
+                          [
+                            "belt"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1685,7 +2302,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_belt_bailadila",
-                    "criterion": "States that very high grade hematites are found in the Bailadila hills in the Bastar district of Chhattisgarh.",
+                    "criterion": "States that very good hematite is found in the Bailadila hills in Chhattisgarh.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1702,6 +2319,27 @@
                           ],
                           [
                             "grade"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "bailad*"
+                          ],
+                          [
+                            "hemati*"
+                          ],
+                          [
+                            "chhatt*"
+                          ],
+                          [
+                            "hill"
+                          ],
+                          [
+                            "found"
                           ]
                         ],
                         "lemma": true,
@@ -1739,7 +2377,31 @@
                     "id": "chk_geo5_belt_kudremukh",
                     "criterion": "States that the Kudremukh mines in the Western Ghats of Karnataka are a 100 per cent export unit, with ore sent as slurry through a pipeline to a port near Mangaluru.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "100"
+                          ],
+                          [
+                            "kudrem*"
+                          ],
+                          [
+                            "mangal*"
+                          ],
+                          [
+                            "slurry*",
+                            "slurrie"
+                          ],
+                          [
+                            "pipeli*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1788,7 +2450,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_mn_steel",
-                    "criterion": "States that manganese is mainly used in manufacturing steel and ferro-manganese alloy.",
+                    "criterion": "States that manganese is used mainly to make steel.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1803,6 +2465,22 @@
                           [
                             "alloy",
                             "alloie"
+                          ],
+                          [
+                            "steel"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "mangan*"
+                          ],
+                          [
+                            "mainly*",
+                            "mainlie"
                           ],
                           [
                             "steel"
@@ -1840,7 +2518,26 @@
                     "id": "chk_geo5_mn_other",
                     "criterion": "Names other uses of manganese: bleaching powder, insecticides or paints.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mangan*"
+                          ],
+                          [
+                            "bleach*"
+                          ],
+                          [
+                            "powder*",
+                            "insect*",
+                            "paint"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1893,7 +2590,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_nf_status",
-                    "criterion": "States that India's reserves and production of non-ferrous minerals is not very satisfactory.",
+                    "criterion": "States that India does not have enough non-ferrous minerals.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -1901,7 +2598,24 @@
                     "id": "chk_geo5_nf_examples",
                     "criterion": "Names non-ferrous minerals such as copper, bauxite, lead, zinc or gold.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "non"
+                          ],
+                          [
+                            "ferrou*"
+                          ],
+                          [
+                            "minera*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_nf_role",
@@ -1960,7 +2674,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_cu_deficient",
-                    "criterion": "States that India is critically deficient in the reserve and production of copper.",
+                    "criterion": "States that India has very little copper.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1977,6 +2691,21 @@
                           ],
                           [
                             "reserv*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "india"
+                          ],
+                          [
+                            "little*"
+                          ],
+                          [
+                            "copper*"
                           ]
                         ],
                         "lemma": true,
@@ -2006,7 +2735,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_cu_uses",
-                    "criterion": "States that copper, being a good conductor that is easily shaped (malleable and ductile), is used in things such as electrical cables, electronics and chemical industries.",
+                    "criterion": "States that copper is a good conductor and easily shaped, so it is used in things such as electrical cables.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2023,6 +2752,28 @@
                           ],
                           [
                             "mallea*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "copper*"
+                          ],
+                          [
+                            "good"
+                          ],
+                          [
+                            "conduc*"
+                          ],
+                          [
+                            "easily*",
+                            "easilie"
+                          ],
+                          [
+                            "shaped*"
                           ]
                         ],
                         "lemma": true,
@@ -2051,7 +2802,30 @@
                     "id": "chk_geo5_cu_mines",
                     "criterion": "Names leading copper producers: the Balaghat mines in Madhya Pradesh, Khetri mines in Rajasthan or Singhbhum district of Jharkhand.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "leadin*"
+                          ],
+                          [
+                            "balagh*"
+                          ],
+                          [
+                            "khetri*"
+                          ],
+                          [
+                            "jharkh*"
+                          ],
+                          [
+                            "mine"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2098,7 +2872,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_bx_source",
-                    "criterion": "States that aluminium is obtained from bauxite, a clay-like substance, through alumina.",
+                    "criterion": "States that aluminium is made from bauxite.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2150,7 +2924,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_al_important",
-                    "criterion": "Explains that aluminium combines the strength of metals such as iron with extreme lightness, good conductivity and great malleability.",
+                    "criterion": "States that aluminium is strong but very light, conducts well and is easy to shape.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2167,6 +2941,28 @@
                           ],
                           [
                             "metal"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "alumin*"
+                          ],
+                          [
+                            "light"
+                          ],
+                          [
+                            "conduc*"
+                          ],
+                          [
+                            "easy",
+                            "easie"
+                          ],
+                          [
+                            "shape"
                           ]
                         ],
                         "lemma": true,
@@ -2198,7 +2994,30 @@
                     "id": "chk_geo5_bx_places",
                     "criterion": "Names where bauxite is found: the Amarkantak plateau, Maikal hills, Bilaspur-Katni plateau, or Odisha (Panchpatmali in Koraput).",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bauxit*"
+                          ],
+                          [
+                            "amarka*"
+                          ],
+                          [
+                            "maikal*"
+                          ],
+                          [
+                            "bilasp*"
+                          ],
+                          [
+                            "katni"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2246,7 +3065,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_ls_where",
-                    "criterion": "States that limestone is found with rocks composed of calcium carbonates or calcium and magnesium carbonates, in sedimentary rocks.",
+                    "criterion": "States that limestone is found in sedimentary rocks made of calcium carbonate.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2263,6 +3082,27 @@
                           ],
                           [
                             "compos*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "limest*"
+                          ],
+                          [
+                            "sedime*"
+                          ],
+                          [
+                            "calciu*"
+                          ],
+                          [
+                            "rock"
+                          ],
+                          [
+                            "found"
                           ]
                         ],
                         "lemma": true,
@@ -2290,7 +3130,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_ls_cement",
-                    "criterion": "States that limestone is the basic raw material for the cement industry.",
+                    "criterion": "States that limestone is the main raw material for cement.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2307,6 +3147,27 @@
                           ],
                           [
                             "materi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "limest*"
+                          ],
+                          [
+                            "main"
+                          ],
+                          [
+                            "raw"
+                          ],
+                          [
+                            "materi*"
+                          ],
+                          [
+                            "cement*"
                           ]
                         ],
                         "lemma": true,
@@ -2371,9 +3232,33 @@
                 "checks": [
                   {
                     "id": "chk_geo5_mica_nature",
-                    "criterion": "States that mica is made up of a series of plates or leaves and splits easily into thin sheets.",
+                    "criterion": "States that mica is made of thin plates and splits easily into sheets.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mica"
+                          ],
+                          [
+                            "split"
+                          ],
+                          [
+                            "sheet"
+                          ],
+                          [
+                            "plate"
+                          ],
+                          [
+                            "easily*",
+                            "easilie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2396,7 +3281,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_mica_use",
-                    "criterion": "States that, because of its di-electric strength, insulating properties and resistance to high voltage, mica is indispensable in electric and electronic industries.",
+                    "criterion": "States that mica is needed in the electrical industry because it is a good insulator.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2413,6 +3298,27 @@
                           ],
                           [
                             "mica"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "mica"
+                          ],
+                          [
+                            "insula*"
+                          ],
+                          [
+                            "needed*"
+                          ],
+                          [
+                            "good"
+                          ],
+                          [
+                            "indust*"
                           ]
                         ],
                         "lemma": true,
@@ -2443,7 +3349,30 @@
                     "id": "chk_geo5_mica_places",
                     "criterion": "Names where mica is found: the northern edge of the Chota Nagpur plateau (Koderma-Gaya-Hazaribagh belt of Jharkhand), around Ajmer in Rajasthan, or the Nellore belt of Andhra Pradesh.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mica"
+                          ],
+                          [
+                            "koderm*"
+                          ],
+                          [
+                            "ajmer"
+                          ],
+                          [
+                            "hazari*"
+                          ],
+                          [
+                            "nellor*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2502,7 +3431,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_haz_miners",
-                    "criterion": "States that dust and noxious fumes make miners vulnerable to pulmonary diseases.",
+                    "criterion": "States that dust and harmful gases give miners lung diseases.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2519,6 +3448,27 @@
                           ],
                           [
                             "pulmon*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "dust"
+                          ],
+                          [
+                            "miner"
+                          ],
+                          [
+                            "lung"
+                          ],
+                          [
+                            "harmfu*"
+                          ],
+                          [
+                            "diseas*"
                           ]
                         ],
                         "lemma": true,
@@ -2554,7 +3504,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_haz_water",
-                    "criterion": "States that water sources in the region get contaminated due to mining.",
+                    "criterion": "States that mining makes the water in the area dirty.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2568,6 +3518,25 @@
                           ],
                           [
                             "source*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "mining*"
+                          ],
+                          [
+                            "water"
+                          ],
+                          [
+                            "area"
+                          ],
+                          [
+                            "dirty",
+                            "dirtie"
                           ]
                         ],
                         "lemma": true,
@@ -2683,7 +3652,7 @@
                   },
                   {
                     "id": "chk_geo5_cons_rapid",
-                    "criterion": "States that we are rapidly consuming mineral resources that took millions of years to form.",
+                    "criterion": "States that we are quickly using up minerals that took millions of years to form.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2700,6 +3669,27 @@
                           ],
                           [
                             "consum*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "quickl*"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "millio*"
+                          ],
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "year"
                           ]
                         ],
                         "lemma": true,
@@ -2728,7 +3718,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_cons_slow",
-                    "criterion": "States that mineral formation is so slow that the rate of replenishment is infinitely small compared with present consumption.",
+                    "criterion": "States that minerals form very slowly compared with how fast we use them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2750,6 +3740,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "form"
+                          ],
+                          [
+                            "slowly*",
+                            "slowlie"
+                          ],
+                          [
+                            "compar*"
+                          ],
+                          [
+                            "fast"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
@@ -2848,21 +3861,82 @@
                 "checks": [
                   {
                     "id": "chk_geo5_cons_planned",
-                    "criterion": "States that mineral resources must be used in a planned and sustainable manner.",
+                    "criterion": "States that minerals must be used in a planned and careful way.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "minera*"
+                          ],
+                          [
+                            "must"
+                          ],
+                          [
+                            "planne*"
+                          ],
+                          [
+                            "carefu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_cons_tech",
-                    "criterion": "Mentions improved technologies that allow use of low grade ores at low costs.",
+                    "criterion": "States that better technology can use low grade ores at low cost.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "grade"
+                          ],
+                          [
+                            "ore"
+                          ],
+                          [
+                            "cost"
+                          ],
+                          [
+                            "better*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_cons_recycle",
-                    "criterion": "Mentions recycling of metals, using scrap metals or other substitutes.",
+                    "criterion": "States that metals can be recycled, or scrap and other materials used in their place.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "metal"
+                          ],
+                          [
+                            "recycl*",
+                            "scrap"
+                          ],
+                          [
+                            "materi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2936,7 +4010,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_energy_needed",
-                    "criterion": "States that energy is needed for activities such as cooking, light and heat, propelling vehicles and driving machinery in industries.",
+                    "criterion": "States that energy is needed for things such as cooking, light, vehicles or machines.",
                     "isRequired": false,
                     "lexical": "never"
                   }
@@ -2997,7 +4071,27 @@
                     "id": "chk_geo5_energy_rural",
                     "criterion": "States that firewood and dung cake meet over 70 per cent of rural household energy but their use is becoming difficult because of decreasing forest area or the loss of manure.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "70"
+                          ],
+                          [
+                            "firewo*"
+                          ],
+                          [
+                            "becomi*"
+                          ],
+                          [
+                            "manure*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3074,7 +4168,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_coal_abundant",
-                    "criterion": "States that coal is the most abundantly available fossil fuel in India.",
+                    "criterion": "States that India has more coal than any other fossil fuel.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3088,6 +4182,27 @@
                           ],
                           [
                             "coal"
+                          ],
+                          [
+                            "fuel"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "india"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "fossil*"
                           ],
                           [
                             "fuel"
@@ -3125,7 +4240,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_coal_formed",
-                    "criterion": "States that coal is formed by the compression of plant material over millions of years.",
+                    "criterion": "States that coal is formed when plants are pressed under the ground for millions of years.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3146,12 +4261,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "presse*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "ground*"
+                          ],
+                          [
+                            "millio*"
+                          ],
+                          [
+                            "formed*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_coal_variety",
-                    "criterion": "States that coal occurs in a variety of forms depending on the degree of compression and the depth and time of burial.",
+                    "criterion": "States that there are different types of coal, depending on the pressure, depth or time of burial.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3168,6 +4304,29 @@
                           ],
                           [
                             "compre*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "differ*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "depend*"
+                          ],
+                          [
+                            "pressu*",
+                            "depth",
+                            "time"
+                          ],
+                          [
+                            "burial*"
                           ]
                         ],
                         "lemma": true,
@@ -3196,27 +4355,114 @@
                 "checks": [
                   {
                     "id": "chk_geo5_coal_peat",
-                    "criterion": "Describes peat as formed from decaying plants in swamps with low carbon and high moisture.",
+                    "criterion": "Describes peat as coal with little carbon and a lot of moisture.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "peat"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "little*"
+                          ],
+                          [
+                            "carbon*"
+                          ],
+                          [
+                            "moistu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_coal_lignite",
-                    "criterion": "Describes lignite as a low grade brown coal, soft with high moisture content.",
+                    "criterion": "Describes lignite as a soft brown coal of low grade.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "lignit*"
+                          ],
+                          [
+                            "brown"
+                          ],
+                          [
+                            "grade"
+                          ],
+                          [
+                            "soft"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_coal_types",
-                    "criterion": "Describes bituminous coal as the most popular coal in commercial use, buried deep and subjected to increased temperatures.",
+                    "criterion": "Describes bituminous coal as the coal used the most.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bitumi*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "most"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_coal_anthracite",
-                    "criterion": "States that anthracite is the highest quality hard coal.",
+                    "criterion": "States that anthracite is the best, hard coal.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "anthra*"
+                          ],
+                          [
+                            "best"
+                          ],
+                          [
+                            "hard"
+                          ],
+                          [
+                            "coal"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -3242,13 +4488,59 @@
                     "id": "chk_geo5_coal_metallurgical",
                     "criterion": "States that metallurgical coal is high grade bituminous coal with special value for smelting iron in blast furnaces.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "bitumi*"
+                          ],
+                          [
+                            "blast"
+                          ],
+                          [
+                            "furnac*"
+                          ],
+                          [
+                            "smelti*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_coal_neyveli",
                     "criterion": "States that the principal lignite reserves are in Neyveli in Tamil Nadu and are used to generate electricity.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "neyvel*"
+                          ],
+                          [
+                            "genera*"
+                          ],
+                          [
+                            "lignit*"
+                          ],
+                          [
+                            "nadu"
+                          ],
+                          [
+                            "tamil"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3274,21 +4566,68 @@
                 "checks": [
                   {
                     "id": "chk_geo5_coal_ages",
-                    "criterion": "States that Indian coal occurs in two main geological ages: Gondwana (a little over 200 million years old) and tertiary (about 55 million years old).",
+                    "criterion": "States that Indian coal is of two ages, Gondwana and tertiary.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_geo5_coal_damodar",
-                    "criterion": "States that the major Gondwana coal resources are in the Damodar valley, with coalfields such as Jharia, Raniganj and Bokaro.",
+                    "criterion": "States that Gondwana coal is found in the Damodar valley, such as Jharia, Raniganj or Bokaro.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "gondwa*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "found"
+                          ],
+                          [
+                            "damoda*"
+                          ],
+                          [
+                            "valley*",
+                            "valleie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_coal_northeast",
-                    "criterion": "States that tertiary coals occur in the north eastern states of Meghalaya, Assam, Arunachal Pradesh and Nagaland.",
+                    "criterion": "States that tertiary coal is found in the north-eastern states, such as Meghalaya or Assam.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tertia*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "found"
+                          ],
+                          [
+                            "north"
+                          ],
+                          [
+                            "easter*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3313,9 +4652,34 @@
                 "checks": [
                   {
                     "id": "chk_geo5_coal_bulky",
-                    "criterion": "Explains that coal is bulky and loses weight on use as it is reduced to ash, so heavy industries and thermal power stations are located on or near coalfields.",
+                    "criterion": "Explains that coal is heavy and turns to ash, so heavy industries and thermal power stations are built near coalfields.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "coal"
+                          ],
+                          [
+                            "ash",
+                            "ashe"
+                          ],
+                          [
+                            "heavy",
+                            "heavie"
+                          ],
+                          [
+                            "coalfi*"
+                          ],
+                          [
+                            "therma*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3394,7 +4758,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_pet_rank",
-                    "criterion": "States that petroleum is the next major energy source in India after coal.",
+                    "criterion": "States that petroleum is the next big energy source in India after coal.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3446,7 +4810,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_pet_where",
-                    "criterion": "States that most petroleum occurrences are associated with anticlines and fault traps in rock formations of the tertiary age.",
+                    "criterion": "States that petroleum is found mostly in folds or faults of the rocks.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3463,6 +4827,29 @@
                           ],
                           [
                             "tertia*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "petrol*"
+                          ],
+                          [
+                            "found"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "fold",
+                            "fault"
+                          ],
+                          [
+                            "rock"
                           ]
                         ],
                         "lemma": true,
@@ -3552,7 +4939,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_gas_source",
-                    "criterion": "States that natural gas is found with petroleum deposits and is released when crude oil is brought to the surface.",
+                    "criterion": "States that natural gas is found together with petroleum.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3569,6 +4956,28 @@
                           ],
                           [
                             "deposi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "natura*"
+                          ],
+                          [
+                            "gas",
+                            "gase"
+                          ],
+                          [
+                            "found"
+                          ],
+                          [
+                            "togeth*"
+                          ],
+                          [
+                            "petrol*"
                           ]
                         ],
                         "lemma": true,
@@ -3604,7 +5013,30 @@
                     "id": "chk_geo5_gas_cng",
                     "criterion": "States that natural gas is emerging as a preferred transport fuel (CNG) and cooking fuel (PNG).",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "cng"
+                          ],
+                          [
+                            "png"
+                          ],
+                          [
+                            "emergi*"
+                          ],
+                          [
+                            "cookin*"
+                          ],
+                          [
+                            "prefer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3628,7 +5060,31 @@
                     "id": "chk_geo5_gas_reserves",
                     "criterion": "Names major gas reserves: Mumbai High along the west coast, the Cambay basin or the Krishna-Godavari basin on the East Coast.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "reserv*"
+                          ],
+                          [
+                            "mumbai*"
+                          ],
+                          [
+                            "cambay*",
+                            "cambaie"
+                          ],
+                          [
+                            "godava*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3699,7 +5155,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_elec_index",
-                    "criterion": "States that per capita consumption of electricity is considered an index of development.",
+                    "criterion": "States that how much electricity each person uses shows how developed a country is.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3714,6 +5170,25 @@
                           ],
                           [
                             "consum*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "electr*"
+                          ],
+                          [
+                            "each",
+                            "eache"
+                          ],
+                          [
+                            "develo*"
+                          ],
+                          [
+                            "countr*"
                           ]
                         ],
                         "lemma": true,
@@ -3743,7 +5218,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_elec_hydro",
-                    "criterion": "States that hydro electricity is generated by running water driving hydro turbines.",
+                    "criterion": "States that hydro electricity is made by running water turning turbines.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3766,7 +5241,7 @@
                   },
                   {
                     "id": "chk_geo5_elec_thermal",
-                    "criterion": "States that thermal power is produced by burning fuels such as coal, petroleum and natural gas to drive turbines.",
+                    "criterion": "States that thermal power is made by burning fuels such as coal to turn turbines.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3810,13 +5285,53 @@
                     "id": "chk_geo5_elec_hydro_renew",
                     "criterion": "States that hydro electricity uses fast flowing water, a renewable resource.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "hydro"
+                          ],
+                          [
+                            "renewa*"
+                          ],
+                          [
+                            "flowin*"
+                          ],
+                          [
+                            "fast"
+                          ],
+                          [
+                            "resour*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_elec_projects",
                     "criterion": "Names multi-purpose projects such as Bhakra Nangal, Damodar Valley Corporation or the Kopili Hydel Project.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "multi"
+                          ],
+                          [
+                            "purpos*"
+                          ],
+                          [
+                            "projec*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3932,21 +5447,94 @@
                 "checks": [
                   {
                     "id": "chk_geo5_nc_problem",
-                    "criterion": "States that the country is increasingly dependent on fossil fuels such as coal, oil and gas.",
+                    "criterion": "States that the country depends more and more on coal, oil and gas.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "depend*"
+                          ],
+                          [
+                            "coal"
+                          ],
+                          [
+                            "oil"
+                          ],
+                          [
+                            "gas",
+                            "gase"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_nc_prices",
-                    "criterion": "States that rising prices and potential shortages of oil and gas threaten the security of energy supply and the national economy.",
+                    "criterion": "States that oil and gas are getting costly or may run short.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "oil"
+                          ],
+                          [
+                            "costly*",
+                            "costlie",
+                            "may",
+                            "maie"
+                          ],
+                          [
+                            "gettin*"
+                          ],
+                          [
+                            "run"
+                          ],
+                          [
+                            "short"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_geo5_nc_environment",
-                    "criterion": "States that increasing use of fossil fuels causes serious environmental problems.",
+                    "criterion": "States that burning fossil fuels harms the environment.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "burnin*"
+                          ],
+                          [
+                            "fossil*"
+                          ],
+                          [
+                            "fuel"
+                          ],
+                          [
+                            "harm"
+                          ],
+                          [
+                            "enviro*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3971,7 +5559,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_nc_need",
-                    "criterion": "States that there is a pressing need to use renewable energy sources like solar energy, wind, tide, biomass and energy from waste material.",
+                    "criterion": "States that we need to use renewable energy such as solar, wind or tide.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3985,6 +5573,22 @@
                           ],
                           [
                             "source*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "need"
+                          ],
+                          [
+                            "renewa*"
+                          ],
+                          [
+                            "energy*",
+                            "energie"
                           ]
                         ],
                         "lemma": true,
@@ -4049,9 +5653,32 @@
                 "checks": [
                   {
                     "id": "chk_geo5_nuc_how",
-                    "criterion": "States that nuclear energy is obtained by altering the structure of atoms, which releases much energy as heat used to generate electric power.",
+                    "criterion": "States that nuclear energy comes from changing the structure of atoms, which gives heat to make electricity.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "nuclea*"
+                          ],
+                          [
+                            "heat"
+                          ],
+                          [
+                            "changi*"
+                          ],
+                          [
+                            "come"
+                          ],
+                          [
+                            "struct*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4076,7 +5703,30 @@
                     "id": "chk_geo5_nuc_minerals",
                     "criterion": "Names uranium and thorium as the minerals used, found in Jharkhand and the Aravalli ranges of Rajasthan, and monazite sands of Kerala rich in thorium.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "uraniu*"
+                          ],
+                          [
+                            "thoriu*"
+                          ],
+                          [
+                            "jharkh*"
+                          ],
+                          [
+                            "araval*"
+                          ],
+                          [
+                            "monazi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4133,7 +5783,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_solar_tropical",
-                    "criterion": "States that India is a tropical country with enormous possibilities of tapping solar energy.",
+                    "criterion": "States that India is a hot, sunny country, so it can use a lot of solar energy.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4150,6 +5800,29 @@
                           ],
                           [
                             "possib*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "hot"
+                          ],
+                          [
+                            "sunny",
+                            "sunnie"
+                          ],
+                          [
+                            "solar"
+                          ],
+                          [
+                            "energy*",
+                            "energie"
+                          ],
+                          [
+                            "countr*"
                           ]
                         ],
                         "lemma": true,
@@ -4185,7 +5858,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_solar_rural",
-                    "criterion": "States that solar plants will reduce rural households' dependence on firewood and dung cakes.",
+                    "criterion": "States that solar energy will make villages use less firewood and dung.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4202,6 +5875,28 @@
                           ],
                           [
                             "househ*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "firewo*"
+                          ],
+                          [
+                            "dung"
+                          ],
+                          [
+                            "solar"
+                          ],
+                          [
+                            "villag*"
                           ]
                         ],
                         "lemma": true,
@@ -4364,7 +6059,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_bio_source",
-                    "criterion": "States that shrubs, farm waste and animal and human waste are used to produce biogas for domestic use in rural areas.",
+                    "criterion": "States that biogas is made from farm waste or animal and human waste and is used in village homes.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4381,6 +6076,28 @@
                           ],
                           [
                             "farm"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "bioga"
+                          ],
+                          [
+                            "waste",
+                            "animal*"
+                          ],
+                          [
+                            "home"
+                          ],
+                          [
+                            "farm"
+                          ],
+                          [
+                            "villag*"
                           ]
                         ],
                         "lemma": true,
@@ -4421,7 +6138,7 @@
                   },
                   {
                     "id": "chk_geo5_bio_twin",
-                    "criterion": "States that they give the farmer twin benefits: energy and improved quality of manure.",
+                    "criterion": "States that the farmer gets both energy and better manure.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4438,6 +6155,28 @@
                           ],
                           [
                             "farmer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "farmer*"
+                          ],
+                          [
+                            "both"
+                          ],
+                          [
+                            "energy*",
+                            "energie"
+                          ],
+                          [
+                            "better*"
+                          ],
+                          [
+                            "manure*"
                           ]
                         ],
                         "lemma": true,
@@ -4546,7 +6285,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_tide_trap",
-                    "criterion": "States that during high tide water flows into the inlet and is trapped when the floodgate is closed.",
+                    "criterion": "States that at high tide water comes in and is trapped by closing the gate.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4567,12 +6306,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "tide"
+                          ],
+                          [
+                            "gate"
+                          ],
+                          [
+                            "closin*"
+                          ],
+                          [
+                            "trappe*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_geo5_tide_turbine",
-                    "criterion": "States that after the tide falls the retained water flows back to the sea through a pipe and a power-generating turbine.",
+                    "criterion": "States that when the tide falls the water flows back to the sea and turns a turbine.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4589,6 +6349,27 @@
                           ],
                           [
                             "retain*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "fall"
+                          ],
+                          [
+                            "tide"
+                          ],
+                          [
+                            "turbin*"
+                          ],
+                          [
+                            "turn"
+                          ],
+                          [
+                            "back"
                           ]
                         ],
                         "lemma": true,
@@ -4617,7 +6398,31 @@
                     "id": "chk_geo5_tide_places",
                     "criterion": "Names places with ideal conditions for tidal energy: the Gulf of Khambhat, the Gulf of Kuchchh or the Sunderban region of West Bengal.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tidal"
+                          ],
+                          [
+                            "khambh*"
+                          ],
+                          [
+                            "kuchch*",
+                            "the"
+                          ],
+                          [
+                            "sunder*"
+                          ],
+                          [
+                            "gulf"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4671,7 +6476,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_geo_def",
-                    "criterion": "States that geothermal energy is heat and electricity produced using the heat from the interior of the Earth.",
+                    "criterion": "States that geothermal energy comes from the heat inside the Earth.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4682,6 +6487,27 @@
                           ],
                           [
                             "interi*"
+                          ],
+                          [
+                            "earth"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "geothe*"
+                          ],
+                          [
+                            "inside*"
+                          ],
+                          [
+                            "heat"
+                          ],
+                          [
+                            "come"
                           ],
                           [
                             "earth"
@@ -4721,13 +6547,13 @@
                 "checks": [
                   {
                     "id": "chk_geo5_geo_gradient",
-                    "criterion": "States that where the geothermal gradient is high, high temperatures are found at shallow depths and groundwater absorbs heat from the rocks.",
+                    "criterion": "States that in some places it is very hot not far below the ground, and the rocks heat the groundwater.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_geo5_geo_steam",
-                    "criterion": "States that the hot water turns into steam on reaching the surface and the steam drives turbines to generate electricity.",
+                    "criterion": "States that hot water from under the ground becomes steam, which turns turbines to make electricity.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4741,6 +6567,27 @@
                           ],
                           [
                             "surfac*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "steam"
+                          ],
+                          [
+                            "turbin*"
+                          ],
+                          [
+                            "hot"
+                          ],
+                          [
+                            "ground*"
+                          ],
+                          [
+                            "turn"
                           ]
                         ],
                         "lemma": true,
@@ -4771,7 +6618,31 @@
                     "id": "chk_geo5_geo_projects",
                     "criterion": "Names the two experimental geothermal projects: the Parvati valley near Manikaran in Himachal Pradesh and the Puga Valley in Ladakh.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "geothe*"
+                          ],
+                          [
+                            "parvat*"
+                          ],
+                          [
+                            "puga"
+                          ],
+                          [
+                            "manika*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4830,9 +6701,31 @@
                 "checks": [
                   {
                     "id": "chk_geo5_con_demand",
-                    "criterion": "States that energy is a basic requirement for economic development and that every sector of the economy needs it, so consumption keeps rising.",
+                    "criterion": "States that every part of the economy needs energy, so more and more of it is used as the country develops.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "every",
+                            "everie"
+                          ],
+                          [
+                            "develo*"
+                          ],
+                          [
+                            "energy*",
+                            "energie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4856,7 +6749,7 @@
                 "checks": [
                   {
                     "id": "chk_geo5_con_twin",
-                    "criterion": "States that promotion of energy conservation and increased use of renewable energy sources are the twin planks of sustainable energy.",
+                    "criterion": "States that saving energy and using more renewable energy are both needed.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4873,6 +6766,27 @@
                           ],
                           [
                             "renewa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "both"
+                          ],
+                          [
+                            "saving*"
+                          ],
+                          [
+                            "renewa*"
+                          ],
+                          [
+                            "needed*"
                           ]
                         ],
                         "lemma": true,

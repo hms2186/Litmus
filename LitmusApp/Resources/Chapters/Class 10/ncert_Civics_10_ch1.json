@@ -143,7 +143,7 @@
                 "checks": [
                   {
                     "id": "chk_be_dutch_majority",
-                    "criterion": "States that Dutch speakers (Flemish region) are the majority of Belgium's population, about 59 per cent.",
+                    "criterion": "States that Dutch speakers are the majority in Belgium.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -186,7 +186,7 @@
                   },
                   {
                     "id": "chk_be_french_wallonia",
-                    "criterion": "States that French speakers (Wallonia) are about 40 per cent of the population.",
+                    "criterion": "States that French speakers are the smaller group in Belgium, about 40 per cent.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -488,7 +488,7 @@
                 "checks": [
                   {
                     "id": "chk_lk_sinhala_majority",
-                    "criterion": "States that Sinhala-speakers are the majority in Sri Lanka, about 74 per cent.",
+                    "criterion": "States that Sinhala speakers are the majority in Sri Lanka.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -546,7 +546,7 @@
                 "checks": [
                   {
                     "id": "chk_lk_two_tamil_groups",
-                    "criterion": "Distinguishes Sri Lankan Tamils (natives of the country) from Indian Tamils.",
+                    "criterion": "States that there are two kinds of Tamils: Sri Lankan Tamils and Indian Tamils.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -652,13 +652,51 @@
                     "id": "chk_lk_sinhala_buddhist",
                     "criterion": "States that most Sinhala-speaking people are Buddhist.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "sinhal*"
+                          ],
+                          [
+                            "speaki*"
+                          ],
+                          [
+                            "buddhi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_lk_tamil_hindu_muslim",
                     "criterion": "States that most Tamils are Hindus or Muslims.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "tamil"
+                          ],
+                          [
+                            "hindu",
+                            "muslim*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -740,7 +778,7 @@
                 "checks": [
                   {
                     "id": "chk_sinhala_dominance",
-                    "criterion": "States that the leaders of the Sinhala community sought to secure dominance over government by virtue of their majority.",
+                    "criterion": "States that Sinhala leaders wanted to control the government because they were the majority.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -841,7 +879,7 @@
                 "checks": [
                   {
                     "id": "chk_1956_act_language",
-                    "criterion": "States that an Act (of 1956) recognised Sinhala as the only official language, disregarding Tamil.",
+                    "criterion": "States that Sinhala was made the only official language and Tamil was left out.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -983,7 +1021,7 @@
                 "checks": [
                   {
                     "id": "chk_tamil_alienation",
-                    "criterion": "States that the government measures increased the feeling of alienation among Sri Lankan Tamils.",
+                    "criterion": "States that the government's steps in favour of Sinhala made the Sri Lankan Tamils feel left out.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1050,19 +1088,82 @@
                     "id": "chk_tamil_demand_language",
                     "criterion": "Mentions the demand for recognition of Tamil as an official language.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "demand*"
+                          ],
+                          [
+                            "recogn*"
+                          ],
+                          [
+                            "tamil"
+                          ],
+                          [
+                            "offici*"
+                          ],
+                          [
+                            "langua*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_tamil_demand_autonomy",
                     "criterion": "Mentions the demand for regional autonomy.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "demand*"
+                          ],
+                          [
+                            "region*"
+                          ],
+                          [
+                            "autono*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_tamil_demand_equality",
                     "criterion": "Mentions the demand for equality of opportunity in securing education and jobs.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "securi*"
+                          ],
+                          [
+                            "job"
+                          ],
+                          [
+                            "equali*"
+                          ],
+                          [
+                            "opport*"
+                          ],
+                          [
+                            "educat*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1304,7 +1405,7 @@
                 "checks": [
                   {
                     "id": "chk_amended_constitution",
-                    "criterion": "States that Belgium amended its constitution (four times, between 1970 and 1993) to enable everyone to live together.",
+                    "criterion": "States that Belgium changed its constitution so that everyone could live together.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1404,7 +1505,30 @@
                     "id": "chk_special_laws_each_group",
                     "criterion": "States that some special laws need the support of a majority of members from each linguistic group.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "lingui*"
+                          ],
+                          [
+                            "majori*"
+                          ],
+                          [
+                            "member*"
+                          ],
+                          [
+                            "specia*"
+                          ],
+                          [
+                            "suppor*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_no_unilateral",
@@ -1467,7 +1591,7 @@
                   },
                   {
                     "id": "chk_states_not_subordinate",
-                    "criterion": "States that the state governments are not subordinate to the Central Government.",
+                    "criterion": "States that the state governments are not under the Central Government.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1652,7 +1776,7 @@
                 "checks": [
                   {
                     "id": "chk_avoid_civic_strife",
-                    "criterion": "States that the arrangements helped avoid civic strife between the two communities.",
+                    "criterion": "States that Belgium's arrangements stopped fights between the two communities.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1858,7 +1982,7 @@
                 "checks": [
                   {
                     "id": "chk_belgium_respected",
-                    "criterion": "States that Belgium's leaders realised unity was possible only by respecting the feelings and interests of different communities and regions.",
+                    "criterion": "States that Belgium's leaders knew the country could stay united only by respecting the different communities.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1927,7 +2051,7 @@
                 "checks": [
                   {
                     "id": "chk_srilanka_forced",
-                    "criterion": "States that when a majority community forces its dominance and refuses to share power, it can undermine the unity of the country, as in Sri Lanka.",
+                    "criterion": "States that if the majority community forces its will and does not share power, the country's unity suffers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2023,7 +2147,31 @@
                     "id": "chk_two_sets_reasons",
                     "criterion": "States that there are two sets of reasons for power sharing, prudential and moral.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "sharin*"
+                          ],
+                          [
+                            "pruden*"
+                          ],
+                          [
+                            "moral"
+                          ],
+                          [
+                            "reason*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2044,7 +2192,7 @@
                 "checks": [
                   {
                     "id": "chk_prudential_outcomes",
-                    "criterion": "States that prudential reasons stress that power sharing brings better outcomes.",
+                    "criterion": "States that prudential reasons say power sharing gives better results.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2082,7 +2230,7 @@
                   },
                   {
                     "id": "chk_moral_act_valuable",
-                    "criterion": "States that moral reasons treat the very act of power sharing as valuable.",
+                    "criterion": "States that moral reasons say power sharing is good in itself.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2190,7 +2338,7 @@
                 "checks": [
                   {
                     "id": "chk_prudential_def",
-                    "criterion": "Defines prudential as based on prudence or careful calculation of gains and losses.",
+                    "criterion": "Defines prudential as thinking carefully about gains and losses.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2254,7 +2402,7 @@
                 "checks": [
                   {
                     "id": "chk_reduces_conflict",
-                    "criterion": "States that power sharing reduces the possibility of conflict between social groups.",
+                    "criterion": "States that power sharing makes conflict between social groups less likely.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2363,7 +2511,7 @@
                 "checks": [
                   {
                     "id": "chk_undermines_unity",
-                    "criterion": "States that imposing the majority's will undermines the unity of the nation in the long run.",
+                    "criterion": "States that forcing the majority's will breaks the unity of the nation in the long run.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2569,7 +2717,7 @@
                 "checks": [
                   {
                     "id": "chk_share_with_affected",
-                    "criterion": "States that democratic rule involves sharing power with those affected by its exercise.",
+                    "criterion": "States that in a democracy the people affected by a decision should share in the power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2626,7 +2774,24 @@
                     "id": "chk_right_to_consult",
                     "criterion": "States that people have a right to be consulted on how they are to be governed.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "right"
+                          ],
+                          [
+                            "consul*"
+                          ],
+                          [
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2744,7 +2909,32 @@
                     "id": "chk_undivided_power_notion",
                     "criterion": "Describes the older belief that all power must reside in one person or group at one place so that quick decisions can be taken.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "older"
+                          ],
+                          [
+                            "quick"
+                          ],
+                          [
+                            "reside*"
+                          ],
+                          [
+                            "belief*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2767,7 +2957,7 @@
                 "checks": [
                   {
                     "id": "chk_people_source_power",
-                    "criterion": "States that in a democracy people are the source of all political power and rule themselves through institutions of self-government.",
+                    "criterion": "States that in a democracy the power comes from the people and they rule themselves.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2859,27 +3049,52 @@
                 "checks": [
                   {
                     "id": "chk_form_organs",
-                    "criterion": "Names power sharing among different organs of government.",
+                    "criterion": "States that power is shared among organs of government, such as the legislature, executive and judiciary.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_form_levels",
-                    "criterion": "Names power sharing among governments at different levels.",
+                    "criterion": "States that power is shared among governments at different levels, such as centre, state and local.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_form_social_groups",
-                    "criterion": "Names power sharing among different social groups.",
+                    "criterion": "States that power is shared among different social groups, such as religious or language groups.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_form_parties",
-                    "criterion": "Names power sharing among political parties, pressure groups or movements.",
+                    "criterion": "States that power is shared by political parties, pressure groups or movements.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "shared*"
+                          ],
+                          [
+                            "pressu*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "politi*"
+                          ],
+                          [
+                            "group",
+                            "moveme*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2943,7 +3158,7 @@
                 "checks": [
                   {
                     "id": "chk_horizontal_same_level",
-                    "criterion": "States that horizontal distribution means organs of government placed at the same level exercise different powers.",
+                    "criterion": "States that power is shared among organs at the same level, such as the legislature, executive and judiciary.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3040,7 +3255,7 @@
                 "checks": [
                   {
                     "id": "chk_no_unlimited_power",
-                    "criterion": "States that the separation ensures none of the organs can exercise unlimited power.",
+                    "criterion": "States that no organ can have unlimited power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3267,7 +3482,25 @@
                     "id": "chk_central_and_state",
                     "criterion": "Names the Central or Union Government and the State Governments (in India).",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "centra*",
+                            "union"
+                          ],
+                          [
+                            "govern*"
+                          ],
+                          [
+                            "india"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3289,7 +3522,7 @@
                 "checks": [
                   {
                     "id": "chk_constitution_lays_down",
-                    "criterion": "States that the constitution clearly lays down the powers of the different levels of government.",
+                    "criterion": "States that the constitution says which level of government has which powers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3397,7 +3630,7 @@
                 "checks": [
                   {
                     "id": "chk_vertical_higher_lower",
-                    "criterion": "Defines vertical division of power as division between higher and lower levels of government.",
+                    "criterion": "States that vertical division means sharing power between higher and lower levels of government.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3576,7 +3809,30 @@
                     "id": "chk_social_community_govt",
                     "criterion": "Gives Belgium's community government as an example of sharing among social groups.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "belgiu*"
+                          ],
+                          [
+                            "sharin*"
+                          ],
+                          [
+                            "among"
+                          ],
+                          [
+                            "social*"
+                          ],
+                          [
+                            "group"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3644,7 +3900,7 @@
                 "checks": [
                   {
                     "id": "chk_prevent_alienation",
-                    "criterion": "States that the purpose is to give diverse social groups space in government so they do not feel alienated.",
+                    "criterion": "States that the purpose is to give different social groups a place in government so they do not feel left out.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3803,7 +4059,7 @@
                 "checks": [
                   {
                     "id": "chk_party_competition",
-                    "criterion": "States that competition among parties ensures power does not remain in one hand.",
+                    "criterion": "States that competition between parties keeps power from staying in one hand.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3910,7 +4166,7 @@
                 "checks": [
                   {
                     "id": "chk_coalition_govt",
-                    "criterion": "States that two or more parties may form an alliance and, if elected, a coalition government that shares power.",
+                    "criterion": "States that parties may join in an alliance and form a coalition government that shares power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3968,7 +4224,7 @@
                 "checks": [
                   {
                     "id": "chk_interest_groups",
-                    "criterion": "States that interest groups (such as traders, farmers or industrial workers) share power through governmental committees or by influencing decision making.",
+                    "criterion": "States that interest groups, such as traders or farmers, also share power by influencing decisions.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [

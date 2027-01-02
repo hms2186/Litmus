@@ -10,7 +10,7 @@ Everything below comes from the code in this repository and from runs I made. Wh
 
 ```
 python3 -I Tools/compile_curriculum.py          # when chapter files changed
-Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2026-12-11_current.jsonl
+Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2027-01-02_plain_checks.jsonl
 ```
 
 The second argument is optional and lists the answers that were gained or lost against that baseline file. `Tools/benchmark_summary.py` prints the table below from any result file.
@@ -25,6 +25,8 @@ The second argument is optional and lists the answers that were gained or lost a
 | Answers missing a core fact that pass | 4 / 72 | **4 / 72** | lower |
 | Answers missing a supporting fact that pass | 13 / 15 | 13 / 15 | information only: the app lets these pass by design |
 | Wrong-topic passes | 0 of 64 answers | **0 of 64** | must stay 0 |
+
+**Now (2 January 2027, `heldout_2027-01-02_plain_checks.jsonl`, the file to compare with):** correct 64 / 64, misconceptions 0 / 34, missing a core fact 1 / 72, missing a supporting fact 15 / 15, wrong topic 0 of 64.
 
 Per-answer results are in `docs/benchmarks/` (`heldout_2026-12-11_current.jsonl`, `heldout_2026-12-11_previous_commit_data.jsonl`).
 
@@ -2098,3 +2100,77 @@ watermelon) is still doubted on the review screen.
 
 **Tried and not used.** Asking the model in plain words whether a teacher would tick the point: it ticked 50 of 73 points that
 incomplete answers had left out.
+
+## Shorter checks for Classes 9 and 10 (2 January 2027)
+
+**What was wrong.** On random Class 9 and 10 topics only about half of the right spoken-style answers passed. Most refused ones were
+marked down by one core check that asked for the idea and its side facts (dates, places, second examples) in one long sentence.
+
+**Changes.**
+1. *Shorter checks.* 290 core checks now ask for the idea and its reason; side facts are examples or gone, 36 words down to 23 on
+   average ([LIST_CHECK_AUDIT.md](LIST_CHECK_AUDIT.md)). 296 were shortened first; six went back to the old wording and two
+   (`chk_hist5_poor_caste`, `chk_ss9a5_et_dharma`) were worded again, because an answer without the idea got the point. The old dharma
+   wording also asked for Buddhism, the edicts and the Uttaramerur rule, and refused two right answers of `holdout_set.json`; the new
+   one asks only what dharma means. Both right answers pass, and five answers that leave the meaning out or get it wrong do not.
+2. *The Indian English tag "no"* ("it is a base, no?") is removed by `SpeechNormalizer` instead of being read as a denial.
+3. *Unreadable replies.* When a model reply could not be read and the second try could, but with a word of the quote changed, the
+   second reply now goes on to the quote check instead of being thrown away (`GradingCoordinator`).
+4. *Eighteen follow-up questions* rewritten to ask for what the check grades.
+
+| Real model, Mac | Before | After |
+|---|---|---|
+| Benchmark: correct answers passed | 64 of 64 | 64 of 64 |
+| Benchmark: wrong ideas / core omissions / wrong topic passed | 0 of 34 / 1 of 72 / 0 of 64 | the same |
+| Benchmark: mean time per answer | 9.0 s | 9.5 s |
+| `long_check_set.json` and `_2`: right answers passed | 16 of 32 | 22 of 32 |
+| `long_check_set_3.json`, 14 topics no other set uses: right answers passed | not run | 8 of 14 |
+| The same set: half answers passed | not run | 0 of 14 |
+| `shortened_check_omissions.json`: as labelled | not run | 24 of 28, 0 wrong passes |
+| `loosened_check_probes.json`: half answers passed | not run | 0 of 90 |
+
+The benchmark (`docs/benchmarks/heldout_2027-01-02.jsonl`) and the 90 half answers are the last runs: the benchmark has the final
+wording; the half answers were graded just before the last corrections, which came from them; each corrected check was graded again alone. In six of the 90 the tested
+check itself gave credit although the answer did not pass; five came from the shortening. The other rows are from before those
+corrections. All answers are developer-written, not real students.
+
+**What this means.** On topics nobody tuned for (`long_check_set_3.json`) 8 of 14 right answers pass at the first try, a small sample.
+Of the other six, five get a follow-up question and one is marked incomplete although it is right.
+
+**Still open.** Right answers refused in the last runs: 6 in `long_check_set_3.json`, 4 in `shortened_check_omissions.json`, 10 in the
+first two sets. One of them has a true sentence about forces read as a wrong idea.
+
+**Tried and not used.** More lenient re-readings of a refused point, and reading the nearest stretch of speech cut at sentence ends.
+Tighter short wordings for the American Civil War, Sumer and Emergency checks still credited half answers, so they
+have their old wording. For Sumer that is a cost: a short right statement ("the first civilisation which had cities") is refused.
+
+## Plain wording for the checks of Classes 9 and 10 (2 January 2027, later the same day)
+
+**What was wrong.** Right answers in everyday words were refused because the check used textbook words. The model matches an answer
+to the check as it is written, and the second step rejects a quote that does not clearly say the same.
+
+**Change.** 2,272 checks of Classes 9 and 10 now say one idea in everyday words: 22 words down to 16 on average. Nothing in the grader
+changed. Each check makes sense on its own (no "this" or "they" without saying what).
+
+**How each wording was tested.** An easier wording can also give a point to a student who never said the idea. So for 1,300 checks, those
+most at risk first, the model graded an answer that says only the neighbouring points, in the lesson's own words
+(`unsaid_point_set.json`). If the check was met anyway, the same answer was graded with the old wording. The plain wording stayed only
+when the old one had given the point too. 120 checks went back to the old wording this way, and 4 more because of the benchmark.
+
+| Real model, Mac | Before | After |
+|---|---|---|
+| Two sets of topics nobody tuned for (`plain_check_heldout.json`, `_2`): right answers passed | 18 of 32 | 21 of 32 |
+| The same sets: half answers passed | 0 of 32 | 0 of 32 |
+| Benchmark: correct answers passed | 64 of 64 | 64 of 64 |
+| Benchmark: wrong ideas / core omissions / wrong topic passed | 0 of 34 / 1 of 72 / 0 of 64 | the same |
+| `near_miss_set.json`, wrong versions of a fact: points given | not run | 0 of 92 (before the 124 went back) |
+
+All answers are developer-written, not real students. 32 right answers is a small sample: three more passes can partly be luck.
+
+**What went wrong on the way.** With all the plain wordings the benchmark let 5 of 72 core omissions pass instead of 1. That is why the
+unsaid-point test exists. The old wordings have the same fault in places: in about half of the cases found, the old wording also gave
+the unsaid point. Those were not changed here.
+
+@@LEFT@@
+
+**Still open.** 11 of the 32 right answers are refused or get a follow-up question, mostly because the second step does not accept a
+loose quote. Loosening that step was tried several times before and let wrong answers pass, so it is left alone.

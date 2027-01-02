@@ -45,6 +45,8 @@ enum CoachDemo {
         guard isRunning else { return }
         NotificationCenter.default.post(name: .litmusCoachEvent, object: event)
     }
+    /// The deck or the typing page a step opened is pushed on its tab's stack, and only the screen that pushed it can take it off
+    static func closePushedScreens() { NotificationCenter.default.post(name: .litmusCoachCloseScreens, object: nil) }
 }
 
 /// The shape of a highlighted view, so the tour's cutout and focus ring hug its corners cleanly.
@@ -114,6 +116,7 @@ extension Notification.Name {
     /// Settings asks the app shell to run the tour again.
     static let litmusReplayTour = Notification.Name("litmusReplayTour")
     static let litmusCoachEvent = Notification.Name("litmusCoachEvent")
+    static let litmusCoachCloseScreens = Notification.Name("litmus.coach.closeScreens")
 }
 
 /// The engineer who peeks out from the middle of the card's left edge, no taller than the card. Each picture is cut flat

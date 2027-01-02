@@ -90,7 +90,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_f_effects",
-                    "criterion": "States that a force can make an object move from rest, change the speed and direction of a moving object, and change its shape.",
+                    "criterion": "States that a force can move an object, or change its speed, direction or shape.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -107,6 +107,27 @@
                           ],
                           [
                             "speed"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "force"
+                          ],
+                          [
+                            "move"
+                          ],
+                          [
+                            "object*",
+                            "change*"
+                          ],
+                          [
+                            "speed",
+                            "direct*",
+                            "shape"
                           ]
                         ],
                         "lemma": true,
@@ -180,7 +201,30 @@
                     "id": "chk_sci9c6_f_unit",
                     "criterion": "States that the SI unit of force is the newton (N), and the magnitude of the force expresses its strength.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "newton*"
+                          ],
+                          [
+                            "magnit*"
+                          ],
+                          [
+                            "expres*"
+                          ],
+                          [
+                            "streng*"
+                          ],
+                          [
+                            "unit"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -201,9 +245,30 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_f_change",
-                    "criterion": "States that if the magnitude or direction (or both) of a force changes, its effect on the object also changes.",
+                    "criterion": "States that if the size or direction of a force changes, its effect changes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "size",
+                            "direct*"
+                          ],
+                          [
+                            "force"
+                          ],
+                          [
+                            "change*"
+                          ],
+                          [
+                            "effect*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -226,7 +291,31 @@
                     "id": "chk_sci9c6_f_spring",
                     "criterion": "States that a spring balance measures the magnitude of a force in general, and the weight of an object is the gravitational force with which the Earth pulls it.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "spring*"
+                          ],
+                          [
+                            "gravit*"
+                          ],
+                          [
+                            "pull"
+                          ],
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "magnit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -294,7 +383,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_bal_def",
-                    "criterion": "Defines balanced forces as two forces equal in magnitude but opposite in direction, under which the rope does not move, while unbalanced forces make it move.",
+                    "criterion": "States that balanced forces are equal and opposite so nothing moves, while unbalanced forces make the object move.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -319,9 +408,34 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_bal_net_opposite",
-                    "criterion": "States that unbalanced forces give a non-zero net force, which for unequal opposite forces is the difference of the magnitudes in the direction of the larger force.",
+                    "criterion": "States that when two opposite forces are unequal, the net force is their difference in the direction of the larger one.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "unequa*"
+                          ],
+                          [
+                            "net"
+                          ],
+                          [
+                            "opposi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -343,7 +457,28 @@
                     "id": "chk_sci9c6_bal_net_same",
                     "criterion": "States that for two forces in the same direction the net force is the sum of their magnitudes, in the same direction.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "sum"
+                          ],
+                          [
+                            "net"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -367,7 +502,30 @@
                     "id": "chk_sci9c6_bal_ball",
                     "criterion": "Gives the forces on a ball floating on water: gravitational force downwards and buoyant force upwards.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "floati*"
+                          ],
+                          [
+                            "downwa*"
+                          ],
+                          [
+                            "buoyan*"
+                          ],
+                          [
+                            "ball"
+                          ],
+                          [
+                            "upward*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -388,7 +546,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_bal_only_net",
-                    "criterion": "States that although multiple forces may act on an object, its motion depends only on the net force.",
+                    "criterion": "States that the motion of an object depends only on the net force.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -407,6 +565,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "net"
+                          ],
+                          [
+                            "motion*"
+                          ],
+                          [
+                            "depend*"
+                          ],
+                          [
+                            "force"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -487,7 +668,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_fr_oppose",
-                    "criterion": "States that the force of friction arising between the box and the floor acts opposite to the applied force.",
+                    "criterion": "States that friction acts opposite to the push on the box.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -504,6 +685,29 @@
                           ],
                           [
                             "applie*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "fricti*"
+                          ],
+                          [
+                            "act"
+                          ],
+                          [
+                            "opposi*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "box",
+                            "boxe"
                           ]
                         ],
                         "lemma": true,
@@ -533,7 +737,31 @@
                     "id": "chk_sci9c6_fr_start",
                     "criterion": "States that the box starts moving when the applied force is larger than the force of friction, so a net force acts in the direction of motion.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "box",
+                            "boxe"
+                          ],
+                          [
+                            "net"
+                          ],
+                          [
+                            "fricti*"
+                          ],
+                          [
+                            "start"
+                          ],
+                          [
+                            "applie*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -557,9 +785,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_fr_normal",
-                    "criterion": "States that the weight acts downwards and the normal force from the surface acts upwards perpendicular to the surface, and these two forces are balanced.",
+                    "criterion": "States that weight acts down and the normal force acts up, and the two are balanced.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "normal*"
+                          ],
+                          [
+                            "balanc*"
+                          ],
+                          [
+                            "act"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -582,7 +834,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_fr_stop",
-                    "criterion": "States that to keep an object moving we must continuously apply a force to counter friction, otherwise friction acting against the motion brings it to rest.",
+                    "criterion": "States that we must keep pushing an object to overcome friction, or friction will stop it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -604,6 +856,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "pushin*"
+                          ],
+                          [
+                            "overco*"
+                          ],
+                          [
+                            "fricti*"
+                          ],
+                          [
+                            "stop"
+                          ],
+                          [
+                            "keep"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -630,7 +904,30 @@
                     "id": "chk_sci9c6_fr_air",
                     "criterion": "States that air also exerts a force of friction on a moving object but it is often so small that it can be neglected.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "exert"
+                          ],
+                          [
+                            "often"
+                          ],
+                          [
+                            "neglec*"
+                          ],
+                          [
+                            "fricti*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -694,7 +991,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_act_start",
-                    "criterion": "States that the stack starts moving because the rubber band's force exceeds friction, so a net force gives it an acceleration in the forward direction.",
+                    "criterion": "States that the stack starts to move because the push of the rubber band is larger than friction.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -711,6 +1008,28 @@
                           ],
                           [
                             "rubber*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "stack"
+                          ],
+                          [
+                            "band"
+                          ],
+                          [
+                            "rubber*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "fricti*"
                           ]
                         ],
                         "lemma": true,
@@ -739,7 +1058,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_act_slow",
-                    "criterion": "States that after losing contact with the rubber band only friction acts, opposite to the motion, gradually decreasing the velocity and bringing the coins to rest.",
+                    "criterion": "States that after leaving the rubber band only friction acts on the coins, and it slows them down until they stop.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -756,6 +1075,28 @@
                           ],
                           [
                             "motion*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "leavin*"
+                          ],
+                          [
+                            "slow"
+                          ],
+                          [
+                            "band"
                           ]
                         ],
                         "lemma": true,
@@ -832,7 +1173,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_act_conclusion",
-                    "criterion": "Concludes that when the force of friction is smaller (a smaller spring balance reading), the velocity decreases more slowly and the stack travels a larger distance before stopping.",
+                    "criterion": "States that with less friction the coins slow down less and go farther.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -849,6 +1190,28 @@
                           ],
                           [
                             "fricti*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "fricti*"
+                          ],
+                          [
+                            "coin"
+                          ],
+                          [
+                            "slow"
+                          ],
+                          [
+                            "farthe*"
                           ]
                         ],
                         "lemma": true,
@@ -927,9 +1290,35 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_gal_mistake",
-                    "criterion": "States that it was long mistakenly thought that a force was required to keep an object moving with a constant velocity.",
+                    "criterion": "States that people used to think a moving object needs a push or force to keep moving.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "think"
+                          ],
+                          [
+                            "push",
+                            "pushe",
+                            "force"
+                          ],
+                          [
+                            "moving*"
+                          ],
+                          [
+                            "keep"
+                          ],
+                          [
+                            "need"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -955,7 +1344,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_gal_argue",
-                    "criterion": "States that Galileo argued through thought experiments that if all impediments to its motion are removed, a body moving along a horizontal plane will continue to move indefinitely.",
+                    "criterion": "States that Galileo said a moving body would keep moving forever on a flat surface if nothing stopped it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1044,9 +1433,34 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_gal_inertia",
-                    "criterion": "States that Newton used the word inertia for the tendency of objects to resist change in their state of rest or uniform motion, and used it to frame his first law; he presented two more laws in 1687.",
+                    "criterion": "States that inertia is the tendency of an object to stay at rest or keep moving as it is.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "inerti*"
+                          ],
+                          [
+                            "tenden*"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "rest",
+                            "keep"
+                          ],
+                          [
+                            "moving*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1110,7 +1524,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf1_law",
-                    "criterion": "States Newton's first law: an object at rest remains at rest and an object in motion continues with a constant velocity unless a net force acts on it.",
+                    "criterion": "States Newton's first law: an object stays at rest or keeps moving at constant velocity unless a net force acts on it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1132,6 +1546,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "first"
+                          ],
+                          [
+                            "newton*"
+                          ],
+                          [
+                            "unless*"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "net"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1157,7 +1594,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf1_zero",
-                    "criterion": "States that if the net force on an object is zero it cannot begin to move or change its velocity, and its acceleration is zero.",
+                    "criterion": "States that if the net force is zero the velocity does not change.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1223,7 +1660,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf1_example",
-                    "criterion": "Applies the law: a push equal to the force of friction gives zero net force, so the box continues moving with constant velocity.",
+                    "criterion": "States that if the push is equal to friction the net force is zero, so the box keeps moving at the same velocity.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1240,6 +1677,29 @@
                           ],
                           [
                             "consta*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "box",
+                            "boxe"
+                          ],
+                          [
+                            "zero"
+                          ],
+                          [
+                            "fricti*"
                           ]
                         ],
                         "lemma": true,
@@ -1348,7 +1808,30 @@
                     "id": "chk_sci9c6_nf2_intro",
                     "criterion": "States that a change in velocity means the object is accelerating, so a force produces acceleration.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "accele*"
+                          ],
+                          [
+                            "force"
+                          ],
+                          [
+                            "veloci*"
+                          ],
+                          [
+                            "object*"
+                          ],
+                          [
+                            "change*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1371,7 +1854,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf2_force",
-                    "criterion": "States that for an object of fixed mass the acceleration increases as the net force applied on it increases.",
+                    "criterion": "States that a larger net force gives a larger acceleration.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1415,7 +1898,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf2_mass",
-                    "criterion": "States that for a given force the acceleration produced is inversely related to the mass of the object.",
+                    "criterion": "States that with the same force a heavier object has less acceleration.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1437,6 +1920,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "heavie*"
+                          ],
+                          [
+                            "accele*"
+                          ],
+                          [
+                            "force"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1463,7 +1969,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf2_law",
-                    "criterion": "States Newton's second law: a net force makes an object accelerate in the direction of the net force, with acceleration proportional to the net force and inversely proportional to the mass.",
+                    "criterion": "States Newton's second law: acceleration is more with a larger net force and less with a larger mass, F = ma.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1481,6 +1987,28 @@
                           [
                             "mass",
                             "masse"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "newton*"
+                          ],
+                          [
+                            "net"
+                          ],
+                          [
+                            "larger*"
                           ]
                         ],
                         "lemma": true,
@@ -1508,7 +2036,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf2_newton",
-                    "criterion": "Defines one newton as the force that produces an acceleration of 1 m per second squared on an object of mass 1 kg.",
+                    "criterion": "Defines 1 newton as the force that gives a mass of 1 kg an acceleration of 1 m per second squared.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1554,7 +2082,30 @@
                     "id": "chk_sci9c6_nf2_errors",
                     "criterion": "States that measured values may differ a little from the ideal ratios because of measurement errors and friction between the cart's wheels and the surface.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ideal"
+                          ],
+                          [
+                            "error"
+                          ],
+                          [
+                            "cart"
+                          ],
+                          [
+                            "surfac*"
+                          ],
+                          [
+                            "wheel"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1632,7 +2183,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_gw_g",
-                    "criterion": "States that under gravitational force an object falls towards the Earth with an acceleration called the acceleration due to gravity, denoted by g.",
+                    "criterion": "States that things fall to the Earth with an acceleration called g, because of gravity.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1649,6 +2200,24 @@
                           ],
                           [
                             "earth"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "fall"
+                          ],
+                          [
+                            "earth"
+                          ],
+                          [
+                            "accele*"
+                          ],
+                          [
+                            "gravit*"
                           ]
                         ],
                         "lemma": true,
@@ -1744,7 +2313,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_gw_barbell",
-                    "criterion": "Explains that to keep the barbell steady the weightlifter applies a force equal to its weight, 294 N upward, in the direction opposite to the gravitational force.",
+                    "criterion": "States that to hold the barbell still the weightlifter pushes up with a force equal to its weight.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1762,6 +2331,28 @@
                           ],
                           [
                             "weight*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "barbel*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "weight*"
+                          ],
+                          [
+                            "hold"
+                          ],
+                          [
+                            "equal"
                           ]
                         ],
                         "lemma": true,
@@ -1830,7 +2421,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_tim_cricket",
-                    "criterion": "States that the fielder pulls the hands backwards with the ball, increasing the time during which the ball's high velocity reduces to zero.",
+                    "criterion": "States that the fielder pulls the hands back with the ball so that it takes longer to stop.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1852,12 +2443,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "fielde*"
+                          ],
+                          [
+                            "stop"
+                          ],
+                          [
+                            "ball"
+                          ],
+                          [
+                            "pull"
+                          ],
+                          [
+                            "longer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_sci9c6_tim_force",
-                    "criterion": "States that this reduces the magnitude of the acceleration of the ball, so a smaller force is needed to stop it, minimising injury to the fielder.",
+                    "criterion": "States that taking more time to stop the ball reduces the force needed, so the hand is not hurt.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1885,7 +2498,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_tim_airbag",
-                    "criterion": "Explains that an airbag inflates into a soft cushion so the time of the hit increases, giving a smaller acceleration and a reduced force on the person.",
+                    "criterion": "States that an airbag makes the person stop over a longer time, so the force is less.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1902,6 +2515,25 @@
                           ],
                           [
                             "reduce*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "airbag*"
+                          ],
+                          [
+                            "stop"
+                          ],
+                          [
+                            "longer*"
                           ]
                         ],
                         "lemma": true,
@@ -2113,9 +2745,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf3_spring",
-                    "criterion": "Describes Activity 6.6: the two spring balances always show the same reading, showing the forces they apply on each other are equal in magnitude and opposite.",
+                    "criterion": "States that the two spring balances show the same reading, so the two forces are equal and opposite.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "spring*"
+                          ],
+                          [
+                            "equal"
+                          ],
+                          [
+                            "opposi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2138,7 +2794,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf3_law",
-                    "criterion": "States Newton's third law: whenever one object exerts a force on a second object, the second simultaneously exerts an equal and opposite force on the first.",
+                    "criterion": "States Newton's third law: when one object pushes another, the other pushes back with an equal and opposite force.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2155,6 +2811,29 @@
                           ],
                           [
                             "second*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "newton*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "opposi*"
+                          ],
+                          [
+                            "third"
                           ]
                         ],
                         "lemma": true,
@@ -2181,7 +2860,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_nf3_different",
-                    "criterion": "States that the forces always occur in pairs and the two forces act on two different objects.",
+                    "criterion": "States that forces come in pairs and act on two different objects.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2201,6 +2880,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "pair"
+                          ],
+                          [
+                            "act"
+                          ],
+                          [
+                            "come"
+                          ],
+                          [
+                            "force"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2299,7 +3001,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_walk_friction",
-                    "criterion": "Explains that when we push the ground backwards with our feet, the ground applies an opposite, forward force in the form of friction, so friction helps us move.",
+                    "criterion": "States that we push the ground backwards and friction from the ground pushes us forward, so we can walk.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2322,6 +3024,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "backwa*"
+                          ],
+                          [
+                            "forwar*"
+                          ],
+                          [
+                            "walk"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "fricti*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2347,7 +3072,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_walk_slip",
-                    "criterion": "States that without friction the foot would slip backwards while pushing the ground and we would fall down.",
+                    "criterion": "States that without friction our foot would slip and we would fall.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2565,9 +3290,34 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_ex_canoe",
-                    "criterion": "Explains that the canoeist pushes water backwards and the water pushes the paddle forward with an equal force; the forces act on different objects so they do not cancel, and the canoe moves forward.",
+                    "criterion": "States that the paddle pushes the water backwards and the water pushes the paddle and canoe forward.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "paddle*"
+                          ],
+                          [
+                            "canoe"
+                          ],
+                          [
+                            "forwar*"
+                          ],
+                          [
+                            "backwa*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2637,7 +3387,31 @@
                     "id": "chk_sci9c6_ex_balloon",
                     "criterion": "Explains that the shrinking balloon pushes air out and the air rushing out exerts an equal force on the balloon in the opposite direction, so the balloon moves opposite to the air.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "balloo*"
+                          ],
+                          [
+                            "rushin*"
+                          ],
+                          [
+                            "exert"
+                          ],
+                          [
+                            "shrink*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2661,9 +3435,34 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_ex_rocket",
-                    "criterion": "Explains that a rocket engine expels gas downward, which exerts an equal and opposite upward force on the rocket; this force exceeds its weight so the net force is upward and it lifts off.",
+                    "criterion": "States that a rocket pushes gas down and the gas pushes the rocket up with an equal and opposite force.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "rocket*"
+                          ],
+                          [
+                            "opposi*"
+                          ],
+                          [
+                            "push",
+                            "pushe"
+                          ],
+                          [
+                            "gas",
+                            "gase"
+                          ],
+                          [
+                            "equal"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2688,7 +3487,30 @@
                     "id": "chk_sci9c6_ex_slow",
                     "criterion": "States that a rocket firing in the direction of its motion is slowed by the exhaust gases, as the Vikram lander of Chandrayaan-3 did for a soft landing.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "3"
+                          ],
+                          [
+                            "firing*"
+                          ],
+                          [
+                            "lander*"
+                          ],
+                          [
+                            "slowed*"
+                          ],
+                          [
+                            "landin*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2764,7 +3586,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_tl_all",
-                    "criterion": "States that Newton's third law applies to all types of forces, contact or non-contact, in everyday mechanical situations, such as magnetic, electrostatic and gravitational forces.",
+                    "criterion": "States that the third law is true for all forces, touching or not touching, such as magnetic or gravitational.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2813,7 +3635,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_tl_earth",
-                    "criterion": "Explains that the forces on the Earth and the fruit are equal but the Earth's mass is so large that its acceleration is extremely small and unnoticed.",
+                    "criterion": "States that the fruit pulls the Earth with an equal force, but the Earth is so heavy that its acceleration is too small to notice.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2830,6 +3652,27 @@
                           ],
                           [
                             "accele*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "pull"
+                          ],
+                          [
+                            "earth"
+                          ],
+                          [
+                            "notice*"
+                          ],
+                          [
+                            "fruit"
                           ]
                         ],
                         "lemma": true,
@@ -2858,7 +3701,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_tl_note",
-                    "criterion": "States that although the forces on two interacting objects are always equal in magnitude, they do not in general produce equal accelerations because the masses may be different.",
+                    "criterion": "States that equal forces on two objects can give different accelerations because their masses are different.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2876,6 +3719,29 @@
                           [
                             "alway",
                             "alwaie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "accele*"
+                          ],
+                          [
+                            "mass",
+                            "masse"
+                          ],
+                          [
+                            "equal"
+                          ],
+                          [
+                            "force"
                           ]
                         ],
                         "lemma": true,
@@ -2994,9 +3860,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_sys_tension_pair",
-                    "criterion": "States that Box 1 pulls Box 2 via the string and by the third law Box 2 applies an equal and opposite force on Box 1; this force is called tension T.",
+                    "criterion": "States that the boxes pull each other through the string with equal and opposite forces; this force is the tension.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "string*"
+                          ],
+                          [
+                            "opposi*"
+                          ],
+                          [
+                            "tensio*"
+                          ],
+                          [
+                            "box",
+                            "boxe"
+                          ],
+                          [
+                            "pull"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3019,9 +3909,36 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_sys_system",
-                    "criterion": "States that the two boxes and string can be treated as a single system in which internal forces need not be considered and only external forces matter.",
+                    "criterion": "States that the two boxes can be treated as one system, in which only the external force matters.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "treate*"
+                          ],
+                          [
+                            "extern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -3047,9 +3964,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c6_sys_accel",
-                    "criterion": "States that the tension is the internal force and F the external force, and the system accelerates like a single object of mass m1 + m2.",
+                    "criterion": "States that tension is an internal force, and the system moves like one object with the total mass.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "tensio*"
+                          ],
+                          [
+                            "intern*"
+                          ],
+                          [
+                            "force"
+                          ],
+                          [
+                            "system*"
+                          ],
+                          [
+                            "move"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

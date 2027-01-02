@@ -244,7 +244,6 @@ struct MainTabView: View {
                         CoachDemo.send(.timerCompleted)
                     }
                 )
-                .hidesStatusBarOnPad()
                 .coversScreenForVoiceOver()
                 // Arrives with a fade over the start lights, which stay under it until it is fully there
                 .screenChangeTransition(fadesIn: true)
@@ -255,7 +254,8 @@ struct MainTabView: View {
             // The start lights run between choosing the timer and the lap; the clock starts when the fifth one is on
             if showStartLights {
                 StartLightsView(topic: customTopicText) { startLap() }
-                    .hidesStatusBarOnPad(afterFade: true)
+                    // The whole display on an iPad, like the timer that follows
+                    .ignoresSafeArea(edges: isPhone ? [] : .all)
                     .coversScreenForVoiceOver()
                     // Fades in; on leaving it is simply removed once the timer screen is fully opaque above it
                     .transition(.asymmetric(insertion: .opacity, removal: .identity))
@@ -264,7 +264,6 @@ struct MainTabView: View {
 
             if showCongratulations && !isPhone {
                 congratulationsView(asSheet: false)
-                .hidesStatusBarOnPad()
                 .coversScreenForVoiceOver()
                 .screenChangeTransition()
                 .zIndex(250)
@@ -611,6 +610,10 @@ struct MainTabView: View {
                     }
                     // The tab bar and the corner buttons float over the page, so the top edge fades into them
                     .litmusSoftScrollEdge(for: .top)
+                    // The tour starts every tab's page afresh at each step, so a sheet or a scrolled page from trying a step is gone
+                    // on coming back (a deck and the typing page close themselves, see closeDemoScreens). The page and not the stack around it:
+                    // a stack made anew under a visible tab bar is not given the bar's space, and the page slid up under the bar
+                    .id(demoReset)
                 }
             }
             .background { AppBackground() }
@@ -625,7 +628,11 @@ struct MainTabView: View {
             .navigationTitle("")
             .navigationBarTitleDisplayMode(showSettings ? .large : .inline)
             // Hidden under Settings too, so its large title arrives with its own bar instead of growing out of this one
-            .toolbarVisibility(showSettings || usesControlsBar ? .hidden : .visible, for: .navigationBar)
+            // On an iPad the Timer hides its empty bar too: left visible, iPadOS first reserved a row for it under the tab bar and
+            // then merged the two, so the card slid up as the Timer opened, and sometimes stayed low when the two never merged.
+            // Only the Timer: on a page that hides the tab bar for a while (a deck does), iPadOS gives the tab bar's space back
+            // through the navigation bar, and without one the page came back under the tab bar
+            .toolbarVisibility(showSettings || usesControlsBar || (tab == .timer && (UIDevice.current.userInterfaceIdiom == .pad || (isPhoneLandscape && !DeviceKind.isDuo))) ? .hidden : .visible, for: .navigationBar)
             // The profile picture and Settings, a little way down from the top edge. They are drawn over the tab's content (not
             // in the navigation bar, whose items are rebuilt each time a screen is pushed and popped, which made them flicker).
             // Liquid Glass is around Settings alone.
@@ -635,12 +642,17 @@ struct MainTabView: View {
             // The page also fades out under the floating tab bar, upright and sideways
             .litmusBottomFadeBar(enabled: usesControlsBar || (isPhone && !DeviceKind.isDuo && selectedTab == .timer), height: isPhoneLandscape ? 60 : 24)
             .litmusTopControlsBar(enabled: usesControlsBar) {
-                cornerControls
-                    // Sideways there is no status bar, so the controls get a little more room from the top edge
-                    .padding(.top, isPhoneLandscape ? 10 : 4)
-                    .padding(.bottom, 8)
-                    .padding(.trailing, 16)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                if isPhoneLandscape {
+                    // Sideways the controls stand further out than the safe area, where a bar takes no touches: the bar only
+                    // keeps their height free, and they float over it (below)
+                    Color.clear.frame(height: Self.sidewaysTop + controlSize + 2)
+                } else {
+                    cornerControls
+                        .padding(.top, 4)
+                        .padding(.bottom, 8)
+                        .padding(.trailing, 20)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
             }
             .toolbar {
                 if DeviceKind.isDuo && !showSettings {
@@ -648,15 +660,15 @@ struct MainTabView: View {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if !usesControlsBar && !DeviceKind.isDuo {
+                if (!usesControlsBar || isPhoneLandscape) && !DeviceKind.isDuo {
                     cornerControls
                         // On an iPhone the controls sit below the status bar and the Dynamic Island, inside the safe area
-                        // (HIG: keep controls clear of the island); on iPad they sit under the battery, level with the tab bar
+                        // (HIG: keep controls clear of the island); on iPad, which shows no status bar, they float beside the tab bar
                         // Sideways there is no top inset: known at once, so the controls turn with the screen instead of moving after it
-                        .padding(.top, isPhone ? (isPhoneLandscape ? 0 : topInset) + 6 : 32)
-                        .padding(.trailing, isPhone ? 16 : 24)
+                        .padding(.top, isPhone ? (isPhoneLandscape ? Self.sidewaysTop : topInset + 4) : 24)
+                        .padding(.trailing, isPhone ? (isPhoneLandscape ? SystemBarMargin.sideways : 20) : 24)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                        .ignoresSafeArea(edges: .top)
+                        .ignoresSafeArea(edges: isPhoneLandscape ? [.top, .trailing] : .top)
                         // The upright inset is read again after each size change, once the window has settled. The 0 of
                         // landscape is not stored, so turning back finds the controls already in place
                         .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in
@@ -676,9 +688,6 @@ struct MainTabView: View {
                     .minimalBackButton()
             }
         }
-        // The tour starts every tab's stack afresh at each step. A screen pushed or presented while trying a step (the typing page,
-        // a deck, a sheet, a scrolled page) belongs to the stack, which would otherwise still show it on coming back.
-        .id(demoReset)
         // A pushed screen can ask for the tab bar to step away (the flashcard deck does)
         .onPreferenceChange(HidesTabBarKey.self) { pushedHidesTabBar = $0 }
     }
@@ -687,12 +696,19 @@ struct MainTabView: View {
     private var cornerControls: some View {
         HStack(spacing: 12) {
             // Switching profile is a Home screen thing; Settings is on every screen
-            if selectedTab == .home { ProfileSwitcherButton() }
+            if selectedTab == .home { ProfileSwitcherButton(size: controlSize) }
             // Explain spends coins. The tour also shows them on the Timer, to say how they are earned before a timer starts
-            if selectedTab == .explain { CoinCounter(count: progress.coins) }
+            if selectedTab == .explain { CoinCounter(count: progress.coins, height: controlSize) }
             settingsButton
         }
+        .frame(height: controlSize)
     }
+
+    /// One height for everything in the corner. An iPhone draws the design at 85 %, so 52 there is the 44 pt a button needs
+    private var controlSize: CGFloat { isPhone && !DeviceKind.isDuo ? 52 : 44 }
+    /// How far from the top edge the corner controls sit on an iPhone on its side: level with the system's Back button.
+    /// Explain's radio card starts level with them
+    static let sidewaysTop: CGFloat = 20
 
     /// The same controls on iPhone Duo, as the system's own toolbar items: the system stacks them in its side bar under the
     /// clock and Wi-Fi, or lays them along the top when the Duo is open and upright (HIG, Designing for iPhone Duo)
@@ -724,7 +740,7 @@ struct MainTabView: View {
 
     /// Home and Study Deck on an iPhone with iOS 26 or later: the controls sit in a safe-area bar
     private var usesControlsBar: Bool {
-        isPhone && !DeviceKind.isDuo && (selectedTab == .home || selectedTab == .flashcards || (selectedTab == .timer && isPhoneLandscape))
+        isPhone && !DeviceKind.isDuo && (selectedTab == .home || selectedTab == .flashcards)
     }
 
     /// An iPhone on its side: wide, but only about 400 points tall
@@ -744,14 +760,14 @@ struct MainTabView: View {
             openSettings()
         } label: {
             Label("Settings", systemImage: "gear")
+                .labelStyle(.iconOnly)
+                .font(.system(size: controlSize * 0.46, weight: .medium))
+                .frame(width: controlSize, height: controlSize)
         }
-        .litmusGlassButton()
-        .buttonBorderShape(.circle)
-        .labelStyle(.iconOnly)
         .foregroundStyle(.white)
-        .tint(.white)
-        .font(.system(size: 20, weight: .medium))   // the glyph's scale
-        .frame(width: 44, height: 44)               // the 44 pt touch target
+        // The glass is as large as the button itself, so it lines up with the coins and the picture beside it
+        .glassCardButton(in: Circle())
+        .contentShape(Circle())
     }
 
     // MARK: - Changing the topic from the Timer
@@ -855,7 +871,12 @@ struct MainTabView: View {
         showSettings = false
         settingsTabBarHidden = false
         resetAttempt()
-        demoReset += 1
+        CoachDemo.closePushedScreens()
+        // The pages are made anew once the pushed screens have been taken off; a page replaced first would leave them on the stack
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(50))
+            demoReset += 1
+        }
     }
 
     private func endDemo() {

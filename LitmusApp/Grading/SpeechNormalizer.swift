@@ -16,7 +16,7 @@ nonisolated enum SpeechNormalizer {
         let original = words(in: text)
         guard !original.isEmpty else { return text }
         let terms = Terms(concept: concept, vocabulary: vocabulary)
-        var tidied = removeFillers(original)
+        var tidied = removeTags(removeFillers(original))
         // A list of terms is judged as a list, so its pieces are never joined up into something like a sentence.
         let isList = [text, render(tidied)].contains { CodeGrader.isKeywordStuffing($0) || CodeGrader.isTermList($0) }
         tidied = collapseRepeats(tidied)
@@ -149,6 +149,37 @@ nonisolated enum SpeechNormalizer {
             }
             if paused { word.pausedBefore = true; paused = false }
             if capitaliseNext { word.core = capitalised(word.core); capitaliseNext = false }
+            result.append(word)
+        }
+        return result
+    }
+
+    // MARK: - "No" as a tag
+
+    /// Words that start a new clause after a tag.
+    private static let clauseStarts: Set<String> = ["so", "they", "he", "she", "we", "you", "i", "it", "then", "because"]
+    /// Words after which "no" is an answer, a quantity or part of a pair, never a tag.
+    private static let beforeRealNo: Set<String> = [
+        "say", "says", "said", "saying", "tell", "tells", "told", "answer", "answers", "answered", "reply", "replied", "vote", "votes", "voted",
+        "yes", "is", "was", "are", "were", "be", "been", "am", "has", "have", "had", "get", "gets", "got", "there", "means", "meaning", "mean",
+        "and", "or", "but", "if", "with", "of", "to", "for", "in", "by", "a", "an", "the", "just", "simply", "always", "him", "her", "them",
+        "us", "me", "no", "not", "wait", "oh", "sorry", "absolutely", "totally",
+    ]
+
+    /// "The grains are mixed with husk no so they drop it" becomes "... with husk so they drop it". In Indian English a "no" said
+    /// after a finished clause asks for agreement; read as a denial, it made a right answer look like it denied the textbook.
+    /// Out only between a clause with its own verb and the start of the next one, with no pause before it.
+    static func removeTags(_ words: [Word]) -> [Word] {
+        var result: [Word] = []
+        for (index, word) in words.enumerated() {
+            if word.lower == "no", ["", ",", "?"].contains(word.mark), index + 1 < words.count, clauseStarts.contains(words[index + 1].lower),
+               let before = result.last, before.mark.isEmpty, !beforeRealNo.contains(before.lower), !before.lower.hasSuffix("n't") {
+                let start = (result.lastIndex { $0.endsSentence } ?? -1) + 1
+                if CodeGrader.hasFiniteVerb(render(Array(result[start...]))) {
+                    result[result.count - 1].trail += word.trail
+                    continue
+                }
+            }
             result.append(word)
         }
         return result

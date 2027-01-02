@@ -447,3 +447,311 @@ classification, budgeting steps, lens images) stay whole. Measurements: last sec
 | `chk_ss9b4_gg_features` | 9 | States that good governance needs everyone to do their part, not only the government but also groups such as citizens, the media, civil society and the private sector, and that it has features such as transparency, accountability, participation, the rule of law or inclusiveness. |
 | `chk_ss9b4_gv_def` | 9 | States that democratic governance puts citizens at the centre, rests on principles such as transparency, accountability, participation and the rule of law, and is the process by which institutions and citizens work together to decide and act. |
 | `chk_ss9b4_pp_def` | 9 | Defines public policy as a course of action adopted by the government to solve public problems, meet people's needs or promote welfare. |
+
+## Shortened on 2 January 2027
+
+290 core checks, nearly all Class 9 and 10, asked for the idea and its side facts in one long sentence (dates, place names, second
+examples, article numbers): 36 words on average, now 23. A student who gave the idea but not every side fact failed. The idea and its
+reason stay required; side facts became examples ("such as") or went. Checks where the detail is the idea were left alone (laws, image
+positions, the sides of the heart). Six more were shortened and
+put back, because a short answer without the idea was then given the point: `chk_ss9a8_hp_factors`, `chk_ss9b5_bg_purpose`, `chk_ss9b2_bd_conserve`, `chk_hist4_manc_civil`, `chk_ss9a4_mp_sumer`, `chk_ss9a6_ch_emergency`. The old wording is in git. Measurements: last section of [MODEL_REPORT.md](MODEL_REPORT.md).
+
+| Check | Class | Now |
+|---|---|---|
+| `chk_ch3_communal_politics_def` | 10 | Explains communal politics as using religion in politics in a one-sided way, for example treating one religion as superior, setting it against another, or using state power to dominate. |
+| `chk_eco3_poor_informal` | 10 | States that poor households depend mostly on informal sources while rich households get most of their credit from cheap formal sources. |
+| `chk_eco5_mandatory_products` | 10 | Explains that certification is mandatory for products that affect health and safety or are used by many people, such as LPG cylinders or food colours, though not for all products. |
+| `chk_geo1_rio_summit` | 10 | Describes the Rio de Janeiro Earth Summit of 1992, where world leaders agreed on protecting the environment, for example through declarations on climate change and biodiversity or Agenda 21. |
+| `chk_geo3_sediment` | 10 | Explains that damming affects a river's natural flow, so sediment collects at the bottom of the reservoir, which harms aquatic life. |
+| `chk_hist2_bm_symbol` | 10 | States that a nation's identity is often symbolised by a figure or image that helps people identify with it, and India came to be seen as Bharat Mata. |
+| `chk_hist3_glob_long` | 10 | States that the making of the global world has a long history, of things such as trade, migration or the movement of capital, and is not only recent. |
+| `chk_hist3_rec_britain` | 10 | States that Britain faced a prolonged crisis after the war because industries had grown in places such as India and Japan, and it could not win back its dominance in the Indian market. |
+| `chk_hist3_rec_boom` | 10 | States that when the war boom ended, production fell and there were huge job losses. |
+| `chk_hist3_dep_loans` | 10 | States that many countries depended on US loans, and when US lenders panicked and the loans dried up, those countries fell into an acute crisis. |
+| `chk_hist3_early_growth` | 10 | States that the Bretton Woods system brought unprecedented growth of trade and incomes to Western industrial nations and Japan. |
+| `chk_hist3_end_dollar` | 10 | States that the dollar could no longer keep its value in relation to gold, so fixed exchange rates collapsed and floating exchange rates began. |
+| `chk_hist4_hand_designs` | 10 | States that machines made standard goods for a mass market, but there was demand for intricate designs and special shapes that needed human skill. |
+| `chk_hist4_gom_monopoly` | 10 | States that once the Company had political power it claimed a monopoly right to trade and removed its competitors. |
+| `chk_hist4_gom_gomastha` | 10 | States that the Company appointed a paid servant, the gomastha, to supervise weavers, collect supplies or check the quality of cloth. |
+| `chk_hist4_ent_china` | 10 | States that many Indian business groups made their money in the China trade and some then invested it in industry. |
+| `chk_hist4_ent_squeeze` | 10 | States that as colonial control tightened, Indian merchants were shut out of much trade, for example exporting manufactured goods or shipping. |
+| `chk_hist4_small_flyshuttle` | 10 | States that weavers took up looms with a fly shuttle, which let each worker produce more and faster. |
+| `chk_hist5_china_urban` | 10 | States that as urban culture grew in China print was used for more than learning, for example for trade information, leisure reading or writing by women. |
+| `chk_hist5_eur_limits` | 10 | States that handwritten manuscripts could not meet the growing demand because copying was expensive and slow, and manuscripts were fragile or hard to carry. |
+| `chk_hist5_eur_need` | 10 | States that there was a great need for a quicker and cheaper way to reproduce texts than woodblocks. |
+| `chk_hist5_diss_index` | 10 | States that the Roman Church, troubled by people questioning the faith, put controls on publishers and booksellers and kept an Index of Prohibited Books. |
+| `chk_hist5_mania_ideas` | 10 | States that print made the ideas of scientists and philosophers, such as Newton, Voltaire or Rousseau, reach ordinary readers. |
+| `chk_hist5_fr_reason` | 10 | States that Enlightenment thinkers argued for reason rather than custom and attacked the authority of the Church or the despotic power of the state. |
+| `chk_hist5_fr_debate` | 10 | States that print created a new culture of dialogue and debate in which people questioned old values, norms and institutions. |
+| `chk_hist5_nin_women` | 10 | States that women became important as readers and writers, for example through magazines and manuals meant for them or women novelists. |
+| `chk_hist5_rr_debates` | 10 | States that religious debates were carried out in public and in print, so that a wider public could take part. |
+| `chk_hist5_rr_ulama` | 10 | States that the ulama, worried about colonial rule, used cheap lithographic presses to publish translations of scriptures and religious newspapers or tracts. |
+| `chk_hist5_nf_novel` | 10 | States that as more people could read they wanted to see their own lives and emotions reflected, and the novel gave them this. |
+| `chk_hist5_nf_visual` | 10 | States that printing let pictures be made in many copies, such as Raja Ravi Varma's images, cheap prints or calendars that even the poor could buy. |
+| `chk_hist5_wp_reading` | 10 | States that women's reading increased greatly in middle-class homes, and that some families educated them at home or sent them to school. |
+| `chk_hist5_poor_caste` | 10 | States that caste discrimination was written about in printed tracts and essays, by writers such as Jyotiba Phule, Ambedkar or Periyar. |
+| `chk_hist5_cens_powers` | 10 | States that the Vernacular Press Act gave the government the right to censor newspapers, and papers that ignored a warning could have their press seized. |
+| `chk_hist5_cens_gandhi` | 10 | States that Gandhi said the fight for Swaraj meant a fight for freedoms such as liberty of speech, of the press or of association, which the government wanted to crush. |
+| `chk_sci10c10_rb_drops` | 10 | States that a rainbow is a natural spectrum caused by tiny water droplets acting like prisms, splitting sunlight into its colours. |
+| `chk_sci10c11_am_units` | 10 | States that current is the charge flowing per second (I = Q/t) and is measured in amperes, with charge in coulombs. |
+| `chk_sci10c11_rs_def` | 10 | States that resistance is the property of a conductor to resist the flow of charge, and its SI unit is the ohm. |
+| `chk_sci10c11_rv_property` | 10 | States that resistivity is a characteristic property of a material, low for metals and high for insulators. |
+| `chk_sci10c11_rv_uses` | 10 | Gives uses that follow from resistivity, such as alloys in heaters, tungsten in bulb filaments, or copper and aluminium in transmission lines. |
+| `chk_sci10c11_ap_bulb` | 10 | States that a bulb filament must get very hot without melting, so it is made of high-melting-point tungsten. |
+| `chk_sci10c11_pe_energy` | 10 | States that electrical energy is power × time and that its commercial unit is the kilowatt hour (a 'unit'). |
+| `chk_sci10c12_dw_wires` | 10 | States that the mains has a live wire and a neutral wire, and that appliances are connected across them in parallel so each gets the same potential difference. |
+| `chk_sci10c12_dw_earth` | 10 | States that the earth wire connects the metallic body of appliances to the earth, so leakage current flows away and the user does not get a severe shock. |
+| `chk_sci10c12_ov_causes` | 10 | States that short-circuiting occurs when the live and neutral wires touch, making the current rise abruptly, and that too many appliances on one socket can also cause overloading. |
+| `chk_sci10c13_es_def` | 10 | Defines an ecosystem as all the interacting organisms in an area together with the non-living things, such as temperature, rainfall, wind, soil or minerals. |
+| `chk_sci10c13_ef_loss` | 10 | States that energy is lost at each step of a food chain, much of it as heat, so less passes on to the next level. |
+| `chk_sci10c13_oz_depletion` | 10 | States that ozone fell sharply because of CFCs, and that countries agreed to limit their production. |
+| `chk_sci10c2_dl_rule` | 10 | States that acid must be added slowly to water, not water to acid, because the mixture could splash out and cause burns or break the container. |
+| `chk_sci10c2_sw_depends` | 10 | States that the strength of acids and bases depends on the number of H+ ions and OH- ions they produce. |
+| `chk_sci10c3_al_iron` | 10 | States that pure iron is soft, so it is mixed with other elements, such as a little carbon to make it hard, or nickel and chromium to make stainless steel. |
+| `chk_sci10c4_hs_def` | 10 | Defines a homologous series as a series of compounds with the same functional group on carbon chains of different lengths, with very similar chemical properties. |
+| `chk_sci10c4_hw_detergent` | 10 | States that detergents do not form insoluble precipitates with calcium and magnesium ions, so they stay effective in hard water. |
+| `chk_sci10c5_st_soil` | 10 | States that land plants take up water and materials such as nitrogen, phosphorus, iron or magnesium from the soil through their roots. |
+| `chk_sci10c5_hc_double` | 10 | States that in many vertebrates blood passes through the heart twice in each cycle, called double circulation, unlike fishes, where it passes once. |
+| `chk_sci10c5_tw_day_night` | 10 | States that root pressure is more important at night while transpiration pull is the major driving force by day. |
+| `chk_sci10c5_tr_energy` | 10 | States that translocation uses energy: sucrose is moved into the phloem using ATP, water follows, and the pressure moves the food to tissues that need it. |
+| `chk_sci10c5_np_reabsorb` | 10 | States that useful substances such as glucose, amino acids, salts and much of the water are re-absorbed from the filtrate as it flows along the tube. |
+| `chk_sci10c5_ak_work` | 10 | States that in dialysis blood passes through tubes with a semi-permeable lining in a dialysing fluid, wastes diffuse into the fluid, and the cleaned blood is pumped back. |
+| `chk_sci10c5_pe_store` | 10 | States that plants store waste products in places such as vacuoles, leaves that fall off, or gums and resins in old xylem. |
+| `chk_sci10c6_bp_forebrain` | 10 | States that the fore-brain is the main thinking part, which receives sensory impulses, interprets them and controls voluntary muscles. |
+| `chk_sci10c7_dc_variation` | 10 | States that DNA copying is not absolutely reliable, so the copies are similar but may not be identical. |
+| `chk_sci10c7_pf_seed` | 10 | States that after fertilisation the zygote becomes an embryo, the ovule becomes a seed and the ovary ripens into a fruit. |
+| `chk_sci10c7_pu_changes` | 10 | States changes at puberty, including ones common to boys and girls, such as new hair or pimples, and ones that differ, such as menstruation in girls or a cracking voice in boys. |
+| `chk_sci10c7_ma_delivery` | 10 | States that sperms travel through the vas deferens to the urethra, and that glands such as the prostate and seminal vesicles add a fluid that helps them. |
+| `chk_sci10c7_fe_placenta` | 10 | States that the placenta passes glucose and oxygen from the mother's blood to the embryo and wastes from the embryo to the mother's blood. |
+| `chk_sci10c7_rh_sti` | 10 | States that many diseases, such as gonorrhoea, syphilis, warts or HIV-AIDS, are sexually transmitted, and that a condom helps prevent them to some extent. |
+| `chk_sci10c8_sd_strategies` | 10 | States that in some species sex is not decided by genes, for example by incubation temperature in some reptiles, or in snails, which can change sex. |
+| `chk_g7ch2_temp_precip` | 7 | States that temperature is how hot or cold the atmosphere is and that precipitation is water falling from the sky, such as rain or snow. |
+| `chk_sci9c10_pi_infra_ultra` | 9 | Defines infrasonic waves (below 20 Hz) and ultrasonic waves (above 20 kHz), which humans cannot hear. |
+| `chk_sci9c10_ap_infra` | 9 | States that infrasonic waves are used for detecting natural events, such as earthquakes, volcanic eruptions or severe storms. |
+| `chk_sci9c10_el_sonar` | 9 | Explains that in sonar ultrasonic waves are sent into water and the reflected waves are used to find the distance, direction or speed of underwater objects. |
+| `chk_sci9c11_pl_insect` | 9 | Describes how flowers suit insect pollination, for example with bright colours, nectar or fragrance to attract insects, and sticky or spiny pollen that clings to them. |
+| `chk_sci9c11_ma_glands` | 9 | States that glands such as the seminal vesicles and prostate add fluids that nourish the sperm and help them move. |
+| `chk_sci9c11_mn_cycle` | 9 | States that the menstrual cycle repeats about every month, beginning at puberty and continuing till menopause. |
+| `chk_sci9c11_pg_health` | 9 | States that during pregnancy a woman should take care of her health, for example with a balanced diet, regular check-ups or rest. |
+| `chk_sci9c12_cs_fungi` | 9 | Explains that fungi do not move, like plants, but are heterotrophic and absorb their food, so they were placed in a separate kingdom. |
+| `chk_sci9c12_pr_role` | 9 | States that protists matter in nature, for example by producing oxygen, being food for small animals or acting as decomposers. |
+| `chk_sci9c12_pl_thallo` | 9 | States that thallophytes are among the simplest plants, mostly in water or moist places, with a simple body called a thallus. |
+| `chk_sci9c12_ar_skeleton` | 9 | States that arthropods have a hard external skeleton, which protects them, reduces water loss or supports their muscles. |
+| `chk_sci9c12_bn_why` | 9 | States that scientists use a universal naming system called binomial nomenclature, in which every organism has a scientific name of two parts. |
+| `chk_sci9c12_td_domains` | 9 | States that Carl Woese used genetic data to propose the three domain system: Bacteria, Archaea and Eukarya. |
+| `chk_sci9c13_si_warming` | 9 | States that a rise in atmospheric temperature could melt glaciers and polar ice, raising sea levels and flooding low-lying or coastal places. |
+| `chk_sci9c13_uh_why` | 9 | Explains that cities have more built-up areas, such as steel, concrete or asphalt, that absorb and hold heat, so they are warmer than rural areas. |
+| `chk_sci9c13_at_strat` | 9 | States that in the stratosphere ozone absorbs UV rays, so temperature rises with height there. |
+| `chk_sci9c13_nc_gas` | 9 | States that the atmosphere is the largest store of nitrogen, but living things cannot use N2 directly until it is changed into other compounds. |
+| `chk_sci9c13_hi_eutro` | 9 | States that overuse of fertilisers adds too much nitrogen to rivers and lakes, causing algal blooms that use up the oxygen and kill fish, called eutrophication. |
+| `chk_sci9c2_wall_need` | 9 | States that plants cannot move, so they need a rigid structure to stand upright and withstand stresses such as wind and rain. |
+| `chk_sci9c4_vta_example` | 9 | States that for constant acceleration the displacement is the area under the line, made of a rectangle plus a triangle. |
+| `chk_sci9c4_brk_example` | 9 | States that a car going faster travels much farther before it stops, as in the example: 28.1 m from 54 km/h but 112.5 m from 108 km/h. |
+| `chk_sci9c6_gal_mistake` | 9 | States that people long believed, wrongly, that a moving object needs a force to keep it moving. |
+| `chk_sci9c6_gal_inertia` | 9 | States that inertia is the tendency of objects to resist change in their state of rest or uniform motion, and that Newton used it in his first law. |
+| `chk_sci9c7_pe_spring` | 9 | States that a stretched or compressed spring stores energy because of its changed shape, and gives it out as movement when released. |
+| `chk_sci9c8_el_setup` | 9 | Describes the experiment: Thomson applied a high voltage across a glass tube with very little gas and saw cathode rays moving from the cathode to the anode. |
+| `chk_sci9c9_dp_postulates` | 9 | States Dalton's postulates that matter is made of tiny atoms that cannot be divided, created or destroyed, and that atoms of one element are identical. |
+| `chk_sci9c9_mb_bond` | 9 | States that atoms combine because the arrangement is more stable with lower energy, and the force holding them together is called a chemical bond. |
+| `chk_sci9c9_nm_list` | 9 | Gives the prefixes for numbers of atoms, such as mono- (1), di- (2), tri- (3) and tetra- (4). |
+| `chk_ss9a5_et_dharma` | 9 | States that dharma means right conduct, duty or justice, not religion or ritual worship. |
+| `chk_ss9b1_or_relief` | 9 | States that the ocean floor has landforms such as mountains, valleys, plateaus and trenches, called submarine or ocean relief. |
+| `chk_ss9b1_wv_what` | 9 | Defines a wave as the rising and falling of the ocean surface, caused mainly by winds blowing across the water. |
+| `chk_ss9b1_td_types` | 9 | Explains tides as the regular rise and fall of the sea, with spring tides when the Sun, Earth and Moon are in line and neap tides when their pulls are in different directions. |
+| `chk_ss9b1_td_uses` | 9 | States uses of tides, such as helping ships enter harbours, bringing fish close to shore or generating electricity. |
+| `chk_ss9b1_cu_causes` | 9 | States that ocean currents are continuous streams of water in definite directions, caused by things such as winds, the Earth's rotation or differences in temperature and salinity. |
+| `chk_ss9b1_cu_effects` | 9 | States that currents affect climate and fishing, for example a warm current keeping a cold coast ice-free, or good fishing grounds where warm and cold currents meet. |
+| `chk_ss9b1_ew_purpose` | 9 | States that early warning systems detect dangers such as cyclones and tsunamis and warn people in time to evacuate. |
+| `chk_ss9b1_ew_tsunami` | 9 | Describes how tsunami warnings work: instruments detect the undersea earthquake or the waves, and an alert is sent quickly to governments and the public. |
+| `chk_ss9b1_mz_inner` | 9 | Describes the inner zones: in territorial waters a country has almost complete control, though foreign ships may pass peacefully, and in the contiguous zone beyond it has limited control. |
+| `chk_ss9b1_mz_outer` | 9 | Describes the outer zones: in the EEZ a country has special rights to resources such as fish, oil and gas, while the high seas belong to no country. |
+| `chk_ss9b2_bm_def` | 9 | Defines biomes as large natural regions where certain plants and animals live under similar climatic conditions, and says an ecosystem is a smaller unit within one. |
+| `chk_ss9b2_fg_grass` | 9 | Describes grasslands as open areas of grass with few trees, found where rainfall is moderate, too little for dense forests. |
+| `chk_ss9b2_dt_tundra` | 9 | Describes the tundra as the coldest biome, with frozen soil (permafrost) that prevents trees, so only small plants such as mosses, lichens and shrubs grow. |
+| `chk_ss9b2_bp_pyramid` | 9 | Explains that a biome pyramid has producers at the base and consumers above, and that energy decreases going up because some is lost as heat at each level. |
+| `chk_ss9b2_bd_def` | 9 | Defines biodiversity as the variety of life on Earth, such as plants, animals, microorganisms and the ecosystems they live in. |
+| `chk_ss9b2_et_def` | 9 | Defines forest ecotourism as responsible travel in which people enjoy nature while helping conservation or local people. |
+| `chk_ss9b2_fl_dwellers` | 9 | States that forest dwellers help conserve forests, for example through traditional knowledge, sacred groves or protection movements such as the Bishnoi and Chipko movements. |
+| `chk_ss9b2_gi_def` | 9 | Defines a GI tag as a right that marks a product as coming from a specific place, which gives it its special quality or reputation. |
+| `chk_ss9b2_gi_benefit` | 9 | States that GI tagging protects products that belong to a region and gives local communities economic benefits. |
+| `chk_ss9b2_fc_support` | 9 | States that the Forest Rights Act recognises forest communities' rights over forest land and resources, and that Joint Forest Management lets them protect forests and share the produce. |
+| `chk_ss9b2_ml_rights` | 9 | States that Mendha Lekha was the first village in India to gain rights over its forest, and that its decisions are made together through the Gram Sabha. |
+| `chk_ss9b2_ec_def` | 9 | Defines ecological commons as natural resources, such as forests, rivers or grazing lands, shared and used collectively by the whole community. |
+| `chk_ss9b3_rr_resilience` | 9 | Defines resilience as the capacity to survive and adapt in hard times while keeping one's traditions. |
+| `chk_ss9b3_rr_resistance` | 9 | Defines resistance as actively opposing a threat to protect things such as power, territory or identity, for example by warfare, alliances or negotiation. |
+| `chk_ss9b3_er_resistance` | 9 | States that Indian rulers fought back against the early Arab and Turkish invaders, and that parts of India such as Odisha, Assam and the south stayed free of Turkic control. |
+| `chk_ss9b3_sl_resist` | 9 | States that the Sultanate's expansion met stiff resistance from rulers such as the Yādavas, Rajputs, Kākatīyas and Hoysālas, who wanted to protect their power and their culture. |
+| `chk_ss9b3_mw_rajputs` | 9 | States that some Rajputs, like Mewar, kept resisting the Mughals while others, like Amber, cooperated with them. |
+| `chk_ss9b3_mw_pratap` | 9 | States that Mahārāṇā Pratāp of Mewar fought the Mughals at Haldighati, then used guerrilla warfare in the hills and won back most of his territory. |
+| `chk_ss9b3_ah_strategy` | 9 | States that the Ahom kingdom of Assam stayed independent for centuries by using the local terrain, such as forests, rivers and the monsoon, rather than direct battle. |
+| `chk_ss9b3_vj_rise` | 9 | States that Harihara and Bukkā founded Vijayanagara to check the Sultanate's expansion into the south. |
+| `chk_ss9b3_vj_peak` | 9 | States that Vijayanagara grew rich and was at its peak under Kṛiṣhṇadevarāya, and was later defeated at Talikota by the Deccan sultanates. |
+| `chk_ss9b3_mt_swarajya` | 9 | States that the Maratha state under Chhatrapati Śhivājī rested on swarājya, self-rule free of external control. |
+| `chk_ss9b3_mt_forts` | 9 | States that Maratha hill forts were bases for guerrilla warfare, good for swift attacks, safe retreats and holding out in long sieges. |
+| `chk_ss9b3_sk_origin` | 9 | States that Guru Nānak founded Sikhism, and that the Mughal executions of Guru Arjan Dev and Guru Tegh Bahādur made the Sikhs firm in resisting persecution. |
+| `chk_ss9b3_sk_institutions` | 9 | States that the Sikh Gurus joined spiritual and worldly authority, and that Guru Gobind Singh founded the Khalsa as a body ready to fight. |
+| `chk_ss9b3_jt_causes` | 9 | States that the Jats, a farming community, grew resentful of the Mughals because of heavy taxes, exploitation or Aurangzeb's religious policies. |
+| `chk_ss9b3_jt_course` | 9 | States that the Jats rebelled against the Mughals more than once under leaders such as Gokul Jat, and that their resistance continued even after defeats. |
+| `chk_ss9b3_bk_resilient` | 9 | States that Bhakti was resilient: when temples were restricted or destroyed, devotees kept their faith in ways such as songs, chanting and community gatherings that were hard to suppress. |
+| `chk_ss9b3_tp_roles` | 9 | States that temples were centres of more than worship, such as the economy, finance, political authority, or education and culture. |
+| `chk_ss9b3_tp_resilience` | 9 | States that many temples were destroyed in invasions, yet rulers and communities restored them or changed how they were built to keep them safe. |
+| `chk_ss9b3_ag_revenue` | 9 | States that land revenue was the state's main income, and that its collection became strict and exploitative. |
+| `chk_ss9b3_tr_networks` | 9 | States that trade grew both over land, with caravans and banjārās, and by sea across the Indian Ocean. |
+| `chk_ss9b4_gv_def` | 9 | States that democratic governance puts citizens at the centre and rests on principles such as transparency, accountability, participation or the rule of law. |
+| `chk_ss9b4_gv_diff` | 9 | Distinguishes government (the institutions and people that hold political power) from governance (the process by which decisions are made and carried out). |
+| `chk_ss9b4_ev_colonial` | 9 | States that colonial institutions largely continued after independence, but India framed its Constitution in the spirit of its own values. |
+| `chk_ss9b4_ev_tradition` | 9 | States that Indian governance draws on traditional values, for example rājadharma, the ruler's duty to protect the people, national mottoes from old texts, or Gandhi's Rām Rājya. |
+| `chk_ss9b4_eg_def` | 9 | Defines e-governance as the use of information and communication technology by governments to provide services, making governance quicker, more convenient or more transparent. |
+| `chk_ss9b4_pp_public` | 9 | States that a policy is 'public' when public institutions make it for the benefit of society as a whole, unlike the policy of a school, company or family. |
+| `chk_ss9b4_ps_def` | 9 | Distinguishes a policy (the broad goal or direction), a programme (the plan for achieving it) and a scheme (a specific action that delivers benefits to people). |
+| `chk_ss9b4_sh_roles` | 9 | States that policy needs the combined efforts of citizens, elected representatives and officials, each with its own part to play. |
+| `chk_ss9b4_co_levels` | 9 | States that in a large, diverse country policies need planning and coordination at several levels, such as the Union, the states and the districts. |
+| `chk_ss9b5_pf_def` | 9 | Defines personal finance as planning and managing one's own money, deciding how much to spend, save and invest. |
+| `chk_ss9b5_sv_investing` | 9 | Defines investing as putting savings into assets to earn returns, so that the money grows faster than inflation instead of losing its value. |
+| `chk_ss9b5_cp_def` | 9 | Defines compounding as earning returns not only on the original money but also on the returns already earned. |
+| `chk_ss9b5_cp_early` | 9 | Explains that a person who starts saving earlier ends with much more, because the returns have longer to earn more returns. |
+| `chk_ss9b5_io_safe` | 9 | Describes fixed deposits as a lump sum kept for a fixed period at a fixed interest rate, and bonds as loans to the government or companies for regular interest. |
+| `chk_ss9b5_io_market` | 9 | Explains that shares are part ownership of a company, with higher risk but possibly higher returns, and that mutual funds pool many investors' money in a mix of assets to spread the risk. |
+| `chk_ss9b5_rr_tradeoff` | 9 | Explains the risk-return trade-off: lower risk usually means lower returns and higher possible returns mean higher risk. |
+| `chk_ss9b5_in_principle` | 9 | Explains that insurance protects against uncertain losses: a person pays a regular premium and the insurer pays for covered losses, from a common pool. |
+| `chk_ss9b5_bc_credit` | 9 | States that credit is helpful for productive purposes, such as an education loan, but harmful when misused, because it leads to a debt burden. |
+| `chk_ss9b5_tx_types` | 9 | Defines taxes as compulsory payments to the government, and distinguishes direct taxes, such as income tax, from indirect taxes added to prices, such as GST. |
+| `chk_ss9b5_tx_progressive` | 9 | Explains that income tax is progressive: people with higher incomes pay at higher rates, because they can contribute more. |
+| `chk_ss9b5_sl_system` | 9 | Explains that India uses a slab system in which income is divided into ranges, each taxed at its own rate. |
+| `chk_ss9b5_sl_calc` | 9 | Works out tax by slabs: the standard deduction is taken off the salary, each part of the income is taxed at its slab's rate, and the amounts are added up. |
+| `chk_ss9b6_en_def` | 9 | Defines entrepreneurship as turning an idea into a business venture by seeing an opportunity and taking risks. |
+| `chk_ss9b6_ea_lijjat` | 9 | Describes Lijjat Papad: a few homemakers started it with very little borrowed money, as a cooperative in which every member is an owner, and it grew to thousands of women. |
+| `chk_ss9b6_ea_oberoi` | 9 | Explains that Mohan Singh Oberoi rose from hotel desk clerk to hotel owner by learning the work and taking a bold risk with his savings. |
+| `chk_ss9b6_bp_def` | 9 | Defines a business plan as a written document that explains the goals of a business and the steps to achieve them. |
+| `chk_ss9b6_bp_market` | 9 | Describes the first planning considerations: understanding what customers need and planning the money, such as the initial investment. |
+| `chk_ss9b6_pc_ops` | 9 | Explains that a plan covers things such as the location, how many people to hire, and prices that cover costs and still give a profit. |
+| `chk_ss9b6_pc_market_risk` | 9 | Explains that promotion spreads awareness of a business, and that every venture faces challenges and risks, such as competition or rising costs. |
+| `chk_ss9b6_fa_overview` | 9 | Defines functional areas as departments focused on distinct tasks, such as management and operations, finance, human resources and marketing, which work together. |
+| `chk_ss9b6_fin_money` | 9 | Defines finance as managing a business's money, and distinguishes fixed costs, which stay the same, from variable costs, which change with output. |
+| `chk_ss9b6_fin_profit` | 9 | Explains that the profit and loss account shows profit or loss over a period, with profit = total revenue minus total expenses. |
+| `chk_ss9b6_ch_roots` | 9 | States that entrepreneurship in India has deep roots in traditional communities that passed down skills and trade, such as the Chettiars of Tamil Nadu, who were traders and bankers. |
+| `chk_ss9b6_ch_traits` | 9 | Gives strengths of the Chettiars, such as business ethics and trust, careful accounting, or putting profits back into trade and the community. |
+| `chk_ss9b6_st_meaning` | 9 | Defines a startup as a young company offering an innovative product or service, and says failure is possible but teaches lessons. |
+| `chk_ss9b6_st_contribution` | 9 | States that India is one of the world's largest startup ecosystems, and that startups create jobs and help the economy grow, with government support. |
+| `chk_ss9a1_ss_def` | 9 | Defines Social Science as the systematic study of human society: how people live together and why events happen. |
+| `chk_ss9a1_dl_systems` | 9 | States that even simple daily activities depend on many systems, such as government, the economy, cooperation between people or the natural environment. |
+| `chk_ss9a1_kt_traditions` | 9 | Describes India's knowledge traditions, for example valuing questioning and reasoning, seeing nature as connected or the world as one family, or the Arthaśhāstra on ruling. |
+| `chk_ss9a1_di_group` | 9 | States that society is too complex for one field, so Social Science is a group of related disciplines, each looking at a different aspect of human life. |
+| `chk_ss9a1_gh_hist` | 9 | States that History studies the human past and how things changed over time, using evidence and scientific tools such as carbon-14 dating. |
+| `chk_ss9a1_gh_sources` | 9 | Distinguishes types of historical sources, such as literary, archaeological, inscriptions, and coins. |
+| `chk_ss9a1_pe_pol` | 9 | States that Political Science studies governance: how power is shared and how decisions are made and carried out. |
+| `chk_ss9a1_wy_civic` | 9 | States that understanding how governments work and decisions are made prepares citizens to take part responsibly in civic life. |
+| `chk_ss9a1_fs_skills` | 9 | States that Social Science helps us deal with issues such as climate change or social harmony, and is about understanding people and society rather than memorising. |
+| `chk_ss9a2_pt_layers` | 9 | Names the Earth's layers (crust, mantle and core), and states that the outer rocky part rests on a semi-molten layer that lets the plates move. |
+| `chk_ss9a2_pb_cause` | 9 | States that tectonic plates are moved by convection currents in the mantle, where hot material rises and cooler material sinks. |
+| `chk_ss9a2_pb_convdiv` | 9 | Describes convergent boundaries, where plates collide and make mountains or volcanoes, and divergent boundaries, where plates move apart and new crust forms. |
+| `chk_ss9a2_rf_ring` | 9 | States that most earthquakes and volcanoes occur along plate boundaries, especially around the Pacific in the Ring of Fire. |
+| `chk_ss9a2_wt_types` | 9 | Distinguishes physical weathering (by temperature, frost or wind), chemical weathering (by reactions with water, air or acids) and biological weathering (by plants, animals or micro-organisms). |
+| `chk_ss9a2_ag_agents` | 9 | States that agents such as running water, glaciers, wind, waves and groundwater wear down, carry and deposit material. |
+| `chk_ss9a2_ag_river` | 9 | Describes landforms that a river makes along its course, such as V-shaped valleys and waterfalls near its start, meanders or floodplains in the middle, and deltas near its end. |
+| `chk_ss9a2_ag_delta` | 9 | States that a delta forms at a river's mouth where sediment is deposited, and that a meander is a bend made by erosion on the outer bank and deposition on the inner bank. |
+| `chk_ss9a2_al_wind_ground` | 9 | Names landforms made by wind, such as dunes, and by underground water, such as caves, stalactites or sinkholes. |
+| `chk_ss9a2_la_landslide` | 9 | States that landslides happen when slopes become unstable, from natural causes such as heavy rain or earthquakes and human causes such as deforestation, mining or road building. |
+| `chk_ss9a2_la_avalanche` | 9 | States that avalanches are caused by snow on steep slopes becoming unstable, for example from heavy snowfall, a sudden rise in temperature, wind, earthquakes or human activity. |
+| `chk_ss9a2_gd_dust` | 9 | States that dust storms occur when strong winds lift loose dry soil, helped by conditions such as drought, low rainfall or lack of plants. |
+| `chk_ss9a3_at_role` | 9 | States that the atmosphere protects life from the Sun's harmful radiation and keeps the temperature right by trapping some heat. |
+| `chk_ss9a3_ly_trop` | 9 | States that the troposphere is the lowest layer, where temperature falls with height and nearly all weather occurs. |
+| `chk_ss9a3_ly_strat_meso` | 9 | States that the stratosphere holds the ozone layer that filters harmful radiation, and that the mesosphere is where most meteorites burn up. |
+| `chk_ss9a3_up_thermo` | 9 | States that in the thermosphere temperature rises rapidly with height, and gives a feature of it such as auroras or radio waves being reflected back to Earth. |
+| `chk_ss9a3_wc_def` | 9 | Distinguishes weather (conditions of the atmosphere from day to day) from climate (the usual weather of a large area over many years). |
+| `chk_ss9a3_wd_pressure` | 9 | States that air pressure is the weight of air, that warm rising air makes low pressure and cold sinking air makes high pressure. |
+| `chk_ss9a3_wd_breeze` | 9 | States that wind is the movement of air from high to low pressure, and that the breeze blows from sea to land by day and from land to sea at night. |
+| `chk_ss9a3_sn_imd` | 9 | States that India's climate is tropical monsoon with four seasons: winter, summer, the rainy or monsoon season and the season after the monsoon. |
+| `chk_ss9a3_mo_sw` | 9 | Explains that in the south-west (summer) monsoon land heats faster than the sea, creating low pressure, so moist winds blow from the ocean to the land and bring most of India's rain. |
+| `chk_ss9a3_mo_ne` | 9 | Explains that in the north-east (winter) monsoon the land cools faster, so dry winds blow from land to sea, bringing little rain except to the eastern coast. |
+| `chk_ss9a3_cc_cause` | 9 | States that climate change is caused mainly by human activities, such as burning fossil fuels or cutting forests, that increase greenhouse gases and warm the Earth. |
+| `chk_ss9a3_cc_action` | 9 | States that tackling climate change needs collective efforts, such as renewable energy, protecting forests or reducing our carbon footprint. |
+| `chk_ss9a3_pj_causes` | 9 | States that the Punjab floods had natural causes, such as very heavy rain, and human-made causes, such as weak embankments or building too close to rivers. |
+| `chk_ss9a4_es_sources` | 9 | States that most of human history is before writing, so it is known from archaeological evidence such as tools, while later periods also have written records. |
+| `chk_ss9a4_es_evolution` | 9 | Distinguishes biological evolution (slow physical and genetic change) from cultural evolution (changes in tools, technology and ways of living, such as farming). |
+| `chk_ss9a4_an_dispersal` | 9 | States that humans evolved in Africa, and that Homo erectus and later Homo sapiens left Africa and spread to other places. |
+| `chk_ss9a4_an_ancestors` | 9 | States that archaeologists use clues such as tools, bones and fossils, and that our ancestors made better and better stone tools. |
+| `chk_ss9a4_pl_tools` | 9 | States that people lived in the Indian subcontinent over a million years ago and made stone tools such as handaxes and cleavers. |
+| `chk_ss9a4_pl_culture` | 9 | States that later hunter-gatherers made smaller and better tools, such as the bow and arrow, and expressed themselves in ways such as cave paintings or beads. |
+| `chk_ss9a4_ml_climate` | 9 | States that around 12000 years ago the climate became warmer, so forests and grasslands spread and there was more food. |
+| `chk_ss9a4_ml_life` | 9 | States that Mesolithic people used very small stone tools (microliths) and lived by things such as fishing, hunting small animals and gathering. |
+| `chk_ss9a4_nr_shift` | 9 | States that people slowly changed from hunting and gathering to producing food by growing plants and keeping animals, called the Neolithic revolution. |
+| `chk_ss9a4_nr_features` | 9 | States that Neolithic people made farming tools and pottery and set up the first villages. |
+| `chk_ss9a4_eh_copper` | 9 | States that people learnt to extract copper, and that copper tools raised production and prosperity. |
+| `chk_ss9a4_mp_rivers` | 9 | States that the early civilisations (Harappan, Mesopotamian, Egyptian and Chinese) arose in river plains. |
+| `chk_ss9a4_eg_nile` | 9 | States that the Nile's yearly flood left fertile soil that made farming possible in Egypt. |
+| `chk_ss9a4_eg_pharaoh` | 9 | States that pharaohs ruled Egypt and were buried in pyramids, because the Egyptians believed in a life after death if the body was preserved. |
+| `chk_ss9a4_ch_growth` | 9 | States that Chinese civilisation grew along rivers, the Huang He and the Yangtze, and was ruled by dynasties such as the Shang and Zhou. |
+| `chk_ss9a5_ss_def` | 9 | Defines a society as people living in social relationships, sharing things such as territory and culture, and a State as an organised political system based on rules and laws. |
+| `chk_ss9a5_ss_vedic` | 9 | States that Vedic literature shows early society organised into clans (janas), with the rājā as a chief who led and protected the group. |
+| `chk_ss9a5_as_three` | 9 | Names and distinguishes the Vedic assemblies: the sabhā (smaller, of elders), the samiti (larger, of the people) and the vidhata (a popular gathering). |
+| `chk_ss9a5_jp_janapada` | 9 | Explains that janapadas marked a shift from identity based on kinship to identity based on territory, and that larger mahājanapadas such as Magadha followed. |
+| `chk_ss9a5_kg_ideals` | 9 | States ideals of kingship from early texts, such as an active king, judging impartially, protecting the people or doing them good. |
+| `chk_ss9a5_kg_duties` | 9 | States that the king's main duties were to protect his subjects and administer justice, and that his power was not always absolute. |
+| `chk_ss9a5_pi_terms` | 9 | States that early rulers thought of India as one whole, shown by terms such as Jambudvīpa, Bhāratavarṣha or chakravarti kṣhetra. |
+| `chk_ss9a5_sg_council` | 9 | States that the king did not rule alone but was advised and supported by a council of ministers. |
+| `chk_ss9a5_ad_layers` | 9 | States that kingdoms were divided into levels such as provinces, districts and villages, with officers at each level. |
+| `chk_ss9a5_vg_functions` | 9 | States that Chola village assemblies settled disputes and handled local matters, such as revenue, irrigation or roads, on their own. |
+| `chk_ss9a5_vg_ballot` | 9 | Describes the Kudavolai system: names written on palm leaves are put in a pot and a child draws them in public to choose the village's representatives. |
+| `chk_ss9a5_et_principles` | 9 | States that ethics form the basis of law and life, and describes samatva (the same supreme consciousness in all) or ṛita (the cosmic order). |
+| `chk_ss9a5_vj_flexible` | 9 | States that early Vedic texts show no fixed social status by birth, and that people's occupations were flexible. |
+| `chk_ss9a5_vj_varna_jati` | 9 | Explains the four varṇas by their roles, and that jātis emerged later and became many. |
+| `chk_ss9a5_fm_family` | 9 | Describes the family (kula) as the basic unit of society, and names the stages (āśhramas) or the aims (puruṣhārthas) of life. |
+| `chk_ss9a5_fm_women` | 9 | States that women held a respected position in the Vedic period, and that their position later declined or changed. |
+| `chk_ss9a5_ed_aims` | 9 | States that early Indian education was holistic, building character and inner values, not only preparing for a career. |
+| `chk_ss9a5_ed_system` | 9 | Describes the gurukula with its close guru-śhiṣhya relationship and the wide range of subjects taught, or the centres of higher learning that drew students from far away. |
+| `chk_ss9a5_ec_agri` | 9 | States that agriculture was the backbone of the economy, that land tax was a share of the produce, and that farming was helped by irrigation works. |
+| `chk_ss9a5_ec_trade` | 9 | States that trade expanded along land routes and through ports, including trade with Rome. |
+| `chk_ss9a5_ec_guilds` | 9 | States that guilds (śhreṇīs) were associations of traders and craftspeople that set the quality and prices of goods and could also act as banks. |
+| `chk_ss9a6_dt_roots` | 9 | States that democratic ideas are old in India, seen in things such as the Vedic assemblies, the gaṇas or the Bauddha Saṁghas, where people discussed and decided together. |
+| `chk_ss9a6_ps_sovereignty` | 9 | States that popular sovereignty means the state gets its authority from the people, who elect governments in free and fair elections where every adult can vote. |
+| `chk_ss9a6_ps_law` | 9 | States that the rule of law means everyone is equal before the law and no one is above it. |
+| `chk_ss9a6_fr_separation` | 9 | States that the legislature makes laws, the executive implements them and the judiciary interprets them, so that power is not concentrated in one place. |
+| `chk_ss9a6_ac_account` | 9 | States that democratic governments are answerable to citizens, for example through elections, public debate or the RTI Act, which lets people ask for information. |
+| `chk_ss9a6_ac_parties` | 9 | States that in a multi-party system several parties contest elections, and the party or coalition with more than half the seats forms the government. |
+| `chk_ss9a6_td_direct_rep` | 9 | Distinguishes direct democracy, where citizens decide themselves, from representative democracy, where they elect people to decide for them. |
+| `chk_ss9a6_td_parl_pres` | 9 | Distinguishes parliamentary democracy (the executive is part of and answers to the legislature) from presidential democracy (the President is elected separately and is independent of the legislature). |
+| `chk_ss9a6_ld_scale` | 9 | States that Indian democracy works on a huge scale, for example in its number of voters, polling stations, languages or parties. |
+| `chk_ss9a6_ld_grassroots` | 9 | States that participatory democracy goes beyond elections, with people taking part in local bodies such as councils or the Gram Sabha. |
+| `chk_ss9a6_wv_vote` | 9 | States that women in countries such as Britain and the USA won the vote only after long struggles, whereas India gave it to men and women alike from the start. |
+| `chk_ss9a6_wv_reserve` | 9 | States that the Constitution reserves at least one-third of the seats in Panchayats and Municipalities for women. |
+| `chk_ss9a6_mc_media` | 9 | States that the media informs people and raises public issues, and is called the fourth pillar of democracy. |
+| `chk_ss9a6_mc_civil` | 9 | States that democratic practice extends beyond government, and that civil society groups link citizens and the State, for example through campaigns, PIL or laws such as the RTI Act. |
+| `chk_ss9a6_ch_challenges` | 9 | States that democracy needs constant care, and faces challenges such as misinformation, illiteracy, inequality, poverty or discrimination. |
+| `chk_ss9a6_yc_informed` | 9 | States that a young citizen should stay well informed from authentic sources and use the internet responsibly. |
+| `chk_ss9a6_yc_process` | 9 | States that democracy is a continuous process whose strength depends on informed, responsible citizens. |
+| `chk_ss9a7_em_periodic` | 9 | States that regular elections are at the core of democracy, because they let citizens choose representatives and hold them accountable. |
+| `chk_ss9a7_em_types` | 9 | Distinguishes direct elections, such as the Lok Sabha, where people vote themselves, from indirect elections, such as the President, where elected representatives vote. |
+| `chk_ss9a7_es_fptp` | 9 | States that in the First-Past-The-Post system used for the Lok Sabha each voter chooses one candidate and the one with the most votes wins, even with less than half. |
+| `chk_ss9a7_es_pr` | 9 | States that in proportional representation seats are given in proportion to the votes received, and that India uses it for elections such as the Rajya Sabha or the President. |
+| `chk_ss9a7_dl_need` | 9 | States that constituency boundaries must change as population changes, or some MPs would represent far more people than others. |
+| `chk_ss9a7_dl_def` | 9 | Defines delimitation as fixing the number of seats and the boundaries of constituencies so that each seat has about the same population. |
+| `chk_ss9a7_ec_status` | 9 | States that the Election Commission is an independent constitutional body that controls the whole election process. |
+| `chk_ss9a7_fi_fair` | 9 | States that elections must be fair and transparent, or people lose trust in them. |
+| `chk_ss9a7_df_def` | 9 | Defines defection as an elected member leaving the party on whose ticket they were elected, for example to join another party. |
+| `chk_ss9a7_df_law` | 9 | States that the Anti-Defection Law aims to keep governments stable, and that a legislator who leaves the party or defies its whip can be disqualified. |
+| `chk_ss9a8_sc_resources` | 9 | States that resources are limited but can be used in different ways, so people must decide how best to use them for unlimited wants. |
+| `chk_ss9a8_ed_deals` | 9 | States that economics is about how people choose to use limited resources to satisfy their needs and wants. |
+| `chk_ss9a8_oc_def` | 9 | Defines opportunity cost as the value of what is given up when one alternative is chosen. |
+| `chk_ss9a8_oc_ppc` | 9 | States that the Production Possibility Curve shows the trade-off between two goods, each point being the most that can be made with the resources used fully. |
+| `chk_ss9a8_wp_what` | 9 | States that scarcity gives rise to the questions what, how and for whom to produce, and that 'what to produce' decides which goods to make and how much. |
+| `chk_ss9a8_hp_methods` | 9 | States that 'how to produce' means choosing between labour-intensive production, which uses more workers, and capital-intensive production, which uses more machines. |
+| `chk_ss9a8_pm_planned` | 9 | Describes a planned economy: a central authority makes the major decisions and owns most resources, so there is little competition or reason to innovate. |
+| `chk_ss9a8_mx_def` | 9 | Defines a mixed economy as one that combines private ownership with government regulation and a public sector. |
+| `chk_ss9a8_mx_india` | 9 | States that after Independence India had a state-led economy with licences and a large public sector, and that the reforms of 1991 opened it to private enterprise and trade. |
+| `chk_ss9a9_dm_law` | 9 | States the Law of Demand: when price rises the quantity demanded falls, and when price falls it rises. |
+| `chk_ss9a9_sp_law` | 9 | States the law of supply: sellers offer more as the price rises and less as it falls. |
+| `chk_ss9a9_sp_market` | 9 | States that market supply is the sum of all sellers' supplies, and that prices rise when supply is less than demand and fall when it is more. |
+| `chk_ss9a9_sd_factors` | 9 | States that supply depends on how profitable other goods are and on the number of sellers. |
+| `chk_ss9a9_sd_tech` | 9 | States that better technology lowers cost and raises supply, and that producers change supply according to what they expect. |
+| `chk_ss9a9_gv_regulation` | 9 | States that governments regulate unfair practices, for example with maximum prices for essentials, a minimum wage or control of monopolies. |
+| `chk_ss9a9_gv_public` | 9 | States that public goods, such as roads, streetlights or defence, are provided by the government because private firms would not make a profit from them. |
+| `chk_ss9a9_li_prices` | 9 | States that fixing prices too low can have bad effects, because producers supply less and there are shortages. |
+| `chk_ss9a9_li_burden` | 9 | States that too many rules, licences and controls burden businesses and reduce the incentive to invest in new ideas. |
+
+## Plain wording, later on 2 January 2027
+
+2,272 checks of Classes 9 and 10 were then put in everyday words, one idea each, 16 words on average. Many checks listed above are among
+them, so the "Now" column of the sections above can be out of date; the chapter JSON has the current text. 124 checks went back to the
+earlier wording because the plain one gave the point for an idea the answer had not said. Method and results: last section of
+[MODEL_REPORT.md](MODEL_REPORT.md).

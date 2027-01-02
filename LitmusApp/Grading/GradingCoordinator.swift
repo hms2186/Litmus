@@ -1672,7 +1672,8 @@ nonisolated struct GradingCoordinator: Sendable {
             }
             log.modelCalls += again.count
             for (id, verdict) in recovered {
-                if case .genuine = verdict { verdicts[id] = verdict }
+                // A reply that could be read at last replaces one that could not, so a quote with a word changed goes on to the next step
+                if case .genuine = verdict { verdicts[id] = verdict } else if verdicts[id] == .unparsed { verdicts[id] = verdict }
             }
         }
 

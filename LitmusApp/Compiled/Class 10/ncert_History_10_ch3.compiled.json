@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_History_10_ch3.json",
-  "sourceSha256": "60af83c9d5523715cc94dbccb1fdc5841e591841226ce27ea3af69a021bf89a7",
+  "sourceSha256": "43e79df628ea0e7059eab238400f1b90587e3bd0364d554b739cfcfc7cd45fe6",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -51,7 +51,7 @@
       "sourcePages": [
         53
       ],
-      "conceptHash": "dfe3683a321c28db85e3ec549f2871e44d58362cb5a9d20880b1540d3b41e818",
+      "conceptHash": "23e56007ae98723c97d93d4fa87ef56b2a42b7fb48c2cb5e750d5a1ddcaa6a4b",
       "cardText": "The making of the global world has a long history of trade, migration, people in search of work and the movement of capital, not just the last 50 years of globalisation. All through history human societies have become steadily more interlinked. From ancient times travellers, traders, priests and pilgrims travelled vast distances for knowledge, opportunity and spiritual fulfilment, or to escape persecution, carrying goods, money, values, skills, ideas, inventions and even germs and diseases. As early as 3000 BCE an active coastal trade linked the Indus valley civilisations with West Asia, cowries from the Maldives reached China and East Africa, and the long-distance spread of disease-carrying germs may be traced to the seventh century.",
       "hint": "What did people carry along when they travelled long distances, and how old are global links?",
       "probe": "Why do we say the making of the global world has a long history?",
@@ -80,7 +80,7 @@
           "checks": [
             {
               "id": "chk_hist3_glob_long",
-              "criterion": "States that the making of the global world has a long history of trade, migration, people in search of work and the movement of capital, not only the last 50 years.",
+              "criterion": "States that the global world is not new; trade, people or money have moved between countries for a very long time.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Is the making of the global world a recent development, and what kinds of links does its history include?",
@@ -130,7 +130,7 @@
           "checks": [
             {
               "id": "chk_hist3_glob_travel",
-              "criterion": "States that from ancient times travellers, traders, priests and pilgrims travelled vast distances for knowledge, opportunity, spiritual fulfilment or to escape persecution.",
+              "criterion": "States that from very old times people such as traders, priests and pilgrims travelled long distances.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who travelled vast distances from ancient times, why, and what did they carry with them?",
@@ -188,14 +188,59 @@
               "criterion": "States that as early as 3000 BCE an active coastal trade linked the Indus valley civilisations with West Asia.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What did people carry along when they travelled long distances, and how old are global links?"
+              "followUp": "What did people carry along when they travelled long distances, and how old are global links?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "3000"
+                    ],
+                    [
+                      "indu"
+                    ],
+                    [
+                      "coasta*"
+                    ],
+                    [
+                      "linked*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_glob_cowries",
               "criterion": "States that cowries from the Maldives found their way to China and East Africa, or that disease-carrying germs spread over long distances from the seventh century.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What did people carry along when they travelled long distances, and how old are global links?"
+              "followUp": "What did people carry along when they travelled long distances, and how old are global links?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "cowry",
+                      "cowrie"
+                    ],
+                    [
+                      "sevent*"
+                    ],
+                    [
+                      "maldiv*"
+                    ],
+                    [
+                      "africa*",
+                      "that"
+                    ],
+                    [
+                      "germ"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -252,7 +297,7 @@
       "sourcePages": [
         54
       ],
-      "conceptHash": "d45a7e125632c6de05cd4b2e26d014e9464d4f8490ab6ca1bd326e548c6b8f7c",
+      "conceptHash": "f7e4543c9a9fbc55e2792ccce4f5956a473de64d214887b8513e7ae71d7428e9",
       "cardText": "The silk routes are a good example of vibrant pre-modern trade and cultural links between distant parts of the world. The name points to the importance of west-bound Chinese silk cargoes. Historians have identified several silk routes, over land and by sea, knitting together vast regions of Asia and linking Asia with Europe and northern Africa; they existed since before the Christian Era and thrived almost till the fifteenth century. Chinese pottery, textiles and spices from India and Southeast Asia travelled the same route, and precious metals, gold and silver, flowed from Europe to Asia. Trade and cultural exchange always went hand in hand: early Christian missionaries and later Muslim preachers travelled this route, and Buddhism spread from eastern India along it.",
       "hint": "What travelled along the silk routes besides silk, and how did culture move with trade?",
       "probe": "What were the silk routes and what did they carry?",
@@ -279,7 +324,7 @@
           "checks": [
             {
               "id": "chk_hist3_silk_example",
-              "criterion": "States that the silk routes are an example of vibrant pre-modern trade and cultural links between distant parts of the world.",
+              "criterion": "States that the silk routes show that distant parts of the world had trade and cultural links long ago.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do we call them by this name, and what do they show about the ancient world?",
@@ -297,6 +342,27 @@
                     ],
                     [
                       "route"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "silk"
+                    ],
+                    [
+                      "ago"
+                    ],
+                    [
+                      "link"
+                    ],
+                    [
+                      "route"
+                    ],
+                    [
+                      "cultur*"
                     ]
                   ],
                   "lemma": true,
@@ -359,10 +425,30 @@
           "checks": [
             {
               "id": "chk_hist3_silk_goods",
-              "criterion": "Names goods that travelled the routes besides silk: Chinese pottery, textiles and spices from India and Southeast Asia, and gold and silver flowing from Europe to Asia.",
+              "criterion": "Names goods other than silk that were traded on the routes, such as pottery, spices, textiles, gold or silver.",
               "isRequired": true,
               "lexical": "evidence",
-              "followUp": "What other goods moved along the routes, what flowed in return, and how were trade and culture related?"
+              "followUp": "What other goods moved along the routes, what flowed in return, and how were trade and culture related?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "good"
+                    ],
+                    [
+                      "silk"
+                    ],
+                    [
+                      "traded*"
+                    ],
+                    [
+                      "route"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_silk_culture",
@@ -416,7 +502,30 @@
               "criterion": "States that Christian missionaries and Muslim preachers travelled the routes, or that Buddhism spread from eastern India along intersecting points on them.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What travelled along the silk routes besides silk, and how did culture move with trade?"
+              "followUp": "What travelled along the silk routes besides silk, and how did culture move with trade?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "christ*"
+                    ],
+                    [
+                      "preach*"
+                    ],
+                    [
+                      "inters*"
+                    ],
+                    [
+                      "missio*"
+                    ],
+                    [
+                      "muslim*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -460,7 +569,7 @@
         54,
         55
       ],
-      "conceptHash": "6cbebf8916c18960e70b1f97e4debfaeeea01e291b51a998ed4a2174b6b360a0",
+      "conceptHash": "22d9ab1627bd9f60aceb757bd7690f9ba6e211a7a047b718f7ae4d56936f84ca",
       "cardText": "Food offers many examples of long-distance cultural exchange. Traders and travellers introduced new crops to the lands they travelled, and it is believed that noodles travelled west from China to become spaghetti. Many common foods such as potatoes, soya, groundnuts, maize, tomatoes, chillies and sweet potatoes were not known to our ancestors until about five centuries ago; they were introduced in Europe and Asia only after Christopher Columbus accidentally discovered the Americas, and many came from America's original inhabitants. New crops could make the difference between life and death: Europe's poor ate better and lived longer with the potato, but Ireland's poorest peasants became so dependent on it that when disease destroyed the crop in the mid-1840s, hundreds of thousands died of starvation.",
       "hint": "Which foods came from the Americas, and why did the potato bring both gain and disaster?",
       "probe": "How did food show long-distance exchange, and what did the potato mean for Europe's poor?",
@@ -488,7 +597,7 @@
           "checks": [
             {
               "id": "chk_hist3_food_exchange",
-              "criterion": "States that food offers many examples of long-distance cultural exchange, with traders and travellers introducing new crops.",
+              "criterion": "States that food shows how cultures mixed, because traders and travellers took new crops to other places.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does food show about contact between distant lands, and how may a food from East Asia have reached Italy?",
@@ -500,6 +609,27 @@
                     ],
                     [
                       "introd*"
+                    ],
+                    [
+                      "travel*"
+                    ],
+                    [
+                      "crop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "mixed"
+                    ],
+                    [
+                      "trader*"
+                    ],
+                    [
+                      "took"
                     ],
                     [
                       "travel*"
@@ -544,14 +674,14 @@
           "checks": [
             {
               "id": "chk_hist3_food_americas",
-              "criterion": "States that foods such as potatoes, soya, groundnuts, maize, tomatoes and chillies were unknown to our ancestors until about five centuries ago.",
+              "criterion": "States that foods such as potatoes, tomatoes, maize or chillies were not known here until about five hundred years ago.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which common foods were unknown to our ancestors until a few centuries ago, and what event brought them to Europe and Asia?"
             },
             {
               "id": "chk_hist3_food_columbus",
-              "criterion": "States that these foods were introduced in Europe and Asia after Columbus discovered the Americas.",
+              "criterion": "States that foods such as potatoes came to Europe and Asia after Columbus reached America.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which common foods were unknown to our ancestors until a few centuries ago, and what event brought them to Europe and Asia?",
@@ -602,7 +732,7 @@
           "checks": [
             {
               "id": "chk_hist3_food_potato",
-              "criterion": "States that Ireland's poorest peasants were so dependent on potatoes that when disease destroyed the crop in the mid-1840s, hundreds of thousands starved.",
+              "criterion": "States that the poor in Ireland depended on potatoes, and when disease destroyed the crop a very large number starved.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did a new crop help the poor of Europe, and what disaster struck a country that depended on it?",
@@ -620,6 +750,27 @@
                     ],
                     [
                       "potato*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "large"
+                    ],
+                    [
+                      "irelan*"
+                    ],
+                    [
+                      "starve*"
+                    ],
+                    [
+                      "potato*"
+                    ],
+                    [
+                      "destro*"
                     ]
                   ],
                   "lemma": true,
@@ -701,7 +852,7 @@
         55,
         56
       ],
-      "conceptHash": "b356a76a1f2d1f714d6bf6ec262ae7fbe0c6bb7c84b80b270176ea941b793101",
+      "conceptHash": "1f3a8f6093eb32188bffad6c373ac9c89db59959559e8253a1a5700b27ff5ad9",
       "cardText": "The pre-modern world shrank greatly in the sixteenth century after European sailors found a sea route to Asia and crossed the western ocean to America. The Indian Ocean had long known a bustling trade, with the Indian subcontinent central to the flows; the Europeans helped expand or redirect some towards Europe. America, cut off for millions of years, now transformed trade and lives everywhere, and silver from Peru and Mexico enhanced Europe's wealth and financed its trade with Asia. The Spanish and Portuguese conquest was not just a result of superior firepower: the most powerful weapon was the germs, such as smallpox, that conquerors carried. America's original inhabitants had no immunity because of long isolation, so smallpox killed whole communities, paving the way for conquest. Guns could be turned against invaders, but not diseases to which the conquerors were mostly immune. Meanwhile China restricted overseas contacts, and with the rising importance of the Americas the centre of world trade moved westwards to Europe.",
       "hint": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?",
       "probe": "Explain how the global transfer of disease in the pre-modern world helped in the colonisation of the Americas.",
@@ -728,7 +879,7 @@
           "checks": [
             {
               "id": "chk_hist3_conq_shrank",
-              "criterion": "States that the pre-modern world shrank greatly in the sixteenth century after European sailors found a sea route to Asia and crossed the western ocean to America.",
+              "criterion": "States that the world became smaller in the sixteenth century after Europeans found the sea route to Asia and reached America.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the old world become more connected in the 1500s, and what voyages caused it?",
@@ -746,6 +897,27 @@
                     ],
                     [
                       "sixtee*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "sixtee*"
+                    ],
+                    [
+                      "reache*"
+                    ],
+                    [
+                      "americ*"
+                    ],
+                    [
+                      "route"
                     ]
                   ],
                   "lemma": true,
@@ -777,7 +949,32 @@
               "criterion": "States that the Indian Ocean had a bustling trade with the Indian subcontinent central to it, and the entry of Europeans helped expand or redirect some flows towards Europe.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?"
+              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "bustli*"
+                    ],
+                    [
+                      "entry",
+                      "entrie"
+                    ],
+                    [
+                      "subcon*"
+                    ],
+                    [
+                      "expand*",
+                      "redire*"
+                    ],
+                    [
+                      "toward*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -804,7 +1001,30 @@
               "criterion": "States that silver from mines in Peru and Mexico enhanced Europe's wealth and financed its trade with Asia, or that expeditions searched for El Dorado.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?"
+              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "peru"
+                    ],
+                    [
+                      "mexico*"
+                    ],
+                    [
+                      "dorado*"
+                    ],
+                    [
+                      "expedi*"
+                    ],
+                    [
+                      "enhanc*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -827,7 +1047,7 @@
           "checks": [
             {
               "id": "chk_hist3_conq_weapon",
-              "criterion": "States that the most powerful weapon of the Spanish conquerors was not a conventional military weapon but the germs, such as smallpox, that they carried.",
+              "criterion": "States that germs such as smallpox were the most powerful weapon of the Spanish conquerors.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Was the conquest of America due only to better weapons, and what was the conquerors' most effective weapon?"
@@ -856,17 +1076,41 @@
           "checks": [
             {
               "id": "chk_hist3_conq_isolation",
-              "criterion": "States that because of their long isolation America's original inhabitants had no immunity against the diseases from Europe.",
+              "criterion": "States that people in America had no immunity against diseases from Europe.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the original inhabitants have no defence against the diseases that came from Europe, and what did the epidemic do to their communities?"
             },
             {
               "id": "chk_hist3_conq_smallpox",
-              "criterion": "States that smallpox spread deep into the continent and killed whole communities, paving the way for conquest.",
+              "criterion": "States that smallpox killed whole communities, which made it easy to conquer them.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did the original inhabitants have no defence against the diseases that came from Europe, and what did the epidemic do to their communities?"
+              "followUp": "Why did the original inhabitants have no defence against the diseases that came from Europe, and what did the epidemic do to their communities?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "smallp*"
+                    ],
+                    [
+                      "easy",
+                      "easie"
+                    ],
+                    [
+                      "killed*"
+                    ],
+                    [
+                      "conque*"
+                    ],
+                    [
+                      "whole"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -900,7 +1144,30 @@
               "criterion": "States that China's reduced role and the rising importance of the Americas moved the centre of world trade westwards to Europe.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?"
+              "followUp": "What was the Spanish conquerors' most powerful weapon, and why did the world 'shrink' in the 1500s?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "china"
+                    ],
+                    [
+                      "westwa*"
+                    ],
+                    [
+                      "moved"
+                    ],
+                    [
+                      "rising*"
+                    ],
+                    [
+                      "americ*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -980,7 +1247,7 @@
       "sourcePages": [
         57
       ],
-      "conceptHash": "6428a95dd5ee3acba814320d980a0be2a5a7fc23823cd1b72dd90fd3fcbf664a",
+      "conceptHash": "9ea5fd46db3aaabdd1317a4bd28b97267bf94aa699861ac5ba7eb41345b499f7",
       "cardText": "The world changed profoundly in the nineteenth century. Economists identify three types of movement or flows within international economic exchanges. The first is the flow of trade, which in the nineteenth century referred largely to trade in goods such as cloth or wheat. The second is the flow of labour, the migration of people in search of employment. The third is the movement of capital for short-term or long-term investments over long distances. All three flows were closely interwoven and affected people's lives more deeply than ever before, though labour migration was often more restricted than goods or capital flows.",
       "hint": "Name the three flows of international economic exchange.",
       "probe": "Explain the three types of movements or flows within international economic exchange.",
@@ -1036,7 +1303,7 @@
             },
             {
               "id": "chk_hist3_flows_trade",
-              "criterion": "States that the first is the flow of trade, largely trade in goods such as cloth or wheat.",
+              "criterion": "Names the flow of trade, mostly of goods such as cloth or wheat.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How many kinds of movement do economists identify, and what does the first of them refer to?",
@@ -1056,6 +1323,26 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "flow"
+                    ],
+                    [
+                      "trade"
+                    ],
+                    [
+                      "mostly*",
+                      "mostlie"
+                    ],
+                    [
+                      "good"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1083,7 +1370,7 @@
           "checks": [
             {
               "id": "chk_hist3_flows_labour",
-              "criterion": "States that the second is the flow of labour, the migration of people in search of employment.",
+              "criterion": "Names the flow of labour, which is people moving to look for work.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the second and third kinds, and what does each involve?",
@@ -1105,12 +1392,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "flow"
+                    ],
+                    [
+                      "labour*"
+                    ],
+                    [
+                      "moving*"
+                    ],
+                    [
+                      "look"
+                    ],
+                    [
+                      "work"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_flows_capital",
-              "criterion": "States that the third is the movement of capital for short-term or long-term investments over long distances.",
+              "criterion": "Names the flow of capital, which is money invested over long distances.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the second and third kinds, and what does each involve?",
@@ -1128,6 +1436,28 @@
                     ],
                     [
                       "term"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "capita*"
+                    ],
+                    [
+                      "invest*"
+                    ],
+                    [
+                      "money",
+                      "moneie"
+                    ],
+                    [
+                      "flow"
+                    ],
+                    [
+                      "distan*"
                     ]
                   ],
                   "lemma": true,
@@ -1158,7 +1488,31 @@
               "criterion": "States that the three flows were closely interwoven, though labour migration was often more restricted than goods or capital flows.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the three flows of international economic exchange."
+              "followUp": "Name the three flows of international economic exchange.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "three",
+                      "3"
+                    ],
+                    [
+                      "more"
+                    ],
+                    [
+                      "interw*"
+                    ],
+                    [
+                      "migrat*"
+                    ],
+                    [
+                      "closel*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1217,7 +1571,7 @@
         58,
         59
       ],
-      "conceptHash": "a0f0b84d06efbeb86864a6de604ed9a3d23ef75a631ce247c6545ae2c7f92f96",
+      "conceptHash": "efd048c1a4f0d42d3913fa37b550358d5d9c5580fec9ee1a998a73d710aed8fd",
       "cardText": "In nineteenth-century Britain, self-sufficiency in food meant lower living standards and social conflict. Population growth and expanding towns raised demand for food grains and pushed up prices; under pressure from landed groups the government restricted corn imports through the Corn Laws. Unhappy with high food prices, industrialists and urban dwellers forced the abolition of the Corn Laws. Food could now be imported more cheaply than it could be produced in Britain, so British agriculture could not compete, vast areas were left uncultivated and thousands were thrown out of work and flocked to cities or migrated overseas. Lower food prices raised consumption and, with faster industrial growth, more food imports; lands were cleared in Eastern Europe, Russia, America and Australia, with railways, harbours, settlements, capital from London and labour. Nearly 50 million people emigrated from Europe to America and Australia, and by 1890 a global agricultural economy had taken shape.",
       "hint": "Why were the Corn Laws abolished, and what did abolition set in motion?",
       "probe": "Explain the effects of the British government's decision to abolish the Corn Laws.",
@@ -1245,7 +1599,7 @@
           "checks": [
             {
               "id": "chk_hist3_corn_demand",
-              "criterion": "States that population growth and expanding towns raised the demand for food grains and pushed up prices in Britain.",
+              "criterion": "States that more people and bigger towns needed more food in Britain, so prices went up.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to the need for food in Britain as towns and industry grew, and what did landed groups get the government to do about grain from abroad?",
@@ -1267,12 +1621,30 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "bigger*"
+                    ],
+                    [
+                      "went"
+                    ],
+                    [
+                      "britai*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_corn_laws",
-              "criterion": "States that, under pressure from landed groups, the government restricted corn imports through the Corn Laws.",
+              "criterion": "States that the Corn Laws stopped or limited the import of corn, because landlords wanted this.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to the need for food in Britain as towns and industry grew, and what did landed groups get the government to do about grain from abroad?",
@@ -1290,6 +1662,28 @@
                     ],
                     [
                       "pressu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "corn"
+                    ],
+                    [
+                      "wanted*"
+                    ],
+                    [
+                      "stoppe*",
+                      "limite*"
+                    ],
+                    [
+                      "landlo*"
+                    ],
+                    [
+                      "law"
                     ]
                   ],
                   "lemma": true,
@@ -1319,7 +1713,7 @@
           "checks": [
             {
               "id": "chk_hist3_corn_abolished",
-              "criterion": "States that industrialists and urban dwellers, unhappy with high food prices, forced the abolition of the Corn Laws.",
+              "criterion": "States that industrialists and people in cities were unhappy with high food prices and got the Corn Laws removed.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who forced the end of those laws, why, and what did it do to the cost of food from abroad?",
@@ -1342,12 +1736,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "indust*"
+                    ],
+                    [
+                      "unhapp*"
+                    ],
+                    [
+                      "corn"
+                    ],
+                    [
+                      "remove*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_hist3_corn_cheaper",
-              "criterion": "States that after abolition food could be imported into Britain more cheaply than it could be produced there.",
+              "criterion": "States that after the Corn Laws ended, imported food was cheaper than food grown in Britain.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who forced the end of those laws, why, and what did it do to the cost of food from abroad?",
@@ -1367,6 +1783,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "corn"
+                    ],
+                    [
+                      "cheape*"
+                    ],
+                    [
+                      "ended"
+                    ],
+                    [
+                      "grown"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1394,7 +1832,7 @@
           "checks": [
             {
               "id": "chk_hist3_corn_after",
-              "criterion": "States that British agriculture could not compete with imports, land was left uncultivated and thousands lost work and flocked to the cities or migrated overseas.",
+              "criterion": "States that British farmers could not compete with cheap imports, so many lost work and moved to cities or other countries.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to British agriculture and to land and workers after those laws were scrapped?"
@@ -1530,7 +1968,7 @@
       "sourcePages": [
         59
       ],
-      "conceptHash": "2d419d0320d12b356c8f923f220de5f98e68b657b63465a47ac98444edf62ff3",
+      "conceptHash": "3e1677e319d360f66b831e216c3d1a748d12e9b8ebe2311ceb849144600b3f4f",
       "cardText": "Some of this dramatic change occurred on a smaller scale in west Punjab, where the British Indian government built a network of irrigation canals to transform semi-desert wastes into fertile agricultural lands that could grow wheat and cotton for export. The Canal Colonies, as the irrigated areas were called, were settled by peasants from other parts of Punjab. A similar story can be told for cotton, whose cultivation expanded worldwide to feed British textile mills, and for rubber. So rapidly did regional specialisation in commodities develop that between 1820 and 1914 world trade is estimated to have multiplied 25 to 40 times, with nearly 60 per cent of it in primary products such as wheat, cotton and coal.",
       "hint": "What were the Canal Colonies, and what happened to world trade between 1820 and 1914?",
       "probe": "Explain the Canal Colonies of west Punjab and the growth of world trade in primary products.",
@@ -1559,7 +1997,7 @@
           "checks": [
             {
               "id": "chk_hist3_canal_built",
-              "criterion": "States that the British Indian government built irrigation canals in west Punjab to turn semi-desert wastes into fertile land growing wheat and cotton for export.",
+              "criterion": "States that the British built canals in Punjab to turn dry land into farms for wheat and cotton.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the British Indian government build in an arid western region, what did it turn the land into, and who settled it?",
@@ -1581,15 +2019,62 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "canal"
+                    ],
+                    [
+                      "cotton*"
+                    ],
+                    [
+                      "farm"
+                    ],
+                    [
+                      "punjab*"
+                    ],
+                    [
+                      "dry",
+                      "drie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_canal_settled",
-              "criterion": "States that the irrigated areas were called the Canal Colonies and were settled by peasants from other parts of Punjab.",
+              "criterion": "States that the newly watered areas were called Canal Colonies, and peasants from other parts of Punjab settled there.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did the British Indian government build in an arid western region, what did it turn the land into, and who settled it?"
+              "followUp": "What did the British Indian government build in an arid western region, what did it turn the land into, and who settled it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "watere*"
+                    ],
+                    [
+                      "punjab*"
+                    ],
+                    [
+                      "newly",
+                      "newlie"
+                    ],
+                    [
+                      "canal"
+                    ],
+                    [
+                      "colony*",
+                      "colonie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1613,7 +2098,7 @@
           "checks": [
             {
               "id": "chk_hist3_canal_trade",
-              "criterion": "States that between 1820 and 1914 world trade multiplied 25 to 40 times through regional specialisation.",
+              "criterion": "States that world trade grew many times in the nineteenth century because each region produced special goods.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "By how much did world trade grow in the century before the First World War, and what kind of goods made up most of it?",
@@ -1631,6 +2116,27 @@
                     ],
                     [
                       "25"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "grew"
+                    ],
+                    [
+                      "specia*"
+                    ],
+                    [
+                      "ninete*"
+                    ],
+                    [
+                      "trade"
+                    ],
+                    [
+                      "region*"
                     ]
                   ],
                   "lemma": true,
@@ -1682,7 +2188,7 @@
         59,
         60
       ],
-      "conceptHash": "46a2d64e84aeba5ac5e5061bfaabf602bfbbeac6f78fb1492fab842d323aa1df",
+      "conceptHash": "1ad5e01b6a3a03d8a0db36369a0cd44c1ce19bbbe25d479dfb67f6b4b9ee1341",
       "cardText": "Railways, steamships and the telegraph were important inventions without which the transformed nineteenth-century world is unimaginable, but technological advances were often the result of larger social, political and economic factors. Colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly. The meat trade shows this: until the 1870s animals were shipped live from America to Europe, took up ship space and often died or lost weight, so meat was an expensive luxury beyond the European poor. Refrigerated ships allowed animals to be slaughtered at the starting point and shipped as frozen meat, which reduced shipping costs and lowered meat prices, so the poor could add meat, butter and eggs to a diet of bread and potatoes.",
       "hint": "How did refrigerated ships change who could afford meat?",
       "probe": "Give two examples from history to show the impact of technology on food availability.",
@@ -1708,7 +2214,7 @@
           "checks": [
             {
               "id": "chk_hist3_tech_colonisation",
-              "criterion": "States that colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly.",
+              "criterion": "States that better transport, such as faster railways or bigger ships, moved food more cheaply and quickly.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
@@ -1736,21 +2242,90 @@
               "criterion": "Names railways as an important invention of the nineteenth century.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "railwa*"
+                    ],
+                    [
+                      "import*"
+                    ],
+                    [
+                      "invent*"
+                    ],
+                    [
+                      "ninete*"
+                    ],
+                    [
+                      "centur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_tech_inventions_2",
               "criterion": "Names steamships as an important invention of the nineteenth century.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "steams*"
+                    ],
+                    [
+                      "import*"
+                    ],
+                    [
+                      "invent*"
+                    ],
+                    [
+                      "ninete*"
+                    ],
+                    [
+                      "centur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_tech_inventions_3",
               "criterion": "Names the telegraph as an important invention of the nineteenth century.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?"
+              "followUp": "Which inventions transformed the nineteenth-century world, and how did colonisation lead to better transport?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "telegr*"
+                    ],
+                    [
+                      "import*"
+                    ],
+                    [
+                      "invent*"
+                    ],
+                    [
+                      "ninete*"
+                    ],
+                    [
+                      "centur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1774,14 +2349,38 @@
           "checks": [
             {
               "id": "chk_hist3_tech_live",
-              "criterion": "States that until the 1870s animals were shipped live, took up ship space and often died or became unfit to eat.",
+              "criterion": "States that earlier live animals were sent by ship, which took a lot of space, and many died or fell ill.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why was meat out of reach of Europe's poor before a certain technology arrived?"
+              "followUp": "Why was meat out of reach of Europe's poor before a certain technology arrived?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "sent"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "ill"
+                    ],
+                    [
+                      "died",
+                      "fell"
+                    ],
+                    [
+                      "ship"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_tech_luxury",
-              "criterion": "States that meat was therefore an expensive luxury beyond the reach of the European poor.",
+              "criterion": "States that meat was costly, so poor people in Europe could not eat it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why was meat out of reach of Europe's poor before a certain technology arrived?",
@@ -1829,7 +2428,7 @@
           "checks": [
             {
               "id": "chk_hist3_tech_fridge",
-              "criterion": "States that refrigerated ships let animals be slaughtered at the starting point and shipped as frozen meat, reducing shipping costs and lowering meat prices in Europe.",
+              "criterion": "States that refrigerated ships carried frozen meat instead of live animals, which made meat cheaper in Europe.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What new technology changed the meat trade, and how did it change prices and what the poor could eat?",
@@ -1917,7 +2516,7 @@
         60,
         61
       ],
-      "conceptHash": "acb5de3d02da9655427f3a05408c2304ab00fd0f7358e248ce9f964d559c3d4d",
+      "conceptHash": "16c3f862b0a8afa15ee988a2896683a41831873d1f10808299310efb93fabadf",
       "cardText": "Trade flourished and markets expanded in the late nineteenth century, but there was a darker side: in many parts of the world, the expansion of trade and a closer relationship with the world economy also meant a loss of freedoms and livelihoods. Late-nineteenth-century European conquests produced painful economic, social and ecological changes through which colonised societies were brought into the world economy. In 1885 the big European powers met in Berlin to complete the carving up of Africa between them, drawing borders almost with a ruler. Britain and France made vast additions to their overseas territories, Belgium and Germany became new colonial powers, and the US became one in the late 1890s by taking over colonies held by Spain. Explorers like Henry Morton Stanley went with arms and local labourers, and geographical exploration was not an innocent search for scientific information but directly linked to imperial projects.",
       "hint": "What was the darker side of expanding trade, and what happened in Berlin in 1885?",
       "probe": "How did late nineteenth-century colonialism affect colonised societies?",
@@ -1944,10 +2543,35 @@
           "checks": [
             {
               "id": "chk_hist3_col_dark",
-              "criterion": "States that, alongside expanding trade and prosperity, there was a darker side: in many parts of the world a closer relationship with the world economy meant a loss of freedoms and livelihoods.",
+              "criterion": "States that the growth of trade also had a dark side: many people in the colonies lost their freedom or livelihood.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What was the other, darker face of expanding markets for many colonised people?"
+              "followUp": "What was the other, darker face of expanding markets for many colonised people?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "dark"
+                    ],
+                    [
+                      "colony*",
+                      "colonie"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "side"
+                    ],
+                    [
+                      "freedo*",
+                      "liveli*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2018,7 +2642,7 @@
           "checks": [
             {
               "id": "chk_hist3_col_berlin",
-              "criterion": "States that in 1885 the big European powers met in Berlin to complete the carving up of Africa between them.",
+              "criterion": "States that the European powers met in Berlin in 1885 and divided Africa among themselves.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where and when did European powers meet to divide Africa, and which new powers joined the colonial race?",
@@ -2036,6 +2660,27 @@
                     ],
                     [
                       "africa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "1885"
+                    ],
+                    [
+                      "berlin*"
+                    ],
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "met"
+                    ],
+                    [
+                      "themse*"
                     ]
                   ],
                   "lemma": true,
@@ -2116,7 +2761,7 @@
         62,
         63
       ],
-      "conceptHash": "bc913089c41a168f3749fe45648b9016573762c7df282099cca8c8462abaf545",
+      "conceptHash": "d6f954d0a489e9b3acf2d680b5124662dbc91367e181398de1ce6c316b38bf32",
       "cardText": "In Africa in the 1890s a fast-spreading cattle plague, rinderpest, had a terrifying impact on livelihoods and the local economy. Historically Africa had abundant land and a small population, and land and livestock sustained livelihoods so people rarely worked for wages. Europeans, attracted by Africa's land and minerals, wanted to set up plantations and mines but found a shortage of labour willing to work for wages. Employers imposed heavy taxes payable only by wage work, changed inheritance laws so only one family member inherited land and the others were pushed into the labour market, and confined mineworkers in compounds. Rinderpest then arrived in the late 1880s with infected cattle imported from British Asia to feed Italian soldiers invading Eritrea; it spread west like forest fire, reached the Atlantic coast in 1892 and the Cape five years later, killing 90 per cent of the cattle. The loss of cattle destroyed African livelihoods, and planters, mine owners and colonial governments monopolised the scarce cattle to force Africans into the labour market, enabling Europeans to conquer and subdue Africa.",
       "hint": "How did rinderpest help European colonisers force Africans to work for wages?",
       "probe": "Explain the effects of the coming of rinderpest to Africa.",
@@ -2143,10 +2788,35 @@
           "checks": [
             {
               "id": "chk_hist3_rinder_background",
-              "criterion": "States that Africa had abundant land and a small population, and land and livestock sustained livelihoods so people rarely worked for a wage.",
+              "criterion": "States that people in Africa had enough land and animals to live on, so they rarely worked for wages.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did Africa have plenty of historically, and why did people seldom work for wages?"
+              "followUp": "What did Africa have plenty of historically, and why did people seldom work for wages?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "live"
+                    ],
+                    [
+                      "rarely*",
+                      "rarelie"
+                    ],
+                    [
+                      "worked*"
+                    ],
+                    [
+                      "wage"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2174,7 +2844,30 @@
               "criterion": "States that Europeans came to establish plantations and mines in Africa but faced a shortage of labour willing to work for wages.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did rinderpest help European colonisers force Africans to work for wages?"
+              "followUp": "How did rinderpest help European colonisers force Africans to work for wages?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "planta*"
+                    ],
+                    [
+                      "mine"
+                    ],
+                    [
+                      "willin*"
+                    ],
+                    [
+                      "shorta*"
+                    ],
+                    [
+                      "africa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2199,21 +2892,72 @@
           "checks": [
             {
               "id": "chk_hist3_rinder_taxes",
-              "criterion": "States that heavy taxes were imposed that could be paid only by working for wages on plantations and mines.",
+              "criterion": "States that heavy taxes were put on Africans, so they had to work for wages.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How did employers force Africans to take up wage work?"
+              "followUp": "How did employers force Africans to take up wage work?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "wage"
+                    ],
+                    [
+                      "put"
+                    ],
+                    [
+                      "heavy",
+                      "heavie"
+                    ],
+                    [
+                      "tax",
+                      "taxe"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_rinder_methods",
-              "criterion": "States that inheritance laws were changed so only one family member could inherit land, pushing the others into the labour market.",
+              "criterion": "States that by new laws only one member of a family could inherit land, so the others had to find work.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How did employers force Africans to take up wage work?"
+              "followUp": "How did employers force Africans to take up wage work?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "inheri*"
+                    ],
+                    [
+                      "find"
+                    ],
+                    [
+                      "family*",
+                      "familie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_rinder_compounds",
-              "criterion": "States that mineworkers were confined in compounds and not allowed to move about freely.",
+              "criterion": "States that mine workers were kept in compounds and could not move about freely.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How did employers force Africans to take up wage work?"
@@ -2241,7 +2985,7 @@
           "checks": [
             {
               "id": "chk_hist3_rinder_arrival",
-              "criterion": "States that rinderpest arrived in the late 1880s with infected cattle imported from British Asia to feed Italian soldiers invading Eritrea.",
+              "criterion": "States that rinderpest came to Africa with infected cattle brought from British Asia.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did the cattle disease reach Africa, how fast did it spread, and what share of cattle died?",
@@ -2263,15 +3007,56 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "rinder*"
+                    ],
+                    [
+                      "infect*"
+                    ],
+                    [
+                      "cattle*"
+                    ],
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "brough*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_rinder_spread",
-              "criterion": "States that it moved west like forest fire, reached the Atlantic coast in 1892 and the Cape five years later, killing 90 per cent of the cattle.",
+              "criterion": "States that rinderpest spread quickly across Africa and killed about 90 per cent of the cattle.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did the cattle disease reach Africa, how fast did it spread, and what share of cattle died?"
+              "followUp": "How did the cattle disease reach Africa, how fast did it spread, and what share of cattle died?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "90"
+                    ],
+                    [
+                      "rinder*"
+                    ],
+                    [
+                      "killed*"
+                    ],
+                    [
+                      "cattle*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2295,7 +3080,7 @@
           "checks": [
             {
               "id": "chk_hist3_rinder_loss",
-              "criterion": "States that the loss of cattle destroyed African livelihoods.",
+              "criterion": "States that people in Africa lost their livelihood when the cattle died.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the loss of cattle do to livelihoods, and how did colonisers use what remained to their advantage?",
@@ -2317,12 +3102,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "liveli*"
+                    ],
+                    [
+                      "cattle*"
+                    ],
+                    [
+                      "died"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_rinder_control",
-              "criterion": "States that planters, mine owners and colonial governments monopolised the scarce cattle to force Africans into the labour market, enabling European colonisers to conquer and subdue Africa.",
+              "criterion": "States that the Europeans took control of the cattle that were left, to force Africans to work for them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did the loss of cattle do to livelihoods, and how did colonisers use what remained to their advantage?",
@@ -2340,6 +3146,27 @@
                     ],
                     [
                       "owner"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "cattle*"
+                    ],
+                    [
+                      "africa*"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "left"
+                    ],
+                    [
+                      "europe*"
                     ]
                   ],
                   "lemma": true,
@@ -2431,7 +3258,7 @@
         64,
         65
       ],
-      "conceptHash": "d819d5157efbadb1272edcc9f3476d0e820ed415346f43e6f178cf42001283d2",
+      "conceptHash": "79e9b63780fd3226a636fca03b9d328d37657dd348b4a9828d6631c3250d59ba",
       "cardText": "Indentured labour migration illustrates the two-sided nature of the nineteenth-century world: faster growth and great misery, higher incomes for some and poverty for others, technological advances and new forms of coercion. Indentured labourers were bonded labourers under contract to work for an employer for a fixed time to pay off their passage, and Indian indentured labourers were promised return travel after five years on a plantation. Most came from eastern Uttar Pradesh, Bihar, central India and the dry districts of Tamil Nadu, where cottage industries declined, land rents rose and lands were cleared for mines and plantations, so the poor fell into debt and were forced to migrate. They went to the Caribbean islands, Mauritius, Fiji, Ceylon, Malaya and Assam's tea plantations. Agents paid a small commission tempted migrants with false information and sometimes abducted them. Conditions were harsh with few legal rights, so indenture was called a 'new system of slavery'. Workers escaped into the wilds or developed new cultural forms such as Hosay, Rastafarianism and chutney music. Nationalist leaders opposed the system and it was abolished in 1921.",
       "hint": "Why did poor Indians sign indenture contracts, and what were conditions like?",
       "probe": "Imagine you are an indentured Indian labourer in the Caribbean: describe how you came to be there, your life and your feelings.",
@@ -2459,7 +3286,7 @@
           "checks": [
             {
               "id": "chk_hist3_indent_twosided",
-              "criterion": "States that indentured labour migration illustrates the two-sided nature of the nineteenth-century world, with faster growth and great misery, higher incomes for some and poverty for others.",
+              "criterion": "States that indentured labour shows both sides of that time: some people became richer while others suffered in poverty.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what way does the story of migrant labour from India show the two faces of the nineteenth century?",
@@ -2477,6 +3304,27 @@
                     ],
                     [
                       "great"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "both"
+                    ],
+                    [
+                      "indent*"
+                    ],
+                    [
+                      "richer*"
+                    ],
+                    [
+                      "povert*"
+                    ],
+                    [
+                      "suffer*"
                     ]
                   ],
                   "lemma": true,
@@ -2506,7 +3354,7 @@
           "checks": [
             {
               "id": "chk_hist3_indent_def",
-              "criterion": "Defines indentured labour as a bonded labourer under contract to work for an employer for a specific time to pay off his passage.",
+              "criterion": "States that an indentured labourer signs a contract to work for an employer for a fixed time to pay for the journey.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does indentured mean, and what was promised to Indian labourers after how long?",
@@ -2529,6 +3377,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "indent*"
+                    ],
+                    [
+                      "journe*"
+                    ],
+                    [
+                      "sign"
+                    ],
+                    [
+                      "contra*"
+                    ],
+                    [
+                      "pay",
+                      "paie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
@@ -2571,10 +3442,35 @@
             },
             {
               "id": "chk_hist3_indent_causes",
-              "criterion": "States that declining cottage industries, rising land rents and lands cleared for mines and plantations made the poor indebted and forced them to migrate in search of work.",
+              "criterion": "States that poor people went to work abroad because cottage industries declined, rents rose or they were in debt.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "From which regions did most indentured workers come, and what changes pushed the poor to leave?"
+              "followUp": "From which regions did most indentured workers come, and what changes pushed the poor to leave?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "abroad*"
+                    ],
+                    [
+                      "cottag*"
+                    ],
+                    [
+                      "rent"
+                    ],
+                    [
+                      "debt"
+                    ],
+                    [
+                      "rose",
+                      "they",
+                      "theie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2601,7 +3497,27 @@
               "criterion": "Names destinations of Indian indentured migrants, such as the Caribbean islands, Mauritius, Fiji, Ceylon, Malaya or the tea plantations of Assam.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Why did poor Indians sign indenture contracts, and what were conditions like?"
+              "followUp": "Why did poor Indians sign indenture contracts, and what were conditions like?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "destin*"
+                    ],
+                    [
+                      "indian*"
+                    ],
+                    [
+                      "indent*"
+                    ],
+                    [
+                      "migran*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2625,10 +3541,33 @@
           "checks": [
             {
               "id": "chk_hist3_indent_agents",
-              "criterion": "States that agents paid a small commission tempted migrants with false information about things such as where they were going, the travel, the work or the living conditions, and sometimes took away the unwilling by force.",
+              "criterion": "States that agents gave migrants false information about the place, the work or the living conditions, and took some by force.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Who recruited migrants, how were they paid, and how were people misled or forced?"
+              "followUp": "Who recruited migrants, how were they paid, and how were people misled or forced?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "false"
+                    ],
+                    [
+                      "condit*"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "migran*"
+                    ],
+                    [
+                      "agent"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2651,7 +3590,7 @@
           "checks": [
             {
               "id": "chk_hist3_indent_conditions",
-              "criterion": "States that on arrival labourers found living and working conditions harsh with few legal rights, so indenture has been described as a 'new system of slavery'.",
+              "criterion": "States that the labourers found harsh conditions and few rights there, so it was called a new system of slavery.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why has indenture been compared to an older cruel system, and what did labourers find on arrival?",
@@ -2670,6 +3609,25 @@
                     ],
                     [
                       "workin*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "few"
+                    ],
+                    [
+                      "harsh",
+                      "harshe"
+                    ],
+                    [
+                      "slaver*"
+                    ],
+                    [
+                      "labour*"
                     ]
                   ],
                   "lemma": true,
@@ -2728,7 +3686,30 @@
               "criterion": "States that from the 1900s India's nationalist leaders opposed indentured labour migration as abusive and cruel and it was abolished in 1921.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why did poor Indians sign indenture contracts, and what were conditions like?"
+              "followUp": "Why did poor Indians sign indenture contracts, and what were conditions like?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1900"
+                    ],
+                    [
+                      "1921"
+                    ],
+                    [
+                      "abusiv*"
+                    ],
+                    [
+                      "cruel"
+                    ],
+                    [
+                      "abolis*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2812,7 +3793,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "5da0b2af5c1200cb4f38257ba34096b243f9911d8817cfd20aadbbedced5b87d",
+      "conceptHash": "60751df0a80d91739ba99adaec4c852827c6ff74ba0cce5427f6a3cfd2648446",
       "cardText": "Growing food and other crops for the world market required capital. Large plantations could borrow it from banks and markets, but the humble peasant could not, so Indian bankers stepped in. The Shikaripuri Shroffs and Nattukottai Chettiars were among the groups of bankers and traders who financed export agriculture in Central and Southeast Asia, using their own funds or funds borrowed from European banks. They had a sophisticated system to transfer money over large distances and developed indigenous forms of corporate organisation. Indian traders and moneylenders also followed European colonisers into Africa, while Hyderabadi Sindhi traders ventured beyond European colonies and from the 1860s established flourishing emporia at busy ports worldwide.",
       "hint": "Why did peasants need Indian bankers, and which groups financed export agriculture?",
       "probe": "How did Indian entrepreneurs take part in the world economy abroad?",
@@ -2839,7 +3820,7 @@
           "checks": [
             {
               "id": "chk_hist3_ent_capital",
-              "criterion": "States that growing crops for the world market required capital, which large plantations could borrow from banks but humble peasants could not, so Indian bankers entered.",
+              "criterion": "States that poor peasants could not borrow from banks to grow crops for the market, so Indian bankers lent to them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who could not easily borrow money for export farming, and who stepped in?",
@@ -2923,7 +3904,31 @@
               "criterion": "States that Indian traders followed colonisers into Africa, or that Hyderabadi Sindhi traders set up emporia at busy ports worldwide from the 1860s.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did peasants need Indian bankers, and which groups financed export agriculture?"
+              "followUp": "Why did peasants need Indian bankers, and which groups financed export agriculture?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1860"
+                    ],
+                    [
+                      "sindhi*"
+                    ],
+                    [
+                      "empori*"
+                    ],
+                    [
+                      "hydera*"
+                    ],
+                    [
+                      "busy",
+                      "busie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2977,7 +3982,7 @@
         66,
         67
       ],
-      "conceptHash": "ca98e3f2dfc7889f09f129dd16342ee92aa00ae787091a2adea9325ac2bc0a9b",
+      "conceptHash": "a39530e64a398dc52526db9a4a78ae8a98e75d83f6068cabf94c4ccdb08fd5ba",
       "cardText": "Historically, fine Indian cottons were exported to Europe. With industrialisation British cotton manufacture expanded and industrialists pressurised the government to restrict cotton imports; tariffs were imposed on cloth imports into Britain and the inflow of fine Indian cotton declined. British manufacturers also sought overseas markets, so Indian textiles faced stiff competition in international markets: the share of cotton textiles in India's exports fell from some 30 per cent around 1800 to 15 per cent by 1815 and below 3 per cent by the 1870s, while exports of raw materials like raw cotton (5 per cent to 35 per cent between 1812 and 1871) and indigo rose, and opium shipments to China became for a while India's largest export. British manufactures flooded the Indian market, and since British exports to India were worth much more than imports from India, Britain had a trade surplus with India, which it used to settle its deficits with other countries in a multilateral settlement system and to pay home charges.",
       "hint": "Why did India's exports change from cloth to raw materials, and how did India help Britain balance its trade?",
       "probe": "How did colonialism change India's trade, and what role did India play in the world economy?",
@@ -3005,7 +4010,7 @@
           "checks": [
             {
               "id": "chk_hist3_trade_cotton",
-              "criterion": "States that British industrialists pressed the government to restrict cotton imports, tariffs were imposed on cloth imports into Britain and the inflow of fine Indian cotton declined.",
+              "criterion": "States that Britain put taxes on cloth from outside to protect its own industry, so Indian cotton exports fell.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the flow of fine Indian cloth into Britain decline?",
@@ -3023,6 +4028,27 @@
                     ],
                     [
                       "declin*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "put"
+                    ],
+                    [
+                      "fell"
+                    ],
+                    [
+                      "britai*"
+                    ],
+                    [
+                      "cloth"
+                    ],
+                    [
+                      "outsid*"
                     ]
                   ],
                   "lemma": true,
@@ -3052,7 +4078,7 @@
           "checks": [
             {
               "id": "chk_hist3_trade_compete",
-              "criterion": "States that Indian textiles, excluded from Britain by tariff barriers, faced stiff competition from British cloth in other international markets.",
+              "criterion": "States that Indian cloth also had to compete with British cloth in other countries.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happened to Indian cloth abroad and to its share of India's exports across the nineteenth century?",
@@ -3070,6 +4096,27 @@
                     ],
                     [
                       "faced"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "indian*"
+                    ],
+                    [
+                      "cloth"
+                    ],
+                    [
+                      "compet*"
+                    ],
+                    [
+                      "britis*"
+                    ],
+                    [
+                      "countr*"
                     ]
                   ],
                   "lemma": true,
@@ -3109,14 +4156,60 @@
               "criterion": "States that India's exports of manufactures declined while exports of raw materials such as raw cotton and indigo rose.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did India's exports change from cloth to raw materials, and how did India help Britain balance its trade?"
+              "followUp": "Why did India's exports change from cloth to raw materials, and how did India help Britain balance its trade?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "declin*"
+                    ],
+                    [
+                      "raw"
+                    ],
+                    [
+                      "export*"
+                    ],
+                    [
+                      "manufa*"
+                    ],
+                    [
+                      "materi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_trade_opium",
               "criterion": "States that opium shipments to China became for a while India's single largest export.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did India's exports change from cloth to raw materials, and how did India help Britain balance its trade?"
+              "followUp": "Why did India's exports change from cloth to raw materials, and how did India help Britain balance its trade?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "opium"
+                    ],
+                    [
+                      "larges*"
+                    ],
+                    [
+                      "shipme*"
+                    ],
+                    [
+                      "china"
+                    ],
+                    [
+                      "export*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3138,7 +4231,7 @@
           "checks": [
             {
               "id": "chk_hist3_trade_surplus",
-              "criterion": "States that the value of British exports to India was much higher than British imports from India, so Britain had a trade surplus with India.",
+              "criterion": "States that Britain sold more to India than it bought from India, so it had a trade surplus.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the relation between the value of British exports to India and of imports from India, and what did that give Britain?",
@@ -3161,6 +4254,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "bought*"
+                    ],
+                    [
+                      "surplu*"
+                    ],
+                    [
+                      "sold"
+                    ],
+                    [
+                      "britai*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -3345,7 +4460,7 @@
         68,
         69
       ],
-      "conceptHash": "5d86bba7e8cc8f1499c203f3fbef6b751a884eab7c5a5b63839971f5171b4fe2",
+      "conceptHash": "0f1e770c5a3be39b435aab538e3cfaa271c1f16fd1e16548e684ee8452d140f5",
       "cardText": "The First World War (1914-18) was mainly fought in Europe but its impact was felt around the world, plunging the first half of the twentieth century into a crisis that took over three decades to overcome. It was fought between the Allies (Britain, France and Russia, later joined by the US) and the Central Powers (Germany, Austria-Hungary and Ottoman Turkey). It was the first modern industrial war, using machine guns, tanks, aircraft and chemical weapons on a massive scale, with 9 million dead and 20 million injured, mostly men of working age. These deaths and injuries reduced the able-bodied workforce in Europe, and household incomes declined after the war. Industries were restructured to produce war-related goods, and women stepped into jobs that earlier only men did. The war snapped economic links between powers; Britain borrowed heavily from US banks and the public, and the US was transformed from an international debtor to an international creditor.",
       "hint": "Why was the First World War the first modern industrial war, and what happened to Europe's workforce?",
       "probe": "Write a note on the effects of the death of men of working age in Europe because of the World War.",
@@ -3379,7 +4494,7 @@
             },
             {
               "id": "chk_hist3_war_industrial",
-              "criterion": "States that the First World War was the first modern industrial war, using weapons such as machine guns, tanks, aircraft or chemical weapons on a massive scale.",
+              "criterion": "States that the First World War was the first modern industrial war, using weapons such as machine guns, tanks or aircraft.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which two groups of nations fought, and what made it unlike earlier wars in the weapons used?",
@@ -3426,7 +4541,7 @@
           "checks": [
             {
               "id": "chk_hist3_war_toll",
-              "criterion": "States that 9 million were killed and 20 million injured, most of them men of working age.",
+              "criterion": "States that millions of people were killed or injured in the war, mostly men of working age.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the scale of killing and injury, who were most of the victims, and what did it do to families?",
@@ -3448,12 +4563,35 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "killed*",
+                      "injure*"
+                    ],
+                    [
+                      "men"
+                    ],
+                    [
+                      "mostly*",
+                      "mostlie"
+                    ],
+                    [
+                      "workin*"
+                    ],
+                    [
+                      "millio*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_war_workforce",
-              "criterion": "States that these deaths reduced Europe's able-bodied workforce, so with fewer earners household incomes declined after the war.",
+              "criterion": "States that because so many men died in the war there were fewer workers and families earned less.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the scale of killing and injury, who were most of the victims, and what did it do to families?",
@@ -3471,6 +4609,28 @@
                     ],
                     [
                       "able"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "died"
+                    ],
+                    [
+                      "earned*"
+                    ],
+                    [
+                      "fewer"
+                    ],
+                    [
+                      "men"
                     ]
                   ],
                   "lemma": true,
@@ -3502,7 +4662,31 @@
               "criterion": "States that industries were restructured for war goods and women stepped into jobs earlier done only by men.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why was the First World War the first modern industrial war, and what happened to Europe's workforce?"
+              "followUp": "Why was the First World War the first modern industrial war, and what happened to Europe's workforce?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "restru*"
+                    ],
+                    [
+                      "steppe*"
+                    ],
+                    [
+                      "men"
+                    ],
+                    [
+                      "job"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3525,7 +4709,7 @@
           "checks": [
             {
               "id": "chk_hist3_war_us",
-              "criterion": "States that Britain borrowed large sums from US banks and the public, so the war transformed the US from an international debtor to an international creditor.",
+              "criterion": "States that Britain borrowed a lot from the US, so the US changed from a country that owed money to one that lent it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did the war change the position of the United States in international finance?",
@@ -3543,6 +4727,28 @@
                     ],
                     [
                       "bank"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "borrow*"
+                    ],
+                    [
+                      "owed"
+                    ],
+                    [
+                      "lent"
+                    ],
+                    [
+                      "britai*"
                     ]
                   ],
                   "lemma": true,
@@ -3610,7 +4816,7 @@
       "sourcePages": [
         69
       ],
-      "conceptHash": "d27db3d1119d082837b28fd040c0c6926092cad9b4386d6b39c75fe411014007",
+      "conceptHash": "ac9dafcf258b55b5e17be775206b2203d1ad8ae82eba4375fd92a55acfa40a31",
       "cardText": "Post-war economic recovery proved difficult. Britain, the world's leading pre-war economy, faced a prolonged crisis: while it was preoccupied with war, industries had developed in India and Japan, and afterwards it found it difficult to recapture its dominance in the Indian market or to compete with Japan. It was also burdened with huge external debts after borrowing from the US. When the war boom ended, production contracted and unemployment increased, and with reduced war expenditure there were huge job losses; in 1921 one in every five British workers was out of work. Agricultural economies were also in crisis: when eastern Europe's wheat supply was disrupted in the war, production expanded in Canada, America and Australia, but when eastern Europe revived it created a glut, grain prices fell, rural incomes declined and farmers fell deeper into debt.",
       "hint": "Why did Britain struggle after the war, and what caused the wheat glut?",
       "probe": "Why was post-war economic recovery difficult in Britain and in agricultural economies?",
@@ -3638,7 +4844,7 @@
           "checks": [
             {
               "id": "chk_hist3_rec_britain",
-              "criterion": "States that Britain faced a prolonged crisis because industries had developed in India and Japan while it was preoccupied with war, and it could not recapture its dominance in the Indian market or compete with Japan.",
+              "criterion": "States that Britain was in trouble after the war because industries had grown in India and Japan and it could not win its old market back.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did the leading pre-war economy struggle after the war?",
@@ -3726,10 +4932,33 @@
           "checks": [
             {
               "id": "chk_hist3_rec_boom",
-              "criterion": "States that when the war boom ended, production contracted and unemployment increased, and with reduced war spending there were huge job losses, with one in every five British workers out of work in 1921.",
+              "criterion": "States that when the war ended production fell and many people lost their jobs.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What happened to production and jobs when the wartime demand ended, and how bad was joblessness in 1921?"
+              "followUp": "What happened to production and jobs when the wartime demand ended, and how bad was joblessness in 1921?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "ended"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "fell"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "war"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3754,7 +4983,7 @@
           "checks": [
             {
               "id": "chk_hist3_rec_wheat",
-              "criterion": "States that when eastern Europe's wheat supply was disrupted in the war, production expanded dramatically in Canada, America and Australia.",
+              "criterion": "States that the war stopped wheat from eastern Europe, so countries such as Canada, America and Australia grew more.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How did the wheat market change during and after the war, and what happened to farmers?",
@@ -3776,15 +5005,59 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "stoppe*"
+                    ],
+                    [
+                      "countr*"
+                    ],
+                    [
+                      "easter*"
+                    ],
+                    [
+                      "wheat"
+                    ],
+                    [
+                      "war"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_rec_glut",
-              "criterion": "States that once the war was over eastern Europe's production revived and created a glut, so grain prices fell, rural incomes declined and farmers fell deeper into debt.",
+              "criterion": "States that after the war there was too much grain, so prices fell and farmers went into debt.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did the wheat market change during and after the war, and what happened to farmers?"
+              "followUp": "How did the wheat market change during and after the war, and what happened to farmers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "grain"
+                    ],
+                    [
+                      "fell"
+                    ],
+                    [
+                      "debt"
+                    ],
+                    [
+                      "went"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3838,7 +5111,7 @@
         70,
         71
       ],
-      "conceptHash": "54ae39892fcf34de87adb9e158fab42798fa8b4747c368a1bfd3ccd4daa5eddc",
+      "conceptHash": "2af822b1971fdbd912aa7230aaf6cd81a9917650ce68909a3b3b08800a39ec13",
       "cardText": "In the US, recovery was quicker, and mass production became a characteristic feature of industrial production in the 1920s. The car manufacturer Henry Ford adapted the assembly line of a Chicago slaughterhouse to his car plant in Detroit. The assembly line forced workers to repeat a single task mechanically at a pace dictated by the conveyor belt, increasing output per worker; Ford's cars came off the line at three-minute intervals, and the T-Model was the first mass-produced car. Workers quit in large numbers, so Ford doubled the daily wage to $5 in January 1914 and banned trade unions, recovering the high wage by speeding up the line. Mass production lowered costs and prices, and higher wages let more workers buy durable consumer goods such as cars, refrigerators and washing machines, often on hire purchase. Car production rose from 2 million in 1919 to more than 5 million in 1929. A housing and consumer boom created a cycle of higher employment, incomes, consumption and investment, and in 1923 the US became the largest overseas lender.",
       "hint": "How did Ford's assembly line raise output, and how did consumer credit fuel the 1920s boom?",
       "probe": "Explain mass production and consumption in the US in the 1920s.",
@@ -3865,7 +5138,7 @@
           "checks": [
             {
               "id": "chk_hist3_mass_feature",
-              "criterion": "States that mass production became a characteristic feature of US industrial production in the 1920s, pioneered by the car manufacturer Henry Ford.",
+              "criterion": "States that mass production became common in the US in the 1920s and Henry Ford started it with cars.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which car maker pioneered this method, and in which decade did it become typical of US industry?",
@@ -3883,6 +5156,25 @@
                     ],
                     [
                       "became*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "1920"
+                    ],
+                    [
+                      "henry",
+                      "henrie"
+                    ],
+                    [
+                      "ford"
+                    ],
+                    [
+                      "car"
                     ]
                   ],
                   "lemma": true,
@@ -3913,7 +5205,7 @@
           "checks": [
             {
               "id": "chk_hist3_mass_assembly",
-              "criterion": "States that Ford adapted the assembly line of a Chicago slaughterhouse to his Detroit car plant as a faster and cheaper way of producing vehicles.",
+              "criterion": "States that Ford took the idea of the assembly line from a slaughterhouse to make cars faster and cheaper.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From where did the car maker borrow his production method, and how did it work on the workers?",
@@ -3931,6 +5223,27 @@
                     ],
                     [
                       "assemb*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "ford"
+                    ],
+                    [
+                      "cheape*"
+                    ],
+                    [
+                      "slaugh*"
+                    ],
+                    [
+                      "car"
+                    ],
+                    [
+                      "faster*"
                     ]
                   ],
                   "lemma": true,
@@ -4065,10 +5378,34 @@
             },
             {
               "id": "chk_hist3_mass_consumption",
-              "criterion": "States that thanks to higher wages more workers could afford durable consumer goods such as cars, and car production rose from 2 million in 1919 to over 5 million in 1929.",
+              "criterion": "States that with higher wages more workers could buy things such as cars, so production rose.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did mass production affect prices, what could workers now buy, and how did car output change?"
+              "followUp": "How did mass production affect prices, what could workers now buy, and how did car output change?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "higher*"
+                    ],
+                    [
+                      "more"
+                    ],
+                    [
+                      "wage"
+                    ],
+                    [
+                      "buy",
+                      "buie"
+                    ],
+                    [
+                      "worker*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4094,7 +5431,27 @@
               "criterion": "States that the housing and consumer boom of the 1920s created the basis of prosperity in the US, and in 1923 the US became the largest overseas lender.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did Ford's assembly line raise output, and how did consumer credit fuel the 1920s boom?"
+              "followUp": "How did Ford's assembly line raise output, and how did consumer credit fuel the 1920s boom?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1920"
+                    ],
+                    [
+                      "1923"
+                    ],
+                    [
+                      "housin*"
+                    ],
+                    [
+                      "boom"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4160,7 +5517,7 @@
         71,
         72
       ],
-      "conceptHash": "3baba562aadb5655d355f316cd09347f3d3e4ed0222caa1b6d77d5c39d5b5ff7",
+      "conceptHash": "01736a35ba77eb69755e7a576f72be6382f378dc9576e78aa5c8655b97269926",
       "cardText": "The Great Depression began around 1929 and lasted till the mid-1930s, bringing catastrophic declines in production, employment, incomes and trade; agricultural regions were the worst affected because the fall in agricultural prices was greater and more prolonged than in industrial prices. It was caused by several factors. First, agricultural overproduction remained a problem and worsened with falling prices: farmers expanded production to maintain income, worsening the glut and pushing prices down further, so farm produce rotted for lack of buyers. Second, in the mid-1920s many countries financed investments through US loans, but US lenders panicked at the first sign of trouble; overseas loans of over $1 billion in early 1928 fell to a quarter a year later, causing an acute crisis in countries that depended on them. The withdrawal of US loans led to bank failures and the collapse of the British pound sterling in Europe and intensified the slump in agricultural prices in Latin America, and the US doubling its import duties dealt a severe blow to world trade. In the US itself farms could not sell harvests, households were ruined and the banking system collapsed: by 1933 over 4,000 banks had closed and about 110,000 companies had collapsed between 1929 and 1932.",
       "hint": "What were the main causes of the Great Depression?",
       "probe": "Explain the causes of the Great Depression.",
@@ -4189,10 +5546,28 @@
           "checks": [
             {
               "id": "chk_hist3_dep_when",
-              "criterion": "States that the Great Depression began around 1929 and lasted till the mid-1930s, with a very large fall in things such as production, employment, incomes or trade.",
+              "criterion": "States that the Great Depression began around 1929, with a big fall in production, jobs, incomes or trade.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When did the depression begin and end, and which regions were hit hardest and why?"
+              "followUp": "When did the depression begin and end, and which regions were hit hardest and why?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "1929"
+                    ],
+                    [
+                      "big"
+                    ],
+                    [
+                      "fall"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_hist3_dep_agri",
@@ -4225,7 +5600,7 @@
           "checks": [
             {
               "id": "chk_hist3_dep_overproduction",
-              "criterion": "States that agricultural overproduction worsened falling prices as farmers expanded production to maintain income, worsening the glut and pushing prices down further.",
+              "criterion": "States that farmers grew more to keep their income, which made prices fall even more.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the first cause: what problem with farm output made prices fall further as farmers tried to cope?",
@@ -4243,6 +5618,24 @@
                     ],
                     [
                       "mainta*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "fall"
+                    ],
+                    [
+                      "grew"
+                    ],
+                    [
+                      "keep"
                     ]
                   ],
                   "lemma": true,
@@ -4272,7 +5665,7 @@
           "checks": [
             {
               "id": "chk_hist3_dep_loans",
-              "criterion": "States that many countries financed investments with US loans, but US lenders panicked at the first sign of trouble and loans fell to a quarter within a year, causing an acute crisis for dependent countries.",
+              "criterion": "States that many countries depended on loans from the US, and fell into crisis when the loans stopped.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the second cause: how did countries depend on American lenders, and what happened when lenders pulled back?",
@@ -4290,6 +5683,27 @@
                     ],
                     [
                       "lender*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "loan"
+                    ],
+                    [
+                      "stoppe*"
+                    ],
+                    [
+                      "crisi"
+                    ],
+                    [
+                      "fell"
+                    ],
+                    [
+                      "depend*"
                     ]
                   ],
                   "lemma": true,
@@ -4322,7 +5736,30 @@
               "criterion": "States that the withdrawal of US loans caused bank failures and the collapse of the pound sterling in Europe and a deeper slump in raw material prices in Latin America, and that the US doubling import duties hit world trade.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What were the main causes of the Great Depression?"
+              "followUp": "What were the main causes of the Great Depression?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "withdr*"
+                    ],
+                    [
+                      "sterli*"
+                    ],
+                    [
+                      "slump"
+                    ],
+                    [
+                      "doubli*"
+                    ],
+                    [
+                      "pound"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4427,7 +5864,7 @@
         72,
         73
       ],
-      "conceptHash": "b4a0fcc2734d65e6499b36edcba429122a853b5fe1223468d9e1a361a3b7677d",
+      "conceptHash": "52a3a5022afd755d270365da5c088b6534ea0c30576487f48bc58346da9871db",
       "cardText": "The impact of the depression on India shows how integrated the global economy had become: tremors of a crisis in one part of the world were quickly relayed to others. Colonial India had become an exporter of agricultural goods and importer of manufactures, so the depression immediately affected trade: India's exports and imports nearly halved between 1928 and 1934, and wheat prices fell by 50 per cent. Peasants and farmers suffered more than urban dwellers because the colonial government refused to reduce revenue demands even though agricultural prices fell sharply; those producing for the world market were worst hit. Bengal's jute growers saw the price of raw jute crash more than 60 per cent as gunny exports collapsed, and fell deeper into debt. Across India peasants' indebtedness increased; they used up savings, mortgaged land and sold jewellery, and India became an exporter of precious metals, notably gold, which helped speed up Britain's recovery but did little for the Indian peasant. Rural India was seething with unrest when Gandhi launched the civil disobedience movement in 1931. The depression proved less grim for urban India, as people with fixed incomes found everything cost less and industrial investment grew with tariff protection.",
       "hint": "Why were peasants hit harder than townspeople in India?",
       "probe": "Write a note on the effects of the Great Depression on the Indian economy.",
@@ -4453,7 +5890,7 @@
           "checks": [
             {
               "id": "chk_hist3_ind_integrated",
-              "criterion": "States that the impact of the depression on India shows how integrated the global economy had become, as crises in one part were quickly relayed to others.",
+              "criterion": "States that the effect on India shows how closely connected the world economy had become.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does the depression's impact on India show about the world economy?",
@@ -4471,6 +5908,27 @@
                     ],
                     [
                       "global*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "closel*"
+                    ],
+                    [
+                      "connec*"
+                    ],
+                    [
+                      "effect*"
+                    ],
+                    [
+                      "econom*"
+                    ],
+                    [
+                      "world"
                     ]
                   ],
                   "lemma": true,
@@ -4500,10 +5958,34 @@
           "checks": [
             {
               "id": "chk_hist3_ind_trade",
-              "criterion": "States that India's exports and imports nearly halved between 1928 and 1934 and prices plunged, with wheat prices falling 50 per cent.",
+              "criterion": "States that India's exports and imports fell to nearly half and prices fell sharply.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What happened to India's trade and to prices in the early 1930s?"
+              "followUp": "What happened to India's trade and to prices in the early 1930s?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "half"
+                    ],
+                    [
+                      "export*"
+                    ],
+                    [
+                      "fell"
+                    ],
+                    [
+                      "sharpl*"
+                    ],
+                    [
+                      "nearly*",
+                      "nearlie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4526,7 +6008,7 @@
           "checks": [
             {
               "id": "chk_hist3_ind_peasants",
-              "criterion": "States that peasants and farmers suffered more than urban dwellers because the colonial government refused to reduce revenue demands even though prices fell sharply.",
+              "criterion": "States that farmers suffered most because prices fell but the government did not lower the revenue.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who suffered more, townspeople or farmers, and what did the government refuse to do?",
@@ -4623,10 +6105,33 @@
           "checks": [
             {
               "id": "chk_hist3_ind_debt",
-              "criterion": "States that peasants' indebtedness increased: they used up savings, mortgaged land and sold jewellery, and India became an exporter of gold.",
+              "criterion": "States that peasants went into debt and used up their savings, mortgaged land or sold jewellery.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did peasants meet their expenses in the depression, and what did India export as a result?"
+              "followUp": "How did peasants meet their expenses in the depression, and what did India export as a result?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "debt"
+                    ],
+                    [
+                      "saving*"
+                    ],
+                    [
+                      "mortga*"
+                    ],
+                    [
+                      "jewell*"
+                    ],
+                    [
+                      "went"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_ind_gold",
@@ -4667,7 +6172,31 @@
               "criterion": "States that the depression was less grim for urban India: people with fixed incomes were better off as everything cost less, and industrial investment grew with tariff protection.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why were peasants hit harder than townspeople in India?"
+              "followUp": "Why were peasants hit harder than townspeople in India?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "grim"
+                    ],
+                    [
+                      "everyt*"
+                    ],
+                    [
+                      "tariff*"
+                    ],
+                    [
+                      "depres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4738,7 +6267,7 @@
       "sourcePages": [
         74
       ],
-      "conceptHash": "2739d027e037821b9908c3e5517a3ba03011eaf30852a5280b4c37580f39da9b",
+      "conceptHash": "1939b41bb27036950920f60f4f443873737c576910990aa23edbdcb8dfcdfb52",
       "cardText": "The Second World War broke out a mere two decades after the First, between the Axis powers (mainly Nazi Germany, Japan and Italy) and the Allies (Britain, France, the Soviet Union and the US), and was waged for six years on many fronts. At least 60 million people, about 3 per cent of the world's 1939 population, were killed directly or indirectly. Unlike earlier wars, most deaths took place outside the battlefields, and many more civilians than soldiers died. Vast parts of Europe and Asia were devastated and reconstruction promised to be long and difficult. Two influences shaped post-war reconstruction: the US's emergence as the dominant economic, political and military power in the Western world, and the dominance of the Soviet Union, which had made huge sacrifices to defeat Nazi Germany and transformed itself from a backward agricultural country into a world power while the capitalist world was trapped in the Great Depression.",
       "hint": "What two influences shaped post-war reconstruction?",
       "probe": "What were the two crucial influences that shaped post-war reconstruction after the Second World War?",
@@ -4812,7 +6341,7 @@
           "checks": [
             {
               "id": "chk_hist3_ww2_toll",
-              "criterion": "States that at least 60 million people, about 3 per cent of the world's 1939 population, were killed, most outside the battlefields.",
+              "criterion": "States that at least 60 million people were killed in the Second World War.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How many people died because of the Second World War, and where did most of the deaths happen?",
@@ -4830,6 +6359,27 @@
                     ],
                     [
                       "least"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "least"
+                    ],
+                    [
+                      "60"
+                    ],
+                    [
+                      "killed*"
+                    ],
+                    [
+                      "millio*"
+                    ],
+                    [
+                      "war"
                     ]
                   ],
                   "lemma": true,
@@ -4858,7 +6408,7 @@
           "checks": [
             {
               "id": "chk_hist3_ww2_us",
-              "criterion": "States that the first influence was the US's emergence as the dominant economic, political and military power in the Western world.",
+              "criterion": "States that the US became the strongest power in the Western world.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What two powers shaped post-war reconstruction?",
@@ -4880,12 +6430,30 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "strong*"
+                    ],
+                    [
+                      "power"
+                    ],
+                    [
+                      "wester*"
+                    ],
+                    [
+                      "world"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_ww2_ussr",
-              "criterion": "States that the second influence was the dominance of the Soviet Union.",
+              "criterion": "States that the Soviet Union also became a very powerful country.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What two powers shaped post-war reconstruction?",
@@ -4903,6 +6471,24 @@
                     ],
                     [
                       "second*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "soviet*"
+                    ],
+                    [
+                      "union"
+                    ],
+                    [
+                      "powerf*"
+                    ],
+                    [
+                      "countr*"
                     ]
                   ],
                   "lemma": true,
@@ -4950,7 +6536,7 @@
         74,
         75
       ],
-      "conceptHash": "d7dd3d3b736cb965e2156d64319ab592715dbf4d7c370994bf96cdd2a89bdb4b",
+      "conceptHash": "0b494f8cfc2649b44c87de4e45302d6273394242a053316a93d00a6a3b1a416e",
       "cardText": "Economists and politicians drew two key lessons from inter-war experience. First, an industrial society based on mass production cannot be sustained without mass consumption, which needs high and stable incomes and therefore steady, full employment; since markets alone cannot guarantee full employment, governments must intervene to minimise fluctuations of price, output and employment. Second, the goal of full employment could only be achieved if governments had power to control flows of goods, capital and labour. The main aim of the post-war system was to preserve economic stability and full employment in the industrial world. Its framework was agreed at the United Nations Monetary and Financial Conference at Bretton Woods, New Hampshire, in July 1944, which established the International Monetary Fund (IMF) to deal with external surpluses and deficits and the World Bank to finance post-war reconstruction. These Bretton Woods institutions began operating in 1947, are controlled by the Western industrial powers, and the US has an effective veto. The Bretton Woods system was based on fixed exchange rates, with currencies pegged to the dollar and the dollar anchored to gold at $35 per ounce.",
       "hint": "What lessons did the inter-war years teach, and what did the Bretton Woods conference create?",
       "probe": "What is meant by the Bretton Woods agreement, and what lessons led to it?",
@@ -4978,10 +6564,35 @@
           "checks": [
             {
               "id": "chk_hist3_bw_lesson1",
-              "criterion": "States the first lesson: mass production needs mass consumption, which needs high and stable incomes and full employment, which markets alone cannot guarantee, so governments must intervene.",
+              "criterion": "States that mass production needs people with steady incomes to buy the goods, so governments must step in to keep jobs and incomes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What first lesson did economists draw about an industrial society, and why must governments act?"
+              "followUp": "What first lesson did economists draw about an industrial society, and why must governments act?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "steady*",
+                      "steadie"
+                    ],
+                    [
+                      "step"
+                    ],
+                    [
+                      "income*"
+                    ],
+                    [
+                      "buy",
+                      "buie"
+                    ],
+                    [
+                      "job"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5004,10 +6615,34 @@
           "checks": [
             {
               "id": "chk_hist3_bw_lesson2",
-              "criterion": "States the second lesson: full employment could only be achieved if governments had power to control flows of goods, capital and labour.",
+              "criterion": "States that governments must control the flow of goods, money and labour to give everyone jobs.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How did the other lesson concern a country's relations with other nations, and what powers should governments have?"
+              "followUp": "How did the other lesson concern a country's relations with other nations, and what powers should governments have?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "flow"
+                    ],
+                    [
+                      "money",
+                      "moneie"
+                    ],
+                    [
+                      "everyo*"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "labour*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5060,7 +6695,7 @@
             },
             {
               "id": "chk_hist3_bw_conference",
-              "criterion": "States that its framework was agreed at the United Nations Monetary and Financial Conference at Bretton Woods in New Hampshire in July 1944.",
+              "criterion": "States that the post-war economic system was agreed at a conference at Bretton Woods in 1944.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was the main aim of the post-war economic system, and at which conference was its framework agreed?",
@@ -5084,6 +6719,25 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "1944"
+                    ],
+                    [
+                      "bretto*"
+                    ],
+                    [
+                      "agreed*"
+                    ],
+                    [
+                      "confer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -5111,7 +6765,7 @@
           "checks": [
             {
               "id": "chk_hist3_bw_imf",
-              "criterion": "States that the IMF was established to deal with external surpluses and deficits of its member nations.",
+              "criterion": "States that the IMF was set up to deal with its members' trade surpluses and deficits.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which two institutions were established, and what is each meant to do?",
@@ -5133,12 +6787,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "imf"
+                    ],
+                    [
+                      "defici*"
+                    ],
+                    [
+                      "deal"
+                    ],
+                    [
+                      "surplu*"
+                    ],
+                    [
+                      "set"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_hist3_bw_wb",
-              "criterion": "States that the World Bank was set up to finance post-war reconstruction, and the two are called the Bretton Woods institutions or twins.",
+              "criterion": "States that the World Bank was set up to give money for rebuilding after the war.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which two institutions were established, and what is each meant to do?",
@@ -5156,6 +6831,28 @@
                     ],
                     [
                       "wood"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "rebuil*"
+                    ],
+                    [
+                      "war"
+                    ],
+                    [
+                      "bank"
+                    ],
+                    [
+                      "money",
+                      "moneie"
                     ]
                   ],
                   "lemma": true,
@@ -5229,7 +6926,30 @@
               "criterion": "States that the Bretton Woods system was based on fixed exchange rates, with national currencies pegged to the dollar and the dollar anchored to gold at $35 per ounce.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What lessons did the inter-war years teach, and what did the Bretton Woods conference create?"
+              "followUp": "What lessons did the inter-war years teach, and what did the Bretton Woods conference create?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "35"
+                    ],
+                    [
+                      "bretto*"
+                    ],
+                    [
+                      "pegged*"
+                    ],
+                    [
+                      "anchor*"
+                    ],
+                    [
+                      "ounce"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5309,7 +7029,7 @@
         75,
         76
       ],
-      "conceptHash": "dc0f79ef6de530de7342611e58d8df2368ce173e0577a07d1006fdd335f4dd43",
+      "conceptHash": "7892f64e060a5c3f32f4322011acd295b1185321ac17ae5dbb66d393fee65c3f",
       "cardText": "The Bretton Woods system inaugurated an era of unprecedented growth of trade and incomes for the Western industrial nations and Japan. World trade grew annually at over 8 per cent between 1950 and 1970 and incomes at nearly 5 per cent, and the growth was mostly stable without large fluctuations; unemployment averaged less than 5 per cent in most industrial countries. These decades also saw the worldwide spread of technology and enterprise: developing countries in a hurry to catch up invested vast amounts of capital and imported industrial plant and equipment with modern technology.",
       "hint": "How fast did trade and incomes grow under Bretton Woods?",
       "probe": "What were the economic results of the Bretton Woods system in the early post-war years?",
@@ -5337,10 +7057,33 @@
           "checks": [
             {
               "id": "chk_hist3_early_growth",
-              "criterion": "States that the Bretton Woods system brought unprecedented growth of trade and incomes to Western industrial nations and Japan, with world trade growing over 8 per cent and incomes nearly 5 per cent a year between 1950 and 1970.",
+              "criterion": "States that trade and incomes grew a lot in Western countries and Japan.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How fast did trade and incomes grow in the first decades after the war, and was the growth steady?"
+              "followUp": "How fast did trade and incomes grow in the first decades after the war, and was the growth steady?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "trade"
+                    ],
+                    [
+                      "grew"
+                    ],
+                    [
+                      "japan"
+                    ],
+                    [
+                      "wester*"
+                    ],
+                    [
+                      "income*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_hist3_early_stable",
@@ -5434,7 +7177,7 @@
       "sourcePages": [
         76
       ],
-      "conceptHash": "7a183b676927d042b11b6607999fef0b4929a176064f1a6e9dedc9e02d3756bd",
+      "conceptHash": "b98468b92b35c3a07a60d8f5c0545da525fdff7dab26372b331112b8f26c839d",
       "cardText": "When the Second World War ended, large parts of the world were still under European colonial rule. Over the next two decades most colonies in Asia and Africa emerged as free, independent nations, but they were overburdened by poverty and lack of resources, and handicapped by long colonial rule. The IMF and World Bank were designed to meet the financial needs of industrial countries and were not equipped to cope with poverty in the former colonies, though from the late 1950s they began to shift attention to developing countries. Ironically, the newly independent countries came under the guidance of international agencies dominated by former colonial powers, which still controlled vital resources, and large corporations often secured rights to exploit natural resources very cheaply. Most developing countries did not benefit from the fast growth of the 1950s and 1960s, so they organised themselves as the Group of 77 (G-77) to demand a new international economic order (NIEO): real control over their natural resources, more development assistance, fairer prices for raw materials and better access for their manufactures in developed countries' markets.",
       "hint": "Why did developing countries form the G-77, and what did they demand?",
       "probe": "Explain what is referred to as the G-77 countries and how G-77 can be seen as a reaction to the Bretton Woods twins.",
@@ -5491,7 +7234,7 @@
           "checks": [
             {
               "id": "chk_hist3_dec_design",
-              "criterion": "States that the IMF and World Bank were designed for the financial needs of industrial countries and were not equipped to cope with poverty and lack of development in the former colonies.",
+              "criterion": "States that the IMF and World Bank were made for industrial countries and could not deal with poverty in the former colonies.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Whose needs were the IMF and World Bank designed for, and why were they ill-prepared for the new nations?"
@@ -5518,7 +7261,7 @@
           "checks": [
             {
               "id": "chk_hist3_dec_agencies",
-              "criterion": "States that newly independent countries came under the guidance of international agencies dominated by the former colonial powers, which still controlled vital resources such as minerals and land.",
+              "criterion": "States that even after independence the former colonial powers still controlled important resources of the new countries.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What was ironic about the newly independent countries' position, and what did former rulers still control?",
@@ -5536,6 +7279,27 @@
                     ],
                     [
                       "coloni*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "after"
+                    ],
+                    [
+                      "former*"
+                    ],
+                    [
+                      "coloni*"
+                    ],
+                    [
+                      "indepe*"
+                    ],
+                    [
+                      "contro*"
                     ]
                   ],
                   "lemma": true,
@@ -5566,7 +7330,7 @@
           "checks": [
             {
               "id": "chk_hist3_dec_g77",
-              "criterion": "States that most developing countries did not benefit from the Western boom, so they organised the Group of 77 (G-77) to demand a new international economic order.",
+              "criterion": "States that developing countries did not gain from the Western boom, so they formed the G-77 to demand a new economic order.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did developing countries organise themselves as a group, and what changes did they ask for in the world economy?",
@@ -5593,7 +7357,7 @@
             },
             {
               "id": "chk_hist3_dec_nieo",
-              "criterion": "States that the NIEO meant real control over natural resources, more development assistance, fairer prices for raw materials and better access for manufactured goods in developed countries' markets.",
+              "criterion": "States that the NIEO meant control over their own resources, and fairer prices, more aid or better access to markets.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why did developing countries organise themselves as a group, and what changes did they ask for in the world economy?",
@@ -5611,6 +7375,28 @@
                     ],
                     [
                       "assist*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "nieo"
+                    ],
+                    [
+                      "fairer*"
+                    ],
+                    [
+                      "aid",
+                      "better*"
+                    ],
+                    [
+                      "meant"
                     ]
                   ],
                   "lemma": true,
@@ -5685,7 +7471,7 @@
         76,
         77
       ],
-      "conceptHash": "574b86986c2b2c03fbc1759b39388c720db68e28481f7bdd1c5324e9f5a9f064",
+      "conceptHash": "5f77beab533f5a4c33c3ef715b6039316a58236ee84393f814cfea2fb55fb072",
       "cardText": "From the 1960s the rising costs of its overseas involvements weakened the US's finances and competitive strength. The dollar no longer commanded confidence as the world's principal currency and could not maintain its value in relation to gold, which led to the collapse of fixed exchange rates and the introduction of floating exchange rates. From the mid-1970s developing countries were forced to borrow from Western commercial banks and private lenders instead of international institutions, leading to periodic debt crises, lower incomes and increased poverty, especially in Africa and Latin America. Unemployment began rising in the industrial world from the mid-1970s, and from the late 1970s multinational corporations (MNCs) began shifting production to low-wage Asian countries. Large companies operating in several countries, MNCs had spread in the 1950s and 1960s partly because high import tariffs forced them to produce locally. New economic policies in China and the collapse of the Soviet Union brought many countries back into the world economy, and low wages made China an attractive destination for MNCs competing for world markets. The relocation of industry stimulated world trade and capital flows and transformed the world's economic geography as India, China and Brazil underwent rapid change.",
       "hint": "What ended the fixed exchange rate system, and why did MNCs move to Asia?",
       "probe": "Write a note on the decision of MNCs to relocate production to Asian countries and the end of Bretton Woods.",
@@ -5714,10 +7500,34 @@
           "checks": [
             {
               "id": "chk_hist3_end_dollar",
-              "criterion": "States that rising overseas costs weakened the US finances and the dollar could not maintain its value in relation to gold, leading to the collapse of fixed exchange rates and the introduction of floating exchange rates.",
+              "criterion": "States that the dollar lost its value against gold, so fixed exchange rates ended and floating rates began.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What weakened the American economy from the sixties, and what happened to the fixed system of currencies?"
+              "followUp": "What weakened the American economy from the sixties, and what happened to the fixed system of currencies?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "dollar*"
+                    ],
+                    [
+                      "ended"
+                    ],
+                    [
+                      "floati*"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "gold"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -5769,10 +7579,33 @@
           "checks": [
             {
               "id": "chk_hist3_end_debt",
-              "criterion": "States that from the mid-1970s developing countries were forced to borrow from Western commercial banks and private lenders, which led to debt crises and to lower incomes or more poverty, in places such as Africa and Latin America.",
+              "criterion": "States that developing countries had to borrow from Western banks, which led to debt crises and more poverty.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where were poorer countries forced to borrow from the middle of that decade, and with what results?"
+              "followUp": "Where were poorer countries forced to borrow from the middle of that decade, and with what results?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "borrow*"
+                    ],
+                    [
+                      "crise"
+                    ],
+                    [
+                      "povert*"
+                    ],
+                    [
+                      "debt"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5804,7 +7637,7 @@
             },
             {
               "id": "chk_hist3_end_mnc",
-              "criterion": "States that from the late 1970s MNCs began to shift production operations to low-wage Asian countries.",
+              "criterion": "States that MNCs began to move their production to Asian countries where wages are low.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What problem of joblessness hit the industrial world, and where did large firms move their production?",
@@ -5822,6 +7655,27 @@
                     ],
                     [
                       "wage"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "low"
+                    ],
+                    [
+                      "asian"
+                    ],
+                    [
+                      "mnc"
+                    ],
+                    [
+                      "wage"
+                    ],
+                    [
+                      "began"
                     ]
                   ],
                   "lemma": true,

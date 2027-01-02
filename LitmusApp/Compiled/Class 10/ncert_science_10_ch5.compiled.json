@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch5.json",
-  "sourceSha256": "72ab8c5aa0f10143b77e387f6555cb2c852e3e45e2c2d30630b784d7eefa2c2a",
+  "sourceSha256": "95483b5c1ff08b84401a02575566773f5b87e8b5c24e01acea46c3fc124c114e",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -67,7 +67,7 @@
       "sourcePages": [
         79
       ],
-      "conceptHash": "a8b3f33b744ce25fa95aa6f5cf4ab429ae622aff9fc7362d4fa1e281cdeed63c",
+      "conceptHash": "c3c05ddbef6bfe9e30f1350265a3369eca406c8109de3918b1b36c084a4c899e",
       "cardText": "We tend to think of movement, growth-related or not, as evidence for being alive. But a plant that is not visibly growing is still alive, and some animals can breathe without visible movement, so visible movement is not enough to define life. Movements over very small scales, such as movements of molecules, are invisible to the naked eye, and biologists say this molecular movement is necessary for life. Living organisms are well-organised structures: tissues, cells, and smaller components. Because of the effects of the environment, this ordered nature is very likely to keep breaking down over time, and if order breaks down the organism will no longer be alive. So living creatures must keep repairing and maintaining their structures. Since these structures are made of molecules, they must move molecules around all the time.",
       "hint": "Why is visible movement not enough to tell if something is alive, and what must living things keep doing?",
       "probe": "Explain why visible movement is not enough as a sign of life and why living things must keep moving molecules.",
@@ -95,7 +95,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_al_visible",
-              "criterion": "States that visible movement is not enough to define life, because a plant not visibly growing is still alive and some animals breathe without visible movement.",
+              "criterion": "States that movement we can see is not enough to decide if something is alive, because a plant is alive without visible movement.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A plant that seems not to grow at all is still alive. What does that show about using movement alone to define life?"
@@ -124,7 +124,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_al_order",
-              "criterion": "States that the organised nature of living structures keeps breaking down because of the environment, so living creatures must keep repairing and maintaining their structures.",
+              "criterion": "States that living things keep getting damaged, so they must keep repairing themselves.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why must living things keep working on their structures even when they are not doing anything?",
@@ -139,6 +139,27 @@
                     ],
                     [
                       "repair*"
+                    ],
+                    [
+                      "keep"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "gettin*"
+                    ],
+                    [
+                      "repair*"
+                    ],
+                    [
+                      "damage*"
+                    ],
+                    [
+                      "themse*"
                     ],
                     [
                       "keep"
@@ -261,7 +282,7 @@
         80,
         98
       ],
-      "conceptHash": "3a4b3636beb421c0815075d8e13ffd30427a93a749baae107b76d05ca439078e",
+      "conceptHash": "00738a24dc6d1895365f46d3ebc431d5e8d1eaf8f87d01f82c807537d5f778da",
       "cardText": "The maintenance functions of living organisms must go on even when they are not doing anything particular, even when we are asleep. The processes which together perform this maintenance job are life processes. Since they are needed to prevent damage and break-down, energy is needed, and this energy comes from outside the body in the form of food; the process of taking food from outside to inside is called nutrition. Raw material from outside is also needed for the body to grow. Food sources are converted to a uniform source of energy through chemical reactions, and acquiring oxygen from outside and using it to break down food for cellular needs is respiration. Food and oxygen must be carried around the body, which needs a transportation system, and the waste by-products of these reactions must be removed by a process called excretion.",
       "hint": "What are life processes and which four are essential for maintaining life?",
       "probe": "Explain what life processes are and name the processes needed to maintain life.",
@@ -289,7 +310,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_lp_def",
-              "criterion": "Defines life processes as the maintenance processes that must go on even when organisms are at rest, needing energy to prevent damage and break-down.",
+              "criterion": "Defines life processes as the processes that keep a living thing alive even when it is resting.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do we call the processes that must continue even during sleep, and why do they need energy?",
@@ -309,6 +330,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "restin*"
+                    ],
+                    [
+                      "alive"
+                    ],
+                    [
+                      "keep"
+                    ],
+                    [
+                      "living*"
+                    ],
+                    [
+                      "life"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -341,28 +384,111 @@
               "criterion": "Names nutrition as an essential life process.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes."
+              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "nutrit*"
+                    ],
+                    [
+                      "essent*"
+                    ],
+                    [
+                      "life"
+                    ],
+                    [
+                      "proces*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_sci10c5_lp_four_2",
               "criterion": "Names respiration as an essential life process.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes."
+              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "respir*"
+                    ],
+                    [
+                      "essent*"
+                    ],
+                    [
+                      "life"
+                    ],
+                    [
+                      "proces*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_sci10c5_lp_four_3",
               "criterion": "Names transport of materials as an essential life process.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes."
+              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "transp*"
+                    ],
+                    [
+                      "materi*"
+                    ],
+                    [
+                      "essent*"
+                    ],
+                    [
+                      "life"
+                    ],
+                    [
+                      "proces*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_sci10c5_lp_four_4",
               "criterion": "Names excretion as an essential life process.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes."
+              "followUp": "Name the four kinds of process an organism needs for taking in materials, getting energy, moving things around the body and removing wastes.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "excret*"
+                    ],
+                    [
+                      "essent*"
+                    ],
+                    [
+                      "life"
+                    ],
+                    [
+                      "proces*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -388,7 +514,30 @@
               "criterion": "States that maintenance of life requires nutrition, respiration, transport of materials within the body and excretion of waste products.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are life processes and which four are essential for maintaining life?"
+              "followUp": "What are life processes and which four are essential for maintaining life?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "mainte*"
+                    ],
+                    [
+                      "respir*"
+                    ],
+                    [
+                      "within*"
+                    ],
+                    [
+                      "excret*"
+                    ],
+                    [
+                      "nutrit*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -460,7 +609,7 @@
       "sourcePages": [
         80
       ],
-      "conceptHash": "734b01f690672df3076f327d640b7bba64745e60c643a066b486b8df1b09e1f6",
+      "conceptHash": "c9c04ce842c759cae7da772db9e3021e06ebf0b70541bc11d75ddc6de8a95dbb",
       "cardText": "In a single-celled organism no specific organs for taking in food, exchange of gases or removal of wastes may be needed, because the entire surface of the organism is in contact with the environment. But when the body size increases and the design becomes more complex, in multi-cellular organisms all the cells may not be in direct contact with the surrounding environment. Thus simple diffusion will not meet the requirements of all the cells. The uptake of food and oxygen becomes the function of specialised tissues, but then food and oxygen are taken up at one place while all parts of the body need them. This creates the need for a transportation system, and a specialised tissue for excretion will also develop.",
       "hint": "Why can a single-celled organism rely on its surface but a multi-cellular one cannot?",
       "probe": "Explain why diffusion is enough for single-celled organisms but not for multi-cellular organisms like humans.",
@@ -487,7 +636,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_sc_single",
-              "criterion": "States that a single-celled organism needs no specific organs because its entire surface is in contact with the environment.",
+              "criterion": "States that a single-celled organism needs no special organs because its whole surface touches the surroundings.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does an Amoeba not need special organs for taking in food and gases?"
@@ -512,7 +661,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_sc_multi",
-              "criterion": "States that in multi-cellular organisms not all cells are in direct contact with the environment, so simple diffusion will not meet the requirements of all the cells.",
+              "criterion": "States that in many-celled organisms not every cell touches the surroundings, so diffusion is not enough.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can simple spreading out not serve all the cells of a large body?"
@@ -630,7 +779,7 @@
       "sourcePages": [
         81
       ],
-      "conceptHash": "4ea5d798b71816740be5f895f9640746363d63862a6ffffe0ac03d9cc339aca0",
+      "conceptHash": "aa3479d6d36a70b8ff2120591ad2a41340d14f3711395b190d657e3465570af2",
       "cardText": "When we walk or ride a bicycle we use up energy, and even when we are not doing any apparent activity, energy is needed to maintain a state of order in our body. We also need materials from outside to grow, develop and synthesise protein and other substances. This source of energy and materials is the food we eat. The general requirement is common in all organisms but is fulfilled in different ways. Some organisms use simple food material obtained from inorganic sources in the form of carbon dioxide and water; these organisms, the autotrophs, include green plants and some bacteria. Other organisms utilise complex substances that have to be broken down into simpler ones using bio-catalysts called enzymes. The survival of these heterotrophs depends directly or indirectly on autotrophs. Heterotrophic organisms include animals and fungi.",
       "hint": "How do autotrophs and heterotrophs differ in the food they use?",
       "probe": "Explain the difference between autotrophic and heterotrophic nutrition with examples.",
@@ -658,10 +807,33 @@
           "checks": [
             {
               "id": "chk_sci10c5_ah_auto",
-              "criterion": "Defines autotrophs as organisms, such as green plants and some bacteria, that use simple inorganic food material, carbon dioxide and water.",
+              "criterion": "Defines autotrophs as organisms that make their own food from carbon dioxide and water.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do we call organisms that make their own food from simple inorganic raw materials, and what are some examples?"
+              "followUp": "What do we call organisms that make their own food from simple inorganic raw materials, and what are some examples?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "autotr*"
+                    ],
+                    [
+                      "water"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "carbon*"
+                    ],
+                    [
+                      "food"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -686,7 +858,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ah_hetero",
-              "criterion": "States that heterotrophs, such as animals and fungi, use complex substances broken down by enzymes, and their survival depends directly or indirectly on autotrophs.",
+              "criterion": "States that heterotrophs such as animals and fungi cannot make their own food and depend on autotrophs.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which organisms depend on the first group for their food, and what helps them break their food down?"
@@ -717,7 +889,30 @@
               "criterion": "States that energy is needed even at rest to maintain order, and materials from food are needed to grow, develop and synthesise protein and other substances.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How do autotrophs and heterotrophs differ in the food they use?"
+              "followUp": "How do autotrophs and heterotrophs differ in the food they use?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "rest"
+                    ],
+                    [
+                      "needed*"
+                    ],
+                    [
+                      "develo*"
+                    ],
+                    [
+                      "synthe*"
+                    ],
+                    [
+                      "substa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -784,7 +979,7 @@
         81,
         82
       ],
-      "conceptHash": "d451d5bcbca8b6f3e447402b83566c27d53d487cbaac93c2ab281a25891841c4",
+      "conceptHash": "36a3571d00f6cf046e58cb6ff011a4d11e369223a677dc4a14280739abb52442",
       "cardText": "Carbon and energy requirements of autotrophic organisms are fulfilled by photosynthesis. It is the process by which autotrophs take in substances from outside and convert them into stored forms of energy. Carbon dioxide and water are converted into carbohydrates in the presence of sunlight and chlorophyll. Carbohydrates are used for energy by the plant, and those not used immediately are stored as starch, the internal energy reserve; in us some energy derived from food is stored as glycogen. Green dots seen in cells of a leaf cross-section are cell organelles called chloroplasts, which contain chlorophyll. In the variegated leaf activity, only the green parts that contain chlorophyll show starch, so chlorophyll is essential for photosynthesis.",
       "hint": "What does photosynthesis need, what does it make, and where is the extra stored?",
       "probe": "Explain photosynthesis: its raw materials, the role of sunlight and chlorophyll, and how the product is stored.",
@@ -813,10 +1008,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_ph_def",
-              "criterion": "Defines photosynthesis as the process by which autotrophs convert carbon dioxide and water into carbohydrates, stored energy, in the presence of sunlight and chlorophyll.",
+              "criterion": "Defines photosynthesis as plants making food from carbon dioxide and water with sunlight and chlorophyll.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What does a green plant convert, using light and a green pigment, and into what?"
+              "followUp": "What does a green plant convert, using light and a green pigment, and into what?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "photos*"
+                    ],
+                    [
+                      "sunlig*"
+                    ],
+                    [
+                      "chloro*"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "carbon*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -842,10 +1061,33 @@
           "checks": [
             {
               "id": "chk_sci10c5_ph_starch",
-              "criterion": "States that carbohydrates not used immediately are stored as starch, the plant's internal energy reserve, as glycogen is stored in our bodies.",
+              "criterion": "States that extra food is stored as starch in plants, as glycogen is in our body.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where does a plant keep the carbohydrate it does not use immediately, and what do we store in our own bodies?"
+              "followUp": "Where does a plant keep the carbohydrate it does not use immediately, and what do we store in our own bodies?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "extra"
+                    ],
+                    [
+                      "glycog*"
+                    ],
+                    [
+                      "starch*"
+                    ],
+                    [
+                      "stored*"
+                    ],
+                    [
+                      "our"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -869,7 +1111,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ph_chloroplast",
-              "criterion": "States that chloroplasts, the green dots in leaf cells, contain chlorophyll, which the variegated leaf activity shows is essential for photosynthesis.",
+              "criterion": "States that chloroplasts have chlorophyll, which is needed for photosynthesis.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the small green structures seen in leaf cells, and what did the leaf with pale patches show?",
@@ -884,6 +1126,21 @@
                     ],
                     [
                       "chloro*"
+                    ],
+                    [
+                      "photos*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "chloro*"
+                    ],
+                    [
+                      "needed*"
                     ],
                     [
                       "photos*"
@@ -958,7 +1215,7 @@
       "sourcePages": [
         82
       ],
-      "conceptHash": "5f1d3d6bad9ca5ce7b7a8ef0c884132f622195302b0a3e585022fd9132eaf70c",
+      "conceptHash": "1c822e5c2abb0a0a476d8d555056344f506cf6bd3b9e43eb2afe5b67881dce5a",
       "cardText": "The events that occur during photosynthesis are: absorption of light energy by chlorophyll; conversion of light energy to chemical energy and splitting of water molecules into hydrogen and oxygen; and reduction of carbon dioxide to carbohydrates. These steps need not take place one after the other immediately. For example, desert plants take up carbon dioxide at night and prepare an intermediate which is acted upon by the energy absorbed by the chlorophyll during the day.",
       "hint": "What three events make up photosynthesis, and how do desert plants separate them?",
       "probe": "Explain the three events of photosynthesis and how desert plants manage them.",
@@ -985,10 +1242,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_ev_three",
-              "criterion": "States the events of photosynthesis: chlorophyll absorbs light energy, light energy is converted to chemical energy while water is split into hydrogen and oxygen, and carbon dioxide is reduced to carbohydrates.",
+              "criterion": "States that chlorophyll absorbs light, water is split into hydrogen and oxygen, and carbon dioxide becomes carbohydrate.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What are the three events that take place in making food, starting with absorbing light?"
+              "followUp": "What are the three events that take place in making food, starting with absorbing light?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "chloro*"
+                    ],
+                    [
+                      "split"
+                    ],
+                    [
+                      "oxygen*"
+                    ],
+                    [
+                      "carboh*"
+                    ],
+                    [
+                      "absorb*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1014,7 +1295,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ev_desert",
-              "criterion": "States that desert plants take up carbon dioxide at night and prepare an intermediate that is acted on by energy absorbed by chlorophyll during the day.",
+              "criterion": "States that desert plants take in carbon dioxide at night and use it during the day.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How can a plant in the desert separate these steps in time?",
@@ -1032,6 +1313,28 @@
                     ],
                     [
                       "chloro*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "night"
+                    ],
+                    [
+                      "day",
+                      "daie"
+                    ],
+                    [
+                      "desert*"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "take"
                     ]
                   ],
                   "lemma": true,
@@ -1103,7 +1406,7 @@
         83,
         84
       ],
-      "conceptHash": "fea2bcc0a89c6a73b48dffa07a2681200da98483303cdc353750bf31ac506360",
+      "conceptHash": "3f287121d3ea006479838b44ee1d8b74ebf10e434700674d4dd280c4455c6935",
       "cardText": "Stomata are tiny pores on the surface of leaves through which massive amounts of gaseous exchange take place for photosynthesis. Exchange of gases also occurs across the surface of stems, roots and leaves. Since large amounts of water can also be lost through stomata, the plant closes these pores when it does not need carbon dioxide for photosynthesis. The opening and closing of the pore is a function of the guard cells: the guard cells swell when water flows into them, causing the stomatal pore to open, and the pore closes if the guard cells shrink. Water used in photosynthesis is taken up from the soil by the roots in terrestrial plants. Other materials like nitrogen, phosphorus, iron and magnesium are also taken up from the soil. Nitrogen is an essential element used in the synthesis of proteins and other compounds, taken up as inorganic nitrates or nitrites, or as organic compounds prepared by bacteria from atmospheric nitrogen.",
       "hint": "How do guard cells open and close stomata, and where do water and other raw materials come from?",
       "probe": "Explain how stomata open and close and where plants get water, nitrogen and other raw materials.",
@@ -1131,7 +1434,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_st_pores",
-              "criterion": "States that stomata are tiny pores on leaves through which gases are exchanged for photosynthesis, and the plant closes them when it does not need carbon dioxide because water is also lost through them.",
+              "criterion": "States that stomata are tiny pores for gas exchange, and the plant closes them to save water.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the very small openings on a leaf's surface for, and why does the plant shut them at times?",
@@ -1149,6 +1452,28 @@
                     ],
                     [
                       "pore"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "stomat*"
+                    ],
+                    [
+                      "save"
+                    ],
+                    [
+                      "pore"
+                    ],
+                    [
+                      "close"
+                    ],
+                    [
+                      "tiny",
+                      "tinie"
                     ]
                   ],
                   "lemma": true,
@@ -1177,7 +1502,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_st_guard",
-              "criterion": "States that guard cells control the pore: they swell when water flows in, opening the stomatal pore, and the pore closes when the guard cells shrink.",
+              "criterion": "States that guard cells open the pore when they swell with water and close it when they shrink.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What makes a pore open and what makes it close?",
@@ -1227,10 +1552,30 @@
           "checks": [
             {
               "id": "chk_sci10c5_st_soil",
-              "criterion": "States that terrestrial plants take up water and materials like nitrogen, phosphorus, iron and magnesium from the soil through roots, nitrogen being taken up as nitrates or nitrites or organic compounds made by bacteria.",
+              "criterion": "States that plants take water and minerals such as nitrogen from the soil through their roots.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "From where does a land plant get its water and minerals, and in what forms does it take nitrogen?"
+              "followUp": "From where does a land plant get its water and minerals, and in what forms does it take nitrogen?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "plant"
+                    ],
+                    [
+                      "take"
+                    ],
+                    [
+                      "water"
+                    ],
+                    [
+                      "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1296,7 +1641,7 @@
       "sourcePages": [
         84
       ],
-      "conceptHash": "1e9271b0424cf70ca9fe531a3885f799b8a59b4339a8c1f8d087351d1b8a0be0",
+      "conceptHash": "045cf70fe05db303a8553439d2387bdfb0249739abff7e266aea59bba28e8a36",
       "cardText": "Each organism is adapted to its environment. The form of nutrition differs depending on the type and availability of food material as well as how it is obtained by the organism; for example, whether the food source is stationary, such as grass, or mobile, such as a deer, allows for differences in how food is accessed, as between a cow and a lion. Some organisms break down the food material outside the body and then absorb it; examples are fungi like bread moulds, yeast and mushrooms. Others take in whole material and break it down inside their bodies, depending on body design and functioning. Some other organisms derive nutrition from plants or animals without killing them; this parasitic nutritive strategy is used by cuscuta (amar-bel), ticks, lice, leeches and tape-worms.",
       "hint": "How do bread mould, a lion and a tapeworm each get their food?",
       "probe": "Explain the strategies heterotrophs use to obtain nutrition, with examples.",
@@ -1369,10 +1714,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_hs_outside",
-              "criterion": "States that some organisms, like fungi (bread moulds, yeast, mushrooms), break down food outside the body and then absorb it, while others take in whole material and break it down inside.",
+              "criterion": "States that fungi break down food outside their body and then absorb it, while others take food in and break it down inside.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do mushrooms and moulds get their food compared with organisms that swallow it whole?"
+              "followUp": "How do mushrooms and moulds get their food compared with organisms that swallow it whole?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "fungi"
+                    ],
+                    [
+                      "absorb*"
+                    ],
+                    [
+                      "take"
+                    ],
+                    [
+                      "inside*"
+                    ],
+                    [
+                      "outsid*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1398,7 +1767,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hs_parasite",
-              "criterion": "States that parasites get their nutrition from plants or animals without killing them, for example cuscuta (amar-bel), ticks, lice, leeches or tape-worms.",
+              "criterion": "States that parasites take food from other living things without killing them, for example lice or cuscuta.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do we call organisms that live on a host without killing it, and name a few?",
@@ -1487,7 +1856,7 @@
       "sourcePages": [
         84
       ],
-      "conceptHash": "9530883dbcc16b55544959c2bbb872783daba90a5cca4513d06f2cd2df44ea4d",
+      "conceptHash": "c93196a9e5093445acde1d94a6b3ca4624c30e0a90788b358a27279f37872955",
       "cardText": "Since the food and the way it is obtained differ, the digestive system is different in various organisms. In single-celled organisms the food may be taken in by the entire surface. Amoeba takes in food using temporary finger-like extensions of the cell surface which fuse over the food particle forming a food-vacuole. Inside the food-vacuole, complex substances are broken down into simpler ones which then diffuse into the cytoplasm, and the remaining undigested material is moved to the surface of the cell and thrown out. In Paramoecium, also a unicellular organism, the cell has a definite shape and food is taken in at a specific spot, to which it is moved by the movement of cilia which cover the entire surface of the cell.",
       "hint": "How does an Amoeba engulf food, and how is food moved in Paramoecium?",
       "probe": "Explain how Amoeba and Paramoecium take in and digest food.",
@@ -1513,7 +1882,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_am_vacuole",
-              "criterion": "States that Amoeba takes in food using temporary finger-like extensions of the cell surface that fuse over the food particle forming a food-vacuole.",
+              "criterion": "States that Amoeba surrounds the food with finger-like extensions and makes a food vacuole.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does an Amoeba catch a food particle, and what is formed around it?",
@@ -1536,6 +1905,25 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "amoeba*"
+                    ],
+                    [
+                      "surrou*"
+                    ],
+                    [
+                      "food"
+                    ],
+                    [
+                      "finger*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1562,10 +1950,33 @@
           "checks": [
             {
               "id": "chk_sci10c5_am_digest",
-              "criterion": "States that inside the food-vacuole complex substances are broken down into simpler ones that diffuse into the cytoplasm, and the undigested material is thrown out through the cell surface.",
+              "criterion": "States that food is broken down inside the food vacuole, and the waste is thrown out of the cell.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What happens inside that structure, and how is leftover material dealt with?"
+              "followUp": "What happens inside that structure, and how is leftover material dealt with?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "vacuol*"
+                    ],
+                    [
+                      "thrown*"
+                    ],
+                    [
+                      "broken*"
+                    ],
+                    [
+                      "inside*"
+                    ],
+                    [
+                      "waste"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1677,7 +2088,7 @@
       "sourcePages": [
         85
       ],
-      "conceptHash": "21e189c3c3c2b4769cda1aefc9e68b187434599195f01795a191764c35c15c88",
+      "conceptHash": "4e5e2ed424c061f0ff5f7b0b1e78e84b6208be666e5bc6f47e6b28995f392297",
       "cardText": "The alimentary canal is basically a long tube extending from the mouth to the anus, with regions specialised for different functions. Food is first crushed by the teeth to generate small particles of the same texture, and it is wetted so its passage through the soft lining is smooth. When we eat something we like, our mouth waters; this is not only water but a fluid called saliva secreted by the salivary glands. Complex food must be broken into smaller molecules to be absorbed, which is done with the help of biological catalysts called enzymes. Saliva contains the enzyme salivary amylase, which breaks down starch, a complex molecule, to give simple sugar. The muscular tongue mixes the food with saliva. The lining of the canal has muscles that contract rhythmically to push the food forward; these peristaltic movements occur all along the gut.",
       "hint": "What do teeth, saliva and peristalsis each do to food in the mouth and gut?",
       "probe": "Explain digestion in the mouth and how food is moved along the alimentary canal.",
@@ -1707,7 +2118,30 @@
               "criterion": "States that food is crushed by the teeth into small particles of the same texture and wetted to make its passage through the soft lining smooth.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What do teeth, saliva and peristalsis each do to food in the mouth and gut?"
+              "followUp": "What do teeth, saliva and peristalsis each do to food in the mouth and gut?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "same"
+                    ],
+                    [
+                      "crushe*"
+                    ],
+                    [
+                      "wetted*"
+                    ],
+                    [
+                      "textur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1732,7 +2166,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_md_saliva",
-              "criterion": "States that saliva, secreted by the salivary glands, contains the enzyme salivary amylase, which breaks down starch to simple sugar.",
+              "criterion": "States that saliva has an enzyme, amylase, that breaks starch into sugar.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which gland's fluid has an enzyme in it, which food does it act on, and what is formed?",
@@ -1781,7 +2215,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_md_peristalsis",
-              "criterion": "States that the lining of the canal has muscles that contract rhythmically to push food forward, called peristaltic movements, all along the gut.",
+              "criterion": "States that muscles in the wall of the gut push the food forward; this is peristalsis.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How is food pushed along the long tube, and what is that movement called?",
@@ -1799,6 +2233,28 @@
                     ],
                     [
                       "canal"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "gut"
+                    ],
+                    [
+                      "perist*"
+                    ],
+                    [
+                      "forwar*"
+                    ],
+                    [
+                      "push",
+                      "pushe"
+                    ],
+                    [
+                      "muscle*"
                     ]
                   ],
                   "lemma": true,
@@ -1871,7 +2327,7 @@
         85,
         86
       ],
-      "conceptHash": "51e7c47d58599250303c18447b7a5877229a8606239aa3157ed93d26abc520d0",
+      "conceptHash": "79d043ba64558c23003b148f4d730704bc0c7e3ccbe2a69cc8ed8b6be90b6e7f",
       "cardText": "From the mouth the food is taken to the stomach through the food-pipe or oesophagus. The stomach is a large organ which expands when food enters it, and its muscular walls help in mixing the food thoroughly with more digestive juices. Digestion in the stomach is taken care of by the gastric glands present in its wall, which release hydrochloric acid, a protein digesting enzyme called pepsin, and mucus. The hydrochloric acid creates an acidic medium which facilitates the action of the enzyme pepsin. The mucus protects the inner lining of the stomach from the action of the acid under normal conditions. The exit of food from the stomach is regulated by a sphincter muscle which releases it in small amounts into the small intestine.",
       "hint": "What do the gastric glands release and what does each do?",
       "probe": "Explain digestion in the stomach and what hydrochloric acid, pepsin and mucus do.",
@@ -1945,7 +2401,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_sg_mucus",
-              "criterion": "States that hydrochloric acid creates an acidic medium for pepsin to act and mucus protects the stomach lining from the acid.",
+              "criterion": "States that the acid in the stomach helps pepsin work, and mucus protects the stomach from the acid.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does the acid do for the enzyme, and what protects the stomach from the acid?",
@@ -1968,6 +2424,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "pepsin*"
+                    ],
+                    [
+                      "mucu"
+                    ],
+                    [
+                      "stomac*"
+                    ],
+                    [
+                      "acid"
+                    ],
+                    [
+                      "protec*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1999,7 +2477,31 @@
               "criterion": "States that the stomach expands and mixes food with digestive juices, and a sphincter muscle releases food in small amounts into the small intestine.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What do the gastric glands release and what does each do?"
+              "followUp": "What do the gastric glands release and what does each do?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "stomac*"
+                    ],
+                    [
+                      "juice"
+                    ],
+                    [
+                      "sphinc*"
+                    ],
+                    [
+                      "mix",
+                      "mixe"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2065,7 +2567,7 @@
       "sourcePages": [
         86
       ],
-      "conceptHash": "869ec9a255f1f5f36105e06f454a828163294946d42ff9959cc6fba30c90c8a5",
+      "conceptHash": "d1291bb46728f44b80f1713fd957ca72badad2acf5c89ab43725f751035bc945",
       "cardText": "The small intestine is the longest part of the alimentary canal, fitted into a compact space by extensive coiling, and is the site of the complete digestion of carbohydrates, proteins and fats. It receives the secretions of the liver and pancreas. The food coming from the stomach is acidic and has to be made alkaline for the pancreatic enzymes to act; bile juice from the liver accomplishes this and also acts on fats. Fats are present in the intestine as large globules, which makes it difficult for enzymes to act on them; bile salts break them into smaller globules, increasing the efficiency of enzyme action, similar to the emulsifying action of soaps on dirt. The pancreas secretes pancreatic juice containing trypsin for digesting proteins and lipase for breaking down emulsified fats. The walls of the small intestine secrete intestinal juice whose enzymes finally convert proteins to amino acids, complex carbohydrates into glucose, and fats into fatty acids and glycerol.",
       "hint": "What do bile, pancreatic juice and intestinal juice each do in the small intestine?",
       "probe": "Explain how bile, pancreatic juice and intestinal juice complete digestion in the small intestine.",
@@ -2120,10 +2622,35 @@
           "checks": [
             {
               "id": "chk_sci10c5_si_bile",
-              "criterion": "States that bile juice from the liver makes the acidic food alkaline for pancreatic enzymes and breaks large fat globules into smaller ones, increasing the efficiency of enzyme action.",
+              "criterion": "States that bile makes the food alkaline and breaks large fat drops into small ones.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why must the food coming from the stomach be treated before the gland's enzymes can act, and what breaks big fat drops into smaller ones?"
+              "followUp": "Why must the food coming from the stomach be treated before the gland's enzymes can act, and what breaks big fat drops into smaller ones?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "large"
+                    ],
+                    [
+                      "small"
+                    ],
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "bile"
+                    ],
+                    [
+                      "drop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -2152,10 +2679,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_si_final",
-              "criterion": "States that pancreatic juice has trypsin for proteins and lipase for emulsified fats, and intestinal juice finally converts proteins to amino acids, complex carbohydrates to glucose, and fats to fatty acids and glycerol.",
+              "criterion": "States that enzymes in the small intestine finish digestion: proteins to amino acids, carbohydrates to glucose and fats to fatty acids.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which enzymes does the gland below the stomach provide, and what are the final products of digestion?"
+              "followUp": "Which enzymes does the gland below the stomach provide, and what are the final products of digestion?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "enzyme*"
+                    ],
+                    [
+                      "amino"
+                    ],
+                    [
+                      "carboh*"
+                    ],
+                    [
+                      "fatty",
+                      "fattie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2222,7 +2773,7 @@
         86,
         98
       ],
-      "conceptHash": "4a423a733e5c963b8eb44955cea632084b9b176021c5aad68d0f3e1388ff9965",
+      "conceptHash": "38b7f22cd797b16744e03ea25f387bc72446602aafbadfaefbb3e0bc1808f944",
       "cardText": "Digested food is taken up by the walls of the intestine. The inner lining of the small intestine has numerous finger-like projections called villi, which increase the surface area for absorption. The villi are richly supplied with blood vessels which take the absorbed food to each and every cell of the body, where it is utilised for obtaining energy, building up new tissues and the repair of old tissues. The unabsorbed food is sent into the large intestine, whose wall absorbs more water from this material, and the rest is removed from the body via the anus, with the exit regulated by the anal sphincter. The length of the small intestine differs in various animals depending on the food they eat: herbivores eating grass need a longer small intestine to allow the cellulose to be digested, while meat is easier to digest, so carnivores like tigers have a shorter small intestine.",
       "hint": "How do villi help absorption, and why do grass-eating animals have longer small intestines?",
       "probe": "Explain how the small intestine is designed to absorb food and how its length differs between herbivores and carnivores.",
@@ -2250,7 +2801,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ab_villi",
-              "criterion": "States that the small intestine has numerous finger-like villi that increase the surface area for absorption and are richly supplied with blood vessels that carry absorbed food to every cell.",
+              "criterion": "States that the small intestine has finger-like villi that give more surface to absorb food into the blood.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What finger-like structures line the small intestine, and how do they help absorb food?",
@@ -2268,6 +2819,21 @@
                     ],
                     [
                       "small"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "intest*"
+                    ],
+                    [
+                      "finger*"
                     ]
                   ],
                   "lemma": true,
@@ -2327,7 +2893,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ab_length",
-              "criterion": "States that herbivores eating grass need a longer small intestine to digest cellulose, while carnivores like tigers have a shorter one because meat is easier to digest.",
+              "criterion": "States that grass eaters have a longer small intestine to digest cellulose, while meat eaters have a shorter one.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does a cow's gut need to be longer than a tiger's for digesting its meal?",
@@ -2350,6 +2916,30 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "eater"
+                    ],
+                    [
+                      "meat"
+                    ],
+                    [
+                      "grass",
+                      "grasse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -2379,7 +2969,30 @@
               "criterion": "States that food is broken down in steps along the alimentary canal and absorbed in the small intestine to be sent to all cells.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How do villi help absorption, and why do grass-eating animals have longer small intestines?"
+              "followUp": "How do villi help absorption, and why do grass-eating animals have longer small intestines?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "alimen*"
+                    ],
+                    [
+                      "sent"
+                    ],
+                    [
+                      "canal"
+                    ],
+                    [
+                      "intest*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2446,7 +3059,7 @@
       "sourcePages": [
         87
       ],
-      "conceptHash": "f4dc71be00f083b449a9d2508eac8d1791ee86a79ef783006b3aa39576724d67",
+      "conceptHash": "694d6321d0470f2d25e53da5f2bfe35bcce688cc7ea7d34dd1420bbcce9f32df",
       "cardText": "The food material taken in during nutrition is used in cells to provide energy for various life processes. Diverse organisms do this in different ways: some use oxygen to break down glucose completely into carbon dioxide and water, while some use other pathways that do not involve oxygen. In all cases, the first step is the break-down of glucose, a six-carbon molecule, into a three-carbon molecule called pyruvate. This process takes place in the cytoplasm. Further, the pyruvate may be converted into ethanol and carbon dioxide. This process takes place in yeast during fermentation. Since it takes place in the absence of air (oxygen), it is called anaerobic respiration.",
       "hint": "What is the first step in breaking down glucose, and what happens to pyruvate without oxygen in yeast?",
       "probe": "Explain the first step of breaking down glucose and what happens in anaerobic respiration in yeast.",
@@ -2521,7 +3134,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_gp_first",
-              "criterion": "States that the first step in all cases is the break-down of glucose, a six-carbon molecule, into three-carbon pyruvate in the cytoplasm.",
+              "criterion": "States that glucose is first broken into pyruvate in the cytoplasm.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Into what molecule is the six-carbon sugar first broken, and in which part of the cell does this happen?",
@@ -2544,6 +3157,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "glucos*"
+                    ],
+                    [
+                      "first"
+                    ],
+                    [
+                      "broken*"
+                    ],
+                    [
+                      "pyruva*"
+                    ],
+                    [
+                      "cytopl*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -2572,7 +3207,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_gp_anaerobic",
-              "criterion": "States that in yeast during fermentation pyruvate is converted into ethanol and carbon dioxide without oxygen, which is anaerobic respiration.",
+              "criterion": "States that yeast breaks pyruvate into ethanol and carbon dioxide without oxygen; this is anaerobic respiration.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the products when this molecule is broken down in yeast without air, and what is the process called?",
@@ -2662,7 +3297,7 @@
         87,
         88
       ],
-      "conceptHash": "5a2a0527e908d000e50dc19eae0425e9c7bd61cb7408fbf021029e49e1ac8ac4",
+      "conceptHash": "4db5e4a0c0ecef6e05df308ce775a133d3f42b71b161e5ace66ca42ad96b049a",
       "cardText": "Break-down of pyruvate using oxygen takes place in the mitochondria. This process breaks up the three-carbon pyruvate molecule to give three molecules of carbon dioxide; the other product is water. Since this process takes place in the presence of air (oxygen), it is called aerobic respiration. The release of energy in this aerobic process is a lot greater than in the anaerobic process. Sometimes, when there is a lack of oxygen in our muscle cells, another pathway for the break-down of pyruvate is taken: the pyruvate is converted into lactic acid, which is also a three-carbon molecule. This build-up of lactic acid in our muscles during sudden activity causes cramps.",
       "hint": "Where does aerobic respiration happen, what does it give, and what causes muscle cramps?",
       "probe": "Explain aerobic respiration, how it compares with anaerobic respiration, and why muscles cramp during sudden activity.",
@@ -2691,7 +3326,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ar_aerobic",
-              "criterion": "States that with oxygen pyruvate is broken down in the mitochondria into carbon dioxide and water, which is aerobic respiration.",
+              "criterion": "States that with oxygen pyruvate is broken into carbon dioxide and water in the mitochondria; this is aerobic respiration.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where does the breakdown with oxygen take place, and what are its products?",
@@ -2785,7 +3420,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ar_lactic",
-              "criterion": "States that when muscle cells lack oxygen pyruvate is converted into lactic acid, and its build-up during sudden activity causes cramps.",
+              "criterion": "States that when muscles lack oxygen they make lactic acid, which causes cramps.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happens in a tired muscle that has too little oxygen, and what effect does it have?",
@@ -2803,6 +3438,27 @@
                     ],
                     [
                       "build"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "lactic*"
+                    ],
+                    [
+                      "cramp"
+                    ],
+                    [
+                      "lack"
+                    ],
+                    [
+                      "muscle*"
+                    ],
+                    [
+                      "cause"
                     ]
                   ],
                   "lemma": true,
@@ -2874,7 +3530,7 @@
       "sourcePages": [
         88
       ],
-      "conceptHash": "5de1af89789579cfb23d48ae48b7bb75373c53b4d456390c1615b8b7676af7d6",
+      "conceptHash": "5b4a6ea5fc2e18e1766bd2647dc44ab5f155d15d15f3932a1b12770683c84071",
       "cardText": "The energy released during cellular respiration is immediately used to synthesise a molecule called ATP, which is used to fuel all other activities in the cell. In these processes ATP is broken down, giving rise to a fixed amount of energy which can drive the endothermic reactions taking place in the cell. ATP is the energy currency for most cellular processes. The energy released during respiration is used to make an ATP molecule from ADP and inorganic phosphate. Like a battery which can provide energy for many different kinds of uses, ATP can be used in the cells for the contraction of muscles, protein synthesis, conduction of nervous impulses and many other activities.",
       "hint": "What is ATP made from the energy of respiration, and what does it power?",
       "probe": "Explain what ATP is and how it links respiration to the activities of the cell.",
@@ -2902,7 +3558,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_at_make",
-              "criterion": "States that the energy released in cellular respiration is used to make ATP, the energy currency that fuels all other activities in the cell.",
+              "criterion": "States that the energy from respiration is stored as ATP, which the cell uses for its work.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What molecule is made from the energy released in respiration, and what is it called?",
@@ -2925,6 +3581,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "atp"
+                    ],
+                    [
+                      "work"
+                    ],
+                    [
+                      "respir*"
+                    ],
+                    [
+                      "stored*"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -2953,10 +3632,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_at_use",
-              "criterion": "States that when ATP is broken down it gives a fixed amount of energy that drives the cell's endothermic reactions, such as muscle contraction, protein synthesis and nerve impulses.",
+              "criterion": "States that breaking ATP gives energy for the work of the cell, such as muscle movement or making proteins.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does this molecule supply energy to the cell, and name some things it powers."
+              "followUp": "How does this molecule supply energy to the cell, and name some things it powers.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "breaki*"
+                    ],
+                    [
+                      "atp"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ],
+                    [
+                      "work"
+                    ],
+                    [
+                      "cell"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3049,7 +3752,7 @@
         88,
         89
       ],
-      "conceptHash": "996270dcb4b84c1b3966985570160ca3de01215cb5a6ecfde3158da784f02481",
+      "conceptHash": "af2cccb01660bba23d6e3183191c91cb0d8c3def1e4c4cd13aa41678046246e7",
       "cardText": "Since the aerobic pathway depends on oxygen, aerobic organisms need to ensure sufficient intake of oxygen. Plants exchange gases through stomata, and large inter-cellular spaces ensure that all cells are in contact with air; carbon dioxide and oxygen are exchanged by diffusion, in a direction that depends on the environmental conditions and the requirements of the plant. At night, when there is no photosynthesis, CO2 elimination is the major exchange activity; during the day, CO2 from respiration is used up for photosynthesis, so there is no CO2 release and oxygen release is the major event. Terrestrial animals breathe the oxygen in the atmosphere, but animals that live in water use the oxygen dissolved in water. Since dissolved oxygen is fairly low compared to the oxygen in air, the rate of breathing in aquatic organisms is much faster than in terrestrial organisms. Fishes take in water through their mouths and force it past the gills where the dissolved oxygen is taken up by blood.",
       "hint": "How do plants, fish and land animals each get oxygen, and why do fish breathe faster?",
       "probe": "Explain gas exchange in plants and why aquatic animals breathe faster than terrestrial animals.",
@@ -3079,7 +3782,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ga_plants",
-              "criterion": "States that plants exchange gases by diffusion through stomata, with CO2 released at night and, in the day, CO2 used for photosynthesis so oxygen is released.",
+              "criterion": "States that plants exchange gases through stomata: in the day oxygen comes out, and at night carbon dioxide comes out.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "When do plants release carbon dioxide and when do they release oxygen, and how do the gases move in and out?",
@@ -3097,6 +3800,27 @@
                     ],
                     [
                       "releas*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "stomat*"
+                    ],
+                    [
+                      "come"
+                    ],
+                    [
+                      "night"
+                    ],
+                    [
+                      "gase"
+                    ],
+                    [
+                      "exchan*"
                     ]
                   ],
                   "lemma": true,
@@ -3125,7 +3849,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ga_aquatic",
-              "criterion": "States that aquatic animals use oxygen dissolved in water, which is low compared with air, so their breathing rate is much faster than terrestrial organisms'.",
+              "criterion": "States that water has less oxygen than air, so water animals breathe faster.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do fish breathe much faster than land animals?",
@@ -3148,6 +3872,26 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "breath*"
+                    ],
+                    [
+                      "faster*"
+                    ],
+                    [
+                      "oxygen*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -3265,7 +4009,7 @@
         89,
         90
       ],
-      "conceptHash": "6f840a0c8a8bbcce8cec0207608f5f4d1e4475dbf167777881329c5dff98d161",
+      "conceptHash": "9776968487a82b5f8f4bc5c56cf03db42af812d59f5aacf53fd2355949ba7fe5",
       "cardText": "Terrestrial organisms use the oxygen in the atmosphere, absorbed by organs that have a structure increasing the surface area in contact with the oxygen-rich atmosphere. This surface is very fine and delicate, so it is placed within the body, with passages that take air to it and a mechanism for moving the air in and out. In human beings, air is taken in through the nostrils, where fine hairs and mucus filter it, then passes through the throat into the lungs; rings of cartilage in the throat ensure that the air passage does not collapse. Within the lungs the passage divides into smaller and smaller tubes which end in balloon-like structures called alveoli, which provide a surface where gases are exchanged and whose walls contain an extensive network of blood vessels. When we breathe in, we lift our ribs and flatten our diaphragm, the chest cavity becomes larger and air is sucked into the lungs. The blood brings carbon dioxide for release into the alveoli and takes up oxygen from the alveolar air. The lungs always contain a residual volume of air so there is sufficient time for oxygen to be absorbed and carbon dioxide released.",
       "hint": "Follow the path of air to the alveoli and say how breathing in works.",
       "probe": "Explain how the human respiratory system is designed for gas exchange.",
@@ -3295,7 +4039,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hr_path",
-              "criterion": "States that air enters through the nostrils, where fine hairs and mucus filter it, and passes through the throat, kept open by rings of cartilage, into the lungs.",
+              "criterion": "States that air enters through the nose, is cleaned by hairs and mucus, and goes through the throat to the lungs.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How is the air cleaned on its way to the chest, and what keeps the windpipe open?",
@@ -3318,6 +4062,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "nose"
+                    ],
+                    [
+                      "cleane*"
+                    ],
+                    [
+                      "mucu"
+                    ],
+                    [
+                      "throat*"
+                    ],
+                    [
+                      "hair"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -3345,7 +4111,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hr_alveoli",
-              "criterion": "States that the lung passages end in balloon-like alveoli, whose walls have an extensive network of blood vessels, providing the surface for gas exchange.",
+              "criterion": "States that the lungs have balloon-like alveoli with many blood vessels, where gases are exchanged.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the tiny air sacs at the end of the lung passages where gases are exchanged, and what do their walls contain?",
@@ -3390,10 +4156,33 @@
           "checks": [
             {
               "id": "chk_sci10c5_hr_breathe",
-              "criterion": "States that breathing in lifts the ribs and flattens the diaphragm, enlarging the chest so air is sucked into the alveoli, where blood releases carbon dioxide and takes up oxygen.",
+              "criterion": "States that when we breathe in the chest becomes bigger and air fills the alveoli, where blood takes oxygen and gives out carbon dioxide.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What happens to the ribs and the muscle below the lungs when we breathe in, and how do gases pass between air and blood?"
+              "followUp": "What happens to the ribs and the muscle below the lungs when we breathe in, and how do gases pass between air and blood?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "chest"
+                    ],
+                    [
+                      "alveol*"
+                    ],
+                    [
+                      "blood"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "fill"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3419,7 +4208,30 @@
               "criterion": "States that the lungs always keep a residual volume of air so there is enough time for oxygen to be absorbed and carbon dioxide released.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Follow the path of air to the alveoli and say how breathing in works."
+              "followUp": "Follow the path of air to the alveoli and say how breathing in works.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "residu*"
+                    ],
+                    [
+                      "enough*"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "lung"
+                    ],
+                    [
+                      "volume*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3487,7 +4299,7 @@
         90,
         91
       ],
-      "conceptHash": "a1befa6aa10b0570590d7d4edff173d03b7be2a36f5ff8198406469fa1430517",
+      "conceptHash": "fd2466599a6ce778da374937c60c4d3cb0756876d5535291af8ff568b05d8293",
       "cardText": "When the body size of animals is large, the diffusion pressure alone cannot take care of oxygen delivery to all parts of the body. Instead, respiratory pigments take up oxygen from the air in the lungs and carry it to tissues which are deficient in oxygen before releasing it. In human beings the respiratory pigment is haemoglobin, which has a very high affinity for oxygen and is present in the red blood corpuscles. Carbon dioxide is more soluble in water than oxygen is, and hence is mostly transported in the dissolved form in our blood. If the alveolar surface were spread out, it would cover about 80 m2, making gas exchange very efficient. If diffusion alone moved oxygen in our body, it is estimated that it would take 3 years for a molecule of oxygen to get from our lungs to our toes.",
       "hint": "Why does a large animal need a respiratory pigment, and how is carbon dioxide carried?",
       "probe": "Explain how oxygen and carbon dioxide are transported in human beings.",
@@ -3515,7 +4327,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hg_why",
-              "criterion": "States that in large animals diffusion alone cannot deliver oxygen to all parts, so respiratory pigments take up oxygen in the lungs and carry it to oxygen-deficient tissues.",
+              "criterion": "States that in large animals diffusion is not enough, so a pigment such as haemoglobin carries oxygen from the lungs to the body.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does a large animal need something in its blood to carry oxygen, rather than relying on spreading out?",
@@ -3560,7 +4372,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hg_pigment",
-              "criterion": "States that the respiratory pigment in human beings is haemoglobin, present in the red blood corpuscles, with a very high affinity for oxygen.",
+              "criterion": "States that haemoglobin in the red blood cells carries oxygen.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What carries oxygen in human blood, where is it found, and how strongly does it hold the gas?",
@@ -3578,6 +4390,28 @@
                     ],
                     [
                       "respir*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "haemog*"
+                    ],
+                    [
+                      "red"
+                    ],
+                    [
+                      "carry",
+                      "carrie"
+                    ],
+                    [
+                      "blood"
+                    ],
+                    [
+                      "oxygen*"
                     ]
                   ],
                   "lemma": true,
@@ -3606,7 +4440,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hg_co2",
-              "criterion": "States that carbon dioxide is more soluble in water than oxygen and so is mostly transported dissolved in the blood.",
+              "criterion": "States that carbon dioxide is carried dissolved in the blood because it dissolves in water better than oxygen.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Is carbon dioxide carried the same way as oxygen? What helps it travel?",
@@ -3629,6 +4463,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "carrie*"
+                    ],
+                    [
+                      "better*"
+                    ],
+                    [
+                      "dissol*"
+                    ],
+                    [
+                      "blood"
+                    ],
+                    [
+                      "dioxid*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -3724,7 +4580,7 @@
       "sourcePages": [
         91
       ],
-      "conceptHash": "1ae6df437879bc4f1b28a70512d1137fec103aa4b85e49d7ece96393e80f98e6",
+      "conceptHash": "a95ebd26613d41bf737203cfc9aaf65b36a36d8a5822d1b8c5feedf837eae828",
       "cardText": "Blood transports food, oxygen and waste materials in our bodies. Blood is a fluid connective tissue that consists of a fluid medium called plasma in which the cells are suspended. Plasma transports food, carbon dioxide and nitrogenous wastes in dissolved form, and oxygen is carried by the red blood corpuscles. Many other substances like salts are also transported by the blood. We thus need a pumping organ to push blood around the body, a network of tubes to reach all the tissues, and a system in place to ensure that this network can be repaired if damaged.",
       "hint": "What is blood made of, and what does the transport system need?",
       "probe": "Explain what blood carries and what the transport system in human beings requires.",
@@ -3752,10 +4608,35 @@
           "checks": [
             {
               "id": "chk_sci10c5_bl_parts",
-              "criterion": "States that blood is plasma with suspended cells; plasma carries food, carbon dioxide and nitrogenous wastes dissolved, and red blood corpuscles carry oxygen.",
+              "criterion": "States that plasma carries food, carbon dioxide and wastes, and red blood cells carry oxygen.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is the watery part of blood called, and what does it carry compared with the red cells?"
+              "followUp": "What is the watery part of blood called, and what does it carry compared with the red cells?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "plasma*"
+                    ],
+                    [
+                      "dioxid*"
+                    ],
+                    [
+                      "waste"
+                    ],
+                    [
+                      "red"
+                    ],
+                    [
+                      "carry",
+                      "carrie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -3780,7 +4661,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_bl_need",
-              "criterion": "States that the transport system needs a pumping organ, a network of tubes to reach all tissues, and a way to repair the network if damaged.",
+              "criterion": "States that a transport system needs a pump, tubes to reach all parts, and a way to repair them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What three parts must a transport system have for blood to reach every tissue?",
@@ -3798,6 +4679,28 @@
                     ],
                     [
                       "tube"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "pump"
+                    ],
+                    [
+                      "tube"
+                    ],
+                    [
+                      "repair*"
+                    ],
+                    [
+                      "reach",
+                      "reache"
+                    ],
+                    [
+                      "transp*"
                     ]
                   ],
                   "lemma": true,
@@ -3868,7 +4771,7 @@
       "sourcePages": [
         92
       ],
-      "conceptHash": "fab0965787d13870480afce3251b3097505fdcb78ee7eaebbd4ed4602d3218ac",
+      "conceptHash": "8b61f19415152dae634bf7899f11b49b94bc638722a61563405694ecb97f24a6",
       "cardText": "The heart is a muscular organ about as big as our fist. Because both oxygen and carbon dioxide have to be transported by the blood, the heart has different chambers to prevent oxygen-rich blood from mixing with blood containing carbon dioxide. Oxygen-rich blood from the lungs comes to the left atrium, then the left ventricle, which pumps it to the body; de-oxygenated blood from the body comes to the right atrium, then the right ventricle, which pumps it to the lungs. Ventricles have thicker muscular walls than the atria because they pump blood into various organs, and valves ensure blood does not flow backwards. Separating the two sides allows a highly efficient supply of oxygen, useful in birds and mammals that have high energy needs and constantly use energy to maintain body temperature. Amphibians and many reptiles have three-chambered hearts and tolerate some mixing; fishes have two chambers, so blood goes only once through the heart in one cycle, whereas in other vertebrates it goes through the heart twice, which is known as double circulation.",
       "hint": "Why does the heart have separate chambers, and what is double circulation?",
       "probe": "Explain why oxygenated and de-oxygenated blood are kept apart in the heart and what double circulation is.",
@@ -3897,10 +4800,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_hc_chambers",
-              "criterion": "States that the heart has different chambers so oxygen-rich and carbon dioxide-rich blood do not mix: the left side receives from the lungs and pumps to the body, the right side receives from the body and pumps to the lungs.",
+              "criterion": "States that the heart keeps the two kinds of blood apart: the left side sends oxygen-rich blood to the body and the right side sends carbon dioxide-rich blood to the lungs.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why is the heart divided into chambers, and which side handles blood from the lungs?"
+              "followUp": "Why is the heart divided into chambers, and which side handles blood from the lungs?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "two",
+                      "2"
+                    ],
+                    [
+                      "heart"
+                    ],
+                    [
+                      "send"
+                    ],
+                    [
+                      "lung"
+                    ],
+                    [
+                      "apart"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4023,7 +4950,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_hc_double",
-              "criterion": "States that fishes have two-chambered hearts with blood going once through the heart per cycle, amphibians and reptiles have three chambers, and in other vertebrates blood passes through the heart twice, called double circulation.",
+              "criterion": "States that in double circulation blood goes through the heart twice in each round, but in fish only once.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How many chambers do the hearts of fishes and of mammals have, and how often does blood pass through the heart in one full cycle in each?",
@@ -4041,6 +4968,29 @@
                     ],
                     [
                       "chambe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "twice"
+                    ],
+                    [
+                      "fish",
+                      "fishe"
+                    ],
+                    [
+                      "goe"
+                    ],
+                    [
+                      "round"
                     ]
                   ],
                   "lemma": true,
@@ -4113,7 +5063,7 @@
       "sourcePages": [
         93
       ],
-      "conceptHash": "c0491dc142b2c84baddfca1ebdcf4ec891ae5a26a811cf881ef41c491c3632f1",
+      "conceptHash": "b0fc63f9fc9cd93220f3284799766db3c99ce8e7cd52c97394255dbda8d15e84",
       "cardText": "Arteries are the vessels which carry blood away from the heart to various organs of the body. Since the blood emerges from the heart under high pressure, the arteries have thick, elastic walls. Veins collect the blood from different organs and bring it back to the heart; they do not need thick walls because the blood is no longer under pressure, and instead they have valves that ensure the blood flows only in one direction. On reaching an organ or tissue, the artery divides into smaller and smaller vessels; the smallest vessels have walls which are one-cell thick and are called capillaries, and exchange of material between the blood and surrounding cells takes place across this thin wall. The capillaries join together to form veins. The force that blood exerts against the wall of a vessel is called blood pressure, much greater in arteries than in veins. The normal systolic pressure is about 120 mm of Hg and diastolic pressure is 80 mm of Hg.",
       "hint": "How do arteries, veins and capillaries differ, and what is blood pressure?",
       "probe": "Explain the three kinds of blood vessels and what blood pressure is.",
@@ -4140,7 +5090,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_bv_artery",
-              "criterion": "States that arteries carry blood away from the heart and have thick, elastic walls because blood emerges from the heart under high pressure.",
+              "criterion": "States that arteries carry blood away from the heart and have thick walls because the pressure is high.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do the vessels that take blood from the heart have thick, stretchy walls?"
@@ -4168,7 +5118,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_bv_vein",
-              "criterion": "States that veins bring blood back to the heart, have thin walls because the pressure is low, and have valves so blood flows in only one direction.",
+              "criterion": "States that veins bring blood back to the heart, and have thin walls or valves that stop it flowing backwards.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do the vessels that bring blood back to the heart prevent it flowing the wrong way?",
@@ -4217,7 +5167,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_bv_capillary",
-              "criterion": "States that capillaries are the smallest vessels with walls one cell thick, across which materials are exchanged between blood and surrounding cells.",
+              "criterion": "States that capillaries are very small vessels with thin walls where materials pass between blood and cells.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In which tiny vessels does exchange between blood and cells take place, and why there?",
@@ -4235,6 +5185,27 @@
                     ],
                     [
                       "blood"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "small"
+                    ],
+                    [
+                      "capill*"
+                    ],
+                    [
+                      "cell"
+                    ],
+                    [
+                      "vessel*"
+                    ],
+                    [
+                      "thin"
                     ]
                   ],
                   "lemma": true,
@@ -4335,7 +5306,7 @@
         93,
         94
       ],
-      "conceptHash": "620ab1eeccd4f78e7ba5372413a6dc447bd58bdb9cf1d6f626ace59db4e9916d",
+      "conceptHash": "541161db524c4f1c834b25f07361b74e62c383bd56c00f15be9bc53a355542ed",
       "cardText": "If the system of blood tubes develops a leak, the loss of blood has to be minimised, and leakage would lead to a loss of pressure which would reduce the efficiency of the pumping system. To avoid this, the blood has platelet cells which circulate around the body and plug these leaks by helping to clot the blood at points of injury. Another fluid involved in transportation is lymph or tissue fluid. Through the pores in the walls of capillaries some plasma, proteins and blood cells escape into intercellular spaces in the tissues to form the tissue fluid, which is similar to the plasma of blood but colourless and contains less protein. Lymph drains into lymphatic capillaries, which join to form large lymph vessels that finally open into larger veins. Lymph carries digested and absorbed fat from the intestine and drains excess fluid from the extra cellular space back into the blood.",
       "hint": "How do platelets repair leaks, and what does lymph carry?",
       "probe": "Explain the roles of platelets and lymph in the transport system.",
@@ -4363,7 +5334,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_pl_platelet",
-              "criterion": "States that platelet cells circulate and plug leaks by helping the blood clot at points of injury, avoiding loss of blood and of pressure.",
+              "criterion": "States that platelets help the blood to clot at a wound, so that blood is not lost.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What stops bleeding after an injury, and why does it matter for the pressure of the system?"
@@ -4391,7 +5362,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_pl_lymph",
-              "criterion": "States that lymph (tissue fluid) forms from plasma, proteins and cells escaping capillaries into intercellular spaces, and is similar to plasma but colourless with less protein.",
+              "criterion": "States that lymph is fluid that leaks out of the blood capillaries into the tissues, and is colourless or has less protein than plasma.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the fluid that leaks from capillaries into spaces between cells called, and how does it differ from blood plasma in colour and protein content?",
@@ -4530,7 +5501,7 @@
       "sourcePages": [
         94
       ],
-      "conceptHash": "6bc6fcef10bd2609ad38de942ed4d0a8a0cb216d764ea9c79087bfba8e7915d8",
+      "conceptHash": "9bb9b4142d046fcc4cdd699404169ee2dcea62322a0001f0066a3e0bc9567bd6",
       "cardText": "For plants, the soil is the nearest and richest source of raw materials like nitrogen, phosphorus and other minerals, which are absorbed by the roots, while energy is made in the chlorophyll-containing leaves. If the distances between soil-contacting organs and chlorophyll-containing organs are small, energy and raw materials can easily diffuse to all parts, but if the distances become large, diffusion will not be sufficient and a proper transportation system is essential. Plants do not move and have a large proportion of dead cells in many tissues, so they have low energy needs and can use relatively slow transport systems, though the distances can be very large in very tall trees. Plant transport systems move energy stores from leaves and raw materials from roots through two independently organised conducting tubes: the xylem moves water and minerals obtained from the soil, and the phloem transports products of photosynthesis from the leaves to other parts of the plant.",
       "hint": "What do the xylem and phloem each carry, and why do plants need transport systems?",
       "probe": "Explain why plants need transport systems and what xylem and phloem carry.",
@@ -4560,7 +5531,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_xp_need",
-              "criterion": "States that roots take raw materials from the soil and leaves make energy stores, and when the distances are large diffusion is not sufficient so a transportation system is essential.",
+              "criterion": "States that plants need a transport system because roots and leaves are far apart and diffusion is not enough.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does a tall plant, where the parts making food are far from the parts taking up materials, need a transport system?"
@@ -4589,10 +5560,35 @@
           "checks": [
             {
               "id": "chk_sci10c5_xp_two",
-              "criterion": "States that the xylem moves water and minerals from the soil and the phloem transports the products of photosynthesis from the leaves to other parts of the plant, as two independent conducting tubes.",
+              "criterion": "States that xylem carries water and minerals up from the soil, and phloem carries food from the leaves.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which tube carries water and minerals, and which carries the food made in the leaves?"
+              "followUp": "Which tube carries water and minerals, and which carries the food made in the leaves?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "xylem"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "phloem*"
+                    ],
+                    [
+                      "carry",
+                      "carrie"
+                    ],
+                    [
+                      "leave"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -4687,7 +5683,7 @@
         94,
         95
       ],
-      "conceptHash": "1e38f92bf362489e78b66268ee34d7de84da2c6eb18e934951c826be1d5d86c4",
+      "conceptHash": "1b86b5e56afb14fafd0ca7225d27edae10d8ad290635473dd7431d6e7b076c0e",
       "cardText": "In the xylem, vessels and tracheids of the roots, stems and leaves are interconnected to form a continuous system of water-conducting channels. At the roots, cells in contact with the soil actively take up ions, creating a difference in the concentration of these ions between the root and the soil. Water therefore moves into the root from the soil to eliminate this difference, so there is steady movement of water into the root xylem, creating a column of water that is steadily pushed upwards. However, this pressure by itself is unlikely to be enough to move water over the heights commonly seen in plants. Evaporation of water molecules from the cells of a leaf creates a suction which pulls water from the xylem cells of roots. The loss of water in the form of vapour from the aerial parts of the plant is known as transpiration. Transpiration helps in the absorption and upward movement of water and minerals from roots to leaves and in temperature regulation. The effect of root pressure is more important at night; during the day when the stomata are open, the transpiration pull becomes the major driving force.",
       "hint": "What pushes water up from the roots, what pulls it up from the leaves, and when does each matter?",
       "probe": "Explain how water and minerals move up the xylem, including root pressure and transpiration pull.",
@@ -4716,7 +5712,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_tw_root",
-              "criterion": "States that root cells actively take up ions, so water moves into the root and pushes a column of water up the xylem, but this root pressure alone is not enough for the heights of plants.",
+              "criterion": "States that roots take in ions, so water enters and is pushed up the xylem, but this is not enough for tall plants.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does water get into the root and begin to climb the xylem, and why is that push by itself insufficient for a tall tree?",
@@ -4761,10 +5757,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_tw_transpire",
-              "criterion": "States that evaporation of water from the leaf cells creates a suction that pulls water up the xylem from the roots, and the loss of water vapour from the aerial parts of the plant is called transpiration.",
+              "criterion": "States that water evaporating from the leaves pulls more water up from the roots; this loss of water is transpiration.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What pulls water up from the roots when water evaporates from the leaves, and what is that loss called?"
+              "followUp": "What pulls water up from the roots when water evaporates from the leaves, and what is that loss called?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "pull"
+                    ],
+                    [
+                      "loss",
+                      "losse"
+                    ],
+                    [
+                      "evapor*"
+                    ],
+                    [
+                      "root"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4789,10 +5809,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_tw_day_night",
-              "criterion": "States that transpiration helps upward movement of water and minerals and regulates temperature, and that root pressure is more important at night while transpiration pull is the major driving force by day.",
+              "criterion": "States that root pressure is more important at night while transpiration pull is the major driving force by day.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which driving force matters at night and which in daytime?"
+              "followUp": "Which driving force matters at night and which in daytime?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "night"
+                    ],
+                    [
+                      "drivin*"
+                    ],
+                    [
+                      "pull"
+                    ],
+                    [
+                      "root"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -4861,7 +5905,7 @@
         95,
         96
       ],
-      "conceptHash": "6cc9bc448f54f6d97958aadbd537b1540da34842958d7bb7695259a81f00fcfd",
+      "conceptHash": "e9f3c71acc70129b9ce9474fb2d867fd86b6e03e9c70c848542958bbdd79ebe9",
       "cardText": "The transport of soluble products of photosynthesis is called translocation and it occurs in the part of the vascular tissue known as phloem. Besides the products of photosynthesis, the phloem transports amino acids and other substances, especially delivered to the storage organs of roots, fruits and seeds and to growing organs. Translocation takes place in the sieve tubes with the help of adjacent companion cells, both in upward and downward directions. Unlike transport in xylem, which can be largely explained by simple physical forces, translocation in phloem is achieved by utilising energy. Material like sucrose is transferred into phloem tissue using energy from ATP. This increases the osmotic pressure of the tissue, causing water to move into it, and this pressure moves the material in the phloem to tissues which have less pressure. This allows the phloem to move material according to the plant's needs; for example, in the spring sugar stored in root or stem tissue would be transported to the buds which need energy to grow.",
       "hint": "What is translocation, what powers it, and which way does the food go?",
       "probe": "Explain translocation in the phloem and how it differs from transport in the xylem.",
@@ -4890,7 +5934,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_tr_def",
-              "criterion": "Defines translocation as the transport of soluble products of photosynthesis, along with amino acids and other substances, in the phloem to storage and growing organs.",
+              "criterion": "Defines translocation as the movement of food from the leaves to other parts through the phloem.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the movement of soluble food in a plant called, and which tissue carries it?",
@@ -4908,6 +5952,27 @@
                     ],
                     [
                       "storag*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "phloem*"
+                    ],
+                    [
+                      "transl*"
+                    ],
+                    [
+                      "leave"
+                    ],
+                    [
+                      "moveme*"
+                    ],
+                    [
+                      "food"
                     ]
                   ],
                   "lemma": true,
@@ -4986,10 +6051,34 @@
           "checks": [
             {
               "id": "chk_sci10c5_tr_energy",
-              "criterion": "States that translocation uses energy: sucrose is moved into the phloem using ATP, raising osmotic pressure so water enters, and the pressure moves material to tissues with less pressure.",
+              "criterion": "States that moving food in the phloem needs energy from ATP.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does this movement need energy, and what supplies it?"
+              "followUp": "Why does this movement need energy, and what supplies it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "atp"
+                    ],
+                    [
+                      "phloem*"
+                    ],
+                    [
+                      "moving*"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ],
+                    [
+                      "need"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5016,7 +6105,30 @@
               "criterion": "States that the phloem moves material according to the plant's needs, as in spring when sugar stored in root or stem goes to the buds that need energy to grow.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What is translocation, what powers it, and which way does the food go?"
+              "followUp": "What is translocation, what powers it, and which way does the food go?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "phloem*"
+                    ],
+                    [
+                      "bud"
+                    ],
+                    [
+                      "goe"
+                    ],
+                    [
+                      "spring*"
+                    ],
+                    [
+                      "stored*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5083,7 +6195,7 @@
       "sourcePages": [
         96
       ],
-      "conceptHash": "6c7519f14f3eb22fd7f73719a720773113b4f37176643780c3521b676bd63902",
+      "conceptHash": "21d59c2d7e20c64467a4be22ffc946d4a8db37429a824c4f02f2f8ee957a8ed0",
       "cardText": "We have discussed how organisms get rid of gaseous wastes generated during photosynthesis or respiration. Other metabolic activities generate nitrogenous materials which need to be removed. The biological process involved in the removal of these harmful metabolic wastes from the body is called excretion. Many unicellular organisms remove these wastes by simple diffusion from the body surface into the surrounding water, while complex multi-cellular organisms use specialised organs. The excretory system of human beings includes a pair of kidneys, a pair of ureters, a urinary bladder and a urethra. Kidneys are located in the abdomen, one on either side of the backbone. Urine produced in the kidneys passes through the ureters into the urinary bladder where it is stored until it is released through the urethra. The purpose of making urine is to filter out waste products from the blood; just as CO2 is removed from the blood in the lungs, nitrogenous waste such as urea or uric acid are removed from blood in the kidneys.",
       "hint": "What is excretion and which organs form the human excretory system?",
       "probe": "Explain what excretion is and the parts of the human excretory system and their roles.",
@@ -5110,7 +6222,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ex_def",
-              "criterion": "Defines excretion as the biological process of removing harmful metabolic wastes, such as nitrogenous materials, from the body.",
+              "criterion": "Defines excretion as removing harmful wastes from the body.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What do we call the removal of harmful nitrogen-containing wastes from the body?",
@@ -5128,6 +6240,28 @@
                     ],
                     [
                       "biolog*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "excret*"
+                    ],
+                    [
+                      "removi*"
+                    ],
+                    [
+                      "harmfu*"
+                    ],
+                    [
+                      "waste"
+                    ],
+                    [
+                      "body",
+                      "bodie"
                     ]
                   ],
                   "lemma": true,
@@ -5157,7 +6291,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ex_system",
-              "criterion": "States that the human excretory system has a pair of kidneys, a pair of ureters, a urinary bladder and a urethra, with urine passing from the kidneys through the ureters to the bladder, stored until released through the urethra.",
+              "criterion": "States that the kidneys make urine, which goes through the ureters to the bladder and out through the urethra.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the main organs that make and pass out urine, in order?",
@@ -5180,6 +6314,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "urine"
+                    ],
+                    [
+                      "ureter*"
+                    ],
+                    [
+                      "urethr*"
+                    ],
+                    [
+                      "bladde*"
+                    ],
+                    [
+                      "kidney*",
+                      "kidneie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -5256,7 +6413,30 @@
               "criterion": "States that many unicellular organisms remove wastes by simple diffusion into the surrounding water, while complex multi-cellular organisms use specialised organs.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What is excretion and which organs form the human excretory system?"
+              "followUp": "What is excretion and which organs form the human excretory system?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "unicel*"
+                    ],
+                    [
+                      "multi"
+                    ],
+                    [
+                      "diffus*"
+                    ],
+                    [
+                      "cellul*"
+                    ],
+                    [
+                      "remove*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5324,7 +6504,7 @@
         96,
         97
       ],
-      "conceptHash": "8e525246fca93fffa527ac858a709f3becdc5ec342d3543d7080f9164886aa36",
+      "conceptHash": "33b2d359ffb969ff239fab40dc168ee49f5f060be0d5d966b1e5813e3631a464",
       "cardText": "The basic filtration unit in the kidneys, like in the lungs, is a cluster of very thin-walled blood capillaries. Each capillary cluster in the kidney is associated with the cup-shaped end of a coiled tube called Bowman's capsule that collects the filtrate. Each kidney has large numbers of these filtration units called nephrons packed close together. Some substances in the initial filtrate, such as glucose, amino acids, salts and a major amount of water, are selectively re-absorbed as the urine flows along the tube. The amount of water re-absorbed depends on how much excess water there is in the body and on how much dissolved waste there is to be excreted. In a healthy adult the initial filtrate is about 180 L daily but only a litre or two is excreted, because the remaining filtrate is re-absorbed in the kidney tubules. The urine from each kidney enters the ureter and is stored in the urinary bladder until the expanded bladder leads to the urge to pass it out; as the bladder is muscular and under nervous control, we can usually control the urge to urinate.",
       "hint": "What is a nephron made of, and what is taken back from the filtrate?",
       "probe": "Describe the structure and working of a nephron and how the amount of urine is regulated.",
@@ -5352,7 +6532,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_np_structure",
-              "criterion": "States that a nephron is a filtration unit of a cluster of thin-walled blood capillaries associated with the cup-shaped Bowman's capsule of a coiled tube, with many nephrons in each kidney.",
+              "criterion": "States that a nephron filters blood with a bunch of thin capillaries inside a cup-shaped end, Bowman's capsule.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does the filtering unit of the kidney consist of?",
@@ -5370,6 +6550,28 @@
                     ],
                     [
                       "cluste*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "nephro*"
+                    ],
+                    [
+                      "bowman*"
+                    ],
+                    [
+                      "bunch",
+                      "bunche"
+                    ],
+                    [
+                      "capsul*"
+                    ],
+                    [
+                      "cup"
                     ]
                   ],
                   "lemma": true,
@@ -5399,7 +6601,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_np_reabsorb",
-              "criterion": "States that glucose, amino acids, salts and a major amount of water in the initial filtrate are selectively re-absorbed as urine flows along the tube, the water re-absorbed depending on the body's excess water and the dissolved waste to be excreted.",
+              "criterion": "States that useful things such as glucose, salts and water are taken back from the filtered liquid as it flows in the tube.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which useful substances are taken back as the filtrate moves along the tube, and what decides how much water is taken back?"
@@ -5476,7 +6678,30 @@
               "criterion": "States that urine is stored in the bladder until the expanded bladder gives the urge to pass it out, and since the bladder is muscular and under nervous control we can usually control the urge.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What is a nephron made of, and what is taken back from the filtrate?"
+              "followUp": "What is a nephron made of, and what is taken back from the filtrate?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "urge"
+                    ],
+                    [
+                      "bladde*"
+                    ],
+                    [
+                      "muscul*"
+                    ],
+                    [
+                      "urine"
+                    ],
+                    [
+                      "nervou*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5543,7 +6768,7 @@
       "sourcePages": [
         97
       ],
-      "conceptHash": "4fdc8b5de0d9fb98be4f0379bfacd08f766b6039d5d25bf4e4463be13c32e797",
+      "conceptHash": "fc7832b028ebdcc930954c5cf69b76f2710ea1cb440bcdb7df31f6089a7ea907",
       "cardText": "Kidneys are vital organs for survival. Several factors like infections, injury or restricted blood flow to the kidneys reduce their activity, which leads to accumulation of poisonous wastes in the body and can even lead to death. In case of kidney failure, an artificial kidney can be used. An artificial kidney is a device to remove nitrogenous waste products from the blood through dialysis. Artificial kidneys contain a number of tubes with a semi-permeable lining, suspended in a tank filled with dialysing fluid. This fluid has the same osmotic pressure as blood, except that it is devoid of nitrogenous wastes. The patient's blood is passed through these tubes, and during this passage the waste products from the blood pass into the dialysing fluid by diffusion. The purified blood is pumped back into the patient. This is similar to the function of the kidney, but different since there is no re-absorption involved.",
       "hint": "How does an artificial kidney clean the blood, and how does that differ from a real kidney?",
       "probe": "Explain how hemodialysis works and how it differs from the working of a kidney.",
@@ -5571,7 +6796,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ak_need",
-              "criterion": "States that when kidneys fail, poisonous wastes accumulate in the body, so an artificial kidney can be used to remove nitrogenous waste products from the blood by dialysis.",
+              "criterion": "States that when kidneys fail an artificial kidney removes the waste from the blood; this is dialysis.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can people with failed kidneys need a machine, and what does it remove?",
@@ -5619,7 +6844,7 @@
           "checks": [
             {
               "id": "chk_sci10c5_ak_work",
-              "criterion": "States that in dialysis blood passes through tubes with a semi-permeable lining in dialysing fluid, wastes diffuse into the fluid, which has the same osmotic pressure as blood but no nitrogenous wastes, and the purified blood is pumped back.",
+              "criterion": "States that in dialysis blood flows through tubes in a fluid, the wastes pass into the fluid, and the clean blood goes back.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does the cleaning fluid in the machine differ from blood, and how do the wastes move?",
@@ -5637,6 +6862,27 @@
                     ],
                     [
                       "blood"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "dialys*"
+                    ],
+                    [
+                      "fluid"
+                    ],
+                    [
+                      "goe"
+                    ],
+                    [
+                      "clean"
+                    ],
+                    [
+                      "tube"
                     ]
                   ],
                   "lemma": true,
@@ -5734,7 +6980,7 @@
       "sourcePages": [
         98
       ],
-      "conceptHash": "80eea3d720efea0d35a59deffee51d0ec73eafa59615429a6ee3ea9c380c8469",
+      "conceptHash": "9c727855a6c7f8a5aa479d164cf7b6578f9afcb5f83f8281d888cf4ce44ff1fb",
       "cardText": "Plants use completely different strategies for excretion than those of animals. Oxygen itself can be thought of as a waste product generated during photosynthesis. Plants can get rid of excess water by transpiration. For other wastes, plants use the fact that many of their tissues consist of dead cells and that they can even lose some parts such as leaves. Many plant waste products are stored in cellular vacuoles. Waste products may be stored in leaves that fall off. Other waste products are stored as resins and gums, especially in old xylem. Plants also excrete some waste substances into the soil around them.",
       "hint": "How do plants get rid of waste without kidneys?",
       "probe": "Describe the methods plants use to get rid of excretory products.",
@@ -5766,7 +7012,31 @@
               "criterion": "States that plants use different strategies from animals: oxygen from photosynthesis can be thought of as a waste, and excess water is lost by transpiration.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do plants get rid of waste without kidneys?"
+              "followUp": "How do plants get rid of waste without kidneys?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "strate*"
+                    ],
+                    [
+                      "photos*"
+                    ],
+                    [
+                      "lost"
+                    ],
+                    [
+                      "excess*"
+                    ],
+                    [
+                      "waste"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -5793,10 +7063,27 @@
           "checks": [
             {
               "id": "chk_sci10c5_pe_store",
-              "criterion": "States that plants store waste products in cellular vacuoles, in leaves that fall off, and as resins and gums in old xylem, using their dead cells and ability to lose parts such as leaves.",
+              "criterion": "States that plants store waste in places such as falling leaves, vacuoles, gums or resins.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Where do plants keep waste products, and what happens to some of them in leaves?"
+              "followUp": "Where do plants keep waste products, and what happens to some of them in leaves?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "plant"
+                    ],
+                    [
+                      "store"
+                    ],
+                    [
+                      "waste"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

@@ -163,7 +163,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_unfair_market",
-                    "criterion": "Explains that markets are unfair when producers are few and powerful while consumers buy in small amounts and are scattered.",
+                    "criterion": "States that markets are unfair when producers are few and powerful and consumers are many, small and scattered.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -311,7 +311,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_movement_why",
-                    "criterion": "Explains that the consumer movement arose from consumers' dissatisfaction with unfair practices by sellers, when there was no legal system to protect them.",
+                    "criterion": "States that the consumer movement began because consumers were unhappy with unfair sellers and had no law to protect them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -363,7 +363,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_movement_origin",
-                    "criterion": "States that food shortages, hoarding, black marketing and adulteration gave birth to an organised consumer movement in India in the 1960s.",
+                    "criterion": "States that food shortages, hoarding or adulteration started the consumer movement in India in the 1960s.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -413,7 +413,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_copra",
-                    "criterion": "States that the Indian government enacted the Consumer Protection Act 1986 (COPRA), amended in 2019.",
+                    "criterion": "States that India made the Consumer Protection Act, COPRA, in 1986.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -458,13 +458,59 @@
                     "id": "chk_eco5_un_guidelines",
                     "criterion": "Mentions the UN Guidelines for Consumer Protection adopted in 1985.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "guidel*"
+                          ],
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "protec*"
+                          ],
+                          [
+                            "adopte*"
+                          ],
+                          [
+                            "1985"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco5_consumers_international",
                     "criterion": "Mentions Consumers International as an umbrella body of over 200 organisations from over 100 countries.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "200"
+                          ],
+                          [
+                            "100"
+                          ],
+                          [
+                            "umbrel*"
+                          ],
+                          [
+                            "intern*"
+                          ],
+                          [
+                            "consum*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -533,7 +579,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_right_to_safety",
-                    "criterion": "Explains the right to safety: consumers have the right to be protected against goods and services that are hazardous to life and property.",
+                    "criterion": "States that consumers have the right to be protected from goods and services that are dangerous to life.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -550,6 +596,27 @@
                           ],
                           [
                             "proper*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "danger*"
+                          ],
+                          [
+                            "servic*"
+                          ],
+                          [
+                            "right"
+                          ],
+                          [
+                            "protec*"
                           ]
                         ],
                         "lemma": true,
@@ -584,9 +651,32 @@
                 "checks": [
                   {
                     "id": "chk_eco5_reji_case",
-                    "criterion": "Describes Reji Mathew's case: crippled by improper anaesthesia, the National Commission held the hospital responsible for medical negligence and ordered compensation.",
+                    "criterion": "States that in Reji's case the hospital was held responsible for carelessness and had to pay compensation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "reji"
+                          ],
+                          [
+                            "compen*"
+                          ],
+                          [
+                            "carele*"
+                          ],
+                          [
+                            "hospit*"
+                          ],
+                          [
+                            "held"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -669,9 +759,33 @@
                 "checks": [
                   {
                     "id": "chk_eco5_right_to_info",
-                    "criterion": "Explains the right to information: consumers have the right to be informed about the particulars of goods they buy, such as ingredients, price, batch number, date of manufacture and expiry date.",
+                    "criterion": "Explains that consumers have the right to know the details of what they buy, such as ingredients, price or expiry date.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "detail*"
+                          ],
+                          [
+                            "know"
+                          ],
+                          [
+                            "buy",
+                            "buie"
+                          ],
+                          [
+                            "what"
+                          ],
+                          [
+                            "consum*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -694,7 +808,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_complain_replace",
-                    "criterion": "Explains that with this information consumers can complain and ask for compensation or replacement if a product is defective.",
+                    "criterion": "States that with the information on a product consumers can complain and ask for their money or a replacement if it is bad.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -716,6 +830,30 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "compla*"
+                          ],
+                          [
+                            "bad"
+                          ],
+                          [
+                            "ask"
+                          ],
+                          [
+                            "replac*"
+                          ],
+                          [
+                            "money",
+                            "moneie",
+                            "a"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
@@ -838,7 +976,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_abirami",
-                    "criterion": "Describes Abirami's case: denied a refund after leaving a coaching course, the Consumer Commission ordered a refund because she had the right to choose.",
+                    "criterion": "States that in Abirami's case the consumer commission ordered the coaching centre to refund her fee.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -852,6 +990,27 @@
                           ],
                           [
                             "course*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "abiram*"
+                          ],
+                          [
+                            "coachi*"
+                          ],
+                          [
+                            "refund*"
+                          ],
+                          [
+                            "ordere*"
+                          ],
+                          [
+                            "fee"
                           ]
                         ],
                         "lemma": true,
@@ -880,7 +1039,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_right_to_choose",
-                    "criterion": "Explains the right to choose: every consumer can choose whether to continue receiving a service and cannot be forced to buy things they do not want.",
+                    "criterion": "Explains that a consumer can choose whether to take a good or service and cannot be forced to buy something.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -976,7 +1135,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_right_redressal",
-                    "criterion": "Explains the right to seek redressal against unfair trade practices, including compensation depending on the degree of damage.",
+                    "criterion": "States that consumers have the right to complain and get compensation when they are cheated.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -998,6 +1157,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "right"
+                          ],
+                          [
+                            "compla*"
+                          ],
+                          [
+                            "compen*"
+                          ],
+                          [
+                            "cheate*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1027,7 +1208,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_file_complaint",
-                    "criterion": "Explains that a consumer can file a complaint before the consumer forum or commission on their own, with or without a lawyer (for example Prakash's case).",
+                    "criterion": "Explains that a consumer can file a complaint in the consumer commission on their own, even without a lawyer.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1111,7 +1292,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_protection_councils",
-                    "criterion": "Explains that consumer forums or protection councils are voluntary organisations that guide consumers on filing cases and represent them in the commissions.",
+                    "criterion": "States that consumer forums are voluntary groups that help consumers with their cases.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1133,6 +1314,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "forum"
+                          ],
+                          [
+                            "volunt*"
+                          ],
+                          [
+                            "group"
+                          ],
+                          [
+                            "case"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1209,7 +1412,30 @@
                     "id": "chk_eco5_right_represent",
                     "criterion": "States that COPRA gives consumers the right to represent in the Consumer Disputes Redressal Commissions.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "copra"
+                          ],
+                          [
+                            "redres*"
+                          ],
+                          [
+                            "disput*"
+                          ],
+                          [
+                            "commis*"
+                          ],
+                          [
+                            "consum*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1327,7 +1553,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_logos",
-                    "criterion": "Explains that logos like ISI, Agmark and Hallmark assure consumers of quality, since producers may use them only if they follow quality standards.",
+                    "criterion": "States that a logo such as ISI, Agmark or Hallmark shows that the product has good quality.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1353,7 +1579,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_mandatory_products",
-                    "criterion": "Explains that following standards is not compulsory for all producers, but certification is mandatory for products affecting health and safety or of mass consumption (LPG cylinders, food colours, cement, packaged drinking water).",
+                    "criterion": "Explains that certification is compulsory for goods that affect health and safety, such as LPG cylinders, but not for all goods.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1434,7 +1660,24 @@
                     "id": "chk_eco5_consumers_day",
                     "criterion": "Mentions that 24 December is observed as National Consumers' Day, when COPRA was enacted in 1986.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "24"
+                          ],
+                          [
+                            "1986"
+                          ],
+                          [
+                            "copra"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco5_consumer_groups",
@@ -1463,7 +1706,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_redressal_problems",
-                    "criterion": "Names problems of the consumer redressal process: cumbersome, expensive and time consuming, needing lawyers, no cash memos as evidence, or mostly small retail sales.",
+                    "criterion": "Names problems of the consumer court process, such as it takes time, costs money, needs a lawyer or there is no bill.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1485,6 +1728,25 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "proble*"
+                          ],
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "court"
+                          ],
+                          [
+                            "proces*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1513,19 +1775,87 @@
                     "id": "chk_eco5_copra_2019_internet",
                     "criterion": "Mentions that the 2019 amendment of COPRA includes buying through the internet.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "2019"
+                          ],
+                          [
+                            "amendm*"
+                          ],
+                          [
+                            "copra"
+                          ],
+                          [
+                            "buying*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco5_copra_2019_penalty",
                     "criterion": "Mentions that under the 2019 amendment, service providers or manufacturers can be penalised or imprisoned for deficient service or defective products.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "2019"
+                          ],
+                          [
+                            "penali*",
+                            "impris*"
+                          ],
+                          [
+                            "amendm*"
+                          ],
+                          [
+                            "defici*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco5_mediation",
                     "criterion": "Mentions that settlement through a mediator is now encouraged at all three tiers of consumer commissions.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "three",
+                            "3"
+                          ],
+                          [
+                            "mediat*"
+                          ],
+                          [
+                            "tier"
+                          ],
+                          [
+                            "encour*"
+                          ],
+                          [
+                            "commis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1549,7 +1879,7 @@
                 "checks": [
                   {
                     "id": "chk_eco5_active_involvement",
-                    "criterion": "Concludes that consumer awareness is spreading slowly, and consumer movements can be effective only with consumers' active involvement and participation.",
+                    "criterion": "States that the consumer movement can work only if consumers take part actively.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1566,6 +1896,28 @@
                           ],
                           [
                             "spread*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "active*"
+                          ],
+                          [
+                            "consum*"
+                          ],
+                          [
+                            "take"
+                          ],
+                          [
+                            "work"
                           ]
                         ],
                         "lemma": true,

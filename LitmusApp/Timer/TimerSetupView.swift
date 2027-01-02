@@ -168,7 +168,13 @@ public struct TimerSetupView: View {
     /// Regular width (iPad) keeps the Figma layout exactly.
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    private var isCompact: Bool { sizeClass == .compact }
+    /// A large iPhone held sideways (Air, Plus, Pro Max) has a regular width but is as low as any other iPhone: the iPad card
+    /// does not fit there, so it gets the phone layout too
+    private var isCompact: Bool { sizeClass == .compact || (verticalSizeClass == .compact && !isDuo) }
+    /// An iPhone on its side
+    private var isSideways: Bool { verticalSizeClass == .compact && isCompact && !isDuo }
+    /// The tyre in each box
+    private var badgeSize: CGFloat { isDuo ? 56 : isSideways ? 64 : 80 }
     /// The Duo's screens are wide and short, so its tiles are square, with a smaller badge and tighter spacing
     private var isDuo: Bool { DeviceKind.isDuo }
     /// An iPad held upright, where five boxes in one row are too narrow to be squarish
@@ -248,7 +254,8 @@ public struct TimerSetupView: View {
             if !isCompact { Spacer(minLength: 56) }
 
             // Main Figma 589:4885 Card
-            VStack(alignment: .leading, spacing: 32) {
+            // Sideways a phone is short, so the rows stand closer: everything down to Begin shows above the tab bar
+            VStack(alignment: .leading, spacing: isSideways ? 14 : 32) {
                 // Header: Choose Your Timer
                 if isCompact {
                     Text("\(Text("Choose Your ").foregroundStyle(Color.white))\(Text("Timer").foregroundStyle(AppTheme.focusGold))")
@@ -276,26 +283,37 @@ public struct TimerSetupView: View {
                     let topicRow = isDuo && isCompact && verticalSizeClass != .compact
                         ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 12))
                     topicRow {
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        HStack(spacing: isCompact ? 12 : 10) {
                             Image(systemName: "book.fill")
                                 .foregroundStyle(AppTheme.focusGold)
-                            // One line on iPad, like the "No topic chosen" pill, so the page does not move when a topic is chosen (a long
-                            // topic shrinks a little first). On a phone a long topic wraps onto as many lines as it needs, never cut
-                            // off with dots, and the pill grows with it.
-                            Text("\(Text("Studying  ").foregroundStyle(Color(white: 0.75)))\(Text(topicTitle).foregroundStyle(AppTheme.focusGold))")
-                                // The Duo wraps too: open, one line still cut a long topic off
-                                .lineLimit(isCompact || isDuo ? nil : 1)
-                                .minimumScaleFactor(isCompact || isDuo ? 1 : 0.7)
-                                .truncationMode(.tail)
-                                .fixedSize(horizontal: false, vertical: isCompact || isDuo)
-                                .multilineTextAlignment(.leading)
+                            let line = Text("\(Text("Studying  ").foregroundStyle(Color(white: 0.75)))\(Text(topicTitle).foregroundStyle(AppTheme.focusGold))")
+                            if isCompact || isDuo {
+                                // One line when the topic fits beside "Studying". A longer one gets the pill's whole width under a small
+                                // "Studying", on as many lines as it needs, never cut off with dots; the pill grows with it
+                                ViewThatFits(in: .horizontal) {
+                                    line.lineLimit(1)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("Studying")
+                                            .scaledFont(size: 14, weight: .medium)
+                                            .foregroundStyle(Color(white: 0.75))
+                                        Text(topicTitle)
+                                            .foregroundStyle(AppTheme.focusGold)
+                                            .multilineTextAlignment(.leading)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                            } else {
+                                // One line on iPad, like the "No topic chosen" pill, so the page does not move when a topic is chosen
+                                // (a long topic shrinks a little first)
+                                line.lineLimit(1).minimumScaleFactor(0.7).truncationMode(.tail)
+                            }
                         }
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel("Studying \(topicTitle)")
                         .frame(maxWidth: isCompact ? .infinity : nil, alignment: .leading)
                         .modifier(TrailingRemoveButton(remove: onRemoveTopic, size: isCompact ? 52 : 44))
-                        .scaledFont(size: isCompact ? 16 : 22, weight: .semibold)
-                        .padding(.leading, 20)
+                        .scaledFont(size: isCompact ? 17 : 22, weight: .semibold)
+                        .padding(.leading, isCompact ? 16 : 20)
                         .padding(.trailing, onRemoveTopic == nil ? 20 : 4)
                         .padding(.vertical, 10)
                         // As tall as the "No topic chosen" pill on a phone, so picking a topic does not move the page
@@ -321,22 +339,22 @@ public struct TimerSetupView: View {
                             .opacity(CoachDemo.isRunning ? 0.4 : 1)
                         }
                     }
-                    .padding(.top, -16)
+                    .padding(.top, isSideways ? 0 : -16)
                 } else if let onChooseTopic {
                     // No topic yet: say so here, with the way to pick one
                     Button(action: onChooseTopic) {
                         noTopicPill
                     }
                     .buttonStyle(.pressSpring)
-                    .padding(.top, -16)
+                    .padding(.top, isSideways ? 0 : -16)
                     .accessibilityLabel("No topic chosen. Choose a topic")
                 }
 
                 // The four presets and Custom Timer
                 if usesGrid {
                     // The same boxes as on iPad, in a grid: two across in portrait, four across in landscape
-                    // (five choices, so the last row is only partly filled)
-                    let across = !isCompact ? 3 : verticalSizeClass == .compact ? 4 : 2
+                    // (five choices, so the last row is only partly filled), and all five on an iPhone in landscape
+                    let across = !isCompact ? 3 : isSideways ? 5 : verticalSizeClass == .compact ? 4 : 2
                     let tiles: [AnyView] = presets.map { AnyView(presetCard($0)) } + [AnyView(customCard)]
                     // The Duo keeps one gap both ways between its boxes
                     Grid(horizontalSpacing: 14, verticalSpacing: isDuo ? 14 : 22) {
@@ -437,7 +455,7 @@ public struct TimerSetupView: View {
                     Spacer()
                 }
                 // On a phone the buttons sit close under the last tile (the stack's own 32 pt gap is pulled in to 16)
-                .padding(.top, isCompact ? -16 : 8)
+                .padding(.top, isSideways ? 0 : isCompact ? -16 : 8)
             }
             .haptic(.selection, trigger: selectedTyre)
             .modifier(TimerCardChrome(enabled: !isCompact))
@@ -447,7 +465,8 @@ public struct TimerSetupView: View {
             if !isCompact { Spacer() }
         }
         // A phone's page starts under the top buttons and runs down, instead of floating in the middle
-        .padding(.top, isCompact ? 8 : 0)
+        // Sideways the heading stands level with the settings button beside it
+        .padding(.top, isSideways ? 6 : isCompact ? 8 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(.horizontal, isCompact ? 4 : isDuo ? 12 : 24)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bodyWidth = $0 }
@@ -648,9 +667,9 @@ public struct TimerSetupView: View {
         } label: {
             VStack(spacing: isDuo ? 8 : isCompact ? 12 : 14) {
                 Image(systemName: "timer")
-                    .font(.system(size: isDuo ? 40 : 52, weight: .medium))
+                    .font(.system(size: isDuo ? 40 : isSideways ? 44 : 52, weight: .medium))
                     .foregroundStyle(AppTheme.focusGold)
-                    .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
+                    .frame(width: badgeSize, height: badgeSize)
                     .scaleEffect(isCustom && !reduceMotion ? 1.06 : 1.0)
                     .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isCustom)
                     .padding(.top, isDuo ? 0 : isCompact ? 4 : 8)
@@ -732,8 +751,8 @@ public struct TimerSetupView: View {
                 }
                 .scaleEffect(isSelected && !reduceMotion ? 1.06 : 1.0)
                 .animation(reduceMotion ? nil : AppMotionSystem.snappy, value: isSelected)
-                .scaleEffect(isDuo ? 0.7 : 1)
-                .frame(width: isDuo ? 56 : 80, height: isDuo ? 56 : 80)
+                .scaleEffect(badgeSize / 80)
+                .frame(width: badgeSize, height: badgeSize)
                 .padding(.top, isDuo ? 0 : isCompact ? 4 : 8)
 
                 // Duration & Subtitle

@@ -4,6 +4,12 @@
   python3 -I Tools/derive_phrasings.py candidates OUT.json     # writes candidates (rule + positive and negative texts)
   Tools/model_experiments/run.sh gate  (GATE_IN=OUT.json GATE_OUT=GATE.json)   # tests each rule with the app's matcher
   python3 -I Tools/derive_phrasings.py apply OUT.json GATE.json                # writes the rules that passed into the sources
+  python3 -I Tools/derive_phrasings.py plain OUT.json                          # the same, for checks written in plain words
+
+Plain checks: the criterion is already in everyday words, so its anchors are its own content words (3 to 5, at least one from
+each part), and no textbook sentence is needed. A check gets one when it has no rule, or when its rule came from an earlier
+wording of the check and no longer fits it; the new rule is added beside the old one, so the textbook's words still count.
+Their gate also uses every answer in Tools/model_experiments that is known to leave the check's idea out or to get it wrong.
 
 How a rule is derived: the check's criterion gives the words of the idea; only words that also occur in the key point's
 textbook sentence count; the 3 or 4 rarest of them across the whole curriculum become anchor groups (a word stem plus "*",
@@ -43,6 +49,7 @@ def phrase_alts(w):
     singular written as "party" or "wish" would miss its own plural; the alternatives cover exactly that and nothing looser.
     Words longer than 5 letters keep the 6-letter prefix. No app code is involved."""
     if w.isdigit(): return [w]
+    if len(w) == 6 and w.endswith("y"): return [w + "*", w[:-1] + "ie"]   # policy, policies
     if len(w) > 5: return [w[:6] + "*"]
     alts = [w]
     if w.endswith("y"): alts.append(w[:-1] + "ie")
@@ -171,6 +178,95 @@ def candidates(upgrade=False):
     print("candidates", len(out), "skipped", skipped, file=sys.stderr)
     return out
 
+PLAIN_STOP = (STOP - {"most", "more", "only", "both", "same", "first", "less", "few", "each", "one"}) | set(
+    "people thing person lot some get got become became still because like place".split())
+PLAIN_KEEP = set("""most more only both same less few least high low higher lower first last before after increase decrease rise fall large small
+big one two three four five six seven eight nine ten half""".split())
+NEGATION = r"\b(not|no|never|without|nor|neither|cannot|none|nobody|nothing|hardly|unlike|instead)\b|n't"
+PLAIN_MAX = 5
+DIGITS = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}   # "2 protons" is "two protons"
+
+
+def plain_rule(criterion, df):
+    """Anchors from the check's own words, or None: negations, examples, and claims of many parts are left to the model."""
+    claim = claim_text(criterion)
+    if claim is None or re.search(NEGATION, claim, re.I): return None
+    claim = re.sub(r"^\s*(States|Explains|Mentions|Describes|Gives|Names|Defines|Identifies|Notes|Says)\s*(that\b|how\b|why\b|as\b)?", "", claim)
+    either = {}   # "pesticides or fertilisers": the first word stands for the group, and any of its words will do
+    def one_of(m):
+        ws = [norm(w) for w in re.findall(r"[a-z0-9]+", m.group(0).lower()) if w != "or"]
+        either[ws[0]] = ws
+        return ws[0]
+    claim = re.sub(r"\b(?:[\w-]+, )*[\w-]+,? or [\w-]+\b", one_of, claim)
+    found = []
+    for w in map(norm, words(claim)):
+        if (w in PLAIN_STOP and w not in PLAIN_KEEP) or (len(w) < 3 and not w.isdigit()): continue
+        if w[:6] not in [x[:6] for x in found]: found.append(w)
+    if len(found) < K_MIN: return None
+    if len(found) > PLAIN_MAX:
+        rarest = lambda w: df.get(w[:6], 0)
+        fixed = [w for w in found if w in PLAIN_KEEP or w.isdigit()]   # amounts and directions always have to be said
+        if len(fixed) > PLAIN_MAX - 2: return None
+        chosen = list(fixed)
+        for part in re.split(r"\s*(?:;|:|,|\band\b|\bwhile\b|\bbut\b|\bwhich\b|\bso\b|\bbecause\b)\s*", claim):
+            here = [w for w in map(norm, words(part)) if w in found]
+            if here and not any(w in chosen and w not in fixed for w in here): chosen.append(min(here, key=rarest))
+        if len(chosen) > PLAIN_MAX: return None
+        for w in sorted(found, key=rarest):
+            if len(chosen) >= PLAIN_MAX: break
+            if w not in chosen: chosen.append(w)
+        found = chosen
+    group = lambda w: [p for x in either.get(w, [w]) for y in (x, DIGITS.get(x)) if y for p in phrase_alts(y)]
+    return {"all": [list(dict.fromkeys(group(w))) for w in dict.fromkeys(found)], "lemma": True, "generated": True}
+
+
+def fits(rule, criterion):
+    """Every anchor of the rule is still a word of the check."""
+    stems = [norm(w) for w in words(criterion)]
+    return all(any(s.startswith(p.rstrip("*")) if p.endswith("*") else s == p for p in g for s in stems) for g in rule["all"])
+
+
+def plain_candidates():
+    chapters = [c for c in load() if c[0].startswith(("Class 9", "Class 10"))]   # the classes whose checks are in plain words
+    df = {}
+    for _, d, _ in load():
+        for c in concepts_of(d):
+            for kp in c["keyPoints"]:
+                for s in {norm(w)[:6] for w in words(kp["text"])}: df[s] = df.get(s, 0) + 1
+    unsaid = {}   # (concept, check) -> answers known not to say it
+    for f in sorted(glob.glob(os.path.join(ROOT, "Tools", "model_experiments", "*.json"))):
+        d = json.load(open(f))
+        for a in (d.get("answers", []) if isinstance(d, dict) else d):
+            if isinstance(a, dict) and "text" in a:
+                for i in a.get("unsaid") or []: unsaid.setdefault((a.get("conceptId"), i), []).append(a["text"])
+    every = [kp["text"] for _, d, _ in chapters for c in concepts_of(d) for kp in c["keyPoints"]]
+    cross = every[:: max(1, len(every) // 40)]
+    out = []
+    for fn, d, _ in chapters:
+        cons = list(concepts_of(d))
+        for c in cons:
+            other = [kp["text"] for o in cons if o is not c for kp in o["keyPoints"]]
+            other = other[:: max(1, len(other) // 40)]
+            checks = [x for kp in c["keyPoints"] for x in kp["assessment"]["checks"]]
+            for kp in c["keyPoints"]:
+                # "any two of these": its checks are not marked required one by one, yet they decide the point
+                anyOf = kp["assessment"].get("passRule", "").startswith(("minCount", "anyOf")) and kp["assessment"]["passRule"] != "minCount:0"
+                for chk in kp["assessment"]["checks"]:
+                    old = chk.get("acceptedPhrasings") or []
+                    if not (chk.get("isRequired") or anyOf) or any(not r.get("generated") for r in old): continue
+                    if any(fits(r, chk["criterion"]) for r in old): continue
+                    rule = plain_rule(chk["criterion"], df)
+                    if not rule: continue
+                    negatives = ([m["wrong"] for m in c.get("misconceptions", [])] + other + cross
+                                 + [k["text"] for k in c["keyPoints"] if k is not kp and k["text"] != kp["text"]]
+                                 + [x["criterion"] for x in checks if x["id"] != chk["id"]] + unsaid.get((c["conceptId"], chk["id"]), []))
+                    # a rule is only read in a sentence with a verb, which a criterion on its own is not always
+                    out.append({"file": fn, "id": chk["id"], "rule": rule, "add": True, "replace": bool(old),
+                                "positives": ["We learn that " + re.sub(r"^\s*\w+s\s*(that|how|why|as)?\s*", "", chk["criterion"])], "negatives": negatives,
+                                "hasMisconceptions": bool(kp["assessment"].get("misconceptionIds"))})
+    print("candidates", len(out), file=sys.stderr)
+    return out
+
 def indent_block(text, indent):
     return "\n".join((indent + l if i else l) for i, l in enumerate(text.split("\n")))
 
@@ -193,8 +289,8 @@ def apply(cand_path, gate_path):
         for c in items:
             rule = dict(c["rule"])
             if c["hasMisconceptions"]:
-                rule["note"] = ("Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's "
-                                "sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts.")
+                rule["note"] = ("Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the "
+                                + ("check's own claim" if c.get("add") else "key point's sentence") + " and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts.")
             if c.get("replace"):
                 i = text.find('"id": "%s"' % c["id"])
                 a = text.find('"acceptedPhrasings": [', i) if i >= 0 else -1
@@ -206,7 +302,8 @@ def apply(cand_path, gate_path):
                         depth -= 1
                         if depth == 0: en = k + 1; break
                 ind = re.search(r'\n( *)$', text[:a]).group(1)
-                text = text[:st] + indent_block(json.dumps([rule], indent=2, ensure_ascii=False), ind) + text[en:]
+                kept = json.loads(text[st:en]) if c.get("add") else []
+                text = text[:st] + indent_block(json.dumps(kept + [rule], indent=2, ensure_ascii=False), ind) + text[en:]
                 total += 1
                 continue
             pat = re.compile(r'(\n( +)"id": "%s",\n(?:.*\n)*?\2"lexical": "(?:never|evidence)")(\n|,\n\2"followUp": "[^"]*"\n)' % re.escape(c["id"]))
@@ -240,7 +337,7 @@ def strip_generated():
                     depth -= 1
                     if depth == 0: en = k + 1; break
             block = text[st:en]
-            if '"generated": true' in block and block.count('"all"') == 1:
+            if all(r.get("generated") for r in json.loads(block)):
                 out.append(text[pos:m.start()]); pos = en; removed += 1
         out.append(text[pos:]); new = "".join(out)
         json.loads(new)
@@ -250,6 +347,8 @@ def strip_generated():
 if __name__ == "__main__":
     if sys.argv[1] == "candidates":
         json.dump(candidates(upgrade=len(sys.argv) > 3 and sys.argv[3] == "upgrade"), open(sys.argv[2], "w"))
+    elif sys.argv[1] == "plain":
+        json.dump(plain_candidates(), open(sys.argv[2], "w"))
     elif sys.argv[1] == "strip":
         strip_generated()
     elif sys.argv[1] == "apply":

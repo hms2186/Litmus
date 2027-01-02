@@ -107,8 +107,8 @@ struct LitmusApp: App {
                 ContentView()
                 #endif
             }
-            // The status bar (time, battery) shows on ordinary screens; an iPad hides it on the full-screen ones, each of
-            // which asks for that itself (see hidesStatusBarOnPad). The iPad's home indicator fades away everywhere.
+            // An iPad shows no status bar (see hidesStatusBarOnPad). Its home indicator fades away too.
+            .hidesStatusBarOnPad()
             .persistentSystemOverlays(UIDevice.current.userInterfaceIdiom == .pad ? .hidden : .automatic)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -162,9 +162,14 @@ extension Notification.Name {
 private struct LaunchScene: View {
     @State private var showSplash = !LaunchContainer.splashShown && !ProcessInfo.processInfo.arguments.contains("-skipSplash")
     /// The dashboard is built only once the animation has fully appeared: building it takes the main thread for a
-    /// while on a device, and the animation would otherwise be skipped past while it waited.
-    @State private var showDashboard = LaunchContainer.splashShown || ProcessInfo.processInfo.arguments.contains("-skipSplash")
+    /// while on a device, and the animation would otherwise be skipped past while it waited. With no animation (iPadOS built
+    /// the window again while the app was in memory) it still waits for the first frame: built inside that frame, the
+    /// dashboard did not redraw when a topic was chosen, and the Timer kept saying "No topic chosen".
+    @State private var showDashboard = false
     @State private var dashboardReady = false
+    /// An iPad opens on plain black for a moment: iPadOS only takes the status bar away once the first frame is drawn, and the
+    /// animation's first frame is a slow one, so the bar would stay in sight until it was done.
+    @State private var firstFrameDrawn = UIDevice.current.userInterfaceIdiom != .pad
     @ObservedObject private var profiles = ProfileStore.shared
 
     var body: some View {
@@ -187,7 +192,7 @@ private struct LaunchScene: View {
                         dashboardReady = true
                     }
             }
-            if showSplash {
+            if showSplash, firstFrameDrawn {
                 LitmusSplashView(onHold: { showDashboard = true }, dashboardReady: $dashboardReady) {
                     showSplash = false
                     LaunchContainer.splashShown = true
@@ -197,13 +202,18 @@ private struct LaunchScene: View {
                         await AppMaintenance.shared.run(container: active, transport: LitmusApp.transport)
                     }
                 }
-                // The status bar stays up through the launch: hidden here, it would come back as Home appears and push the
-                // whole page down
                 .transition(.opacity.animation(.smooth(duration: 0.35)))
                 .zIndex(1)
             }
         }
         .scaledToDevice()
+        }
+        .task {
+            if !firstFrameDrawn {
+                try? await Task.sleep(for: .milliseconds(30))
+                firstFrameDrawn = true
+            }
+            if !showSplash { showDashboard = true }
         }
     }
 }

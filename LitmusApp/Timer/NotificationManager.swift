@@ -4,13 +4,16 @@
 //
 //  | Notification          | Interruption level | Sound                    | Out-of-app action                       |
 //  | Focus Session Complete| time sensitive     | f1_radio_notification    | +5 Min Break                            |
-//  | Daily Study Session   | active             | system default           | Snooze 30 Min                           |
+//  | Time to Study         | active             | system default           | Snooze 30 Min                           |
 //  | Streak at Risk        | active             | system default           | Snooze 1 Hour                           |
 //  | Concept Ready for Rev.| passive            | none                     | Skip for Now                            |
 //
 //  Rules kept here:
 //  - Titles are in title case without punctuation, bodies are one complete sentence, and the app's name is never in either.
-//  - Each kind has one fixed request identifier, so scheduling again replaces what is still waiting instead of stacking.
+//  - Each kind has fixed request identifiers (study reminders have one per time of day), so scheduling again replaces what is
+//    still waiting instead of stacking.
+//  - Study reminders come every 1 to 4 hours through the day, or once a day, and stop for the day once the
+//    daily goal is met (ReminderSchedule.swift).
 //  - Each kind has its own category with a hidden-preview placeholder, so the Lock Screen shows no content when previews
 //    are off. Nothing about marks, scores or attempts is ever in a notification.
 //  - Actions only do something without opening the app (snooze, a break, skip). Tapping a notification opens the screen
@@ -38,18 +41,33 @@ enum NotificationPrefs {
     static func isOn(_ kind: Kind) -> Bool { UserDefaults.standard.object(forKey: kind.rawValue) as? Bool ?? true }
     static func set(_ kind: Kind, _ on: Bool) { UserDefaults.standard.set(on, forKey: kind.rawValue) }
 
+    /// Hours between study reminders (`ReminderInterval`)
+    static let intervalKey = "notif_every_hours"
+    /// Every 4 hours, the gentlest, unless chosen otherwise. Someone who had already picked their own daily time keeps it.
+    static var interval: ReminderInterval {
+        get {
+            if let hours = UserDefaults.standard.object(forKey: intervalKey) as? Int { return ReminderInterval(rawValue: hours) ?? .fourHours }
+            return UserDefaults.standard.object(forKey: dailyTimeKey) == nil ? .fourHours : .daily
+        }
+        set { UserDefaults.standard.set(newValue.rawValue, forKey: intervalKey) }
+    }
+    static func date(minutes: Int) -> Date {
+        Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date()
+    }
+    static func minutes(of date: Date) -> Int {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
+
     static let dailyTimeKey = "notif_daily_minutes"
-    /// The preferred time of the daily reminder, as minutes after midnight. Evening by default.
+    /// The time of the one reminder when they come once a day, as minutes after midnight. Evening by default.
     static var dailyMinutes: Int {
         get { UserDefaults.standard.object(forKey: dailyTimeKey) as? Int ?? 18 * 60 }
         set { UserDefaults.standard.set(min(max(newValue, 0), 24 * 60 - 1), forKey: dailyTimeKey) }
     }
     static var dailyTime: Date {
-        get { Calendar.current.date(bySettingHour: dailyMinutes / 60, minute: dailyMinutes % 60, second: 0, of: Date()) ?? Date() }
-        set {
-            let parts = Calendar.current.dateComponents([.hour, .minute], from: newValue)
-            dailyMinutes = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)
-        }
+        get { date(minutes: dailyMinutes) }
+        set { dailyMinutes = minutes(of: newValue) }
     }
 
     /// A concept the student chose to skip for now: it is not suggested again straight away
@@ -66,6 +84,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     private enum ID {
         static let focus = "litmus.focus.complete"
         static let breakOver = "litmus.break.complete"
+        /// The start of every study reminder's identifier; the time of day follows
         static let daily = "litmus.daily.reminder"
         static let dailySnooze = "litmus.daily.snooze"
         static let streak = "litmus.streak.risk"
@@ -183,21 +202,44 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         await syncConcept()
     }
 
+    /// One repeating calendar request for each time of day. What is no longer wanted is taken away first.
     private func syncDaily() async {
-        guard NotificationPrefs.isOn(.dailyReminder) else {
-            center.removePendingNotificationRequests(withIdentifiers: [ID.daily, ID.dailySnooze]); return
+        var wanted: [UNNotificationRequest] = []
+        if NotificationPrefs.isOn(.dailyReminder) {
+            let interval = NotificationPrefs.interval
+            let calendar = Calendar.current
+            func add(_ minutes: Int, _ suffix: String, repeats: Bool, on day: DateComponents = DateComponents()) {
+                var time = day
+                time.hour = minutes / 60
+                time.minute = minutes % 60
+                wanted.append(UNNotificationRequest(identifier: "\(ID.daily).\(minutes)\(suffix)", content: dailyContent(),
+                                                    trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: repeats)))
+            }
+            if interval == .daily {
+                add(NotificationPrefs.dailyMinutes, "", repeats: true)
+            } else {
+                let plan = ReminderInterval.plan(times: interval.times(),
+                                                 now: NotificationPrefs.minutes(of: Date()),
+                                                 goalMet: StudyProgressManager.shared.goalMetToday)
+                for time in plan.repeating { add(time, "", repeats: true) }
+                for item in plan.dated {
+                    guard let day = calendar.date(byAdding: .day, value: item.daysAhead, to: Date()) else { continue }
+                    add(item.time, ".day\(item.daysAhead)", repeats: false, on: calendar.dateComponents([.year, .month, .day], from: day))
+                }
+            }
+        } else {
+            center.removePendingNotificationRequests(withIdentifiers: [ID.dailySnooze])
         }
-        var time = DateComponents()
-        time.hour = NotificationPrefs.dailyMinutes / 60
-        time.minute = NotificationPrefs.dailyMinutes % 60
-        try? await center.add(UNNotificationRequest(identifier: ID.daily, content: dailyContent(),
-                                                    trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: true)))
+        let keep = Set(wanted.map(\.identifier))
+        let waiting = await center.pendingNotificationRequests().map(\.identifier)
+        center.removePendingNotificationRequests(withIdentifiers: waiting.filter { $0.hasPrefix(ID.daily) && !keep.contains($0) })
+        for request in wanted { try? await center.add(request) }
     }
 
     private func dailyContent() -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
-        content.title = "Daily Study Session"
-        content.body = "Your scheduled study window is open for today."
+        content.title = "Time to Study"
+        content.body = "A short session now counts toward today’s goal."
         content.sound = .default
         content.interruptionLevel = .active
         content.categoryIdentifier = Category.daily

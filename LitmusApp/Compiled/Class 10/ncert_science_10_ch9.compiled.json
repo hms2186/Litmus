@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch9.json",
-  "sourceSha256": "e1279fbd72b95a1d41de7f0dd96790a0a7aa7a287ac134df014db9e732551e8f",
+  "sourceSha256": "093324781a5e13941112691caa3dcb34ffc57cb823cebf409bb5174abe6f88fe",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -62,7 +62,7 @@
         134,
         135
       ],
-      "conceptHash": "fd772f02cfe93d3a1a419fc1b21eb4cd8f91354062a419b153b7322bd05b934c",
+      "conceptHash": "b473308d440f471d8832baee88012aa22b366572f1a4917f9e2c6820875c207b",
       "cardText": "An object reflects light that falls on it, and when this reflected light is received by our eyes we see the object. A highly polished surface, such as a mirror, reflects most of the light falling on it. The laws of reflection are: the angle of incidence is equal to the angle of reflection, and the incident ray, the normal to the mirror at the point of incidence and the reflected ray all lie in the same plane. These laws apply to all types of reflecting surfaces, including spherical surfaces. The image formed by a plane mirror is always virtual and erect, the same size as the object, as far behind the mirror as the object is in front of it, and laterally inverted.",
       "hint": "State the two laws of reflection and the properties of the image in a plane mirror.",
       "probe": "Explain the laws of reflection and describe the image formed by a plane mirror.",
@@ -91,7 +91,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_rl_laws",
-              "criterion": "States both laws of reflection: the angle of incidence equals the angle of reflection, and the incident ray, normal and reflected ray lie in the same plane; they apply to all reflecting surfaces.",
+              "criterion": "States both laws of reflection: the angle of incidence equals the angle of reflection, and the two rays and the normal are in one plane.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "When a ray of light bounces off a polished surface, what can you say about the angles it makes and about the three lines involved?"
@@ -119,7 +119,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_rl_plane",
-              "criterion": "Describes the plane-mirror image as virtual, erect, the same size as the object, as far behind the mirror as the object is in front, and laterally inverted.",
+              "criterion": "States that a plane mirror's image is virtual, upright, the same size and as far behind the mirror as the object is in front.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Look at your reflection in a flat mirror and describe it: its size, its distance, its orientation and whether it can be caught on a screen.",
@@ -134,6 +134,27 @@
                     ],
                     [
                       "invert*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "same"
+                    ],
+                    [
+                      "virtua*"
+                    ],
+                    [
+                      "uprigh*"
+                    ],
+                    [
+                      "size"
+                    ],
+                    [
+                      "front"
                     ]
                   ],
                   "lemma": true,
@@ -205,7 +226,7 @@
         135,
         136
       ],
-      "conceptHash": "5d907c70e9a83567c96d5b3bb42146cfa1e56fdeda7d59acb9c0a268b0d1b58c",
+      "conceptHash": "69085e60f2f19fe78434ab2823e48abc32f6b7b5ffe040261954b9105b537911",
       "cardText": "Mirrors whose reflecting surfaces are spherical are called spherical mirrors. If the reflecting surface is curved inwards, facing the centre of the sphere, it is a concave mirror; if curved outwards, a convex mirror. The centre of the reflecting surface is the pole P. The reflecting surface forms part of a sphere whose centre, C, is the centre of curvature; it is not part of the mirror, lies in front of a concave mirror and behind a convex mirror. The radius of that sphere is the radius of curvature R, equal to PC. The straight line through the pole and the centre of curvature is the principal axis, normal to the mirror at its pole.",
       "hint": "What are the pole, centre of curvature, radius of curvature and principal axis of a spherical mirror?",
       "probe": "Explain the difference between concave and convex mirrors and define pole, centre of curvature, radius of curvature and principal axis.",
@@ -233,7 +254,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_sm_types",
-              "criterion": "Defines a concave mirror (reflecting surface curved inwards) and a convex mirror (curved outwards) as spherical mirrors.",
+              "criterion": "States that a concave mirror curves inwards and a convex mirror curves outwards.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How can you tell an inward-curved mirror from an outward-curved one by looking at its reflecting surface?",
@@ -251,6 +272,27 @@
                     ],
                     [
                       "concav*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "inward*"
+                    ],
+                    [
+                      "outwar*"
+                    ],
+                    [
+                      "curve"
+                    ],
+                    [
+                      "concav*"
+                    ],
+                    [
+                      "convex*"
                     ]
                   ],
                   "lemma": true,
@@ -282,10 +324,34 @@
           "checks": [
             {
               "id": "chk_sci10c9_sm_terms",
-              "criterion": "Defines the pole (centre of the reflecting surface), centre of curvature (centre of the sphere, outside the mirror), radius of curvature (PC) and principal axis (line through P and C, normal at the pole).",
+              "criterion": "States what the pole and the centre of curvature of a mirror are, and that the principal axis is the line through them.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Name the point on the mirror, the point of the sphere it came from, the distance between them and the line joining them."
+              "followUp": "Name the point on the mirror, the point of the sphere it came from, the distance between them and the line joining them.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "pole"
+                    ],
+                    [
+                      "curvat*"
+                    ],
+                    [
+                      "axi"
+                    ],
+                    [
+                      "mirror*"
+                    ],
+                    [
+                      "princi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -353,7 +419,7 @@
         136,
         137
       ],
-      "conceptHash": "e5a455ac05eb204ac55cf0819920bf5e7961990c8224a556701180dcc88cda25",
+      "conceptHash": "0d1107e08798b9918e2bd30b7b26c0f5bee8f824da126c33237fabe02fedeca5",
       "cardText": "Sunlight directed by a concave mirror onto paper converges to a sharp, bright spot, the focus, and the heat can ignite the paper. Rays parallel to the principal axis, after reflection from a concave mirror, meet at a point on the axis called the principal focus. For a convex mirror the reflected rays appear to come from a point on the axis, the principal focus. The principal focus is F, and the distance between the pole and the principal focus is the focal length f. The diameter of the reflecting surface is its aperture. For spherical mirrors of small aperture, the radius of curvature is twice the focal length, R = 2f, so the principal focus lies midway between the pole and the centre of curvature.",
       "hint": "Where is the principal focus of a concave and a convex mirror and how are f and R related?",
       "probe": "Explain the principal focus and focal length of a spherical mirror and the relation between R and f.",
@@ -382,10 +448,34 @@
           "checks": [
             {
               "id": "chk_sci10c9_pf_focus",
-              "criterion": "States that parallel rays meet at the principal focus after reflection from a concave mirror and appear to come from it for a convex mirror, and that the pole-to-focus distance is the focal length.",
+              "criterion": "States that parallel rays meet at the focus of a concave mirror, and seem to come from the focus of a convex mirror.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Parallel sunrays hit a concave mirror and a convex mirror. Describe what becomes of the reflected rays in each case."
+              "followUp": "Parallel sunrays hit a concave mirror and a convex mirror. Describe what becomes of the reflected rays in each case.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "focu"
+                    ],
+                    [
+                      "seem"
+                    ],
+                    [
+                      "concav*"
+                    ],
+                    [
+                      "convex*"
+                    ],
+                    [
+                      "parall*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -412,7 +502,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_pf_r2f",
-              "criterion": "States that for spherical mirrors of small aperture the radius of curvature is twice the focal length (R = 2f), so the principal focus lies midway between the pole and the centre of curvature.",
+              "criterion": "States that the radius of curvature is twice the focal length, R = 2f.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "If a mirror's sphere has a known radius, how do you get its focal length and where is the focus?",
@@ -502,7 +592,7 @@
         138,
         140
       ],
-      "conceptHash": "d5b30d73dabc07dcd79c8b195ad1fba4205e4cd7b12ae6c9d828cea652eee8ab",
+      "conceptHash": "87227276dc94d7105ce5386cd50ef30a1215f3cbef218b30c32edc0f78421912",
       "cardText": "The nature, position and size of the image formed by a concave mirror depend on the position of the object in relation to the points P, F and C. The image is real for some positions and virtual for one other. It is magnified, reduced or the same size depending on the position. A real, inverted image forms when the object is beyond C (diminished, between F and C), at C (same size, at C), or between C and F (enlarged, beyond C). At infinity the image is highly diminished and point-sized at F. When the object is at F, the image is at infinity. Only when the object is between P and F is the image virtual, erect, enlarged and behind the mirror. Concave mirrors are used in torches, headlights, shaving mirrors, dentists' mirrors and solar furnaces.",
       "hint": "How do the position, size and nature of the image change as an object moves towards a concave mirror?",
       "probe": "Explain how the image formed by a concave mirror depends on the position of the object, and give uses of concave mirrors.",
@@ -530,7 +620,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_cm_position",
-              "criterion": "States that the nature, position and size of the image formed by a concave mirror depend on where the object is relative to P, F and C, and that the image may be real or virtual, enlarged, reduced or the same size.",
+              "criterion": "States that the image made by a concave mirror changes with the place of the object, and can be real or virtual.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "If you slide a candle slowly towards a concave mirror from far away, what keeps changing about its image?",
@@ -583,7 +673,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_cm_virtual",
-              "criterion": "States that an object between P and F gives a virtual, erect, enlarged image behind the mirror, whereas objects beyond F give real, inverted images (diminished beyond C, same size at C, enlarged between C and F).",
+              "criterion": "States that a concave mirror gives a virtual, upright, bigger image when the object is closer than the focus, and real, inverted images beyond it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where must you hold your face relative to a concave mirror to see a bigger, upright image, and what happens to the image once you move further back past the focus?",
@@ -601,6 +691,27 @@
                     ],
                     [
                       "behind*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "virtua*"
+                    ],
+                    [
+                      "uprigh*"
+                    ],
+                    [
+                      "bigger*"
+                    ],
+                    [
+                      "real"
+                    ],
+                    [
+                      "invert*"
                     ]
                   ],
                   "lemma": true,
@@ -702,7 +813,7 @@
         141,
         142
       ],
-      "conceptHash": "309dd002af18ae108a06b8283d3f67b3bac4bb94bc5ee74920ba837459f4af08",
+      "conceptHash": "54b7d625c88e76387e5a34c303467323d26ea488f7feca8d21be37a545de0be6",
       "cardText": "For a convex mirror two object positions are considered. When the object is at infinity the image is at the focus F behind the mirror, highly diminished and point-sized, virtual and erect. When the object is between infinity and the pole P, the image is between P and F behind the mirror, diminished, virtual and erect. You can see a full-length image of a tall building in a small convex mirror, as in the one fitted in a wall of Agra Fort facing the Taj Mahal. Convex mirrors are used as rear-view (wing) mirrors in vehicles, because they always give an erect though diminished image and, being curved outwards, have a wider field of view, so the driver sees a much larger area than with a plane mirror.",
       "hint": "Why is a convex mirror preferred as a rear-view mirror?",
       "probe": "Explain the image formed by a convex mirror and why convex mirrors are used as rear-view mirrors.",
@@ -732,7 +843,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_cv_image",
-              "criterion": "States that a convex mirror always forms a virtual, erect, diminished image behind the mirror (between P and F, or at F for an object at infinity).",
+              "criterion": "States that a convex mirror always gives a virtual, upright and smaller image.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Whatever distance you hold a pencil from a convex mirror, what kind of image do you get and where does it appear?",
@@ -755,6 +866,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "virtua*"
+                    ],
+                    [
+                      "uprigh*"
+                    ],
+                    [
+                      "image"
+                    ],
+                    [
+                      "convex*"
+                    ],
+                    [
+                      "mirror*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -783,7 +916,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_cv_use",
-              "criterion": "States that convex mirrors are used as rear-view mirrors because they always give an erect, diminished image and, being curved outwards, a wider field of view.",
+              "criterion": "States that convex mirrors are used as rear-view mirrors because they show a wider area.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why would a driver choose a curved-outward mirror over a flat one for watching the traffic behind?",
@@ -801,6 +934,27 @@
                     ],
                     [
                       "dimini*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "rear"
+                    ],
+                    [
+                      "wider"
+                    ],
+                    [
+                      "view"
+                    ],
+                    [
+                      "convex*"
+                    ],
+                    [
+                      "mirror*"
                     ]
                   ],
                   "lemma": true,
@@ -872,7 +1026,7 @@
         138,
         139
       ],
-      "conceptHash": "928b30ec13a2c78b110ed7e49822d6dce8107e55b1fb026287363e5e2fd956a8",
+      "conceptHash": "495f03685c9aeb3b5735147864fd57d91a10693947a04e409c8217f4a0aa87ec",
       "cardText": "An extended object acts as many point sources, each sending out an infinite number of rays, but for clarity two rays are chosen whose directions after reflection are easy to know. The intersection of at least two reflected rays gives the position of the image. Any two of four rays can be used: (i) a ray parallel to the principal axis passes through the principal focus after reflection in a concave mirror, or appears to diverge from it in a convex mirror; (ii) a ray through the principal focus of a concave mirror, or directed towards that of a convex mirror, emerges parallel to the axis; (iii) a ray through the centre of curvature, or directed towards it, is reflected back along the same path, because it falls along the normal; (iv) a ray incident obliquely at the pole is reflected obliquely at an equal angle. In all cases the laws of reflection are followed.",
       "hint": "Which rays can be used to locate the image formed by a spherical mirror and how does each behave?",
       "probe": "Explain the rays used in ray diagrams for spherical mirrors and how each is reflected.",
@@ -954,7 +1108,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_rd_rules",
-              "criterion": "States how the four rays are reflected: parallel ray via the principal focus, ray through the focus emerges parallel, ray through the centre of curvature returns along the same path (it meets the mirror normally), and an oblique ray at the pole reflects at an equal angle.",
+              "criterion": "States how rays are reflected: a parallel ray goes through the focus, a ray through the focus goes out parallel, and a ray through the centre of curvature comes back the same way.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A ray travels straight towards the centre of the sphere the mirror was cut from. Where does it go after reflection and why?",
@@ -972,6 +1126,28 @@
                     ],
                     [
                       "path"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "same"
+                    ],
+                    [
+                      "ray",
+                      "raie"
+                    ],
+                    [
+                      "curvat*"
+                    ],
+                    [
+                      "goe"
+                    ],
+                    [
+                      "focu"
                     ]
                   ],
                   "lemma": true,
@@ -1043,7 +1219,7 @@
         142,
         143
       ],
-      "conceptHash": "8b1f9a662a5799779af9abb83b867c58ec829c291e5a5fc93ce55068333c7d51",
+      "conceptHash": "aca0e9e22c91b38817a3dc47171e2b7369a294dc6332a21d0a79f4d796416e6b",
       "cardText": "While dealing with reflection by spherical mirrors we follow the New Cartesian Sign Convention. The pole of the mirror is the origin and the principal axis is the x-axis. The object is always placed to the left of the mirror, so light falls on it from the left. All distances parallel to the principal axis are measured from the pole. Distances to the right of the origin (along +x) are positive, while those to the left (along -x) are negative. Distances measured perpendicular to and above the principal axis (along +y) are positive, and those below (along -y) are negative. These sign conventions are applied to obtain the mirror formula and solve numerical problems.",
       "hint": "From where are distances measured and which directions are positive in the New Cartesian Sign Convention?",
       "probe": "Explain the New Cartesian Sign Convention for spherical mirrors.",
@@ -1073,7 +1249,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_sc_origin",
-              "criterion": "States that in the New Cartesian Sign Convention the pole is the origin, the principal axis is the x-axis, the object is always to the left of the mirror, and distances are measured from the pole.",
+              "criterion": "States that distances are measured from the pole, along the principal axis, with the object on the left.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where do you start measuring distances for mirror problems, and on which side of the mirror does the object always sit?",
@@ -1092,6 +1268,27 @@
                     [
                       "alway",
                       "alwaie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "pole"
+                    ],
+                    [
+                      "axi"
+                    ],
+                    [
+                      "left"
+                    ],
+                    [
+                      "princi*"
+                    ],
+                    [
+                      "measur*"
                     ]
                   ],
                   "lemma": true,
@@ -1122,7 +1319,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_sc_signs",
-              "criterion": "States that distances to the right of the origin and above the principal axis are positive, while those to the left and below are negative.",
+              "criterion": "States that distances to the right and upwards are positive, and to the left and downwards are negative.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "For a real object in front of a mirror, what sign does its distance carry and why?",
@@ -1145,6 +1342,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "distan*"
+                    ],
+                    [
+                      "upward*"
+                    ],
+                    [
+                      "left"
+                    ],
+                    [
+                      "downwa*"
+                    ],
+                    [
+                      "negati*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1213,7 +1432,7 @@
       "sourcePages": [
         143
       ],
-      "conceptHash": "9df46e091a00cc82636d2db0646541dc84838bacac4fa4fb424a72a070531126",
+      "conceptHash": "38e4cf7d4b0bf2d86169d7dc4f5c0ca69fa6e3023bcd85ee392ae018b84b3a26",
       "cardText": "In a spherical mirror the distance of the object from the pole is the object distance u, the distance of the image from the pole is the image distance v, and the distance of the principal focus from the pole is the focal length f. These are related by the mirror formula, 1/v + 1/u = 1/f, valid in all situations for all spherical mirrors and all positions of the object, as long as the New Cartesian Sign Convention is used. Magnification m is the ratio of the height of the image to the height of the object, m = h'/h, and is also -v/u. A negative sign for m indicates that the image is real; a positive sign indicates that it is virtual.",
       "hint": "What does the mirror formula relate and what does the sign of the magnification tell you?",
       "probe": "Explain the mirror formula and magnification, and what the sign of magnification tells about the image.",
@@ -1242,7 +1461,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_mf_formula",
-              "criterion": "States that the mirror formula relates object distance u, image distance v and focal length f, is valid for all spherical mirrors and object positions, and needs the New Cartesian Sign Convention.",
+              "criterion": "States that the mirror formula connects the object distance, the image distance and the focal length.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which three distances does the mirror formula connect, and what must you keep consistent when you put numbers in?",
@@ -1260,6 +1479,27 @@
                     ],
                     [
                       "cartes*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "formul*"
+                    ],
+                    [
+                      "image"
+                    ],
+                    [
+                      "focal"
+                    ],
+                    [
+                      "mirror*"
+                    ],
+                    [
+                      "length*"
                     ]
                   ],
                   "lemma": true,
@@ -1290,7 +1530,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_mf_magnification",
-              "criterion": "States that magnification is the ratio of image height to object height (also related to u and v), a negative value means a real image and a positive value a virtual image.",
+              "criterion": "States that magnification is the image height divided by the object height, and is negative for a real image and positive for a virtual one.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A calculation gives a magnification of -2 for one mirror and +0.5 for another. What can you say about each image?",
@@ -1383,7 +1623,7 @@
         146,
         147
       ],
-      "conceptHash": "de4ba6e7de4471017e8d48f4fd77b9b17cc5e839c145684652b15aad65281400",
+      "conceptHash": "cddf59d240cd1ce7dcb17a0921d6928f5f7fd5e61edd5bf13371fc5816591d3b",
       "cardText": "The bottom of a pond appears raised, letters under a glass slab appear raised, and a pencil partly in water appears displaced at the interface. The light from the part of the pencil inside water seems to come from a different direction compared with the part above it, and the effect differs for different pairs of media. When light travels obliquely from one medium to another, its direction of propagation in the second medium changes: this is refraction. Through a rectangular glass slab the ray bends towards the normal on entering the denser glass and away from the normal on leaving into the rarer air. The bending at the two parallel faces is equal and opposite, so the emergent ray is parallel to the incident ray, but shifted sideways. Refraction is due to a change in the speed of light as it enters from one transparent medium to another.",
       "hint": "What causes a pencil in water to look bent and how does a ray pass through a glass slab?",
       "probe": "Explain refraction of light and how a ray bends through a rectangular glass slab.",
@@ -1412,10 +1652,34 @@
           "checks": [
             {
               "id": "chk_sci10c9_rf_def",
-              "criterion": "Defines refraction as the change in direction of light travelling obliquely from one medium to another, due to a change in its speed.",
+              "criterion": "Defines refraction as light changing direction when it goes into another medium, because its speed changes.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why does a straw look broken where it enters a glass of water?"
+              "followUp": "Why does a straw look broken where it enters a glass of water?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "goe"
+                    ],
+                    [
+                      "speed"
+                    ],
+                    [
+                      "refrac*"
+                    ],
+                    [
+                      "changi*"
+                    ],
+                    [
+                      "medium*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1443,10 +1707,34 @@
           "checks": [
             {
               "id": "chk_sci10c9_rf_slab",
-              "criterion": "States that in a glass slab the ray bends towards the normal on entering glass and away from it on leaving, equally and oppositely, so the emergent ray is parallel to the incident ray but shifted sideways.",
+              "criterion": "States that light bends one way on entering a glass slab and the other way on leaving, so it comes out parallel but shifted.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A ray passes in through one face of a glass block and out of the opposite parallel face. How does the leaving ray compare with the entering ray, and why?"
+              "followUp": "A ray passes in through one face of a glass block and out of the opposite parallel face. How does the leaving ray compare with the entering ray, and why?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "slab"
+                    ],
+                    [
+                      "leavin*"
+                    ],
+                    [
+                      "parall*"
+                    ],
+                    [
+                      "shifte*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1511,7 +1799,7 @@
       "sourcePages": [
         148
       ],
-      "conceptHash": "1068a2fa43e40d5b56e7a476b4d9bd652c42a457418c973639b2e3433ea14c3f",
+      "conceptHash": "29b189e8fdab5fa9bb35668703e168519448b949c919db61c5540b8688a1d6c9",
       "cardText": "Refraction of light follows two laws. First, the incident ray, the refracted ray and the normal to the interface of two transparent media at the point of incidence all lie in the same plane. Second, the ratio of the sine of the angle of incidence to the sine of the angle of refraction is a constant, for light of a given colour and for the given pair of media. This is also known as Snell's law of refraction, true for angles between 0 and 90 degrees. If i is the angle of incidence and r the angle of refraction, sin i / sin r is a constant, and this constant value is called the refractive index of the second medium with respect to the first.",
       "hint": "State the two laws of refraction and what the constant in Snell's law is called.",
       "probe": "Explain the laws of refraction including Snell's law.",
@@ -1587,10 +1875,36 @@
           "checks": [
             {
               "id": "chk_sci10c9_sn_snell",
-              "criterion": "States Snell's law: sin i / sin r is a constant for light of a given colour and a given pair of media, and this constant is the refractive index of the second medium with respect to the first.",
+              "criterion": "States Snell's law: sin i divided by sin r is constant for two media, and this is the refractive index.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "When you change the angle at which light hits the same two media, what stays the same and what do we call it?"
+              "followUp": "When you change the angle at which light hits the same two media, what stays the same and what do we call it?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "two",
+                      "2"
+                    ],
+                    [
+                      "snell"
+                    ],
+                    [
+                      "sin"
+                    ],
+                    [
+                      "index",
+                      "indexe"
+                    ],
+                    [
+                      "refrac*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1658,7 +1972,7 @@
         148,
         149
       ],
-      "conceptHash": "704ac75404f2ecca6d36b1a4d820d11016253897ab9eb6918be5edb81cfc37be",
+      "conceptHash": "266726c7ececb179b682a52f4ee65897ec33e3f620a86f73db2a224b4e2bf121",
       "cardText": "Light travels fastest in vacuum, at 3×10^8 m/s; in air it is only marginally less, and it reduces considerably in glass or water. The refractive index of medium 2 with respect to medium 1 is the ratio of the speed of light in medium 1 to its speed in medium 2. If medium 1 is vacuum or air, this is the absolute refractive index of the medium, the ratio of the speed of light in air to the speed in the medium. For example water has n = 1.33 and crown glass 1.52. The medium with the larger refractive index is optically denser, which may not mean greater mass density: kerosene is optically denser than water though lighter. Light speeds are higher in a rarer medium, so a ray going rarer to denser slows down and bends towards the normal, and going denser to rarer speeds up and bends away from the normal.",
       "hint": "How are refractive index, speed of light and optical density connected?",
       "probe": "Explain refractive index in terms of the speed of light and what optically denser means.",
@@ -1738,10 +2052,35 @@
           "checks": [
             {
               "id": "chk_sci10c9_ri_dense",
-              "criterion": "States that the medium with the larger refractive index is optically denser (not necessarily of greater mass density), and that light slows and bends towards the normal entering a denser medium and speeds up and bends away entering a rarer one.",
+              "criterion": "States that light slows down and bends towards the normal in a denser medium, and speeds up and bends away in a rarer one.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A ray goes from air into water. Does it speed up or slow down, and which way does it turn relative to the perpendicular at the surface?"
+              "followUp": "A ray goes from air into water. Does it speed up or slow down, and which way does it turn relative to the perpendicular at the surface?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "slow"
+                    ],
+                    [
+                      "denser*"
+                    ],
+                    [
+                      "speed"
+                    ],
+                    [
+                      "rarer"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1809,7 +2148,7 @@
         150,
         151
       ],
-      "conceptHash": "f8b35fe4cf0f96a3ba45ef6e583500b7bb7fd9476a52e71a562da6f556a8f858",
+      "conceptHash": "5772ad7e1311d05bcb132115e45ee9f755758ed5e80edffd6e78744cb956c42a",
       "cardText": "A transparent material bound by two surfaces, of which one or both are spherical, forms a lens. A double convex lens bulges outwards on both sides, is thicker at the middle than at the edges and converges light rays, so it is a converging lens. A double concave lens is curved inwards, thicker at the edges than at the middle, and diverges light rays, so it is a diverging lens. The centres of the two spheres are the centres of curvature C1 and C2, and the line through them is the principal axis. The central point is the optical centre O, and a ray through it passes without any deviation. The aperture is the effective diameter of the lens outline. Parallel rays converge to the principal focus of a convex lens, or appear to diverge from that of a concave lens; a lens has two principal foci, F1 and F2, and the distance from the optical centre to a focus is the focal length f.",
       "hint": "How do convex and concave lenses bend parallel rays and what are the optical centre and principal focus?",
       "probe": "Explain convex and concave lenses and define optical centre, principal axis, principal focus and focal length.",
@@ -1842,7 +2181,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_ls_types",
-              "criterion": "States that a convex lens (bulging outwards, thicker at the middle) converges light rays and a concave lens (curved inwards, thicker at the edges) diverges them.",
+              "criterion": "States that a convex lens is thick in the middle and brings light together, and a concave lens is thin in the middle and spreads it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Feel two magnifying glasses, one thick in the centre and one thin in the centre. What does each do to a beam of parallel light?",
@@ -1860,6 +2199,27 @@
                     ],
                     [
                       "outwar*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "thick"
+                    ],
+                    [
+                      "bring"
+                    ],
+                    [
+                      "concav*"
+                    ],
+                    [
+                      "spread*"
+                    ],
+                    [
+                      "convex*"
                     ]
                   ],
                   "lemma": true,
@@ -1892,7 +2252,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_ls_focus",
-              "criterion": "States that the optical centre is the lens's central point (a ray through it is undeviated), parallel rays converge to or appear to diverge from the principal focus, a lens has two foci, and the distance from optical centre to focus is the focal length.",
+              "criterion": "States that parallel rays meet at, or seem to come from, the focus of a lens, and its distance from the optical centre is the focal length.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where does sunlight go after passing through a convex lens, and how do you use that to estimate the lens's focal length?",
@@ -1915,6 +2275,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "parall*"
+                    ],
+                    [
+                      "focu"
+                    ],
+                    [
+                      "optica*"
+                    ],
+                    [
+                      "focal"
+                    ],
+                    [
+                      "len"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1985,7 +2367,7 @@
         153,
         154
       ],
-      "conceptHash": "15c8b63f3bda18b724c53159beb3acdebdffc112772ed7b6bd920fbda7307a65",
+      "conceptHash": "03c51d05c1facceadfd33fca8d4560c5930c0be9dc836da28d1e9cd2e409e573",
       "cardText": "Lenses form images by refracting light. For a convex lens the image depends on the object's position relative to F and 2F. A real, inverted image forms when the object is at infinity (at F2, point-sized), beyond 2F1 (between F2 and 2F2, diminished), at 2F1 (at 2F2, same size) or between F1 and 2F1 (beyond 2F2, enlarged). At F1 the image is at infinity. Between F1 and the optical centre the image is virtual, erect and enlarged, on the same side as the object. A concave lens always gives a virtual, erect and diminished image, irrespective of the position of the object, between the focus F1 and the optical centre. For ray diagrams, any two of three rays are used: a parallel ray through the focus, a ray through the focus emerging parallel, and a ray through the optical centre undeviated.",
       "hint": "How does the image formed by a convex lens change with object position, and what does a concave lens always give?",
       "probe": "Explain the images formed by convex and concave lenses and the rays used to draw them.",
@@ -2017,7 +2399,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_li_convex",
-              "criterion": "States that a convex lens gives real, inverted images (diminished beyond 2F, same size at 2F, enlarged between F and 2F) for objects beyond F, and a virtual, erect, enlarged image for an object between F and the optical centre.",
+              "criterion": "States that a convex lens gives a real, inverted image when the object is beyond the focus, and a virtual, upright, bigger one when it is nearer.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Explain how a magnifying glass gets a bigger, upright view of a small insect and where the insect must be relative to the lens."
@@ -2045,7 +2427,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_li_concave",
-              "criterion": "States that a concave lens always forms a virtual, erect, diminished image between its focus and optical centre, whatever the position of the object.",
+              "criterion": "States that a concave lens always gives a virtual, upright and smaller image.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "No matter how far or near you hold an object, what two things can you always say about the image a concave lens makes of it?",
@@ -2068,6 +2450,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "virtua*"
+                    ],
+                    [
+                      "uprigh*"
+                    ],
+                    [
+                      "image"
+                    ],
+                    [
+                      "concav*"
+                    ],
+                    [
+                      "len"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -2098,7 +2502,30 @@
               "criterion": "States the rays used for lens ray diagrams: a ray parallel to the axis goes through the focus, a ray through the focus emerges parallel, and a ray through the optical centre goes straight on undeviated.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which three rays are easiest to draw to find where a lens forms an image, and how does each behave?"
+              "followUp": "Which three rays are easiest to draw to find where a lens forms an image, and how does each behave?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "diagra*"
+                    ],
+                    [
+                      "goe"
+                    ],
+                    [
+                      "focu"
+                    ],
+                    [
+                      "undevi*"
+                    ],
+                    [
+                      "optica*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2166,7 +2593,7 @@
         155,
         156
       ],
-      "conceptHash": "a47211069da07ec2c24c38721eb5397a8fbf67b6a3d46387db6a04679574f771",
+      "conceptHash": "7012ace6c7a020838efcc0ee8f8c2bc39465447eec6ecbd695824ab954f76aae",
       "cardText": "For lenses we follow a sign convention similar to the one for spherical mirrors, with all distances measured from the optical centre. The focal length of a convex lens is positive and that of a concave lens is negative. The lens formula gives the relationship between the object distance u, image distance v and focal length f, 1/v - 1/u = 1/f. It is general and valid in all situations for any spherical lens, but signs must be applied properly. Magnification by a lens is the ratio of the height of the image to the height of the object, m = h'/h, which is also v/u. A positive magnification means an erect, virtual image and a negative one an inverted, real image.",
       "hint": "What does the lens formula relate and what are the signs of f for convex and concave lenses?",
       "probe": "Explain the sign convention for lenses, the lens formula and magnification.",
@@ -2224,10 +2651,33 @@
           "checks": [
             {
               "id": "chk_sci10c9_lf_formula",
-              "criterion": "States that the lens formula relates u, v and f for any spherical lens (with proper signs), and that magnification is the ratio of image height to object height, also related to v and u.",
+              "criterion": "States that the lens formula connects the object distance, the image distance and the focal length, or that magnification compares image height with object height.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which three quantities does the lens formula connect, and how do you describe the size change an image has compared to the object?"
+              "followUp": "Which three quantities does the lens formula connect, and how do you describe the size change an image has compared to the object?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "len"
+                    ],
+                    [
+                      "image"
+                    ],
+                    [
+                      "focal"
+                    ],
+                    [
+                      "magnif*"
+                    ],
+                    [
+                      "formul*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2293,7 +2743,7 @@
         157,
         158
       ],
-      "conceptHash": "35cf318ec403ee17ddcb6e5b5e9b096f772965857874633b6cc6ca7f515bd539",
+      "conceptHash": "0caad231de6316cb4337d87fd7e496591618e94c2bcb6215caa4fd7a3e475bae",
       "cardText": "The ability of a lens to converge or diverge light rays depends on its focal length: a convex lens of short focal length bends rays through large angles, and a concave lens of very short focal length causes higher divergence. This degree of convergence or divergence is expressed as the power of the lens, the reciprocal of its focal length: P = 1/f. The SI unit of power is the dioptre, D; if f is in metres, power is in dioptres, so 1 dioptre is the power of a lens of focal length 1 metre. The power of a convex lens is positive and of a concave lens negative. A prescription of +2.0 D means a convex lens of focal length +0.50 m, and -2.5 D a concave lens of focal length -0.40 m. The net power of lenses in contact is the algebraic sum of their individual powers.",
       "hint": "What is the power of a lens, its unit and its sign for convex and concave lenses?",
       "probe": "Explain the power of a lens, its SI unit and how to read a lens prescription.",
@@ -2322,7 +2772,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_pw_def",
-              "criterion": "States that the power of a lens is the reciprocal of its focal length, measured in dioptres when f is in metres, and 1 dioptre is the power of a lens of focal length 1 m.",
+              "criterion": "States that the power of a lens is one divided by its focal length in metres, and its unit is the dioptre.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Two lenses have focal lengths of 0.5 m and 2 m. Which one bends light more, and how would you express that as a number?",
@@ -2374,7 +2824,7 @@
           "checks": [
             {
               "id": "chk_sci10c9_pw_sign",
-              "criterion": "States that convex lenses have positive power and concave lenses negative power (e.g. +2.0 D convex with f = +0.50 m, -2.5 D concave with f = -0.40 m), and that powers of lenses in contact add algebraically.",
+              "criterion": "States that a convex lens has positive power and a concave lens negative power.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "An optician prescribes a lens of power -3 D. What sort of lens is it, and what sort of lens would +3 D be?",

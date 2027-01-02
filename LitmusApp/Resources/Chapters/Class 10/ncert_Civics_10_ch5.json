@@ -95,31 +95,140 @@
                     "id": "chk_ch5_reason_equality",
                     "criterion": "Says democracy promotes equality among citizens.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "promot*"
+                          ],
+                          [
+                            "equali*"
+                          ],
+                          [
+                            "among"
+                          ],
+                          [
+                            "citize*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch5_reason_dignity",
                     "criterion": "Says democracy enhances the dignity of the individual.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "enhanc*"
+                          ],
+                          [
+                            "dignit*"
+                          ],
+                          [
+                            "indivi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch5_reason_decisions",
                     "criterion": "Says democracy improves the quality of decision-making.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "improv*"
+                          ],
+                          [
+                            "qualit*"
+                          ],
+                          [
+                            "decisi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch5_reason_conflicts",
                     "criterion": "Says democracy provides a method to resolve conflicts.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "provid*"
+                          ],
+                          [
+                            "method*"
+                          ],
+                          [
+                            "resolv*"
+                          ],
+                          [
+                            "confli*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch5_reason_mistakes",
                     "criterion": "Says democracy allows room to correct mistakes.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "allow"
+                          ],
+                          [
+                            "room"
+                          ],
+                          [
+                            "correc*"
+                          ],
+                          [
+                            "mistak*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -141,7 +250,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_dilemma",
-                    "criterion": "Explains the dilemma that democracy is seen as good in principle but not so good in practice.",
+                    "criterion": "States that people think democracy is good as an idea but not so good in practice.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -185,7 +294,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_form_of_government",
-                    "criterion": "States that democracy is just a form of government that can only create conditions for achieving goals, which citizens must take advantage of.",
+                    "criterion": "States that democracy only gives the conditions to reach our goals, and citizens have to use them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -207,6 +316,30 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "goal"
+                          ],
+                          [
+                            "citize*"
+                          ],
+                          [
+                            "reach",
+                            "reache"
+                          ],
+                          [
+                            "condit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -277,7 +410,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_accountable_responsive",
-                    "criterion": "States that the most basic outcome of democracy should be a government that is accountable to citizens and responsive to their needs and expectations.",
+                    "criterion": "States that the basic thing we expect from democracy is a government that answers to the people and listens to their needs.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -294,6 +427,27 @@
                           ],
                           [
                             "accoun*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "answer*"
+                          ],
+                          [
+                            "listen*"
+                          ],
+                          [
+                            "expect*"
+                          ],
+                          [
+                            "basic"
+                          ],
+                          [
+                            "democr*"
                           ]
                         ],
                         "lemma": true,
@@ -350,7 +504,7 @@
                   },
                   {
                     "id": "chk_ch5_acceptable_decisions",
-                    "criterion": "States that because democratic decisions follow procedures, they may be more acceptable to the people and more effective, so the cost of time is worth it.",
+                    "criterion": "States that democratic decisions take time because procedures are followed, but people accept them more.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -372,6 +526,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "decisi*"
+                          ],
+                          [
+                            "proced*"
+                          ],
+                          [
+                            "accept*"
+                          ],
+                          [
+                            "follow*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -397,9 +573,32 @@
                 "checks": [
                   {
                     "id": "chk_ch5_transparency",
-                    "criterion": "Explains transparency: citizens have the right and the means to examine whether decisions were taken through the correct procedures.",
+                    "criterion": "States that transparency means citizens can check whether decisions were taken in the right way.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "check"
+                          ],
+                          [
+                            "whethe*"
+                          ],
+                          [
+                            "taken"
+                          ],
+                          [
+                            "decisi*"
+                          ],
+                          [
+                            "citize*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -452,21 +651,58 @@
                 "checks": [
                   {
                     "id": "chk_ch5_measure_elections",
-                    "criterion": "Names regular, free and fair elections as a practice for measuring accountability.",
+                    "criterion": "Names regular, free and fair elections.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch5_measure_debate",
-                    "criterion": "Names open public debate on major policies and legislations.",
+                    "criterion": "Names open public debate on big policies and laws.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "big"
+                          ],
+                          [
+                            "law"
+                          ],
+                          [
+                            "debate*"
+                          ],
+                          [
+                            "open"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch5_measure_rti",
-                    "criterion": "Names citizens' right to information about the government and its functioning.",
+                    "criterion": "Names people's right to get information about the government.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "right"
+                          ],
+                          [
+                            "inform*"
+                          ],
+                          [
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -489,7 +725,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_mixed_record",
-                    "criterion": "Describes the mixed record: success in things such as regular and free elections and open debate, but shortfalls in things such as fair chances for everyone, public debate on every decision, or sharing information.",
+                    "criterion": "Describes a mixed record: democracies hold regular free elections or open debate, but do less well in giving everyone a fair chance or sharing information.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -598,7 +834,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_legitimate",
-                    "criterion": "States that democratic government is legitimate because it is people's own government, even if slow, less efficient or not always clean.",
+                    "criterion": "States that democratic government is accepted because it is people's own government, even if it is slow or not always clean.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -623,7 +859,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_overwhelming_support",
-                    "criterion": "Mentions the overwhelming support for democracy (for example in South Asia, in democratic and non-democratic countries), people wishing to be ruled by elected representatives.",
+                    "criterion": "States that most people support democracy and want to be ruled by leaders they elect.",
                     "isRequired": true,
                     "lexical": "evidence",
                     "acceptedPhrasings": [
@@ -640,6 +876,27 @@
                           ],
                           [
                             "repres*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "suppor*"
+                          ],
+                          [
+                            "elect"
+                          ],
+                          [
+                            "ruled"
+                          ],
+                          [
+                            "want"
                           ]
                         ],
                         "lemma": true,
@@ -756,7 +1013,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_growth_factors",
-                    "criterion": "Explains that economic development depends on several factors such as population size, the global situation, cooperation from other countries or economic priorities.",
+                    "criterion": "States that economic growth depends on many things, such as population, the world situation or help from other countries.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -767,6 +1024,21 @@
                           ],
                           [
                             "factor*"
+                          ],
+                          [
+                            "depend*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "econom*"
+                          ],
+                          [
+                            "growth*"
                           ],
                           [
                             "depend*"
@@ -799,7 +1071,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_negligible_difference",
-                    "criterion": "States that among poor countries the difference in growth between dictatorships and democracies is negligible.",
+                    "criterion": "States that among poor countries democracies and dictatorships grow at almost the same rate.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -821,6 +1093,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "poor"
+                          ],
+                          [
+                            "dictat*"
+                          ],
+                          [
+                            "almost*"
+                          ],
+                          [
+                            "rate"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
@@ -898,7 +1192,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_political_equality",
-                    "criterion": "States that democracies are based on political equality, with all individuals having equal weight in electing representatives.",
+                    "criterion": "States that in a democracy everyone is politically equal, with one vote of the same value.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -920,14 +1214,62 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "everyo*"
+                          ],
+                          [
+                            "vote"
+                          ],
+                          [
+                            "value"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_ch5_growing_inequality",
-                    "criterion": "States that economic inequalities are growing: the ultra-rich have a disproportionate and increasing share, while incomes at the bottom decline.",
+                    "criterion": "States that economic inequality is growing: the rich get a bigger share and the poor get less.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "inequa*"
+                          ],
+                          [
+                            "bigger*"
+                          ],
+                          [
+                            "poor"
+                          ],
+                          [
+                            "share"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -951,7 +1293,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_not_reducing",
-                    "criterion": "States that democracies have not been very successful in reducing economic inequalities, and elected governments are not as keen on poverty as expected even though the poor are many voters.",
+                    "criterion": "States that democracies have not reduced economic inequality or poverty much.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1078,7 +1420,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_procedure_competition",
-                    "criterion": "Explains that democracies develop procedures to conduct competition among groups, reducing the chance of tensions becoming explosive or violent, and negotiate differences.",
+                    "criterion": "States that democracies find ways to handle differences between groups so that they do not become violent.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1128,7 +1470,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_work_with_minority",
-                    "criterion": "States the first condition: democracy is not simply rule by majority opinion; the majority must work with the minority, and majorities and minorities are not permanent.",
+                    "criterion": "States that democracy is not only rule by the majority; the majority has to work with the minority.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1155,7 +1497,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_not_majority_community",
-                    "criterion": "States the second condition: rule by majority must not become rule by a majority community of religion, race or language; every citizen must have a chance of being in the majority.",
+                    "criterion": "States that rule by majority must not mean rule by one religion, race or language group; anyone should be able to be in the majority.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1254,7 +1596,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_dignity_superior",
-                    "criterion": "States that democracy is superior to other forms of government in promoting the dignity and freedom of the individual.",
+                    "criterion": "States that democracy is the best form of government for the dignity and freedom of people.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1271,6 +1613,27 @@
                           ],
                           [
                             "promot*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "dignit*"
+                          ],
+                          [
+                            "freedo*"
+                          ],
+                          [
+                            "best"
+                          ],
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "form"
                           ]
                         ],
                         "lemma": true,
@@ -1298,7 +1661,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_women_principle",
-                    "criterion": "Explains that women's struggles made equal treatment a recognised principle of democracy, even if women are not always treated with respect.",
+                    "criterion": "States that women's struggles made equal treatment an accepted principle in democracy.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1320,12 +1683,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "treatm*"
+                          ],
+                          [
+                            "accept*"
+                          ],
+                          [
+                            "strugg*"
+                          ],
+                          [
+                            "princi*"
+                          ],
+                          [
+                            "women"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_ch5_legal_moral_force",
-                    "criterion": "Explains that once the principle is recognised, discrimination becomes legally and morally unacceptable, so it is easier to struggle against it.",
+                    "criterion": "States that once equality is accepted in law it is easier to fight against unfair treatment.",
                     "followUp": "Once equal treatment of women is accepted as a principle, how does that help when they face unfair treatment?",
                     "isRequired": true,
                     "lexical": "never",
@@ -1348,6 +1733,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "unfair*"
+                          ],
+                          [
+                            "fight"
+                          ],
+                          [
+                            "treatm*"
+                          ],
+                          [
+                            "easier*"
+                          ],
+                          [
+                            "equali*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1373,9 +1780,32 @@
                 "checks": [
                   {
                     "id": "chk_ch5_caste_claims",
-                    "criterion": "States that democracy in India has strengthened the claims of disadvantaged castes for equal status and opportunity, and caste atrocities now lack moral and legal foundations.",
+                    "criterion": "States that democracy in India has helped the lower castes claim equal status and opportunity.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "lower"
+                          ],
+                          [
+                            "claim"
+                          ],
+                          [
+                            "opport*"
+                          ],
+                          [
+                            "statu"
+                          ],
+                          [
+                            "caste"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1479,7 +1909,7 @@
                 "checks": [
                   {
                     "id": "chk_ch5_complaints_testimony",
-                    "criterion": "Explains that people's complaints are a testimony to democracy's success, showing awareness and the ability to look critically at power holders.",
+                    "criterion": "States that people's complaints show democracy is working, because people are aware and can question those in power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1501,12 +1931,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "compla*"
+                          ],
+                          [
+                            "aware"
+                          ],
+                          [
+                            "questi*"
+                          ],
+                          [
+                            "workin*"
+                          ],
+                          [
+                            "democr*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_ch5_subject_to_citizen",
-                    "criterion": "States that democracy transforms people from the status of a subject into that of a citizen.",
+                    "criterion": "States that democracy turns people from subjects into citizens.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1528,6 +1980,25 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "democr*"
+                          ],
+                          [
+                            "turn"
+                          ],
+                          [
+                            "subjec*"
+                          ],
+                          [
+                            "citize*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1552,7 +2023,30 @@
                     "id": "chk_ch5_vote_difference",
                     "criterion": "Mentions that most people believe their vote makes a difference to how the government is run.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "run"
+                          ],
+                          [
+                            "believ*"
+                          ],
+                          [
+                            "vote"
+                          ],
+                          [
+                            "differ*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

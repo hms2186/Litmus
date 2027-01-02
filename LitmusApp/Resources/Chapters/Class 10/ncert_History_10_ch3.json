@@ -82,7 +82,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_glob_long",
-                    "criterion": "States that the making of the global world has a long history of trade, migration, people in search of work and the movement of capital, not only the last 50 years.",
+                    "criterion": "States that the global world is not new; trade, people or money have moved between countries for a very long time.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -131,7 +131,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_glob_travel",
-                    "criterion": "States that from ancient times travellers, traders, priests and pilgrims travelled vast distances for knowledge, opportunity, spiritual fulfilment or to escape persecution.",
+                    "criterion": "States that from very old times people such as traders, priests and pilgrims travelled long distances.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -185,13 +185,58 @@
                     "id": "chk_hist3_glob_indus",
                     "criterion": "States that as early as 3000 BCE an active coastal trade linked the Indus valley civilisations with West Asia.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "3000"
+                          ],
+                          [
+                            "indu"
+                          ],
+                          [
+                            "coasta*"
+                          ],
+                          [
+                            "linked*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_glob_cowries",
                     "criterion": "States that cowries from the Maldives found their way to China and East Africa, or that disease-carrying germs spread over long distances from the seventh century.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "cowry",
+                            "cowrie"
+                          ],
+                          [
+                            "sevent*"
+                          ],
+                          [
+                            "maldiv*"
+                          ],
+                          [
+                            "africa*",
+                            "that"
+                          ],
+                          [
+                            "germ"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -246,7 +291,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_silk_example",
-                    "criterion": "States that the silk routes are an example of vibrant pre-modern trade and cultural links between distant parts of the world.",
+                    "criterion": "States that the silk routes show that distant parts of the world had trade and cultural links long ago.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -263,6 +308,27 @@
                           ],
                           [
                             "route"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "silk"
+                          ],
+                          [
+                            "ago"
+                          ],
+                          [
+                            "link"
+                          ],
+                          [
+                            "route"
+                          ],
+                          [
+                            "cultur*"
                           ]
                         ],
                         "lemma": true,
@@ -322,9 +388,29 @@
                 "checks": [
                   {
                     "id": "chk_hist3_silk_goods",
-                    "criterion": "Names goods that travelled the routes besides silk: Chinese pottery, textiles and spices from India and Southeast Asia, and gold and silver flowing from Europe to Asia.",
+                    "criterion": "Names goods other than silk that were traded on the routes, such as pottery, spices, textiles, gold or silver.",
                     "isRequired": true,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "good"
+                          ],
+                          [
+                            "silk"
+                          ],
+                          [
+                            "traded*"
+                          ],
+                          [
+                            "route"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_silk_culture",
@@ -375,7 +461,30 @@
                     "id": "chk_hist3_silk_religion",
                     "criterion": "States that Christian missionaries and Muslim preachers travelled the routes, or that Buddhism spread from eastern India along intersecting points on them.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "christ*"
+                          ],
+                          [
+                            "preach*"
+                          ],
+                          [
+                            "inters*"
+                          ],
+                          [
+                            "missio*"
+                          ],
+                          [
+                            "muslim*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -437,7 +546,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_food_exchange",
-                    "criterion": "States that food offers many examples of long-distance cultural exchange, with traders and travellers introducing new crops.",
+                    "criterion": "States that food shows how cultures mixed, because traders and travellers took new crops to other places.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -448,6 +557,27 @@
                           ],
                           [
                             "introd*"
+                          ],
+                          [
+                            "travel*"
+                          ],
+                          [
+                            "crop"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "mixed"
+                          ],
+                          [
+                            "trader*"
+                          ],
+                          [
+                            "took"
                           ],
                           [
                             "travel*"
@@ -491,13 +621,13 @@
                 "checks": [
                   {
                     "id": "chk_hist3_food_americas",
-                    "criterion": "States that foods such as potatoes, soya, groundnuts, maize, tomatoes and chillies were unknown to our ancestors until about five centuries ago.",
+                    "criterion": "States that foods such as potatoes, tomatoes, maize or chillies were not known here until about five hundred years ago.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_hist3_food_columbus",
-                    "criterion": "States that these foods were introduced in Europe and Asia after Columbus discovered the Americas.",
+                    "criterion": "States that foods such as potatoes came to Europe and Asia after Columbus reached America.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -547,7 +677,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_food_potato",
-                    "criterion": "States that Ireland's poorest peasants were so dependent on potatoes that when disease destroyed the crop in the mid-1840s, hundreds of thousands starved.",
+                    "criterion": "States that the poor in Ireland depended on potatoes, and when disease destroyed the crop a very large number starved.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -564,6 +694,27 @@
                           ],
                           [
                             "potato*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "large"
+                          ],
+                          [
+                            "irelan*"
+                          ],
+                          [
+                            "starve*"
+                          ],
+                          [
+                            "potato*"
+                          ],
+                          [
+                            "destro*"
                           ]
                         ],
                         "lemma": true,
@@ -648,7 +799,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_conq_shrank",
-                    "criterion": "States that the pre-modern world shrank greatly in the sixteenth century after European sailors found a sea route to Asia and crossed the western ocean to America.",
+                    "criterion": "States that the world became smaller in the sixteenth century after Europeans found the sea route to Asia and reached America.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -665,6 +816,27 @@
                           ],
                           [
                             "sixtee*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "sixtee*"
+                          ],
+                          [
+                            "reache*"
+                          ],
+                          [
+                            "americ*"
+                          ],
+                          [
+                            "route"
                           ]
                         ],
                         "lemma": true,
@@ -694,7 +866,32 @@
                     "id": "chk_hist3_conq_indian_ocean",
                     "criterion": "States that the Indian Ocean had a bustling trade with the Indian subcontinent central to it, and the entry of Europeans helped expand or redirect some flows towards Europe.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bustli*"
+                          ],
+                          [
+                            "entry",
+                            "entrie"
+                          ],
+                          [
+                            "subcon*"
+                          ],
+                          [
+                            "expand*",
+                            "redire*"
+                          ],
+                          [
+                            "toward*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -719,7 +916,30 @@
                     "id": "chk_hist3_conq_silver",
                     "criterion": "States that silver from mines in Peru and Mexico enhanced Europe's wealth and financed its trade with Asia, or that expeditions searched for El Dorado.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "peru"
+                          ],
+                          [
+                            "mexico*"
+                          ],
+                          [
+                            "dorado*"
+                          ],
+                          [
+                            "expedi*"
+                          ],
+                          [
+                            "enhanc*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -742,7 +962,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_conq_weapon",
-                    "criterion": "States that the most powerful weapon of the Spanish conquerors was not a conventional military weapon but the germs, such as smallpox, that they carried.",
+                    "criterion": "States that germs such as smallpox were the most powerful weapon of the Spanish conquerors.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -770,15 +990,39 @@
                 "checks": [
                   {
                     "id": "chk_hist3_conq_isolation",
-                    "criterion": "States that because of their long isolation America's original inhabitants had no immunity against the diseases from Europe.",
+                    "criterion": "States that people in America had no immunity against diseases from Europe.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_hist3_conq_smallpox",
-                    "criterion": "States that smallpox spread deep into the continent and killed whole communities, paving the way for conquest.",
+                    "criterion": "States that smallpox killed whole communities, which made it easy to conquer them.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "smallp*"
+                          ],
+                          [
+                            "easy",
+                            "easie"
+                          ],
+                          [
+                            "killed*"
+                          ],
+                          [
+                            "conque*"
+                          ],
+                          [
+                            "whole"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -809,7 +1053,30 @@
                     "id": "chk_hist3_conq_centre",
                     "criterion": "States that China's reduced role and the rising importance of the Americas moved the centre of world trade westwards to Europe.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "china"
+                          ],
+                          [
+                            "westwa*"
+                          ],
+                          [
+                            "moved"
+                          ],
+                          [
+                            "rising*"
+                          ],
+                          [
+                            "americ*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -911,7 +1178,7 @@
                   },
                   {
                     "id": "chk_hist3_flows_trade",
-                    "criterion": "States that the first is the flow of trade, largely trade in goods such as cloth or wheat.",
+                    "criterion": "Names the flow of trade, mostly of goods such as cloth or wheat.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -930,6 +1197,26 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "flow"
+                          ],
+                          [
+                            "trade"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "good"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -957,7 +1244,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_flows_labour",
-                    "criterion": "States that the second is the flow of labour, the migration of people in search of employment.",
+                    "criterion": "Names the flow of labour, which is people moving to look for work.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -978,12 +1265,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "flow"
+                          ],
+                          [
+                            "labour*"
+                          ],
+                          [
+                            "moving*"
+                          ],
+                          [
+                            "look"
+                          ],
+                          [
+                            "work"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_flows_capital",
-                    "criterion": "States that the third is the movement of capital for short-term or long-term investments over long distances.",
+                    "criterion": "Names the flow of capital, which is money invested over long distances.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1000,6 +1308,28 @@
                           ],
                           [
                             "term"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "capita*"
+                          ],
+                          [
+                            "invest*"
+                          ],
+                          [
+                            "money",
+                            "moneie"
+                          ],
+                          [
+                            "flow"
+                          ],
+                          [
+                            "distan*"
                           ]
                         ],
                         "lemma": true,
@@ -1028,7 +1358,31 @@
                     "id": "chk_hist3_flows_interwoven",
                     "criterion": "States that the three flows were closely interwoven, though labour migration was often more restricted than goods or capital flows.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "three",
+                            "3"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "interw*"
+                          ],
+                          [
+                            "migrat*"
+                          ],
+                          [
+                            "closel*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1103,7 +1457,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_corn_demand",
-                    "criterion": "States that population growth and expanding towns raised the demand for food grains and pushed up prices in Britain.",
+                    "criterion": "States that more people and bigger towns needed more food in Britain, so prices went up.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1124,12 +1478,30 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "bigger*"
+                          ],
+                          [
+                            "went"
+                          ],
+                          [
+                            "britai*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_corn_laws",
-                    "criterion": "States that, under pressure from landed groups, the government restricted corn imports through the Corn Laws.",
+                    "criterion": "States that the Corn Laws stopped or limited the import of corn, because landlords wanted this.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1146,6 +1518,28 @@
                           ],
                           [
                             "pressu*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "corn"
+                          ],
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "stoppe*",
+                            "limite*"
+                          ],
+                          [
+                            "landlo*"
+                          ],
+                          [
+                            "law"
                           ]
                         ],
                         "lemma": true,
@@ -1175,7 +1569,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_corn_abolished",
-                    "criterion": "States that industrialists and urban dwellers, unhappy with high food prices, forced the abolition of the Corn Laws.",
+                    "criterion": "States that industrialists and people in cities were unhappy with high food prices and got the Corn Laws removed.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1197,12 +1591,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "indust*"
+                          ],
+                          [
+                            "unhapp*"
+                          ],
+                          [
+                            "corn"
+                          ],
+                          [
+                            "remove*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_corn_cheaper",
-                    "criterion": "States that after abolition food could be imported into Britain more cheaply than it could be produced there.",
+                    "criterion": "States that after the Corn Laws ended, imported food was cheaper than food grown in Britain.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1221,6 +1637,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "corn"
+                          ],
+                          [
+                            "cheape*"
+                          ],
+                          [
+                            "ended"
+                          ],
+                          [
+                            "grown"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1248,7 +1686,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_corn_after",
-                    "criterion": "States that British agriculture could not compete with imports, land was left uncultivated and thousands lost work and flocked to the cities or migrated overseas.",
+                    "criterion": "States that British farmers could not compete with cheap imports, so many lost work and moved to cities or other countries.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1367,7 +1805,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_canal_built",
-                    "criterion": "States that the British Indian government built irrigation canals in west Punjab to turn semi-desert wastes into fertile land growing wheat and cotton for export.",
+                    "criterion": "States that the British built canals in Punjab to turn dry land into farms for wheat and cotton.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1388,14 +1826,61 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "canal"
+                          ],
+                          [
+                            "cotton*"
+                          ],
+                          [
+                            "farm"
+                          ],
+                          [
+                            "punjab*"
+                          ],
+                          [
+                            "dry",
+                            "drie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_canal_settled",
-                    "criterion": "States that the irrigated areas were called the Canal Colonies and were settled by peasants from other parts of Punjab.",
+                    "criterion": "States that the newly watered areas were called Canal Colonies, and peasants from other parts of Punjab settled there.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "watere*"
+                          ],
+                          [
+                            "punjab*"
+                          ],
+                          [
+                            "newly",
+                            "newlie"
+                          ],
+                          [
+                            "canal"
+                          ],
+                          [
+                            "colony*",
+                            "colonie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1419,7 +1904,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_canal_trade",
-                    "criterion": "States that between 1820 and 1914 world trade multiplied 25 to 40 times through regional specialisation.",
+                    "criterion": "States that world trade grew many times in the nineteenth century because each region produced special goods.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1436,6 +1921,27 @@
                           ],
                           [
                             "25"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "grew"
+                          ],
+                          [
+                            "specia*"
+                          ],
+                          [
+                            "ninete*"
+                          ],
+                          [
+                            "trade"
+                          ],
+                          [
+                            "region*"
                           ]
                         ],
                         "lemma": true,
@@ -1500,7 +2006,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_tech_colonisation",
-                    "criterion": "States that colonisation stimulated new investments and improvements in transport, such as faster railways, lighter wagons and larger ships, which moved food more cheaply and quickly.",
+                    "criterion": "States that better transport, such as faster railways or bigger ships, moved food more cheaply and quickly.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1525,19 +2031,88 @@
                     "id": "chk_hist3_tech_inventions_1",
                     "criterion": "Names railways as an important invention of the nineteenth century.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "railwa*"
+                          ],
+                          [
+                            "import*"
+                          ],
+                          [
+                            "invent*"
+                          ],
+                          [
+                            "ninete*"
+                          ],
+                          [
+                            "centur*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_tech_inventions_2",
                     "criterion": "Names steamships as an important invention of the nineteenth century.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "steams*"
+                          ],
+                          [
+                            "import*"
+                          ],
+                          [
+                            "invent*"
+                          ],
+                          [
+                            "ninete*"
+                          ],
+                          [
+                            "centur*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_tech_inventions_3",
                     "criterion": "Names the telegraph as an important invention of the nineteenth century.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "telegr*"
+                          ],
+                          [
+                            "import*"
+                          ],
+                          [
+                            "invent*"
+                          ],
+                          [
+                            "ninete*"
+                          ],
+                          [
+                            "centur*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1561,13 +2136,37 @@
                 "checks": [
                   {
                     "id": "chk_hist3_tech_live",
-                    "criterion": "States that until the 1870s animals were shipped live, took up ship space and often died or became unfit to eat.",
+                    "criterion": "States that earlier live animals were sent by ship, which took a lot of space, and many died or fell ill.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sent"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "ill"
+                          ],
+                          [
+                            "died",
+                            "fell"
+                          ],
+                          [
+                            "ship"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_tech_luxury",
-                    "criterion": "States that meat was therefore an expensive luxury beyond the reach of the European poor.",
+                    "criterion": "States that meat was costly, so poor people in Europe could not eat it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1614,7 +2213,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_tech_fridge",
-                    "criterion": "States that refrigerated ships let animals be slaughtered at the starting point and shipped as frozen meat, reducing shipping costs and lowering meat prices in Europe.",
+                    "criterion": "States that refrigerated ships carried frozen meat instead of live animals, which made meat cheaper in Europe.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1696,9 +2295,34 @@
                 "checks": [
                   {
                     "id": "chk_hist3_col_dark",
-                    "criterion": "States that, alongside expanding trade and prosperity, there was a darker side: in many parts of the world a closer relationship with the world economy meant a loss of freedoms and livelihoods.",
+                    "criterion": "States that the growth of trade also had a dark side: many people in the colonies lost their freedom or livelihood.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "dark"
+                          ],
+                          [
+                            "colony*",
+                            "colonie"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "side"
+                          ],
+                          [
+                            "freedo*",
+                            "liveli*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1767,7 +2391,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_col_berlin",
-                    "criterion": "States that in 1885 the big European powers met in Berlin to complete the carving up of Africa between them.",
+                    "criterion": "States that the European powers met in Berlin in 1885 and divided Africa among themselves.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1784,6 +2408,27 @@
                           ],
                           [
                             "africa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "1885"
+                          ],
+                          [
+                            "berlin*"
+                          ],
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "met"
+                          ],
+                          [
+                            "themse*"
                           ]
                         ],
                         "lemma": true,
@@ -1889,9 +2534,34 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rinder_background",
-                    "criterion": "States that Africa had abundant land and a small population, and land and livestock sustained livelihoods so people rarely worked for a wage.",
+                    "criterion": "States that people in Africa had enough land and animals to live on, so they rarely worked for wages.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "live"
+                          ],
+                          [
+                            "rarely*",
+                            "rarelie"
+                          ],
+                          [
+                            "worked*"
+                          ],
+                          [
+                            "wage"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1917,7 +2587,30 @@
                     "id": "chk_hist3_rinder_labour_short",
                     "criterion": "States that Europeans came to establish plantations and mines in Africa but faced a shortage of labour willing to work for wages.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "planta*"
+                          ],
+                          [
+                            "mine"
+                          ],
+                          [
+                            "willin*"
+                          ],
+                          [
+                            "shorta*"
+                          ],
+                          [
+                            "africa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1941,19 +2634,70 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rinder_taxes",
-                    "criterion": "States that heavy taxes were imposed that could be paid only by working for wages on plantations and mines.",
+                    "criterion": "States that heavy taxes were put on Africans, so they had to work for wages.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "wage"
+                          ],
+                          [
+                            "put"
+                          ],
+                          [
+                            "heavy",
+                            "heavie"
+                          ],
+                          [
+                            "tax",
+                            "taxe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_rinder_methods",
-                    "criterion": "States that inheritance laws were changed so only one family member could inherit land, pushing the others into the labour market.",
+                    "criterion": "States that by new laws only one member of a family could inherit land, so the others had to find work.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "inheri*"
+                          ],
+                          [
+                            "find"
+                          ],
+                          [
+                            "family*",
+                            "familie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_rinder_compounds",
-                    "criterion": "States that mineworkers were confined in compounds and not allowed to move about freely.",
+                    "criterion": "States that mine workers were kept in compounds and could not move about freely.",
                     "isRequired": false,
                     "lexical": "never"
                   }
@@ -1980,7 +2724,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rinder_arrival",
-                    "criterion": "States that rinderpest arrived in the late 1880s with infected cattle imported from British Asia to feed Italian soldiers invading Eritrea.",
+                    "criterion": "States that rinderpest came to Africa with infected cattle brought from British Asia.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2001,14 +2745,55 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "rinder*"
+                          ],
+                          [
+                            "infect*"
+                          ],
+                          [
+                            "cattle*"
+                          ],
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "brough*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_rinder_spread",
-                    "criterion": "States that it moved west like forest fire, reached the Atlantic coast in 1892 and the Cape five years later, killing 90 per cent of the cattle.",
+                    "criterion": "States that rinderpest spread quickly across Africa and killed about 90 per cent of the cattle.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "90"
+                          ],
+                          [
+                            "rinder*"
+                          ],
+                          [
+                            "killed*"
+                          ],
+                          [
+                            "cattle*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2032,7 +2817,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rinder_loss",
-                    "criterion": "States that the loss of cattle destroyed African livelihoods.",
+                    "criterion": "States that people in Africa lost their livelihood when the cattle died.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2053,12 +2838,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "liveli*"
+                          ],
+                          [
+                            "cattle*"
+                          ],
+                          [
+                            "died"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_rinder_control",
-                    "criterion": "States that planters, mine owners and colonial governments monopolised the scarce cattle to force Africans into the labour market, enabling European colonisers to conquer and subdue Africa.",
+                    "criterion": "States that the Europeans took control of the cattle that were left, to force Africans to work for them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2075,6 +2881,27 @@
                           ],
                           [
                             "owner"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "cattle*"
+                          ],
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "left"
+                          ],
+                          [
+                            "europe*"
                           ]
                         ],
                         "lemma": true,
@@ -2164,7 +2991,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_indent_twosided",
-                    "criterion": "States that indentured labour migration illustrates the two-sided nature of the nineteenth-century world, with faster growth and great misery, higher incomes for some and poverty for others.",
+                    "criterion": "States that indentured labour shows both sides of that time: some people became richer while others suffered in poverty.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2181,6 +3008,27 @@
                           ],
                           [
                             "great"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "both"
+                          ],
+                          [
+                            "indent*"
+                          ],
+                          [
+                            "richer*"
+                          ],
+                          [
+                            "povert*"
+                          ],
+                          [
+                            "suffer*"
                           ]
                         ],
                         "lemma": true,
@@ -2210,7 +3058,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_indent_def",
-                    "criterion": "Defines indentured labour as a bonded labourer under contract to work for an employer for a specific time to pay off his passage.",
+                    "criterion": "States that an indentured labourer signs a contract to work for an employer for a fixed time to pay for the journey.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2232,6 +3080,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "indent*"
+                          ],
+                          [
+                            "journe*"
+                          ],
+                          [
+                            "sign"
+                          ],
+                          [
+                            "contra*"
+                          ],
+                          [
+                            "pay",
+                            "paie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
@@ -2272,9 +3143,34 @@
                   },
                   {
                     "id": "chk_hist3_indent_causes",
-                    "criterion": "States that declining cottage industries, rising land rents and lands cleared for mines and plantations made the poor indebted and forced them to migrate in search of work.",
+                    "criterion": "States that poor people went to work abroad because cottage industries declined, rents rose or they were in debt.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "abroad*"
+                          ],
+                          [
+                            "cottag*"
+                          ],
+                          [
+                            "rent"
+                          ],
+                          [
+                            "debt"
+                          ],
+                          [
+                            "rose",
+                            "they",
+                            "theie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2299,7 +3195,27 @@
                     "id": "chk_hist3_indent_dest",
                     "criterion": "Names destinations of Indian indentured migrants, such as the Caribbean islands, Mauritius, Fiji, Ceylon, Malaya or the tea plantations of Assam.",
                     "isRequired": false,
-                    "lexical": "evidence"
+                    "lexical": "evidence",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "destin*"
+                          ],
+                          [
+                            "indian*"
+                          ],
+                          [
+                            "indent*"
+                          ],
+                          [
+                            "migran*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2323,9 +3239,32 @@
                 "checks": [
                   {
                     "id": "chk_hist3_indent_agents",
-                    "criterion": "States that agents paid a small commission tempted migrants with false information about things such as where they were going, the travel, the work or the living conditions, and sometimes took away the unwilling by force.",
+                    "criterion": "States that agents gave migrants false information about the place, the work or the living conditions, and took some by force.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "false"
+                          ],
+                          [
+                            "condit*"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "migran*"
+                          ],
+                          [
+                            "agent"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2348,7 +3287,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_indent_conditions",
-                    "criterion": "States that on arrival labourers found living and working conditions harsh with few legal rights, so indenture has been described as a 'new system of slavery'.",
+                    "criterion": "States that the labourers found harsh conditions and few rights there, so it was called a new system of slavery.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2366,6 +3305,25 @@
                           ],
                           [
                             "workin*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "few"
+                          ],
+                          [
+                            "harsh",
+                            "harshe"
+                          ],
+                          [
+                            "slaver*"
+                          ],
+                          [
+                            "labour*"
                           ]
                         ],
                         "lemma": true,
@@ -2420,7 +3378,30 @@
                     "id": "chk_hist3_indent_abolished",
                     "criterion": "States that from the 1900s India's nationalist leaders opposed indentured labour migration as abusive and cruel and it was abolished in 1921.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1900"
+                          ],
+                          [
+                            "1921"
+                          ],
+                          [
+                            "abusiv*"
+                          ],
+                          [
+                            "cruel"
+                          ],
+                          [
+                            "abolis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2498,7 +3479,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ent_capital",
-                    "criterion": "States that growing crops for the world market required capital, which large plantations could borrow from banks but humble peasants could not, so Indian bankers entered.",
+                    "criterion": "States that poor peasants could not borrow from banks to grow crops for the market, so Indian bankers lent to them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2577,7 +3558,31 @@
                     "id": "chk_hist3_ent_traders",
                     "criterion": "States that Indian traders followed colonisers into Africa, or that Hyderabadi Sindhi traders set up emporia at busy ports worldwide from the 1860s.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1860"
+                          ],
+                          [
+                            "sindhi*"
+                          ],
+                          [
+                            "empori*"
+                          ],
+                          [
+                            "hydera*"
+                          ],
+                          [
+                            "busy",
+                            "busie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2646,7 +3651,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_trade_cotton",
-                    "criterion": "States that British industrialists pressed the government to restrict cotton imports, tariffs were imposed on cloth imports into Britain and the inflow of fine Indian cotton declined.",
+                    "criterion": "States that Britain put taxes on cloth from outside to protect its own industry, so Indian cotton exports fell.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2663,6 +3668,27 @@
                           ],
                           [
                             "declin*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "put"
+                          ],
+                          [
+                            "fell"
+                          ],
+                          [
+                            "britai*"
+                          ],
+                          [
+                            "cloth"
+                          ],
+                          [
+                            "outsid*"
                           ]
                         ],
                         "lemma": true,
@@ -2692,7 +3718,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_trade_compete",
-                    "criterion": "States that Indian textiles, excluded from Britain by tariff barriers, faced stiff competition from British cloth in other international markets.",
+                    "criterion": "States that Indian cloth also had to compete with British cloth in other countries.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2709,6 +3735,27 @@
                           ],
                           [
                             "faced"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "indian*"
+                          ],
+                          [
+                            "cloth"
+                          ],
+                          [
+                            "compet*"
+                          ],
+                          [
+                            "britis*"
+                          ],
+                          [
+                            "countr*"
                           ]
                         ],
                         "lemma": true,
@@ -2745,13 +3792,59 @@
                     "id": "chk_hist3_trade_raw",
                     "criterion": "States that India's exports of manufactures declined while exports of raw materials such as raw cotton and indigo rose.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "declin*"
+                          ],
+                          [
+                            "raw"
+                          ],
+                          [
+                            "export*"
+                          ],
+                          [
+                            "manufa*"
+                          ],
+                          [
+                            "materi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_trade_opium",
                     "criterion": "States that opium shipments to China became for a while India's single largest export.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "opium"
+                          ],
+                          [
+                            "larges*"
+                          ],
+                          [
+                            "shipme*"
+                          ],
+                          [
+                            "china"
+                          ],
+                          [
+                            "export*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2773,7 +3866,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_trade_surplus",
-                    "criterion": "States that the value of British exports to India was much higher than British imports from India, so Britain had a trade surplus with India.",
+                    "criterion": "States that Britain sold more to India than it bought from India, so it had a trade surplus.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2795,6 +3888,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "bought*"
+                          ],
+                          [
+                            "surplu*"
+                          ],
+                          [
+                            "sold"
+                          ],
+                          [
+                            "britai*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2987,7 +4102,7 @@
                   },
                   {
                     "id": "chk_hist3_war_industrial",
-                    "criterion": "States that the First World War was the first modern industrial war, using weapons such as machine guns, tanks, aircraft or chemical weapons on a massive scale.",
+                    "criterion": "States that the First World War was the first modern industrial war, using weapons such as machine guns, tanks or aircraft.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3033,7 +4148,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_war_toll",
-                    "criterion": "States that 9 million were killed and 20 million injured, most of them men of working age.",
+                    "criterion": "States that millions of people were killed or injured in the war, mostly men of working age.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3054,12 +4169,35 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "killed*",
+                            "injure*"
+                          ],
+                          [
+                            "men"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "workin*"
+                          ],
+                          [
+                            "millio*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_war_workforce",
-                    "criterion": "States that these deaths reduced Europe's able-bodied workforce, so with fewer earners household incomes declined after the war.",
+                    "criterion": "States that because so many men died in the war there were fewer workers and families earned less.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3076,6 +4214,28 @@
                           ],
                           [
                             "able"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "died"
+                          ],
+                          [
+                            "earned*"
+                          ],
+                          [
+                            "fewer"
+                          ],
+                          [
+                            "men"
                           ]
                         ],
                         "lemma": true,
@@ -3105,7 +4265,31 @@
                     "id": "chk_hist3_war_women",
                     "criterion": "States that industries were restructured for war goods and women stepped into jobs earlier done only by men.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "restru*"
+                          ],
+                          [
+                            "steppe*"
+                          ],
+                          [
+                            "men"
+                          ],
+                          [
+                            "job"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3128,7 +4312,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_war_us",
-                    "criterion": "States that Britain borrowed large sums from US banks and the public, so the war transformed the US from an international debtor to an international creditor.",
+                    "criterion": "States that Britain borrowed a lot from the US, so the US changed from a country that owed money to one that lent it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3145,6 +4329,28 @@
                           ],
                           [
                             "bank"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "borrow*"
+                          ],
+                          [
+                            "owed"
+                          ],
+                          [
+                            "lent"
+                          ],
+                          [
+                            "britai*"
                           ]
                         ],
                         "lemma": true,
@@ -3216,7 +4422,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rec_britain",
-                    "criterion": "States that Britain faced a prolonged crisis because industries had developed in India and Japan while it was preoccupied with war, and it could not recapture its dominance in the Indian market or compete with Japan.",
+                    "criterion": "States that Britain was in trouble after the war because industries had grown in India and Japan and it could not win its old market back.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3301,9 +4507,32 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rec_boom",
-                    "criterion": "States that when the war boom ended, production contracted and unemployment increased, and with reduced war spending there were huge job losses, with one in every five British workers out of work in 1921.",
+                    "criterion": "States that when the war ended production fell and many people lost their jobs.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ended"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "fell"
+                          ],
+                          [
+                            "job"
+                          ],
+                          [
+                            "war"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3328,7 +4557,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_rec_wheat",
-                    "criterion": "States that when eastern Europe's wheat supply was disrupted in the war, production expanded dramatically in Canada, America and Australia.",
+                    "criterion": "States that the war stopped wheat from eastern Europe, so countries such as Canada, America and Australia grew more.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3349,14 +4578,58 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "stoppe*"
+                          ],
+                          [
+                            "countr*"
+                          ],
+                          [
+                            "easter*"
+                          ],
+                          [
+                            "wheat"
+                          ],
+                          [
+                            "war"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_rec_glut",
-                    "criterion": "States that once the war was over eastern Europe's production revived and created a glut, so grain prices fell, rural incomes declined and farmers fell deeper into debt.",
+                    "criterion": "States that after the war there was too much grain, so prices fell and farmers went into debt.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "grain"
+                          ],
+                          [
+                            "fell"
+                          ],
+                          [
+                            "debt"
+                          ],
+                          [
+                            "went"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3427,7 +4700,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_mass_feature",
-                    "criterion": "States that mass production became a characteristic feature of US industrial production in the 1920s, pioneered by the car manufacturer Henry Ford.",
+                    "criterion": "States that mass production became common in the US in the 1920s and Henry Ford started it with cars.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3444,6 +4717,25 @@
                           ],
                           [
                             "became*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "1920"
+                          ],
+                          [
+                            "henry",
+                            "henrie"
+                          ],
+                          [
+                            "ford"
+                          ],
+                          [
+                            "car"
                           ]
                         ],
                         "lemma": true,
@@ -3474,7 +4766,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_mass_assembly",
-                    "criterion": "States that Ford adapted the assembly line of a Chicago slaughterhouse to his Detroit car plant as a faster and cheaper way of producing vehicles.",
+                    "criterion": "States that Ford took the idea of the assembly line from a slaughterhouse to make cars faster and cheaper.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3491,6 +4783,27 @@
                           ],
                           [
                             "assemb*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "ford"
+                          ],
+                          [
+                            "cheape*"
+                          ],
+                          [
+                            "slaugh*"
+                          ],
+                          [
+                            "car"
+                          ],
+                          [
+                            "faster*"
                           ]
                         ],
                         "lemma": true,
@@ -3619,9 +4932,33 @@
                   },
                   {
                     "id": "chk_hist3_mass_consumption",
-                    "criterion": "States that thanks to higher wages more workers could afford durable consumer goods such as cars, and car production rose from 2 million in 1919 to over 5 million in 1929.",
+                    "criterion": "States that with higher wages more workers could buy things such as cars, so production rose.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "wage"
+                          ],
+                          [
+                            "buy",
+                            "buie"
+                          ],
+                          [
+                            "worker*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3645,7 +4982,27 @@
                     "id": "chk_hist3_mass_boom",
                     "criterion": "States that the housing and consumer boom of the 1920s created the basis of prosperity in the US, and in 1923 the US became the largest overseas lender.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1920"
+                          ],
+                          [
+                            "1923"
+                          ],
+                          [
+                            "housin*"
+                          ],
+                          [
+                            "boom"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3723,9 +5080,27 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dep_when",
-                    "criterion": "States that the Great Depression began around 1929 and lasted till the mid-1930s, with a very large fall in things such as production, employment, incomes or trade.",
+                    "criterion": "States that the Great Depression began around 1929, with a big fall in production, jobs, incomes or trade.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1929"
+                          ],
+                          [
+                            "big"
+                          ],
+                          [
+                            "fall"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_dep_agri",
@@ -3757,7 +5132,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dep_overproduction",
-                    "criterion": "States that agricultural overproduction worsened falling prices as farmers expanded production to maintain income, worsening the glut and pushing prices down further.",
+                    "criterion": "States that farmers grew more to keep their income, which made prices fall even more.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3774,6 +5149,24 @@
                           ],
                           [
                             "mainta*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "fall"
+                          ],
+                          [
+                            "grew"
+                          ],
+                          [
+                            "keep"
                           ]
                         ],
                         "lemma": true,
@@ -3803,7 +5196,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dep_loans",
-                    "criterion": "States that many countries financed investments with US loans, but US lenders panicked at the first sign of trouble and loans fell to a quarter within a year, causing an acute crisis for dependent countries.",
+                    "criterion": "States that many countries depended on loans from the US, and fell into crisis when the loans stopped.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3820,6 +5213,27 @@
                           ],
                           [
                             "lender*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "loan"
+                          ],
+                          [
+                            "stoppe*"
+                          ],
+                          [
+                            "crisi"
+                          ],
+                          [
+                            "fell"
+                          ],
+                          [
+                            "depend*"
                           ]
                         ],
                         "lemma": true,
@@ -3850,7 +5264,30 @@
                     "id": "chk_hist3_dep_effects",
                     "criterion": "States that the withdrawal of US loans caused bank failures and the collapse of the pound sterling in Europe and a deeper slump in raw material prices in Latin America, and that the US doubling import duties hit world trade.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "withdr*"
+                          ],
+                          [
+                            "sterli*"
+                          ],
+                          [
+                            "slump"
+                          ],
+                          [
+                            "doubli*"
+                          ],
+                          [
+                            "pound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3951,7 +5388,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ind_integrated",
-                    "criterion": "States that the impact of the depression on India shows how integrated the global economy had become, as crises in one part were quickly relayed to others.",
+                    "criterion": "States that the effect on India shows how closely connected the world economy had become.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3968,6 +5405,27 @@
                           ],
                           [
                             "global*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "closel*"
+                          ],
+                          [
+                            "connec*"
+                          ],
+                          [
+                            "effect*"
+                          ],
+                          [
+                            "econom*"
+                          ],
+                          [
+                            "world"
                           ]
                         ],
                         "lemma": true,
@@ -3997,9 +5455,33 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ind_trade",
-                    "criterion": "States that India's exports and imports nearly halved between 1928 and 1934 and prices plunged, with wheat prices falling 50 per cent.",
+                    "criterion": "States that India's exports and imports fell to nearly half and prices fell sharply.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "half"
+                          ],
+                          [
+                            "export*"
+                          ],
+                          [
+                            "fell"
+                          ],
+                          [
+                            "sharpl*"
+                          ],
+                          [
+                            "nearly*",
+                            "nearlie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4022,7 +5504,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ind_peasants",
-                    "criterion": "States that peasants and farmers suffered more than urban dwellers because the colonial government refused to reduce revenue demands even though prices fell sharply.",
+                    "criterion": "States that farmers suffered most because prices fell but the government did not lower the revenue.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4116,9 +5598,32 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ind_debt",
-                    "criterion": "States that peasants' indebtedness increased: they used up savings, mortgaged land and sold jewellery, and India became an exporter of gold.",
+                    "criterion": "States that peasants went into debt and used up their savings, mortgaged land or sold jewellery.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "debt"
+                          ],
+                          [
+                            "saving*"
+                          ],
+                          [
+                            "mortga*"
+                          ],
+                          [
+                            "jewell*"
+                          ],
+                          [
+                            "went"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_ind_gold",
@@ -4155,7 +5660,31 @@
                     "id": "chk_hist3_ind_urban",
                     "criterion": "States that the depression was less grim for urban India: people with fixed incomes were better off as everything cost less, and industrial investment grew with tariff protection.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "grim"
+                          ],
+                          [
+                            "everyt*"
+                          ],
+                          [
+                            "tariff*"
+                          ],
+                          [
+                            "depres*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4275,7 +5804,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ww2_toll",
-                    "criterion": "States that at least 60 million people, about 3 per cent of the world's 1939 population, were killed, most outside the battlefields.",
+                    "criterion": "States that at least 60 million people were killed in the Second World War.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4292,6 +5821,27 @@
                           ],
                           [
                             "least"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "least"
+                          ],
+                          [
+                            "60"
+                          ],
+                          [
+                            "killed*"
+                          ],
+                          [
+                            "millio*"
+                          ],
+                          [
+                            "war"
                           ]
                         ],
                         "lemma": true,
@@ -4320,7 +5870,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_ww2_us",
-                    "criterion": "States that the first influence was the US's emergence as the dominant economic, political and military power in the Western world.",
+                    "criterion": "States that the US became the strongest power in the Western world.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4341,12 +5891,30 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "strong*"
+                          ],
+                          [
+                            "power"
+                          ],
+                          [
+                            "wester*"
+                          ],
+                          [
+                            "world"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_ww2_ussr",
-                    "criterion": "States that the second influence was the dominance of the Soviet Union.",
+                    "criterion": "States that the Soviet Union also became a very powerful country.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4363,6 +5931,24 @@
                           ],
                           [
                             "second*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "soviet*"
+                          ],
+                          [
+                            "union"
+                          ],
+                          [
+                            "powerf*"
+                          ],
+                          [
+                            "countr*"
                           ]
                         ],
                         "lemma": true,
@@ -4434,9 +6020,34 @@
                 "checks": [
                   {
                     "id": "chk_hist3_bw_lesson1",
-                    "criterion": "States the first lesson: mass production needs mass consumption, which needs high and stable incomes and full employment, which markets alone cannot guarantee, so governments must intervene.",
+                    "criterion": "States that mass production needs people with steady incomes to buy the goods, so governments must step in to keep jobs and incomes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "steady*",
+                            "steadie"
+                          ],
+                          [
+                            "step"
+                          ],
+                          [
+                            "income*"
+                          ],
+                          [
+                            "buy",
+                            "buie"
+                          ],
+                          [
+                            "job"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4459,9 +6070,33 @@
                 "checks": [
                   {
                     "id": "chk_hist3_bw_lesson2",
-                    "criterion": "States the second lesson: full employment could only be achieved if governments had power to control flows of goods, capital and labour.",
+                    "criterion": "States that governments must control the flow of goods, money and labour to give everyone jobs.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "flow"
+                          ],
+                          [
+                            "money",
+                            "moneie"
+                          ],
+                          [
+                            "everyo*"
+                          ],
+                          [
+                            "job"
+                          ],
+                          [
+                            "labour*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4513,7 +6148,7 @@
                   },
                   {
                     "id": "chk_hist3_bw_conference",
-                    "criterion": "States that its framework was agreed at the United Nations Monetary and Financial Conference at Bretton Woods in New Hampshire in July 1944.",
+                    "criterion": "States that the post-war economic system was agreed at a conference at Bretton Woods in 1944.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4536,6 +6171,25 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "1944"
+                          ],
+                          [
+                            "bretto*"
+                          ],
+                          [
+                            "agreed*"
+                          ],
+                          [
+                            "confer*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -4563,7 +6217,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_bw_imf",
-                    "criterion": "States that the IMF was established to deal with external surpluses and deficits of its member nations.",
+                    "criterion": "States that the IMF was set up to deal with its members' trade surpluses and deficits.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4584,12 +6238,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "imf"
+                          ],
+                          [
+                            "defici*"
+                          ],
+                          [
+                            "deal"
+                          ],
+                          [
+                            "surplu*"
+                          ],
+                          [
+                            "set"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist3_bw_wb",
-                    "criterion": "States that the World Bank was set up to finance post-war reconstruction, and the two are called the Bretton Woods institutions or twins.",
+                    "criterion": "States that the World Bank was set up to give money for rebuilding after the war.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4606,6 +6281,28 @@
                           ],
                           [
                             "wood"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "rebuil*"
+                          ],
+                          [
+                            "war"
+                          ],
+                          [
+                            "bank"
+                          ],
+                          [
+                            "money",
+                            "moneie"
                           ]
                         ],
                         "lemma": true,
@@ -4675,7 +6372,30 @@
                     "id": "chk_hist3_bw_fixed",
                     "criterion": "States that the Bretton Woods system was based on fixed exchange rates, with national currencies pegged to the dollar and the dollar anchored to gold at $35 per ounce.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "35"
+                          ],
+                          [
+                            "bretto*"
+                          ],
+                          [
+                            "pegged*"
+                          ],
+                          [
+                            "anchor*"
+                          ],
+                          [
+                            "ounce"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4746,9 +6466,32 @@
                 "checks": [
                   {
                     "id": "chk_hist3_early_growth",
-                    "criterion": "States that the Bretton Woods system brought unprecedented growth of trade and incomes to Western industrial nations and Japan, with world trade growing over 8 per cent and incomes nearly 5 per cent a year between 1950 and 1970.",
+                    "criterion": "States that trade and incomes grew a lot in Western countries and Japan.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "trade"
+                          ],
+                          [
+                            "grew"
+                          ],
+                          [
+                            "japan"
+                          ],
+                          [
+                            "wester*"
+                          ],
+                          [
+                            "income*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist3_early_stable",
@@ -4884,7 +6627,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dec_design",
-                    "criterion": "States that the IMF and World Bank were designed for the financial needs of industrial countries and were not equipped to cope with poverty and lack of development in the former colonies.",
+                    "criterion": "States that the IMF and World Bank were made for industrial countries and could not deal with poverty in the former colonies.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -4910,7 +6653,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dec_agencies",
-                    "criterion": "States that newly independent countries came under the guidance of international agencies dominated by the former colonial powers, which still controlled vital resources such as minerals and land.",
+                    "criterion": "States that even after independence the former colonial powers still controlled important resources of the new countries.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4927,6 +6670,27 @@
                           ],
                           [
                             "coloni*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "former*"
+                          ],
+                          [
+                            "coloni*"
+                          ],
+                          [
+                            "indepe*"
+                          ],
+                          [
+                            "contro*"
                           ]
                         ],
                         "lemma": true,
@@ -4957,7 +6721,7 @@
                 "checks": [
                   {
                     "id": "chk_hist3_dec_g77",
-                    "criterion": "States that most developing countries did not benefit from the Western boom, so they organised the Group of 77 (G-77) to demand a new international economic order.",
+                    "criterion": "States that developing countries did not gain from the Western boom, so they formed the G-77 to demand a new economic order.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4983,7 +6747,7 @@
                   },
                   {
                     "id": "chk_hist3_dec_nieo",
-                    "criterion": "States that the NIEO meant real control over natural resources, more development assistance, fairer prices for raw materials and better access for manufactured goods in developed countries' markets.",
+                    "criterion": "States that the NIEO meant control over their own resources, and fairer prices, more aid or better access to markets.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -5000,6 +6764,28 @@
                           ],
                           [
                             "assist*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "nieo"
+                          ],
+                          [
+                            "fairer*"
+                          ],
+                          [
+                            "aid",
+                            "better*"
+                          ],
+                          [
+                            "meant"
                           ]
                         ],
                         "lemma": true,
@@ -5086,9 +6872,33 @@
                 "checks": [
                   {
                     "id": "chk_hist3_end_dollar",
-                    "criterion": "States that rising overseas costs weakened the US finances and the dollar could not maintain its value in relation to gold, leading to the collapse of fixed exchange rates and the introduction of floating exchange rates.",
+                    "criterion": "States that the dollar lost its value against gold, so fixed exchange rates ended and floating rates began.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "dollar*"
+                          ],
+                          [
+                            "ended"
+                          ],
+                          [
+                            "floati*"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "gold"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -5138,9 +6948,32 @@
                 "checks": [
                   {
                     "id": "chk_hist3_end_debt",
-                    "criterion": "States that from the mid-1970s developing countries were forced to borrow from Western commercial banks and private lenders, which led to debt crises and to lower incomes or more poverty, in places such as Africa and Latin America.",
+                    "criterion": "States that developing countries had to borrow from Western banks, which led to debt crises and more poverty.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "borrow*"
+                          ],
+                          [
+                            "crise"
+                          ],
+                          [
+                            "povert*"
+                          ],
+                          [
+                            "debt"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -5171,7 +7004,7 @@
                   },
                   {
                     "id": "chk_hist3_end_mnc",
-                    "criterion": "States that from the late 1970s MNCs began to shift production operations to low-wage Asian countries.",
+                    "criterion": "States that MNCs began to move their production to Asian countries where wages are low.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -5188,6 +7021,27 @@
                           ],
                           [
                             "wage"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "asian"
+                          ],
+                          [
+                            "mnc"
+                          ],
+                          [
+                            "wage"
+                          ],
+                          [
+                            "began"
                           ]
                         ],
                         "lemma": true,

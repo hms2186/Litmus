@@ -538,7 +538,7 @@ struct ReviseView: View {
         .ignoresSafeArea(.keyboard)
         .hidesStatusBarOnPad()
         .onChange(of: index) { _, _ in showPitfall = false }
-        .fullScreenCover(isPresented: $showSettings) { SettingsView() }
+        .fullScreenCover(isPresented: $showSettings) { SettingsView().hidesStatusBarOnPad() }
     }
 
     /// "Key Pitfall to Avoid": as wide as the card, tall enough for the whole text; longer text scrolls.
@@ -616,6 +616,10 @@ struct FlashcardsView: View {
     @State private var subject = "Science"
     @ObservedObject private var catalog = CurriculumCatalog.shared
     @State private var chapters: [DeckChapter] = []
+    /// The subject `chapters` belongs to. The page follows it and not the picker, so the layout and the covers change together
+    @State private var shownSubject = "Science"
+    /// The topic whose chapter the page has already scrolled to
+    @State private var scrolledTopic: String?
     @State private var selected: DeckChapter?
     @State private var highlighted: String?
     /// The Home topic whose subject has already been shown, so coming back from a deck keeps the subject picked here
@@ -675,7 +679,7 @@ struct FlashcardsView: View {
                     // Social Science is several books: their decks are listed under a heading for each, as Finder's
                     // "Group By" lists files. Science is one grid.
                     VStack(alignment: .leading, spacing: 28) {
-                        if subject == "Social Science" {
+                        if shownSubject == "Social Science" {
                             ForEach(groups) { group in
                                 VStack(alignment: .leading, spacing: 12) {
                                     groupHeading(group.title, count: group.chapters.count)
@@ -704,17 +708,21 @@ struct FlashcardsView: View {
                 openRequestedDeck()
                 guard let topic, let match = loaded.first(where: { $0.title == topic.chapter }) else { return }
                 highlighted = match.id
+                // Once for each topic: switching the subject and back leaves the page where it is
+                guard scrolledTopic != topic.id else { return }
+                scrolledTopic = topic.id
                 proxy.scrollTo(match.id, anchor: .center)
             }
         }
         .background { AppBackground() }
         // With the topic cleared, no tile stays ringed for it, and choosing the same one again counts as new
         .onChange(of: topic?.id) { _, id in
-            if id == nil { highlighted = nil; shownTopic = nil }
+            if id == nil { highlighted = nil; shownTopic = nil; scrolledTopic = nil }
         }
         // Said here and not by the deck: the closing deck is only removed once its zoom has ended, and the tab bar would wait
         // for that and then pop in on its own
         .preference(key: HidesTabBarKey.self, value: selected != nil)
+        .onReceive(NotificationCenter.default.publisher(for: .litmusCoachCloseScreens)) { _ in selected = nil }
         .navigationDestination(item: $selected) { chapter in
             DeckView(chapter: chapter, coins: coins, closing: closing)
                 .minimalBackButton()
@@ -727,13 +735,9 @@ struct FlashcardsView: View {
             shownTopic = topic.id
             if let wanted = ["Science", "Social Science"].first(where: { $0 == topic.subject }), subject != wanted { subject = wanted }
         }
-        .task(id: "\(subject)|\(catalog.isLoaded)") {
-            guard catalog.isLoaded else { return }
-            let loaded = FlashcardLibrary.chapters(subject: subject, grade: grade)
-            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy) {
-                chapters = loaded
-            }
-        }
+        // In the same update as the picker, with no animation of its own: loaded a moment later and sprung into place, the covers
+        // of one subject slid about in the other's layout
+        .onChange(of: "\(subject)|\(catalog.isLoaded)|\(grade)", initial: true) { showChapters() }
         .onChange(of: request) { _, _ in openRequestedDeck() }
         .onChange(of: selected) { old, deck in
             // Only for the zoom: with Reduce Motion the whole screen slides away, and clearing it would leave a black strip
@@ -742,6 +746,16 @@ struct FlashcardsView: View {
             else if old != nil { CoachDemo.send(.deckClosed) }
         }
         .onAppear { openRequestedDeck() }
+    }
+
+    private func showChapters() {
+        guard catalog.isLoaded else { return }
+        let loaded = FlashcardLibrary.chapters(subject: subject, grade: grade)
+        guard shownSubject != subject || chapters != loaded else { return }
+        withTransaction(\.disablesAnimations, true) {
+            shownSubject = subject
+            chapters = loaded
+        }
     }
 
     /// Goes inside the requested chapter's deck, switching subject first when it is in the other one.
@@ -932,7 +946,6 @@ struct DeckView: View {
             if !CoachDemo.isRunning && keyTermsTip.shouldDisplay { keyTermsTip.invalidate(reason: .actionPerformed) }
         }
         .centeredTitle(CoachDemo.isRunning ? "" : "Flashcards")
-        .hidesStatusBarOnPad()
         // Going back, the screen clears quickly so that only the chapter's cover flies home. The screen is wider than the square
         // cover, and what was left of it trailed beside the cover as a grey strip
         .opacity(closing.isClosing ? 0 : 1)

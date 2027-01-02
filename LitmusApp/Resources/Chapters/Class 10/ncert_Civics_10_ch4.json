@@ -98,7 +98,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_party_def",
-                    "criterion": "Defines a political party as a group of people who come together to contest elections and hold power in the government.",
+                    "criterion": "Defines a political party as a group of people who join together to fight elections and hold power in the government.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -112,6 +112,28 @@
                           ],
                           [
                             "come"
+                          ],
+                          [
+                            "electi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "join"
+                          ],
+                          [
+                            "hold"
+                          ],
+                          [
+                            "fight"
+                          ],
+                          [
+                            "party",
+                            "partie"
                           ],
                           [
                             "electi*"
@@ -198,19 +220,85 @@
                     "id": "chk_ch4_comp_leaders",
                     "criterion": "Names the leaders as a component of a political party.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "leader*"
+                          ],
+                          [
+                            "compon*"
+                          ],
+                          [
+                            "politi*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_comp_members",
                     "criterion": "Names the active members as a component of a political party.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "active*"
+                          ],
+                          [
+                            "member*"
+                          ],
+                          [
+                            "compon*"
+                          ],
+                          [
+                            "politi*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_comp_followers",
                     "criterion": "Names the followers as a component of a political party.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "follow*"
+                          ],
+                          [
+                            "compon*"
+                          ],
+                          [
+                            "politi*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -276,7 +364,31 @@
                     "id": "chk_ch4_fn_elections",
                     "criterion": "Names contesting elections (putting up candidates) as a function of parties.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "puttin*"
+                          ],
+                          [
+                            "contes*"
+                          ],
+                          [
+                            "candid*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "electi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_candidate_selection",
@@ -304,9 +416,33 @@
                 "checks": [
                   {
                     "id": "chk_ch4_fn_policies",
-                    "criterion": "Names putting forward policies and programmes as a function, reducing many opinions into a few basic positions.",
+                    "criterion": "States that parties put forward policies and programmes for people to choose from.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "forwar*"
+                          ],
+                          [
+                            "choose*"
+                          ],
+                          [
+                            "put"
+                          ],
+                          [
+                            "progra*"
+                          ],
+                          [
+                            "policy*",
+                            "policie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -328,21 +464,66 @@
                 "checks": [
                   {
                     "id": "chk_ch4_fn_laws",
-                    "criterion": "Names making laws as a function, since legislators go by the direction of the party leadership.",
+                    "criterion": "States that parties help to make laws.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch4_fn_government",
-                    "criterion": "Names forming and running governments (recruiting and training leaders to be ministers) as a function.",
+                    "criterion": "States that parties form and run governments.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "form"
+                          ],
+                          [
+                            "run"
+                          ],
+                          [
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_fn_opposition",
-                    "criterion": "Names playing the role of opposition (voicing different views, criticising the government) as a function of parties that lose.",
+                    "criterion": "States that the parties that lose become the opposition and criticise the government.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "lose"
+                          ],
+                          [
+                            "opposi*"
+                          ],
+                          [
+                            "critic*"
+                          ],
+                          [
+                            "govern*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -365,15 +546,65 @@
                 "checks": [
                   {
                     "id": "chk_ch4_fn_public_opinion",
-                    "criterion": "Names shaping public opinion (raising issues, launching movements) as a function.",
+                    "criterion": "States that parties shape what people think by raising issues.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "raisin*"
+                          ],
+                          [
+                            "think"
+                          ],
+                          [
+                            "issue"
+                          ],
+                          [
+                            "shape"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_fn_access",
-                    "criterion": "Names giving people access to government machinery and welfare schemes as a function, since it is easier to approach a local party leader than an officer.",
+                    "criterion": "States that parties help people reach the government or get welfare schemes.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "reach",
+                            "reache"
+                          ],
+                          [
+                            "govern*",
+                            "get"
+                          ],
+                          [
+                            "welfar*"
+                          ],
+                          [
+                            "scheme*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -435,7 +666,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_without_parties",
-                    "criterion": "Explains that without parties every candidate would be independent, no one could promise major policy changes, or no one would be responsible for how the country is run.",
+                    "criterion": "Explains that without parties every candidate would be independent, so no one could promise big changes or be responsible for running the country.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -507,7 +738,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_representative_needs",
-                    "criterion": "Explains that large representative democracies need an agency to gather views, form a responsible government, or support and restrain the government.",
+                    "criterion": "States that big democracies need parties to gather people's views, or to form and check the government.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -528,12 +759,31 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "big"
+                          ],
+                          [
+                            "check"
+                          ],
+                          [
+                            "view",
+                            "to"
+                          ],
+                          [
+                            "gather*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_ch4_necessary_condition",
-                    "criterion": "Concludes that political parties are a necessary condition for a democracy.",
+                    "criterion": "States that a democracy cannot do without political parties.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -651,7 +901,7 @@
                   },
                   {
                     "id": "chk_ch4_two_needed",
-                    "criterion": "States that a one-party system is not a democratic option, since democracy must allow at least two parties a fair chance to come to power.",
+                    "criterion": "States that a one-party system is not democratic, because people have no choice of another party that could come to power.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -743,7 +993,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_multiparty",
-                    "criterion": "Describes a multiparty system, where more than two parties have a reasonable chance of coming to power on their own or in alliance (for example India).",
+                    "criterion": "Describes a multiparty system as one where more than two parties have a chance to come to power, alone or in alliance.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -760,6 +1010,29 @@
                           ],
                           [
                             "multip*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "chance*"
+                          ],
+                          [
+                            "allian*"
                           ]
                         ],
                         "lemma": true,
@@ -843,7 +1116,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_system_evolves",
-                    "criterion": "States that a party system cannot be chosen; it evolves over a long time depending on society, its divisions, its political history and its electoral system.",
+                    "criterion": "States that a country does not choose its party system; it develops slowly from its society, history and elections.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -869,9 +1142,36 @@
                 "checks": [
                   {
                     "id": "chk_ch4_india_diversity",
-                    "criterion": "Explains that India has a multiparty system because its social and geographical diversity is not easily absorbed by two or three parties.",
+                    "criterion": "States that India has many parties because it is too diverse for two or three parties.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "india"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "too"
+                          ],
+                          [
+                            "divers*"
+                          ],
+                          [
+                            "two",
+                            "2",
+                            "three",
+                            "3"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_no_ideal_system",
@@ -927,7 +1227,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_low_trust",
-                    "criterion": "States that political parties do not enjoy much trust, in South Asia and in most democracies.",
+                    "criterion": "States that people do not trust political parties much.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -952,7 +1252,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_high_participation",
-                    "criterion": "States that participation in party activities in India is fairly high, with membership higher than in countries like Canada, Japan, Spain and South Korea, or rising.",
+                    "criterion": "States that many people in India are members of parties or take part in party activities.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -975,6 +1275,27 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "india"
+                          ],
+                          [
+                            "member*"
+                          ],
+                          [
+                            "party",
+                            "partie",
+                            "take"
+                          ],
+                          [
+                            "activi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1046,7 +1367,32 @@
                     "id": "chk_ch4_two_kinds",
                     "criterion": "Explains that national parties have units in many states that follow the same policies and strategy decided at the national level.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "policy*",
+                            "policie"
+                          ],
+                          [
+                            "strate*"
+                          ],
+                          [
+                            "decide*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1068,7 +1414,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_recognised_symbol",
-                    "criterion": "States that every party registers with the Election Commission, and recognised parties get special facilities such as a unique election symbol.",
+                    "criterion": "States that parties register with the Election Commission, and recognised ones get a special symbol.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1299,7 +1645,28 @@
                     "id": "chk_ch4_np_npp",
                     "criterion": "Correctly describes the National People's Party (formed in 2013 under P.A. Sangma; first national party from North East India).",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "2013"
+                          ],
+                          [
+                            "first"
+                          ],
+                          [
+                            "east"
+                          ],
+                          [
+                            "sangma*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1368,7 +1735,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_state_parties",
-                    "criterion": "Explains that most major parties are State (regional) parties, which need not be regional in ideology or outlook.",
+                    "criterion": "States that most parties are State or regional parties, though their ideas need not be only regional.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1421,7 +1788,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_no_majority_alliances",
-                    "criterion": "Explains that since no national party could win a Lok Sabha majority on its own (until 2014), national parties had to form alliances with State parties.",
+                    "criterion": "Explains that because no national party could win a majority alone, national parties had to make alliances with State parties.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1463,7 +1830,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_strengthened_federalism",
-                    "criterion": "States that the role of State parties in national coalitions has strengthened federalism and democracy.",
+                    "criterion": "States that State parties joining national governments has made federalism and democracy stronger.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1477,6 +1844,28 @@
                           ],
                           [
                             "streng*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "joinin*"
+                          ],
+                          [
+                            "strong*"
+                          ],
+                          [
+                            "federa*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "democr*"
                           ]
                         ],
                         "lemma": true,
@@ -1554,25 +1943,52 @@
                 "checks": [
                   {
                     "id": "chk_ch4_internal_democracy_1",
-                    "criterion": "Says that when parties lack internal democracy, power is concentrated in one or a few leaders.",
+                    "criterion": "States that power stays with one or a few leaders in a party.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1",
+                            "a"
+                          ],
+                          [
+                            "few"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "leader*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_internal_democracy_2",
-                    "criterion": "Says that when parties lack internal democracy, membership registers are not kept.",
+                    "criterion": "States that parties do not keep a list of their members.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch4_internal_democracy_3",
-                    "criterion": "Says that when parties lack internal democracy, organisational meetings are not held.",
+                    "criterion": "States that parties do not hold meetings of their organisation.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch4_internal_democracy_4",
-                    "criterion": "Says that when parties lack internal democracy, internal elections are not held regularly.",
+                    "criterion": "States that parties do not hold regular elections inside the party.",
                     "isRequired": false,
                     "lexical": "never"
                   }
@@ -1597,9 +2013,34 @@
                 "checks": [
                   {
                     "id": "chk_ch4_dynastic",
-                    "criterion": "Names dynastic succession as a challenge: top positions controlled by members of one family, unfair to other members and bad for democracy.",
+                    "criterion": "States that dynastic succession is a challenge: the top posts stay with one family.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "dynast*"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "post"
+                          ],
+                          [
+                            "top"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1622,9 +2063,34 @@
                 "checks": [
                   {
                     "id": "chk_ch4_money_muscle",
-                    "criterion": "Names the growing role of money and muscle power as a challenge: rich candidates, influence of funders, or support for criminals who can win.",
+                    "criterion": "States that money and muscle power is a challenge: rich people or criminals get influence in parties.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "money",
+                            "moneie"
+                          ],
+                          [
+                            "muscle*"
+                          ],
+                          [
+                            "influe*"
+                          ],
+                          [
+                            "challe*"
+                          ],
+                          [
+                            "rich",
+                            "riche"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1647,7 +2113,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_no_choice",
-                    "criterion": "Names lack of meaningful choice as a challenge: ideological differences among parties have declined, or the same leaders keep shifting between parties.",
+                    "criterion": "States that lack of real choice is a challenge, because parties have become similar or leaders keep changing parties.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1659,6 +2125,27 @@
                           [
                             "party",
                             "partie"
+                          ],
+                          [
+                            "choice*"
+                          ],
+                          [
+                            "challe*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "lack"
+                          ],
+                          [
+                            "changi*"
+                          ],
+                          [
+                            "real"
                           ],
                           [
                             "choice*"
@@ -1730,9 +2217,34 @@
                 "checks": [
                   {
                     "id": "chk_ch4_anti_defection",
-                    "criterion": "Explains the anti-defection amendment: an MLA or MP who changes parties loses the seat in the legislature.",
+                    "criterion": "States that an MLA or MP who changes parties loses the seat.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "mla",
+                            "mp"
+                          ],
+                          [
+                            "change*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "lose"
+                          ],
+                          [
+                            "seat"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_anti_defection_effect",
@@ -1761,7 +2273,7 @@
                 "checks": [
                   {
                     "id": "chk_ch4_affidavit",
-                    "criterion": "Explains the Supreme Court order requiring candidates to file an affidavit giving details of property and pending criminal cases.",
+                    "criterion": "States that candidates must give an affidavit about their property and criminal cases.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1778,6 +2290,27 @@
                           ],
                           [
                             "file"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "affida*"
+                          ],
+                          [
+                            "crimin*"
+                          ],
+                          [
+                            "candid*"
+                          ],
+                          [
+                            "case"
+                          ],
+                          [
+                            "must"
                           ]
                         ],
                         "lemma": true,
@@ -1883,19 +2416,19 @@
                 "checks": [
                   {
                     "id": "chk_ch4_internal_affairs_law",
-                    "criterion": "Suggests a law to regulate parties' internal affairs, such as membership registers, an independent authority for disputes or open elections to top posts.",
+                    "criterion": "Suggests a law to control what goes on inside parties, such as keeping a list of members or open elections.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch4_women_tickets",
-                    "criterion": "Suggests giving about one-third of tickets to women candidates, or a quota for women in parties' decision-making bodies.",
+                    "criterion": "Suggests giving more tickets or seats to women, about one-third.",
                     "isRequired": false,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_ch4_state_funding",
-                    "criterion": "Suggests state funding of elections, in kind (petrol, paper, telephone) or in cash based on votes.",
+                    "criterion": "Suggests that the government should give parties money or other help for elections.",
                     "isRequired": false,
                     "lexical": "never"
                   }
@@ -1946,15 +2479,54 @@
                 "checks": [
                   {
                     "id": "chk_ch4_public_pressure",
-                    "criterion": "Explains that people can pressure parties through petitions, publicity and agitations (citizens, pressure groups, movements and the media).",
+                    "criterion": "States that people can put pressure on parties, for example by petitions, publicity or protests.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "put"
+                          ],
+                          [
+                            "pressu*"
+                          ],
+                          [
+                            "party",
+                            "partie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_ch4_join_parties",
-                    "criterion": "Explains that parties can improve if those who want reform join them; the problem of bad politics can be solved by more and better politics.",
+                    "criterion": "States that parties can get better if good people join them.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "party",
+                            "partie"
+                          ],
+                          [
+                            "better*"
+                          ],
+                          [
+                            "good"
+                          ],
+                          [
+                            "join"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

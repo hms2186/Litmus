@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Civics_10_ch5.json",
-  "sourceSha256": "179bd2c35e1fcb74c3fc2453a11feded76e35fe07ef9f6713c78b329612558ba",
+  "sourceSha256": "84bd5e6f6c05bc09ad800629235aacc048984a0f009da30f03bdc7e0a67081b3",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -53,7 +53,7 @@
       "sourcePages": [
         64
       ],
-      "conceptHash": "2c70e49b2f11ecbac78552f4b74e208e997db611d88af93b24d62c0a92d9ffbb",
+      "conceptHash": "2e859b2ba63d709aca754c9da6b53fef48a54e723c02a86da01a367b2006409c",
       "cardText": "Democracy is seen as better than other forms of government because it promotes equality among citizens, enhances the dignity of the individual, improves the quality of decision-making, provides a method to resolve conflicts and allows room to correct mistakes. Most people support democracy, but not so many are satisfied with it in practice. The first step is to recognise that democracy is just a form of government: it can only create conditions for achieving something, and citizens have to take advantage of those conditions.",
       "hint": "Can a form of government achieve goals by itself, or does it create conditions?",
       "probe": "Why is democracy seen as good in principle but not so good in practice, and how should we assess its outcomes?",
@@ -85,35 +85,144 @@
               "criterion": "Says democracy promotes equality among citizens.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did we decide that democracy is better than other forms of government?"
+              "followUp": "Why did we decide that democracy is better than other forms of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "promot*"
+                    ],
+                    [
+                      "equali*"
+                    ],
+                    [
+                      "among"
+                    ],
+                    [
+                      "citize*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_ch5_reason_dignity",
               "criterion": "Says democracy enhances the dignity of the individual.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did we decide that democracy is better than other forms of government?"
+              "followUp": "Why did we decide that democracy is better than other forms of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "enhanc*"
+                    ],
+                    [
+                      "dignit*"
+                    ],
+                    [
+                      "indivi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_ch5_reason_decisions",
               "criterion": "Says democracy improves the quality of decision-making.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did we decide that democracy is better than other forms of government?"
+              "followUp": "Why did we decide that democracy is better than other forms of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "improv*"
+                    ],
+                    [
+                      "qualit*"
+                    ],
+                    [
+                      "decisi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_ch5_reason_conflicts",
               "criterion": "Says democracy provides a method to resolve conflicts.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did we decide that democracy is better than other forms of government?"
+              "followUp": "Why did we decide that democracy is better than other forms of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "provid*"
+                    ],
+                    [
+                      "method*"
+                    ],
+                    [
+                      "resolv*"
+                    ],
+                    [
+                      "confli*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_ch5_reason_mistakes",
               "criterion": "Says democracy allows room to correct mistakes.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why did we decide that democracy is better than other forms of government?"
+              "followUp": "Why did we decide that democracy is better than other forms of government?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "allow"
+                    ],
+                    [
+                      "room"
+                    ],
+                    [
+                      "correc*"
+                    ],
+                    [
+                      "mistak*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -135,7 +244,7 @@
           "checks": [
             {
               "id": "chk_ch5_dilemma",
-              "criterion": "Explains the dilemma that democracy is seen as good in principle but not so good in practice.",
+              "criterion": "States that people think democracy is good as an idea but not so good in practice.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the gap between how people view democracy as an idea and how they see it working?",
@@ -180,7 +289,7 @@
           "checks": [
             {
               "id": "chk_ch5_form_of_government",
-              "criterion": "States that democracy is just a form of government that can only create conditions for achieving goals, which citizens must take advantage of.",
+              "criterion": "States that democracy only gives the conditions to reach our goals, and citizens have to use them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Can democracy by itself solve all of a society's problems? What is its real role?",
@@ -203,6 +312,30 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "goal"
+                    ],
+                    [
+                      "citize*"
+                    ],
+                    [
+                      "reach",
+                      "reache"
+                    ],
+                    [
+                      "condit*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -276,7 +409,7 @@
       "sourcePages": [
         65
       ],
-      "conceptHash": "0d1f241025d6987e31f81608e04858abc2a1d3625e9568b2a0a465013d611794",
+      "conceptHash": "b1031a3e1a3630860364c02359345f14dd79e91cfbe336d7a0abb7d4f1a2ca22",
       "cardText": "The most basic outcome of democracy should be a government that is accountable to the citizens and responsive to their needs and expectations. Non-democratic rulers can decide quickly because they need not deliberate or worry about public opinion. Democracy is based on deliberation and negotiation, so some delay is bound to happen. But because it follows procedures, its decisions may be more acceptable to people and more effective, so the cost of time is perhaps worth it. Citizens also have the right and the means to examine how decisions are made; this is transparency.",
       "hint": "Is a fast decision always a good decision? What does following procedures give citizens?",
       "probe": "Does democracy produce a less efficient government? How does following procedures make it accountable?",
@@ -302,7 +435,7 @@
           "checks": [
             {
               "id": "chk_ch5_accountable_responsive",
-              "criterion": "States that the most basic outcome of democracy should be a government that is accountable to citizens and responsive to their needs and expectations.",
+              "criterion": "States that the basic thing we expect from democracy is a government that answers to the people and listens to their needs.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the most basic outcome we should expect from a democracy?",
@@ -320,6 +453,27 @@
                     ],
                     [
                       "accoun*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "answer*"
+                    ],
+                    [
+                      "listen*"
+                    ],
+                    [
+                      "expect*"
+                    ],
+                    [
+                      "basic"
+                    ],
+                    [
+                      "democr*"
                     ]
                   ],
                   "lemma": true,
@@ -377,7 +531,7 @@
             },
             {
               "id": "chk_ch5_acceptable_decisions",
-              "criterion": "States that because democratic decisions follow procedures, they may be more acceptable to the people and more effective, so the cost of time is worth it.",
+              "criterion": "States that democratic decisions take time because procedures are followed, but people accept them more.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can non-democratic rulers act faster, and why are democratic decisions still often better?",
@@ -400,6 +554,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "decisi*"
+                    ],
+                    [
+                      "proced*"
+                    ],
+                    [
+                      "accept*"
+                    ],
+                    [
+                      "follow*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -425,10 +601,33 @@
           "checks": [
             {
               "id": "chk_ch5_transparency",
-              "criterion": "Explains transparency: citizens have the right and the means to examine whether decisions were taken through the correct procedures.",
+              "criterion": "States that transparency means citizens can check whether decisions were taken in the right way.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How can a citizen find out whether a decision was taken in the right way?"
+              "followUp": "How can a citizen find out whether a decision was taken in the right way?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "check"
+                    ],
+                    [
+                      "whethe*"
+                    ],
+                    [
+                      "taken"
+                    ],
+                    [
+                      "decisi*"
+                    ],
+                    [
+                      "citize*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -496,7 +695,7 @@
         65,
         66
       ],
-      "conceptHash": "cf054bd256480d267aa7530e2e34fcea44288a1ef2070307430aec690bd211fd",
+      "conceptHash": "53718b324b4b2e4ab2f665b2b8633b568383c69054c382a4368e358ffaad77bf",
       "cardText": "To measure this outcome, look for regular, free and fair elections; open public debate on major policies; and citizens' right to information about the government. Democracies have done better at holding regular and free elections and allowing open debate, but fall short of giving everyone a fair chance and of debating every decision, and do not share much information with citizens. They often ignore the demands of a majority and are not free of corruption. Still, they are much better than non-democratic regimes, and nothing shows non-democracies are less corrupt.",
       "hint": "Where have democracies succeeded, and where do they fall short?",
       "probe": "What does the actual record of democracies show about accountability, responsiveness and corruption?",
@@ -523,24 +722,61 @@
           "checks": [
             {
               "id": "chk_ch5_measure_elections",
-              "criterion": "Names regular, free and fair elections as a practice for measuring accountability.",
+              "criterion": "Names regular, free and fair elections.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "What would you look for to judge whether a democracy is accountable?"
             },
             {
               "id": "chk_ch5_measure_debate",
-              "criterion": "Names open public debate on major policies and legislations.",
+              "criterion": "Names open public debate on big policies and laws.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What would you look for to judge whether a democracy is accountable?"
+              "followUp": "What would you look for to judge whether a democracy is accountable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "big"
+                    ],
+                    [
+                      "law"
+                    ],
+                    [
+                      "debate*"
+                    ],
+                    [
+                      "open"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_ch5_measure_rti",
-              "criterion": "Names citizens' right to information about the government and its functioning.",
+              "criterion": "Names people's right to get information about the government.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What would you look for to judge whether a democracy is accountable?"
+              "followUp": "What would you look for to judge whether a democracy is accountable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "right"
+                    ],
+                    [
+                      "inform*"
+                    ],
+                    [
+                      "govern*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -563,7 +799,7 @@
           "checks": [
             {
               "id": "chk_ch5_mixed_record",
-              "criterion": "Describes the mixed record: success in things such as regular and free elections and open debate, but shortfalls in things such as fair chances for everyone, public debate on every decision, or sharing information.",
+              "criterion": "Describes a mixed record: democracies hold regular free elections or open debate, but do less well in giving everyone a fair chance or sharing information.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How well have democracies actually done at meeting these standards? Where do they fall behind?"
@@ -671,7 +907,7 @@
       "sourcePages": [
         66
       ],
-      "conceptHash": "5411549d849ec52b63df2ca2525dc637acc7c7d4ded59754463e0ee1e703d840",
+      "conceptHash": "0683bf66e327451a632cb59ff9cf0ad4f115f80227704457f5bccc17f1e8382f",
       "cardText": "In one respect democratic government is certainly better than its alternatives: it is legitimate government. It may be slow, less efficient, not always very responsive or clean, but a democratic government is people's own government. That is why there is overwhelming support for the idea of democracy all over the world, including in South Asia, in countries with and without democratic regimes. People wish to be ruled by representatives elected by them. Democracy's ability to generate its own support is itself an outcome.",
       "hint": "Why do people support democracy even when it is slow or not very clean?",
       "probe": "In what respect is democratic government certainly better than its alternatives?",
@@ -696,7 +932,7 @@
           "checks": [
             {
               "id": "chk_ch5_legitimate",
-              "criterion": "States that democratic government is legitimate because it is people's own government, even if slow, less efficient or not always clean.",
+              "criterion": "States that democratic government is accepted because it is people's own government, even if it is slow or not always clean.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what one respect is democratic government always better than its alternatives?"
@@ -722,7 +958,7 @@
           "checks": [
             {
               "id": "chk_ch5_overwhelming_support",
-              "criterion": "Mentions the overwhelming support for democracy (for example in South Asia, in democratic and non-democratic countries), people wishing to be ruled by elected representatives.",
+              "criterion": "States that most people support democracy and want to be ruled by leaders they elect.",
               "isRequired": true,
               "lexical": "evidence",
               "followUp": "What does survey evidence show about how much people support democracy, even where they don't have it?",
@@ -740,6 +976,27 @@
                     ],
                     [
                       "repres*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "suppor*"
+                    ],
+                    [
+                      "elect"
+                    ],
+                    [
+                      "ruled"
+                    ],
+                    [
+                      "want"
                     ]
                   ],
                   "lemma": true,
@@ -804,7 +1061,7 @@
         67,
         68
       ],
-      "conceptHash": "948b30e39c705745847ede72103d4b19c396db2c7550848b55d6ae3eff3dfd90",
+      "conceptHash": "1c4c18de4d8b3b2ce9f9f62ec694a16f2ac92a88b860925a52ac383fc85b1e62",
       "cardText": "In practice, many democracies did not produce development. Between 1950 and 2000, dictatorships had a slightly higher average rate of economic growth (4.42 against 3.95 per cent). But economic development depends on several factors: population size, global situation, cooperation from other countries and economic priorities. Among poor countries, the difference between dictatorships and democracies is negligible (4.34 against 4.28 per cent). We cannot say democracy guarantees development, but we can expect it not to lag behind dictatorships, and it has several other positive outcomes.",
       "hint": "Compare poor dictatorships with poor democracies. What else decides economic growth?",
       "probe": "Do dictatorships produce faster economic growth than democracies? Why is that no reason to reject democracy?",
@@ -876,7 +1133,7 @@
           "checks": [
             {
               "id": "chk_ch5_growth_factors",
-              "criterion": "Explains that economic development depends on several factors such as population size, the global situation, cooperation from other countries or economic priorities.",
+              "criterion": "States that economic growth depends on many things, such as population, the world situation or help from other countries.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which factors decide how fast a country's economy grows?",
@@ -888,6 +1145,21 @@
                     ],
                     [
                       "factor*"
+                    ],
+                    [
+                      "depend*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "econom*"
+                    ],
+                    [
+                      "growth*"
                     ],
                     [
                       "depend*"
@@ -920,7 +1192,7 @@
           "checks": [
             {
               "id": "chk_ch5_negligible_difference",
-              "criterion": "States that among poor countries the difference in growth between dictatorships and democracies is negligible.",
+              "criterion": "States that among poor countries democracies and dictatorships grow at almost the same rate.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do the growth rates of poor countries under dictatorships and under democracies compare?",
@@ -943,6 +1215,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "same"
+                    ],
+                    [
+                      "poor"
+                    ],
+                    [
+                      "dictat*"
+                    ],
+                    [
+                      "almost*"
+                    ],
+                    [
+                      "rate"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
@@ -1021,7 +1315,7 @@
         68,
         69
       ],
-      "conceptHash": "07f39e6e3a1f9af5f5b4e15db586f67c7dc2364f0a90c3ae480d9ed30a086aa9",
+      "conceptHash": "005f1872472a43cce837f3ba9d4932ac6fb6c5ee4a9d99f2f51b87bf8ea5fc5f",
       "cardText": "Democracies are based on political equality: every individual has equal weight in electing representatives. But economic inequalities are growing: a small number of ultra-rich enjoy a highly disproportionate and increasing share of wealth, while incomes of those at the bottom decline. In South Africa and Brazil, the top 20 per cent take over 60 per cent of national income. Democracies do not appear very successful in reducing economic inequalities; though the poor are a large share of voters, governments are not as keen to address poverty as expected. In Bangladesh, more than half the population lives in poverty. The poor constitute a large proportion of our voters and no party will like to lose their votes. Yet democratically elected governments do not appear to be as keen to address the question of poverty as you would expect them to.",
       "hint": "Every person has one vote. Does that mean wealth is shared equally?",
       "probe": "Why has political equality in democracies not led to a reduction in economic inequality and poverty?",
@@ -1049,7 +1343,7 @@
           "checks": [
             {
               "id": "chk_ch5_political_equality",
-              "criterion": "States that democracies are based on political equality, with all individuals having equal weight in electing representatives.",
+              "criterion": "States that in a democracy everyone is politically equal, with one vote of the same value.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does political equality in a democracy compare with the economic situation of its people?",
@@ -1072,15 +1366,63 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "same"
+                    ],
+                    [
+                      "everyo*"
+                    ],
+                    [
+                      "vote"
+                    ],
+                    [
+                      "value"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_ch5_growing_inequality",
-              "criterion": "States that economic inequalities are growing: the ultra-rich have a disproportionate and increasing share, while incomes at the bottom decline.",
+              "criterion": "States that economic inequality is growing: the rich get a bigger share and the poor get less.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does political equality in a democracy compare with the economic situation of its people?"
+              "followUp": "How does political equality in a democracy compare with the economic situation of its people?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "inequa*"
+                    ],
+                    [
+                      "bigger*"
+                    ],
+                    [
+                      "poor"
+                    ],
+                    [
+                      "share"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1104,7 +1446,7 @@
           "checks": [
             {
               "id": "chk_ch5_not_reducing",
-              "criterion": "States that democracies have not been very successful in reducing economic inequalities, and elected governments are not as keen on poverty as expected even though the poor are many voters.",
+              "criterion": "States that democracies have not reduced economic inequality or poverty much.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is it surprising that democracies have not done more about poverty?",
@@ -1230,7 +1572,7 @@
         70,
         71
       ],
-      "conceptHash": "d0e57e6ebc04ffd318f1004f189a84f494aea40c92a5500a5458fbea5eff638b",
+      "conceptHash": "4ebe5f93fde8a621117aabc45a79d677ecc376d932df412b1b84ec159c6355da",
       "cardText": "Democracies usually develop a procedure to conduct competition among groups, reducing the chance that tensions become explosive or violent. No society can fully resolve conflicts, but democracy is best suited to respecting differences and negotiating them, while non-democratic regimes often suppress them. Sri Lanka reminds us of two conditions: democracy is not simply rule by majority opinion, since the majority must work with the minority and majorities are not permanent; and rule by majority must not become rule by a majority community of religion, race or language. Every citizen must have a chance of being in the majority at some point.",
       "hint": "Is democracy just majority rule? What happens if someone can never be in the majority because of birth?",
       "probe": "Under what conditions do democracies accommodate social diversities?",
@@ -1257,7 +1599,7 @@
           "checks": [
             {
               "id": "chk_ch5_procedure_competition",
-              "criterion": "Explains that democracies develop procedures to conduct competition among groups, reducing the chance of tensions becoming explosive or violent, and negotiate differences.",
+              "criterion": "States that democracies find ways to handle differences between groups so that they do not become violent.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How do democracies handle competition and conflict between social groups?",
@@ -1309,7 +1651,7 @@
           "checks": [
             {
               "id": "chk_ch5_work_with_minority",
-              "criterion": "States the first condition: democracy is not simply rule by majority opinion; the majority must work with the minority, and majorities and minorities are not permanent.",
+              "criterion": "States that democracy is not only rule by the majority; the majority has to work with the minority.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Is democracy just the rule of the majority? How should the majority treat the minority?"
@@ -1337,7 +1679,7 @@
           "checks": [
             {
               "id": "chk_ch5_not_majority_community",
-              "criterion": "States the second condition: rule by majority must not become rule by a majority community of religion, race or language; every citizen must have a chance of being in the majority.",
+              "criterion": "States that rule by majority must not mean rule by one religion, race or language group; anyone should be able to be in the majority.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What must majority rule never turn into, for democracy to accommodate everyone?",
@@ -1442,7 +1784,7 @@
         71,
         72
       ],
-      "conceptHash": "ef96cc2f670e129f7469fdb8c9fd5acb1102d0bc619fd92eeacacb1b6e1ac681",
+      "conceptHash": "26c199fcaae7a8a5513bf6c27b135502b3708e695e161ad67bbbe41dcadcd1a5",
       "cardText": "Democracy is much superior to any other form of government in promoting the dignity and freedom of the individual; the passion for respect and freedom is the basis of democracy. Long struggles by women have made respect and equal treatment of women necessary ingredients of a democratic society. Women are not always treated with respect, but once the principle is recognised, it is easier to struggle against what is now unacceptable legally and morally. Democracy in India has also strengthened the claims of disadvantaged castes for equal status and opportunity.",
       "hint": "Does recognising equality in principle end discrimination at once? What does it make easier?",
       "probe": "How does democracy promote the dignity and freedom of women and of disadvantaged castes?",
@@ -1468,7 +1810,7 @@
           "checks": [
             {
               "id": "chk_ch5_dignity_superior",
-              "criterion": "States that democracy is superior to other forms of government in promoting the dignity and freedom of the individual.",
+              "criterion": "States that democracy is the best form of government for the dignity and freedom of people.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does democracy compare with other forms of government in respecting individuals?",
@@ -1486,6 +1828,27 @@
                     ],
                     [
                       "promot*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "dignit*"
+                    ],
+                    [
+                      "freedo*"
+                    ],
+                    [
+                      "best"
+                    ],
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "form"
                     ]
                   ],
                   "lemma": true,
@@ -1513,7 +1876,7 @@
           "checks": [
             {
               "id": "chk_ch5_women_principle",
-              "criterion": "Explains that women's struggles made equal treatment a recognised principle of democracy, even if women are not always treated with respect.",
+              "criterion": "States that women's struggles made equal treatment an accepted principle in democracy.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How has democracy changed the way society thinks about treating women?",
@@ -1536,12 +1899,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "treatm*"
+                    ],
+                    [
+                      "accept*"
+                    ],
+                    [
+                      "strugg*"
+                    ],
+                    [
+                      "princi*"
+                    ],
+                    [
+                      "women"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_ch5_legal_moral_force",
-              "criterion": "Explains that once the principle is recognised, discrimination becomes legally and morally unacceptable, so it is easier to struggle against it.",
+              "criterion": "States that once equality is accepted in law it is easier to fight against unfair treatment.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Once equal treatment of women is accepted as a principle, how does that help when they face unfair treatment?",
@@ -1564,6 +1949,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "unfair*"
+                    ],
+                    [
+                      "fight"
+                    ],
+                    [
+                      "treatm*"
+                    ],
+                    [
+                      "easier*"
+                    ],
+                    [
+                      "equali*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1589,10 +1996,33 @@
           "checks": [
             {
               "id": "chk_ch5_caste_claims",
-              "criterion": "States that democracy in India has strengthened the claims of disadvantaged castes for equal status and opportunity, and caste atrocities now lack moral and legal foundations.",
+              "criterion": "States that democracy in India has helped the lower castes claim equal status and opportunity.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How has democracy in India affected the claims of disadvantaged castes?"
+              "followUp": "How has democracy in India affected the claims of disadvantaged castes?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "lower"
+                    ],
+                    [
+                      "claim"
+                    ],
+                    [
+                      "opport*"
+                    ],
+                    [
+                      "statu"
+                    ],
+                    [
+                      "caste"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1659,7 +2089,7 @@
       "sourcePages": [
         72
       ],
-      "conceptHash": "1c600051b8aff98204a16dd5311b043c474384971e2fa4a1873971c43e5e7861",
+      "conceptHash": "e766fe68e14c833c235a98e80f2cd4f5b6622a734ba7278b2b0cd8fbf863ca50",
       "cardText": "Expectations from democracy also work as criteria for judging any democratic country. Its examination never gets over: as democracy passes one test, it produces another, and as people get some benefits they ask for more. People's complaints are themselves a testimony to the success of democracy: they show awareness and the ability to look critically at power holders. Public dissatisfaction shows that democracy transforms people from the status of a subject into that of a citizen. Most people believe their vote makes a difference.",
       "hint": "If people keep complaining about democracy, is that a sign of failure or of success?",
       "probe": "Why does the textbook say that people's complaints about democracy are a sign of its success?",
@@ -1728,7 +2158,7 @@
           "checks": [
             {
               "id": "chk_ch5_complaints_testimony",
-              "criterion": "Explains that people's complaints are a testimony to democracy's success, showing awareness and the ability to look critically at power holders.",
+              "criterion": "States that people's complaints show democracy is working, because people are aware and can question those in power.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can people's complaints about democracy be seen as a good sign?",
@@ -1751,12 +2181,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "compla*"
+                    ],
+                    [
+                      "aware"
+                    ],
+                    [
+                      "questi*"
+                    ],
+                    [
+                      "workin*"
+                    ],
+                    [
+                      "democr*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_ch5_subject_to_citizen",
-              "criterion": "States that democracy transforms people from the status of a subject into that of a citizen.",
+              "criterion": "States that democracy turns people from subjects into citizens.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can people's complaints about democracy be seen as a good sign?",
@@ -1779,6 +2231,25 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "democr*"
+                    ],
+                    [
+                      "turn"
+                    ],
+                    [
+                      "subjec*"
+                    ],
+                    [
+                      "citize*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1805,7 +2276,30 @@
               "criterion": "Mentions that most people believe their vote makes a difference to how the government is run.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "If people keep complaining about democracy, is that a sign of failure or of success?"
+              "followUp": "If people keep complaining about democracy, is that a sign of failure or of success?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "run"
+                    ],
+                    [
+                      "believ*"
+                    ],
+                    [
+                      "vote"
+                    ],
+                    [
+                      "differ*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

@@ -56,7 +56,18 @@ struct ExplainView: View {
     @Environment(\.dismiss) private var dismiss
     /// Compact width (iPhone): the stage stacks the radio card over a row of modes. Regular width keeps the iPad layout.
     @Environment(\.horizontalSizeClass) private var sizeClass
-    private var isCompact: Bool { sizeClass == .compact }
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var isCompact: Bool { sizeClass == .compact || isSideways }
+    /// An iPhone on its side is about 400 pt high: what is stacked when upright goes side by side, whatever the phone's width
+    private var isSideways: Bool { verticalSizeClass == .compact && isPhoneDevice && !DeviceKind.isDuo }
+    /// The camera is on the left of an iPhone on its side
+    @State private var cameraIsLeading = false
+    /// The strip the system keeps free on each side of an iPhone on its side, in this layout's units
+    @State private var sideInset: CGFloat = 0
+    /// The radio card stands in the left corner, in line with the system's Back button; with the camera on that side, just clear of it
+    private var sidewaysCardLeading: CGFloat { cameraIsLeading ? 2 : SystemBarMargin.sideways - sideInset }
+    /// The same on the right: in line with Settings, or just clear of the camera
+    private var sidewaysCardTrailing: CGFloat { cameraIsLeading ? SystemBarMargin.sideways - sideInset : 2 }
     private let reviewScrollTip = ReviewScrollTip()
     /// The review card's text is longer than the card, so it scrolls (the scroll tip is shown only then)
     @State private var debriefOverflows = false
@@ -431,9 +442,14 @@ struct ExplainView: View {
 
     public var body: some View {
         ZStack {
+            Color.clear
+                .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.leading } action: { sideInset = $0 }
+                .onCameraSide { cameraIsLeading = $0 }
             Color.black
                 .ignoresSafeArea()
-            
+                // The tour moves on: a typing or sketch page opened while trying a step is taken off the stack
+                .onReceive(NotificationCenter.default.publisher(for: .litmusCoachCloseScreens)) { _ in activeInputMode = nil }
+
             // The workspace belongs to the stage, where the engineer sits at the desk and listens. The review, summary
             // and hints are for reading, so they sit on the app's own backdrop
             if page == .stage {
@@ -711,7 +727,8 @@ struct ExplainView: View {
             CoachTourState.shared.explainCanvasActive = (activeInputMode == .write || activeInputMode == .type || busy)
         }
         .onDisappear {
-            isFieldFocused = false
+            // This page also goes away when the typing page slides in over it, which has just asked for the keyboard
+            if activeInputMode == nil { isFieldFocused = false }
             stopRecordingIfNeeded()
             CoachTourState.shared.explainCanvasActive = false
         }
@@ -725,7 +742,40 @@ struct ExplainView: View {
             engineerFigure
 
             VStack(spacing: 0) {
-                if isCompact && !isListeningStage {
+                if isSideways {
+                    // Waiting, the radio card stands in the left corner, level with the corner buttons. While listening Back is in
+                    // that corner, and the two sides are as on an iPad: the topic and the timer on the left, the radio card on the
+                    // right, both starting just under the buttons. Nothing stands over the character's face
+                    ZStack(alignment: .topLeading) {
+                        radioCard(message: currentRadioMessage ?? "", compact: true)
+                            .frame(width: 260)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil && !isListeningStage)
+                            .opacity(isListeningStage ? 0 : 1)
+                            .accessibilityHidden(isListeningStage)
+                        HStack(alignment: .top, spacing: 0) {
+                            VStack(alignment: .leading, spacing: 12) {
+                                topicHeading(size: 20)
+                                explainTimerTile(compact: true)
+                            }
+                            .frame(width: 260, alignment: .leading)
+                            .allowsHitTesting(false)
+                            Spacer(minLength: 150)
+                            radioCard(message: currentRadioMessage ?? "", compact: true)
+                                .frame(width: 260)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .coachTarget(.explainPrompt, cornerRadius: 22, active: isTabActive && activeInputMode == nil && isListeningStage)
+                        }
+                        .padding(.top, 62)
+                        .opacity(isListeningStage ? 1 : 0)
+                        .accessibilityHidden(!isListeningStage)
+                    }
+                    .padding(.leading, sidewaysCardLeading)
+                    .padding(.trailing, sidewaysCardTrailing)
+                    // Level with the corner buttons, and taking no height from the dock, which stands clear of it in the middle
+                    .padding(.top, -58)
+                    .frame(height: 0, alignment: .top)
+                } else if isCompact && !isListeningStage {
                     // A phone: the radio card across the top, as while listening, and the ways to answer down with the mic,
                     // where the thumb is (the pill beside the card left too little width for either)
                     radioCard(message: currentRadioMessage ?? "", compact: true)
@@ -791,7 +841,7 @@ struct ExplainView: View {
                 Spacer()
 
                 VStack(spacing: 14) {
-                    if isPhoneDevice && !isListeningStage && !CoachDemo.isRunning {
+                    if isPhoneDevice && !isSideways && !isListeningStage && !CoachDemo.isRunning {
                         TipView(answerModeTip, arrowEdge: .bottom)
                             .padding(.horizontal, 24)
                             .transition(.opacity)
@@ -896,7 +946,9 @@ struct ExplainView: View {
         .coachTarget(.explainMic, cornerRadius: 36, active: isTabActive && activeInputMode == nil)
         .scaleEffect(micAppeared || reduceMotion ? 1 : 0.96)
         .opacity(micAppeared || reduceMotion ? 1 : 0)
-        .padding(.horizontal, isCompact ? 16 : DeviceKind.isDuo ? 28 : 36)
+        // Sideways the transcription box ends where the topic and the radio card above it do
+        .padding(.leading, isSideways && isListeningStage ? sidewaysCardLeading : isCompact ? 16 : DeviceKind.isDuo ? 28 : 36)
+        .padding(.trailing, isSideways && isListeningStage ? sidewaysCardTrailing : isCompact ? 16 : DeviceKind.isDuo ? 28 : 36)
     }
 
     private var micButton: some View {
@@ -1204,7 +1256,8 @@ struct ExplainView: View {
                 .scaledFont(size: 17, weight: .semibold)
                 .foregroundStyle(.white)
                 .frame(minHeight: 50)
-                .padding(.top, Self.canvasTopInset - 45)
+                // Level with Back and Done, whose bar sits lower when an iPhone is on its side
+                .padding(.top, Self.canvasTopInset - (isSideways ? 30 : DeviceKind.isDuo ? 45 : 52))
                 .accessibilityAddTraits(.isHeader)
                 .ignoresSafeArea(.container)
                 .allowsHitTesting(false)
@@ -1245,7 +1298,11 @@ struct ExplainView: View {
         .task {
             guard inputMode == .keyboard else { return }
             try? await Task.sleep(for: .milliseconds(450))
-            if !Task.isCancelled, activeInputMode != nil { isFieldFocused = true }
+            // Asked again if the slide was still finishing and the request was dropped
+            for _ in 0..<4 where !Task.isCancelled && activeInputMode != nil && !isFieldFocused {
+                isFieldFocused = true
+                try? await Task.sleep(for: .milliseconds(300))
+            }
         }
         .onDisappear {
             activeInputMode = nil
@@ -1272,17 +1329,25 @@ struct ExplainView: View {
             }
             .ignoresSafeArea()
 
-            VStack(spacing: 8) {
+            // Sideways the card goes beside the page: the keyboard leaves no height for both. One layout that changes, so a turn
+            // of the phone keeps the text field and its keyboard
+            let layout = isSideways ? AnyLayout(HStackLayout(alignment: .top, spacing: 0)) : AnyLayout(VStackLayout(spacing: 8))
+            layout {
                 radioCard(message: currentRadioMessage ?? "“\(stageRadioMessage)”", compact: true)
-                    .padding(.horizontal, 16)
+                    .frame(width: isSideways ? 260 : nil)
+                    .padding(.leading, isSideways ? sidewaysCardLeading : 16)
+                    .padding(.trailing, isSideways ? 8 : 16)
+                    // Clear of the keyboard; a long line scrolls inside the card
+                    .padding(.bottom, isSideways ? 8 : 0)
                 canvasInteractiveContent
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .overlay(alignment: .bottomLeading) {
                         if inputMode == .pencil { sketchReadout.padding(.horizontal, 16).padding(.bottom, 140) }
                     }
             }
-            .padding(.top, Self.canvasTopInset + (CoachDemo.isRunning ? 104 : 4))
-            .ignoresSafeArea(.container, edges: Self.noteEdges)
+            .padding(.top, Self.canvasTopInset + (CoachDemo.isRunning ? 104 : isSideways ? 26 : 4))
+            // Sideways the camera takes a strip of one side, which nothing may run under
+            .ignoresSafeArea(.container, edges: isSideways ? .vertical : Self.noteEdges)
         }
     }
 
@@ -1371,7 +1436,7 @@ struct ExplainView: View {
     /// The notes on the canvas run to every edge, except on iPhone Duo, where the system's side bar keeps its strip
     private static var noteEdges: Edge.Set { DeviceKind.isDuo ? .vertical : .all }
 
-    /// The status bar plus the navigation bar, measured once, so the notes never shift while the push settles.
+    /// The window's top inset plus the navigation bar, measured once, so the notes never shift while the push settles.
     private static var canvasTopInset: CGFloat {
         let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows).first(where: \.isKeyWindow)
@@ -1474,9 +1539,9 @@ struct ExplainView: View {
     // MARK: - Right Top Radio Card (Figma 1057:1533, 1057:6056)
     /// `evenHeight` gives the card one height whatever it says, for an open iPhone Duo's Explain, Sketch and Type screens
     private func radioCard(message: String, compact: Bool = false, evenHeight: Bool = false) -> some View {
-        // The closed Duo is short: the bars share the name's row and the card is tighter, so the whole character shows
-        // under it
-        let tight = compact && isCompact && DeviceKind.isDuo
+        // The closed Duo and an iPhone on its side are short: the bars share the name's row and the card is tighter, so the
+        // character shows beside or under it and the keyboard does not cover it
+        let tight = compact && isCompact && (DeviceKind.isDuo || isSideways)
         return VStack(alignment: .leading, spacing: tight ? 8 : 12) {
             // Row 1: name and "Radio"
             HStack(alignment: tight ? .center : .top) {
@@ -1489,7 +1554,11 @@ struct ExplainView: View {
                         Text("Radio")
                             .scaledFont(size: 17, weight: .bold)
                             .foregroundStyle(Color.white)
+                            .fixedSize()
                     }
+                    // The name keeps one line, and the bars take what is left
+                    .lineLimit(1)
+                    .layoutPriority(1)
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(driverName.isEmpty ? "Aarushi" : driverName)
@@ -1502,7 +1571,9 @@ struct ExplainView: View {
                     }
                 }
                 if tight {
+                    // At least enough bars to read as a radio, however long the name is
                     RadioEqualizerWaveformView(isRecording: isRecording || isActivelyExplaining, isActive: isRecording || voice.isSpeaking)
+                        .frame(minWidth: 60)
                         .padding(.leading, 12)
                 } else {
                     Spacer()
@@ -1587,7 +1658,9 @@ struct ExplainView: View {
 
     @ViewBuilder
     private var goodTryAnalysisView: some View {
-        if isCompact {
+        if isSideways {
+            sidewaysReviewContent
+        } else if isCompact {
             phoneReviewContent
         } else {
             GeometryReader { geo in
@@ -1629,6 +1702,38 @@ struct ExplainView: View {
             expandedRows = []
             Task { @MainActor in withAnimation(.smooth(duration: 0.5)) { debriefShown = true } }
         }
+    }
+
+    /// The review on an iPhone on its side: the findings take the height on the left, the radio card and the buttons are beside them
+    private var sidewaysReviewContent: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sidewaysHeading
+            HStack(alignment: .top, spacing: 12) {
+                debriefPanel
+                VStack(spacing: 12) {
+                    radioCard(message: debriefRadioMessage, compact: true)
+                    Spacer(minLength: 0)
+                    debriefButtons.lineLimit(1).minimumScaleFactor(0.8)
+                }
+                .frame(width: Self.sidewaysColumn)
+            }
+        }
+        .padding(.leading, 2)
+        .padding(.trailing, 8)
+        .padding(.top, -42)
+        .padding(.bottom, 8)
+        .onAppear {
+            debriefShown = false
+            expandedRows = []
+            Task { @MainActor in withAnimation(.smooth(duration: 0.5)) { debriefShown = true } }
+        }
+    }
+
+    private static let sidewaysColumn: CGFloat = 320
+
+    /// On the line of Back, the coins and Settings, and clear of them
+    private var sidewaysHeading: some View {
+        topicHeading(size: 20).padding(.leading, 28).padding(.trailing, 170)
     }
 
     /// Laid out as the session summary is, so the two read as one pair of screens: the topic heading, then the big card on
@@ -1930,12 +2035,73 @@ struct ExplainView: View {
     // MARK: - Session summary (Figma: times, radio line, coins, per-concept status, Revise / Done)
     @ViewBuilder
     private var wellDoneSummaryView: some View {
-        if isCompact {
+        if isSideways {
+            sidewaysSummaryContent
+        } else if isCompact {
             phoneSummaryContent
         } else {
             GeometryReader { geo in
                 summaryContent(portrait: geo.size.height > geo.size.width)
             }
+        }
+    }
+
+    /// The session summary on an iPhone on its side: Key Ideas take the height on the left, the rest is beside them
+    private var sidewaysSummaryContent: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sidewaysHeading
+            HStack(alignment: .top, spacing: 12) {
+                perConceptPanel
+                VStack(spacing: 10) {
+                    // Scrolls when larger text needs more than the height there is; the buttons stay in view
+                    ScrollView {
+                        VStack(spacing: 10) {
+                            radioCard(message: "“\(summaryRadioLine)”", compact: true).fixedSize(horizontal: false, vertical: true)
+                            summaryTimes(tileHeight: 60)
+                            summaryCoins
+                        }
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    summaryButtons
+                }
+                .frame(width: Self.sidewaysColumn)
+            }
+        }
+        .padding(.leading, 2)
+        .padding(.trailing, 8)
+        .padding(.top, -42)
+        .padding(.bottom, 8)
+    }
+
+    private func summaryTimes(tileHeight: CGFloat) -> some View {
+        HStack(spacing: 10) {
+            timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
+            timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
+        }
+    }
+
+    private var summaryCoins: some View {
+        HStack {
+            Text("\(Text("Coins Gained: ").foregroundStyle(.white))\(Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))")
+                .scaledFont(size: 17, weight: .regular)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 8)
+            summaryStreakBadge
+                .scaleEffect(0.7, anchor: .trailing)
+        }
+    }
+
+    private var summaryButtons: some View {
+        HStack(spacing: 10) {
+            // The side column is too narrow for both words
+            phoneSummaryButton(isSideways ? "Answer" : "Your Answer", style: .quiet) { showAnswerSheet = true }
+                .accessibilityLabel("Your Answer")
+                .accessibilityHint("Shows the text of your answer that was graded")
+            phoneSummaryButton("Revise", style: .quiet) {
+                if let onNavigateToRevise { onNavigateToRevise() } else { getHints() }
+            }
+            phoneSummaryButton("Done", style: .main) { onDone() }
         }
     }
 
@@ -1952,21 +2118,10 @@ struct ExplainView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
-            HStack(spacing: 10) {
-                timeTile(seconds: explainSeconds, label: "EXPLAIN TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
-                timeTile(seconds: studySeconds, label: "FOCUS TIME", width: nil, height: tileHeight, timeSize: 26, labelSize: 13)
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            HStack {
-                Text("\(Text("Coins Gained: ").foregroundStyle(.white))\(Text("+\(coinsEarned)").foregroundStyle(AppTheme.focusGold))")
-                    .scaledFont(size: 17, weight: .regular)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                Spacer(minLength: 8)
-                summaryStreakBadge
-                    .scaleEffect(0.7, anchor: .trailing)
-            }
+            summaryTimes(tileHeight: tileHeight)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+            summaryCoins
             .padding(.horizontal, 20)
             .padding(.top, 10)
             .frame(minHeight: 36)
@@ -1974,14 +2129,7 @@ struct ExplainView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, 16)
                 .padding(.top, 6)
-            HStack(spacing: 10) {
-                phoneSummaryButton("Your Answer", style: .quiet) { showAnswerSheet = true }
-                    .accessibilityHint("Shows the text of your answer that was graded")
-                phoneSummaryButton("Revise", style: .quiet) {
-                    if let onNavigateToRevise { onNavigateToRevise() } else { getHints() }
-                }
-                phoneSummaryButton("Done", style: .main) { onDone() }
-            }
+            summaryButtons
             .padding(.horizontal, 16)
             .padding(.top, DeviceKind.isDuo ? 12 : 14)
             .padding(.bottom, DeviceKind.isDuo ? 12 : 24)
@@ -2156,7 +2304,7 @@ struct ExplainView: View {
         let points = covered == 1 ? "1 point" : "\(covered) points"
         if needed > 0 { return "\(points) covered. Check the ones marked Needed to pass." }
         if rows.contains(where: \.isOptional) { return "You passed with \(points) covered. Well done!" }
-        return "All \(points) covered. Well done!"
+        return covered == 1 ? "You covered the main point. Well done!" : "All \(points) covered. Well done!"
     }
 
     private func timeTile(seconds: Int, label: String, width: CGFloat? = 257, height: CGFloat = 110,
@@ -2570,8 +2718,9 @@ struct StudioDebrief {
 /// The coin counter over the Explain screen: the shared badge, as tall as the settings button next to it (44 pt, the minimum touch target).
 struct CoinCounter: View {
     let count: Int
+    var height: CGFloat = 48
     var body: some View {
-        CoinBadge(count: count, inToolbar: false, height: 48)
+        CoinBadge(count: count, inToolbar: false, height: height)
     }
 }
 

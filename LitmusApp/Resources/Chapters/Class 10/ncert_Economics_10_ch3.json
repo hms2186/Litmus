@@ -94,7 +94,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_double_coincidence",
-                    "criterion": "Explains double coincidence of wants: both parties must want to sell and buy each other's goods, which is an essential feature of barter.",
+                    "criterion": "States that double coincidence of wants means each person must have what the other wants, as in barter.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -138,7 +138,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_medium_of_exchange",
-                    "criterion": "Explains that money acts as an intermediate in the exchange process, eliminating the need for double coincidence of wants, and so is called a medium of exchange.",
+                    "criterion": "Explains that money stands in between in an exchange, so people do not need a double coincidence of wants.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -310,9 +310,33 @@
                 "checks": [
                   {
                     "id": "chk_eco3_rbi_issues",
-                    "criterion": "States that the Reserve Bank of India issues currency notes on behalf of the central government, and no one else may issue currency.",
+                    "criterion": "States that only the Reserve Bank of India issues currency notes.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "issue"
+                          ],
+                          [
+                            "reserv*"
+                          ],
+                          [
+                            "bank"
+                          ],
+                          [
+                            "curren*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco3_cannot_refuse",
@@ -386,7 +410,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_demand_deposit_def",
-                    "criterion": "Explains demand deposits: money deposited in bank accounts that earns interest and can be withdrawn on demand.",
+                    "criterion": "States that demand deposits are money kept in a bank that can be taken out when needed.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -400,6 +424,27 @@
                           ],
                           [
                             "withdr*"
+                          ],
+                          [
+                            "bank"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "kept"
+                          ],
+                          [
+                            "needed*"
+                          ],
+                          [
+                            "deposi*"
+                          ],
+                          [
+                            "taken"
                           ],
                           [
                             "bank"
@@ -433,7 +478,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_cheque_def",
-                    "criterion": "Defines a cheque as a paper instructing the bank to pay a specific amount from the person's account to the person named, allowing payment without cash.",
+                    "criterion": "Defines a cheque as a paper telling the bank to pay a certain amount from one person's account to another person.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -447,6 +492,29 @@
                           ],
                           [
                             "paper"
+                          ],
+                          [
+                            "accoun*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "tellin*"
+                          ],
+                          [
+                            "cheque*"
+                          ],
+                          [
+                            "pay",
+                            "paie"
                           ],
                           [
                             "accoun*"
@@ -583,7 +651,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_small_cash",
-                    "criterion": "States that banks keep only a small proportion of deposits as cash (about 5 per cent) because only some depositors withdraw money on any day.",
+                    "criterion": "States that banks keep only a small part of the deposits as cash, because not everyone takes out money on the same day.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -633,7 +701,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_extend_loans",
-                    "criterion": "States that banks use the major portion of deposits to give loans, mediating between depositors with surplus funds and borrowers who need funds.",
+                    "criterion": "States that banks use most of the deposits to give loans to people who need money.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -650,6 +718,28 @@
                           ],
                           [
                             "borrow*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "most"
+                          ],
+                          [
+                            "loan"
+                          ],
+                          [
+                            "deposi*"
+                          ],
+                          [
+                            "bank"
+                          ],
+                          [
+                            "money",
+                            "moneie"
                           ]
                         ],
                         "lemma": true,
@@ -677,7 +767,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_interest_difference",
-                    "criterion": "Explains that banks charge higher interest on loans than they pay on deposits, and this difference is their main source of income.",
+                    "criterion": "States that banks take more interest on loans than they pay on deposits, and this is their income.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -694,6 +784,28 @@
                           ],
                           [
                             "income*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "pay",
+                            "paie"
+                          ],
+                          [
+                            "income*"
+                          ],
+                          [
+                            "loan"
+                          ],
+                          [
+                            "deposi*"
                           ]
                         ],
                         "lemma": true,
@@ -816,9 +928,32 @@
                 "checks": [
                   {
                     "id": "chk_eco3_positive_credit",
-                    "criterion": "Explains how credit helped Salim meet working capital needs, complete production on time and increase earnings: a positive role.",
+                    "criterion": "States that credit helped Salim finish his work on time and earn more.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "salim"
+                          ],
+                          [
+                            "earn"
+                          ],
+                          [
+                            "finish*"
+                          ],
+                          [
+                            "credit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -844,7 +979,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_debt_trap",
-                    "criterion": "Explains a debt-trap, for example Swapna's crop failing so she cannot repay, the debt grows and she sells part of her land, leaving her worse off.",
+                    "criterion": "Explains a debt-trap: a person cannot repay a loan, the debt grows, and they end up worse off than before.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -870,7 +1005,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_depends_on_risk",
-                    "criterion": "Concludes that whether credit is useful depends on the risks in the situation and whether there is support in case of loss.",
+                    "criterion": "States that whether credit is useful depends on the risk and whether there is help if there is a loss.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1010,7 +1145,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_collateral_def",
-                    "criterion": "Defines collateral as an asset the borrower owns (land, building, vehicle, livestock, bank deposits) used as a guarantee until the loan is repaid.",
+                    "criterion": "Defines collateral as something the borrower owns, such as land or a house, kept as a guarantee until the loan is repaid.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1061,7 +1196,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_terms_def",
-                    "criterion": "Explains that the terms of credit are the interest rate, collateral and documentation requirements, and the mode of repayment.",
+                    "criterion": "States that the terms of credit are things such as the interest rate, collateral, documents and how to repay.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1153,9 +1288,32 @@
                 "checks": [
                   {
                     "id": "chk_eco3_shyamal_terms",
-                    "criterion": "Describes Shyamal's terms of credit: high interest from the moneylender or trader, and the trader making him promise to sell his crop.",
+                    "criterion": "States that Shyamal borrows at high interest and has to sell his crop to the trader.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "shyama*"
+                          ],
+                          [
+                            "sell"
+                          ],
+                          [
+                            "borrow*"
+                          ],
+                          [
+                            "trader*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1180,7 +1338,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_arun_bank",
-                    "criterion": "Describes Arun getting a cheap bank loan (8.5 per cent a year) as one of the few in Sonpur who can.",
+                    "criterion": "States that Arun gets a cheap loan from the bank.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1191,6 +1349,24 @@
                           ],
                           [
                             "sonpur*"
+                          ],
+                          [
+                            "loan"
+                          ],
+                          [
+                            "bank"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "arun"
+                          ],
+                          [
+                            "cheap"
                           ],
                           [
                             "loan"
@@ -1228,7 +1404,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_rama_landowner",
-                    "criterion": "Describes Rama, a landless labourer, borrowing from her landowner-employer at high interest and repaying by working for him.",
+                    "criterion": "States that Rama, a landless labourer, borrows from her employer at high interest and repays by working for him.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1245,6 +1421,28 @@
                           ],
                           [
                             "labour*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "rama"
+                          ],
+                          [
+                            "landle*"
+                          ],
+                          [
+                            "her"
+                          ],
+                          [
+                            "repay",
+                            "repaie"
                           ]
                         ],
                         "lemma": true,
@@ -1362,9 +1560,34 @@
                 "checks": [
                   {
                     "id": "chk_eco3_formal_informal_def",
-                    "criterion": "Distinguishes formal sources of credit (banks and cooperatives) from informal sources (moneylenders, traders, employers, relatives and friends).",
+                    "criterion": "States that formal sources of credit are banks and cooperatives, and informal ones are people such as moneylenders, traders or relatives.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "formal*"
+                          ],
+                          [
+                            "cooper*"
+                          ],
+                          [
+                            "inform*"
+                          ],
+                          [
+                            "credit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1389,7 +1612,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_rbi_supervises",
-                    "criterion": "Explains how the RBI supervises formal lenders: monitoring cash balances, ensuring loans to small cultivators and small borrowers, or requiring banks to report their lending.",
+                    "criterion": "States that the RBI checks the work of banks, for example the cash they keep or whom they lend to.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1406,6 +1629,24 @@
                           ],
                           [
                             "formal*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "rbi"
+                          ],
+                          [
+                            "check"
+                          ],
+                          [
+                            "work"
+                          ],
+                          [
+                            "bank"
                           ]
                         ],
                         "lemma": true,
@@ -1434,7 +1675,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_informal_unsupervised",
-                    "criterion": "States that no organisation supervises informal lenders, so they can charge any interest rate and use unfair means to recover money.",
+                    "criterion": "States that no one controls informal lenders, so they can charge any interest.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1486,7 +1727,30 @@
                     "id": "chk_eco3_cheap_credit_development",
                     "criterion": "States that cheap and affordable credit is crucial for the country's development, so banks and cooperatives need to lend more.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "cheap"
+                          ],
+                          [
+                            "afford*"
+                          ],
+                          [
+                            "bank"
+                          ],
+                          [
+                            "lend"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1555,7 +1819,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_poor_informal",
-                    "criterion": "States that poor households depend mostly on informal sources while rich households get most of their credit from cheap formal sources (for example 54 per cent versus 17 per cent informal in urban areas).",
+                    "criterion": "States that poor families mostly borrow from informal sources, and rich families from cheap formal ones.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1572,6 +1836,29 @@
                           ],
                           [
                             "cheap"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "formal*"
+                          ],
+                          [
+                            "cheap"
+                          ],
+                          [
+                            "borrow*"
                           ]
                         ],
                         "lemma": true,
@@ -1606,7 +1893,7 @@
                   },
                   {
                     "id": "chk_eco3_expand_equal",
-                    "criterion": "States that banks and cooperatives must increase lending, especially in rural areas, and that formal credit must be distributed more equally so the poor benefit.",
+                    "criterion": "States that banks and cooperatives should give more loans in villages so that the poor also get cheap credit.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1623,6 +1910,27 @@
                           ],
                           [
                             "cooper*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "bank"
+                          ],
+                          [
+                            "loan"
+                          ],
+                          [
+                            "credit*"
+                          ],
+                          [
+                            "cheap"
                           ]
                         ],
                         "lemma": true,
@@ -1694,7 +2002,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_poor_no_collateral",
-                    "criterion": "Explains that the poor cannot get bank loans mainly because they lack collateral (and documents), so they depend on moneylenders who charge very high interest.",
+                    "criterion": "States that the poor cannot get bank loans because they have no collateral, so they borrow from moneylenders at high interest.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1720,9 +2028,33 @@
                 "checks": [
                   {
                     "id": "chk_eco3_shg_idea",
-                    "criterion": "Explains the basic idea of SHGs: organising the rural poor, especially women, into small groups that pool their savings and lend to members.",
+                    "criterion": "States that a self-help group is a small group of poor people, mostly women, who save together and lend to each other.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "self"
+                          ],
+                          [
+                            "mostly*",
+                            "mostlie"
+                          ],
+                          [
+                            "save"
+                          ],
+                          [
+                            "lend"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_eco3_shg_bank_loan",
@@ -1751,7 +2083,7 @@
                 "checks": [
                   {
                     "id": "chk_eco3_group_repays",
-                    "criterion": "States that the group members take the decisions and the group is responsible for repayment of the loan.",
+                    "criterion": "States that the self-help group itself takes the decisions and is responsible for paying back the loan.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1773,12 +2105,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "itself*"
+                          ],
+                          [
+                            "paying*"
+                          ],
+                          [
+                            "self"
+                          ],
+                          [
+                            "loan"
+                          ],
+                          [
+                            "back"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_eco3_overcome_collateral",
-                    "criterion": "Explains that SHGs help borrowers overcome the lack of collateral, since banks lend to the group without it.",
+                    "criterion": "States that banks lend to the group without collateral.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [

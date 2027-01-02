@@ -77,14 +77,14 @@ tips (`DesignSystem/LitmusTips.swift`) guide new learners.
 - **Compiled curriculum**: `LitmusApp/Compiled/*.compiled.json`, loaded by `CompiledCurriculumStore` into
   `CompiledChapter` / `CompiledConcept` (`LitmusApp/Curriculum/CompiledCurriculum.swift`). Current content: **149 chapters, 1,569
   concepts, 4,712 key points (3,609 core, the rest supporting or unscored), 4,856 required checks, 1,433 misconceptions**, and
-  **3,159 required checks carrying `acceptedPhrasings` rules** (3,057 derived and 103 hand written; one hand-written check has two rules). A key point that lists three or more interchangeable things has one check per thing and passes on any two (`minCount:2`). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
+  **3,757 required checks carrying `acceptedPhrasings` rules** (4,621 derived rules and 103 hand written; a reworded check has two derived ones, from the textbook's words and from its own). A key point that lists three or more interchangeable things has one check per thing and passes on any two (`minCount:2`). Authored sources are `LitmusApp/Resources/Chapters/*.json`; `Tools/compile_curriculum.py`
   compiles and checks them, including that every evidence quote exists in the extracted textbook text.
 - **Widgets**: `Timer/WidgetSync.swift` writes a snapshot to the App Group defaults for `LitmusHomeWidgets`.
 
 ## 4. THE GRADING ENGINE (the heart of the app)
 
 Pipeline: `AnswerSorter` → `AttemptMachine` → `GradingCoordinator` → `RuleEngine` → `ProgressStore`. A spoken answer is
-first tidied by `SpeechNormalizer` (fillers, stutters, self-corrections, misheard chapter words, sentences cut by a pause)
+first tidied by `SpeechNormalizer` (fillers, the tag "no" as in "it is heavy no so it falls", stutters, self-corrections, misheard chapter words, sentences cut by a pause)
 and `TranscriptCleaner` (misspelt chapter words); typed answers are not touched.
 
 - **Design principle:** the model never decides the result. It answers narrow true/false questions per check; code
@@ -109,7 +109,7 @@ and `TranscriptCleaner` (misspelt chapter words); typed answers are not touched.
   student stated that key point's misconception, never for a keyword list, and never above "Likely mastered" (lifted checks
   are stored as *lexical*). In an answer of 90 words or fewer a derived rule also needs a telling word of every part of
   the criterion (`hearsEveryPart`), so a half answer is not ticked by it. On a criterion whose meaning depends on
-  word order (comparisons, from/to, "while", shares and ranks; `dependsOnWordOrder`, 334 checks) a rule match ticks only if the
+  word order (comparisons, from/to, "while", shares and ranks; `dependsOnWordOrder`, 348 checks) a rule match ticks only if the
   model also answers "whole point" to a three-way question. Hand-written rules cover Civics Class 10 chapters 1 and 2; every other chapter has rules derived by
   `Tools/derive_phrasings.py` from the chapter's own text and kept only if they pass a gate (fires on the key point's sentence;
   silent on misconception sentences, sibling key points and 60 sampled sentences of other concepts). Settings:

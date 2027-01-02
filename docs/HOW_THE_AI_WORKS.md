@@ -187,7 +187,7 @@ misconception on that key point, and it never fires for a different concept.
 
 A rule reads words, not their order. On a point where the order is the claim (a comparison, "from … to", one side set
 against another with "while" or "but", a share or a rank, two directions of change, a proportion:
-`RubricMatrix.dependsOnWordOrder`, 334 of the checks with rules) a matching rule ticks nothing by itself: the model is
+`RubricMatrix.dependsOnWordOrder`, 348 of the checks with rules) a matching rule ticks nothing by itself: the model is
 asked "whole point, part of it, or not at all?", and only "whole point" lets the rule tick.
 
 Two kinds of rules exist:
@@ -195,9 +195,9 @@ Two kinds of rules exist:
 | Kind | Where | How made | Count |
 | --- | --- | --- | --- |
 | Hand written | Civics Class 10 ch.1 and ch.2, plus 2 earlier checks | Written from the textbook, each with 3+ student-voice test sentences that must fire and wrong sentences that must not; `Tools/validate_chapter_v3.py` and the `phrasecheck` mode test them | 103 rules on 102 checks |
-| Derived (`"generated": true`) | Every other chapter | `Tools/derive_phrasings.py`: takes the claim of the criterion (examples after "e.g.", "such as" and brackets with examples are dropped), splits it into its parts, and takes the rarest textbook word of every part, all from one textbook sentence. A rule is kept only if it passes a gate: it fires on the key point's own sentence and on none of the concept's misconception sentences, its other key points, or 60 sampled sentences of other concepts | 3,057 (one per check) |
+| Derived (`"generated": true`) | Every other chapter | `Tools/derive_phrasings.py`: takes the claim of the criterion (examples after "e.g.", "such as" and brackets with examples are dropped), splits it into its parts, and takes the rarest textbook word of every part, all from one textbook sentence. A rule is kept only if it passes a gate: it fires on the key point's own sentence and on none of the concept's misconception sentences, its other key points, or 60 sampled sentences of other concepts. For the checks of Classes 9 and 10, written in plain words, the anchors are the check's own words (the `plain` mode), and the gate also uses the developer-written answers known to leave the idea out | 4,621 on 3,655 checks: a check whose wording changed keeps the rule made from the textbook's words and gets one from its own |
 
-Together 3,159 of the 4,856 required checks carry a rule. `GradingSettings.phrasingSupport` switches all rules off and
+Together 3,757 of the 4,856 required checks carry a rule. `GradingSettings.phrasingSupport` switches all rules off and
 `GradingSettings.generatedPhrasing` switches only the derived ones off. The compiler refuses a hand rule with fewer than
 3 groups or fewer than 2 phrases per group, and requires a reviewer note on a key point that has a misconception.
 
@@ -235,7 +235,8 @@ reviewed. PARAKH defines the levels, not a scoring recipe for spoken answers.
 - `RubricMatrix.swift` – PARAKH mapping, the evidence lift, the phrase-rule lift and the experimental meaning match
   (`NLEmbedding`, off because its distances did not separate right from wrong statements).
 - `RuleEngine.swift` – the final, deterministic decision.
-- `SpeechNormalizer.swift` – tidies a spoken transcript (fillers, stutters, self-corrections, pauses, misheard terms)
+- `SpeechNormalizer.swift` – tidies a spoken transcript (fillers, stutters, self-corrections, pauses, misheard terms, and the Indian English tag "no" as in
+  "it is heavy no so it falls", which the grader used to read as a denial)
   and builds the recogniser's hint words.
 - `TranscriptCleaner.swift` – snaps misheard speech to chapter vocabulary.
 - `DriftCheck.swift` – re-tests the model on a fixed set after an OS update; until it passes, the best result is "Likely

@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Geography_10_ch5.json",
-  "sourceSha256": "cf0790176876594ead244bfcdc67078fca774fb40bdda63ba383258a770089c4",
+  "sourceSha256": "358b6092dd716ad43157fafdde8b6ac069136cd7cdd081a623d8b484ebae2975",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -61,7 +61,7 @@
         42,
         43
       ],
-      "conceptHash": "007d15b014fd33b320064659a98299b28d74ee756bdd67163de5e98fd4c613e0",
+      "conceptHash": "68c89b300013a48a1d55d29648ca82dbf25714bb17e6b058da33a0fcf3ecd565",
       "cardText": "Geologists define a mineral as a homogenous, naturally occurring substance with a definable internal structure. Minerals range from the hardest diamond to the softest talc. Rocks are combinations of minerals; some rocks, like limestone, consist of a single mineral, but most contain several minerals in varying proportions. A particular mineral forms from a certain combination of elements depending on the physical and chemical conditions, giving a wide range of colours, hardness, crystal forms, lustre and density. A particular mineral that will be formed from a certain combination of elements depends upon the physical and chemical conditions under which the material forms. Geologists use these properties to classify the minerals.",
       "hint": "What do geologists mean by a mineral, and what decides the properties of a mineral?",
       "probe": "What is a mineral, and why are minerals so varied?",
@@ -89,10 +89,33 @@
           "checks": [
             {
               "id": "chk_geo5_min_def",
-              "criterion": "Defines a mineral as a homogenous, naturally occurring substance with a definable internal structure.",
+              "criterion": "Defines a mineral as a natural substance that is the same throughout and has a fixed inner structure.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do geologists define a mineral, and what range of hardness is found among minerals?"
+              "followUp": "How do geologists define a mineral, and what range of hardness is found among minerals?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "same"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "inner"
+                    ],
+                    [
+                      "fixed"
+                    ],
+                    [
+                      "struct*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_min_range",
@@ -123,7 +146,7 @@
           "checks": [
             {
               "id": "chk_geo5_rock_combo",
-              "criterion": "States that rocks are combinations of minerals.",
+              "criterion": "States that rocks are made of minerals.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the solid materials of the earth made from, and does each kind hold just one mineral or many?",
@@ -179,7 +202,7 @@
           "checks": [
             {
               "id": "chk_geo5_min_conditions",
-              "criterion": "Explains that the mineral formed depends on the physical and chemical conditions under which the material forms.",
+              "criterion": "States that which mineral forms depends on physical and chemical conditions.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What decides which mineral forms from a combination of elements, and which properties do geologists use to sort minerals?",
@@ -197,6 +220,27 @@
                     ],
                     [
                       "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "physic*"
+                    ],
+                    [
+                      "condit*"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "chemic*"
+                    ],
+                    [
+                      "depend*"
                     ]
                   ],
                   "lemma": true,
@@ -277,7 +321,7 @@
       "sourcePages": [
         43
       ],
-      "conceptHash": "715d726d466bc93b8035a432b5177f6c3dab19f19c0d05166b97b8467dfeed19",
+      "conceptHash": "6c3501c58675e2ceb6c49fce6c236b1d071271f662d69e0e804a01d59f9de4c2",
       "cardText": "Geographers study minerals as part of the earth's crust for a better understanding of landforms. The distribution of mineral resources and associated economic activities are of interest to geographers. A geologist, however, is interested in the formation of minerals, their age and physical and chemical composition.",
       "hint": "What does a geographer look at in minerals, and what does a geologist look at?",
       "probe": "How does the study of minerals by geographers differ from that of geologists?",
@@ -304,7 +348,7 @@
           "checks": [
             {
               "id": "chk_geo5_geog_study",
-              "criterion": "States that geographers study minerals as part of the earth's crust and are interested in their distribution and associated economic activities.",
+              "criterion": "States that geographers study where minerals are found and how they are used in the economy.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What aspects of minerals interest geographers?",
@@ -322,6 +366,28 @@
                     ],
                     [
                       "distri*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "geogra*"
+                    ],
+                    [
+                      "study",
+                      "studie"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "found"
+                    ],
+                    [
+                      "econom*"
                     ]
                   ],
                   "lemma": true,
@@ -349,7 +415,7 @@
           "checks": [
             {
               "id": "chk_geo5_geol_study",
-              "criterion": "States that a geologist is interested in the formation of minerals, their age and their physical and chemical composition.",
+              "criterion": "States that a geologist studies how minerals form, how old they are and what they are made of.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What aspects of minerals interest a geologist rather than a geographer?",
@@ -367,6 +433,28 @@
                     ],
                     [
                       "format*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "geolog*"
+                    ],
+                    [
+                      "old"
+                    ],
+                    [
+                      "what"
+                    ],
+                    [
+                      "study",
+                      "studie"
+                    ],
+                    [
+                      "minera*"
                     ]
                   ],
                   "lemma": true,
@@ -408,7 +496,7 @@
       "sourcePages": [
         43
       ],
-      "conceptHash": "59e5f77c46348fa88e3bcfc95e07ddc363c1ab67ee2ad89e98da90ac07dc6238",
+      "conceptHash": "264aeaa899c0b6086eb40a52dfd6ce4ce1f50caa0cb4d0d4ad9b3c8929946cf3",
       "cardText": "Minerals are usually found in ores. The term ore describes an accumulation of any mineral mixed with other elements. The mineral content of the ore must be in sufficient concentration to make its extraction commercially viable. The type of formation or structure in which they are found determines the relative ease with which mineral ores may be mined, and also the cost of extraction.",
       "hint": "What is an ore, and what makes extracting it worthwhile?",
       "probe": "What is an ore, and why does the way minerals occur matter?",
@@ -436,7 +524,7 @@
           "checks": [
             {
               "id": "chk_geo5_ore_def",
-              "criterion": "Defines an ore as an accumulation of a mineral mixed with other elements.",
+              "criterion": "Defines an ore as a mineral mixed with other elements.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is an ore, and what must be true of a mineral deposit before it is worth extracting?",
@@ -458,12 +546,30 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "ore"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "mixed"
+                    ],
+                    [
+                      "elemen*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_ore_viable",
-              "criterion": "States that the mineral content of the ore must be in sufficient concentration to make extraction commercially viable.",
+              "criterion": "States that an ore must have enough of the mineral to make a profit from taking it out.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is an ore, and what must be true of a mineral deposit before it is worth extracting?",
@@ -481,6 +587,27 @@
                     ],
                     [
                       "extrac*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "profit*"
+                    ],
+                    [
+                      "taking*"
+                    ],
+                    [
+                      "ore"
+                    ],
+                    [
+                      "enough*"
+                    ],
+                    [
+                      "minera*"
                     ]
                   ],
                   "lemma": true,
@@ -512,7 +639,31 @@
               "criterion": "States that the type of formation in which a mineral is found decides how easily it can be mined and the cost of extraction.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is an ore, and what makes extracting it worthwhile?"
+              "followUp": "What is an ore, and what makes extracting it worthwhile?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "format*"
+                    ],
+                    [
+                      "mined"
+                    ],
+                    [
+                      "extrac*"
+                    ],
+                    [
+                      "easily*",
+                      "easilie"
+                    ],
+                    [
+                      "decide*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -562,7 +713,7 @@
       "sourcePages": [
         43
       ],
-      "conceptHash": "3c669d7592a9763f5f1a18ff2c28260f4927ff6823d4054d5200dae06810ba9e",
+      "conceptHash": "3e9d3d368cee2aa77e70fe290d8a1cc485fa2da734f2ca87d1def186bde9432d",
       "cardText": "In igneous and metamorphic rocks minerals may occur in the cracks, crevices, faults or joints. The smaller occurrences are called veins and the larger are called lodes. In most cases they are formed when minerals in liquid, molten and gaseous forms are forced upward through cavities towards the earth's surface; they cool and solidify as they rise. Major metallic minerals like tin, copper, zinc and lead are obtained from veins and lodes.",
       "hint": "What are the smaller and larger occurrences called, and how do they form?",
       "probe": "How are minerals formed in igneous and metamorphic rocks?",
@@ -589,7 +740,7 @@
           "checks": [
             {
               "id": "chk_geo5_vein_where",
-              "criterion": "States that in igneous and metamorphic rocks minerals occur in cracks, crevices, faults or joints.",
+              "criterion": "States that in igneous and metamorphic rocks minerals are found in cracks, faults or joints.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In which kinds of rock, and in what places within them, do these minerals occur, and what are the smaller and larger occurrences called?",
@@ -607,6 +758,29 @@
                     ],
                     [
                       "crack"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "igneou*"
+                    ],
+                    [
+                      "metamo*"
+                    ],
+                    [
+                      "crack",
+                      "fault",
+                      "joint"
+                    ],
+                    [
+                      "rock"
+                    ],
+                    [
+                      "minera*"
                     ]
                   ],
                   "lemma": true,
@@ -663,10 +837,33 @@
           "checks": [
             {
               "id": "chk_geo5_vein_formed",
-              "criterion": "Explains that minerals in liquid, molten or gaseous form are forced upward through cavities and cool and solidify as they rise.",
+              "criterion": "States that hot liquid or gas minerals are pushed up through gaps and become solid as they cool.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do veins and lodes form, starting from minerals in liquid or vapour form?"
+              "followUp": "How do veins and lodes form, starting from minerals in liquid or vapour form?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "pushed*"
+                    ],
+                    [
+                      "cool"
+                    ],
+                    [
+                      "gap"
+                    ],
+                    [
+                      "hot"
+                    ],
+                    [
+                      "solid"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -692,7 +889,30 @@
               "criterion": "Names metallic minerals obtained from veins and lodes, such as tin, copper, zinc or lead.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are the smaller and larger occurrences called, and how do they form?"
+              "followUp": "What are the smaller and larger occurrences called, and how do they form?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "metall*"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "obtain*"
+                    ],
+                    [
+                      "vein"
+                    ],
+                    [
+                      "lode"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -743,7 +963,7 @@
       "sourcePages": [
         43
       ],
-      "conceptHash": "338e81bfb3e2188faf2d5ab98c14247b2553689e7b2e5fa151cf4e9cc1a703ce",
+      "conceptHash": "de52ca41fb47d7c53107ce13da7f0eabd532e0876c5b4b5708faa37eae433902",
       "cardText": "In sedimentary rocks a number of minerals occur in beds or layers, formed by deposition, accumulation and concentration in horizontal strata. Coal and some forms of iron ore have been concentrated as a result of long periods under great heat and pressure. Gypsum, potash salt and sodium salt are formed by evaporation, especially in arid regions. Another mode involves the decomposition of surface rocks and the removal of soluble constituents, leaving a residual mass of weathered material containing ores; bauxite is formed this way.",
       "hint": "How do sedimentary minerals form, and how does bauxite form?",
       "probe": "Describe how minerals occur in sedimentary rocks and how bauxite is formed.",
@@ -772,7 +992,7 @@
           "checks": [
             {
               "id": "chk_geo5_sed_beds",
-              "criterion": "States that in sedimentary rocks minerals occur in beds or layers formed by deposition, accumulation and concentration in horizontal strata.",
+              "criterion": "States that in sedimentary rocks minerals are found in layers that were deposited one over another.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what arrangement do minerals occur in sedimentary rocks, and how were they formed?",
@@ -790,6 +1010,28 @@
                     ],
                     [
                       "deposi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "sedime*"
+                    ],
+                    [
+                      "layer"
+                    ],
+                    [
+                      "deposi*"
+                    ],
+                    [
+                      "rock"
                     ]
                   ],
                   "lemma": true,
@@ -873,7 +1115,7 @@
           "checks": [
             {
               "id": "chk_geo5_weather_form",
-              "criterion": "Explains that decomposition of surface rocks and removal of soluble constituents leaves a residual mass of weathered material containing ores.",
+              "criterion": "States that when surface rocks break down and the soluble part is carried away, the part left behind has the ore.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does the weathering of surface rocks leave behind a mass that contains ores, and which mineral is formed this way?",
@@ -896,6 +1138,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "break"
+                    ],
+                    [
+                      "solubl*"
+                    ],
+                    [
+                      "behind*"
+                    ],
+                    [
+                      "ore"
+                    ],
+                    [
+                      "carrie*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
@@ -904,7 +1168,28 @@
               "criterion": "Names bauxite as the mineral formed this way.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How does the weathering of surface rocks leave behind a mass that contains ores, and which mineral is formed this way?"
+              "followUp": "How does the weathering of surface rocks leave behind a mass that contains ores, and which mineral is formed this way?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "bauxit*"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "formed*"
+                    ],
+                    [
+                      "thi"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -963,7 +1248,7 @@
       "sourcePages": [
         44
       ],
-      "conceptHash": "2f92f4868c9c14ea0f92c0a18a63997f335aca0f07cba834d241ad0f10a2ad1c",
+      "conceptHash": "c0736e3412ab25a1158af195048220da751166db5f9820d20f513cc8d608d97a",
       "cardText": "Certain minerals occur as alluvial deposits in the sands of valley floors and the base of hills. These deposits are called placer deposits and generally contain minerals which are not corroded by water. Gold, silver, tin and platinum are the most important among such minerals. Ocean waters contain vast quantities of minerals, but most are too widely diffused to be of economic significance; common salt, magnesium and bromine are largely derived from ocean waters, and the ocean beds are rich in manganese nodules.",
       "hint": "Why do placer deposits hold minerals like gold, and which minerals are taken from the sea?",
       "probe": "What are placer deposits, and which minerals come from ocean waters?",
@@ -991,7 +1276,7 @@
           "checks": [
             {
               "id": "chk_geo5_placer_def",
-              "criterion": "States that placer deposits are alluvial deposits in the sands of valley floors and the base of hills.",
+              "criterion": "States that placer deposits are minerals found in the sand of valley floors or at the base of hills.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where do these deposits occur, why do the minerals in them survive, and which valuable minerals are found?",
@@ -1009,6 +1294,29 @@
                     ],
                     [
                       "sand"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "placer*"
+                    ],
+                    [
+                      "floor",
+                      "at"
+                    ],
+                    [
+                      "sand"
+                    ],
+                    [
+                      "hill"
+                    ],
+                    [
+                      "valley*",
+                      "valleie"
                     ]
                   ],
                   "lemma": true,
@@ -1055,14 +1363,63 @@
               "criterion": "States that most ocean minerals are too widely diffused to be of economic significance.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why do placer deposits hold minerals like gold, and which minerals are taken from the sea?"
+              "followUp": "Why do placer deposits hold minerals like gold, and which minerals are taken from the sea?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "diffus*"
+                    ],
+                    [
+                      "widely*",
+                      "widelie"
+                    ],
+                    [
+                      "signif*"
+                    ],
+                    [
+                      "too"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_ocean_derived",
               "criterion": "Names common salt, magnesium or bromine as derived from ocean waters, or manganese nodules from the ocean beds.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Why do placer deposits hold minerals like gold, and which minerals are taken from the sea?"
+              "followUp": "Why do placer deposits hold minerals like gold, and which minerals are taken from the sea?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "nodule*"
+                    ],
+                    [
+                      "bed"
+                    ],
+                    [
+                      "derive*"
+                    ],
+                    [
+                      "salt",
+                      "magnes*",
+                      "bromin*"
+                    ],
+                    [
+                      "ocean"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1104,7 +1461,7 @@
       "sourcePages": [
         44
       ],
-      "conceptHash": "9e9718d7b62f13c59c5dc259c9324d25fca94195dcbcf862b82dc2359bc4b1b7",
+      "conceptHash": "95a6018b8dad9af20e871d8cf52049e451a589f313fedaf7287b609c0ae713e2",
       "cardText": "Most of the minerals in India are nationalised and their extraction is possible only after obtaining due permission from the government. But in most of the tribal areas of north-east India, minerals are owned by individuals or communities. Coal mining in Jowai and Cherapunjee is done by family members in the form of a long narrow tunnel, known as rat hole mining. The National Green Tribunal has declared such activities illegal and recommended that these should be stopped forthwith.",
       "hint": "Who owns minerals in the tribal areas of the north-east, and what has the National Green Tribunal said about rat-hole mining?",
       "probe": "What is rat-hole mining and what has been decided about it?",
@@ -1132,7 +1489,7 @@
           "checks": [
             {
               "id": "chk_geo5_nationalised",
-              "criterion": "States that most minerals in India are nationalised and can be extracted only with the government's permission.",
+              "criterion": "States that in India most minerals belong to the nation and need the government's permission to be mined.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who owns minerals in most of India, and how is this different in some tribal regions in one corner of the country?",
@@ -1151,12 +1508,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "belong*"
+                    ],
+                    [
+                      "permis*"
+                    ],
+                    [
+                      "mined"
+                    ],
+                    [
+                      "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_tribal_owned",
-              "criterion": "States that in most tribal areas of the north-east, minerals are owned by individuals or communities.",
+              "criterion": "States that in the tribal areas of the north-east people or communities own the minerals.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who owns minerals in most of India, and how is this different in some tribal regions in one corner of the country?",
@@ -1174,6 +1552,27 @@
                     ],
                     [
                       "north"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "tribal*"
+                    ],
+                    [
+                      "area"
+                    ],
+                    [
+                      "north"
+                    ],
+                    [
+                      "east"
+                    ],
+                    [
+                      "minera*"
                     ]
                   ],
                   "lemma": true,
@@ -1204,7 +1603,7 @@
           "checks": [
             {
               "id": "chk_geo5_rathole_def",
-              "criterion": "Describes rat-hole mining as coal mining by family members in a long narrow tunnel, as in Jowai and Cherapunjee.",
+              "criterion": "States that rat-hole mining is family members digging coal through a long narrow tunnel.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How is coal dug in the Meghalaya hills by family members, and what has the tribunal decided about it?",
@@ -1226,12 +1625,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "rat"
+                    ],
+                    [
+                      "diggin*"
+                    ],
+                    [
+                      "tunnel*"
+                    ],
+                    [
+                      "hole"
+                    ],
+                    [
+                      "mining*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_rathole_ngt",
-              "criterion": "States that the National Green Tribunal has declared such mining illegal and recommended that it be stopped.",
+              "criterion": "States that the National Green Tribunal made this mining illegal.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How is coal dug in the Meghalaya hills by family members, and what has the tribunal decided about it?",
@@ -1249,6 +1669,27 @@
                     ],
                     [
                       "recomm*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "tribun*"
+                    ],
+                    [
+                      "illega*"
+                    ],
+                    [
+                      "mining*"
+                    ],
+                    [
+                      "green"
+                    ],
+                    [
+                      "nation*"
                     ]
                   ],
                   "lemma": true,
@@ -1292,7 +1733,7 @@
       "sourcePages": [
         44
       ],
-      "conceptHash": "ea29e0da485839d4bfb1855ac39d58316072c7598d878c6b501de73305eed080",
+      "conceptHash": "116d765d352dcfea87dbd7ed49b146c8da64e92b2bd7cf28b476991e437a7bbf",
       "cardText": "India is fortunate to have fairly rich and varied mineral resources, but they are unevenly distributed. Peninsular rocks contain most of the reserves of coal, metallic minerals, mica and many other non-metallic minerals. Sedimentary rocks on the western and eastern flanks of the peninsula, in Gujarat and Assam, have most of the petroleum deposits. The vast alluvial plains of north India are almost devoid of economic minerals. These variations exist largely because of differences in the geological structure, processes and time involved in the formation of minerals. When a choice is made among options, a mineral deposit or reserve turns into a mine.",
       "hint": "Where are most of India's minerals, and why is the distribution uneven?",
       "probe": "Describe how minerals are distributed in India, and why.",
@@ -1321,14 +1762,14 @@
           "checks": [
             {
               "id": "chk_geo5_dist_uneven",
-              "criterion": "States that India's mineral resources are rich and varied but unevenly distributed.",
+              "criterion": "States that India has many minerals but they are not spread evenly.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How would you describe the mineral wealth of India, and which part of the country holds most of its reserves?"
             },
             {
               "id": "chk_geo5_dist_peninsula",
-              "criterion": "States that peninsular rocks contain most of the reserves of coal, metallic minerals, mica and other non-metallic minerals.",
+              "criterion": "States that most minerals, such as coal and metals, are in the peninsular rocks.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How would you describe the mineral wealth of India, and which part of the country holds most of its reserves?",
@@ -1433,7 +1874,7 @@
           "checks": [
             {
               "id": "chk_geo5_dist_why",
-              "criterion": "Explains that the variations exist because of differences in the geological structure, processes and time involved in the formation of minerals.",
+              "criterion": "States that minerals are spread unevenly because the rocks formed in different ways and over different times.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why are minerals distributed so differently in different regions, and what economic factors decide whether a reserve becomes a mine?",
@@ -1451,6 +1892,27 @@
                     ],
                     [
                       "exist"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "uneven*"
+                    ],
+                    [
+                      "rock"
+                    ],
+                    [
+                      "time"
+                    ],
+                    [
+                      "spread*"
+                    ],
+                    [
+                      "minera*"
                     ]
                   ],
                   "lemma": true,
@@ -1532,7 +1994,7 @@
       "sourcePages": [
         44
       ],
-      "conceptHash": "b7370a435b8b61cd2c0f560595d8d09f59655aede391926f7bf29943007ea67e",
+      "conceptHash": "d1235de8f96ea94ef246b99caa8680a48d6123543d22656c8343e7362b7986bd",
       "cardText": "Ferrous minerals account for about three-fourths of the total value of the production of metallic minerals. They provide a strong base for the development of metallurgical industries. India exports substantial quantities of ferrous minerals after meeting her internal demands.",
       "hint": "What share of metallic mineral production do ferrous minerals make up, and what industries do they support?",
       "probe": "What are ferrous minerals and why are they important?",
@@ -1558,7 +2020,7 @@
           "checks": [
             {
               "id": "chk_geo5_ferrous_share",
-              "criterion": "States that ferrous minerals account for about three-fourths of the total value of the production of metallic minerals.",
+              "criterion": "States that iron-type or ferrous minerals are about three-fourths of the value of metallic minerals.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What share of metallic mineral production do these minerals make up, and which industries do they support?",
@@ -1580,12 +2042,34 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "three",
+                      "3"
+                    ],
+                    [
+                      "fourth*"
+                    ],
+                    [
+                      "metall*"
+                    ],
+                    [
+                      "value"
+                    ],
+                    [
+                      "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_ferrous_base",
-              "criterion": "States that they provide a strong base for the development of metallurgical industries.",
+              "criterion": "States that ferrous minerals are the base for metal industries.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What share of metallic mineral production do these minerals make up, and which industries do they support?",
@@ -1600,6 +2084,27 @@
                     ],
                     [
                       "strong*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "ferrou*"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "base"
+                    ],
+                    [
+                      "metal"
+                    ],
+                    [
+                      "indust*"
                     ]
                   ],
                   "lemma": true,
@@ -1690,7 +2195,7 @@
       "sourcePages": [
         44
       ],
-      "conceptHash": "f34c08922e327d5438d0e4e75fc8033b332d94338a706097dc57d423572a00ba",
+      "conceptHash": "e49e65af4a342f73e499100cf79f1e0a551a48cf1dbceea319d1db676543015f",
       "cardText": "Iron ore is the basic mineral and the backbone of industrial development. India is rich in good quality iron ores. Magnetite is the finest iron ore with a very high content of iron up to 70 per cent and excellent magnetic qualities, especially valuable in the electrical industry. Hematite ore is the most important industrial iron ore in terms of the quantity used, but has a slightly lower iron content than magnetite (50-60 per cent). In 2018-19 almost the entire production of iron ore (97%) came from Odisha, Chhattisgarh, Karnataka and Jharkhand.",
       "hint": "Which is the finest iron ore, and which is used most?",
       "probe": "Describe iron ore and its two main types.",
@@ -1715,7 +2220,7 @@
           "checks": [
             {
               "id": "chk_geo5_iron_backbone",
-              "criterion": "States that iron ore is the basic mineral and the backbone of industrial development.",
+              "criterion": "States that iron ore is the base of industrial development.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is iron ore described as so important for industrial growth?",
@@ -1733,6 +2238,27 @@
                     ],
                     [
                       "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "iron"
+                    ],
+                    [
+                      "ore"
+                    ],
+                    [
+                      "base"
+                    ],
+                    [
+                      "indust*"
+                    ],
+                    [
+                      "develo*"
                     ]
                   ],
                   "lemma": true,
@@ -1763,7 +2289,7 @@
           "checks": [
             {
               "id": "chk_geo5_magnetite",
-              "criterion": "States that magnetite is the finest iron ore, with iron content up to 70 per cent and excellent magnetic qualities.",
+              "criterion": "States that magnetite is the best iron ore, with the most iron, and is magnetic.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name the two main kinds of iron ore, and say how they compare in iron content and in how much is used.",
@@ -1786,12 +2312,34 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "magnet*"
+                    ],
+                    [
+                      "best"
+                    ],
+                    [
+                      "iron"
+                    ],
+                    [
+                      "ore"
+                    ],
+                    [
+                      "most"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_geo5_hematite",
-              "criterion": "States that hematite is the most important industrial iron ore by quantity used, with a slightly lower iron content than magnetite.",
+              "criterion": "States that hematite is the iron ore used the most, with a little less iron than magnetite.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Name the two main kinds of iron ore, and say how they compare in iron content and in how much is used.",
@@ -1814,6 +2362,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "hemati*"
+                    ],
+                    [
+                      "little*"
+                    ],
+                    [
+                      "ore"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1844,7 +2415,30 @@
               "criterion": "Names states that produce almost all of India's iron ore: Odisha, Chhattisgarh, Karnataka and Jharkhand.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Which is the finest iron ore, and which is used most?"
+              "followUp": "Which is the finest iron ore, and which is used most?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "ore"
+                    ],
+                    [
+                      "odisha*"
+                    ],
+                    [
+                      "chhatt*"
+                    ],
+                    [
+                      "karnat*"
+                    ],
+                    [
+                      "jharkh*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1900,7 +2494,7 @@
       "sourcePages": [
         45
       ],
-      "conceptHash": "ecfc51616fb31c3bd0d4c036cfcd0c124b94ed641fc4d8edd8f9e5343c6b29c5",
+      "conceptHash": "96871a56563c3e1141392b1ee90f41c4dc45f7796aa3eb63a17338a7470a57e6",
       "cardText": "The major iron ore belts are the Odisha-Jharkhand belt (hematite at Badampahar in Mayurbhanj and Kendujhar, and Gua and Noamundi in Singbhum), the Durg-Bastar-Chandrapur belt (very high grade hematites in the Bailadila hills of Bastar, exported to Japan and South Korea via Vishakhapatnam port), the Ballari-Chitradurga-Chikkamagaluru-Tumakuru belt in Karnataka (the Kudremukh mines are a 100 per cent export unit), and the Maharashtra-Goa belt.",
       "hint": "Which belt has the Bailadila hills, and where do the Kudremukh mines send their ore?",
       "probe": "Name the major iron ore belts of India and one feature of each.",
@@ -1930,10 +2524,33 @@
           "checks": [
             {
               "id": "chk_geo5_belt_odisha",
-              "criterion": "Describes the Odisha-Jharkhand belt: high grade hematite at Badampahar in Mayurbhanj and Kendujhar, and at Gua and Noamundi in Singbhum.",
+              "criterion": "States that the Odisha-Jharkhand belt has high grade hematite iron ore.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which iron ore belt lies in the east, and at which mine sites is its hematite found?"
+              "followUp": "Which iron ore belt lies in the east, and at which mine sites is its hematite found?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "hemati*"
+                    ],
+                    [
+                      "jharkh*"
+                    ],
+                    [
+                      "grade"
+                    ],
+                    [
+                      "belt"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1958,7 +2575,7 @@
           "checks": [
             {
               "id": "chk_geo5_belt_bailadila",
-              "criterion": "States that very high grade hematites are found in the Bailadila hills in the Bastar district of Chhattisgarh.",
+              "criterion": "States that very good hematite is found in the Bailadila hills in Chhattisgarh.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which hills hold very high grade hematite in central India, and where is the ore exported and through which port?",
@@ -1976,6 +2593,27 @@
                     ],
                     [
                       "grade"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "bailad*"
+                    ],
+                    [
+                      "hemati*"
+                    ],
+                    [
+                      "chhatt*"
+                    ],
+                    [
+                      "hill"
+                    ],
+                    [
+                      "found"
                     ]
                   ],
                   "lemma": true,
@@ -2016,7 +2654,31 @@
               "criterion": "States that the Kudremukh mines in the Western Ghats of Karnataka are a 100 per cent export unit, with ore sent as slurry through a pipeline to a port near Mangaluru.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which belt has the Bailadila hills, and where do the Kudremukh mines send their ore?"
+              "followUp": "Which belt has the Bailadila hills, and where do the Kudremukh mines send their ore?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "100"
+                    ],
+                    [
+                      "kudrem*"
+                    ],
+                    [
+                      "mangal*"
+                    ],
+                    [
+                      "slurry*",
+                      "slurrie"
+                    ],
+                    [
+                      "pipeli*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2057,7 +2719,7 @@
       "sourcePages": [
         45
       ],
-      "conceptHash": "fd0c6a0daddf9f24783888cb7a4c79660d6bf9a9ab07d278abecb30dae32da0f",
+      "conceptHash": "f6532f3781eb654492f82df9817fe52f210766cad02c1a96e2deb68378254b11",
       "cardText": "Manganese is mainly used in the manufacturing of steel and ferro-manganese alloy. Nearly 10 kg of manganese is required to manufacture one tonne of steel. It is also used in manufacturing bleaching powder, insecticides and paints.",
       "hint": "What is manganese mainly used for, and how much goes into a tonne of steel?",
       "probe": "What is manganese used for?",
@@ -2084,7 +2746,7 @@
           "checks": [
             {
               "id": "chk_geo5_mn_steel",
-              "criterion": "States that manganese is mainly used in manufacturing steel and ferro-manganese alloy.",
+              "criterion": "States that manganese is used mainly to make steel.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is manganese mainly needed for, and roughly how much goes into producing a given quantity of the main product?",
@@ -2100,6 +2762,22 @@
                     [
                       "alloy",
                       "alloie"
+                    ],
+                    [
+                      "steel"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "mangan*"
+                    ],
+                    [
+                      "mainly*",
+                      "mainlie"
                     ],
                     [
                       "steel"
@@ -2140,7 +2818,26 @@
               "criterion": "Names other uses of manganese: bleaching powder, insecticides or paints.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What is manganese mainly used for, and how much goes into a tonne of steel?"
+              "followUp": "What is manganese mainly used for, and how much goes into a tonne of steel?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "mangan*"
+                    ],
+                    [
+                      "bleach*"
+                    ],
+                    [
+                      "powder*",
+                      "insect*",
+                      "paint"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2180,7 +2877,7 @@
       "sourcePages": [
         45
       ],
-      "conceptHash": "524d83579e99e8c344519dc9307ec1bb5b2e71c6a7d5323a5bbdeca8e22f61ce",
+      "conceptHash": "73fecfc312a49e1a50584bdfb746bd95c0e3d22ae11de8df780f8c9961aafb81",
       "cardText": "India's reserves and production of non-ferrous minerals is not very satisfactory. However, these minerals, which include copper, bauxite, lead, zinc and gold, play a vital role in a number of metallurgical, engineering and electrical industries.",
       "hint": "How satisfactory are India's non-ferrous minerals, and why do they still matter?",
       "probe": "What are non-ferrous minerals and why do they matter to India?",
@@ -2210,7 +2907,7 @@
           "checks": [
             {
               "id": "chk_geo5_nf_status",
-              "criterion": "States that India's reserves and production of non-ferrous minerals is not very satisfactory.",
+              "criterion": "States that India does not have enough non-ferrous minerals.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How satisfactory are India's reserves of these minerals, and why do they matter?"
@@ -2220,7 +2917,24 @@
               "criterion": "Names non-ferrous minerals such as copper, bauxite, lead, zinc or gold.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How satisfactory are India's reserves of these minerals, and why do they matter?"
+              "followUp": "How satisfactory are India's reserves of these minerals, and why do they matter?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "non"
+                    ],
+                    [
+                      "ferrou*"
+                    ],
+                    [
+                      "minera*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_nf_role",
@@ -2264,7 +2978,7 @@
       "sourcePages": [
         47
       ],
-      "conceptHash": "26aa1f27ae05f13a700ac5b4017bd7ad066fcdc4d1ea2b9c00ea292fb718e239",
+      "conceptHash": "c57e0fe3ff2b1215d1a9233ea8f5b1b5014786f458b11be07d7f64de5bad6f15",
       "cardText": "India is critically deficient in the reserve and production of copper. Being malleable, ductile and a good conductor, copper is mainly used in electrical cables, electronics and chemical industries. The Balaghat mines in Madhya Pradesh, Khetri mines in Rajasthan and Singhbhum district of Jharkhand are leading producers of copper.",
       "hint": "Why is copper used in cables and electronics, and where is it mined?",
       "probe": "Describe copper: its supply, its uses and where it is produced.",
@@ -2290,7 +3004,7 @@
           "checks": [
             {
               "id": "chk_geo5_cu_deficient",
-              "criterion": "States that India is critically deficient in the reserve and production of copper.",
+              "criterion": "States that India has very little copper.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How well does India's own supply of copper meet its needs?",
@@ -2308,6 +3022,21 @@
                     ],
                     [
                       "reserv*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "india"
+                    ],
+                    [
+                      "little*"
+                    ],
+                    [
+                      "copper*"
                     ]
                   ],
                   "lemma": true,
@@ -2337,7 +3066,7 @@
           "checks": [
             {
               "id": "chk_geo5_cu_uses",
-              "criterion": "States that copper, being a good conductor that is easily shaped (malleable and ductile), is used in things such as electrical cables, electronics and chemical industries.",
+              "criterion": "States that copper is a good conductor and easily shaped, so it is used in things such as electrical cables.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which properties of copper make it useful, and for what is it mainly used?",
@@ -2355,6 +3084,28 @@
                     ],
                     [
                       "mallea*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "copper*"
+                    ],
+                    [
+                      "good"
+                    ],
+                    [
+                      "conduc*"
+                    ],
+                    [
+                      "easily*",
+                      "easilie"
+                    ],
+                    [
+                      "shaped*"
                     ]
                   ],
                   "lemma": true,
@@ -2385,7 +3136,30 @@
               "criterion": "Names leading copper producers: the Balaghat mines in Madhya Pradesh, Khetri mines in Rajasthan or Singhbhum district of Jharkhand.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Why is copper used in cables and electronics, and where is it mined?"
+              "followUp": "Why is copper used in cables and electronics, and where is it mined?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "leadin*"
+                    ],
+                    [
+                      "balagh*"
+                    ],
+                    [
+                      "khetri*"
+                    ],
+                    [
+                      "jharkh*"
+                    ],
+                    [
+                      "mine"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2435,7 +3209,7 @@
       "sourcePages": [
         47
       ],
-      "conceptHash": "e112319946df9652a51be000c852419617650569d42d97d11beacd8769abaddf",
+      "conceptHash": "36bfeb423ec09e44c6939ed91b56ce080b799fee1c33b7fe5b01e868ad1a465f",
       "cardText": "Bauxite is a clay-like substance from which alumina and later aluminium is obtained. Bauxite deposits are formed by the decomposition of a wide variety of rocks rich in aluminium silicates. Aluminium is an important metal because it combines the strength of metals such as iron with extreme lightness and also with good conductivity and great malleability. India's bauxite deposits are mainly found in the Amarkantak plateau, Maikal hills and the plateau region of Bilaspur-Katni. Odisha was the largest bauxite producing state in 2018-19; Panchpatmali in Koraput is the most important deposit in the state.",
       "hint": "What is aluminium obtained from, and why is aluminium valued?",
       "probe": "Describe bauxite and why aluminium is an important metal.",
@@ -2463,7 +3237,7 @@
           "checks": [
             {
               "id": "chk_geo5_bx_source",
-              "criterion": "States that aluminium is obtained from bauxite, a clay-like substance, through alumina.",
+              "criterion": "States that aluminium is made from bauxite.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From which substance is aluminium obtained, and how do its deposits form?",
@@ -2517,7 +3291,7 @@
           "checks": [
             {
               "id": "chk_geo5_al_important",
-              "criterion": "Explains that aluminium combines the strength of metals such as iron with extreme lightness, good conductivity and great malleability.",
+              "criterion": "States that aluminium is strong but very light, conducts well and is easy to shape.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is aluminium considered an important metal?",
@@ -2535,6 +3309,28 @@
                     ],
                     [
                       "metal"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "alumin*"
+                    ],
+                    [
+                      "light"
+                    ],
+                    [
+                      "conduc*"
+                    ],
+                    [
+                      "easy",
+                      "easie"
+                    ],
+                    [
+                      "shape"
                     ]
                   ],
                   "lemma": true,
@@ -2568,7 +3364,30 @@
               "criterion": "Names where bauxite is found: the Amarkantak plateau, Maikal hills, Bilaspur-Katni plateau, or Odisha (Panchpatmali in Koraput).",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "What is aluminium obtained from, and why is aluminium valued?"
+              "followUp": "What is aluminium obtained from, and why is aluminium valued?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "bauxit*"
+                    ],
+                    [
+                      "amarka*"
+                    ],
+                    [
+                      "maikal*"
+                    ],
+                    [
+                      "bilasp*"
+                    ],
+                    [
+                      "katni"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2609,7 +3428,7 @@
       "sourcePages": [
         48
       ],
-      "conceptHash": "f885a382f1df7eaef6f8b06878d0ee7e708c6019cb2121e9e97f4a9f1e048f52",
+      "conceptHash": "bf91945e60f8b366682b6d058f265f5f90b13e67960790c7125306b24b9deb13",
       "cardText": "Limestone is found in association with rocks composed of calcium carbonates or calcium and magnesium carbonates. It is found in sedimentary rocks of most geological formations. Limestone is the basic raw material for the cement industry and essential for smelting iron ore in the blast furnace.",
       "hint": "What rocks is limestone found with, and what two industrial uses does it have?",
       "probe": "Describe limestone and its uses.",
@@ -2635,7 +3454,7 @@
           "checks": [
             {
               "id": "chk_geo5_ls_where",
-              "criterion": "States that limestone is found with rocks composed of calcium carbonates or calcium and magnesium carbonates, in sedimentary rocks.",
+              "criterion": "States that limestone is found in sedimentary rocks made of calcium carbonate.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "With what compounds is limestone associated, and in which group of rocks is it found?",
@@ -2653,6 +3472,27 @@
                     ],
                     [
                       "compos*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "limest*"
+                    ],
+                    [
+                      "sedime*"
+                    ],
+                    [
+                      "calciu*"
+                    ],
+                    [
+                      "rock"
+                    ],
+                    [
+                      "found"
                     ]
                   ],
                   "lemma": true,
@@ -2680,7 +3520,7 @@
           "checks": [
             {
               "id": "chk_geo5_ls_cement",
-              "criterion": "States that limestone is the basic raw material for the cement industry.",
+              "criterion": "States that limestone is the main raw material for cement.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are the two major industrial uses of limestone?",
@@ -2698,6 +3538,27 @@
                     ],
                     [
                       "materi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "limest*"
+                    ],
+                    [
+                      "main"
+                    ],
+                    [
+                      "raw"
+                    ],
+                    [
+                      "materi*"
+                    ],
+                    [
+                      "cement*"
                     ]
                   ],
                   "lemma": true,
@@ -2747,7 +3608,7 @@
       "sourcePages": [
         48
       ],
-      "conceptHash": "691a79cbe6642672fadbee98354d74a75b3a04058037078c5028c1f2793d8a51",
+      "conceptHash": "c46e8f82bb1ac479aa8738ed67f6238466e2b28bf0db2c4fa52377ce3844b324",
       "cardText": "Mica is a mineral made up of a series of plates or leaves. It splits easily into thin sheets. Due to its excellent di-electric strength, low power loss factor, insulating properties and resistance to high voltage, mica is one of the most indispensable minerals used in electric and electronic industries. Mica deposits are found in the northern edge of the Chota Nagpur plateau, and the Koderma Gaya-Hazaribagh belt of Jharkhand is the leading producer. In Rajasthan the major mica producing area is around Ajmer, and the Nellore mica belt of Andhra Pradesh is also an important producer.",
       "hint": "Why is mica indispensable in electric and electronic industries, and which belt leads in production?",
       "probe": "Describe mica: its nature, uses and where it is found.",
@@ -2772,10 +3633,34 @@
           "checks": [
             {
               "id": "chk_geo5_mica_nature",
-              "criterion": "States that mica is made up of a series of plates or leaves and splits easily into thin sheets.",
+              "criterion": "States that mica is made of thin plates and splits easily into sheets.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is mica made of, and how does it split?"
+              "followUp": "What is mica made of, and how does it split?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "mica"
+                    ],
+                    [
+                      "split"
+                    ],
+                    [
+                      "sheet"
+                    ],
+                    [
+                      "plate"
+                    ],
+                    [
+                      "easily*",
+                      "easilie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2798,7 +3683,7 @@
           "checks": [
             {
               "id": "chk_geo5_mica_use",
-              "criterion": "States that, because of its di-electric strength, insulating properties and resistance to high voltage, mica is indispensable in electric and electronic industries.",
+              "criterion": "States that mica is needed in the electrical industry because it is a good insulator.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which qualities make mica indispensable, and in which industries?",
@@ -2816,6 +3701,27 @@
                     ],
                     [
                       "mica"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "mica"
+                    ],
+                    [
+                      "insula*"
+                    ],
+                    [
+                      "needed*"
+                    ],
+                    [
+                      "good"
+                    ],
+                    [
+                      "indust*"
                     ]
                   ],
                   "lemma": true,
@@ -2848,7 +3754,30 @@
               "criterion": "Names where mica is found: the northern edge of the Chota Nagpur plateau (Koderma-Gaya-Hazaribagh belt of Jharkhand), around Ajmer in Rajasthan, or the Nellore belt of Andhra Pradesh.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Why is mica indispensable in electric and electronic industries, and which belt leads in production?"
+              "followUp": "Why is mica indispensable in electric and electronic industries, and which belt leads in production?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "mica"
+                    ],
+                    [
+                      "koderm*"
+                    ],
+                    [
+                      "ajmer"
+                    ],
+                    [
+                      "hazari*"
+                    ],
+                    [
+                      "nellor*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2899,7 +3828,7 @@
         48,
         49
       ],
-      "conceptHash": "7e16bf0dd1f73170701137ba014999a96e2a758df6b1ff4bbb761ce2b3e2a326",
+      "conceptHash": "738e285e23509eec4ed0f98d6e04b87effa0e99b19598cb32f5ad3e99f099353",
       "cardText": "The dust and noxious fumes inhaled by miners make them vulnerable to pulmonary diseases. The risk of collapsing mine roofs, inundation and fires in coalmines are a constant threat to miners. The water sources in the region get contaminated due to mining. Dumping of waste and slurry leads to degradation of land, soil, and increase in stream and river pollution. Stricter safety regulations and implementation of environmental laws are essential to prevent mining from becoming a killer industry.",
       "hint": "What dangers does mining bring to miners and to the environment?",
       "probe": "What are the hazards of mining, and what is needed to reduce them?",
@@ -2927,7 +3856,7 @@
           "checks": [
             {
               "id": "chk_geo5_haz_miners",
-              "criterion": "States that dust and noxious fumes make miners vulnerable to pulmonary diseases.",
+              "criterion": "States that dust and harmful gases give miners lung diseases.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What dangers do miners face from the air they breathe and from the mine itself?",
@@ -2945,6 +3874,27 @@
                     ],
                     [
                       "pulmon*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "dust"
+                    ],
+                    [
+                      "miner"
+                    ],
+                    [
+                      "lung"
+                    ],
+                    [
+                      "harmfu*"
+                    ],
+                    [
+                      "diseas*"
                     ]
                   ],
                   "lemma": true,
@@ -2981,7 +3931,7 @@
           "checks": [
             {
               "id": "chk_geo5_haz_water",
-              "criterion": "States that water sources in the region get contaminated due to mining.",
+              "criterion": "States that mining makes the water in the area dirty.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How does mining affect nearby water and land?",
@@ -2996,6 +3946,25 @@
                     ],
                     [
                       "source*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "mining*"
+                    ],
+                    [
+                      "water"
+                    ],
+                    [
+                      "area"
+                    ],
+                    [
+                      "dirty",
+                      "dirtie"
                     ]
                   ],
                   "lemma": true,
@@ -3096,7 +4065,7 @@
         49,
         50
       ],
-      "conceptHash": "b87830d10a68e74f60a7a45847eb7c0b7d54e5adad6e9a3adbc0fec9a2b59b54",
+      "conceptHash": "6bce1aa7325299dcddde4e5ca9107b62e677273e6aad3a62fe5e69b65e91c4f0",
       "cardText": "The total volume of workable mineral deposits is an insignificant fraction, one per cent of the earth's crust. We are rapidly consuming mineral resources that required millions of years to be created and concentrated. The geological processes of mineral formation are so slow that the rates of replenishment are infinitely small in comparison to present rates of consumption. Mineral resources are therefore finite and non-renewable. Continued extraction of ores leads to increasing costs as extraction comes from greater depths along with decrease in quality. A planned and sustainable use is needed: improved technologies to use low grade ores at low costs, recycling of metals, using scrap metals and other substitutes.",
       "hint": "Why are minerals called non-renewable, and what steps conserve them?",
       "probe": "Why do we need to conserve mineral resources, and how can we do it?",
@@ -3130,7 +4099,7 @@
             },
             {
               "id": "chk_geo5_cons_rapid",
-              "criterion": "States that we are rapidly consuming mineral resources that took millions of years to form.",
+              "criterion": "States that we are quickly using up minerals that took millions of years to form.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What fraction of the crust holds workable minerals, and how does our use compare with the time they took to form?",
@@ -3148,6 +4117,27 @@
                     ],
                     [
                       "consum*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "quickl*"
+                    ],
+                    [
+                      "took"
+                    ],
+                    [
+                      "millio*"
+                    ],
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "year"
                     ]
                   ],
                   "lemma": true,
@@ -3176,7 +4166,7 @@
           "checks": [
             {
               "id": "chk_geo5_cons_slow",
-              "criterion": "States that mineral formation is so slow that the rate of replenishment is infinitely small compared with present consumption.",
+              "criterion": "States that minerals form very slowly compared with how fast we use them.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can mineral resources not be replaced once they are used up?",
@@ -3199,6 +4189,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "form"
+                    ],
+                    [
+                      "slowly*",
+                      "slowlie"
+                    ],
+                    [
+                      "compar*"
+                    ],
+                    [
+                      "fast"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
@@ -3301,24 +4314,85 @@
           "checks": [
             {
               "id": "chk_geo5_cons_planned",
-              "criterion": "States that mineral resources must be used in a planned and sustainable manner.",
+              "criterion": "States that minerals must be used in a planned and careful way.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What steps can help us use mineral resources for the future?"
+              "followUp": "What steps can help us use mineral resources for the future?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "minera*"
+                    ],
+                    [
+                      "must"
+                    ],
+                    [
+                      "planne*"
+                    ],
+                    [
+                      "carefu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_cons_tech",
-              "criterion": "Mentions improved technologies that allow use of low grade ores at low costs.",
+              "criterion": "States that better technology can use low grade ores at low cost.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What steps can help us use mineral resources for the future?"
+              "followUp": "What steps can help us use mineral resources for the future?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "low"
+                    ],
+                    [
+                      "grade"
+                    ],
+                    [
+                      "ore"
+                    ],
+                    [
+                      "cost"
+                    ],
+                    [
+                      "better*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_cons_recycle",
-              "criterion": "Mentions recycling of metals, using scrap metals or other substitutes.",
+              "criterion": "States that metals can be recycled, or scrap and other materials used in their place.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What steps can help us use mineral resources for the future?"
+              "followUp": "What steps can help us use mineral resources for the future?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "metal"
+                    ],
+                    [
+                      "recycl*",
+                      "scrap"
+                    ],
+                    [
+                      "materi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3390,7 +4464,7 @@
       "sourcePages": [
         50
       ],
-      "conceptHash": "21c917fc1413c4f68b0a1ef610204688ba57ec1019f4afff3964de86214617dd",
+      "conceptHash": "e8a6a420c0991dd3b258c7297a2080b9911118cc41b474177b481ce82c2e9de3",
       "cardText": "Energy is required for all activities: to cook, to provide light and heat, to propel vehicles and to drive machinery in industries. Energy resources can be classified as conventional and non-conventional sources. Conventional sources include firewood, cattle dung cake, coal, petroleum, natural gas and electricity (both hydel and thermal). Non-conventional sources include solar, wind, tidal, geothermal, biogas and atomic energy. Firewood and cattle dung cake are most common in rural India, meeting more than 70 per cent of rural household energy needs, but this is becoming difficult because forest area is decreasing, and using dung cake consumes valuable manure.",
       "hint": "Which sources are conventional and which are non-conventional?",
       "probe": "How are energy resources classified? Give examples of each type.",
@@ -3418,7 +4492,7 @@
           "checks": [
             {
               "id": "chk_geo5_energy_needed",
-              "criterion": "States that energy is needed for activities such as cooking, light and heat, propelling vehicles and driving machinery in industries.",
+              "criterion": "States that energy is needed for things such as cooking, light, vehicles or machines.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Why is energy needed, and for what kinds of tasks?"
@@ -3484,7 +4558,27 @@
               "criterion": "States that firewood and dung cake meet over 70 per cent of rural household energy but their use is becoming difficult because of decreasing forest area or the loss of manure.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Which sources are conventional and which are non-conventional?"
+              "followUp": "Which sources are conventional and which are non-conventional?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "70"
+                    ],
+                    [
+                      "firewo*"
+                    ],
+                    [
+                      "becomi*"
+                    ],
+                    [
+                      "manure*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3551,7 +4645,7 @@
         50,
         52
       ],
-      "conceptHash": "c985eb628842052f83e4a7ca81bf50c578e62358d1b718e3475d7d52e7ae11b6",
+      "conceptHash": "b87f5afb58bb758edb04afc454aab811b532bfc62b20142108b02ce763c359a8",
       "cardText": "In India, coal is the most abundantly available fossil fuel, used for power generation, to supply energy to industry and for domestic needs. Coal is formed by the compression of plant material over millions of years, so it occurs in varied forms depending on the degree of compression and the depth and time of burial: peat (low carbon, high moisture, low heating capacity), lignite (a soft, low grade brown coal, found in Neyveli in Tamil Nadu), bituminous coal (the most popular coal in commercial use; the high grade form is metallurgical coal for smelting iron), and anthracite (the highest quality hard coal). Gondwana coal, a little over 200 million years old, is found in the Damodar valley, while tertiary coal, about 55 million years old, occurs in the north eastern states. Coal is bulky and loses weight on use, so heavy industries and thermal power stations are located on or near coalfields.",
       "hint": "How does depth and time of burial change the kind of coal, and why are industries located near coalfields?",
       "probe": "Describe the types of coal and the distribution of coal in India.",
@@ -3579,7 +4673,7 @@
           "checks": [
             {
               "id": "chk_geo5_coal_abundant",
-              "criterion": "States that coal is the most abundantly available fossil fuel in India.",
+              "criterion": "States that India has more coal than any other fossil fuel.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How available is coal among India's fuels, and for what is it used?",
@@ -3594,6 +4688,27 @@
                     ],
                     [
                       "coal"
+                    ],
+                    [
+                      "fuel"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "india"
+                    ],
+                    [
+                      "more"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "fossil*"
                     ],
                     [
                       "fuel"
@@ -3632,7 +4747,7 @@
           "checks": [
             {
               "id": "chk_geo5_coal_formed",
-              "criterion": "States that coal is formed by the compression of plant material over millions of years.",
+              "criterion": "States that coal is formed when plants are pressed under the ground for millions of years.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From what and how is coal formed, and why does it occur in different forms?",
@@ -3654,12 +4769,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "presse*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "ground*"
+                    ],
+                    [
+                      "millio*"
+                    ],
+                    [
+                      "formed*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_coal_variety",
-              "criterion": "States that coal occurs in a variety of forms depending on the degree of compression and the depth and time of burial.",
+              "criterion": "States that there are different types of coal, depending on the pressure, depth or time of burial.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From what and how is coal formed, and why does it occur in different forms?",
@@ -3677,6 +4813,29 @@
                     ],
                     [
                       "compre*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "differ*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "depend*"
+                    ],
+                    [
+                      "pressu*",
+                      "depth",
+                      "time"
+                    ],
+                    [
+                      "burial*"
                     ]
                   ],
                   "lemma": true,
@@ -3706,31 +4865,118 @@
           "checks": [
             {
               "id": "chk_geo5_coal_peat",
-              "criterion": "Describes peat as formed from decaying plants in swamps with low carbon and high moisture.",
+              "criterion": "Describes peat as coal with little carbon and a lot of moisture.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the kinds of coal from the lowest to the highest quality."
+              "followUp": "Name the kinds of coal from the lowest to the highest quality.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "peat"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "little*"
+                    ],
+                    [
+                      "carbon*"
+                    ],
+                    [
+                      "moistu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo5_coal_lignite",
-              "criterion": "Describes lignite as a low grade brown coal, soft with high moisture content.",
+              "criterion": "Describes lignite as a soft brown coal of low grade.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the kinds of coal from the lowest to the highest quality."
+              "followUp": "Name the kinds of coal from the lowest to the highest quality.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "low"
+                    ],
+                    [
+                      "lignit*"
+                    ],
+                    [
+                      "brown"
+                    ],
+                    [
+                      "grade"
+                    ],
+                    [
+                      "soft"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo5_coal_types",
-              "criterion": "Describes bituminous coal as the most popular coal in commercial use, buried deep and subjected to increased temperatures.",
+              "criterion": "Describes bituminous coal as the coal used the most.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the kinds of coal from the lowest to the highest quality."
+              "followUp": "Name the kinds of coal from the lowest to the highest quality.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "bitumi*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "most"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_geo5_coal_anthracite",
-              "criterion": "States that anthracite is the highest quality hard coal.",
+              "criterion": "States that anthracite is the best, hard coal.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Name the kinds of coal from the lowest to the highest quality."
+              "followUp": "Name the kinds of coal from the lowest to the highest quality.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "anthra*"
+                    ],
+                    [
+                      "best"
+                    ],
+                    [
+                      "hard"
+                    ],
+                    [
+                      "coal"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -3758,14 +5004,60 @@
               "criterion": "States that metallurgical coal is high grade bituminous coal with special value for smelting iron in blast furnaces.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How does depth and time of burial change the kind of coal, and why are industries located near coalfields?"
+              "followUp": "How does depth and time of burial change the kind of coal, and why are industries located near coalfields?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "bitumi*"
+                    ],
+                    [
+                      "blast"
+                    ],
+                    [
+                      "furnac*"
+                    ],
+                    [
+                      "smelti*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_coal_neyveli",
               "criterion": "States that the principal lignite reserves are in Neyveli in Tamil Nadu and are used to generate electricity.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How does depth and time of burial change the kind of coal, and why are industries located near coalfields?"
+              "followUp": "How does depth and time of burial change the kind of coal, and why are industries located near coalfields?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "neyvel*"
+                    ],
+                    [
+                      "genera*"
+                    ],
+                    [
+                      "lignit*"
+                    ],
+                    [
+                      "nadu"
+                    ],
+                    [
+                      "tamil"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3792,24 +5084,71 @@
           "checks": [
             {
               "id": "chk_geo5_coal_ages",
-              "criterion": "States that Indian coal occurs in two main geological ages: Gondwana (a little over 200 million years old) and tertiary (about 55 million years old).",
+              "criterion": "States that Indian coal is of two ages, Gondwana and tertiary.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "To which geological ages does Indian coal belong, and where are the main fields found?"
             },
             {
               "id": "chk_geo5_coal_damodar",
-              "criterion": "States that the major Gondwana coal resources are in the Damodar valley, with coalfields such as Jharia, Raniganj and Bokaro.",
+              "criterion": "States that Gondwana coal is found in the Damodar valley, such as Jharia, Raniganj or Bokaro.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "To which geological ages does Indian coal belong, and where are the main fields found?"
+              "followUp": "To which geological ages does Indian coal belong, and where are the main fields found?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "gondwa*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "found"
+                    ],
+                    [
+                      "damoda*"
+                    ],
+                    [
+                      "valley*",
+                      "valleie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_coal_northeast",
-              "criterion": "States that tertiary coals occur in the north eastern states of Meghalaya, Assam, Arunachal Pradesh and Nagaland.",
+              "criterion": "States that tertiary coal is found in the north-eastern states, such as Meghalaya or Assam.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "To which geological ages does Indian coal belong, and where are the main fields found?"
+              "followUp": "To which geological ages does Indian coal belong, and where are the main fields found?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "tertia*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "found"
+                    ],
+                    [
+                      "north"
+                    ],
+                    [
+                      "easter*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3834,10 +5173,35 @@
           "checks": [
             {
               "id": "chk_geo5_coal_bulky",
-              "criterion": "Explains that coal is bulky and loses weight on use as it is reduced to ash, so heavy industries and thermal power stations are located on or near coalfields.",
+              "criterion": "Explains that coal is heavy and turns to ash, so heavy industries and thermal power stations are built near coalfields.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why are industries that use coal located close to the places where it is mined?"
+              "followUp": "Why are industries that use coal located close to the places where it is mined?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "coal"
+                    ],
+                    [
+                      "ash",
+                      "ashe"
+                    ],
+                    [
+                      "heavy",
+                      "heavie"
+                    ],
+                    [
+                      "coalfi*"
+                    ],
+                    [
+                      "therma*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -3927,7 +5291,7 @@
       "sourcePages": [
         52
       ],
-      "conceptHash": "dafb322bf24f5b90a1108f3a640d18f642fcbcf91c8309e42553e3372964ba45",
+      "conceptHash": "8bcf20293dc041db8e373e5d12ab53a8a1802c160b246d349de86e99cd0b3fe2",
       "cardText": "Petroleum or mineral oil is the next major energy source in India after coal. It provides fuel for heat and lighting, lubricants for machinery and raw materials for a number of manufacturing industries. Petroleum refineries act as a nodal industry for synthetic textile, fertiliser and numerous chemical industries. Most petroleum occurrences in India are associated with anticlines and fault traps in rock formations of the tertiary age. Mumbai High, Gujarat and Assam are the major petroleum production areas; Ankeleshwar is the most important field of Gujarat, and Assam is the oldest oil producing state, with Digboi, Naharkatiya and Moran-Hugrijan.",
       "hint": "What does petroleum provide, and where is it produced?",
       "probe": "Describe petroleum in India: its uses, how it occurs and where it is produced.",
@@ -3955,7 +5319,7 @@
           "checks": [
             {
               "id": "chk_geo5_pet_rank",
-              "criterion": "States that petroleum is the next major energy source in India after coal.",
+              "criterion": "States that petroleum is the next big energy source in India after coal.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where does petroleum rank among India's energy sources, and what does it provide?",
@@ -4009,7 +5373,7 @@
           "checks": [
             {
               "id": "chk_geo5_pet_where",
-              "criterion": "States that most petroleum occurrences are associated with anticlines and fault traps in rock formations of the tertiary age.",
+              "criterion": "States that petroleum is found mostly in folds or faults of the rocks.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what rock structures, and from which age, is most Indian petroleum found, and how is oil held in folded rocks?",
@@ -4027,6 +5391,29 @@
                     ],
                     [
                       "tertia*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "petrol*"
+                    ],
+                    [
+                      "found"
+                    ],
+                    [
+                      "mostly*",
+                      "mostlie"
+                    ],
+                    [
+                      "fold",
+                      "fault"
+                    ],
+                    [
+                      "rock"
                     ]
                   ],
                   "lemma": true,
@@ -4119,7 +5506,7 @@
       "sourcePages": [
         52
       ],
-      "conceptHash": "0da0ff426d8b28ba398ef83daa0e1c8655ea63065f8100b5183a7050f2cbf285",
+      "conceptHash": "d2aacdbd3c33ca9060dfa8d250244ec5543b752d600a9918d0329aec8d3bd863",
       "cardText": "Natural gas is found with petroleum deposits and is released when crude oil is brought to the surface. It is used as a domestic and industrial fuel, as fuel in the power sector, for heating in industries, as raw material in chemical, petrochemical and fertilizer industries, and as transport fuel (CNG) and cooking fuel (PNG). India's major gas reserves are in the Mumbai High and allied fields along the west coast, supplemented by finds in the Cambay basin, and along the East Coast in the Krishna-Godavari basin. The 1,700 km Hazira-Vijaipur-Jagdishpur (HVJ) pipeline built by GAIL linked Mumbai High and Bassein gas fields with fertilizer, power and industrial complexes.",
       "hint": "Where does natural gas come from, and what is it used for?",
       "probe": "Describe natural gas in India: its source, uses and major reserves.",
@@ -4145,7 +5532,7 @@
           "checks": [
             {
               "id": "chk_geo5_gas_source",
-              "criterion": "States that natural gas is found with petroleum deposits and is released when crude oil is brought to the surface.",
+              "criterion": "States that natural gas is found together with petroleum.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Where is natural gas found, when is it released, and what can it be used as?",
@@ -4163,6 +5550,28 @@
                     ],
                     [
                       "deposi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "natura*"
+                    ],
+                    [
+                      "gas",
+                      "gase"
+                    ],
+                    [
+                      "found"
+                    ],
+                    [
+                      "togeth*"
+                    ],
+                    [
+                      "petrol*"
                     ]
                   ],
                   "lemma": true,
@@ -4201,7 +5610,30 @@
               "criterion": "States that natural gas is emerging as a preferred transport fuel (CNG) and cooking fuel (PNG).",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Where does natural gas come from, and what is it used for?"
+              "followUp": "Where does natural gas come from, and what is it used for?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "cng"
+                    ],
+                    [
+                      "png"
+                    ],
+                    [
+                      "emergi*"
+                    ],
+                    [
+                      "cookin*"
+                    ],
+                    [
+                      "prefer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4227,7 +5659,31 @@
               "criterion": "Names major gas reserves: Mumbai High along the west coast, the Cambay basin or the Krishna-Godavari basin on the East Coast.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Where does natural gas come from, and what is it used for?"
+              "followUp": "Where does natural gas come from, and what is it used for?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "reserv*"
+                    ],
+                    [
+                      "mumbai*"
+                    ],
+                    [
+                      "cambay*",
+                      "cambaie"
+                    ],
+                    [
+                      "godava*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4295,7 +5751,7 @@
       "sourcePages": [
         52
       ],
-      "conceptHash": "5866fc2c7a77677c06804c7d3952c957ad3053dda29a8ca4383d254229bd85e8",
+      "conceptHash": "5312fbbd0fbfc1533cfe0336489b6b0db7e78c2a3a03e364287e5fc794c0af5c",
       "cardText": "Electricity has such a wide range of applications that its per capita consumption is considered an index of development. It is generated mainly in two ways: by running water which drives hydro turbines to generate hydro electricity, and by burning fuels such as coal, petroleum and natural gas to drive turbines to produce thermal power. Once generated, the electricity is exactly the same. Hydro electricity is generated by fast flowing water, which is a renewable resource; multi-purpose projects such as Bhakra Nangal, Damodar Valley Corporation and the Kopili Hydel Project produce it. Thermal power stations use non-renewable fossil fuels.",
       "hint": "What are the two main ways of generating electricity, and which is renewable?",
       "probe": "How is electricity generated, and which method uses a renewable resource?",
@@ -4321,7 +5777,7 @@
           "checks": [
             {
               "id": "chk_geo5_elec_index",
-              "criterion": "States that per capita consumption of electricity is considered an index of development.",
+              "criterion": "States that how much electricity each person uses shows how developed a country is.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why is the use of electricity per person treated as a sign of development?",
@@ -4337,6 +5793,25 @@
                     ],
                     [
                       "consum*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "electr*"
+                    ],
+                    [
+                      "each",
+                      "eache"
+                    ],
+                    [
+                      "develo*"
+                    ],
+                    [
+                      "countr*"
                     ]
                   ],
                   "lemma": true,
@@ -4366,7 +5841,7 @@
           "checks": [
             {
               "id": "chk_geo5_elec_hydro",
-              "criterion": "States that hydro electricity is generated by running water driving hydro turbines.",
+              "criterion": "States that hydro electricity is made by running water turning turbines.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what two ways is electricity generated?",
@@ -4390,7 +5865,7 @@
             },
             {
               "id": "chk_geo5_elec_thermal",
-              "criterion": "States that thermal power is produced by burning fuels such as coal, petroleum and natural gas to drive turbines.",
+              "criterion": "States that thermal power is made by burning fuels such as coal to turn turbines.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In what two ways is electricity generated?",
@@ -4437,14 +5912,54 @@
               "criterion": "States that hydro electricity uses fast flowing water, a renewable resource.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are the two main ways of generating electricity, and which is renewable?"
+              "followUp": "What are the two main ways of generating electricity, and which is renewable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "hydro"
+                    ],
+                    [
+                      "renewa*"
+                    ],
+                    [
+                      "flowin*"
+                    ],
+                    [
+                      "fast"
+                    ],
+                    [
+                      "resour*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_elec_projects",
               "criterion": "Names multi-purpose projects such as Bhakra Nangal, Damodar Valley Corporation or the Kopili Hydel Project.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "What are the two main ways of generating electricity, and which is renewable?"
+              "followUp": "What are the two main ways of generating electricity, and which is renewable?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "multi"
+                    ],
+                    [
+                      "purpos*"
+                    ],
+                    [
+                      "projec*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4550,7 +6065,7 @@
       "sourcePages": [
         54
       ],
-      "conceptHash": "438f23e2a30e8a1c06d79b7d08a68e1312164b30cfadadfd7661aa1fa50c3b6c",
+      "conceptHash": "65a7ad88f4868c92fbfd091e06bc8a1c089889f06bab42334b7d0867c6f92dc5",
       "cardText": "The growing consumption of energy has made the country increasingly dependent on fossil fuels such as coal, oil and gas. Rising prices of oil and gas and their potential shortages have raised uncertainties about the security of energy supply in future, which has serious repercussions on the growth of the national economy. Moreover, increasing use of fossil fuels also causes serious environmental problems. Hence there is a pressing need to use renewable energy sources like solar energy, wind, tide, biomass and energy from waste material, called non-conventional energy sources. India is blessed with an abundance of sunlight, water, wind and biomass.",
       "hint": "What problems come from depending on fossil fuels, and what is the alternative?",
       "probe": "Why does India need non-conventional sources of energy?",
@@ -4579,24 +6094,97 @@
           "checks": [
             {
               "id": "chk_geo5_nc_problem",
-              "criterion": "States that the country is increasingly dependent on fossil fuels such as coal, oil and gas.",
+              "criterion": "States that the country depends more and more on coal, oil and gas.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What troubles arise from relying on coal, oil and gas?"
+              "followUp": "What troubles arise from relying on coal, oil and gas?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "depend*"
+                    ],
+                    [
+                      "coal"
+                    ],
+                    [
+                      "oil"
+                    ],
+                    [
+                      "gas",
+                      "gase"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_nc_prices",
-              "criterion": "States that rising prices and potential shortages of oil and gas threaten the security of energy supply and the national economy.",
+              "criterion": "States that oil and gas are getting costly or may run short.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What troubles arise from relying on coal, oil and gas?"
+              "followUp": "What troubles arise from relying on coal, oil and gas?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "oil"
+                    ],
+                    [
+                      "costly*",
+                      "costlie",
+                      "may",
+                      "maie"
+                    ],
+                    [
+                      "gettin*"
+                    ],
+                    [
+                      "run"
+                    ],
+                    [
+                      "short"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_geo5_nc_environment",
-              "criterion": "States that increasing use of fossil fuels causes serious environmental problems.",
+              "criterion": "States that burning fossil fuels harms the environment.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What troubles arise from relying on coal, oil and gas?"
+              "followUp": "What troubles arise from relying on coal, oil and gas?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "burnin*"
+                    ],
+                    [
+                      "fossil*"
+                    ],
+                    [
+                      "fuel"
+                    ],
+                    [
+                      "harm"
+                    ],
+                    [
+                      "enviro*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4621,7 +6209,7 @@
           "checks": [
             {
               "id": "chk_geo5_nc_need",
-              "criterion": "States that there is a pressing need to use renewable energy sources like solar energy, wind, tide, biomass and energy from waste material.",
+              "criterion": "States that we need to use renewable energy such as solar, wind or tide.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What kind of energy sources must be used more, and what are they called?",
@@ -4636,6 +6224,22 @@
                     ],
                     [
                       "source*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "need"
+                    ],
+                    [
+                      "renewa*"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
                     ]
                   ],
                   "lemma": true,
@@ -4709,7 +6313,7 @@
       "sourcePages": [
         54
       ],
-      "conceptHash": "487292d6ec601b5e270824f2e026347edd07007174be2cf3aa644294f07ac0f5",
+      "conceptHash": "80b371912a799a855b2c7e586e1cc4bef9db389b803ca60833d364a3b889a739",
       "cardText": "Nuclear or atomic energy is obtained by altering the structure of atoms. When such an alteration is made, much energy is released in the form of heat and this is used to generate electric power. Uranium and thorium, which are available in Jharkhand and the Aravalli ranges of Rajasthan, are used for generating atomic or nuclear power. The Monazite sands of Kerala are also rich in thorium.",
       "hint": "How is nuclear energy obtained, and which minerals are used?",
       "probe": "How is nuclear energy produced and which minerals does it use?",
@@ -4736,10 +6340,33 @@
           "checks": [
             {
               "id": "chk_geo5_nuc_how",
-              "criterion": "States that nuclear energy is obtained by altering the structure of atoms, which releases much energy as heat used to generate electric power.",
+              "criterion": "States that nuclear energy comes from changing the structure of atoms, which gives heat to make electricity.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is nuclear energy obtained from atoms and used?"
+              "followUp": "How is nuclear energy obtained from atoms and used?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "nuclea*"
+                    ],
+                    [
+                      "heat"
+                    ],
+                    [
+                      "changi*"
+                    ],
+                    [
+                      "come"
+                    ],
+                    [
+                      "struct*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4766,7 +6393,30 @@
               "criterion": "Names uranium and thorium as the minerals used, found in Jharkhand and the Aravalli ranges of Rajasthan, and monazite sands of Kerala rich in thorium.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "How is nuclear energy obtained, and which minerals are used?"
+              "followUp": "How is nuclear energy obtained, and which minerals are used?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "uraniu*"
+                    ],
+                    [
+                      "thoriu*"
+                    ],
+                    [
+                      "jharkh*"
+                    ],
+                    [
+                      "araval*"
+                    ],
+                    [
+                      "monazi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -4805,7 +6455,7 @@
       "sourcePages": [
         54
       ],
-      "conceptHash": "ff87016b253e2625810026ba8747c530bec1873711af2cf5f29fbfba386fa180",
+      "conceptHash": "ca8f4fcb13516a00c3bcbf888a2faef65f02f823024a5a206f5db20f27b01164",
       "cardText": "India is a tropical country and has enormous possibilities of tapping solar energy. Photovoltaic technology converts sunlight directly into electricity. Solar energy is fast becoming popular in rural and remote areas. Some big solar power plants will minimise the dependence of rural households on firewood and dung cakes, which in turn will contribute to environmental conservation and adequate supply of manure in agriculture.",
       "hint": "Why does India have great potential for solar energy, and how would it help rural households?",
       "probe": "Why do you think solar energy has a bright future in India?",
@@ -4832,7 +6482,7 @@
           "checks": [
             {
               "id": "chk_geo5_solar_tropical",
-              "criterion": "States that India is a tropical country with enormous possibilities of tapping solar energy.",
+              "criterion": "States that India is a hot, sunny country, so it can use a lot of solar energy.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does India have great scope for solar energy, and what technology turns light into power?",
@@ -4850,6 +6500,29 @@
                     ],
                     [
                       "possib*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "hot"
+                    ],
+                    [
+                      "sunny",
+                      "sunnie"
+                    ],
+                    [
+                      "solar"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ],
+                    [
+                      "countr*"
                     ]
                   ],
                   "lemma": true,
@@ -4886,7 +6559,7 @@
           "checks": [
             {
               "id": "chk_geo5_solar_rural",
-              "criterion": "States that solar plants will reduce rural households' dependence on firewood and dung cakes.",
+              "criterion": "States that solar energy will make villages use less firewood and dung.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How would solar plants change what rural households burn, and what benefits follow?",
@@ -4904,6 +6577,28 @@
                     ],
                     [
                       "househ*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "firewo*"
+                    ],
+                    [
+                      "dung"
+                    ],
+                    [
+                      "solar"
+                    ],
+                    [
+                      "villag*"
                     ]
                   ],
                   "lemma": true,
@@ -5085,7 +6780,7 @@
         54,
         55
       ],
-      "conceptHash": "cb9ad5726956a6c05aea244e5e46486412870fae1d253fba4e739153133d2f13",
+      "conceptHash": "245afed6aa944cdf3b2d0801efd63771a524b2de740b73c957376ea73a5f9359",
       "cardText": "Shrubs, farm waste, and animal and human waste are used to produce biogas for domestic consumption in rural areas. Decomposition of organic matter yields gas, which has higher thermal efficiency in comparison to kerosene, dung cake and charcoal. Plants using cattle dung are known as Gobar gas plants in rural India. These provide twin benefits to the farmer in the form of energy and improved quality of manure. Biogas is by far the most efficient use of cattle dung; it also prevents the loss of trees and manure due to burning of fuel wood and cow dung cakes.",
       "hint": "What twin benefits do Gobar gas plants give a farmer?",
       "probe": "What is biogas and why is it a good use of cattle dung?",
@@ -5112,7 +6807,7 @@
           "checks": [
             {
               "id": "chk_geo5_bio_source",
-              "criterion": "States that shrubs, farm waste and animal and human waste are used to produce biogas for domestic use in rural areas.",
+              "criterion": "States that biogas is made from farm waste or animal and human waste and is used in village homes.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "From what materials is biogas made, and how does its heating efficiency compare with other fuels?",
@@ -5130,6 +6825,28 @@
                     ],
                     [
                       "farm"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "bioga"
+                    ],
+                    [
+                      "waste",
+                      "animal*"
+                    ],
+                    [
+                      "home"
+                    ],
+                    [
+                      "farm"
+                    ],
+                    [
+                      "villag*"
                     ]
                   ],
                   "lemma": true,
@@ -5172,7 +6889,7 @@
             },
             {
               "id": "chk_geo5_bio_twin",
-              "criterion": "States that they give the farmer twin benefits: energy and improved quality of manure.",
+              "criterion": "States that the farmer gets both energy and better manure.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are plants that use cattle dung called, and what two things do they give the farmer?",
@@ -5190,6 +6907,28 @@
                     ],
                     [
                       "farmer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "farmer*"
+                    ],
+                    [
+                      "both"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ],
+                    [
+                      "better*"
+                    ],
+                    [
+                      "manure*"
                     ]
                   ],
                   "lemma": true,
@@ -5294,7 +7033,7 @@
       "sourcePages": [
         55
       ],
-      "conceptHash": "cb6b2281c9be9de1816b75840207b6235bc18c58dd04f8f32ae816f3278474ef",
+      "conceptHash": "9b55e4ddf2d55aca577af213ab57b562fd68549bbb07064dd6c725f270d120b0",
       "cardText": "Oceanic tides can be used to generate electricity. Floodgate dams are built across inlets. During high tide water flows into the inlet and gets trapped when the gate is closed. After the tide falls outside the floodgate, the water retained by the floodgate flows back to the sea via a pipe that carries it through a power-generating turbine. In India the Gulf of Khambhat, the Gulf of Kuchchh in Gujarat and the Gangetic delta in the Sunderban regions of West Bengal provide ideal conditions.",
       "hint": "How does a floodgate dam use the tide to turn a turbine?",
       "probe": "How can tidal energy be used to generate electricity, and where in India?",
@@ -5323,7 +7062,7 @@
           "checks": [
             {
               "id": "chk_geo5_tide_trap",
-              "criterion": "States that during high tide water flows into the inlet and is trapped when the floodgate is closed.",
+              "criterion": "States that at high tide water comes in and is trapped by closing the gate.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How can the rise and fall of the sea be used to turn a turbine?",
@@ -5345,12 +7084,33 @@
                   ],
                   "lemma": true,
                   "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "high"
+                    ],
+                    [
+                      "tide"
+                    ],
+                    [
+                      "gate"
+                    ],
+                    [
+                      "closin*"
+                    ],
+                    [
+                      "trappe*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
                 }
               ]
             },
             {
               "id": "chk_geo5_tide_turbine",
-              "criterion": "States that after the tide falls the retained water flows back to the sea through a pipe and a power-generating turbine.",
+              "criterion": "States that when the tide falls the water flows back to the sea and turns a turbine.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "How can the rise and fall of the sea be used to turn a turbine?",
@@ -5368,6 +7128,27 @@
                     ],
                     [
                       "retain*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "fall"
+                    ],
+                    [
+                      "tide"
+                    ],
+                    [
+                      "turbin*"
+                    ],
+                    [
+                      "turn"
+                    ],
+                    [
+                      "back"
                     ]
                   ],
                   "lemma": true,
@@ -5398,7 +7179,31 @@
               "criterion": "Names places with ideal conditions for tidal energy: the Gulf of Khambhat, the Gulf of Kuchchh or the Sunderban region of West Bengal.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "How does a floodgate dam use the tide to turn a turbine?"
+              "followUp": "How does a floodgate dam use the tide to turn a turbine?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "tidal"
+                    ],
+                    [
+                      "khambh*"
+                    ],
+                    [
+                      "kuchch*",
+                      "the"
+                    ],
+                    [
+                      "sunder*"
+                    ],
+                    [
+                      "gulf"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5449,7 +7254,7 @@
       "sourcePages": [
         55
       ],
-      "conceptHash": "d5796cad671be3116b0bbe9d7cb861e3ce4ed5dd9b58b4beac29125acaf47431",
+      "conceptHash": "9604e16be82ee9ff9f203020119ba25ce1395aa01d3c95dda17f0876f8dd0703",
       "cardText": "Geothermal energy refers to the heat and electricity produced by using the heat from the interior of the Earth. It exists because the Earth grows progressively hotter with increasing depth. Where the geothermal gradient is high, high temperatures are found at shallow depths. Groundwater in such areas absorbs heat from the rocks and becomes hot; when it rises to the surface it turns into steam, which is used to drive turbines and generate electricity. Two experimental projects in India are in the Parvati valley near Manikaran in Himachal Pradesh and the Puga Valley in Ladakh.",
       "hint": "Why does groundwater turn to steam in some places, and how is the steam used?",
       "probe": "What is geothermal energy and how is it harnessed?",
@@ -5475,7 +7280,7 @@
           "checks": [
             {
               "id": "chk_geo5_geo_def",
-              "criterion": "States that geothermal energy is heat and electricity produced using the heat from the interior of the Earth.",
+              "criterion": "States that geothermal energy comes from the heat inside the Earth.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does geothermal energy come from, and why does it exist?",
@@ -5487,6 +7292,27 @@
                     ],
                     [
                       "interi*"
+                    ],
+                    [
+                      "earth"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "geothe*"
+                    ],
+                    [
+                      "inside*"
+                    ],
+                    [
+                      "heat"
+                    ],
+                    [
+                      "come"
                     ],
                     [
                       "earth"
@@ -5527,14 +7353,14 @@
           "checks": [
             {
               "id": "chk_geo5_geo_gradient",
-              "criterion": "States that where the geothermal gradient is high, high temperatures are found at shallow depths and groundwater absorbs heat from the rocks.",
+              "criterion": "States that in some places it is very hot not far below the ground, and the rocks heat the groundwater.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In which places is high temperature found near the surface, and how is electricity then produced from underground water?"
             },
             {
               "id": "chk_geo5_geo_steam",
-              "criterion": "States that the hot water turns into steam on reaching the surface and the steam drives turbines to generate electricity.",
+              "criterion": "States that hot water from under the ground becomes steam, which turns turbines to make electricity.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In which places is high temperature found near the surface, and how is electricity then produced from underground water?",
@@ -5549,6 +7375,27 @@
                     ],
                     [
                       "surfac*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "steam"
+                    ],
+                    [
+                      "turbin*"
+                    ],
+                    [
+                      "hot"
+                    ],
+                    [
+                      "ground*"
+                    ],
+                    [
+                      "turn"
                     ]
                   ],
                   "lemma": true,
@@ -5581,7 +7428,31 @@
               "criterion": "Names the two experimental geothermal projects: the Parvati valley near Manikaran in Himachal Pradesh and the Puga Valley in Ladakh.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "Why does groundwater turn to steam in some places, and how is the steam used?"
+              "followUp": "Why does groundwater turn to steam in some places, and how is the steam used?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "two",
+                      "2"
+                    ],
+                    [
+                      "geothe*"
+                    ],
+                    [
+                      "parvat*"
+                    ],
+                    [
+                      "puga"
+                    ],
+                    [
+                      "manika*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5634,7 +7505,7 @@
       "sourcePages": [
         55
       ],
-      "conceptHash": "aed6ed615a50de1b34bba7cda598c72035c8cd00fbb68a22037d95e1f2fa1eed",
+      "conceptHash": "f1f77920c1bffea94e27ee7244cd16b7588158baf512267bcb1df74a9fb375f0",
       "cardText": "Energy is a basic requirement for economic development. Every sector of the national economy, agriculture, industry, transport, commercial and domestic, needs inputs of energy. As a result consumption of energy in all forms has been steadily rising. There is an urgent need to develop a sustainable path of energy development. Promotion of energy conservation and increased use of renewable energy sources are the twin planks of sustainable energy. India is presently one of the least energy efficient countries in the world. As concerned citizens we can use public transport instead of individual vehicles, switch off electricity when not in use, use power-saving devices and use non-conventional sources of energy. After all, energy saved is energy produced.",
       "hint": "What are the twin planks of sustainable energy, and what can citizens do?",
       "probe": "Why must we conserve energy, and what can we do?",
@@ -5661,10 +7532,32 @@
           "checks": [
             {
               "id": "chk_geo5_con_demand",
-              "criterion": "States that energy is a basic requirement for economic development and that every sector of the economy needs it, so consumption keeps rising.",
+              "criterion": "States that every part of the economy needs energy, so more and more of it is used as the country develops.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why is energy essential for development, and what has been happening to its consumption?"
+              "followUp": "Why is energy essential for development, and what has been happening to its consumption?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "every",
+                      "everie"
+                    ],
+                    [
+                      "develo*"
+                    ],
+                    [
+                      "energy*",
+                      "energie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -5688,7 +7581,7 @@
           "checks": [
             {
               "id": "chk_geo5_con_twin",
-              "criterion": "States that promotion of energy conservation and increased use of renewable energy sources are the twin planks of sustainable energy.",
+              "criterion": "States that saving energy and using more renewable energy are both needed.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What two things together make energy development sustainable, and how efficient is India in using energy?",
@@ -5706,6 +7599,27 @@
                     ],
                     [
                       "renewa*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "both"
+                    ],
+                    [
+                      "saving*"
+                    ],
+                    [
+                      "renewa*"
+                    ],
+                    [
+                      "needed*"
                     ]
                   ],
                   "lemma": true,

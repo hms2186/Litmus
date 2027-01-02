@@ -5,6 +5,7 @@
 //
 
 import SwiftUI
+import Combine
 
 // MARK: - One design, every iPad
 //
@@ -90,6 +91,25 @@ extension View {
     func scaledToDevice() -> some View { modifier(DesignScaled()) }
 }
 
+
+/// On an iPhone on its side the system puts its bar buttons (Back, Done) 32 pt from the edge. In the layout's units: a phone
+/// draws it at 85 %.
+enum SystemBarMargin {
+    static let sideways: CGFloat = 32 / 0.85
+}
+
+extension View {
+    /// Tells which side the camera is on when an iPhone is on its side, and again when the phone is turned the other way round
+    /// (the size and the safe area stay the same then, so only the scene's own geometry says it).
+    func onCameraSide(_ changed: @escaping (_ isLeading: Bool) -> Void) -> some View {
+        task {
+            guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+            for await orientation in scene.publisher(for: \.effectiveGeometry).map(\.interfaceOrientation).removeDuplicates().values {
+                changed(orientation == .landscapeRight)
+            }
+        }
+    }
+}
 
 /// The words for the device in user-facing copy: "this iPhone" on a phone, "this iPad" on a tablet
 enum DeviceKind {

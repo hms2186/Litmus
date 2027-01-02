@@ -95,7 +95,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_oe_deflect",
-                    "criterion": "States that a compass needle is deflected by a current-carrying wire, which means that the current produces a magnetic effect, linking electricity and magnetism.",
+                    "criterion": "States that a compass needle moves near a wire with current, which shows that current makes a magnetic effect.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -146,7 +146,30 @@
                     "id": "chk_sci10c12_oe_oersted",
                     "criterion": "States that Oersted discovered in 1820 that a compass needle is deflected by an electric current in a nearby wire, showing electricity and magnetism are related.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1820"
+                          ],
+                          [
+                            "oerste*"
+                          ],
+                          [
+                            "showin*"
+                          ],
+                          [
+                            "relate*"
+                          ],
+                          [
+                            "deflec*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -215,9 +238,32 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_ml_field",
-                    "criterion": "States that a magnetic field is the region around a magnet where its force can be detected, and that iron filings align along magnetic field lines.",
+                    "criterion": "States that a magnetic field is the area around a magnet where its force is felt, and iron filings show its lines.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "felt"
+                          ],
+                          [
+                            "filing*"
+                          ],
+                          [
+                            "field"
+                          ],
+                          [
+                            "magnet*"
+                          ],
+                          [
+                            "line"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -243,7 +289,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_ml_direction",
-                    "criterion": "States that field direction is that in which a compass north pole moves, so lines emerge from the north pole and merge at the south pole outside the magnet, and run south to north inside, forming closed curves.",
+                    "criterion": "States that field lines go from the north pole to the south pole outside the magnet and come back inside it, making closed loops.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -260,6 +306,27 @@
                           ],
                           [
                             "south"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "outsid*"
+                          ],
+                          [
+                            "inside*"
+                          ],
+                          [
+                            "loop"
+                          ],
+                          [
+                            "closed*"
+                          ],
+                          [
+                            "pole"
                           ]
                         ],
                         "lemma": true,
@@ -291,9 +358,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_ml_properties_a",
-                    "criterion": "States that closely spaced (crowded) field lines indicate a stronger field.",
+                    "criterion": "States that the magnetic field is stronger where the field lines are close together.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "close"
+                          ],
+                          [
+                            "field"
+                          ],
+                          [
+                            "magnet*"
+                          ],
+                          [
+                            "strong*"
+                          ],
+                          [
+                            "line"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   },
                   {
                     "id": "chk_sci10c12_ml_properties_b",
@@ -384,7 +475,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_sw_pattern",
-                    "criterion": "States that the field around a straight current-carrying wire consists of concentric circles around the wire, whose direction is given by a compass and reverses when the current is reversed.",
+                    "criterion": "States that the field around a straight wire is in circles around it, and its direction reverses when the current reverses.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -429,7 +520,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_sw_dependence",
-                    "criterion": "States that the magnetic field of a straight wire increases with current and decreases with distance from the wire, so the concentric circles get larger away from it.",
+                    "criterion": "States that the magnetic field of a wire gets stronger with more current and weaker farther from the wire.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -451,6 +542,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "wire"
+                          ],
+                          [
+                            "weaker*"
+                          ],
+                          [
+                            "farthe*"
+                          ],
+                          [
+                            "field"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -525,7 +638,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_rh_rule",
-                    "criterion": "States the right-hand thumb rule: holding the straight conductor in the right hand with the thumb along the current, the fingers wrap around it in the direction of the magnetic field lines.",
+                    "criterion": "States the right-hand thumb rule: if the thumb points along the current, the curled fingers show the direction of the magnetic field.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -547,6 +660,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "thumb"
+                          ],
+                          [
+                            "curled*"
+                          ],
+                          [
+                            "finger*"
+                          ],
+                          [
+                            "field"
+                          ],
+                          [
+                            "magnet*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -576,7 +711,30 @@
                     "id": "chk_sci10c12_rh_corkscrew",
                     "criterion": "States that the rule is also called Maxwell's corkscrew rule: turning a corkscrew in the direction of the current, its rotation gives the direction of the magnetic field.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "maxwel*"
+                          ],
+                          [
+                            "corksc*"
+                          ],
+                          [
+                            "rotati*"
+                          ],
+                          [
+                            "turnin*"
+                          ],
+                          [
+                            "field"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -649,7 +807,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_lp_centre",
-                    "criterion": "States that for a circular loop the field circles grow larger away from the wire, appear as straight lines at the centre, and every section of the wire contributes in the same direction within the loop.",
+                    "criterion": "States that the field circles around a loop's wire get bigger away from it and look like straight lines at the centre.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -671,6 +829,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "loop"
+                          ],
+                          [
+                            "look"
+                          ],
+                          [
+                            "circle*"
+                          ],
+                          [
+                            "bigger*"
+                          ],
+                          [
+                            "wire"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -700,7 +880,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_lp_turns",
-                    "criterion": "States that a circular coil of n turns produces a magnetic field n times as large as a single turn, because the current has the same direction in every turn so the fields add up.",
+                    "criterion": "States that a coil with more turns has a stronger field, because the fields of all the turns add up.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -717,6 +897,27 @@
                           ],
                           [
                             "field"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "coil"
+                          ],
+                          [
+                            "add"
+                          ],
+                          [
+                            "field"
+                          ],
+                          [
+                            "turn"
                           ]
                         ],
                         "lemma": true,
@@ -791,7 +992,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_so_field",
-                    "criterion": "States that a solenoid is a close coil of many turns whose field is like a bar magnet's (one end north, the other south) with parallel straight lines, a uniform field, inside it.",
+                    "criterion": "States that a solenoid is a coil of many turns and its magnetic field is like that of a bar magnet.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -839,7 +1040,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_so_electromagnet",
-                    "criterion": "States that soft iron placed inside a current-carrying solenoid is magnetised by its strong field, forming an electromagnet (a soft iron core wrapped with a coil of insulated copper wire).",
+                    "criterion": "States that a soft iron piece inside a coil carrying current becomes a magnet; this is an electromagnet.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -856,6 +1057,27 @@
                           ],
                           [
                             "magnet*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "coil"
+                          ],
+                          [
+                            "electr*"
+                          ],
+                          [
+                            "carryi*"
+                          ],
+                          [
+                            "soft"
+                          ],
+                          [
+                            "piece"
                           ]
                         ],
                         "lemma": true,
@@ -939,7 +1161,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_fo_force",
-                    "criterion": "States that a current-carrying conductor placed in a magnetic field experiences a force (an equal and opposite force to that on the magnet), shown by the displacement of a current-carrying rod.",
+                    "criterion": "States that a wire carrying current in a magnetic field feels a force.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -961,6 +1183,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "feel"
+                          ],
+                          [
+                            "carryi*"
+                          ],
+                          [
+                            "wire"
+                          ],
+                          [
+                            "field"
+                          ],
+                          [
+                            "magnet*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1084,9 +1328,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_fl_rule",
-                    "criterion": "States Fleming's left-hand rule: with the left thumb, forefinger and middle finger mutually perpendicular, forefinger points along the field, middle finger along the current, and thumb along the force or motion.",
+                    "criterion": "States Fleming's left-hand rule: the forefinger shows the field, the middle finger the current and the thumb the force.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "flemin*"
+                          ],
+                          [
+                            "forefi*"
+                          ],
+                          [
+                            "finger*"
+                          ],
+                          [
+                            "thumb"
+                          ],
+                          [
+                            "middle*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1197,7 +1465,7 @@
               "weight": 2,
               "role": "core",
               "text": "One of the wires in the mains supply, usually with red insulation cover, is called the live wire (or positive). Another wire, with black insulation, is called the neutral wire (or negative). In our country the potential difference between the two is 220 V. Different appliances can be connected across the live and neutral wires, each with a separate switch, and in order that each appliance has equal potential difference they are connected parallel to each other.",
-              "followUp": "Which colours mark the two supply wires in a house, what voltage is between them, and how are the fan and bulb connected to them?",
+              "followUp": "How are the fan and bulb connected to the two supply wires in a house, and why?",
               "assessment": {
                 "requiredEvidence": [
                   "live wire",
@@ -1213,7 +1481,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_dw_wires",
-                    "criterion": "States that the mains has a live wire (red) and a neutral wire (black) with a 220 V potential difference, and that appliances are connected across them in parallel, each with its own switch, so they get equal potential difference.",
+                    "criterion": "States that appliances are joined in parallel between the live and neutral wires, so each gets the same voltage.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1235,6 +1503,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "applia*"
+                          ],
+                          [
+                            "neutra*"
+                          ],
+                          [
+                            "voltag*"
+                          ],
+                          [
+                            "joined*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1266,7 +1556,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_dw_earth",
-                    "criterion": "States that the earth wire (green) is connected to a metal plate deep in the earth and to the metallic body of appliances, providing a low-resistance path so leakage current keeps the body at earth's potential and the user is not severely shocked.",
+                    "criterion": "States that the earth wire takes leaked current from the metal body to the ground, so the user does not get a shock.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1343,7 +1633,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_ov_causes",
-                    "criterion": "States that short-circuiting occurs when the live and neutral wires touch (damaged insulation or a faulty appliance), making the current increase abruptly, and that overloading can also come from a voltage hike or too many appliances on one socket.",
+                    "criterion": "States that a short circuit happens when the live and neutral wires touch and the current suddenly becomes very large.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1360,6 +1650,28 @@
                           ],
                           [
                             "wire"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "large"
+                          ],
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "touch",
+                            "touche"
+                          ],
+                          [
+                            "sudden*"
+                          ],
+                          [
+                            "neutra*"
                           ]
                         ],
                         "lemma": true,
@@ -1391,7 +1703,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c12_ov_fuse",
-                    "criterion": "States that a fuse protects appliances and the circuit from overloading: unduly high current heats and melts the fuse (Joule heating), breaking the circuit.",
+                    "criterion": "States that a fuse saves appliances: too much current melts it and breaks the circuit.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1413,6 +1725,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "fuse"
+                          ],
+                          [
+                            "melt"
+                          ],
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "applia*"
+                          ],
+                          [
+                            "save"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }

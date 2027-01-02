@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_science_10_ch10.json",
-  "sourceSha256": "58c14aab7197311636d0410fa80a582d1a9ed3601b85a851f32483e2cddaee6e",
+  "sourceSha256": "bb6176e969ba13eabc00cf3530d8b8e0186647369fe6fb8a5d9c15ddd0118997",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -59,7 +59,7 @@
         161,
         162
       ],
-      "conceptHash": "2885ede734445e00c77d946cb4ed410ee6a9607b1d473d89cf2644c07179a539",
+      "conceptHash": "493eb42652a24fa787758cf10bd8ce1f35c1cf25da378dd52b51bf9a62dba170",
       "cardText": "The human eye is like a camera. Its lens system forms an image on a light-sensitive screen called the retina. Light enters the eye through a thin membrane called the cornea, the transparent bulge at the front of the eyeball. Most of the refraction for the light entering the eye occurs at the outer surface of the cornea, while the crystalline lens merely provides the finer adjustment of focal length needed to focus objects at different distances on the retina. Behind the cornea is the iris, a dark muscular diaphragm that controls the size of the pupil, which regulates the amount of light entering the eye. The eye lens forms an inverted real image on the retina, whose enormous number of light-sensitive cells generate electrical signals sent to the brain by the optic nerves, and the brain interprets them so that we perceive objects as they are.",
       "hint": "How does the eye work like a camera and which part does what?",
       "probe": "Explain how the human eye forms an image and the roles of cornea, iris, pupil, lens, retina and optic nerve.",
@@ -89,7 +89,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ey_parts",
-              "criterion": "States that the eye is like a camera forming an image on the retina, with light entering through the cornea (where most refraction occurs) and the crystalline lens providing finer focusing.",
+              "criterion": "States that the eye works like a camera: light enters through the cornea and lens and makes an image on the retina.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Compare the eye with a photographic device: which parts do the jobs of the lens and of the screen, and where does the first bending of light happen?"
@@ -121,10 +121,33 @@
           "checks": [
             {
               "id": "chk_sci10c10_ey_image",
-              "criterion": "States that the iris controls the pupil size and so the amount of light, the lens forms an inverted real image on the retina, and electrical signals travel by the optic nerves to the brain, which interprets them.",
+              "criterion": "States that the iris controls how much light enters, and the optic nerve carries signals from the retina to the brain.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Describe the journey from the light entering the eye in a dim room to you understanding what you see."
+              "followUp": "Describe the journey from the light entering the eye in a dim room to you understanding what you see.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "iri"
+                    ],
+                    [
+                      "optic"
+                    ],
+                    [
+                      "retina*"
+                    ],
+                    [
+                      "nerve"
+                    ],
+                    [
+                      "signal*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -189,7 +212,7 @@
       "sourcePages": [
         162
       ],
-      "conceptHash": "961333780924002bcbb051fab0b78886711b408d9f373b4181e9a28c714e342f",
+      "conceptHash": "c7a9fc9b2cabc91fe7c0e622d1e582e0814d3aba516da8b99e58923aa810a1db",
       "cardText": "The eye lens is composed of a fibrous, jelly-like material, and its curvature can be modified to some extent by the ciliary muscles, which changes its focal length. When the muscles are relaxed, the lens becomes thin and its focal length increases, so we see distant objects clearly. For nearby objects the ciliary muscles contract, increasing the curvature, so the lens becomes thicker and its focal length decreases. This ability of the eye lens to adjust its focal length is called accommodation. The focal length cannot be decreased below a certain minimum, so the minimum distance at which objects can be seen distinctly without strain, the near point or least distance of distinct vision, is about 25 cm for a young adult. The far point is the farthest point the eye can see clearly, infinity for a normal eye. Cataract is the milky, cloudy crystalline lens of old age.",
       "hint": "How does the eye lens change its focal length for near and far objects, and what are the near and far points?",
       "probe": "Explain accommodation and the near and far points of a normal eye.",
@@ -222,7 +245,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ac_muscles",
-              "criterion": "States that relaxed ciliary muscles make the lens thin with a longer focal length for distant objects, while contracted muscles make it thick with a shorter focal length for near objects, which is called accommodation.",
+              "criterion": "States that the eye lens becomes thin to see far things and thick to see near things.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "You look up from a book to a distant tree. What changes in the lens of your eye, and what do the muscles do?",
@@ -242,6 +265,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "far"
+                    ],
+                    [
+                      "thick"
+                    ],
+                    [
+                      "len"
+                    ],
+                    [
+                      "eye"
+                    ],
+                    [
+                      "thin"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -271,7 +316,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ac_points",
-              "criterion": "States that the near point (least distance of distinct vision) of a normal young adult is about 25 cm and the far point is infinity, so a normal eye sees clearly between 25 cm and infinity.",
+              "criterion": "States that a normal eye can see clearly from about 25 cm up to infinity.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Hold this page closer and closer to your eyes. What happens and what is the closest distance at which a normal eye reads comfortably?",
@@ -289,6 +334,27 @@
                     ],
                     [
                       "point"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "25"
+                    ],
+                    [
+                      "infini*"
+                    ],
+                    [
+                      "clearl*"
+                    ],
+                    [
+                      "eye"
+                    ],
+                    [
+                      "normal*"
                     ]
                   ],
                   "lemma": true,
@@ -360,7 +426,7 @@
         162,
         163
       ],
-      "conceptHash": "b8e62895cf6b5c5fc1c2f97aa8ef43ee0611b605e7a95e6de8db115946466e22",
+      "conceptHash": "196d61eba42730aefa0c1a7ec692c0f96e8fbcb1310e72acad20d79e402c8140",
       "cardText": "Sometimes the eye gradually loses its power of accommodation, and vision becomes blurred due to refractive defects. There are three common ones: myopia, hypermetropia and presbyopia, corrected by suitable spherical lenses. Myopia, or near-sightedness, means a person sees nearby objects clearly but cannot see distant objects distinctly: the far point is nearer than infinity, perhaps a few metres. In a myopic eye the image of a distant object is formed in front of the retina and not at the retina itself. It may arise from excessive curvature of the eye lens or elongation of the eyeball. It is corrected by a concave lens of suitable power, which brings the image back onto the retina.",
       "hint": "What is myopia, why does it happen and which lens corrects it?",
       "probe": "Explain myopia, its causes and how it is corrected.",
@@ -388,7 +454,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_my_what",
-              "criterion": "States that in myopia (near-sightedness) nearby objects are seen clearly but distant ones are not, the far point is nearer than infinity, and the image of a distant object forms in front of the retina.",
+              "criterion": "States that in myopia near things are clear but far things are not, because their image forms in front of the retina.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A student in the last row cannot read the board but reads a book easily. Where is the image of the board forming in their eye?"
@@ -415,10 +481,35 @@
           "checks": [
             {
               "id": "chk_sci10c10_my_fix",
-              "criterion": "States that myopia is caused by excessive curvature of the eye lens or elongation of the eyeball and is corrected by a concave lens of suitable power that brings the image back onto the retina.",
+              "criterion": "States that myopia happens because the eye lens is too curved or the eyeball too long, and a concave lens corrects it.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What kind of spectacle lens would help someone whose eye focuses the picture too soon, and how does it help?"
+              "followUp": "What kind of spectacle lens would help someone whose eye focuses the picture too soon, and how does it help?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "myopia*"
+                    ],
+                    [
+                      "eyebal*"
+                    ],
+                    [
+                      "correc*"
+                    ],
+                    [
+                      "curved*",
+                      "the"
+                    ],
+                    [
+                      "concav*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -485,7 +576,7 @@
       "sourcePages": [
         163
       ],
-      "conceptHash": "435f83ea31b6da3fb8b86ff88000040a4fc292c50b8439986cf030f125c8bb1e",
+      "conceptHash": "ef149cb4b3ff76a949c7dc644428d5f3fecf47bc5b1de2652853c34ae36aad29",
       "cardText": "Hypermetropia, or far-sightedness, means a person can see distant objects clearly but cannot see nearby objects distinctly. The near point is farther away than the normal 25 cm, so the person has to hold reading material much beyond 25 cm for comfortable reading. This is because light rays from a closeby object are focussed at a point behind the retina. The defect arises either because the focal length of the eye lens is too long, or because the eyeball has become too small. It is corrected by a convex lens of appropriate power: eye-glasses with converging lenses provide the additional focussing power required to form the image on the retina.",
       "hint": "What is hypermetropia, why does it happen and which lens corrects it?",
       "probe": "Explain hypermetropia, its causes and how it is corrected.",
@@ -514,7 +605,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_hy_what",
-              "criterion": "States that in hypermetropia (far-sightedness) distant objects are seen clearly but nearby ones are not, the near point is farther than 25 cm, and light from a close object is focussed behind the retina.",
+              "criterion": "States that in hypermetropia far things are clear but near things are not, because their light focuses behind the retina.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "An older relative holds the newspaper at arm's length to read but sees faraway signs fine. Where does the picture of the paper form in their eye?"
@@ -542,10 +633,34 @@
           "checks": [
             {
               "id": "chk_sci10c10_hy_fix",
-              "criterion": "States that hypermetropia arises when the eye lens's focal length is too long or the eyeball too small, and is corrected with a convex (converging) lens of appropriate power giving extra focussing power.",
+              "criterion": "States that hypermetropia happens because the eyeball is too short or the lens too weak, and a convex lens corrects it.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which kind of lens adds the focussing power that is missing, and what two physical reasons can cause the shortage?"
+              "followUp": "Which kind of lens adds the focussing power that is missing, and what two physical reasons can cause the shortage?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "hyperm*"
+                    ],
+                    [
+                      "eyebal*"
+                    ],
+                    [
+                      "correc*"
+                    ],
+                    [
+                      "weak"
+                    ],
+                    [
+                      "len"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -613,7 +728,7 @@
         163,
         164
       ],
-      "conceptHash": "44cd31683452b73b9404b17c14e6ae5ba4f22c6b51d130ebb44c3b73b1907ebc",
+      "conceptHash": "f7fb4a2ac96145794f250f64c311402956b60caa691860509157c2b6a0afe38f",
       "cardText": "The power of accommodation of the eye usually decreases with ageing, and for most people the near point gradually recedes away. They find it difficult to see nearby objects comfortably and distinctly without corrective eye-glasses; this defect is called presbyopia. It arises due to the gradual weakening of the ciliary muscles and diminishing flexibility of the eye lens. Sometimes a person suffers from both myopia and hypermetropia and often needs bi-focal lenses, a common type having a concave upper portion that facilitates distant vision and a convex lower part that facilitates near vision. Refractive defects can also be corrected with contact lenses or surgery.",
       "hint": "What is presbyopia and how do bi-focal lenses help a person with two defects?",
       "probe": "Explain presbyopia and bi-focal lenses.",
@@ -641,10 +756,35 @@
           "checks": [
             {
               "id": "chk_sci10c10_pb_what",
-              "criterion": "States that presbyopia is the ageing-related loss of accommodation: the near point recedes because the ciliary muscles weaken and the lens becomes less flexible.",
+              "criterion": "States that in old age the eye loses accommodation, because the muscles weaken and the lens becomes less flexible.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Why do many people need reading glasses as they get older even if their eyesight was perfect when young?"
+              "followUp": "Why do many people need reading glasses as they get older even if their eyesight was perfect when young?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "accomm*"
+                    ],
+                    [
+                      "weaken*"
+                    ],
+                    [
+                      "len"
+                    ],
+                    [
+                      "flexib*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -762,7 +902,7 @@
         165,
         166
       ],
-      "conceptHash": "3746a3659151c15c0fbb1e2ccb23dda441ab0ca56484dea82b82eb98655d6700",
+      "conceptHash": "cd174cc1247346e0c24835610dfc41a9d2ac238e89bfae9f474017f4b6c1315f",
       "cardText": "A triangular glass prism has two triangular bases and three rectangular lateral surfaces inclined to each other; the angle between its two lateral faces is the angle of the prism. In a rectangular glass slab, the parallel refracting surfaces make the emergent ray parallel to the incident ray, only displaced sideways. For a prism, the ray entering from air to glass at the first surface bends towards the normal, and at the second surface, entering from glass to air, it bends away from the normal. The peculiar shape of the prism makes the emergent ray bend at an angle to the direction of the incident ray. This angle is called the angle of deviation.",
       "hint": "How is refraction through a prism different from through a glass slab?",
       "probe": "Explain how a ray refracts through a triangular prism and what the angle of deviation is.",
@@ -840,10 +980,33 @@
           "checks": [
             {
               "id": "chk_sci10c10_pr_deviation",
-              "criterion": "States that a ray bends towards the normal entering the prism and away from it leaving, and that the prism's shape makes the emergent ray turn through an angle to the incident ray, the angle of deviation.",
+              "criterion": "States that light bends when it enters and when it leaves the prism, so it comes out turned at an angle, the angle of deviation.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Follow a ray through a glass prism, saying how it bends at each surface and how the final direction compares with the starting direction."
+              "followUp": "Follow a ray through a glass prism, saying how it bends at each surface and how the final direction compares with the starting direction.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "bend"
+                    ],
+                    [
+                      "prism"
+                    ],
+                    [
+                      "angle"
+                    ],
+                    [
+                      "deviat*"
+                    ],
+                    [
+                      "turned*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -909,7 +1072,7 @@
         166,
         167
       ],
-      "conceptHash": "7438245162889d2820383e0a59510bf7da4581af312773938fca7266e578a03a",
+      "conceptHash": "7958274d7ac291db72241f8b48934c2f5af6f0f8e9ba7ea9668646c2afb77579",
       "cardText": "Sunlight passed through a narrow slit and a glass prism gives a band of colours: violet, indigo, blue, green, yellow, orange and red (VIBGYOR). The band of coloured components of a light beam is called its spectrum, and the splitting of light into its component colours is called dispersion. Different colours of light bend through different angles with respect to the incident ray as they pass through a prism: red bends the least and violet the most. So rays of each colour emerge along different paths and become distinct. Isaac Newton was the first to use a glass prism to obtain the spectrum of sunlight. He could not split the colours further with a second prism, but a second identical prism in an inverted position recombined the colours into white light, so sunlight is made up of seven colours.",
       "hint": "Why does a prism split white light and what did Newton show?",
       "probe": "Explain dispersion, why a prism gives a spectrum and what Newton's two-prism experiment showed.",
@@ -939,7 +1102,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ds_spectrum",
-              "criterion": "States that dispersion splits white light into a spectrum (VIBGYOR) because different colours bend through different angles in a prism, red least and violet most.",
+              "criterion": "States that white light splits into colours because each colour bends by a different angle in the prism.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does the same beam of white light come out of a prism as a fan of separate colours rather than as a single white beam?",
@@ -957,6 +1120,27 @@
                     ],
                     [
                       "angle"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "split"
+                    ],
+                    [
+                      "prism"
+                    ],
+                    [
+                      "bend"
+                    ],
+                    [
+                      "angle"
+                    ],
+                    [
+                      "white"
                     ]
                   ],
                   "lemma": true,
@@ -986,7 +1170,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ds_newton",
-              "criterion": "States that Newton placed a second identical prism inverted relative to the first, which recombined the spectrum into white light, showing sunlight is made up of seven colours.",
+              "criterion": "States that Newton used a second prism, upside down, to join the colours back into white light.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What did Newton do to show that the prism did not create the colours but only separated them?",
@@ -1009,6 +1193,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "prism"
+                    ],
+                    [
+                      "upside*"
+                    ],
+                    [
+                      "join"
+                    ],
+                    [
+                      "newton*"
+                    ],
+                    [
+                      "white"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1077,7 +1283,7 @@
       "sourcePages": [
         167
       ],
-      "conceptHash": "e8f064a32dd0ba8dfbeb48efa7d92dfaae1ac32fc154c4f81906f67f86974f57",
+      "conceptHash": "5fdd151b1b8be0d1ea05d4a9d3a952aecde7405d4bd5023fbe499e00fc7e835f",
       "cardText": "A rainbow is a natural spectrum appearing in the sky after a rain shower. It is caused by dispersion of sunlight by tiny water droplets present in the atmosphere. A rainbow is always formed in a direction opposite to that of the Sun. The water droplets act like small prisms: they refract and disperse the incident sunlight, then reflect it internally, and finally refract it again when it comes out of the raindrop. Due to the dispersion of light and internal reflection, different colours reach the observer's eye. You can also see a rainbow on a sunny day by looking at the sky through a waterfall or water fountain with the Sun behind you.",
       "hint": "How do raindrops make a rainbow and where must the Sun be?",
       "probe": "Explain how a rainbow is formed.",
@@ -1109,7 +1315,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_rb_drops",
-              "criterion": "States that a rainbow is a natural spectrum caused by tiny water droplets acting like prisms: they refract and disperse sunlight, reflect it internally and refract it again, so different colours reach the eye.",
+              "criterion": "States that a rainbow forms because water drops act like small prisms and split sunlight into colours.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Explain what a single raindrop does to a ray of sunlight from the moment it enters to the moment it leaves.",
@@ -1124,6 +1330,27 @@
                     ],
                     [
                       "natura*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "rainbo*"
+                    ],
+                    [
+                      "form"
+                    ],
+                    [
+                      "water"
+                    ],
+                    [
+                      "drop"
+                    ],
+                    [
+                      "act"
                     ]
                   ],
                   "lemma": true,
@@ -1243,7 +1470,7 @@
       "sourcePages": [
         168
       ],
-      "conceptHash": "01a3f3d9265a12f1b610d5ca18263cbdb3501ce6197ddda43f51ea76feb90018",
+      "conceptHash": "f6009319cf1ed455a57976cdc7a1583c0cd0bc6f9b353d33ec8ef39b69880119",
       "cardText": "Objects seen through a turbulent stream of hot air above a fire appear to waver, because hotter air is lighter and has a slightly lower refractive index than cooler air above it, and the air's conditions are not stationary. This is atmospheric refraction on a small scale. The twinkling of stars is a similar phenomenon on a larger scale. Starlight undergoes refraction continuously in the atmosphere, whose refractive index changes gradually, so it bends towards the normal and the star's apparent position differs slightly from its actual position, and keeps changing. Since stars are very distant, they approximate point-sized sources, so the amount of starlight entering the eye flickers: the star appears brighter at times and fainter at others. Planets are closer and seen as extended sources: the variations from many point-sized sources average out to zero, so they do not twinkle.",
       "hint": "Why do stars twinkle but planets do not?",
       "probe": "Explain why stars twinkle and why planets do not.",
@@ -1327,10 +1554,33 @@
           "checks": [
             {
               "id": "chk_sci10c10_tw_planets",
-              "criterion": "States that a star is effectively a point source so its light flickers brighter and fainter, while a planet is an extended source made of many point sources whose variations average out to zero, so it does not twinkle.",
+              "criterion": "States that a star is so far that it acts as a point of light and twinkles, while a planet is bigger and nearer, like many points, so it does not.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What is it about the size of what we see in the sky that makes one steady and the other flicker?"
+              "followUp": "What is it about the size of what we see in the sky that makes one steady and the other flicker?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "star"
+                    ],
+                    [
+                      "far"
+                    ],
+                    [
+                      "twinkl*"
+                    ],
+                    [
+                      "bigger*"
+                    ],
+                    [
+                      "nearer*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1395,7 +1645,7 @@
       "sourcePages": [
         168
       ],
-      "conceptHash": "f48f4890a5332518e27cc82ef0bb996508d87d021be2d0486cd594fd34eb5ffd",
+      "conceptHash": "df56f0fa4b2be590d8d7decd2d214ca81e50949e6eea25a0aa35dd70cf8211bb",
       "cardText": "Because of atmospheric refraction the Sun is visible to us about 2 minutes before the actual sunrise and about 2 minutes after the actual sunset. By actual sunrise we mean the actual crossing of the horizon by the Sun. The time difference between the actual sunset and the apparent sunset is about 2 minutes. The apparent flattening of the Sun's disc at sunrise and sunset is due to the same phenomenon.",
       "hint": "Why do we see the Sun a little before actual sunrise and after actual sunset?",
       "probe": "Explain advance sunrise and delayed sunset.",
@@ -1422,7 +1672,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ss_two",
-              "criterion": "States that because of atmospheric refraction the Sun is visible about 2 minutes before actual sunrise and about 2 minutes after actual sunset.",
+              "criterion": "States that because the air bends light we see the Sun about 2 minutes before it rises and after it sets.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "By how much does the day appear to be lengthened at each end, and what is responsible?",
@@ -1558,7 +1808,7 @@
       "sourcePages": [
         169
       ],
-      "conceptHash": "233da7661778f711dd009296d14b600bafbe3b019d7c1fded25c4318bb7607ac",
+      "conceptHash": "e5ecf3dd281914606c1862a4aea400f5bc91841260c16709556372dfda7b18cc",
       "cardText": "The earth's atmosphere is a heterogeneous mixture of minute particles such as smoke, tiny water droplets, suspended dust and air molecules. When a beam of light strikes such fine particles, its path becomes visible because the light reaches us after being reflected diffusely by the particles. This scattering of light by colloidal particles gives rise to the Tyndall effect. It is seen when a fine beam of sunlight enters a smoke-filled room through a small hole, or when sunlight passes through the mist in a dense forest. The colour of the scattered light depends on the size of the scattering particles: very fine particles scatter mainly blue light, particles of larger size scatter light of longer wavelengths, and if they are large enough the scattered light may even appear white.",
       "hint": "What is the Tyndall effect and how does particle size affect the colour of scattered light?",
       "probe": "Explain scattering of light, the Tyndall effect and how particle size changes the colour of scattered light.",
@@ -1588,7 +1838,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ty_effect",
-              "criterion": "States that fine particles in the atmosphere scatter (diffusely reflect) light so the path of a beam becomes visible, which is the Tyndall effect, as seen in a smoke-filled room.",
+              "criterion": "States that tiny particles in the air scatter light, so the path of a beam can be seen; this is the Tyndall effect.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why can you see a beam of sunlight coming through a small hole in a smoky room, but not in perfectly clean air?",
@@ -1611,6 +1861,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "scatte*"
+                    ],
+                    [
+                      "beam"
+                    ],
+                    [
+                      "tyndal*"
+                    ],
+                    [
+                      "path"
+                    ],
+                    [
+                      "tiny",
+                      "tinie"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -1640,7 +1913,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_ty_size",
-              "criterion": "States that the colour of scattered light depends on the size of the particles: very fine particles scatter mainly blue, larger particles scatter longer wavelengths, and large enough ones may give white light.",
+              "criterion": "States that the colour of scattered light depends on particle size: very small particles scatter blue, and big ones may look white.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "If the scattering particles in the air get much bigger, how would the colour of the light thrown sideways change?",
@@ -1728,7 +2001,7 @@
       "sourcePages": [
         169
       ],
-      "conceptHash": "30eedf95c27d6de8d5c4a85f4b5a26352edcc8e2a5d3859be4bac6a94faf837f",
+      "conceptHash": "dbf79e7e3d4988126ff6f44f38e2931bafb66420a72df6e6b7d379577994eb71",
       "cardText": "The molecules of air and other fine particles in the atmosphere have a size smaller than the wavelength of visible light. They are more effective in scattering light of shorter wavelengths at the blue end than of longer wavelengths at the red end. Red light has a wavelength about 1.8 times greater than blue light. So when sunlight passes through the atmosphere, the fine particles scatter blue (shorter wavelengths) more strongly than red, and the scattered blue light enters our eyes. If the earth had no atmosphere, there would be no scattering and the sky would look dark, as it does to passengers flying at very high altitudes. Danger signal lights are red because red is least scattered by fog or smoke, so it can be seen in the same colour at a distance.",
       "hint": "Why is the sky blue and why is a danger signal red?",
       "probe": "Explain why the clear sky is blue, why it looks dark in space and why danger signals are red.",
@@ -1757,7 +2030,7 @@
           "checks": [
             {
               "id": "chk_sci10c10_sk_blue",
-              "criterion": "States that atmospheric particles smaller than the wavelength of light scatter the shorter blue wavelengths more strongly than red, and the scattered blue light entering our eyes makes the sky look blue.",
+              "criterion": "States that the sky is blue because tiny particles in the air scatter blue light more than red.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Sunlight contains all the colours. Why does the clear daytime sky nevertheless look blue?",
@@ -1780,6 +2053,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "sky",
+                      "skie"
+                    ],
+                    [
+                      "scatte*"
+                    ],
+                    [
+                      "blue"
+                    ],
+                    [
+                      "red"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }

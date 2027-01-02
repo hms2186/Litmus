@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_ss2_9_ch6.json",
-  "sourceSha256": "f79db28b26213238afa79627f235907dbc314d737003ee0faf525a6fdd27d31f",
+  "sourceSha256": "c4ebee50ce726a4f3ef759821b21dead8befa784c465d2502d4f1a9bec93e2c5",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 9",
@@ -57,7 +57,7 @@
         126,
         140
       ],
-      "conceptHash": "ff53c14a69b4a378154f4c8c8a7dbc852e1eb01c156c723af8e5ad548ef348f3",
+      "conceptHash": "29a7fd766638aef075cc6e7ab4bdb3977be494c07087159aa81bd78db04166a8",
       "cardText": "Running a lemonade stall at a school festival shows the essence of running a business: planning, organising and learning by doing. You decide how much to spend on lemons and sugar, how much to charge a glass, and whether you made a profit or a loss. This is entrepreneurship, a process through which individuals, or a group of individuals, convert a potential idea into a business venture. Entrepreneurs are curious individuals who see opportunities where others see challenges and turn that spark into action, driven by passion and a commitment to creating value for society. Their tasks are to identify a problem and solve it with an innovative solution, combine various factors of production, take risks by investing money and time, make key decisions on how the business operates, and contribute to the welfare of society. The Jataka tale of the young man who turned a dead mouse into a fortune shows that hard work and a clever mind can start something big.",
       "hint": "What is entrepreneurship and what do entrepreneurs do?",
       "probe": "Explain what entrepreneurship is and the tasks performed by an entrepreneur.",
@@ -74,7 +74,7 @@
           "passRule": {
             "kind": "allRequired"
           },
-          "followUp": "A class sets up a stall at a festival and must decide on costs, prices and whether the day made money. What larger idea does this small exercise stand for?",
+          "followUp": "What is a person doing when they start a venture of their own, and what do they have to accept along the way?",
           "requiredEvidence": [
             "planning, organising, and learning by doing",
             "process through which individuals, or a group of individuals",
@@ -85,10 +85,33 @@
           "checks": [
             {
               "id": "chk_ss9b6_en_def",
-              "criterion": "Defines entrepreneurship as the process through which individuals or groups convert a potential idea into a business venture, by identifying opportunities, taking risks and creating value for society, capturing planning, organising and learning by doing.",
+              "criterion": "Defines entrepreneurship as turning an idea into a business by taking risks.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A class sets up a stall at a festival and must decide on costs, prices and whether the day made money. What larger idea does this small exercise stand for?"
+              "followUp": "What is a person doing when they start a venture of their own, and what do they have to accept along the way?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "entrep*"
+                    ],
+                    [
+                      "turnin*"
+                    ],
+                    [
+                      "risk"
+                    ],
+                    [
+                      "taking*"
+                    ],
+                    [
+                      "busine*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -116,35 +139,108 @@
           "checks": [
             {
               "id": "chk_ss9b6_en_tasks_1",
-              "criterion": "Says that an entrepreneur identifies a problem and solves it in a new way.",
+              "criterion": "States that an entrepreneur finds a problem and solves it in a new way.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "entrep*"
+                    ],
+                    [
+                      "find"
+                    ],
+                    [
+                      "proble*"
+                    ],
+                    [
+                      "solve"
+                    ],
+                    [
+                      "new"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_ss9b6_en_tasks_2",
-              "criterion": "Says that an entrepreneur combines the factors of production.",
+              "criterion": "States that an entrepreneur brings together land, labour and money for production.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "entrep*"
+                    ],
+                    [
+                      "labour*"
+                    ],
+                    [
+                      "money",
+                      "moneie"
+                    ],
+                    [
+                      "bring"
+                    ],
+                    [
+                      "togeth*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_ss9b6_en_tasks_3",
-              "criterion": "Says that an entrepreneur takes risks with money and time.",
+              "criterion": "States that an entrepreneur takes risks.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
             },
             {
               "id": "chk_ss9b6_en_tasks_4",
-              "criterion": "Says that an entrepreneur makes the key decisions of the business.",
+              "criterion": "States that an entrepreneur takes the main decisions of the business.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
+              "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "entrep*"
+                    ],
+                    [
+                      "take"
+                    ],
+                    [
+                      "main"
+                    ],
+                    [
+                      "decisi*"
+                    ],
+                    [
+                      "busine*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_ss9b6_en_tasks_5",
-              "criterion": "Says that an entrepreneur contributes to society.",
+              "criterion": "States that an entrepreneur helps society.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "Think of a person who makes eco-friendly bags to replace plastic ones. Which jobs do they carry out, from noticing the problem to helping society?"
@@ -224,7 +320,7 @@
         128,
         129
       ],
-      "conceptHash": "edd57e17df6df426e258f73635749a18537e20a359b7483d0166699039aa7567",
+      "conceptHash": "3e434a03616be434fa9c89c5302d4f00f4bc2b03a3f81aafaae9a9492fe0b3f6",
       "cardText": "In 1959 seven ordinary homemakers from a Mumbai chawl gathered on a rooftop with borrowed equipment, a recipe and ₹80, aiming to earn extra income by making papads. They had no degrees, investors or master plan, but they had grit and unity: each woman took dough home, rolled papads and returned them with the condition that the quality had to be consistent. They formed a cooperative society where every member is an equal owner and profits are shared equally, registered in 1962 as Shri Mahila Griha Udyog Lijjat Papad. By 2023 it had over 45,000 women members, 83 branches and a turnover of ₹1,600 crore, and it helped thousands of women become financially independent. Mohan Singh Oberoi, born in 1898, started as a hotel desk clerk earning ₹50 a month, learned every aspect of hotel operations and in 1934 mortgaged his wife's jewellery and invested all his savings to buy a small hotel. He built one of India's largest hotel chains and received the Padma Bhushan in 2001. His journey shows that entrepreneurship is not only about a good idea: it involves planning, teamwork, decision making and effective management of different areas of the business. They decided to start a cooperative society where every member who joined would be an equal owner, and profits would be shared equally regardless of seniority. The organisation has helped thousands of women become financially independent, empowered communities, and built a large-scale business while being completely self-reliant.",
       "hint": "What do the Lijjat and Oberoi stories teach about entrepreneurship?",
       "probe": "Describe how Lijjat Papad and Mohan Singh Oberoi built their businesses and what each story shows.",
@@ -256,10 +352,34 @@
           "checks": [
             {
               "id": "chk_ss9b6_ea_lijjat",
-              "criterion": "Describes Lijjat Papad: seven homemakers started in 1959 with borrowed equipment, a recipe and ₹80 and relied on grit and unity, formed a cooperative where every member is an equal owner and profits are shared equally, and grew to over 45,000 women members while making women financially independent.",
+              "criterion": "States that Lijjat Papad was started by a few homemakers with little money, and all its members are owners.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What did a group of women with almost no money use to build a large organisation, and how did they make sure everyone benefited fairly?"
+              "followUp": "What did a group of women with almost no money use to build a large organisation, and how did they make sure everyone benefited fairly?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "few"
+                    ],
+                    [
+                      "lijjat*"
+                    ],
+                    [
+                      "owner"
+                    ],
+                    [
+                      "papad"
+                    ],
+                    [
+                      "homema*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -288,10 +408,33 @@
           "checks": [
             {
               "id": "chk_ss9b6_ea_oberoi",
-              "criterion": "Explains that Mohan Singh Oberoi rose from a hotel desk clerk by learning every aspect of hotel operations and took a bold risk in 1934 by mortgaging his wife's jewellery and investing all his savings in a small hotel; his journey shows entrepreneurship needs planning, teamwork, decision making and effective management, not just an idea.",
+              "criterion": "States that Oberoi began as a hotel clerk and became a hotel owner by learning the work and taking a risk.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What bold step did the young clerk take to own a hotel, and which qualities beyond a good idea did his career show?"
+              "followUp": "What bold step did the young clerk take to own a hotel, and which qualities beyond a good idea did his career show?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "oberoi*"
+                    ],
+                    [
+                      "hotel"
+                    ],
+                    [
+                      "risk"
+                    ],
+                    [
+                      "clerk"
+                    ],
+                    [
+                      "owner"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -358,7 +501,7 @@
         130,
         131
       ],
-      "conceptHash": "5029f3530dda605fd33a0341b74141cceeab6d60f0fadfa9969ebeea8df40df2",
+      "conceptHash": "f4bac441f815c3f6ee3fe9af6f3875d3215ff6ef89d463b83bfedc30ec768419",
       "cardText": "If you and your friends decide to open a bakery, you must consider many crucial questions, identify challenges and plan at every stage before starting; this is when a business plan is developed. A business plan is a written document, a blueprint explaining the goals of the business and the steps to achieve them. It guides the entrepreneur from the initial idea stage to starting and running the business, and serves as a roadmap for decision making, helping them stay organised, set priorities and work systematically to grow the business. Two early questions come from understanding the market. Needs and idea: to know what people want you must understand customer needs, such as whether they prefer fresh bread, cakes, pastries or healthier whole wheat options. Potential customers: knowing your customers helps decide what products to offer, such as cupcakes for children or savoury snacks for young adults. Money and costs: a robust financial start means planning finances and estimating the initial investment, including equipment, rent, salaries, ingredients and packaging, and deciding how to arrange funds through savings, bank loans, friends, relatives or investors.",
       "hint": "What is a business plan and what should it consider first?",
       "probe": "Explain what a business plan is and how needs, customers and money are considered in it.",
@@ -375,7 +518,7 @@
           "passRule": {
             "kind": "allRequired"
           },
-          "followUp": "Before a group of friends open a shop, what could go wrong if they simply start without writing anything down?",
+          "followUp": "Before a group of friends open a shop, what should they write down, and what should it tell a reader?",
           "requiredEvidence": [
             "many crucial questions",
             "plan at every stage",
@@ -387,10 +530,10 @@
           "checks": [
             {
               "id": "chk_ss9b6_bp_def",
-              "criterion": "Defines a business plan as a written document, a blueprint explaining the goals of the business and the steps to achieve them, guiding the entrepreneur from the idea to starting and running the business, helping them stay organised, set priorities and work systematically.",
+              "criterion": "Defines a business plan as a written paper with the goals of a business and how to reach them.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Before a group of friends open a shop, what could go wrong if they simply start without writing anything down?",
+              "followUp": "Before a group of friends open a shop, what should they write down, and what should it tell a reader?",
               "acceptedPhrasings": [
                 {
                   "all": [
@@ -410,6 +553,29 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "plan"
+                    ],
+                    [
+                      "reach",
+                      "reache"
+                    ],
+                    [
+                      "goal"
+                    ],
+                    [
+                      "writte*"
+                    ],
+                    [
+                      "paper"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -441,10 +607,34 @@
           "checks": [
             {
               "id": "chk_ss9b6_bp_market",
-              "criterion": "Describes the first planning considerations: understanding customer needs (what people want), identifying potential customers to decide what to offer, and planning finances by estimating the initial investment (equipment, rent, salaries, ingredients, packaging) and how to arrange funds.",
+              "criterion": "States that one must first know what customers need and plan the money.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "For a new bakery, which questions about the people nearby and the money needed should be answered before ordering an oven?"
+              "followUp": "For a new bakery, which questions about the people nearby and the money needed should be answered before ordering an oven?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "one",
+                      "1"
+                    ],
+                    [
+                      "first"
+                    ],
+                    [
+                      "custom*"
+                    ],
+                    [
+                      "plan"
+                    ],
+                    [
+                      "know"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -510,7 +700,7 @@
         131,
         132
       ],
-      "conceptHash": "8ec74636d677dd3f017e0b35eaa43f8cd8c344c3e542122c0429f86d39b3c34f",
+      "conceptHash": "f8ecf17b27705e81dd80c00d809de6d8be100eff073aea0d735a314c804eb8c2",
       "cardText": "The rest of a business plan covers where, who, how much, how to reach customers and what could go wrong. Location: choose the right place, perhaps a busy area near schools, colleges or markets, or sell online or through mobile apps to reach more people. Human resources: decide how many people to hire and train and the skills needed, such as bakers, helpers and staff for billing or delivery. Pricing and profits: fix prices carefully so that they cover costs and generate profit but also remain affordable, perhaps with a range of options such as cheaper mini cake jars. Promotion or marketing: spread awareness through social media, posters and special offers, and think about packaging and customer service. Challenges and risks: threats that disrupt operations or cause losses, such as high competition, rising raw material costs, changing customer preferences and volatile cash flows, which are an inevitable part of every business venture.",
       "hint": "What practical decisions does a business plan cover besides the idea?",
       "probe": "Describe the planning choices about location, people, pricing, promotion and risks.",
@@ -540,7 +730,7 @@
           "checks": [
             {
               "id": "chk_ss9b6_pc_ops",
-              "criterion": "Explains that a plan chooses the location (e.g. a busy area or online), decides how many people to hire and train and which skills are needed, and sets prices that cover costs and give profit while staying affordable.",
+              "criterion": "States that a plan covers things such as the place, the number of workers or the prices.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "A new shop must pick a place, a team and a price tag. What tests should each of those choices pass?"
@@ -569,10 +759,35 @@
           "checks": [
             {
               "id": "chk_ss9b6_pc_market_risk",
-              "criterion": "Explains that promotion spreads awareness through social media, posters and offers, and that challenges and risks (competition, rising raw material costs, changing customer preferences, volatile cash flows) are threats that disrupt operations or cause losses and are inevitable in every venture.",
+              "criterion": "States that promotion tells people about the business, and every business has risks such as competition.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How do new shops let people know they exist, and what kinds of trouble should owners expect and plan for?"
+              "followUp": "How do new shops let people know they exist, and what kinds of trouble should owners expect and plan for?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "promot*"
+                    ],
+                    [
+                      "tell"
+                    ],
+                    [
+                      "busine*"
+                    ],
+                    [
+                      "every",
+                      "everie"
+                    ],
+                    [
+                      "risk"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -643,7 +858,7 @@
         134,
         136
       ],
-      "conceptHash": "ba2e3522552d205a5df94212b992d3ef04c393d00817dc32c5e32f19be8d1d11",
+      "conceptHash": "b9e62adf26f11c69711f32df34b0529fe449d11609c776350b03cbdef4e289cf",
       "cardText": "Departments or groups within a company that focus on distinct tasks and shared skills are known as functional areas. The questions in a business plan can be grouped into four main functional areas: management and operations, finance and accounting, human resources, and marketing and sales. Each has a specific function and helps the business run smoothly; they improve decision making and ensure resources are used properly, and together they provide structure and better coordination so the business can grow. Management involves planning, organising and guiding the use of resources to achieve business goals, while operations focuses on producing and delivering goods or services efficiently and on time. Human resources are the individuals employed by the entrepreneur, and this area hires and trains staff and creates a motivating workplace, since people are the heart of every business. The marketing and sales team attracts customers and convinces them to buy, through a catchy name, social media and discounts. Finance and accounting is the fourth, managing money wisely.",
       "hint": "What are the four functional areas of a business and what does each do?",
       "probe": "Name the four functional areas of a business and explain what each contributes.",
@@ -672,7 +887,7 @@
           "checks": [
             {
               "id": "chk_ss9b6_fa_overview",
-              "criterion": "Defines functional areas as departments or groups focused on distinct tasks and shared skills, names the four (management and operations, finance and accounting, human resources, marketing and sales) and says together they provide structure and coordination, improve decisions and use resources properly.",
+              "criterion": "Defines functional areas as departments of a business that do different jobs, such as finance or marketing, and work together.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do firms split work into groups with distinct tasks, and what does the business gain when the groups work together?"
@@ -701,7 +916,7 @@
           "checks": [
             {
               "id": "chk_ss9b6_fa_roles",
-              "criterion": "Explains the roles: management plans, organises and guides resources to achieve goals while operations produces and delivers goods or services efficiently and on time; human resources are the people employed who contribute to the business; marketing and sales attract customers and convince them to buy.",
+              "criterion": "States the roles in a business: management plans, operations makes the goods, human resources is the people, and marketing and sales brings customers.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In a bakery, which group decides the daily baking plan, which hires and trains helpers, and which draws in customers?"
@@ -770,7 +985,7 @@
         134,
         135
       ],
-      "conceptHash": "52528b5f03b3e757240e0ba2f16ae2e76d7bb818addaab22b799f82b7eef6b6b",
+      "conceptHash": "b1c36cf855fbd7fe0aa7999d6824b4ec9c4cfd1cd1618817319bc7edc2c39cd2",
       "cardText": "Finance is the management of money in a business: planning, obtaining and using funds to help the business operate and grow. For a bakery this means paying fixed costs such as rent and equipment, paying variable costs such as ingredients, salaries and packaging, investing in growth, and managing profits and cash flow. Accounting is the process of recording, organising and reporting a business's financial transactions, keeping track of money coming in (revenue) and money going out (expenses). A fixed cost remains constant regardless of production or sales, while a variable cost changes in direct proportion to the volume produced or sold. One important record is the profit and loss account (income statement), which shows whether the business made a profit or a loss over a period such as a month or a year. Profit = Total Revenue – Total Expenses. In the sample ABC bakery account, total income of ₹2,95,000 less total expenses of ₹2,22,000 gives a profit before tax of ₹73,000, and after tax of ₹13,000 a profit after tax of ₹60,000.",
       "hint": "What do finance and accounting do, and how is profit calculated?",
       "probe": "Explain finance and accounting in a business and how a profit and loss account shows profit.",
@@ -798,7 +1013,7 @@
           "checks": [
             {
               "id": "chk_ss9b6_fin_money",
-              "criterion": "Defines finance as managing money (planning, obtaining and using funds), distinguishes fixed costs (constant regardless of output, e.g. rent) from variable costs (change in proportion to output, e.g. ingredients), and defines accounting as recording, organising and reporting financial transactions.",
+              "criterion": "States that fixed costs stay the same and variable costs change with how much is made.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In a bakery, which spending stays the same even if no cake is sold, and which rises with every cake baked?"
@@ -829,10 +1044,34 @@
           "checks": [
             {
               "id": "chk_ss9b6_fin_profit",
-              "criterion": "Explains that the profit and loss account (income statement) shows profit or loss over a period, with profit = total revenue minus total expenses, and shows with the ABC bakery that ₹2,95,000 income less ₹2,22,000 expenses gives ₹73,000 profit before tax and ₹60,000 after tax.",
+              "criterion": "States that profit is total revenue minus total expenses, shown in the profit and loss account.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "A shop takes in a month's money and pays all its bills. How do you tell whether the month ended in gain or loss, and what changes after tax?"
+              "followUp": "A shop takes in a month's money and pays all its bills. How do you tell whether the month ended in gain or loss, and what changes after tax?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "minu"
+                    ],
+                    [
+                      "profit*"
+                    ],
+                    [
+                      "accoun*"
+                    ],
+                    [
+                      "expens*"
+                    ],
+                    [
+                      "revenu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -899,7 +1138,7 @@
       "sourcePages": [
         137
       ],
-      "conceptHash": "e108daeb5bf62bef2f8afbb79d0a98df7e3fddf991a7d0495d289632ab7567c0",
+      "conceptHash": "55705a908eb3de4dd7bf87b338a876cef3967ce259049d5d2fb3f7338c96dd88",
       "cardText": "Entrepreneurship in India has deep roots among traditional communities, where skills, occupations and occupational knowledge have been passed down through generations. Long before modern startups, these communities practised self-employment, innovation and trade, forming the backbone of India's local economy. The Chettiar (Nattukottai Chettiar) community from Tamil Nadu is a well-known example. Historically, Chettiars were traders, bankers and moneylenders, operating across India and in Sri Lanka, Burma (now Myanmar), Malaysia and other parts of Southeast Asia. They were known for strong business ethics and trust-based lending, excellent accounting and record-keeping skills, and reinvesting profits into trade, temples, education and community welfare. They built wealth through trade in salt, rice, textiles and finance, often without formal banks, and even today their example shows how risk-taking, discipline and long-term vision can build sustainable businesses rooted in tradition.",
       "hint": "What does the Chettiar community show about traditional entrepreneurship?",
       "probe": "Describe the Chettiar community and what made its enterprise successful.",
@@ -929,10 +1168,34 @@
           "checks": [
             {
               "id": "chk_ss9b6_ch_roots",
-              "criterion": "States that entrepreneurship in India has deep roots in traditional communities whose skills and occupations passed down generations and who practised self-employment, innovation and trade, forming the backbone of the local economy, and identifies the Chettiars of Tamil Nadu as traders, bankers and moneylenders.",
+              "criterion": "States that some communities passed down business skills in India, such as the Chettiars, who were traders and bankers.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which kind of group was doing business long before the word startup, and how did they keep their skills alive?"
+              "followUp": "Which kind of group was doing business long before the word startup, and how did they keep their skills alive?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "commun*"
+                    ],
+                    [
+                      "passed*"
+                    ],
+                    [
+                      "busine*"
+                    ],
+                    [
+                      "skill"
+                    ],
+                    [
+                      "india"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -959,7 +1222,7 @@
           "checks": [
             {
               "id": "chk_ss9b6_ch_traits",
-              "criterion": "Lists the Chettiar strengths (strong business ethics and trust-based lending, excellent accounting and record-keeping, reinvesting profits into trade, temples, education and community welfare) and the lesson that risk-taking, discipline and long-term vision build sustainable businesses.",
+              "criterion": "States a strength of the Chettiars, such as trust, careful accounts or putting profit back into trade.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What habits let this community lend without formal banks and keep growing, and what do they teach modern business owners?"
@@ -1029,7 +1292,7 @@
         139,
         140
       ],
-      "conceptHash": "e134388f62ed5acb57c4c708a34d1dd1a8b1dc54cd4978e9740839e33276c93b",
+      "conceptHash": "4a5b1d2909965a2653c9346c7364cecb1f858101f42656abc6e29a02afd38146",
       "cardText": "India's vibrant startup ecosystem is built not only on innovation but also on perseverance. A startup is a young, early-stage company founded by entrepreneurs offering an innovative product or service. All entrepreneurs should be aware that a business may end in failure; some startups grow rapidly while others struggle or close, but there is nothing wrong with failure if an honest effort has been made, because every unsuccessful attempt offers lessons for stronger ideas later. Today India is the third-largest startup ecosystem in the world, powered by its young and talented population, with around 120 unicorns in 2025 in areas such as e-commerce, fin-tech, health-tech and agri-tech, and hubs in Bengaluru, Hyderabad, Mumbai and Delhi NCR. These ventures create jobs, support sustainability and drive growth. The government supports them through schemes such as Startup India, in line with Atmanirbhar Bharat, and entrepreneurship will play a vital role in the vision of Viksit Bharat 2047. Businesses also contribute by producing goods and services, creating jobs and income, paying taxes, making innovations, improving quality of life and practising corporate social responsibility.",
       "hint": "What is a startup and how do startups contribute to the nation?",
       "probe": "Explain what startups are, why failure is part of the journey and how startups and businesses contribute to India.",
@@ -1046,7 +1309,7 @@
           "passRule": {
             "kind": "allRequired"
           },
-          "followUp": "If a young company folds after an honest effort, what value can the founder still take away?",
+          "followUp": "What makes a young company a startup, and what can its founder still gain if it has to close?",
           "requiredEvidence": [
             "innovation but also on perseverance",
             "chance of their business ending in failure",
@@ -1059,10 +1322,35 @@
           "checks": [
             {
               "id": "chk_ss9b6_st_meaning",
-              "criterion": "Defines a startup as a young, early-stage company founded by entrepreneurs offering an innovative product or service, and explains that the ecosystem rests on innovation and perseverance because failure is possible and each unsuccessful attempt teaches lessons for better businesses.",
+              "criterion": "Defines a startup as a young company with a new idea or product.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "If a young company folds after an honest effort, what value can the founder still take away?"
+              "followUp": "What makes a young company a startup, and what can its founder still gain if it has to close?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "startu*"
+                    ],
+                    [
+                      "young"
+                    ],
+                    [
+                      "compan*"
+                    ],
+                    [
+                      "new"
+                    ],
+                    [
+                      "idea",
+                      "produc*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             }
           ],
           "misconceptionIds": [
@@ -1077,7 +1365,7 @@
           "passRule": {
             "kind": "allRequired"
           },
-          "followUp": "Which people and policies are behind India's rise as a startup nation, and what national aims do these ventures serve?",
+          "followUp": "What do new young companies do for the country, and where does India stand among the world's startup nations?",
           "requiredEvidence": [
             "third- largest startup ecosystem",
             "young and talented population",
@@ -1091,10 +1379,34 @@
           "checks": [
             {
               "id": "chk_ss9b6_st_contribution",
-              "criterion": "States that India is the third-largest startup ecosystem with around 120 unicorns in 2025, that startups create jobs, support sustainability and drive growth, that the government supports them through schemes like Startup India (Atmanirbhar Bharat), and that entrepreneurship will help create employment and innovation towards Viksit Bharat 2047.",
+              "criterion": "States that India has a very large number of startups, and they create jobs or help the economy.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which people and policies are behind India's rise as a startup nation, and what national aims do these ventures serve?"
+              "followUp": "What do new young companies do for the country, and where does India stand among the world's startup nations?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "large"
+                    ],
+                    [
+                      "startu*"
+                    ],
+                    [
+                      "job",
+                      "help"
+                    ],
+                    [
+                      "create*"
+                    ],
+                    [
+                      "number*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

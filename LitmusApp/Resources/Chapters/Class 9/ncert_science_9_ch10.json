@@ -97,7 +97,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pr_vibration",
-                    "criterion": "States that sound is produced as long as the rubber band is vibrating and stops when the vibration stops, so sound is produced by vibrations.",
+                    "criterion": "States that the rubber band makes sound only while it vibrates.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -143,7 +143,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pr_define",
-                    "criterion": "Defines vibration as the periodic to and fro motion (oscillations) of an object.",
+                    "criterion": "Defines vibration as the to and fro movement of an object.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -160,6 +160,24 @@
                           ],
                           [
                             "period*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "vibrat*"
+                          ],
+                          [
+                            "fro"
+                          ],
+                          [
+                            "moveme*"
+                          ],
+                          [
+                            "object*"
                           ]
                         ],
                         "lemma": true,
@@ -189,7 +207,30 @@
                     "id": "chk_sci9c10_pr_source",
                     "criterion": "States that sound can be produced by vibrating strings, membranes, air columns and other objects, and the object producing it is the source.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "string*"
+                          ],
+                          [
+                            "membra*"
+                          ],
+                          [
+                            "column*"
+                          ],
+                          [
+                            "object*"
+                          ],
+                          [
+                            "vibrat*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -256,7 +297,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pr_fork",
-                    "criterion": "Explains that a vibrating tuning fork prong touching water forms waves on the surface, showing the prongs vibrate and supporting that sound is produced by vibrating objects.",
+                    "criterion": "States that a vibrating tuning fork makes waves in water, which shows that sound comes from vibrating things.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -273,6 +314,27 @@
                           ],
                           [
                             "fork"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "tuning*"
+                          ],
+                          [
+                            "vibrat*"
+                          ],
+                          [
+                            "fork"
+                          ],
+                          [
+                            "wave"
+                          ],
+                          [
+                            "sound"
                           ]
                         ],
                         "lemma": true,
@@ -389,9 +451,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_md_medium",
-                    "criterion": "States that sound can propagate through solids, liquids and gases, and the material through which it propagates is called a medium.",
+                    "criterion": "States that sound can travel through solids, liquids and gases, and this material is called a medium.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "solid"
+                          ],
+                          [
+                            "liquid*"
+                          ],
+                          [
+                            "gase"
+                          ],
+                          [
+                            "medium*"
+                          ],
+                          [
+                            "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -437,9 +522,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_md_bell",
-                    "criterion": "Describes the bell jar experiment: as air is pumped out the sound fades to almost nothing though the bell is seen ringing, and returns when air is let back in.",
+                    "criterion": "Describes the bell jar experiment: when the air is pumped out the sound fades although the bell is still ringing.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bell"
+                          ],
+                          [
+                            "fade"
+                          ],
+                          [
+                            "pumped*"
+                          ],
+                          [
+                            "ringin*"
+                          ],
+                          [
+                            "jar"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -461,7 +569,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_md_need",
-                    "criterion": "Concludes that sound cannot propagate in vacuum and needs a medium, which can be a solid, a liquid or a gas.",
+                    "criterion": "States that sound cannot travel in a vacuum because it needs a medium.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -487,7 +595,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_md_space",
-                    "criterion": "Explains that outer space is a near vacuum, so astronauts cannot directly hear each other and communicate through special devices in their spacesuits.",
+                    "criterion": "States that astronauts cannot hear each other in space because there is no air, so they use special devices.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -590,7 +698,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_cr_slinky",
-                    "criterion": "Explains that in the slinky each turn only oscillates about its own position of rest while the disturbance travels from one end to the other.",
+                    "criterion": "States that in the slinky each turn only moves back and forth, while the disturbance travels to the other end.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -607,6 +715,29 @@
                           ],
                           [
                             "rest"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "slinky*",
+                            "slinkie"
+                          ],
+                          [
+                            "forth"
+                          ],
+                          [
+                            "distur*"
+                          ],
+                          [
+                            "turn"
                           ]
                         ],
                         "lemma": true,
@@ -633,7 +764,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_cr_compression",
-                    "criterion": "Defines a compression (C) as a region of air with higher density than the average density, produced as the piston moves forward.",
+                    "criterion": "Defines a compression as a region where the air is denser than normal.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -650,6 +781,27 @@
                           ],
                           [
                             "higher*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "compre*"
+                          ],
+                          [
+                            "region*"
+                          ],
+                          [
+                            "air"
+                          ],
+                          [
+                            "denser*"
+                          ],
+                          [
+                            "normal*"
                           ]
                         ],
                         "lemma": true,
@@ -676,7 +828,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_cr_rarefaction",
-                    "criterion": "Defines a rarefaction (R) as a region of air with lower density than the average density, produced as the piston moves backward.",
+                    "criterion": "Defines a rarefaction as a region where the air is less dense than normal.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -693,6 +845,28 @@
                           ],
                           [
                             "lower"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "rarefa*"
+                          ],
+                          [
+                            "dense"
+                          ],
+                          [
+                            "normal*"
+                          ],
+                          [
+                            "air"
                           ]
                         ],
                         "lemma": true,
@@ -766,7 +940,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_cr_wave",
-                    "criterion": "Defines a sound wave as a disturbance of alternating compressions and rarefactions propagating through a medium without the actual flow of its particles, travelling in the direction of propagation.",
+                    "criterion": "States that a sound wave is a moving pattern of compressions and rarefactions, while the particles themselves do not travel along.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -876,9 +1050,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_lw_long",
-                    "criterion": "States that in sound waves the particles of the medium vibrate back and forth parallel to the direction of propagation, so sound is a longitudinal wave.",
+                    "criterion": "States that in sound the particles move back and forth along the direction of the wave, so it is a longitudinal wave.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "back"
+                          ],
+                          [
+                            "forth"
+                          ],
+                          [
+                            "longit*"
+                          ],
+                          [
+                            "wave"
+                          ],
+                          [
+                            "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -900,7 +1097,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_lw_mech",
-                    "criterion": "States that waves needing a material medium for propagation are mechanical waves, and sound is a mechanical wave.",
+                    "criterion": "States that sound is a mechanical wave because it needs a medium.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -924,7 +1121,30 @@
                     "id": "chk_sci9c10_lw_trans",
                     "criterion": "States that in a transverse wave the particles vibrate perpendicular to the direction of wave propagation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "transv*"
+                          ],
+                          [
+                            "perpen*"
+                          ],
+                          [
+                            "vibrat*"
+                          ],
+                          [
+                            "propag*"
+                          ],
+                          [
+                            "wave"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -973,7 +1193,30 @@
                     "id": "chk_sci9c10_lw_sphere",
                     "criterion": "States that a small source producing sound in all directions causes compressions and rarefactions that spread through the medium as spherical waves.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "compre*"
+                          ],
+                          [
+                            "rarefa*"
+                          ],
+                          [
+                            "spheri*"
+                          ],
+                          [
+                            "medium*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1040,7 +1283,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_se_grains",
-                    "criterion": "Explains that sound propagating through air makes the sheet vibrate, and this vibration moves the grains, even though the source does not touch the sheet.",
+                    "criterion": "States that the sound makes the sheet vibrate and this moves the grains, without touching it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1085,7 +1328,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_se_form",
-                    "criterion": "States that sound is a form of energy: the vibrating source transfers energy to the medium, and vibrations and collisions of particles transfer it along.",
+                    "criterion": "States that sound is a form of energy that passes from the vibrating source through the medium.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1102,6 +1345,28 @@
                           ],
                           [
                             "transf*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "vibrat*"
+                          ],
+                          [
+                            "pass",
+                            "passe"
+                          ],
+                          [
+                            "medium*"
+                          ],
+                          [
+                            "sound"
+                          ],
+                          [
+                            "source*"
                           ]
                         ],
                         "lemma": true,
@@ -1128,7 +1393,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_se_transfer",
-                    "criterion": "States that in the propagation of a sound wave it is the energy that is transferred, not the particles of the medium.",
+                    "criterion": "States that a sound wave carries energy, not the particles of the medium.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1289,7 +1554,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_gr_vary",
-                    "criterion": "States that at any instant the density of the medium varies periodically with distance from the source.",
+                    "criterion": "States that the density of the medium goes up and down with distance from the source.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1307,6 +1572,27 @@
                           ],
                           [
                             "medium*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "densit*"
+                          ],
+                          [
+                            "medium*"
+                          ],
+                          [
+                            "goe"
+                          ],
+                          [
+                            "distan*"
+                          ],
+                          [
+                            "source*"
                           ]
                         ],
                         "lemma": true,
@@ -1335,9 +1621,29 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_gr_graph",
-                    "criterion": "Describes the graph: distance on the x-axis, density of the medium on the y-axis, with the average density as a horizontal dashed line.",
+                    "criterion": "States that the graph shows distance on the x-axis and density on the y-axis.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "graph"
+                          ],
+                          [
+                            "distan*"
+                          ],
+                          [
+                            "axi"
+                          ],
+                          [
+                            "densit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1363,7 +1669,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_gr_crest",
-                    "criterion": "States that in a compression the density rises above average to a maximum (the crest) and in a rarefaction it falls below average to a minimum (the trough).",
+                    "criterion": "States that in a compression the density is higher than normal, and in a rarefaction it is lower.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1385,6 +1691,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "lower"
+                          ],
+                          [
+                            "compre*"
+                          ],
+                          [
+                            "rarefa*"
+                          ],
+                          [
+                            "densit*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1411,7 +1739,30 @@
                     "id": "chk_sci9c10_gr_time",
                     "criterion": "States that a sound wave can also be represented by plotting the variation of density with time at a particular location.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "plotti*"
+                          ],
+                          [
+                            "variat*"
+                          ],
+                          [
+                            "locati*"
+                          ],
+                          [
+                            "densit*"
+                          ],
+                          [
+                            "wave"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1485,7 +1836,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_wf_wavelength",
-                    "criterion": "Defines the wavelength as the distance between two consecutive crests or two consecutive troughs of a wave (SI unit: metre).",
+                    "criterion": "Defines wavelength as the distance between two crests or two troughs next to each other.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1507,6 +1858,31 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "trough*"
+                          ],
+                          [
+                            "crest",
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "wavele*"
+                          ],
+                          [
+                            "next"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1599,9 +1975,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_wf_period",
-                    "criterion": "Defines the time period as the time taken for one complete density oscillation at a fixed point, represented by T, in seconds.",
+                    "criterion": "Defines time period as the time taken for one complete oscillation.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "oscill*"
+                          ],
+                          [
+                            "taken"
+                          ],
+                          [
+                            "period*"
+                          ],
+                          [
+                            "comple*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1623,7 +2023,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_wf_inverse",
-                    "criterion": "States that time period and frequency are inversely related: a shorter time period corresponds to a higher frequency.",
+                    "criterion": "States that when the time period is shorter the frequency is higher.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1640,6 +2040,27 @@
                           ],
                           [
                             "corres*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "time"
+                          ],
+                          [
+                            "period*"
+                          ],
+                          [
+                            "shorte*"
+                          ],
+                          [
+                            "freque*"
+                          ],
+                          [
+                            "higher*"
                           ]
                         ],
                         "lemma": true,
@@ -1668,7 +2089,27 @@
                     "id": "chk_sci9c10_wf_notes",
                     "criterion": "States that in the musical-notes activity the frequency is lowest for Sa and increases for the other notes, each note having a distinct frequency.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "increa*"
+                          ],
+                          [
+                            "musica*"
+                          ],
+                          [
+                            "having*"
+                          ],
+                          [
+                            "lowest*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1741,7 +2182,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ai_amp",
-                    "criterion": "Defines the amplitude of a sound wave as the maximum change in the density of air in a compression or rarefaction compared to the average density.",
+                    "criterion": "Defines amplitude as the greatest change in the density of air from its average.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1763,6 +2204,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "amplit*"
+                          ],
+                          [
+                            "densit*"
+                          ],
+                          [
+                            "greate*"
+                          ],
+                          [
+                            "averag*"
+                          ],
+                          [
+                            "air"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1787,7 +2250,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ai_energy",
-                    "criterion": "States that a wave with a larger amplitude carries more energy than one with a smaller amplitude.",
+                    "criterion": "States that a wave with a larger amplitude carries more energy.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1802,6 +2265,28 @@
                           ],
                           [
                             "smalle*"
+                          ],
+                          [
+                            "larger*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "amplit*"
+                          ],
+                          [
+                            "carry",
+                            "carrie"
+                          ],
+                          [
+                            "wave"
                           ],
                           [
                             "larger*"
@@ -1878,7 +2363,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ai_distance",
-                    "criterion": "Explains that as the wave travels it spreads over a larger area, so the same energy is spread over more area and the intensity decreases with distance from the source.",
+                    "criterion": "States that sound spreads over a larger area as it travels, so its intensity becomes less with distance.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1895,6 +2380,28 @@
                           ],
                           [
                             "wave"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "spread*"
+                          ],
+                          [
+                            "intens*"
+                          ],
+                          [
+                            "larger*"
+                          ],
+                          [
+                            "sound"
                           ]
                         ],
                         "lemma": true,
@@ -2010,7 +2517,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_sp_def",
-                    "criterion": "Defines the speed of sound as the distance which a point on a wave, such as a crest or a trough, travels in unit time.",
+                    "criterion": "Defines the speed of sound as the distance a point on the wave travels in a unit of time.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2054,9 +2561,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_sp_formula",
-                    "criterion": "States that the speed of sound equals the wavelength multiplied by the frequency.",
+                    "criterion": "States that the speed of sound is wavelength multiplied by frequency.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "speed"
+                          ],
+                          [
+                            "sound"
+                          ],
+                          [
+                            "wavele*"
+                          ],
+                          [
+                            "multip*"
+                          ],
+                          [
+                            "freque*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2079,9 +2609,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_sp_medium",
-                    "criterion": "States that the speed of sound depends on the medium: fastest in solids, slower in liquids and slowest in gases.",
+                    "criterion": "States that sound is fastest in solids, slower in liquids and slowest in gases.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fastes*"
+                          ],
+                          [
+                            "slower*"
+                          ],
+                          [
+                            "slowes*"
+                          ],
+                          [
+                            "gase"
+                          ],
+                          [
+                            "solid"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2124,7 +2677,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_sp_temp",
-                    "criterion": "States that the speed of sound in air also depends on temperature and humidity, and increases as either increases.",
+                    "criterion": "States that sound travels faster in air when the temperature or humidity is higher.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2141,6 +2694,28 @@
                           ],
                           [
                             "temper*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "faster*"
+                          ],
+                          [
+                            "sound"
+                          ],
+                          [
+                            "travel*"
+                          ],
+                          [
+                            "temper*",
+                            "humidi*"
                           ]
                         ],
                         "lemma": true,
@@ -2169,7 +2744,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_sp_constant",
-                    "criterion": "States that in most media the speed depends only on the medium, not the source or frequency: if the frequency changes, the wavelength changes while the speed stays constant.",
+                    "criterion": "States that the speed of sound depends on the medium, not on its frequency.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2299,7 +2874,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pi_pitch",
-                    "criterion": "Defines pitch as how frequency is perceived by humans: shrill sounds have high pitch and deep sounds low pitch.",
+                    "criterion": "Defines pitch as how we hear frequency: a shrill sound has a high pitch and a deep sound a low pitch.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2322,6 +2897,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "high"
+                          ],
+                          [
+                            "low"
+                          ],
+                          [
+                            "pitch",
+                            "pitche"
+                          ],
+                          [
+                            "shrill*"
+                          ],
+                          [
+                            "hear"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2391,7 +2989,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pi_range",
-                    "criterion": "States that the audible range of humans is 20 Hz to 20,000 Hz (20 kHz), varying between persons and decreasing with age.",
+                    "criterion": "States that humans can hear from 20 Hz to 20,000 Hz.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2405,6 +3003,24 @@
                           ],
                           [
                             "person*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "human"
+                          ],
+                          [
+                            "hear"
+                          ],
+                          [
+                            "20"
+                          ],
+                          [
+                            "000"
                           ]
                         ],
                         "lemma": true,
@@ -2434,9 +3050,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_pi_infra_ultra",
-                    "criterion": "Defines infrasonic waves (below 20 Hz) and ultrasonic waves (above 20 kHz), which humans cannot hear but some animals can, e.g. dogs and bats detect ultrasound and elephants infrasound.",
+                    "criterion": "States that infrasonic waves are below 20 Hz and ultrasonic waves are above 20 kHz.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "20"
+                          ],
+                          [
+                            "infras*"
+                          ],
+                          [
+                            "khz",
+                            "khze"
+                          ],
+                          [
+                            "ultras*"
+                          ],
+                          [
+                            "below"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2506,7 +3146,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ld_loud",
-                    "criterion": "States that humans perceive the amplitude of a sound wave as loudness: larger amplitude sounds louder, smaller amplitude softer, and loudness decreases with distance from the source.",
+                    "criterion": "States that a larger amplitude sounds louder and a smaller one softer.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2523,6 +3163,28 @@
                           ],
                           [
                             "wave"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "louder*"
+                          ],
+                          [
+                            "softer*"
+                          ],
+                          [
+                            "amplit*"
+                          ],
+                          [
+                            "smalle*"
                           ]
                         ],
                         "lemma": true,
@@ -2550,7 +3212,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ld_diff",
-                    "criterion": "States that intensity is a measurable quantity whereas loudness depends on the listener's hearing ability, though they are often used interchangeably.",
+                    "criterion": "States that intensity can be measured, but loudness depends on the listener's ear.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2572,6 +3234,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "intens*"
+                          ],
+                          [
+                            "ear"
+                          ],
+                          [
+                            "listen*"
+                          ],
+                          [
+                            "loudne*"
+                          ],
+                          [
+                            "measur*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2599,7 +3283,30 @@
                     "id": "chk_sci9c10_ld_db",
                     "criterion": "States that loudness is commonly measured in decibels (dB), and even a small increase in the dB level means a large increase in intensity.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "increa*"
+                          ],
+                          [
+                            "large"
+                          ],
+                          [
+                            "decibe*"
+                          ],
+                          [
+                            "intens*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2622,9 +3329,35 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ld_noise",
-                    "criterion": "Defines noise as unwanted or harmful sound; noise pollution is a severe problem and exposure above recommended limits can affect health, sleep and hearing.",
+                    "criterion": "Defines noise as unwanted or harmful sound, which can harm our health, sleep or hearing.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "noise"
+                          ],
+                          [
+                            "harm"
+                          ],
+                          [
+                            "unwant*",
+                            "harmfu*"
+                          ],
+                          [
+                            "health*",
+                            "sleep",
+                            "hearin*"
+                          ],
+                          [
+                            "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2736,7 +3469,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_tt_tone",
-                    "criterion": "Defines a tone as a sound of a single frequency, like that produced by a tuning fork or by oral whistling.",
+                    "criterion": "Defines a tone as a sound of only one frequency.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2753,6 +3486,29 @@
                           ],
                           [
                             "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "tone"
+                          ],
+                          [
+                            "sound"
+                          ],
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "freque*"
                           ]
                         ],
                         "lemma": true,
@@ -2781,7 +3537,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_tt_note",
-                    "criterion": "Defines a musical note as a combination of a lowest frequency called the fundamental and higher frequencies called overtones, which together create a rich and pleasant sound.",
+                    "criterion": "States that a musical note is made of a fundamental frequency together with higher ones called overtones.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2804,6 +3560,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "overto*"
+                          ],
+                          [
+                            "musica*"
+                          ],
+                          [
+                            "fundam*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2831,9 +3610,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_tt_timbre",
-                    "criterion": "Explains that different instruments playing the same note at the same loudness each sound unique; this quality is timbre, which comes from the pattern and intensity of overtones set by shape, material and construction.",
+                    "criterion": "States that timbre is why two instruments sound different even on the same note, because their overtones are different.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "timbre*"
+                          ],
+                          [
+                            "overto*"
+                          ],
+                          [
+                            "instru*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2944,7 +3747,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ec_reflect",
-                    "criterion": "States that sound waves can bounce off obstacles like solids or liquids (reflection of sound) and follow the same laws of reflection as light.",
+                    "criterion": "States that sound bounces back from a surface, like light.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2961,6 +3764,24 @@
                           ],
                           [
                             "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "sound"
+                          ],
+                          [
+                            "bounce*"
+                          ],
+                          [
+                            "back"
+                          ],
+                          [
+                            "surfac*"
                           ]
                         ],
                         "lemma": true,
@@ -3032,9 +3853,32 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ec_echo",
-                    "criterion": "Defines an echo: shouting near a mountain, cliff or long corridor, the sound reflects off the hard surface of a distant object and we hear our voice again.",
+                    "criterion": "States that an echo is our sound heard again after it comes back from a hard, distant surface.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "echo"
+                          ],
+                          [
+                            "distan*"
+                          ],
+                          [
+                            "heard"
+                          ],
+                          [
+                            "again"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3057,7 +3901,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ec_gap",
-                    "criterion": "States that two sounds are heard as separate if the time gap is at least 0.1 s, and cannot be clearly distinguished if it is less.",
+                    "criterion": "States that we hear two separate sounds only if the gap between them is at least 0.1 second.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3082,7 +3926,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ec_distance",
-                    "criterion": "States that sound travels 34 m in 0.1 s, to the surface and back, so the minimum echo distance is half of this, 17 m.",
+                    "criterion": "States that the surface must be at least 17 m away to hear an echo, because sound has to go and come back.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3104,6 +3948,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "least"
+                          ],
+                          [
+                            "17"
+                          ],
+                          [
+                            "echo"
+                          ],
+                          [
+                            "sound"
+                          ],
+                          [
+                            "back"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3225,7 +4091,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_rv_def",
-                    "criterion": "Defines reverberation as the persistence of sound after the source stops emitting, caused by multiple reflections from the walls of a large hall or auditorium.",
+                    "criterion": "States that reverberation is sound that stays after the source stops, because it reflects many times from the walls.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3247,6 +4113,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "reverb*"
+                          ],
+                          [
+                            "wall"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "stop"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3340,7 +4229,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_rv_control",
-                    "criterion": "States that soft, porous surfaces such as sound absorbing panels, cushioned chairs or curtains reduce unwanted reverberation, which could otherwise lead to a garbled sound.",
+                    "criterion": "States that soft materials such as curtains or cushioned chairs reduce reverberation.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3462,7 +4351,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ap_infra",
-                    "criterion": "States that infrasonic waves are used for detecting natural events such as earthquakes and volcanic eruptions and severe storms, since they travel long distances through air and the Earth.",
+                    "criterion": "States that infrasonic waves are used to detect earthquakes, volcanoes or storms.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3479,6 +4368,26 @@
                           ],
                           [
                             "natura*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "infras*"
+                          ],
+                          [
+                            "wave"
+                          ],
+                          [
+                            "detect*"
+                          ],
+                          [
+                            "earthq*",
+                            "volcan*",
+                            "storm"
                           ]
                         ],
                         "lemma": true,
@@ -3507,9 +4416,33 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ap_medical",
-                    "criterion": "States that ultrasonic waves are used for imaging internal organs without surgery (ultrasonography) and for breaking kidney stones into smaller pieces.",
+                    "criterion": "States that ultrasonic waves are used in medicine to see inside the body or to break kidney stones.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ultras*"
+                          ],
+                          [
+                            "kidney*",
+                            "kidneie"
+                          ],
+                          [
+                            "stone"
+                          ],
+                          [
+                            "medici*"
+                          ],
+                          [
+                            "inside*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3531,7 +4464,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_ap_industry",
-                    "criterion": "States that ultrasonic waves are used in industry for ultrasonic welding, cleaning delicate machine parts and detecting defects inside metal blocks.",
+                    "criterion": "States that ultrasonic waves are used in industry for welding, cleaning small parts or finding cracks in metal.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3545,6 +4478,27 @@
                           ],
                           [
                             "cleani*"
+                          ],
+                          [
+                            "ultras*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "small"
+                          ],
+                          [
+                            "weldin*"
+                          ],
+                          [
+                            "cleani*"
+                          ],
+                          [
+                            "crack"
                           ],
                           [
                             "ultras*"
@@ -3575,7 +4529,30 @@
                     "id": "chk_sci9c10_ap_locate",
                     "criterion": "States that ultrasonic waves are used for locating objects when sound waves get reflected off them.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "ultras*"
+                          ],
+                          [
+                            "locati*"
+                          ],
+                          [
+                            "wave"
+                          ],
+                          [
+                            "reflec*"
+                          ],
+                          [
+                            "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3634,9 +4611,35 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_el_bat",
-                    "criterion": "Explains that most bats emit short bursts of ultrasonic waves which are reflected from nearby objects, and by sensing the echoes they determine the position of obstacles and prey.",
+                    "criterion": "States that bats send out ultrasonic waves and use the echoes to find obstacles or prey.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "bat"
+                          ],
+                          [
+                            "echoe"
+                          ],
+                          [
+                            "obstac*",
+                            "prey",
+                            "preie"
+                          ],
+                          [
+                            "ultras*"
+                          ],
+                          [
+                            "send"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -3661,7 +4664,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_el_def",
-                    "criterion": "Defines echolocation as the ability to locate objects using reflected sound waves, used by bats and also by dolphins, whales and some birds for navigation and hunting.",
+                    "criterion": "Defines echolocation as finding where objects are by using reflected sound.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3682,6 +4685,27 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "echolo*"
+                          ],
+                          [
+                            "findin*"
+                          ],
+                          [
+                            "object*"
+                          ],
+                          [
+                            "reflec*"
+                          ],
+                          [
+                            "sound"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   }
@@ -3694,7 +4718,7 @@
               "weight": 2,
               "role": "core",
               "text": "Humans have adapted the same principle in underwater exploration through sonar (sound navigation and ranging). In sonar, ultrasonic waves are sent into water and the reflected waves are analysed to determine the distance, direction, and speed of underwater objects, such as submarines or shipwrecks (Fig. 10.28).",
-              "followUp": "What device uses the same principle under water, and what does its name stand for?",
+              "followUp": "How can a ship use sound to find out where something under the water is?",
               "assessment": {
                 "requiredEvidence": [
                   "sonar",
@@ -3707,7 +4731,7 @@
                 "checks": [
                   {
                     "id": "chk_sci9c10_el_sonar",
-                    "criterion": "Explains that in sonar (sound navigation and ranging), ultrasonic waves are sent into water and the reflected waves are analysed to find the distance, direction and speed of underwater objects such as submarines or shipwrecks.",
+                    "criterion": "States that sonar sends ultrasonic waves into water and uses the reflected waves to find how far underwater objects are.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3724,6 +4748,27 @@
                           ],
                           [
                             "underw*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "sonar"
+                          ],
+                          [
+                            "underw*"
+                          ],
+                          [
+                            "ultras*"
+                          ],
+                          [
+                            "send"
+                          ],
+                          [
+                            "far"
                           ]
                         ],
                         "lemma": true,
@@ -3794,7 +4839,30 @@
                     "id": "chk_sci9c10_el_drone",
                     "criterion": "States that drones and aircraft make low frequency humming detected by sensitive sound sensors, a method called audio surveillance, which helps monitor airspace.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "drone"
+                          ],
+                          [
+                            "hummin*"
+                          ],
+                          [
+                            "audio"
+                          ],
+                          [
+                            "airspa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

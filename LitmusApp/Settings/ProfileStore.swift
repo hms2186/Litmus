@@ -400,6 +400,7 @@ struct AvatarPicker: View {
 struct ProfileSwitcherButton: View {
     /// iPhone Duo's side bar stacks only items with a title and an icon, so there the picture is handed over as an icon
     var inSideBar = false
+    var size: CGFloat = 44
     @Environment(\.displayScale) private var displayScale
     @ObservedObject private var store = ProfileStore.shared
     @State private var showsPicker = false
@@ -413,7 +414,7 @@ struct ProfileSwitcherButton: View {
     @State private var switchCount = 0
 
     private var avatar: ProfileAvatar {
-        ProfileAvatar(index: activeAvatar, size: inSideBar ? 40 : 44, ring: .white.opacity(0.35), name: activeName,
+        ProfileAvatar(index: activeAvatar, size: inSideBar ? 40 : size, ring: .white.opacity(0.35), name: activeName,
                       monogramSeed: activeMonogramSeed >= 0 ? activeMonogramSeed : ProfileAvatar.hashSeed(ProfileAvatar.initials(of: activeName)))
     }
 
@@ -443,7 +444,7 @@ struct ProfileSwitcherButton: View {
         // Tap: the picker of learners. Double-tap: straight to the next learner on this iPad.
         // (SwiftUI holds the single tap for a moment to tell the two apart.)
         avatar
-            .frame(width: 44, height: 44)
+            .frame(width: size, height: size)
             .scaleEffect(showsPicker && !reduceMotion ? 0.94 : 1.0)
             .animation(reduceMotion ? .easeInOut(duration: 0.2) : AppMotionSystem.snappy, value: showsPicker)
             .contentShape(Circle())
@@ -532,7 +533,7 @@ private struct ProfilePickerPanel: View {
         .padding(isPhone ? 16 : 24)
         .preferredColorScheme(.dark)
         // A phone shows it as the system's own sheet; an iPad as a full screen page
-        .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false) }
+        .fullScreenCover(isPresented: Binding(get: { showAdd && !isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: false).hidesStatusBarOnPad() }
         .sheet(isPresented: Binding(get: { showAdd && isPhone }, set: { showAdd = $0 })) { addProfileFlow(asSheet: true) }
         .confirmationDialog("Delete this profile?", isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { profile in

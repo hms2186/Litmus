@@ -3,7 +3,7 @@
   "schemaVersion": 4,
   "schemaRevision": 1,
   "sourceFile": "ncert_Economics_10_ch2.json",
-  "sourceSha256": "62a83eef4f6033c3e0e85d8695be9eede8741270435514e9fb6f9e56845ebfaa",
+  "sourceSha256": "408f4e8b07b6a9afd4029f8c72f6df6785e6e4bd7ceb9d01f506f6de30294f4d",
   "reviewStatus": "pending",
   "framework": "NCERT",
   "gradeLevel": "Class 10",
@@ -54,7 +54,7 @@
       "sourcePages": [
         20
       ],
-      "conceptHash": "c33046b60ff7390b37614f6ec787cae21323f5d32251b51c5d999d3a967c0e95",
+      "conceptHash": "a64b5d83abb7b5ab24a022eb2ac0aa9d9e2d622f9bd9cfa7c0a35b40ac6a85a4",
       "cardText": "When we produce a good by exploiting natural resources, such as cotton, milk or minerals, it is an activity of the primary sector, also called agriculture and related sector, because it forms the base for all other products. The secondary sector changes natural products into other forms through manufacturing, like cotton into cloth or sugarcane into sugar; it is also called the industrial sector. The tertiary sector does not produce a good but supports production: transport, storage, communication, banking and trade. Since these generate services, it is also called the service sector.",
       "hint": "Does the activity use nature directly, make something in a factory or workshop, or provide a service?",
       "probe": "Explain the difference between primary, secondary and tertiary sectors with examples.",
@@ -81,7 +81,7 @@
           "checks": [
             {
               "id": "chk_eco2_primary_def",
-              "criterion": "Defines the primary sector as producing goods by exploiting natural resources (for example agriculture, dairy, fishing, forestry or minerals).",
+              "criterion": "Defines the primary sector as getting goods directly from nature, such as farming, fishing or mining.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What kind of activities belong to the primary sector, and why is it called 'primary'?",
@@ -99,6 +99,27 @@
                     ],
                     [
                       "natura*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "gettin*"
+                    ],
+                    [
+                      "primar*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "nature*"
+                    ],
+                    [
+                      "good"
                     ]
                   ],
                   "lemma": true,
@@ -126,7 +147,7 @@
           "checks": [
             {
               "id": "chk_eco2_secondary_def",
-              "criterion": "Defines the secondary sector as changing natural products into other forms through manufacturing (for example cotton into cloth, sugarcane into sugar).",
+              "criterion": "Defines the secondary sector as making things from natural products in factories, such as cloth from cotton.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What happens to natural products in the secondary sector? Give an example.",
@@ -144,6 +165,27 @@
                     ],
                     [
                       "natura*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "second*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "natura*"
+                    ],
+                    [
+                      "produc*"
+                    ],
+                    [
+                      "factor*"
                     ]
                   ],
                   "lemma": true,
@@ -172,10 +214,31 @@
           "checks": [
             {
               "id": "chk_eco2_tertiary_def",
-              "criterion": "Defines the tertiary (service) sector as activities that do not produce a good but support production, such as transport, storage, communication, banking or trade.",
+              "criterion": "Defines the tertiary sector as services that help production, such as transport, banking or trade.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "How is the tertiary sector different from the other two? Give some examples."
+              "followUp": "How is the tertiary sector different from the other two? Give some examples.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "tertia*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "servic*"
+                    ],
+                    [
+                      "produc*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_eco2_personal_services",
@@ -251,7 +314,7 @@
       "sourcePages": [
         21
       ],
-      "conceptHash": "168b1188fd58d4bf33fe2ee40dcf7b1402ce467c5152dc3f618fdbe750589478",
+      "conceptHash": "54aee74f3c7bad99c052ca4ebacff5e59ea32b19bbe32ad5035bb4cc6ded7c8e",
       "cardText": "Economic activities are grouped into three sectors, but they are highly interdependent. If farmers refuse to sell sugarcane to a sugar mill, the mill will have to shut down: industry depends on the primary sector. If the price of fertilisers or pumpsets goes up, farmers' costs rise: agriculture depends on industry. If transporters strike, food becomes scarce in cities and farmers cannot sell their products: both depend on services.",
       "hint": "What happens to a sugar mill if farmers stop selling it sugarcane?",
       "probe": "How are the primary, secondary and tertiary sectors dependent on each other? Give examples.",
@@ -275,7 +338,7 @@
           "checks": [
             {
               "id": "chk_eco2_interdependent",
-              "criterion": "States that the three sectors, though grouped separately, are highly interdependent.",
+              "criterion": "States that the three sectors depend on each other.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Do the three sectors work on their own, or do they depend on each other?",
@@ -298,6 +361,27 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "three",
+                      "3"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "depend*"
+                    ],
+                    [
+                      "each",
+                      "eache"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -396,7 +480,7 @@
         22,
         23
       ],
-      "conceptHash": "4e551cd6e23a9590b6f697d846f0d934a6783e0cf3850d355152ae7878aaf0cb",
+      "conceptHash": "27391fa34c878d0a287d580f0297edf95c84a49537140987c37c1880d1ab477e",
       "cardText": "To add up production, economists use the values of goods and services, not their numbers. Only final goods and services, those that reach consumers, are counted. Intermediate goods, like wheat and flour used to make biscuits, are used up in producing final goods, and the value of the final good already includes them. Counting them separately would count the same things several times. The sum of production in the three sectors is the Gross Domestic Product (GDP): the value of all final goods and services produced within a country during a particular year. It shows how big the economy is.",
       "hint": "If you count the wheat, the flour and the biscuits, how many times have you counted the wheat?",
       "probe": "What is GDP, and why are only final goods and services counted?",
@@ -467,7 +551,7 @@
           "checks": [
             {
               "id": "chk_eco2_final_only",
-              "criterion": "States that only final goods and services (those that reach consumers) are counted.",
+              "criterion": "States that only final goods and services are counted.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do we count only some goods when we measure a sector's production? What could go wrong otherwise?",
@@ -491,12 +575,35 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "only",
+                      "onlie"
+                    ],
+                    [
+                      "final"
+                    ],
+                    [
+                      "good"
+                    ],
+                    [
+                      "servic*"
+                    ],
+                    [
+                      "counte*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             },
             {
               "id": "chk_eco2_intermediate_included",
-              "criterion": "Explains that intermediate goods are used up in producing final goods, and the value of final goods already includes them.",
+              "criterion": "States that intermediate goods are used to make final goods, so their value is already included.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why do we count only some goods when we measure a sector's production? What could go wrong otherwise?",
@@ -545,7 +652,7 @@
           "checks": [
             {
               "id": "chk_eco2_gdp_def",
-              "criterion": "Defines GDP as the value of all final goods and services produced within a country during a particular year.",
+              "criterion": "Defines GDP as the value of all final goods and services made in a country in a year.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is GDP, and how is it worked out from the production of the sectors?",
@@ -563,6 +670,27 @@
                     ],
                     [
                       "within*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "gdp"
+                    ],
+                    [
+                      "servic*"
+                    ],
+                    [
+                      "final"
+                    ],
+                    [
+                      "value"
+                    ],
+                    [
+                      "year"
                     ]
                   ],
                   "lemma": true,
@@ -600,14 +728,62 @@
               "criterion": "Mentions that GDP in India is measured by a central government ministry with the help of state departments.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "If you count the wheat, the flour and the biscuits, how many times have you counted the wheat?"
+              "followUp": "If you count the wheat, the flour and the biscuits, how many times have you counted the wheat?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "gdp"
+                    ],
+                    [
+                      "depart*"
+                    ],
+                    [
+                      "minist*"
+                    ],
+                    [
+                      "centra*"
+                    ],
+                    [
+                      "measur*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_gva",
               "criterion": "Mentions that the government now reports the three sectors' contribution as Gross Value Added (GVA), adjusted for taxes and subsidies.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "If you count the wheat, the flour and the biscuits, how many times have you counted the wheat?"
+              "followUp": "If you count the wheat, the flour and the biscuits, how many times have you counted the wheat?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "three",
+                      "3"
+                    ],
+                    [
+                      "gva"
+                    ],
+                    [
+                      "adjust*"
+                    ],
+                    [
+                      "subsid*"
+                    ],
+                    [
+                      "gross",
+                      "grosse"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -677,7 +853,7 @@
       "sourcePages": [
         23
       ],
-      "conceptHash": "ac445ecf321f8aaf359d5173b39e6a21fae31bb916775d3df3105f1549b5e0f6",
+      "conceptHash": "ecad0948e8933c99f7998c07dc8a287637ef3f3e90e07ff8f19c25c9f792f331",
       "cardText": "In now-developed countries, the primary sector was most important at the initial stages of development. As farming improved, agriculture produced much more food, so many people took up crafts, trade and other activities. Over more than a hundred years, new methods of manufacturing brought factories, and the secondary sector became the most important in production and employment. In the past 100 years, there has been a further shift from secondary to tertiary in developed countries: the service sector is now the most important in total production and employs most working people.",
       "hint": "Which sector dominated first, which came next, and which dominates developed countries today?",
       "probe": "What does the history of developed countries indicate about shifts between sectors?",
@@ -702,7 +878,7 @@
           "checks": [
             {
               "id": "chk_eco2_primary_first",
-              "criterion": "States that at the initial stages of development the primary sector was the most important sector.",
+              "criterion": "States that in the beginning the primary sector was the most important.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "In the early stages of development, which sector mattered most in today's developed countries?",
@@ -720,6 +896,27 @@
                     ],
                     [
                       "sector*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "beginn*"
+                    ],
+                    [
+                      "primar*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "most"
+                    ],
+                    [
+                      "import*"
                     ]
                   ],
                   "lemma": true,
@@ -747,10 +944,33 @@
           "checks": [
             {
               "id": "chk_eco2_secondary_next",
-              "criterion": "States that with new methods of manufacturing and expanding factories, the secondary sector became the most important in production and employment.",
+              "criterion": "States that when factories grew the secondary sector became the most important.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What changed as new ways of making goods spread?"
+              "followUp": "What changed as new ways of making goods spread?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "grew"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "second*"
+                    ],
+                    [
+                      "factor*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -772,10 +992,34 @@
           "checks": [
             {
               "id": "chk_eco2_tertiary_shift",
-              "criterion": "States that in developed countries there has been a further shift from the secondary to the tertiary sector, which is now the most important in production and employment.",
+              "criterion": "States that in developed countries the service or tertiary sector has become the most important.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "In the last hundred years, which way has the shift between sectors gone in developed countries?"
+              "followUp": "In the last hundred years, which way has the shift between sectors gone in developed countries?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "servic*",
+                      "tertia*"
+                    ],
+                    [
+                      "import*"
+                    ],
+                    [
+                      "develo*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -827,7 +1071,7 @@
         24,
         25
       ],
-      "conceptHash": "a71dc466806ee6811776e0988057e870431ce61076025d9b36ae1a2b038485db",
+      "conceptHash": "0193172474fd72c1aa57aa9d3de212f8c3fb5c6abaa081d533827d6b2ad061ac",
       "cardText": "Between 1977-78 and 2017-18, production rose in all three sectors but most in the tertiary sector, which became India's largest producing sector. Reasons: basic services like hospitals, schools, police, courts, transport and banks are needed, and the government provides them; development of agriculture and industry raises demand for transport, trade and storage; as incomes rise, people demand services like eating out, tourism and private schools; and new ICT-based services have grown rapidly. But not all of the service sector is growing: many small shopkeepers, repair persons and transport persons barely earn a living.",
       "hint": "Think of basic services, support for other sectors, rising incomes and information technology.",
       "probe": "Why is the tertiary sector becoming so important in India? Is all of it growing equally?",
@@ -853,7 +1097,7 @@
           "checks": [
             {
               "id": "chk_eco2_tertiary_largest",
-              "criterion": "States that production rose most in the tertiary sector, which became India's largest producing sector, replacing the primary sector.",
+              "criterion": "States that the tertiary sector grew the most and became the largest producing sector in India.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which sector's production grew the most in India between 1977-78 and 2017-18?",
@@ -876,6 +1120,28 @@
                   "lemma": true,
                   "generated": true,
                   "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "tertia*"
+                    ],
+                    [
+                      "larges*"
+                    ],
+                    [
+                      "grew"
+                    ],
+                    [
+                      "sector*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                 }
               ]
             }
@@ -903,31 +1169,114 @@
           "checks": [
             {
               "id": "chk_eco2_reason_basic",
-              "criterion": "Gives the reason that basic services (hospitals, schools, police, courts, transport, banks) are required and the government provides them.",
+              "criterion": "States that everyone needs basic services such as hospitals, schools, police or banks.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Give some reasons why the tertiary sector is growing so fast in India."
+              "followUp": "Give some reasons why the tertiary sector is growing so fast in India.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "everyo*"
+                    ],
+                    [
+                      "need"
+                    ],
+                    [
+                      "basic"
+                    ],
+                    [
+                      "servic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_reason_support",
-              "criterion": "Gives the reason that development of agriculture and industry increases demand for services such as transport, trade and storage.",
+              "criterion": "States that farming and industry need services such as transport, trade and storage.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Give some reasons why the tertiary sector is growing so fast in India."
+              "followUp": "Give some reasons why the tertiary sector is growing so fast in India.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "farmin*"
+                    ],
+                    [
+                      "indust*"
+                    ],
+                    [
+                      "need"
+                    ],
+                    [
+                      "servic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_reason_income",
-              "criterion": "Gives the reason that as incomes rise, people demand more services like eating out, tourism or private schools.",
+              "criterion": "States that people with more income want more services, such as eating out or private schools.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Give some reasons why the tertiary sector is growing so fast in India."
+              "followUp": "Give some reasons why the tertiary sector is growing so fast in India.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "more"
+                    ],
+                    [
+                      "income*"
+                    ],
+                    [
+                      "want"
+                    ],
+                    [
+                      "servic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_reason_ict",
-              "criterion": "Gives the reason that new services based on information and communication technology have grown rapidly.",
+              "criterion": "States that new services based on computers and communication have grown fast.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Give some reasons why the tertiary sector is growing so fast in India."
+              "followUp": "Give some reasons why the tertiary sector is growing so fast in India.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "comput*"
+                    ],
+                    [
+                      "grown"
+                    ],
+                    [
+                      "fast"
+                    ],
+                    [
+                      "servic*"
+                    ],
+                    [
+                      "based"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1022,7 +1371,7 @@
         25,
         26
       ],
-      "conceptHash": "0b46cfb530b10e1dac12e16623e74f63f9d78dc1243ee82fb92e75de60078081",
+      "conceptHash": "e0538530c3bb783ffb804eeefd18d0778205fedd68fa347d388479a4ab72328a",
       "cardText": "The share of the three sectors in GVA has changed, but a similar shift has not taken place in employment: the primary sector continues to be the largest employer. Not enough jobs were created in the secondary and tertiary sectors. Industrial output rose more than nine times but industrial employment only about three times; service production rose 14 times but service employment only about five times. So more than half of India's workers are in the primary sector, mainly agriculture, producing only about one sixth of the GVA.",
       "hint": "Production moved to services. Did jobs move with it?",
       "probe": "Why did a shift out of the primary sector in production not happen in employment?",
@@ -1047,7 +1396,7 @@
           "checks": [
             {
               "id": "chk_eco2_primary_largest_employer",
-              "criterion": "States that although production shares changed, the primary sector continues to be the largest employer.",
+              "criterion": "States that most people still work in farming.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Has employment shifted between sectors in the same way that production has?",
@@ -1065,6 +1414,21 @@
                     ],
                     [
                       "employ*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "most"
+                    ],
+                    [
+                      "work"
+                    ],
+                    [
+                      "farmin*"
                     ]
                   ],
                   "lemma": true,
@@ -1094,7 +1458,7 @@
           "checks": [
             {
               "id": "chk_eco2_not_enough_jobs",
-              "criterion": "Explains that not enough jobs were created in the secondary and tertiary sectors (production rose much faster than employment).",
+              "criterion": "States that industries and services did not create enough jobs.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why have most workers not moved out of the primary sector?"
@@ -1193,7 +1557,7 @@
         26,
         27
       ],
-      "conceptHash": "71568a17f0f11b9405e31ffef296005298d9e8972b2c1a7aa3d925b136d92959",
+      "conceptHash": "044a817fcf4159fb965a00b467f9cdf91317e8848181ce82c6cb7001b8374ef9",
       "cardText": "There are more people in agriculture than necessary, so even if a few move out, production is not affected: agricultural workers are underemployed. Laxmi's family of five works on two hectares of unirrigated land; everyone works, but no one is fully employed. People apparently work but all work less than their potential. This hidden underemployment, unlike someone clearly without a job, is called disguised unemployment. If two members move to a factory, the farm produces as much and family income rises. It also exists in cities, among casual workers like painters, plumbers and repair persons.",
       "hint": "If two of Laxmi's five family members leave the farm, does the harvest fall?",
       "probe": "What is disguised unemployment? Explain with an example from rural and urban areas.",
@@ -1219,7 +1583,7 @@
           "checks": [
             {
               "id": "chk_eco2_more_than_necessary",
-              "criterion": "Explains that there are more people in agriculture than necessary, so moving some out would not affect production.",
+              "criterion": "States that more people work in farming than are needed, so some could leave and production would not fall.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What would happen to farm production if a few workers moved out of agriculture? What does that tell us?"
@@ -1245,10 +1609,32 @@
           "checks": [
             {
               "id": "chk_eco2_disguised_def",
-              "criterion": "Defines disguised unemployment: people apparently work but all work less than their potential, and the underemployment is hidden.",
+              "criterion": "States that disguised unemployment means people seem to be working but do less than they can, so it is hidden.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Think of Laxmi's family: everyone works, so why is it still a kind of unemployment?"
+              "followUp": "Think of Laxmi's family: everyone works, so why is it still a kind of unemployment?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "less",
+                      "lesse"
+                    ],
+                    [
+                      "disgui*"
+                    ],
+                    [
+                      "hidden*"
+                    ],
+                    [
+                      "seem"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true,
+                  "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                }
+              ]
             },
             {
               "id": "chk_eco2_laxmi_example",
@@ -1351,7 +1737,7 @@
         28,
         29
       ],
-      "conceptHash": "3f76aaa5775b6ede254f47ae99b4f4aedbdb936a244a076c6f800c348a9a30c2",
+      "conceptHash": "7b686e7d8c6d9ca77e250dae038261fe5eda4552c1b5d333f336dc2903f0b981",
       "cardText": "A well, dam or canals let farmers like Laxmi irrigate land and grow a second crop, creating work within agriculture itself. Investment in transport, storage and rural roads lets farmers sell more, creating jobs in transport and trade. Cheap agricultural credit from banks helps farmers buy seeds and inputs. Industries and services in semi-rural areas, like a dal mill, cold storage, honey collection centres and food processing, can employ many people. A study estimates nearly 20 lakh jobs could be created in education alone, and many more in health and tourism.",
       "hint": "Think of irrigation, roads and storage, cheap credit, and industries near villages.",
       "probe": "How can more employment be created in rural and semi-rural areas?",
@@ -1412,14 +1798,14 @@
           "checks": [
             {
               "id": "chk_eco2_roads_storage",
-              "criterion": "Suggests investing in transport, storage or rural roads so farmers can sell their crops, creating jobs in transport and trade.",
+              "criterion": "Suggests spending on transport, storage or roads, so that farmers can sell crops and others get jobs.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How could better roads or storage create more jobs in rural areas?"
             },
             {
               "id": "chk_eco2_cheap_credit",
-              "criterion": "Suggests providing cheap agricultural credit from banks so farmers can buy inputs in time.",
+              "criterion": "Suggests giving farmers cheap loans from banks.",
               "isRequired": false,
               "lexical": "never",
               "followUp": "How could better roads or storage create more jobs in rural areas?"
@@ -1445,7 +1831,7 @@
           "checks": [
             {
               "id": "chk_eco2_semi_rural_industry",
-              "criterion": "Suggests locating industries and services in semi-rural areas, such as a dal mill, cold storage, honey collection centres or food processing units.",
+              "criterion": "Suggests starting industries or services in villages and small towns, such as a dal mill or cold storage.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What kinds of industries could be set up in semi-rural areas to employ more people?",
@@ -1491,14 +1877,59 @@
               "criterion": "Mentions that jobs can be created in education (nearly 20 lakh) or health in rural areas.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Think of irrigation, roads and storage, cheap credit, and industries near villages."
+              "followUp": "Think of irrigation, roads and storage, cheap credit, and industries near villages.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "20"
+                    ],
+                    [
+                      "lakh"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "nearly*",
+                      "nearlie"
+                    ],
+                    [
+                      "rural"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_tourism_jobs",
               "criterion": "Mentions tourism, regional crafts or new services like IT as sources of employment.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "Think of irrigation, roads and storage, cheap credit, and industries near villages."
+              "followUp": "Think of irrigation, roads and storage, cheap credit, and industries near villages.",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "touris*"
+                    ],
+                    [
+                      "region*"
+                    ],
+                    [
+                      "craft",
+                      "new"
+                    ],
+                    [
+                      "servic*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1553,7 +1984,7 @@
       "sourcePages": [
         29
       ],
-      "conceptHash": "0afc5897c5f3d9392b9c9e08572f736f2171e6c579a9c8e4de4a7a09c4d9ca64",
+      "conceptHash": "48f9cdec3b6deaf72631778cf9a4640286cee6d60da3d2616ce639c07c028785",
       "cardText": "Long-term measures take time, so the Union Government made a law implementing the Right to Work in about 625 districts: the Mahatma Gandhi National Rural Employment Guarantee Act 2005 (MGNREGA). It guaranteed 100 days of employment in a year to all who are able and in need of work in rural areas; if the government failed, it would give unemployment allowances. Work that would help increase production from land was given preference. In 2025, the Act was replaced by Viksit Bharat-Guarantee for Rozgar and Ajeevika Mission (Viksit Bharat-G RAM G 2025).",
       "hint": "What did the law guarantee rural workers, and what if the government could not give work?",
       "probe": "What was the objective of MGNREGA 2005, and why is it called the 'Right to Work'?",
@@ -1580,7 +2011,7 @@
           "checks": [
             {
               "id": "chk_eco2_mgnrega_100_days",
-              "criterion": "States that MGNREGA 2005 guaranteed 100 days of employment a year to those able and in need of work in rural areas.",
+              "criterion": "States that MGNREGA gives 100 days of work a year to people in rural areas who need it.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What does MGNREGA promise rural people, and what happens if the government cannot keep the promise?",
@@ -1598,6 +2029,28 @@
                     ],
                     [
                       "guaran*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "100"
+                    ],
+                    [
+                      "mgnreg*"
+                    ],
+                    [
+                      "rural"
+                    ],
+                    [
+                      "day",
+                      "daie"
+                    ],
+                    [
+                      "work"
                     ]
                   ],
                   "lemma": true,
@@ -1636,14 +2089,60 @@
               "criterion": "Explains that the law implements the Right to Work, giving preference to work that increases production from land.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What did the law guarantee rural workers, and what if the government could not give work?"
+              "followUp": "What did the law guarantee rural workers, and what if the government could not give work?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "increa*"
+                    ],
+                    [
+                      "implem*"
+                    ],
+                    [
+                      "prefer*"
+                    ],
+                    [
+                      "giving*"
+                    ],
+                    [
+                      "right"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_replaced_2025",
               "criterion": "Mentions that in 2025 MGNREGA was replaced by Viksit Bharat-G RAM G 2025.",
               "isRequired": false,
               "lexical": "evidence",
-              "followUp": "What did the law guarantee rural workers, and what if the government could not give work?"
+              "followUp": "What did the law guarantee rural workers, and what if the government could not give work?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "2025"
+                    ],
+                    [
+                      "mgnreg*"
+                    ],
+                    [
+                      "viksit*"
+                    ],
+                    [
+                      "ram"
+                    ],
+                    [
+                      "bharat*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1685,7 +2184,7 @@
         30,
         31
       ],
-      "conceptHash": "f8aad8b20b974f0a844f10f8b7e36bc454e7379e7bc8d2633d3ae94cbff3832f",
+      "conceptHash": "e80dc09db79f57045f6aed2287770a91fcb2ade9ccfa7f79e9f95c7026938fef",
       "cardText": "Kanta works in an office with regular hours, a monthly salary, provident fund, medical allowances, paid holidays and an appointment letter: the organised sector. Organised sector enterprises have regular terms of employment, are registered by the government and follow laws like the Factories Act and Minimum Wages Act. Workers get job security, fixed hours, overtime, paid leave, provident fund, gratuity and pensions. Kamal, a daily wage worker in a grocery shop, has no leave, no allowances, no appointment letter and can be asked to leave anytime: the unorganised sector of small, scattered units largely outside government control, where rules are not followed. There are rules and regulations but these are not followed. Jobs here are low-paid and often not regular. There is no provision for overtime, paid leave, holidays or leave due to sickness. Employment is not secure: people can be asked to leave without any reason. It includes many people employed on their own, like street sellers or repair workers.",
       "hint": "Compare Kanta and Kamal: who has an appointment letter, paid leave and job security?",
       "probe": "How do the organised and unorganised sectors differ in their employment conditions?",
@@ -1712,7 +2211,7 @@
           "checks": [
             {
               "id": "chk_eco2_organised_def",
-              "criterion": "Defines the organised sector as enterprises with regular terms of employment that are registered by the government and follow its rules and laws.",
+              "criterion": "Defines the organised sector as places registered with the government, with regular jobs that follow its rules.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What makes a workplace part of the organised sector?",
@@ -1763,7 +2262,24 @@
               "criterion": "Describes organised sector benefits such as job security, fixed hours, overtime pay, paid leave, provident fund, medical benefits or pensions.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "What benefits do workers in the organised sector get?"
+              "followUp": "What benefits do workers in the organised sector get?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "organi*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "benefi*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -1785,7 +2301,7 @@
           "checks": [
             {
               "id": "chk_eco2_unorganised_def",
-              "criterion": "Defines the unorganised sector as small, scattered units largely outside government control, where rules are not followed.",
+              "criterion": "Defines the unorganised sector as small, scattered units that the government does not control and where rules are not followed.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What are working conditions like in the unorganised sector?",
@@ -1835,21 +2351,84 @@
               "criterion": "Says that unorganised sector jobs are low-paid.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are working conditions like in the unorganised sector?"
+              "followUp": "What are working conditions like in the unorganised sector?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "unorga*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "low"
+                    ],
+                    [
+                      "paid"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_unorganised_conditions_2",
               "criterion": "Says that unorganised sector jobs are irregular.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are working conditions like in the unorganised sector?"
+              "followUp": "What are working conditions like in the unorganised sector?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "unorga*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "irregu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_unorganised_conditions_3",
               "criterion": "Says that unorganised sector jobs are insecure.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "What are working conditions like in the unorganised sector?"
+              "followUp": "What are working conditions like in the unorganised sector?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "unorga*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "insecu*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_unorganised_conditions_4",
@@ -1928,7 +2507,7 @@
       "sourcePages": [
         32
       ],
-      "conceptHash": "bd72dace8412f756b7b3d9671d3887ba5fdb540d4a0058a1f27d225d797d5ef1",
+      "conceptHash": "aaf871d1a65f51c7ee2dd2ced04d0b95dc931442930c82d8815f0f5d46d4478e",
       "cardText": "Organised sector jobs are most sought-after, but they have been expanding very slowly, and some organised enterprises operate in the unorganised sector to evade taxes and labour laws. Since the 1990s, many workers have lost organised sector jobs. So workers in the unorganised sector need protection and support. In rural areas they are landless labourers, small and marginal farmers (nearly 80 per cent of rural households), sharecroppers and artisans; in urban areas, workers in small-scale industry, casual workers, street vendors, head load workers and rag pickers. Most workers from scheduled castes, tribes and backward communities are in this sector and also face social discrimination. Besides getting irregular and low paid work, they also face social discrimination. Protection and support to the unorganised sector workers is thus necessary for both economic and social development.",
       "hint": "Who works in the unorganised sector in villages and in cities, and what support do they need?",
       "probe": "Who are the vulnerable workers in the unorganised sector, and why do they need protection?",
@@ -1954,7 +2533,7 @@
           "checks": [
             {
               "id": "chk_eco2_organised_slow",
-              "criterion": "Explains that organised sector jobs have been expanding very slowly, or that workers have been losing organised jobs since the 1990s, forcing them into the unorganised sector.",
+              "criterion": "Explains that organised sector jobs are growing slowly or being lost, so workers have to take unorganised work.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why have jobs in the organised sector been growing so slowly?",
@@ -1972,6 +2551,29 @@
                     ],
                     [
                       "worker*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "lost"
+                    ],
+                    [
+                      "unorga*"
+                    ],
+                    [
+                      "slowly*",
+                      "slowlie",
+                      "being"
+                    ],
+                    [
+                      "job"
+                    ],
+                    [
+                      "growin*"
                     ]
                   ],
                   "lemma": true,
@@ -2001,7 +2603,7 @@
           "checks": [
             {
               "id": "chk_eco2_who_vulnerable",
-              "criterion": "Names vulnerable unorganised workers, such as landless labourers, small and marginal farmers or artisans (rural) or casual workers, street vendors or rag pickers (urban).",
+              "criterion": "Names unorganised workers who need protection, such as landless labourers, small farmers, street vendors or rag pickers.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Who works in the unorganised sector in rural and in urban areas?"
@@ -2033,7 +2635,7 @@
           "checks": [
             {
               "id": "chk_eco2_need_protection",
-              "criterion": "Concludes that protecting and supporting unorganised sector workers is necessary for both economic and social development.",
+              "criterion": "States that protecting unorganised workers is needed for the country to develop.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Which social groups are most often found in the unorganised sector, and what extra problems do they face?",
@@ -2051,6 +2653,27 @@
                     ],
                     [
                       "necess*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "unorga*"
+                    ],
+                    [
+                      "needed*"
+                    ],
+                    [
+                      "worker*"
+                    ],
+                    [
+                      "protec*"
+                    ],
+                    [
+                      "develo*"
                     ]
                   ],
                   "lemma": true,
@@ -2116,7 +2739,7 @@
       "sourcePages": [
         33
       ],
-      "conceptHash": "777e410035cafcfddee3637583bf4ec1926f4a0e15e981e5df8a54bb2dafa1f5",
+      "conceptHash": "e0013ac00b4ff6ae95c59e7b50dd3a88f1a03b7901744999ad533604462fbae1",
       "cardText": "Sectors can also be classified by who owns assets and is responsible for delivering services. In the public sector, the government owns most of the assets and provides all the services, like the Railways or the post office. In the private sector, ownership of assets and delivery of services is in the hands of private individuals or companies, like TISCO or RIL. Private sector activities are guided by the motive to earn profits; the purpose of the public sector is not just to earn profits. Governments raise money through taxes to meet the expenses of their services.",
       "hint": "Who owns the assets: the government or private companies? What is each one's aim?",
       "probe": "How are economic activities classified into public and private sectors?",
@@ -2144,7 +2767,7 @@
           "checks": [
             {
               "id": "chk_eco2_public_private_def",
-              "criterion": "Explains that the public sector is where the government owns most assets and provides services, and the private sector is where individuals or companies own them.",
+              "criterion": "Explains that the government owns the public sector, and private people or companies own the private sector.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "On what basis are economic activities divided into public and private sectors? Give an example of each.",
@@ -2162,6 +2785,24 @@
                     ],
                     [
                       "compan*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                },
+                {
+                  "all": [
+                    [
+                      "govern*"
+                    ],
+                    [
+                      "public*"
+                    ],
+                    [
+                      "sector*"
+                    ],
+                    [
+                      "privat*"
                     ]
                   ],
                   "lemma": true,
@@ -2196,7 +2837,7 @@
           "checks": [
             {
               "id": "chk_eco2_profit_motive",
-              "criterion": "States that the private sector is guided by the motive to earn profits, while the purpose of the public sector is not just to earn profits.",
+              "criterion": "States that the private sector works for profit, while the public sector does not work only for profit.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "What is the main aim of each sector, and how does the government pay for its services?",
@@ -2275,7 +2916,7 @@
         33,
         34
       ],
-      "conceptHash": "06920d2fdfeb933313be7d8a5764dc99c21fa746e3cd039fd8bcda93626510b3",
+      "conceptHash": "4a756506b51c018a79023659c6cb7586e57ccd54a08724ed7d84faadc22bc557",
       "cardText": "Some things society needs will not be provided by the private sector at a reasonable cost: roads, bridges, railways, harbours, electricity and irrigation dams need large sums of money, and collecting payment from thousands of users is hard. The government also supports some activities: it supplies electricity at rates small-scale industries can afford, and buys wheat and rice from farmers at a 'fair price' and sells them cheaper through ration shops, supporting both farmers and consumers. Health and education for all, safe drinking water, housing and nutrition, and care of the poorest regions are its primary responsibility.",
       "hint": "Why won't a private company build every road or sell electricity at a loss to small units?",
       "probe": "Why does the government take up certain activities through the public sector? Give examples.",
@@ -2301,7 +2942,7 @@
           "checks": [
             {
               "id": "chk_eco2_private_wont_provide",
-              "criterion": "Explains that the private sector will not provide some things at a reasonable cost because they need large spending or it is hard to collect money from users.",
+              "criterion": "Explains that the private sector will not provide some things cheaply, because they cost too much or money is hard to collect from users.",
               "isRequired": true,
               "lexical": "never",
               "followUp": "Why does the government build things like roads and railways instead of leaving them to private companies?",
@@ -2356,17 +2997,64 @@
           "checks": [
             {
               "id": "chk_eco2_electricity_support",
-              "criterion": "Gives the example of the government supplying electricity at rates small-scale industries can afford.",
+              "criterion": "States that the government gives electricity at low rates to small industries.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How does the government support small industries, farmers and poor consumers?"
+              "followUp": "How does the government support small industries, farmers and poor consumers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "low"
+                    ],
+                    [
+                      "small"
+                    ],
+                    [
+                      "rate"
+                    ],
+                    [
+                      "indust*"
+                    ],
+                    [
+                      "electr*"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             },
             {
               "id": "chk_eco2_fair_price",
-              "criterion": "Gives the example of the government buying wheat and rice at a fair price and selling it cheaper through ration shops, supporting both farmers and consumers.",
+              "criterion": "States that the government buys wheat and rice from farmers and sells it cheaply in ration shops.",
               "isRequired": false,
               "lexical": "never",
-              "followUp": "How does the government support small industries, farmers and poor consumers?"
+              "followUp": "How does the government support small industries, farmers and poor consumers?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "buy",
+                      "buie"
+                    ],
+                    [
+                      "rice"
+                    ],
+                    [
+                      "cheapl*"
+                    ],
+                    [
+                      "ration*"
+                    ],
+                    [
+                      "shop"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []
@@ -2389,10 +3077,30 @@
           "checks": [
             {
               "id": "chk_eco2_health_education_duty",
-              "criterion": "States that providing health and education for all (and safe drinking water, housing, nutrition) is a primary responsibility of the government.",
+              "criterion": "States that the government must provide basics such as health and education for everyone.",
               "isRequired": true,
               "lexical": "never",
-              "followUp": "Which services are mainly the government's responsibility to provide for everyone?"
+              "followUp": "Which services are mainly the government's responsibility to provide for everyone?",
+              "acceptedPhrasings": [
+                {
+                  "all": [
+                    [
+                      "govern*"
+                    ],
+                    [
+                      "must"
+                    ],
+                    [
+                      "provid*"
+                    ],
+                    [
+                      "basic"
+                    ]
+                  ],
+                  "lemma": true,
+                  "generated": true
+                }
+              ]
             }
           ],
           "misconceptionIds": []

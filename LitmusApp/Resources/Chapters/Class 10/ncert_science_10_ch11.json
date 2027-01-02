@@ -100,7 +100,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_ec_current",
-                    "criterion": "States that electric current is the flow of electric charge through a conductor, measured as the amount of charge flowing per unit time (rate of flow of charge).",
+                    "criterion": "States that electric current is the flow of charge, measured as the charge that flows in a unit of time.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -117,6 +117,27 @@
                           ],
                           [
                             "amount*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "flow"
+                          ],
+                          [
+                            "measur*"
+                          ],
+                          [
+                            "unit"
+                          ],
+                          [
+                            "curren*"
                           ]
                         ],
                         "lemma": true,
@@ -147,7 +168,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_ec_circuit",
-                    "criterion": "States that an electric circuit is a continuous closed path for current, that a switch makes a conducting link, and that breaking the circuit anywhere stops the current.",
+                    "criterion": "States that an electric circuit is a closed path for current, and the current stops if it is broken anywhere.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -289,7 +310,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_am_units",
-                    "criterion": "States that current I = Q/t, charge is measured in coulombs (about 6 × 10^18 electrons), and one ampere is a flow of one coulomb of charge per second.",
+                    "criterion": "States that current is the charge flowing in one second, and is measured in amperes.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -306,6 +327,28 @@
                           ],
                           [
                             "charge*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "flowin*"
+                          ],
+                          [
+                            "ampere*"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "second*"
                           ]
                         ],
                         "lemma": true,
@@ -436,7 +479,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pd_need",
-                    "criterion": "States that charges flow in a wire only if there is a potential difference (electric pressure difference) along it, like water needing a pressure difference to flow in a tube.",
+                    "criterion": "States that charge flows in a wire only when there is a potential difference, like water that needs a pressure difference.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -486,7 +529,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pd_cell",
-                    "criterion": "States that a cell's chemical action generates a potential difference across its terminals which sets charges in motion in a closed circuit, and the cell expends its stored chemical energy to maintain the current.",
+                    "criterion": "States that chemical action in a cell makes the potential difference that moves charges around the circuit.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -503,6 +546,27 @@
                           ],
                           [
                             "stored*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "potent*"
+                          ],
+                          [
+                            "action*"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "chemic*"
                           ]
                         ],
                         "lemma": true,
@@ -575,7 +639,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_vo_def",
-                    "criterion": "States that potential difference is the work done to move a unit charge between two points, and that one volt is one joule of work per coulomb of charge moved.",
+                    "criterion": "States that potential difference is the work done to move a unit charge from one point to another.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -592,6 +656,28 @@
                           ],
                           [
                             "joule"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "potent*"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "done"
+                          ],
+                          [
+                            "unit"
                           ]
                         ],
                         "lemma": true,
@@ -767,7 +853,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_ol_law",
-                    "criterion": "States Ohm's law: the potential difference across a metallic wire is directly proportional to the current through it, provided its temperature is constant, V = IR, with the constant R called resistance.",
+                    "criterion": "States Ohm's law: the current through a wire is proportional to the potential difference across it if the temperature stays the same, V = IR.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -789,6 +875,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "ohm"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "wire"
+                          ],
+                          [
+                            "potent*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -863,7 +972,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_rs_def",
-                    "criterion": "States that resistance is the property of a conductor to resist the flow of charge (electrons are restrained by atoms), with the SI unit ohm: 1 ohm is 1 volt per ampere.",
+                    "criterion": "States that resistance is how much a conductor opposes the flow of charge, and its unit is the ohm.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -882,6 +991,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "oppose*"
+                          ],
+                          [
+                            "ohm"
+                          ],
+                          [
+                            "charge*"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "flow"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -910,9 +1041,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_rs_effect",
-                    "criterion": "States that current is inversely proportional to resistance (doubling the resistance halves the current) and that a rheostat is used to change resistance and so regulate the current without changing the voltage source.",
+                    "criterion": "States that more resistance means less current, and a rheostat is used to change the resistance.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "rheost*"
+                          ],
+                          [
+                            "curren*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1134,9 +1289,29 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_rv_property",
-                    "criterion": "States that resistivity is a characteristic property of a material (unit ohm metre), very low for metals and alloys and very high for insulators like rubber and glass, and varies with temperature.",
+                    "criterion": "States that resistivity depends on the material: low for metals and high for insulators.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "high"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "insula*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1163,7 +1338,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_rv_uses",
-                    "criterion": "States that alloys have higher resistivity than their metals and do not oxidise readily when hot (so they are used in heaters), tungsten is used for bulb filaments, and copper and aluminium for transmission lines.",
+                    "criterion": "States a use based on resistivity, such as alloys in heaters, tungsten in bulbs or copper in wires.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -1247,7 +1422,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_sr_current",
-                    "criterion": "States that resistors joined end to end are in series and carry the same current through each resistor and in every part of the circuit.",
+                    "criterion": "States that resistors joined end to end are in series and the same current flows through each.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1271,6 +1446,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "joined*"
+                          ],
+                          [
+                            "flow"
+                          ],
+                          [
+                            "sery",
+                            "serie"
+                          ],
+                          [
+                            "resist*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1299,7 +1497,31 @@
                     "id": "chk_sci10c11_sr_voltage",
                     "criterion": "States that the total potential difference across resistors in series equals the sum of the potential differences across each resistor.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "sum"
+                          ],
+                          [
+                            "sery",
+                            "serie"
+                          ],
+                          [
+                            "potent*"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "total"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1322,7 +1544,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_sr_resistance",
-                    "criterion": "States that the equivalent resistance of resistors in series is the sum of the individual resistances, greater than any individual resistance.",
+                    "criterion": "States that in series the total resistance is the sum of all the resistances.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1420,7 +1642,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pl_voltage",
-                    "criterion": "States that resistors connected between the same two points are in parallel, and the potential difference across each resistor equals the potential difference across the whole combination.",
+                    "criterion": "States that resistors in parallel are joined between the same two points, so each has the same potential difference.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1437,6 +1659,28 @@
                           ],
                           [
                             "across*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "same"
+                          ],
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "joined*"
+                          ],
+                          [
+                            "potent*"
+                          ],
+                          [
+                            "parall*"
                           ]
                         ],
                         "lemma": true,
@@ -1466,7 +1710,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pl_current",
-                    "criterion": "States that the total current in a parallel combination equals the sum of the currents through each branch, each branch current being V/R.",
+                    "criterion": "States that in parallel the total current is the sum of the currents in the branches.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1483,6 +1727,27 @@
                           ],
                           [
                             "curren*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "parall*"
+                          ],
+                          [
+                            "total"
+                          ],
+                          [
+                            "curren*"
+                          ],
+                          [
+                            "sum"
+                          ],
+                          [
+                            "branch*"
                           ]
                         ],
                         "lemma": true,
@@ -1511,7 +1776,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pl_resistance",
-                    "criterion": "States that for resistors in parallel the reciprocal of the equivalent resistance equals the sum of the reciprocals of the individual resistances.",
+                    "criterion": "States that in parallel one over the total resistance is the sum of one over each resistance.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1533,6 +1798,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "sum"
+                          ],
+                          [
+                            "parall*"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "total"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1606,9 +1894,34 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_dm_series",
-                    "criterion": "States the disadvantages of a series circuit: the same current flows through all (unsuitable for appliances needing widely different currents), and if one component fails the circuit breaks and none works.",
+                    "criterion": "States a problem of a series circuit: if one thing fails everything stops, or all get the same current although they need different currents.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "same"
+                          ],
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "fail"
+                          ],
+                          [
+                            "everyt*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1635,7 +1948,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_dm_parallel",
-                    "criterion": "States that in a parallel circuit the current divides among the gadgets and the total resistance decreases, which helps when each gadget has a different resistance and needs a different current.",
+                    "criterion": "States that in a parallel circuit the current divides, so each appliance can get the current it needs.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1646,6 +1959,27 @@
                           ],
                           [
                             "resist*"
+                          ],
+                          [
+                            "curren*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "applia*"
+                          ],
+                          [
+                            "parall*"
+                          ],
+                          [
+                            "divide*"
                           ],
                           [
                             "curren*"
@@ -1729,9 +2063,32 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_jh_effect",
-                    "criterion": "States that the source's energy maintaining a current is partly useful work and partly heat, and that in a purely resistive circuit it is entirely dissipated as heat, which is the heating effect of electric current.",
+                    "criterion": "States that when current flows through a resistor its energy turns into heat; this is the heating effect of current.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "turn"
+                          ],
+                          [
+                            "heatin*"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "flow"
+                          ],
+                          [
+                            "effect*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1755,9 +2112,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_jh_law",
-                    "criterion": "States Joule's law of heating: heat H = I²Rt is directly proportional to the square of the current for a given resistance, to the resistance for a given current and to the time the current flows.",
+                    "criterion": "States that the heat made depends on the square of the current, the resistance and the time, H = I²Rt.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "square*"
+                          ],
+                          [
+                            "resist*"
+                          ],
+                          [
+                            "time"
+                          ],
+                          [
+                            "heat"
+                          ],
+                          [
+                            "curren*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1846,7 +2227,30 @@
                     "id": "chk_sci10c11_ap_devices",
                     "criterion": "States that heat generation in a conductor is inevitable (often undesirable) but is used in devices such as the electric iron, toaster, oven, kettle and heater.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "inevit*"
+                          ],
+                          [
+                            "device*"
+                          ],
+                          [
+                            "undesi*"
+                          ],
+                          [
+                            "heat"
+                          ],
+                          [
+                            "conduc*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1873,7 +2277,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_ap_bulb",
-                    "criterion": "States that a bulb filament must stay very hot to emit light without melting, so it is made of high-melting-point tungsten and the bulb is filled with inactive nitrogen and argon to prolong its life.",
+                    "criterion": "States that a bulb filament is made of tungsten because it gets very hot without melting.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1921,7 +2325,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_ap_fuse",
-                    "criterion": "States that a fuse, placed in series with the device, melts when a current larger than its rating flows, breaking the circuit and protecting the appliance.",
+                    "criterion": "States that a fuse melts when the current is too large, which breaks the circuit and saves the appliance.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1943,6 +2347,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "large"
+                          ],
+                          [
+                            "fuse"
+                          ],
+                          [
+                            "circui*"
+                          ],
+                          [
+                            "applia*"
+                          ],
+                          [
+                            "save"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2029,9 +2455,33 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pe_power",
-                    "criterion": "States that electric power is the rate at which electric energy is consumed, its SI unit is the watt (1 A at 1 V), and the larger kilowatt is 1000 watts.",
+                    "criterion": "States that electric power is how fast electrical energy is used, and its unit is the watt.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fast"
+                          ],
+                          [
+                            "watt"
+                          ],
+                          [
+                            "unit"
+                          ],
+                          [
+                            "energy*",
+                            "energie"
+                          ],
+                          [
+                            "power"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2057,7 +2507,7 @@
                 "checks": [
                   {
                     "id": "chk_sci10c11_pe_energy",
-                    "criterion": "States that electrical energy is power × time, with units watt hour and the commercial kilowatt hour (a 'unit', 3.6 × 10^6 J), and that we pay for energy used, not for electrons consumed.",
+                    "criterion": "States that electrical energy is power multiplied by time, and its unit for sale is the kilowatt hour.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2079,6 +2529,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "multip*"
+                          ],
+                          [
+                            "kilowa*"
+                          ],
+                          [
+                            "sale"
+                          ],
+                          [
+                            "hour"
+                          ],
+                          [
+                            "unit"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }

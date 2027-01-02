@@ -90,13 +90,36 @@
                 "checks": [
                   {
                     "id": "chk_hist2_col_linked",
-                    "criterion": "States that the growth of modern nationalism in colonies like India is intimately connected to the anti-colonial movement.",
+                    "criterion": "States that nationalism in India grew out of the fight against colonial rule.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "fight"
+                          ],
+                          [
+                            "grew"
+                          ],
+                          [
+                            "coloni*"
+                          ],
+                          [
+                            "agains*"
+                          ],
+                          [
+                            "rule"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_col_bond",
-                    "criterion": "States that the sense of being oppressed under colonialism provided a shared bond that tied different groups together.",
+                    "criterion": "States that being oppressed by colonial rule joined different groups together.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -113,6 +136,27 @@
                           ],
                           [
                             "sense"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "oppres*"
+                          ],
+                          [
+                            "joined*"
+                          ],
+                          [
+                            "coloni*"
+                          ],
+                          [
+                            "togeth*"
+                          ],
+                          [
+                            "rule"
                           ]
                         ],
                         "lemma": true,
@@ -141,7 +185,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_col_differ",
-                    "criterion": "States that each class and group felt colonialism differently and their notions of freedom were not always the same.",
+                    "criterion": "States that each group felt colonial rule in a different way, so freedom did not mean the same to all.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -246,7 +290,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_war_spend",
-                    "criterion": "States that the war led to a huge increase in defence expenditure financed by war loans and increasing taxes, with customs duties raised and income tax introduced.",
+                    "criterion": "States that the war raised defence spending, which was paid for by loans and higher taxes.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -263,6 +307,28 @@
                           ],
                           [
                             "defenc*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "higher*"
+                          ],
+                          [
+                            "spendi*"
+                          ],
+                          [
+                            "paid"
+                          ],
+                          [
+                            "tax",
+                            "taxe"
+                          ],
+                          [
+                            "raised*"
                           ]
                         ],
                         "lemma": true,
@@ -292,7 +358,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_war_prices",
-                    "criterion": "States that prices doubled between 1913 and 1918, causing extreme hardship for the common people.",
+                    "criterion": "States that prices doubled during the war, which was very hard for common people.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -309,6 +375,27 @@
                           ],
                           [
                             "extrem*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "double*"
+                          ],
+                          [
+                            "hard"
+                          ],
+                          [
+                            "war"
+                          ],
+                          [
+                            "price"
+                          ],
+                          [
+                            "common*"
                           ]
                         ],
                         "lemma": true,
@@ -414,7 +501,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_sat_origin",
-                    "criterion": "States that Gandhi returned to India in January 1915 from South Africa, where he had fought a racist regime with a novel method of mass agitation he called satyagraha.",
+                    "criterion": "States that Gandhi came back from South Africa, where he had already used satyagraha against a racist government.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -431,6 +518,27 @@
                           ],
                           [
                             "novel"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "africa*"
+                          ],
+                          [
+                            "racist*"
+                          ],
+                          [
+                            "satyag*"
+                          ],
+                          [
+                            "alread*"
+                          ],
+                          [
+                            "gandhi*"
                           ]
                         ],
                         "lemma": true,
@@ -460,7 +568,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_sat_idea",
-                    "criterion": "States that satyagraha emphasised the power of truth and that, if the cause was true and against injustice, physical force was not necessary to fight the oppressor.",
+                    "criterion": "States that satyagraha relies on truth, and that no physical force is needed if the cause is just.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -488,7 +596,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_sat_nonviolence",
-                    "criterion": "States that a satyagrahi could win through non-violence by appealing to the conscience of the oppressor, without vengeance or aggression.",
+                    "criterion": "States that a satyagrahi wins without violence by touching the conscience of the oppressor.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -522,13 +630,53 @@
                     "id": "chk_hist2_sat_champaran",
                     "criterion": "States that in 1917 Gandhi went to Champaran in Bihar to inspire peasants against the oppressive plantation system.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1917"
+                          ],
+                          [
+                            "champa*"
+                          ],
+                          [
+                            "inspir*"
+                          ],
+                          [
+                            "oppres*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_sat_ahmedabad",
                     "criterion": "States that in 1918 he organised a satyagraha among cotton mill workers in Ahmedabad.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1918"
+                          ],
+                          [
+                            "ahmeda*"
+                          ],
+                          [
+                            "satyag*"
+                          ],
+                          [
+                            "mill"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_sat_kheda",
@@ -612,7 +760,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_row_act",
-                    "criterion": "States that the Rowlatt Act gave the government enormous powers to repress political activities and detain political prisoners without trial for two years.",
+                    "criterion": "States that the Rowlatt Act let the government jail political prisoners without trial for two years.",
                     "isRequired": true,
                     "lexical": "never"
                   },
@@ -645,13 +793,59 @@
                     "id": "chk_hist2_row_hartal",
                     "criterion": "States that Gandhi planned non-violent civil disobedience starting with a hartal on 6 April.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "6"
+                          ],
+                          [
+                            "hartal*"
+                          ],
+                          [
+                            "planne*"
+                          ],
+                          [
+                            "april"
+                          ],
+                          [
+                            "disobe*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_row_amritsar",
                     "criterion": "States that on 10 April police in Amritsar fired on a peaceful procession, martial law was imposed and General Dyer took command.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "10"
+                          ],
+                          [
+                            "fired"
+                          ],
+                          [
+                            "martia*"
+                          ],
+                          [
+                            "dyer"
+                          ],
+                          [
+                            "amrits*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -676,7 +870,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_row_jallianwala",
-                    "criterion": "States that on 13 April at Jallianwala Bagh Dyer blocked the exit points and opened fire on the crowd, killing hundreds.",
+                    "criterion": "States that at Jallianwala Bagh Dyer blocked the exits and fired on the crowd, killing hundreds.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -698,12 +892,34 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "jallia*"
+                          ],
+                          [
+                            "fired"
+                          ],
+                          [
+                            "killin*"
+                          ],
+                          [
+                            "dyer"
+                          ],
+                          [
+                            "blocke*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   },
                   {
                     "id": "chk_hist2_row_object",
-                    "criterion": "States that Dyer's object was to produce a moral effect, creating a feeling of terror and awe among satyagrahis.",
+                    "criterion": "States that Dyer wanted to create terror among the people.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -725,6 +941,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "dyer"
+                          ],
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "create*"
+                          ],
+                          [
+                            "terror*"
+                          ],
+                          [
+                            "among"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -844,7 +1082,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_khil_broad",
-                    "criterion": "States that the Rowlatt satyagraha was limited mostly to cities and towns, so Gandhi wanted a more broad-based movement.",
+                    "criterion": "States that the Rowlatt satyagraha was mostly in cities and towns, so Gandhi wanted a bigger movement.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -870,9 +1108,32 @@
                   },
                   {
                     "id": "chk_hist2_khil_unity",
-                    "criterion": "States that Gandhi believed such a movement needed Hindus and Muslims closer together and took up the Khilafat issue as a way to do this.",
+                    "criterion": "States that Gandhi took up the Khilafat issue to bring Hindus and Muslims together.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "khilaf*"
+                          ],
+                          [
+                            "muslim*"
+                          ],
+                          [
+                            "hindu"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "bring"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -896,7 +1157,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_khil_cause",
-                    "criterion": "States that after the defeat of Ottoman Turkey there were rumours of a harsh peace treaty on the Ottoman emperor, the Khalifa, the spiritual head of the Islamic world.",
+                    "criterion": "States that after Turkey lost the war people feared a harsh treaty would be forced on the Khalifa, the head of the Islamic world.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -913,6 +1174,29 @@
                           ],
                           [
                             "ottoma*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "after"
+                          ],
+                          [
+                            "khalif*"
+                          ],
+                          [
+                            "islami*"
+                          ],
+                          [
+                            "turkey*",
+                            "turkeie"
+                          ],
+                          [
+                            "harsh",
+                            "harshe"
                           ]
                         ],
                         "lemma": true,
@@ -1029,7 +1313,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_nc_idea",
-                    "criterion": "States that Gandhi declared in Hind Swaraj that British rule survived only because of Indians' cooperation, so refusal would make it collapse and bring swaraj.",
+                    "criterion": "States that Gandhi said British rule lasted only because Indians cooperated, and would end if they refused.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1046,6 +1330,28 @@
                           ],
                           [
                             "cooper*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "lasted*"
+                          ],
+                          [
+                            "cooper*"
+                          ],
+                          [
+                            "refuse*"
+                          ],
+                          [
+                            "said"
                           ]
                         ],
                         "lemma": true,
@@ -1076,7 +1382,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_nc_stages",
-                    "criterion": "States that the movement was to begin with surrender of titles and a boycott of things such as government services, courts, councils, schools and foreign goods.",
+                    "criterion": "States that people were to give up titles and boycott things such as government schools, courts, councils or foreign goods.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1230,7 +1536,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_town_began",
-                    "criterion": "States that the Non-Cooperation-Khilafat Movement began in January 1921 with various social groups, each with its own aspirations.",
+                    "criterion": "States that different social groups joined the movement, each with its own hopes.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1247,6 +1553,27 @@
                           ],
                           [
                             "cooper*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "joined*"
+                          ],
+                          [
+                            "hope"
+                          ],
+                          [
+                            "social*"
+                          ],
+                          [
+                            "group"
+                          ],
+                          [
+                            "moveme*"
                           ]
                         ],
                         "lemma": true,
@@ -1282,7 +1609,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_town_middle",
-                    "criterion": "States that the movement started with middle-class participation, with students leaving government schools, teachers resigning and lawyers giving up practice.",
+                    "criterion": "States that in towns students left government schools, teachers resigned or lawyers stopped going to court.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1379,13 +1706,13 @@
                 "checks": [
                   {
                     "id": "chk_hist2_town_khadi",
-                    "criterion": "States that khadi cloth was often more expensive than mill cloth and poor people could not afford it.",
+                    "criterion": "States that khadi cost more than mill cloth, so poor people could not buy it.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_hist2_town_slow",
-                    "criterion": "States that alternative Indian institutions were slow to come up, so students, teachers and lawyers trickled back to government schools and courts.",
+                    "criterion": "States that there were not enough Indian schools and courts, so people slowly went back to the government ones.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1470,7 +1797,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_awadh_spread",
-                    "criterion": "States that the Non-Cooperation Movement spread from the cities to the countryside, drawing in the struggles of peasants and tribals.",
+                    "criterion": "States that the Non-Cooperation movement spread from cities to villages, with peasants and tribals joining.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1484,6 +1811,27 @@
                           ],
                           [
                             "peasan*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "cooper*"
+                          ],
+                          [
+                            "peasan*"
+                          ],
+                          [
+                            "joinin*"
+                          ],
+                          [
+                            "tribal*"
+                          ],
+                          [
+                            "spread*"
                           ]
                         ],
                         "lemma": true,
@@ -1519,7 +1867,7 @@
                   },
                   {
                     "id": "chk_hist2_awadh_cause",
-                    "criterion": "States that the movement was against talukdars and landlords who demanded exorbitantly high rents and cesses and forced peasants to do begar.",
+                    "criterion": "States that the peasants of Awadh were against landlords who took very high rents and made them work without pay.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1566,7 +1914,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_awadh_demands",
-                    "criterion": "States that the peasants demanded reduction of revenue, abolition of begar and social boycott of oppressive landlords.",
+                    "criterion": "States that the peasants wanted lower revenue, an end to begar or a boycott of cruel landlords.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1583,6 +1931,28 @@
                           ],
                           [
                             "reduct*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "lower"
+                          ],
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "cruel"
+                          ],
+                          [
+                            "begar",
+                            "a"
+                          ],
+                          [
+                            "landlo*"
                           ]
                         ],
                         "lemma": true,
@@ -1618,7 +1988,30 @@
                     "id": "chk_hist2_awadh_sabha",
                     "criterion": "States that the Oudh Kisan Sabha was set up headed by Nehru and Baba Ramchandra and the Congress tried to integrate the Awadh struggle into the wider movement.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "oudh"
+                          ],
+                          [
+                            "ramcha*"
+                          ],
+                          [
+                            "awadh"
+                          ],
+                          [
+                            "kisan"
+                          ],
+                          [
+                            "headed*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1642,7 +2035,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_awadh_unhappy",
-                    "criterion": "States that the peasant movement developed in forms the Congress leadership was unhappy with, with houses of talukdars and merchants attacked, bazaars looted and grain hoards taken over.",
+                    "criterion": "States that the peasant movement turned violent, for example houses were attacked or bazaars looted, which the Congress did not like.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1742,7 +2135,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_gudem_guerrilla",
-                    "criterion": "States that in the Gudem Hills of Andhra Pradesh a militant guerrilla movement spread in the early 1920s, which the Congress could not approve.",
+                    "criterion": "States that in the Gudem Hills people fought a guerrilla war, which the Congress did not approve.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1768,7 +2161,7 @@
                   },
                   {
                     "id": "chk_hist2_gudem_forests",
-                    "criterion": "States that the colonial government had closed large forest areas, preventing people from grazing cattle or collecting fuelwood and fruits.",
+                    "criterion": "States that the government closed the forests, so people could not graze cattle or collect wood and fruit.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1814,9 +2207,32 @@
                 "checks": [
                   {
                     "id": "chk_hist2_gudem_cause",
-                    "criterion": "States that livelihoods were affected and traditional rights denied, and that forced begar for road building made the hill people revolt.",
+                    "criterion": "States that the hill people revolted because they lost their livelihood and rights, or were forced to do begar on roads.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "revolt*"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "begar"
+                          ],
+                          [
+                            "forced*"
+                          ],
+                          [
+                            "hill"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -1846,9 +2262,34 @@
                   },
                   {
                     "id": "chk_hist2_gudem_force",
-                    "criterion": "States that Raju asserted India could be liberated only by the use of force, not non-violence.",
+                    "criterion": "States that Raju said India could be free only by using force.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "only",
+                            "onlie"
+                          ],
+                          [
+                            "raju"
+                          ],
+                          [
+                            "said"
+                          ],
+                          [
+                            "free"
+                          ],
+                          [
+                            "could"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -1941,7 +2382,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_plant_meaning",
-                    "criterion": "States that for plantation workers in Assam freedom meant the right to move freely in and out of the confined space and keep a link with their villages.",
+                    "criterion": "States that for plantation workers in Assam freedom meant being able to move in and out freely and stay in touch with their villages.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1958,6 +2399,30 @@
                           ],
                           [
                             "assam"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "assam"
+                          ],
+                          [
+                            "freely*",
+                            "freelie"
+                          ],
+                          [
+                            "touch",
+                            "touche"
+                          ],
+                          [
+                            "stay",
+                            "staie"
+                          ],
+                          [
+                            "meant"
                           ]
                         ],
                         "lemma": true,
@@ -1986,7 +2451,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_plant_act",
-                    "criterion": "States that under the Inland Emigration Act of 1859 workers could not leave the tea gardens without permission, which was rarely given.",
+                    "criterion": "States that plantation workers could not leave the tea gardens without permission.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2033,13 +2498,38 @@
                 "checks": [
                   {
                     "id": "chk_hist2_plant_left",
-                    "criterion": "States that thousands of workers defied the authorities and left the plantations for home, believing Gandhi Raj was coming and they would get land in their villages.",
+                    "criterion": "States that thousands of workers left the plantations for home, believing Gandhi Raj was coming or they would get land.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "planta*"
+                          ],
+                          [
+                            "coming*",
+                            "they",
+                            "theie"
+                          ],
+                          [
+                            "raj"
+                          ],
+                          [
+                            "believ*"
+                          ],
+                          [
+                            "thousa*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_plant_beaten",
-                    "criterion": "States that they never reached their destination: stranded by a railway and steamer strike, they were caught by the police and brutally beaten.",
+                    "criterion": "States that the plantation workers never reached home: they were stuck because of a strike and were beaten by the police.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2143,9 +2633,33 @@
                 "checks": [
                   {
                     "id": "chk_hist2_cc_incident",
-                    "criterion": "States that at Chauri Chaura a peaceful demonstration turned into a violent clash with the police and Gandhi called a halt to the movement.",
+                    "criterion": "States that at Chauri Chaura the protest turned into a violent clash with the police, so Gandhi stopped the movement.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "chauri*"
+                          ],
+                          [
+                            "stoppe*"
+                          ],
+                          [
+                            "chaura*"
+                          ],
+                          [
+                            "clash",
+                            "clashe"
+                          ],
+                          [
+                            "protes*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2169,7 +2683,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_cc_withdraw",
-                    "criterion": "States that in February 1922 Gandhi withdrew the movement because it was turning violent in many places and satyagrahis needed proper training before mass struggles.",
+                    "criterion": "States that Gandhi stopped the movement because it was becoming violent and people needed more training first.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2191,6 +2705,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "more"
+                          ],
+                          [
+                            "first"
+                          ],
+                          [
+                            "stoppe*"
+                          ],
+                          [
+                            "becomi*"
+                          ],
+                          [
+                            "traini*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2220,7 +2756,31 @@
                     "id": "chk_hist2_cc_swaraj_party",
                     "criterion": "States that C. R. Das and Motilal Nehru formed the Swaraj Party to argue for a return to council politics.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "das",
+                            "dase"
+                          ],
+                          [
+                            "argue"
+                          ],
+                          [
+                            "motila*"
+                          ],
+                          [
+                            "nehru"
+                          ],
+                          [
+                            "swaraj*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_cc_radicals",
@@ -2232,7 +2792,30 @@
                     "id": "chk_hist2_cc_councils",
                     "criterion": "States that some Congress leaders tired of mass struggles wanted to participate in provincial council elections under the Government of India Act of 1919.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1919"
+                          ],
+                          [
+                            "tired"
+                          ],
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "provin*"
+                          ],
+                          [
+                            "counci*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2315,7 +2898,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_dep_prices",
-                    "criterion": "States that the worldwide economic depression made agricultural prices fall from 1926 and collapse after 1930.",
+                    "criterion": "States that the Depression made the prices of crops fall sharply.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2336,12 +2919,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "depres*"
+                          ],
+                          [
+                            "price"
+                          ],
+                          [
+                            "crop"
+                          ],
+                          [
+                            "fall"
+                          ],
+                          [
+                            "sharpl*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist2_dep_turmoil",
-                    "criterion": "States that peasants found it difficult to sell harvests and pay revenue, and by 1930 the countryside was in turmoil.",
+                    "criterion": "States that peasants could not sell their crops and pay the revenue, so there was unrest in villages.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2373,9 +2977,33 @@
                   },
                   {
                     "id": "chk_hist2_simon_protest",
-                    "criterion": "States that it was greeted in 1928 with the slogan 'Go back Simon' and all parties including the Congress and Muslim League took part in the demonstrations.",
+                    "criterion": "States that the Simon Commission was met with 'Go back Simon' protests, in which all the parties took part.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "simon"
+                          ],
+                          [
+                            "took"
+                          ],
+                          [
+                            "met"
+                          ],
+                          [
+                            "protes*"
+                          ],
+                          [
+                            "commis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -2427,7 +3055,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_lahore_demand",
-                    "criterion": "States that in December 1929 the Lahore Congress under Jawaharlal Nehru formalised the demand of Purna Swaraj or full independence.",
+                    "criterion": "States that in December 1929 the Lahore Congress demanded Purna Swaraj, or full independence.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2444,6 +3072,28 @@
                           ],
                           [
                             "jawaha*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "1929"
+                          ],
+                          [
+                            "purna"
+                          ],
+                          [
+                            "lahore*"
+                          ],
+                          [
+                            "decemb*"
+                          ],
+                          [
+                            "swaraj*",
+                            "full"
                           ]
                         ],
                         "lemma": true,
@@ -2618,7 +3268,7 @@
                   },
                   {
                     "id": "chk_hist2_salt_oppressive",
-                    "criterion": "States that the tax on salt and the government monopoly over its production revealed the most oppressive face of British rule.",
+                    "criterion": "States that the salt tax and the government's control of salt showed how cruel British rule was.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2640,6 +3290,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "tax",
+                            "taxe"
+                          ],
+                          [
+                            "cruel"
+                          ],
+                          [
+                            "showed*"
+                          ],
+                          [
+                            "salt"
+                          ],
+                          [
+                            "britis*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -2667,13 +3340,13 @@
                 "checks": [
                   {
                     "id": "chk_hist2_salt_ultimatum",
-                    "criterion": "States that the letter was an ultimatum: if the demands were not fulfilled by 11 March, the Congress would launch a civil disobedience campaign.",
+                    "criterion": "States that Gandhi's letter was a warning: if the demands were not met the Congress would start civil disobedience.",
                     "isRequired": true,
                     "lexical": "never"
                   },
                   {
                     "id": "chk_hist2_salt_march",
-                    "criterion": "States that because Irwin was unwilling to negotiate, Gandhi started the salt march with 78 trusted volunteers.",
+                    "criterion": "States that the Viceroy did not agree, so Gandhi started the salt march with 78 volunteers.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2822,7 +3495,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_cd_diff",
-                    "criterion": "States that in Civil Disobedience people were asked not only to refuse cooperation, as in 1921-22, but also to break colonial laws.",
+                    "criterion": "States that in Civil Disobedience people were asked to break colonial laws and not only to refuse cooperation.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -2850,21 +3523,88 @@
                 "checks": [
                   {
                     "id": "chk_hist2_cd_forms",
-                    "criterion": "States that thousands broke the salt law, manufactured salt and demonstrated at government salt factories.",
+                    "criterion": "States that people broke the salt law and made salt.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "broke"
+                          ],
+                          [
+                            "salt"
+                          ],
+                          [
+                            "law"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_cd_boycott",
-                    "criterion": "States that foreign cloth was boycotted and liquor shops picketed.",
+                    "criterion": "States that people boycotted foreign cloth or protested at liquor shops.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "boycot*"
+                          ],
+                          [
+                            "foreig*"
+                          ],
+                          [
+                            "cloth",
+                            "protes*"
+                          ],
+                          [
+                            "liquor*"
+                          ],
+                          [
+                            "shop"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_cd_taxes",
-                    "criterion": "States that peasants refused to pay revenue and chaukidari taxes, village officials resigned and forest people violated forest laws.",
+                    "criterion": "States that peasants refused to pay taxes, or forest people broke forest laws.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "broke"
+                          ],
+                          [
+                            "refuse*"
+                          ],
+                          [
+                            "pay",
+                            "paie"
+                          ],
+                          [
+                            "tax",
+                            "taxe",
+                            "forest*"
+                          ],
+                          [
+                            "peasan*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2889,13 +3629,57 @@
                     "id": "chk_hist2_cd_arrests",
                     "criterion": "States that the government arrested Congress leaders one by one, leading to clashes at Peshawar after Abdul Ghaffar Khan's arrest and attacks by workers at Sholapur after Gandhi's arrest.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "after"
+                          ],
+                          [
+                            "arrest*"
+                          ],
+                          [
+                            "peshaw*"
+                          ],
+                          [
+                            "sholap*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_cd_repression",
                     "criterion": "States that a frightened government responded with brutal repression and about 100,000 people were arrested.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "100"
+                          ],
+                          [
+                            "000"
+                          ],
+                          [
+                            "fright*"
+                          ],
+                          [
+                            "arrest*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -2919,7 +3703,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_cd_pact",
-                    "criterion": "States that in the Gandhi-Irwin Pact of 5 March 1931 Gandhi agreed to attend the Round Table Conference in London and the government agreed to release political prisoners.",
+                    "criterion": "States that Gandhi agreed to go to the Round Table Conference and the government agreed to release political prisoners.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -2936,6 +3720,27 @@
                           ],
                           [
                             "london*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "agreed*"
+                          ],
+                          [
+                            "prison*"
+                          ],
+                          [
+                            "confer*"
+                          ],
+                          [
+                            "round"
+                          ],
+                          [
+                            "table"
                           ]
                         ],
                         "lemma": true,
@@ -2973,7 +3778,30 @@
                     "id": "chk_hist2_cd_end",
                     "criterion": "States that Gandhi relaunched the movement, which continued for over a year but lost momentum by 1934.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1934"
+                          ],
+                          [
+                            "relaun*"
+                          ],
+                          [
+                            "contin*"
+                          ],
+                          [
+                            "moment*"
+                          ],
+                          [
+                            "lost"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3067,7 +3895,7 @@
                   },
                   {
                     "id": "chk_hist2_rich_hit",
-                    "criterion": "States that as producers of commercial crops they were hard hit by the trade depression and falling prices and could not pay the government's revenue demand.",
+                    "criterion": "States that rich peasants were hurt by falling prices and could not pay the revenue.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3119,7 +3947,7 @@
                   },
                   {
                     "id": "chk_hist2_rich_disappointed",
-                    "criterion": "States that they were disappointed when the movement was called off in 1931 without the revenue rates being revised, so many refused to participate when it restarted in 1932.",
+                    "criterion": "States that rich peasants were disappointed because the movement was called off without lowering the revenue, so many did not join again.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3145,7 +3973,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_poor_rent",
-                    "criterion": "States that the poorer peasantry were small tenants who wanted the unpaid rent to landlords remitted.",
+                    "criterion": "States that poor peasants wanted their unpaid rent to be cancelled.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3166,12 +3994,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "unpaid*"
+                          ],
+                          [
+                            "cancel*"
+                          ],
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "rent"
+                          ],
+                          [
+                            "peasan*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist2_poor_congress",
-                    "criterion": "States that the Congress, apprehensive of upsetting rich peasants and landlords, was unwilling to support 'no rent' campaigns in most places.",
+                    "criterion": "States that the Congress did not support no rent campaigns because rich peasants and landlords would be upset.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3250,7 +4099,7 @@
                   },
                   {
                     "id": "chk_hist2_biz_aims",
-                    "criterion": "States that they reacted against colonial policies restricting business and wanted protection against imports and a rupee-sterling ratio discouraging imports.",
+                    "criterion": "States that businessmen wanted protection from imports and were against colonial rules on business.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3267,6 +4116,27 @@
                           ],
                           [
                             "rupee"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "coloni*"
+                          ],
+                          [
+                            "busine*"
+                          ],
+                          [
+                            "agains*"
+                          ],
+                          [
+                            "rule"
                           ]
                         ],
                         "lemma": true,
@@ -3303,7 +4173,30 @@
                     "id": "chk_hist2_biz_support",
                     "criterion": "States that industrialists attacked colonial control over the economy and supported Civil Disobedience when it was first launched.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "first"
+                          ],
+                          [
+                            "attack*"
+                          ],
+                          [
+                            "disobe*"
+                          ],
+                          [
+                            "launch*"
+                          ],
+                          [
+                            "civil"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -3353,7 +4246,7 @@
                   },
                   {
                     "id": "chk_hist2_biz_fear",
-                    "criterion": "States that after the failure of the Round Table Conference businessmen feared militant activities, prolonged disruption of business and the growing influence of socialism.",
+                    "criterion": "States that businessmen stopped supporting it because they feared violence, loss of business or the spread of socialism.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3370,6 +4263,28 @@
                           ],
                           [
                             "milita*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "stoppe*"
+                          ],
+                          [
+                            "feared*"
+                          ],
+                          [
+                            "loss",
+                            "losse"
+                          ],
+                          [
+                            "violen*"
+                          ],
+                          [
+                            "busine*"
                           ]
                         ],
                         "lemma": true,
@@ -3399,7 +4314,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_work_aloof",
-                    "criterion": "States that industrial workers did not participate in large numbers except in the Nagpur region, staying aloof as industrialists came closer to the Congress.",
+                    "criterion": "States that most industrial workers did not join the movement, except in Nagpur.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3511,7 +4426,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_women_role",
-                    "criterion": "States that women took part on a large scale, for example by joining protest marches, making salt, picketing foreign cloth and liquor shops or going to jail.",
+                    "criterion": "States that many women took part, for example by marching, making salt, picketing shops or going to jail.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3610,7 +4525,7 @@
                   },
                   {
                     "id": "chk_hist2_women_symbolic",
-                    "criterion": "States that the Congress was reluctant to let women hold positions of authority and wanted only their symbolic presence.",
+                    "criterion": "States that the Congress did not want to give women positions of power.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -3683,7 +4598,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_dalit_ignored",
-                    "criterion": "States that the Congress had long ignored the dalits for fear of offending the sanatanis, the conservative high-caste Hindus.",
+                    "criterion": "States that the Congress ignored the dalits because it did not want to offend high-caste Hindus.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3754,7 +4669,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_dalit_demand",
-                    "criterion": "States that many dalit leaders demanded reserved seats in educational institutions and a separate electorate, believing political empowerment would resolve their social disabilities.",
+                    "criterion": "States that many dalit leaders wanted reserved seats or separate electorates, because they believed political power would solve their problems.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3807,7 +4722,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_dalit_ambedkar",
-                    "criterion": "States that Ambedkar, who organised the Depressed Classes Association in 1930, clashed with Gandhi at the second Round Table Conference by demanding separate electorates for dalits.",
+                    "criterion": "States that Ambedkar wanted separate electorates for dalits and clashed with Gandhi over it.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3828,12 +4743,33 @@
                         ],
                         "lemma": true,
                         "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "clashe*"
+                          ],
+                          [
+                            "dalit"
+                          ],
+                          [
+                            "ambedk*"
+                          ],
+                          [
+                            "electo*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
                       }
                     ]
                   },
                   {
                     "id": "chk_hist2_dalit_fast",
-                    "criterion": "States that when the British conceded, Gandhi began a fast unto death, believing separate electorates would slow down dalits' integration into society.",
+                    "criterion": "States that Gandhi fasted because he thought separate electorates would keep dalits apart from society.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3850,6 +4786,27 @@
                           ],
                           [
                             "integr*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "fasted*"
+                          ],
+                          [
+                            "dalit"
+                          ],
+                          [
+                            "electo*"
+                          ],
+                          [
+                            "apart"
+                          ],
+                          [
+                            "keep"
                           ]
                         ],
                         "lemma": true,
@@ -3879,7 +4836,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_dalit_poona",
-                    "criterion": "States that the Poona Pact of September 1932 gave the Depressed Classes reserved seats in provincial and central legislative councils but to be voted in by the general electorate.",
+                    "criterion": "States that the Poona Pact gave the Depressed Classes reserved seats, but everyone in the general electorate would vote for them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -3901,6 +4858,28 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "poona"
+                          ],
+                          [
+                            "electo*"
+                          ],
+                          [
+                            "pact"
+                          ],
+                          [
+                            "depres*"
+                          ],
+                          [
+                            "seat"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -3982,7 +4961,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_mus_alienated",
-                    "criterion": "States that after the decline of the Non-Cooperation-Khilafat Movement a large section of Muslims felt alienated from the Congress.",
+                    "criterion": "States that many Muslims began to feel that the Congress was not for them.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4033,7 +5012,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_mus_riots",
-                    "criterion": "States that religious processions with militant fervour provoked communal clashes and riots, and every riot deepened the distance between the communities.",
+                    "criterion": "States that religious processions led to riots, and each riot pushed the two communities further apart.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4051,6 +5030,28 @@
                           [
                             "clash",
                             "clashe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "two",
+                            "2"
+                          ],
+                          [
+                            "riot"
+                          ],
+                          [
+                            "pushed*"
+                          ],
+                          [
+                            "apart"
+                          ],
+                          [
+                            "furthe*"
                           ]
                         ],
                         "lemma": true,
@@ -4124,13 +5125,59 @@
                     "id": "chk_hist2_mus_jinnah",
                     "criterion": "States that Jinnah was willing to give up separate electorates if Muslims were assured reserved seats in the Central Assembly and proportional representation in Bengal and Punjab.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "jinnah*"
+                          ],
+                          [
+                            "propor*"
+                          ],
+                          [
+                            "punjab*"
+                          ],
+                          [
+                            "assure*"
+                          ],
+                          [
+                            "willin*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_mus_jayakar",
                     "criterion": "States that hope of resolving the issue disappeared at the 1928 All Parties Conference when M.R. Jayakar of the Hindu Mahasabha opposed compromise.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "1928"
+                          ],
+                          [
+                            "jayaka*"
+                          ],
+                          [
+                            "mahasa*"
+                          ],
+                          [
+                            "compro*"
+                          ],
+                          [
+                            "hope"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4153,7 +5200,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_mus_distrust",
-                    "criterion": "States that when Civil Disobedience started there was suspicion and distrust between communities, so large sections of Muslims could not respond to the call for a united struggle.",
+                    "criterion": "States that Hindus and Muslims did not trust each other, so many Muslims did not join the united struggle.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4179,7 +5226,7 @@
                   },
                   {
                     "id": "chk_hist2_mus_fear",
-                    "criterion": "States that many Muslims feared the culture and identity of minorities would be submerged under the domination of a Hindu majority.",
+                    "criterion": "States that many Muslims feared their culture and identity would be lost under a Hindu majority.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4193,6 +5240,27 @@
                           ],
                           [
                             "minori*"
+                          ],
+                          [
+                            "hindu"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "feared*"
+                          ],
+                          [
+                            "lost"
+                          ],
+                          [
+                            "muslim*"
+                          ],
+                          [
+                            "majori*"
                           ],
                           [
                             "hindu"
@@ -4258,7 +5326,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_belong_belief",
-                    "criterion": "States that nationalism spreads when people believe they are all part of the same nation and discover some unity that binds them together.",
+                    "criterion": "States that nationalism spreads when people feel they all belong to one nation.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4276,6 +5344,28 @@
                           ],
                           [
                             "discov*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "nation*"
+                          ],
+                          [
+                            "spread*"
+                          ],
+                          [
+                            "feel"
+                          ],
+                          [
+                            "belong*"
+                          ],
+                          [
+                            "one",
+                            "1"
                           ]
                         ],
                         "lemma": true,
@@ -4302,7 +5392,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_belong_struggle",
-                    "criterion": "States that the sense of collective belonging came partly through the experience of united struggles.",
+                    "criterion": "States that people began to feel they were one nation partly by struggling together.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4319,6 +5409,29 @@
                           ],
                           [
                             "united*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "partly*",
+                            "partlie"
+                          ],
+                          [
+                            "feel"
+                          ],
+                          [
+                            "strugg*"
+                          ],
+                          [
+                            "began"
                           ]
                         ],
                         "lemma": true,
@@ -4346,21 +5459,94 @@
                 "checks": [
                   {
                     "id": "chk_hist2_belong_culture_1",
-                    "criterion": "Names history and fiction as a cultural process that built a sense of belonging.",
+                    "criterion": "Names history and stories as things that made people feel one nation.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "histor*"
+                          ],
+                          [
+                            "story",
+                            "storie"
+                          ],
+                          [
+                            "feel"
+                          ],
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "nation*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_belong_culture_2",
-                    "criterion": "Names folklore and songs as a cultural process that built a sense of belonging.",
+                    "criterion": "Names folk tales and songs as things that made people feel one nation.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "tale"
+                          ],
+                          [
+                            "song"
+                          ],
+                          [
+                            "feel"
+                          ],
+                          [
+                            "folk"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_belong_culture_3",
-                    "criterion": "Names popular prints and symbols as a cultural process that built a sense of belonging.",
+                    "criterion": "Names pictures, prints and symbols as things that made people feel one nation.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "one",
+                            "1"
+                          ],
+                          [
+                            "pictur*"
+                          ],
+                          [
+                            "print"
+                          ],
+                          [
+                            "feel"
+                          ],
+                          [
+                            "symbol*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4405,7 +5591,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_bm_symbol",
-                    "criterion": "States that the identity of the nation is most often symbolised in a figure or image that helps people identify with it, and India came to be visually associated with Bharat Mata in the twentieth century.",
+                    "criterion": "States that a nation is often shown as a figure people can identify with, and India was shown as Bharat Mata.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4422,6 +5608,27 @@
                           ],
                           [
                             "bharat*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "figure*"
+                          ],
+                          [
+                            "mata"
+                          ],
+                          [
+                            "bharat*"
+                          ],
+                          [
+                            "shown"
+                          ],
+                          [
+                            "often"
                           ]
                         ],
                         "lemma": true,
@@ -4452,7 +5659,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_bm_bankim",
-                    "criterion": "States that Bankim Chandra Chattopadhyay first created the image, writing Vande Mataram as a hymn to the motherland in the 1870s.",
+                    "criterion": "States that Bankim Chandra first created the image of the motherland and wrote Vande Mataram.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4469,6 +5676,27 @@
                           ],
                           [
                             "image"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "first"
+                          ],
+                          [
+                            "bankim*"
+                          ],
+                          [
+                            "vande"
+                          ],
+                          [
+                            "matara*"
+                          ],
+                          [
+                            "wrote"
                           ]
                         ],
                         "lemma": true,
@@ -4503,7 +5731,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_bm_tagore",
-                    "criterion": "States that Abanindranath Tagore painted his famous image of Bharat Mata as an ascetic figure, calm, composed, divine and spiritual.",
+                    "criterion": "States that Abanindranath Tagore painted Bharat Mata as calm and holy.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4520,6 +5748,28 @@
                           ],
                           [
                             "compos*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "abanin*"
+                          ],
+                          [
+                            "holy",
+                            "holie"
+                          ],
+                          [
+                            "calm"
+                          ],
+                          [
+                            "tagore*"
+                          ],
+                          [
+                            "mata"
                           ]
                         ],
                         "lemma": true,
@@ -4640,7 +5890,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_folk_revive",
-                    "criterion": "States that nationalists recorded folk tales and gathered folk songs and legends, believing they gave a true picture of traditional culture damaged by outside forces.",
+                    "criterion": "States that nationalists collected folk tales and songs because they showed the true culture of the country.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4657,6 +5907,27 @@
                           ],
                           [
                             "folk"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "tale"
+                          ],
+                          [
+                            "song"
+                          ],
+                          [
+                            "showed*"
+                          ],
+                          [
+                            "folk"
+                          ],
+                          [
+                            "true"
                           ]
                         ],
                         "lemma": true,
@@ -4712,7 +5983,31 @@
                     "id": "chk_hist2_folk_people",
                     "criterion": "States that Rabindranath Tagore collected ballads, nursery rhymes and myths in Bengal, or that Natesa Sastri published a four-volume collection of Tamil folk tales in Madras.",
                     "isRequired": false,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "four",
+                            "4"
+                          ],
+                          [
+                            "rabind*"
+                          ],
+                          [
+                            "nurser*"
+                          ],
+                          [
+                            "natesa*"
+                          ],
+                          [
+                            "rhyme"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -4744,7 +6039,7 @@
                   },
                   {
                     "id": "chk_hist2_flag_swaraj",
-                    "criterion": "States that by 1921 Gandhi had designed the Swaraj flag, a tricolour with a spinning wheel representing self-help.",
+                    "criterion": "States that Gandhi designed the Swaraj flag with a spinning wheel, which stands for self-help.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4761,6 +6056,27 @@
                           ],
                           [
                             "self"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "flag"
+                          ],
+                          [
+                            "stand"
+                          ],
+                          [
+                            "wheel"
+                          ],
+                          [
+                            "spinni*"
+                          ],
+                          [
+                            "swaraj*"
                           ]
                         ],
                         "lemma": true,
@@ -4795,7 +6111,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_hist_british",
-                    "criterion": "States that the British saw Indians as backward and primitive, incapable of governing themselves.",
+                    "criterion": "States that the British thought Indians were backward and could not rule themselves.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4964,7 +6280,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_conc_anger",
-                    "criterion": "States that growing anger against the colonial government brought various groups and classes of Indians into a common struggle for freedom.",
+                    "criterion": "States that anger against colonial rule brought different groups of Indians together to fight for freedom.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -4982,6 +6298,27 @@
                           [
                             "class",
                             "classe"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "anger"
+                          ],
+                          [
+                            "fight"
+                          ],
+                          [
+                            "brough*"
+                          ],
+                          [
+                            "freedo*"
+                          ],
+                          [
+                            "coloni*"
                           ]
                         ],
                         "lemma": true,
@@ -5016,9 +6353,32 @@
                 "checks": [
                   {
                     "id": "chk_hist2_conc_varied",
-                    "criterion": "States that diverse groups and classes participated with varied aspirations, and as their grievances were wide-ranging freedom meant different things to different people.",
+                    "criterion": "States that different groups joined the movement with different hopes, so freedom meant different things to them.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "hope"
+                          ],
+                          [
+                            "meant"
+                          ],
+                          [
+                            "joined*"
+                          ],
+                          [
+                            "freedo*"
+                          ],
+                          [
+                            "group"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -5042,13 +6402,38 @@
                 "checks": [
                   {
                     "id": "chk_hist2_conc_breakdown",
-                    "criterion": "States that the Congress tried to resolve differences without alienating any group, yet the unity within the movement often broke down.",
+                    "criterion": "States that the Congress tried to keep all groups happy, but the unity often broke down.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "happy",
+                            "happie"
+                          ],
+                          [
+                            "broke"
+                          ],
+                          [
+                            "tried"
+                          ],
+                          [
+                            "unity",
+                            "unitie"
+                          ],
+                          [
+                            "congre*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   },
                   {
                     "id": "chk_hist2_conc_voices",
-                    "criterion": "States that what was emerging was a nation with many voices wanting freedom from colonial rule.",
+                    "criterion": "States that India was becoming a nation with many voices that all wanted freedom.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -5065,6 +6450,27 @@
                           ],
                           [
                             "freedo*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "wanted*"
+                          ],
+                          [
+                            "voice"
+                          ],
+                          [
+                            "becomi*"
+                          ],
+                          [
+                            "freedo*"
+                          ],
+                          [
+                            "nation*"
                           ]
                         ],
                         "lemma": true,
@@ -5127,7 +6533,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_quit_cause",
-                    "criterion": "States that the failure of the Cripps Mission and the effects of World War II created widespread discontentment, leading Gandhi to call for complete withdrawal of the British.",
+                    "criterion": "States that the Cripps Mission failed and the war caused anger, so Gandhi asked the British to leave India.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -5144,6 +6550,27 @@
                           ],
                           [
                             "widesp*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "cripp"
+                          ],
+                          [
+                            "anger"
+                          ],
+                          [
+                            "asked"
+                          ],
+                          [
+                            "failed*"
+                          ],
+                          [
+                            "missio*"
                           ]
                         ],
                         "lemma": true,
@@ -5174,7 +6601,7 @@
                 "checks": [
                   {
                     "id": "chk_hist2_quit_resolution",
-                    "criterion": "States that the Congress Working Committee passed the Quit India resolution at Wardha on 14 July 1942 demanding the immediate transfer of power to Indians.",
+                    "criterion": "States that the Quit India resolution asked the British to hand over power to Indians at once.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -5192,6 +6619,27 @@
                           [
                             "july",
                             "julie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "quit"
+                          ],
+                          [
+                            "asked"
+                          ],
+                          [
+                            "resolu*"
+                          ],
+                          [
+                            "once"
+                          ],
+                          [
+                            "britis*"
                           ]
                         ],
                         "lemma": true,

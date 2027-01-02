@@ -1118,7 +1118,7 @@ struct HomeView: View {
     // MARK: - Study activity (heatmap)
 
     private var studyAnalysisCard: some View {
-        let heatmap = ActivityHeatmap(progress: progressManager) { calendarDay = CalendarDay(id: $0) }
+        let heatmap = ActivityHeatmap(progress: progressManager) { calendarDay = CalendarDay(id: $0) }.equatable()
         let heatSection = VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Image(systemName: "square.grid.3x3.fill")

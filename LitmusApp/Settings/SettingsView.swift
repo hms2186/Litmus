@@ -167,16 +167,26 @@ extension EnvironmentValues {
     }
 }
 
-/// One column's share of a single app background laid across the whole split view: the full-size background is drawn and shifted so
-/// that it lines up with the other column, with no seam between them
+/// Which side of the split view a column is on
+private struct SettingsSplitSideKey: EnvironmentKey { static let defaultValue = HorizontalAlignment.trailing }
+extension EnvironmentValues {
+    var settingsSplitSide: HorizontalAlignment {
+        get { self[SettingsSplitSideKey.self] }
+        set { self[SettingsSplitSideKey.self] = newValue }
+    }
+}
+
+/// One column's share of a single app background laid across the whole split view: the full-size background is drawn from the
+/// column's outer edge, so that it lines up with the other column with no seam between them. Held to that edge and not placed by
+/// where the column is on the screen: as Settings closes, that changes at once, and the picture left the column black.
 private struct SpanningBackground: View {
     @Environment(\.settingsSplitSize) private var full
+    @Environment(\.settingsSplitSide) private var side
     var body: some View {
         GeometryReader { geo in
-            let frame = geo.frame(in: .global)
             AppBackground()
                 .frame(width: full.width, height: full.height)
-                .offset(x: -frame.minX, y: -frame.minY)
+                .frame(width: geo.size.width, height: geo.size.height, alignment: Alignment(horizontal: side, vertical: .top))
         }
         .ignoresSafeArea()
     }
@@ -345,6 +355,7 @@ struct SettingsView: View {
                         Button(embedded ? "Back" : "Close", systemImage: embedded ? "chevron.backward" : "xmark") { dismiss() }
                     }
                 }
+                .environment(\.settingsSplitSide, .leading)
                 .navigationSplitViewColumnWidth(min: 320, ideal: 360, max: 420)
         } detail: {
             NavigationStack { destination(selection).id(selection) }
@@ -390,15 +401,15 @@ struct SettingsView: View {
                     Text(backup.availability == .available ? "On" : "Off").foregroundStyle(.secondary)
                 }
             }
+        }
+        SettingsGroup(inset: 58) {
+            navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
             // Privacy Policy is inside Privacy & Data
+            navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
             Link(destination: AppLinks.supportMailto) {
                 SettingsLabel(title: "Support", symbol: "envelope.fill", color: .blue)
             }
             .buttonStyle(SettingsRowButton())
-        }
-        SettingsGroup(inset: 58) {
-            navRow(.accessibility, split: split) { SettingsLabel(title: "Accessibility", symbol: "accessibility", color: .blue) }
-            navRow(.privacy, split: split) { SettingsLabel(title: "Privacy & Data", symbol: "hand.raised.fill", color: .blue) }
             // Hidden while English is the only language; turn showsLanguage on when another is added
             if Self.showsLanguage {
                 LabeledContent {
@@ -471,6 +482,7 @@ struct SettingsView: View {
 struct NotificationsSettingsView: View {
     @AppStorage(NotificationPrefs.Kind.focusTimer.rawValue) private var focusAlerts = true
     @AppStorage(NotificationPrefs.Kind.dailyReminder.rawValue) private var studyReminders = true
+    @State private var interval = NotificationPrefs.interval
     @State private var reminderTime = NotificationPrefs.dailyTime
     @State private var blocked = false
     @State private var showDenied = false
@@ -483,14 +495,24 @@ struct NotificationsSettingsView: View {
             }
             SettingsGroup(footer: blocked
                           ? "Notifications are off for Litmus. Turn a switch on to open Settings and allow them."
-                          : "Includes your daily reminder, streak protection, and occasional concept review nudges. Litmus never sends offers or shows your marks.",
+                          : reminderFooter,
                           inset: 58) {
                 toggleRow("Study Reminders", "bell.fill", .orange, $studyReminders)
                 if studyReminders {
-                    DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
-                        SettingsLabel(title: "Reminder Time", symbol: "clock.fill", color: .teal)
+                    Picker(selection: $interval) {
+                        ForEach(ReminderInterval.allCases) { Text($0.title).tag($0) }
+                    } label: {
+                        SettingsLabel(title: "Remind Me", symbol: "repeat", color: .blue)
                     }
+                    .pickerStyle(.menu)
+                    .tint(.secondary)
                     .settingsRow()
+                    if interval == .daily {
+                        DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
+                            SettingsLabel(title: "Time", symbol: "clock.fill", color: .teal)
+                        }
+                        .settingsRow()
+                    }
                 }
             }
         }
@@ -514,9 +536,13 @@ struct NotificationsSettingsView: View {
                 await refresh()
             }
         }
+        .onChange(of: interval) { _, new in
+            NotificationPrefs.interval = new
+            reschedule()
+        }
         .onChange(of: reminderTime) { _, time in
             NotificationPrefs.dailyTime = time
-            Task { await NotificationManager.shared.syncProgressReminders() }
+            reschedule()
         }
         .task { await refresh() }
         // Actionable, so an alert fits: it offers the one thing that fixes it
@@ -528,6 +554,22 @@ struct NotificationsSettingsView: View {
             .keyboardShortcut(.defaultAction)
         } message: {
             Text("Allow notifications for Litmus in Settings to get these alerts.")
+        }
+    }
+
+    private var reminderFooter: String {
+        let extras = "Also covers your streak and concepts worth a second look. Litmus never sends offers or shows your marks."
+        guard studyReminders else { return "Reminders to study, to keep your streak and to look again at a concept. Litmus never sends offers or shows your marks." }
+        if interval == .daily { return "One reminder a day. " + extras }
+        return "Reminders come through the day, never at night, and stop once you reach your daily goal. " + extras
+    }
+
+    private func reschedule() {
+        Task {
+            // The switch starts on, so choosing when is the first time many are asked for permission
+            await NotificationManager.shared.authorizedOrAsk()
+            await NotificationManager.shared.syncProgressReminders()
+            await refresh()
         }
     }
 

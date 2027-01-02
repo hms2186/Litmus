@@ -144,7 +144,7 @@ let goodQuotes = [dcw: "Both must want what the other has", moe: "so he no longe
 expect(ModelGrader.quoteIsGenuine("Both must want what the other has", in: goodAnswer, minimumWords: 4), "U1 genuine quote")
 expect(!ModelGrader.quoteIsGenuine("money removes the need", in: goodAnswer, minimumWords: 4), "U2 invented quote")
 expect(!ModelGrader.quoteIsGenuine("Both must", in: goodAnswer, minimumWords: 4), "U3 quote too short")
-expect(ModelGrader.quoteIsClose("money acts as an intermediate in the exchange process", in: money.keyPoints[1].checks[0].criterion),
+expect(ModelGrader.quoteIsClose("money stands in between in an exchange", in: money.keyPoints[1].checks[0].criterion),
        "U4 copied criterion is close")
 let states = ModelGrader.parseStates("```json\n{\"a\": true, \"b\": \"maybe\", \"zz\": true}", ids: ["a", "b", "c"])
 expect(states["a"] == .some(.yes) && states["b"] == .some(nil) && states["c"] == .some(nil), "U5 parse: unknown dropped, non-boolean left out", "\(states)")
@@ -1209,6 +1209,14 @@ do {
     stays("The teacher is very kind, I mean the teacher helps us.", "N31 one repeated word and no second one is not a restart")
     stays("The head of the village is chosen. No, the head of the village is elected.", "N32 a bare no is not a restart")
     stays("The teacher sits with the children, I mean the teacher reads to them.", "N33 I mean before a new sentence takes nothing out")
+
+    becomes("The grains are mixed with husk no so they drop it slowly.", "The grains are mixed with husk so they drop it slowly.", "N34 no as a tag goes")
+    becomes("The Sarpanch leads the village no, he is elected.", "The Sarpanch leads the village, he is elected.", "N35 a tag keeps the pause after it")
+    stays("The people said no so they stopped paying tax.", "N36 a real no stays")
+    stays("In the desert there is no water so they walk far.", "N37 no before a thing stays")
+    stays("The answer is no because they have no vote.", "N38 no as an answer stays")
+    stays("The Sarpanch is elected, no, he is appointed.", "N39 no between pauses can be a correction")
+    stays("They voted yes or no then it was counted.", "N40 yes or no stays")
 
     func cleaned(_ said: String, _ topic: (CompiledConcept, [String])) -> String {
         TranscriptCleaner.clean(said, concept: topic.0, vocabulary: topic.1)

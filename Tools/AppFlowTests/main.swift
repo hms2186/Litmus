@@ -407,6 +407,28 @@ expect(GradingCoordinator.unfinishedSentence(in: "It happens because...") != nil
 expect(GradingCoordinator.unfinishedSentence(in: "They form salt and water.") == nil, "a finished answer is left alone")
 expect(GradingCoordinator.unfinishedSentence(in: "Night blindness comes from too little vitamin A.") == nil, "vitamin A ends a sentence")
 
+// Study reminders: every few hours through the day, never at night
+expect(ReminderInterval.hour.times().count == 13, "every hour is 13 reminders, 8 am to 8 pm")
+expect(ReminderInterval.fourHours.times() == [480, 720, 960, 1200], "every 4 hours is 8, 12, 4 and 8")
+expect(ReminderInterval.allCases.allSatisfy { $0.times().allSatisfy { (480...1200).contains($0) } }, "none at night")
+expect(ReminderInterval.twoHours.times(from: 16 * 60, until: 20 * 60) == [960, 1080, 1200], "every 2 hours from 4 to 8 is 4, 6 and 8")
+expect(ReminderInterval.threeHours.times(from: 16 * 60, until: 20 * 60) == [960, 1140], "no reminder after the end")
+expect(ReminderInterval.hour.times(from: 0, until: 24 * 60 - 1).count == 24, "every hour, all day, is 24")
+expect(ReminderInterval.hour.times(from: 1200, until: 1200) == [1200], "the same start and end is one reminder")
+do {
+    let open = ReminderInterval.plan(times: [960, 1080, 1200], now: 1000, goalMet: false)
+    expect(open.repeating == [960, 1080, 1200] && open.dated.isEmpty, "goal open: every time repeats daily")
+    let met = ReminderInterval.plan(times: [960, 1080, 1200], now: 1000, goalMet: true)
+    expect(met.repeating == [960] && met.dated.count == 6 && met.dated.allSatisfy { $0.daysAhead >= 1 }, "goal met: nothing more today, back tomorrow")
+    let late = ReminderInterval.plan(times: [960, 1080, 1200], now: 1300, goalMet: true)
+    expect(late.repeating.count == 3 && late.dated.isEmpty, "goal met after the last time: nothing changes")
+    let most = (0..<24 * 60).map { now -> Int in
+        let plan = ReminderInterval.plan(times: ReminderInterval.hour.times(from: 0, until: 24 * 60 - 1), now: now, goalMet: true)
+        return plan.repeating.count + plan.dated.count
+    }.max() ?? 0
+    expect(most <= 58, "never near the system's limit of 64 waiting requests (most: \(most))")
+}
+
 print("App-flow tests: \(checksRun) checks")
 
 if failures.isEmpty {

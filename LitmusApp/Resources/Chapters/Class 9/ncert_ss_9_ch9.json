@@ -98,7 +98,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_dm_def",
-                    "criterion": "Defines demand as the quantity people are willing and able to buy at a particular price (willingness plus purchasing power), not merely a desire to buy.",
+                    "criterion": "Defines demand as what people are willing and also able to buy at a price, not only what they want.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -129,7 +129,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_dm_law",
-                    "criterion": "States the Law of Demand: when price rises quantity demanded falls and when price falls it rises (an inverse relationship), shown by a downward-sloping demand curve with other factors held constant.",
+                    "criterion": "States the Law of Demand: when the price goes up people buy less, and when it goes down they buy more.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -146,6 +146,29 @@
                           ],
                           [
                             "invers*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      },
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "more"
+                          ],
+                          [
+                            "demand*"
+                          ],
+                          [
+                            "goe"
+                          ],
+                          [
+                            "buy",
+                            "buie"
                           ]
                         ],
                         "lemma": true,
@@ -276,7 +299,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_dd_related",
-                    "criterion": "Explains that demand depends on the price of related goods: if a substitute (like coffee for tea) becomes dearer, demand for the other rises; complements (like printers and cartridges) are used together so their demands move together.",
+                    "criterion": "States that demand depends on related goods: if coffee costs more people buy more tea, and goods used together rise and fall together.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -329,7 +352,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_dd_other",
-                    "criterion": "Explains other things that change demand besides price, such as rising income, tastes and preferences, population, season, or expected future prices.",
+                    "criterion": "States that demand also changes because of things such as income, taste, population or season.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -412,7 +435,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_sp_law",
-                    "criterion": "States the law of supply: sellers offer more as price rises (higher prices raise profitability and attract new firms) and less as it falls, giving an upward-sloping supply curve.",
+                    "criterion": "States the law of supply: sellers offer more as the price rises and less as it falls.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -443,7 +466,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_sp_market",
-                    "criterion": "States that market supply is the sum of all sellers' supplies, and that prices rise when supply is less than demand and fall when supply exceeds demand (e.g. mangoes costly at the start of the season and cheaper mid-season).",
+                    "criterion": "States that prices rise when supply is less than demand, and fall when supply is more.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -539,7 +562,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_sd_factors",
-                    "criterion": "States that supply depends on the profitability of alternative goods (e.g. farmers shifting from low-priced wheat to chickpeas) and on the number of sellers (more sellers raise supply and lower prices; fewer sellers lower supply and raise prices).",
+                    "criterion": "States that supply depends on things such as the profit from other goods or the number of sellers.",
                     "isRequired": true,
                     "lexical": "never"
                   }
@@ -570,9 +593,33 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_sd_tech",
-                    "criterion": "States that better technology lowers production cost and raises supply (e.g. drip irrigation, cold storage), and that producers expecting higher demand produce more while those expecting lower demand cut production, or hold stock back if they expect higher prices.",
+                    "criterion": "States that better technology lowers the cost, so supply increases.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "lower"
+                          ],
+                          [
+                            "increa*"
+                          ],
+                          [
+                            "cost"
+                          ],
+                          [
+                            "supply*",
+                            "supplie"
+                          ],
+                          [
+                            "better*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -648,7 +695,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_eq_price",
-                    "criterion": "States that prices are set by the interaction of demand and supply (buyers' willingness to pay and sellers' willingness to accept), with excess demand at a lower price and excess supply at a higher price.",
+                    "criterion": "States that price is set by demand and supply together, by what buyers will pay and sellers will accept.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -670,6 +717,30 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "price"
+                          ],
+                          [
+                            "supply*",
+                            "supplie"
+                          ],
+                          [
+                            "buyer"
+                          ],
+                          [
+                            "seller*"
+                          ],
+                          [
+                            "pay",
+                            "paie"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -700,9 +771,32 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_eq_def",
-                    "criterion": "Defines market equilibrium as the point where quantity supplied equals quantity demanded (no surplus or shortage) so prices tend to stay stable and the market clears, shown where the demand and supply curves intersect.",
+                    "criterion": "Defines market equilibrium as the point where the amount supplied equals the amount demanded.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "equili*"
+                          ],
+                          [
+                            "suppli*"
+                          ],
+                          [
+                            "amount*"
+                          ],
+                          [
+                            "demand*"
+                          ],
+                          [
+                            "equal"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -775,9 +869,30 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_dy_moving",
-                    "criterion": "States that in theory equilibrium is where demand and supply meet, but real markets keep changing because of things such as technology, wages, wars, pandemics, weather or disasters, so equilibrium is never stable.",
+                    "criterion": "States that real markets keep changing because of things such as weather, wars or technology, so equilibrium is never stable.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "real"
+                          ],
+                          [
+                            "market*"
+                          ],
+                          [
+                            "keep"
+                          ],
+                          [
+                            "changi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -884,9 +999,30 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_gv_regulation",
-                    "criterion": "States that governments regulate unfair practices: price ceilings (maximum prices for essentials like medicines), price floors (a minimum wage) and controls on monopolies that raise prices, lower quality and restrict supply.",
+                    "criterion": "States that the government controls unfair practices, for example with maximum prices or a minimum wage.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "govern*"
+                          ],
+                          [
+                            "contro*"
+                          ],
+                          [
+                            "unfair*"
+                          ],
+                          [
+                            "practi*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": [
@@ -915,9 +1051,26 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_gv_public",
-                    "criterion": "States that public goods (roads, parks, streetlights, defence, sanitation) are provided or funded by the government because private firms do not supply what yields no direct profit and people may use them without paying, so government provision ensures welfare and equal access.",
+                    "criterion": "States that the government gives public goods, such as roads or streetlights, because private firms would not make a profit from them.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "govern*"
+                          ],
+                          [
+                            "public*"
+                          ],
+                          [
+                            "good"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []
@@ -992,7 +1145,7 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_li_prices",
-                    "criterion": "States that excessive intervention can have adverse effects, e.g. fixing prices below market levels (like a wheat ceiling below the market price) reduces producers' motivation to supply, leading to reduced production and shortages.",
+                    "criterion": "States that if the price is fixed too low producers make less, so there is a shortage.",
                     "isRequired": true,
                     "lexical": "never",
                     "acceptedPhrasings": [
@@ -1014,6 +1167,29 @@
                         "lemma": true,
                         "generated": true,
                         "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the key point's sentence and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
+                      },
+                      {
+                        "all": [
+                          [
+                            "low"
+                          ],
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "too"
+                          ],
+                          [
+                            "shorta*"
+                          ],
+                          [
+                            "fixed"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true,
+                        "note": "Generated by Tools/derive_phrasings.py from this chapter's own text, not hand reviewed. Gate: it fires on the check's own claim and on none of this concept's misconception sentences, its other key points, or sampled sentences of other concepts."
                       }
                     ]
                   }
@@ -1045,9 +1221,33 @@
                 "checks": [
                   {
                     "id": "chk_ss9a9_li_burden",
-                    "criterion": "States that heavy regulation, licences and compliance procedures burden small businesses and hamper ease of doing business, and that heavy regulation and price controls reduce incentives to invest in new ideas or technology, lowering long-term productivity.",
+                    "criterion": "States that too many rules and licences are a burden on businesses, so they invest less.",
                     "isRequired": true,
-                    "lexical": "never"
+                    "lexical": "never",
+                    "acceptedPhrasings": [
+                      {
+                        "all": [
+                          [
+                            "less",
+                            "lesse"
+                          ],
+                          [
+                            "too"
+                          ],
+                          [
+                            "licenc*"
+                          ],
+                          [
+                            "invest*"
+                          ],
+                          [
+                            "burden*"
+                          ]
+                        ],
+                        "lemma": true,
+                        "generated": true
+                      }
+                    ]
                   }
                 ],
                 "misconceptionIds": []

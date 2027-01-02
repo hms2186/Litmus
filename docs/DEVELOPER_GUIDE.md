@@ -75,7 +75,7 @@ Folders are Xcode *synchronized groups*: add a file to `LitmusApp/`, `LitmusWidg
 
 `LaunchContainer` shows the launch animation first (`LitmusSplashView`). The dashboard (`MainTabView`) is **not built until the animation has fully appeared**. Building it takes the main thread for a moment on a device, and the animation's timers would otherwise run out during the stall and skip the animation. The animation waits for the dashboard to report it is ready, then zooms and fades into it.
 
-The container also wraps everything in `AccessibilityHost` (see [Accessibility](#accessibility)) and sets one scroll edge style for every scroll view. Launch with `-skipSplash` to go straight to the dashboard.
+The container also wraps everything in `AccessibilityHost` (see [Accessibility](#accessibility)) and sets one scroll edge style for every scroll view. Launch with `-skipSplash` to go straight to the dashboard. On an iPad even then it is built after the window's first frame, never in it: built in that frame it stopped redrawing, and the Timer kept saying "No topic chosen" after a topic was picked.
 
 ## Navigation
 
@@ -127,6 +127,8 @@ Because time itself drives the countdown and the bars, they keep moving while th
 
 A local notification for the end of the timer is scheduled when the lap starts, so it arrives even if the app is closed. It is cancelled if the student finishes early.
 
+Study reminders (`NotificationManager`, `ReminderSchedule`) come every 1, 2, 3 or 4 hours through the day (8 am to 8 pm), or once a day at a time the student picks. The default is every 4 hours; someone who had already picked a daily time keeps it. Each time of day is one repeating `UNCalendarNotificationTrigger`; a repeating time-interval trigger would also fire at night. Once the daily goal is met, the rest of that day's reminders are skipped. That is at most 39 waiting requests (the system keeps 64). After a goal is met, the skipped times are set one by one for the next 1 to 3 days and go back to repeating when the app is next used.
+
 `FocusTimerAttributes` is in `Shared/` because both the app (to start the activity) and the widget (to draw it) need it.
 
 ## Explaining and grading
@@ -176,7 +178,7 @@ A check can carry `acceptedPhrasings`: groups of phrases that must all appear in
 - **Derived rules** (`"generated": true`) cover most other required checks: `python3 -I Tools/derive_phrasings.py candidates OUT.json`, then `GATE_IN=OUT.json GATE_OUT=gate.json Tools/model_experiments/run.sh gate`, then `apply OUT.json gate.json`; `strip` removes every derived rule. A candidate is kept only if it fires on its own key point's sentence and on none of the concept's misconception sentences, its other key points or 60 sampled sentences of other concepts. The derivation uses only the chapter's own text.
 - The compiler (`Tools/compile_curriculum.py`) refuses a hand rule with fewer than 3 groups or fewer than 2 phrases in a group, and requires a reviewer `note` when the key point has a misconception. Single-phrase groups are allowed only for derived rules.
 - In an answer of `RubricMatrix.shortAnswerWords` (90) words or fewer, a derived rule ticks a check only if `RubricMatrix.hearsEveryPart` also finds a telling word of every part of the criterion (parts are split at ";", ":", "and", "while", "but", "yet", "because" and similar; a lone word is not a part). This stops a rule whose words all sit in one half of a two-part point from ticking a half answer.
-- On a check whose criterion depends on word order (`RubricMatrix.dependsOnWordOrder`: "than", "from … to", "while"/"but", "mostly"/"next", two directions of change, proportions; 334 checks) a matching rule, derived or hand written, ticks only if the model also says the answer states the whole point (`ruleMatchesTheModelAgrees`, logged in `ruleAsked`). "Lines go from north to south" holds the same words as the true statement. A new comparison word belongs in that function.
+- On a check whose criterion depends on word order (`RubricMatrix.dependsOnWordOrder`: "than", "from … to", "while"/"but", "mostly"/"next", two directions of change, proportions; 348 checks) a matching rule, derived or hand written, ticks only if the model also says the answer states the whole point (`ruleMatchesTheModelAgrees`, logged in `ruleAsked`). "Lines go from north to south" holds the same words as the true statement. A new comparison word belongs in that function.
 - Switches: `GradingSettings.phrasingSupport` (all rules) and `GradingSettings.generatedPhrasing` (derived ones only).
 - A rule can lift only a required key-point check whose model result is "no", "not sure" or "left out", never when the student stated a misconception on that key point, never for a keyword-stuffed answer or a list of terms, and never above "Likely mastered".
 
@@ -203,7 +205,7 @@ Chapters are authored as JSON in `LitmusApp/Resources/Chapters/ncert_*.json` and
 | Class 7 Science, Social Science | 12, 20 |
 | Class 6 Science, Social Science | 12, 14 |
 
-**Lists and pass rules.** A check is one idea. When a topic asks for three or more things that are interchangeable (oceans, millets, uses of washing soda), write one check per item with `isRequired: false` and give the key point `passRule: "minCount:2"`; keep the list whole only when every item is essential or the order is the point. Two processes or state changes are two required checks. A check that must not count toward the two belongs in another key point (role `extra`, `minCount:0` for one that is only listed). A core required check that gives examples ("such as a, b or c") is left open for a follow-up, not failed, when the model refuses it and the answer names two of them (`openNamedExamples`). See [LIST_CHECK_AUDIT.md](LIST_CHECK_AUDIT.md).
+**Lists and pass rules.** A check is one idea. Write it in about 15 to 25 words: the idea and its reason, with dates, names and second examples as "such as" examples or left out, because the model asks for everything the sentence states. When you shorten or change a check, read the key point's `followUp` too: a right reply to it must meet the check. When a topic asks for three or more things that are interchangeable (oceans, millets, uses of washing soda), write one check per item with `isRequired: false` and give the key point `passRule: "minCount:2"`; keep the list whole only when every item is essential or the order is the point. Two processes or state changes are two required checks. A check that must not count toward the two belongs in another key point (role `extra`, `minCount:0` for one that is only listed). A core required check that gives examples ("such as a, b or c") is left open for a follow-up, not failed, when the model refuses it and the answer names two of them (`openNamedExamples`). See [LIST_CHECK_AUDIT.md](LIST_CHECK_AUDIT.md).
 
 **The card text is the grading passage.** `cardText` of a concept is shown to the model as the source of truth for its key-point and cause-link checks (`GradingContext.passage`), and the in-app class test (`ClassTestRunner`) uses it as the "textbook" answer. It is not shown to students as a study card. A check can only be met if the card states its idea, so write or extend the card until it states every key point and every `requiredEvidence` phrase (`Tools/lint_chapter.py` checks this for new chapters). When a card is extended, add to the end, never in the middle: older tools quote from the start of the card. The study card itself comes from `short_cards.json`: entries marked `"source": "rewritten"` are written in Litmus's own words (not the textbook's) and are shown as they are. Only a topic without such an entry and with fewer than two checked bullets falls back to textbook sentences. A rewritten card must state every core idea; keep the textbook's technical terms and do not copy whole sentences. After any card change, run the card test on the topic (its own card as the answer, expected to pass; see [JSON_IMPROVEMENT_REPORT.md](JSON_IMPROVEMENT_REPORT.md)) and its labelled answers.
 
@@ -228,7 +230,7 @@ Grading can only be judged on answers, and real students' answers are not availa
 1. Make the change (a rule, a criterion, a setting). Keep the grading architecture as it is unless there is a measured reason.
 2. No-model checks first: `python3 -I Tools/compile_curriculum.py`, `Tools/run_engine_tests.sh`, `Tools/model_experiments/run.sh phrasecheck` (set `PREFIX=""` for every concept; `V3=...` for a v3 file; `STRESS_SET=...` with `FIRE_OUT=...` to see which rules fire on which answers).
 3. Test the rows the change touches with the real model, once with the change off and once on (`GENERATED=0|1`, `PHRASING=0|1`, `STRESS_SET`, `STRESS_OUT`), one model run at a time. A model run takes about 8 seconds an answer (290 answers: about 40 minutes).
-4. Run the benchmark: `Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2026-12-11_current.jsonl`. Accept the change only if correct passes do not drop, misconception and wrong-topic passes stay 0 and core-omission passes do not rise.
+4. Run the benchmark: `Tools/run_benchmark.sh /tmp/bench.jsonl docs/benchmarks/heldout_2027-01-02_plain_checks.jsonl`. Accept the change only if correct passes do not drop, misconception and wrong-topic passes stay 0 and core-omission passes do not rise.
 5. If failures were looked at to find the cause, write a fresh held-out set before the next round and record its baseline in the report. Do not write rules from benchmark answers.
 6. Record the numbers and the limits in `docs/MODEL_REPORT.md`.
 
@@ -236,10 +238,14 @@ Card-text test: `STRESS_SET=Tools/model_experiments/cardtext_all_set.json` runs 
 
 Notes that avoid mistakes: an answer that leaves out a fact of a supporting key point may pass by design; a model result is repeatable for the same input, so only affected rows need re-running; a labelled "must not pass" answer that really states the fact is a label problem, not a grading error.
 
+When a check is shortened, "such as", "for example" and "or" may only stand before side facts. With the idea itself behind them the model gives the point for a list of examples. Before keeping a shorter wording, grade one short answer that uses its words and leaves out its idea; `Tools/model_experiments/loosened_check_probes.json` holds 90 of these. The result to read is that check's own state, not only whether the answer passed.
+
+Word a check the way a student would say it: one idea, everyday words, about 16 words, and clear on its own. Then grade an answer that says only the neighbouring points (`Tools/model_experiments/unsaid_point_set.json` holds 1,300 of these, one per check). If the check is met although its idea was not said, the wording is too loose.
+
 ## Other parts worth knowing
 
 - **Profiles.** `ProfileStore` lets two learners share an iPad. The active profile is copied into the `learner_*` settings; each profile after the first has its own SwiftData store (`LitmusApp.container(for:)`).
-- **First-run tour.** `CoachTour` highlights the part of the screen a step is about while the learner tries it (`CoachTarget`, `CoachEvent`); nothing studied during the tour is saved. TipKit tips are in `LitmusTips`.
+- **First-run tour.** `CoachTour` highlights the part of the screen a step is about while the learner tries it (`CoachTarget`, `CoachEvent`); nothing studied during the tour is saved. Each step starts the pages afresh (`demoReset`), and a deck or typing page opened while trying a step closes itself first (`CoachDemo.closePushedScreens()`). Do not put that reset on the `NavigationStack`: a new stack under a visible tab bar does not get the bar's space, and the page slides up under it. TipKit tips are in `LitmusTips`.
 - **iCloud backup.** `CloudBackup` keeps a small progress summary (no transcripts) in the learner's iCloud key-value store, so progress survives deleting the app. It degrades silently without an iCloud account, and also in a build without the iCloud key-value entitlement (a free developer team cannot sign it): `CloudBackup.probe()` writes a test value and treats a refused sync as unavailable.
 - **Review screen wording.** `own_points.json` maps a stored criterion to an own-words version, for every key-point and cause-link criterion, follow-up question and hint that shared a run of 8 or more words with a compiled passage (2,521 entries). Where a topic passed on the original sentences but failed on the own-words ones, even after fuller wording, its required criteria keep the textbook sentence (56 topics, 132 lines; 27 December 2026). `OwnWords.shown` applies it in `FeedbackPhrasing` and where a question or hint is shown, for display only; grading reads the criterion unchanged. A changed criterion no longer matches its entry, so update the file with it.
 - **Flashcards.** Card text is authored, not generated on the device: `short_cards.json` holds own-words bullets (`"source": "rewritten"`, drafted with an AI assistant, not yet read by a teacher), shown as they are by `ShortCards`. Each entry may also hold `fix`, an own-words version of the topic's first correction; `OwnWords.shownFix` (CompiledCurriculum.swift) shows it on the lightbulb tip and the review screen, while grading still reads the compiled sentence. The review's "what you missed" cards are the same lines, those nearest the missed ideas first (`ShortCards.reviewCards`). `Tools/short_cards/run.sh` only fills topics that have no entry, with the on-device model, and those are checked by `CardCheck`.
@@ -273,6 +279,8 @@ view.haptic(.selection, trigger: value)                    // instead of .sensor
 
 Reduce Motion is on when either the system's switch or the app's is on. Never use motion as the only way to show something; pair it with haptics or text.
 
+Two more helpers live in `LitmusApp/DesignSystem/Accessibility.swift`. Open covers, decks and sheets with `zoomsOpen(from:in:)` rather than `navigationTransition(.zoom)`: it drops the zoom when Reduce Motion is on. Put `coversScreenForVoiceOver()` on any layer drawn over the whole screen, or VoiceOver goes on reading the page behind it.
+
 ## Layout that follows the window
 
 The sidebar changes the width of the content while it animates. Reading that width into state on every frame would rebuild the screen for every frame of the animation. `onSettledWidth` (`LitmusApp/DesignSystem/WindowLayout.swift`) reports the width once, when it first appears and again after it has stopped changing for 140 milliseconds.
@@ -280,6 +288,20 @@ The sidebar changes the width of the content while it animates. Reading that wid
 Home measures the width with a spacer that the content cannot widen. The content sits in an overlay of the spacer; measuring the content itself would make a wide layout widen its own container, and the layout would never shrink back.
 
 Sizes on Home come from `d(_:)`, which scales the Figma design's points by the screen width (1312 points wide in landscape, 820 in portrait). Below 1100 points wide, Home switches to a one-column portrait layout.
+
+An iPhone on its side is only about 400 points high. What is stacked when the phone is upright goes side by side there: `isSideways` in `ExplainView` and `HintsView` (compact height, not an iPhone Duo), `isSideways` in `FocusTimerView` (the control card stands beside the track), and `isShort` for the flashcard deck. Test every Explain page sideways after changing one: start, listening, typing with the keyboard up, review, hints and summary. The Debug launch argument `-debugSummary` opens the summary without grading an answer.
+
+On the full-screen flashcard the accuracy note and **Report an error** come after the last line, at the end of the scroll (`noteFor` in `NarratedText`), so the card's text has the whole height.
+
+### The iPad's status bar
+
+An iPad shows no status bar; an iPhone keeps its own. Apple's guidelines advise against hiding it for good; this was a deliberate choice for a cleaner screen. The system lays the tab bar and every page out from the top edge, and the profile picture and Settings float in the top corner, 24 points in (`MainTabView`).
+
+- **Hiding:** `hidesStatusBarOnPad()` on the app's root and on every full-screen cover. A cover decides this for itself; the root does not reach it.
+- **At launch:** two iPad-only keys in `Info.plist`: `UIStatusBarHidden~ipad` (hidden) and `UIViewControllerBasedStatusBarAppearance~ipad` (off). With the second one on, each screen asks for the bar to be hidden, and that request counts only after the first frame: the bar came back for 0.1 to 0.4 seconds about a second after every launch. Off, iPadOS hides it for the whole app before any screen exists. Three filmed launches showed no bar. The iPhone keeps both keys as they were.
+- **Navigation bar:** the Timer tab hides its empty navigation bar on an iPad. Left visible, it first took a row under the tab bar and then gave it back, so the card slid up as the tab opened. Hide it on the Timer only: on a page that hides the tab bar for a while (a deck does), the space for the tab bar comes back through the navigation bar.
+- **Corner buttons:** the row is 44 points high on every tab, so Settings stays in one place when the tab changes.
+- **Tried, not kept:** keeping the bar's strip free with `additionalSafeAreaInsets`, and moving the corner buttons into the system toolbar.
 
 ## Supporting iPadOS 26 and later
 
@@ -308,6 +330,7 @@ A shield lives in the system, not in the app. `startBlocking(for:)` records when
 ## Media and assets
 
 - **Asset catalog** (`LitmusApp/Assets.xcassets`): app colours, the characters, and the NCERT diagrams used by flashcards (`chem_*` and `bio_*`). A diagram is linked to its concept in `ConceptDiagrams.swift`.
+- **Picture format.** A picture without see-through parts goes in as a JPEG, longest side 1600 pixels (profile pictures 420), quality 92 in `sips` (`sips -s format jpeg -s formatOptions 92 -Z 1600 in.png --out out.jpg`; `-Z` also enlarges, so leave it out for a smaller picture). Only pictures with see-through parts stay PNG.
 - **The engineer** is not a video. `EngineerAvatarView` animates the stills in the asset catalog live (a slow head sway, breathing, blinking).
 - **App icon.** `Logo_Litmus.icon`, made in Icon Composer.
 
@@ -346,6 +369,8 @@ The scripts compile the engine's source files directly with `swiftc`, so keep th
 **The compiler rejects a rule.** A hand rule needs at least 3 groups with at least 2 phrases each (`generated: true` rules may use single-phrase groups), only the keys `all`, `exclude`, `note`, `lemma` and `generated`, and a reviewer `note` on a key point that has a misconception.
 
 **A notification prompt covers the screen on first launch.** That is the system's permission prompt for notifications.
+
+**Measuring speed.** Use a Release build and Instruments (`xctrace record --template 'Time Profiler' --device <id> --attach Litmus`). Move through the app with taps only: reading the screen with an accessibility tool blocks the app for about half a second each time and looks like a hang. `ActivityHeatmap` is `Equatable` so that Home does not draw a whole year of squares again on every change.
 
 ## Conventions
 
